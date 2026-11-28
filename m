@@ -1,104 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795866904;
-	b=tL9LGdEUsJb0BGRVFZN+FlrpKV9lKIqBRjyQwkKluuwaikmuPo0Syg8A+iznNKm5RvEq
-	 xIE679bCZXq/hXz7455WPaK//rDByLYAS6bhYOGESOvXiHFSviNd1i/3xHUR9kFQb1bWs
-	 tdP/yrnRDmCY2o75rPFxhw+oda/N/3NrTIc3BGQkGcAxmIJHJgwpeRynKug7JAFCgHu8C
-	 u4n2RPCMSXKFTC/TBon7itJJ5V9f1s6ujsH1KguyJiWbAR5N6T8iAJ8x/CgadxHcFaerT
-	 UFEqNx2H/lLtWB2nFqMOTOHkilexGSV6HxnTE1kwaSLn5MGe6kZwufFSnm/u6r/C2Cw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795866904;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=aYcr/Vbck1ztUmS15ZTJlw73vVEYDKhMroKfUy1hlew=;
-	b=Nd8QXNUAZbGH8qZPKrNFaawROAOiK0DKet51toCN9lwtpxGjtH2QzBj+FoN22G98S6aK
-	 bElkdw5nLR3FkZZaoICXhAeFTeLr8qnQHvI+wK1YqVhrTVWe0TJWgtUZrRjWqoVLszSId
-	 NO/nlcbMwG8FUCqJjzdqWdWKQcBrEIW0pQI/PTH2RYnFnTpG751qyBMRELmHfsHwvkzt2
-	 MXgDbEzso8X6irtmkR7fr3teDb3r7pfWjVMPuY4HZJ7CUlHgAAGnIV1TyaxRJXfdVE9o6
-	 00KxVRbIL4n0pE5f3s7fikP3Akg2+sa99Pg+BI6r7OGViwe8vuZZ0pWz90fVcUuAuAg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PUNjSxrv;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795892703;
+	b=h84HbkeW4aXvBeDAtHMKyuygt//ZLOaA59Bt7XaWLLFgpcLbwmVCIwTbFF9i23GoKgSZ
+	 LL/YX7F/jOR1BYkbhpiQ/T4ENixzZEYi6pukuyGgmeOHi72NufSpsUsMZx/znbHDVQNvx
+	 6LUJq5YS2QgJpjitwheIEoUogH+lTsLhquGTqgIcP6udHgjSzW/c6G65raMplSpPcAOvg
+	 OATNhG3n4gOz/4N7Fq1nXzLPwzX9hOhWRdqhKhh+XlBRlkeUVVicuX30WODSZl8BpvsYJ
+	 prdrPpgOfN5wlpB9NOamMQvBnp8ok5SGM7B0F8C7I9qFMhObifQBB+YX7ntwGyh8pGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795892703;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=N8IDsrDnaCfd8w0OxJvwdAqmLFTMSnb/X/Y+tBcm0z0=;
+	b=XoSQApe2+Gj+dNqDuOez9CcWfqX8z2c/DWu6n0mnyK7tZfCTfsFXgvgv24BwMtAtLq0K
+	 oo3Or0+wLBWUGicNGzKADpwPAFTNWzoTp2YoiFCwWjSdAKLBrrP2cHSQtT+Uj3hXIdjDV
+	 z5oTUo2wIBbI9SH//X4Yx7OFKjY1ls7IDwO6HSgczvSllRF4dhDweoH0TPfqbM+d17eiG
+	 SfsjpmopvWrMKKqceoBkWEDDo9p4cvtGCi4blqlRxuOt0d2p8FlcOnzgHxFfPhSRYUfp5
+	 +3P4H79QMFggZS1Subz1mhrF5htSh8xdalwTvYe4TWPlWSw6pGT/etaYmEGJi0HYF5A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8hqeZWM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA1D606A325;
+	Sat, 28 Nov 2026 19:05:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8hqeZWM
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795892703;
+	b=CXjCMlRXbS6bZwT9yAjf6lndPdYdGSNmbQ+Rvo7w337vsmJ/POdHTXNJLKHO3kIXtQ26
+	 52hLOA+90zO7lDCvyBoPS1xJXBQrMaXYWLvopr9VTKKpQFi1oiG8Biqts/IRVs4D5OkqO
+	 FqF5SlyO5thOCVvqvb8zmxylS9KaoIjohmJpWL460Ii7Nbdd8H+QjntZtjlBkJO68V/E7
+	 W5B67PvXOQyY2RBgKQB/j8Sm0PLMnOos9MipXxK6iqc5q6mLb6LIrHP8RRmtNAzZtkPaL
+	 hqEc77kJ5PtoTu8MLruYBc8OsXbGCshvJfyRsNAi/oWouY9qVY+nWC3WW4fyKTb16Ng==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795892703;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=N8IDsrDnaCfd8w0OxJvwdAqmLFTMSnb/X/Y+tBcm0z0=;
+	b=kAmLVg6hriOwlCK5+HSXjX83LXJ520H81yQZZHqKCh+DKHBoS2aEB5JkoSo9kPq2CVEf
+	 k3NgGWCyGIouXLZOCc6l7AuRQf36ApYuzwmIvkgEEnbd8iyyisl/kwd6vFhK1h9xCOZNx
+	 jSUumfl+R316PzW3joplyGLKgTH2O74H2jU9bFbZhOrsFsrFfkTIqmNSDYmxWDi3Fzt4y
+	 ult8bO91ESVMOltDVXtGtGpD1f05gcyMZtfPRIdlciY+WE7F1B9X01fQr2usSnK5h5c/u
+	 7CCgyw2Pr+810AoBU1hOVmWZa4a/QBDgeCbADmEtMAw6wDJH5gxX5uLfH+7EGc2s/7w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78DB4606A321
-	for <linux-rt-devel@lists.linux.dev>; Sat, 28 Nov 2026 11:55:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78DB4606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PUNjSxrv
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso84916705e9.3
-        for <linux-rt-devel@lists.linux.dev>; Sat, 28 Nov 2026 03:55:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795866903; x=1796471703; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aYcr/Vbck1ztUmS15ZTJlw73vVEYDKhMroKfUy1hlew=;
-        b=PUNjSxrvtzGni9Ddlr01jyNvevg1BkLiGxQaBBgjEgsksqnKEDAYSXVIfocuFkl8aq
-         6czGsbFWI1DsOOl9AXVVMGdVHopYOC2nTnY0zX6GzGg00D05Qd2ceW9dZQl7fSbvNuij
-         KgqFmQ0xRUIAyDgUWBMY0f7iA+1G1rNSiKTpYGNna/ymqtvSEawrpiCjE1R7WM7bOliK
-         gbrDM1thodToEOpIn5f2k44N8aNKsUCWnGnuRtQTpP4WqAI3FUp7+csOEL48BzWwnHur
-         oXIFQCtZRoXAwUZ47UIIpVtKX7DD+5otRnCOkfB6XLTCX8an+0YqITX9J1Cf356AdwSG
-         mkDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795866903; x=1796471703;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aYcr/Vbck1ztUmS15ZTJlw73vVEYDKhMroKfUy1hlew=;
-        b=q9RxI3GBAPOzQIDcM4oTJWkZJRv4EM6iZFeOL3jCi1YYpmU5lzRRVxCOSRgmAGITDL
-         Y9LK51DKCOSRCAvULGK5E6Ctv/0nIOXXfqvHfIZ7DmvXbAYa85m6Bm+bN3XfHbQ2pBHA
-         uv2VBu+y6RdTnY8qd8LjiLPRgUIGmGNQB6Xej3eiUpVCNDjEqJ0g7uf/ArQQQsKXNBKd
-         3pLc5CyWbWRDvmJv7qwxNXoNrdRgn3ZBbib3/paiBlI1gFBBUa/rEmDFtwVck8fmvMFS
-         XNbx1Mc8U3M0YZkKpNSrnoQ8ztMryeCjnL+E9kAcgzTCeKgdBPAYzkiJLqvMXU2qqWP7
-         wPFQ==
-X-Forwarded-Encrypted: i=1; AL+hErEUiGgwwtjIaqEADRYMG4jGvPEATIfq2pz9OE7yDFRLDZise+XpExAOvjHGlRr1gPro+R0hkaVlrHEEZc7z/g==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+6dKT6zkOIq/0+9ehN+Q1AcIve1W9ssW6RSw3rrYUjFTIrPpVh
-	iDcle7/niemGR5mY6Oj0CwzpqP5IW3bFTbaJzm2rIqhLT5kRVLTiRgwO
-X-Gm-Gg: AZFdTZfqp4Cxxu5pURTXwUKfWmxANcpogL/cACAcoxyzPxjEO80ydolXJdoinvxR6XN
-	vChG8DvrbOjO21ho+Wvz24RGYX7fn0Vvxx7DW7d+1LiH/1FBSLWsPFTHah3Srbd+ymmtMBQZ6mc
-	RGqkvYjXmQp5Ds5jjQ/3bB4D8S33tq44sQ+yNGFSdg/nqa+mVi+6yRuZrfOF7vqsqPnfpdFItcb
-	zN3Zs+jCDlWFWVKaFE5yxP6CKMI9NBIjpFJCb5PkUtYa2+bI0YiLrsb5EMpa5IzBuO34LOpv8Un
-	xtKzd/qUVY0HDHD0ZdVmnOb43fHs2305nNa3E13Y5U3zLon6IbockDd3awO7q3akhQDVlE/BHjQ
-	ZA/wGizbgAamJMfGBd6gYfV52zocOsHWhrPfUhhONNSqwGJ+YZ0/+nKpiXc5ugYb2uArHQD3v4c
-	drMcDjrWEdfb7JPQsrlzvklLQ6MMs9CatG6wIJgFScuOzPRe4qB8G53Q46LVlXznxEeyL8tRhZZ
-	7UUN+PpbhNYQ3QA9jcP1Jf9xNKJicKpGKPJextyjiRAcIArLmnwY1dMneu9ZAWupXcafhJcSXSK
-	yPOQtIhbhtuJYF51UABDh6662GuMJTeQt2ZlTQ7HCydHDhXW5KqB0AvH8NxZ6F5NtUOJEHAn65e
-	z82dZhHH3qTEO/uD2PDloGwgCTILs2mGJtTr9gnUQkQVdMw55lzqs6/WA9AQbypJJ
-X-Received: by 2002:a05:600c:1da9:b0:4b1:2026:6b41 with SMTP id 5b1f17b1804b1-4bb88819294mr573223175e9.30.1795866902705;
-        Sat, 28 Nov 2026 03:55:02 -0800 (PST)
-Received: from unknown748F3CBA5068 (dynamic-095-117-034-170.95.117.pool.telefonica.de. [95.117.34.170])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a1e8bsm634936515e9.9.2026.11.28.03.55.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 03:55:02 -0800 (PST)
-Date: Sat, 28 Nov 2026 12:54:31 +0100
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Gabriele Monaco <gmonaco@redhat.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Andy Lutomirski <luto@kernel.org>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Wen Yang <wen.yang@linux.dev>, 
-	linux-trace-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v2 0/9] rv: Verify generic IRQ context transitions
-Message-ID: <awq_lh1x7P6NQrx8@gmail.com>
-References: <20261107171252.25090-1-kmehltretter@gmail.com>
- <9419fa94de8acc8f1ae445004b77d20d0be3e98e.camel@redhat.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 35A941F00893;
+	Sat, 28 Nov 2026 19:05:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795892703;
+	bh=N8IDsrDnaCfd8w0OxJvwdAqmLFTMSnb/X/Y+tBcm0z0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=n8hqeZWM4OXvCRldwQBGhhvJvofGQ9gpy8TD7eeTrmbzyNzFjXP2sOocQ1uIvAFFt
+	 6f6EKBeTeUiUD61f88vqXJ+oRrMNzEh2bXf6D8HvYQpGoWHrQuUEKjrNRGF2z1fPFJ
+	 uBmiBxf8szsx+KEpT9b6667rw4li8PyFUvPUgL2D5dIgh4GZK2sQORLGdbj2FmkNhD
+	 wmvY7cWrj5TlSdjxAmBIXpKXxfGxoLORUolIRL7lGIKUp4lwUNOrIeoD3eLtQhKxut
+	 zsUlHp0ke3hLay2wmztOELKLig4s6bxA1wIy7/Iz9bdLqicbL67MezQRUNJGWqfppk
+	 uVmoi/zZAXHfg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 85DA04E1EC;
+	Sat, 28 Nov 2026 19:04:59 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sat, 28 Nov 2026 19:04:59 +0000
+Subject: [PATCH] locking/lockdep: Use this_cpu_read() in
+ lockdep_assert_RT_in_threaded_ctx()
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -108,41 +83,83 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9419fa94de8acc8f1ae445004b77d20d0be3e98e.camel@redhat.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261128-lockdep-rt-threaded-v1-1-7976173c8c49@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTuJU8WgVzEsaPsrowbItBISw
+ t2tuvwW762UYIpEl2olw6xJx6FAdhWFvhvuYI3F5PbuJOIafo3hGTGxZc69oYuI7OvaH+TYnIO
+ ASjkZbrr8rtf27/T2D4T8XdG2fQBB0i8wdwAAAA==
+X-Change-ID: 20261128-lockdep-rt-threaded-b55b31489c1e
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Waiman Long <longman@redhat.com>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+ syzbot+7227d49ef464b1dff36d@syzkaller.appspotmail.com, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795892699; l=1978;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=M6Q70FwjS3gK8WKT+pEZqDFYuamqQecaM5Af55U1tAQ=;
+ b=Y/WatsaFLxjB6zXGU0NNMbw+lDx2F/9HF0A4exN0hoF+QHVf3rt8hBSnsYKxe8kSbWUNtyarJ
+ N3BOOie6Jn3ASHOxjIztadUFFfir+jzTD2I7gYrWsF2t3abRZDDUsS6
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Sat, Nov 21, 2026 at 03:23:08PM +0100, Gabriele Monaco wrote:
-> Maybe, you could somehow reuse the __schedule() tracepoints and understand you
-> came from interrupt context, but that would obviously not match the
-> interrupt/preemption counts, although they are (now) guarded by a BUG so you
-> don't really need them.
-> The loop should work fairly well anyway.
-> 
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Good point. With the BUG_ON() in preempt_schedule_irq(), every irqexit
-check is already enforced elsewhere.
+lockdep_hardirq_context() is raw_cpu_read(). In preemptible code the
+task can migrate between computing the per-CPU address and the load, and
+read another CPU's hardirq_context. complete_all() from process context
+then warns "Not in threaded context on PREEMPT_RT as expected".
 
-It seems dropping irqexit and its scheduler tracepoints is best.
+Commit baffd723e44d ("lockdep: Revert "lockdep: Use raw_cpu_*() for
+per-cpu variables"") fixed this for the other lockdep_assert_*()
+helpers but missed this one, which reads it via irqflags.h.
 
-For irqstate, I injected faults on arm64 and x86_64, with and without
-lockdep, and went through past IRQ context fixes:
+Use this_cpu_read() like the other helpers.
 
-- Its only unique catch was an injected traced entry paired with a raw
-  exit.
-- A leaked PREEMPT_RT serving-softirq bit was reported first by RCU or
-  lockdep, even with lockdep compiled out.
-- It would not have caught any of the past bugs I looked at. Most were
-  preempt_count disagreeing with lockdep, irqtime or nohz.
-- On a Raspberry Pi 500+, it added about 73 ns to each
-  irq_enter_rcu()/irq_exit_rcu() pair and had no measurable effect on
-  hackbench or locktorture. PROVE_LOCKING added only 12 ns to the pair
-  but made hackbench eight times slower.
+Fixes: fddf9055a60d ("lockdep: Use raw_cpu_*() for per-cpu variables")
+Reported-by: syzbot+7227d49ef464b1dff36d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=7227d49ef464b1dff36d
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+Tested on an Orange Pi 5 (RK3588S) with KASAN and PROVE_RAW_LOCK_NESTING:
+before, the WARN hit from a panthor drm_sched kworker (1 in 4 boots of
+the same run); after, 0 lockdep/KASAN reports in 5 boots.
 
-How do you see it? The results above only measure detection beyond the
-existing checks. Is irqstate worth a v3 for other reasons, such as
-running a model of the IRQ context rules on production kernels, or is
-there something you would like me to investigate first?
+This patch was developed with Claude (Anthropic), which wrote the code
+and the commit message. I reviewed every change.
+---
+ include/linux/lockdep.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Thanks,
-Karl
+diff --git a/include/linux/lockdep.h b/include/linux/lockdep.h
+index a6451ecbbe9a..d2a6840d03e8 100644
+--- a/include/linux/lockdep.h
++++ b/include/linux/lockdep.h
+@@ -644,7 +644,7 @@ extern void lockdep_assert_in_softirq_func(void);
+ 
+ # define lockdep_assert_RT_in_threaded_ctx() do {			\
+ 		WARN_ONCE(debug_locks && !current->lockdep_recursion &&	\
+-			  lockdep_hardirq_context() &&			\
++			  this_cpu_read(hardirq_context) &&		\
+ 			  !(current->hardirq_threaded || current->irq_config),	\
+ 			  "Not in threaded context on PREEMPT_RT as expected\n");	\
+ } while (0)
+
+---
+base-commit: 8e7c6217be7f8c016975f5b0954f6736b9ac42cf
+change-id: 20261128-lockdep-rt-threaded-b55b31489c1e
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
+
