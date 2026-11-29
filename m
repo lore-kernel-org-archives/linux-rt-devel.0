@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795983374;
-	b=HsAJ0vmMPz9NEqcivCeQca/1TZ5koA5LqibOHxzR5gl+SocxXS7RE9vAJDED74zhMVst
-	 o+zpjnBe2+m8ryVt04raioNB9Af+6MYGQpnGCZfSezPQs4d0U0qanSvgN/ZBX/qqdJ0X2
-	 UUnOcfsptTufpVIPf/QOSmrCjz7yLKa77wuCHO5+elOSiOPwkUKJz52bWuJUA5A8cbybW
-	 +naRy1wd3b4XbURYH3+kIS7OcXsIun9NVZxIOmKyypa9odbcfljGrobCiG7VwnFcrP7ey
-	 yAMAioe/sFMtcM6aYy/XjpP2Q0VSb9YI7Y1GnfjtvoKo4h/mXVb3/B86ayR3XOXVtug==
+	t=1795983744;
+	b=AOI4EdFPSFoQmb6UgX79cY1SLdBSSeAFlxsP0Sgh16TIuY/Nkk1ubHU5aVD/hIN9rO/j
+	 74KhkAOvT1TKF62T/j/PmgXBpCg8+x5JleLEPAFzjV2TgfR1D1Y0F3ZyX7UBjl15UWHKK
+	 yo5i3andOryirt5cNlMhRk3rlcvf4mJWFtac3Wd+tPvLt7+v4wJrzR9YtbT3CsPrhJWxH
+	 GDR+jlTzeMG+YdUAOBjoGmFQi/lr7gGxXS7XBQY36VljeRwfFgObz6T18a179YbaIKYNe
+	 lI+E1LAERy+wtuYGXNHBVeL1Mj9hCm6G+SQUuqUNFzgW6NlW0A+DRa7SV1tVTKUmC0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795983374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795983744;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=G0napk7pFZIfSHn+lg06sjPKV9bqEVW3tlOkWc61qjs=;
-	b=Le88+sDciBTXeW6xn/lO+23+cV38xmCgJKg7KpN9ci//tL/D5sp/Th+zmol4LrnvCt9X
-	 6XhvqStu3cxBQJgcWZCdfX8KbVjof2fzPbdFQpkLaSo4IFVYThg79VaT1AkJbXGjHSLel
-	 k75eKJCEvCzTeXktW3z+TI6TUpl/L/XO+yCncOU9hMzPx3UXwMiBRpMryeVfSsFzJnnw0
-	 kJ/i0+0Bv3FDnFeUmkwaTaVxL3yMUylGy433cCeUI3ECus4pCHPONYOJVWNUclO8tm+HY
-	 DebyUXiBt+IdsuZwOYvT7x76n7H6Ugm0xIN8OonWIkhBhBYCvKNTAStq6oAcaTQrC2A==
+	bh=Hsdfxd/0c1+6MLhJ4rlSqjJbMFtePqVxCWpgSrABWWM=;
+	b=I/QAE8M2wK9bLXyc+GnXqpWA0xK5pSoE7ZdVaWRzTB264wW7wGR9ufwbDIQgglTZ81RL
+	 esM0gMvALGrRPofnxCD7USuolSRwjO09GUMX1EpoJQei5J4gGoFX1gcqE6nDocmSnLgfe
+	 u2XJQRDKGT70+Uipwxq0e7GETfoETFqUUCEeK2eqDZLFQcwgCDphWBY7KslJ5k8duhaEX
+	 QwLQwUH3PtxBRVvy18UzfplWuaiKultXQFjM9QUVG37Fgds01egF2JYRik8poz4ZW2Dbk
+	 0bM8tAdISQ0wvTepxfDa7/We8Xxq6kJUe2tmex52+2OkjDclfC9kPImIGm47wNWpDQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h2ZBZ8wX;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vpJoCumy;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D88CD606A32D
-	for <linux-rt-devel@lists.linux.dev>; Sun, 29 Nov 2026 20:16:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D88CD606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F37F606A32A
+	for <linux-rt-devel@lists.linux.dev>; Sun, 29 Nov 2026 20:22:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F37F606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h2ZBZ8wX
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4ac95761c85so75249225e9.2
-        for <linux-rt-devel@lists.linux.dev>; Sun, 29 Nov 2026 12:16:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vpJoCumy
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-492f0a1b685so7042668f8f.0
+        for <linux-rt-devel@lists.linux.dev>; Sun, 29 Nov 2026 12:22:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795983372; x=1796588172; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1795983742; x=1796588542; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=G0napk7pFZIfSHn+lg06sjPKV9bqEVW3tlOkWc61qjs=;
-        b=h2ZBZ8wXYWr4mx/CV6RNIT5KkmVi/N9X5500aGP0dcTZ72DgldsoePWKQ0czZjewTw
-         H/LieSQHV1cBIMNHFqZZetjSVjBU8kYKL82quuqoKJ/al35cEaJU2JCqrUglgqc7NpDe
-         +1yaELzuafBJAyXmpGKYvF0t7qqmab/vJuYXPbGfl/0ETXDagQJM9HmeW3EDMuwHPzWx
-         lmyuFvcrS4jasEfil4NOUMXMltx5h9hDp+qQwTKQHIW7YL0BdbzY8pBYqDfEkotV3ALC
-         uzmWO+hOZnINRW8hZxe0I2YT9MxIym7IpkuMgckjx8Wb7QiZEvOutMI+CX/aUmqPDDkh
-         Daiw==
+        bh=Hsdfxd/0c1+6MLhJ4rlSqjJbMFtePqVxCWpgSrABWWM=;
+        b=vpJoCumy0RhvzuJ427T9o/fklObV7b6QOHzk7QQ+wrb9Aat/QmosjQ9SqtLhnih8T7
+         f59HMsJKrOLsVX9I++7srE04Vjz2sJ5jxvX1ufZHPFKcHDZG99U6+Ra8ZECeV5nnX/JQ
+         lleZKwfvVr2rgN2q7ScjhiLZasNXXSU8GkxXOShubuuv9tAXjDUQ1KApC/qAQwJShadd
+         v/Ntr3NG9CQKvZV7EHbqLIJugEXCVXqvOtZigNI5iGpYWg9sGeWz/CcbZOq/LV10BNib
+         dgso8hm++2nrOwMfh4jlG85HDTXjhmjPek9qTmzS7hu6PVdEF9HAD2PFnM9WN5dXN3/p
+         D61A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795983372; x=1796588172;
+        d=1e100.net; s=20260707; t=1795983742; x=1796588542;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=G0napk7pFZIfSHn+lg06sjPKV9bqEVW3tlOkWc61qjs=;
-        b=M+vTFb+WCqxBHSHDyOXZUpexWlv3poiqB5kuIKAfR26srZ7KT+9obtx5yhedM9mbTx
-         sk1vAzmRiwJVAh4hrMBIVN1bLX7peIGPHymzfD8nPoB+0354WFuXFjGSSM1g5BnsAFN/
-         Au3C6ieHSMnRX6fh8JfK4yiwIpuc9IU8MNdAMGOX+gIPNt6Iw1lOz760Cs3QNjfH9xy9
-         vZyOG5cnG0XCGnMI9aaLsnQqMY3yfdUXy1ycdGgZU1uEJQADDjSIiC+tQC5vnJVYb5sz
-         f0k5+3VVQJFJfFUc9Dyd1ERHVL8hPVSKKmb7iSdvcuDX+29fpIQQMmF/HkyjNPH7OAu0
-         4UhQ==
-X-Forwarded-Encrypted: i=1; AL+hErEPNGHEVklpooUCTcDnQ4yQPn+ypFo6fz0JPRa7rb8Jk6u4Fvh3NRar/yZODLlo6B3NKaBQrQp115H0P8TPyw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9SgrwIfQOuo/t/DJcosyaiZGIgwyROYz+60MulU6nkNN3CXNsB
-	ONcFi6bAVGqjbx6Lb4lwnu8vVDtaRYBPfseHfjQV/qY98ClMlgKxwemT
-X-Gm-Gg: AZFdTZePceQKwKIpLBSLS4RMDDZv+VfH/9i9+fbXl9oO3u88hqgFWgOC+zSozGcgwIu
-	EOCKgmpid3PV840Ok3wXPfVvZDT0lGV2MdspvBwF+rUzy8svlV8wLiZgDsigqcYRLw3uO0fmqnZ
-	3BYxam4xx5Wkz73OCoK3qItJLGRhcS+pnKjy/orTp8iWrIXk5csc5BhSPo1GgE4oCeHC2pGksDu
-	f1wMwFwDuAw2Ahc9NZfUx9z7CzxxodqbebVyQjQwO5UF28vfgbjBxfbjqX0oxvWuq99+U2kNGja
-	pm1fompHCqWb/1NHg+VjIHwfXJ0u/iiQYGiDW0Iscl/I8ic78DrljhL8dq4T1ulCri60Ae9S6dm
-	54EBYbHKExaaudZ6r1/26cPwINMHMGwRttmekwdw8vV0/kdUOvlEDmbld/ZjmDJHEZ2mOjw6Xwl
-	I50NN0FFWIVeEOtN5qPdSvEKZEbYmQnGJLehrQKQC+duLFVYGxHJtgUUG447NJQ5Lhwh2GZ99x2
-	JqTPNcnsvr+SAcpjDDP2mgmAzyxPXhaDATi8xB1RJjJJaGPUcelrTEX0czJtGGFTB7QA1urp1Bq
-	DAe2TshQrrMiRF5R/2COoZCg
-X-Received: by 2002:a05:600c:4e0b:b0:4bb:6f45:2a79 with SMTP id 5b1f17b1804b1-4bb88817920mr673569435e9.22.1795983372220;
-        Sun, 29 Nov 2026 12:16:12 -0800 (PST)
+        bh=Hsdfxd/0c1+6MLhJ4rlSqjJbMFtePqVxCWpgSrABWWM=;
+        b=2aGXc2zpSNxMG2hALA1YZpuOklu87SaE7Cgmb3sGqidQmUWbgxRDjU82lZcE4p5bWs
+         kb2c644rXwjpsLbUDz+ztQ+bjZwNvechV7/WtUf15hStm0PJwtpbLbhB+jw8LwPQvyQS
+         RxRaOqUeSD6Ssve4oT1jdiUE1u7Eq3HxyZZ1n3XGJN/hcPwtm7FYJ0iNKoMvTd7O1bY0
+         EOt7O/PDZ4ujjff8nOI3NBDYIMPkv+utNZEhVWppdgv24EoQJCsDoFMwvlafCmPDJPZl
+         lZVq+jduP7XpekKFLTJ9XeVGz4nS6oBQHmXOQByC/THE3eAGEbinT1JuiLZf0j/KgFaL
+         l/fA==
+X-Forwarded-Encrypted: i=1; AL+hErGVJmy+V9x1kumZspBfwSqpGjnfASBlNjwW94DDHymyac6+BC0riAJqfWYcZnSxuZjFxJtio85ufwOPY5yTDA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/qSCeiDgbFQPND8jsniPQip0ivkm+3w/Qy3Cy5QuoHuw95N06h
+	JiXFshmT4m70qChfkDvimBcvVjniRiEKdpm3c7uZ7YXI/xmYYjNxHlX3
+X-Gm-Gg: AZFdTZcS7cFq7u6it1W6qYoZoX6TPeuBYEV/Njf0zr20zI5frqLCEMl6UXUc0lov/an
+	q2lx3Xntv9gbZXDqomu6O3XT7Cb4NZjX6ra+7VZFNLamKL26bGJUk2PE4+mVgvEX8maP8hYKEdQ
+	UaFmelm6wSUQSRETIAOAP+MKKgqCstcIo16xZNBWko13bv5y3A6A3qoYPjzYTNsFTnPs4TExDh+
+	6MfummKv33w6SuhFl7H89C2dX00y2cJ4b4S4ViAIaxM8IJsNm+RtHbaXlzKwz6ordzJzZ3p/pmi
+	dg6TtMNGTif0JYDQvJU8bR4sGoSlU+3IX6uagBMvoV+0dvEfnnn6CG6DwqpTwoY4AXGe/hkASB0
+	ZCuh0fJp3q9hgggmKqpb9Hn/CNW8BjJx1aJ1Fa9PTljGaNx+aDHWOQ6JD6JubwGW5a2/qxg8ryp
+	zgZrS54AG8fszuVtjEA8J/M+t64y2kTsDaN/YiXMKV/hziZMYH6vY3NVTyGC/GvK+dMOev/iM2c
+	Qz3ItjNnckBO35c3jpZ+Loe8Gt1Ev7kmvk0/Cor7HR6RiZCafKoBbIhfqrPxWoGnwamabRHR+ZH
+	zbTuEmWwP4mht16GeOG3nt1t
+X-Received: by 2002:a05:6000:2c13:b0:4a5:b0ea:3f5c with SMTP id ffacd0b85a97d-4abaac57beamr61789745f8f.2.1795983741738;
+        Sun, 29 Nov 2026 12:22:21 -0800 (PST)
 Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1369686895e9.14.2026.11.29.12.16.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6ae2dd55sm58790707f8f.30.2026.11.29.12.22.17
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 12:16:11 -0800 (PST)
-Message-ID: <8b84555f-06c1-4af2-94d8-5fed898977ef@gmail.com>
-Date: Sun, 29 Nov 2026 21:16:08 +0100
+        Sun, 29 Nov 2026 12:22:21 -0800 (PST)
+Message-ID: <b3e07f61-017e-4aec-bf96-68129a401bdc@gmail.com>
+Date: Sun, 29 Nov 2026 21:22:17 +0100
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -93,7 +93,8 @@ List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 10/32] mm/khugepaged: don't wait for userfaultfd
+Subject: Re: [PATCH 11/32] mm/khugepaged: store new folio before adding it to
+ LRU
 To: "David Hildenbrand (Arm)" <david@kernel.org>,
  Hugh Dickins <hughd@google.com>, Baolin Wang
  <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
@@ -140,26 +141,53 @@ To: "David Hildenbrand (Arm)" <david@kernel.org>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+ Chris Mason <mason@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-10-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-11-f66094116801@kernel.org>
 Content-Language: en-US
 From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261129-fixes_core_3-v1-10-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-11-f66094116801@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
-> khugepaged and MADV_COLLAPSE can end up triggering userfaultfd faults if
-> MADV_DONTNEED + UFFDIO_WRITEPROTECT races with collapse. The fault flags
-> are FAULT_FLAG_ALLOW_RETRY alone, so handle_userfault() sleeps in
-> TASK_UNINTERRUPTIBLE.
+> From: Chris Mason <mason@kernel.org>
 > 
+> collapse_file() adds the new folio to the LRU before adding it to the
+> page cache. If SHM_LOCKed, the folio will be added to the unevictable
+> LRU. A concurrent SHM_UNLOCK walks the page cache to make all folios
+> evictable again, and can miss the new folio:
+> 
+>     collapse_file()                  SHM_UNLOCK
+>     ===============                  ==========
+>     folio_add_lru(new_folio)
+>       /* unevictable */
+>                                      shmem_unlock_mapping()
+>                                        /* misses new_folio */
+>     xas_store(&xas, new_folio)
+> 
+> Consequently, if SHM_UNLOCK races with a collapse in a SHM_LOCKed SysV
+> shared memory segment, the new folio can get stranded on the unevictable
+> LRU.
+> 
+> Let's improve it by adding the new folio to the LRU only after adding it
+> to the page cache.
+> 
+> There is a more fundamental race that must be sorted out to fix this
+> completely: check_move_unevictable_folios() skips folios that are not on
+> the LRU without taking the lruvec lock, while lru_add() checks evictability
+> before marking the folio as being on the LRU. That affects all folios that
+> are added to the LRU, and requires a more generic fix.
+> 
+> This has low urgency, as it only strands a folio on the unevictable LRU.
+> No need to CC stable.
+> 
+> Fixes: a2e17cc2efc7 ("mm/khugepaged: maintain page cache uptodate flag")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: simplify description and comment ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-maybe is worth mentioning that the hang also needs the range registered
-with MISSING, IMHO.
-
-other than that:
+LGTM:
 
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
