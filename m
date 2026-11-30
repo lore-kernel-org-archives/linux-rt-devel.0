@@ -1,115 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010101;
-	b=0uz2cirJBFMtZcw54L/+v/iyNQ1wK0La7uOw/qhQdbgNoHVo3+67hf9z9Y8O/H9/Acd3
-	 F/zsbdv0R8VUXREtSwISAk4LmYjzxFaf7KAb/E0HoM/LuS/iyPzIgjIpm/4fkThbpN3B1
-	 SWHip1fp8X8kbkD7zaTgzuHN5nvzduyxRjToFAJzHSV5KmuSktmKFWbapsemEnRUnNvtK
-	 zQXTk0PADollOuB8pvMBc5xSjNQYoqpVkLGpRrNP901uBwjXVo6ejGVpdbmOZKX1ENwMF
-	 iflXxX4++HuVBbEVQ4r7aMMRAAoHCba+Iwbzycqb1TC9zdIInPOA9Afo+0MRLrqTgwg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010101;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3r4n60gRSMROGWbfiKBkVJXBbG5pHuH0acZgExZVuLw=;
-	b=sHaGSM4e5s0EnkYZH2sK9oDA5CH2cCCkpawilNfq+F3OEU66iZtIytLS7sLrbzBrIjNK
-	 cD0mwSzoxvRVgGpkvGozHu2Rx2P7nqfDoG/LKUAJHOK55RPvilIh34aMA0ovBr8DTjScY
-	 U4xUnojUFqddnGBIKpGHZk0TDw/qceHAjwL4z+sciD1APS+/+c4wpKmvt8B2V2oIYMItu
-	 RpDrxIS10mOuSQeNNJlpEBbLcyFbdIILUFIvGjhxzmv+lP/udGh6RSfTmecrzhYIygJqW
-	 goUo58AJVY3Vze9dnOPla5N316X10JFl/5lgmgMtc5/b7XfdjQerCZJetKFnJX8+YNw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V5jcudx3;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796010123;
+	b=HDGgiSFKqO3OoYXILQ6064doJE7PmDS1YRJheQlfxAbixd9JEtbV7g+B+AI4vQofOvhN
+	 qv6vGmyVhKCrRN+W9ziD8oGTe8CeZzkSJAsOv6kppLD7TBb62qXQQFEiBcFlrF8qOvo4p
+	 kvte83Q9nA66772ZLi9aWbWrzW8i5EcjfdqlSa/be20/OnTsaUI66iY7ko6L4R5cJIkAN
+	 yLxxCB6FqeRUEqYRpOxBNyQpoUpYsDIWZG7cy37MrMCeGK9JTwp1xwwrvClE8HQ9N9XCX
+	 X6fdc5EVzANy/MtyRIV8plj6+eU2n55k+Sb1B2oMPt3hEE1zt2nVdLPh7kVy/gjGTfw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010123;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cW55AfI99IE9f3b/aDmiTJJ4QbqXlifSktZWwU2vaRo=;
+	b=SzJCY1UI8D/CoPxfiIzeITJ1GmEst/GY6lTJcV+s4RGkPbJSWmDpGirdhuzrBST4HMkR
+	 zF/0eTYsdFDV8QekH/WfwKyCfzSgPBTYrfViqzbWYLG84sv5Ew2uvTZbB7zCsQzvBUBql
+	 86zdGZvkfEee4JgoasY8fvwFkO2TJ3PAkcdTZb5KRnk8IFgV4JwnjcJrsKe9YWGMg4Boj
+	 RmGqbd1z+aiQDTWr6zsZm0yH07FRHzP88Z8l0gBuVdluw5WoljxdnMqXfO/g6DBJr53b5
+	 l3nTaQE7KjWP4lOk8BzqPK6nB30MENTh7J06sk53pvLTPVnMptsQVT/HNLF2VwUfOag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="rojTD/O7";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.45
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010045.outbound.protection.outlook.com [52.101.201.45])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9CD2606A32D;
-	Mon, 30 Nov 2026 03:41:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9CD2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53167606A32D
+	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 03:42:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53167606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V5jcudx3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796010101; x=1827546101;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=8N9Y3NhxxrOxL779w60sumHiDWhsERumRDgJzNUPZTM=;
-  b=V5jcudx3Cr9qoJOa6013fPcuhCbODoyiLFTWzwBgBSG3WKtm8Pjar7qi
-   GVBnP+jdCmoDVS7a6dmTFp+SW/lBw88WByNeWMRTRjtbZZ8STcUSuf3h0
-   rkCMCBFbny+GvUv8/5OVLguEodQAmXivkQw4DY6Ox48A6RNv3oQ8u6lt6
-   9Kb7eB0T8TAjr7uoP5AKkCeM74WJH6L3NQcS1UQsgO5NMX0Gi2tQI+BqQ
-   xOKK90DyHGkaq039lCeaxVtav3x8EX2jN0Ey3zqtapPM7n7yTDS6xInMo
-   hsOXACti2XnUYU9w6tlcQ2LXqirJFH/AjTAKqLteHVW00axz2Xk05c5zw
-   g==;
-X-CSE-ConnectionGUID: 0jA4lIf2TYyQZQIKZ9uv2A==
-X-CSE-MsgGUID: IX3Rxba9QZexntCN0NtEBw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4848500"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4848500"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 19:41:40 -0800
-X-CSE-ConnectionGUID: bxCFG0EoREWZoLU0zj56/Q==
-X-CSE-MsgGUID: T+Mba6TNQbCVKQ99jzVGKQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12951127"
-Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
-  by fmviesa005.fm.intel.com with ESMTP; 29 Nov 2026 19:41:31 -0800
-From: Kris Pan <kris.pan@intel.com>
-To: tglx@kernel.org,
-	maz@kernel.org
-Cc: mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	x86@kernel.org,
-	peterz@infradead.org,
-	frederic@kernel.org,
-	juri.lelli@redhat.com,
-	vincent.guittot@linaro.org,
-	longman@redhat.com,
-	tj@kernel.org,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	joro@8bytes.org,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	dwmw2@infradead.org,
-	baolu.lu@linux.intel.com,
-	vasant.hegde@amd.com,
-	suravee.suthikulpanit@amd.com,
-	iommu@lists.linux.dev,
-	haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	linux-hyperv@vger.kernel.org,
-	bhelgaas@google.com,
-	lpieralisi@kernel.org,
-	linux-pci@vger.kernel.org,
-	steve.wahl@hpe.com,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	radu@rendec.net,
-	linux-kernel@vger.kernel.org,
-	Kris Pan <kris.pan@intel.com>
-Subject: [RFC PATCH 10/10] net: Keep core-managed IRQ affinity automatic
-Date: Mon, 30 Nov 2026 11:37:08 +0800
-Message-ID: <20261130033709.2704805-11-kris.pan@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130033709.2704805-1-kris.pan@intel.com>
-References: <20261130033709.2704805-1-kris.pan@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=rojTD/O7
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=uNeySNzyju0i9ZFNFJSxc+bSuDmaSgB5w7GSg0GK51BLhixpR+5Im8fP01z8bORX0UpRAq84m3GKdd/tKZLXBK9YlEt2fR7Mh5HLpX+j/yMwb4czvLm0S47HMo5NVJAWiTMWWMjusQKDO2BMZ9KrijJ8/ZGiS2dg51KD79lSbZlvpcVDKIQM31tRtTbpM0UT4nge3m5nom/0KkC3gM0YLJ386CJHL/imJ/QUzTVS+whdMoeWB0H1hv9+eZd5oe4CNVc+ZfRkjv6wmQ78X9acsXYUs9ukyrGyCDiyR81R7Xj97LGvNL11bdMg6oeH6ClnKalI0kPtPWtNK0YEW0i64Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cW55AfI99IE9f3b/aDmiTJJ4QbqXlifSktZWwU2vaRo=;
+ b=ruO9LWdGvQNKMWmktlCyzZRy/XTC/PdCBmFh1Hb3mIuiDqLVKJJSRBdHkdQ2QkvC/HAUBB7O1hhPGfAd9NyIcHBMB3UK0DawtYLYnxI/A/cjk/Iwtwr80IegVMrScswTM5YisM5sV2T5fTWvPdy2ypSuGbWyC5UplwJz0od9H8rsr8RR0ZouWG2eGBS6bDzE5R7UOfHqLcZNvaJ5q0zWzffHUECsSLdfaqkDiXtrhQlb+o3LnEryaUlyP7c4bOjF2pXSQmpKe17TvaUraQrk/YKlCJfOIzAbJ2CtyeO6tur69B3Wjaa3+I2MFMSRtEQirJ1KPZpZOuzrzHdLAl1N6A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cW55AfI99IE9f3b/aDmiTJJ4QbqXlifSktZWwU2vaRo=;
+ b=rojTD/O74Zx0sMo222IFHaeVWsKqZECgLA5JFo7pVzszsogt89SF6czV0Mjwx0xfwp5DCd707rXddVyqM4H2SKsa/nUfNHZPVQM/dVoUYqtGzxpSmjx4xOeRkExidtQK6iVW8XwNGfGS8GTX0AocqHUXJ8smeE+VB6vs//rnL1KQ67H4/QULAeg+MTH2AZ50tImWue+hUiMgQv1kJX6nAe0fpBBZDJ0RRiJXydnViIRQm48EhjpSr4SoXTnssJJtb6vid2/gpfKOz/oQfmERfP0D3bQkoAT4TzWfiXtELZOTxvOAp/2Y89+GbhjRxqrYUzk3T11SL1tHRcXRoi0BZg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by CY8PR12MB7340.namprd12.prod.outlook.com (2603:10b6:930:50::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 03:41:55 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 03:41:55 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 29 Nov 2026 22:41:53 -0500
+Message-Id: <DN88G7VDHS58.126NH3KZN5OMN@nvidia.com>
+Subject: Re: [PATCH 01/32] mm/shmem: count only the swapped pages in the
+ requested range
+Cc: <linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>,
+ <linux-fsdevel@vger.kernel.org>, <linux-cxl@vger.kernel.org>,
+ <linux-rt-devel@lists.linux.dev>, "SJ Park" <sj@kernel.org>, "Chris Mason"
+ <mason@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, "Hugh Dickins"
+ <hughd@google.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Mike Rapoport" <rppt@kernel.org>,
+ "Peter Xu" <peterx@redhat.com>, "Michal Hocko" <mhocko@suse.com>, "Kiryl
+ Shutsemau" <kas@kernel.org>, "Manfred Spraul" <manfred@colorfullife.com>,
+ "Davidlohr Bueso" <dave@stgolabs.net>, "Cyrill Gorcunov"
+ <gorcunov@gmail.com>, "Liam R. Howlett" <liam@infradead.org>, "Nico Pache"
+ <nico.pache@linux.dev>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev Jain"
+ <dev.jain@arm.com>, "Barry Song" <baohua@kernel.org>, "Lance Yang"
+ <lance.yang@linux.dev>, "Usama Arif" <usama.arif@linux.dev>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Rik van Riel" <riel@surriel.com>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Harry Yoo" <harry@kernel.org>, "Jann Horn"
+ <jannh@google.com>, "Yang Shi" <shy828301@gmail.com>, "Zach O'Keefe"
+ <zokeefe@google.com>, "Song Liu" <song@kernel.org>, "David Stevens"
+ <stevensd@chromium.org>, "Kefeng Wang" <wangkefeng.wang@huawei.com>, "Alex
+ Williamson" <alex@shazbot.org>, "Suren Baghdasaryan" <surenb@google.com>,
+ "Dave Jiang" <dave.jiang@intel.com>, "Matthew Wilcox"
+ <willy@infradead.org>, "Miaohe Lin" <linmiaohe@huawei.com>, "David
+ Rientjes" <rientjes@google.com>, "Shakeel Butt" <shakeel.butt@linux.dev>,
+ "Jan Kara" <jack@suse.cz>, "Mel Gorman" <mgorman@suse.de>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "John Hubbard" <jhubbard@nvidia.com>, "Gerd
+ Hoffmann" <kraxel@redhat.com>, "Vivek Kasireddy"
+ <vivek.kasireddy@intel.com>, "Dave Airlie" <airlied@redhat.com>, "Matthew
+ Brost" <matthew.brost@intel.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>,
+ "Byungchul Park" <byungchul@sk.com>, "Gregory Price" <gourry@gourry.net>,
+ "Ying Huang" <ying.huang@linux.alibaba.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Hagen Paul Pfeifer" <hagen@jauu.net>, "James
+ Bottomley" <James.Bottomley@HansenPartnership.com>, "Felix Kuehling"
+ <Felix.Kuehling@amd.com>, "Alex Sierra" <alex.sierra@amd.com>, "Balbir
+ Singh" <balbirs@nvidia.com>, "Kairui Song" <kasong@tencent.com>, "Qi Zheng"
+ <qi.zheng@linux.dev>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
+ Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He"
+ <baoquan.he@linux.dev>, "Oscar Salvador" <osalvador@suse.de>, "Muchun Song"
+ <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Rakie Kim"
+ <rakie.kim@sk.com>, "Hao Li" <hao.li@linux.dev>, "Christoph Lameter"
+ <cl@gentwo.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Sebastian
+ Andrzej Siewior" <bigeasy@linutronix.de>, "Clark Williams"
+ <clrkwllms@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Alexei
+ Starovoitov" <ast@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
+ Zhou" <chengming.zhou@linux.dev>, "Shivank Garg" <shivankg@amd.com>
+From: "Zi Yan" <ziy@nvidia.com>
+X-Mailer: aerc 0.22.0
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-1-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-1-f66094116801@kernel.org>
+X-ClientProxiedBy: IA4P221CA0005.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:208:559::10) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -119,166 +139,125 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|CY8PR12MB7340:EE_
+X-MS-Office365-Filtering-Correlation-Id: e9d07e29-aa1a-4772-b110-08df4e93e12a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|921020|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	2X7Pc6Q2IW3ZmtiiKXpSXqY+JQgUbC4S6hYzmMCMa+VPK4JtAUfZMTTBEKt6R7W7IHaVdjF/S0wTTFlSYRQhQDfcl9YORn33rk1U0CmGP3njKfXKvc3vZ/3tXTzZ+MbKCJcKNoiTAqhSCHVN4ZPKcKPOTyS9EQQpW3cl5Iwmb2z6wUSZLQA50OzoaIfTCZ+vExdK+XuelA8+4YoY1UjUbf8S5C+ry1TL1W+fXIevJ6wt/mf50q6xT8v2gCX5MnUF1ATBX8EKXiXQNrGZ2tgp/PbALD/AQkbxgl5mijDXpxobv90t9AtVShCaGAfCG7+qnYrJtialpHJdGH8b8OMK08UVfL1lS2gxMg6M7rxb4RDsNxq5+K1Kr9D6dA9LbOBe1l986Wk4UYs+O7Zt6BVc1fGl3Kv2vHYIB1Txx46c5hNMmEB2k1ere3kuYMQXX9J36IQhSDoAGQz7d31b6yZBD49AnJWqQSlIiGt8hYkDRNGeCU6KoQMwvltrSWe8FaE1+Mi+WeRZCOzCdfufEBdhc2A6YMPNASW1YrgTitxESDUwZOH73jlPxJ0HpaXGV0KTB78uWGlKCFwd8NX8nniVqbiNE+aQnZfK46A9beoBMxH+OM1Gr86X9xMcgOPXMlMZT1H64TN8aIFAyfgH2Hq0E1iXBF5p3TOKI0GRRlhSLW9uZki5xnp8qUP8GT/e6YzSzvm5l/7uaTmZClaIeRmIuw==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(921020)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SVliYWNjeGtxVmJjV1NuVEVIYzNmNkhzbFVacDZodFZIczhYYzZwUXVxL0tp?=
+ =?utf-8?B?WURHT21aZm9vMmhGdzViMXgyR0c4aEpaSWdDNk5nT0RQeGtCbndDdFhqYzYv?=
+ =?utf-8?B?OUdoVnhqY2Q0emNiK25QdFI2YzJ4TGM0Mzh0SUpubC9OTkdlcENCRTF6TUxl?=
+ =?utf-8?B?dVRNZldKZ3k1T0VQT3VLWWQ0bFFlYkZBeGVuOGpoVWcrNHZncExuYm9ocmNY?=
+ =?utf-8?B?MjRKVDZVbFZtSEJPQUJjWXF6S1J0bXRuRUM3WS9pQzJFTmtoNndIeGVUTTlz?=
+ =?utf-8?B?SmhqRW5lQVVwbU5HWFpSeGJ4WGxGUDlWa001WjRQYnZjaVJyOHhUS2RaS29q?=
+ =?utf-8?B?S2pwZ0dENjliT0o0bGhzTGQzaUJEWHU3ZEZISWR5WEJvRjRNMUg4R2RhdTRk?=
+ =?utf-8?B?amxvZlR5d1k0S0Jva1JtSGE4dnlFZk55SmRIb3hvMGRLRmNxSi9BMFpXYlRB?=
+ =?utf-8?B?UjBscUJkdVNwQ3MrZ2lVQnFPaUJWMmt2SVFVNGFXNi90eHI5a01ETEwyM3p4?=
+ =?utf-8?B?dGw5ZzVScTdCS2lBNGs5TTRaQzRmS1pjQlJGRGVZa1ZHT25uOHFSQUFibERq?=
+ =?utf-8?B?MHZvMXM4SEI2K3Q3dGR6OXl2SUhZc2FmNXh6enViTGk5WU9LT0hLNitnSUdl?=
+ =?utf-8?B?SWJSNS9tT3FnRWJXeVA5QXQ3TVZONkUrTlNQZjNtbW1tMUdjeTU2ZUxVaG1n?=
+ =?utf-8?B?UEZtT1JQQVVJUmt1QkRRRWRqTExDM2piaDVEaVdNdmlGT011RjNSK1huZ2l1?=
+ =?utf-8?B?MUxURFdYd0J1eE9EaHR6STJVUitLTGZFZnZPT1RGYVRjb1VBOThKcHRGNXlN?=
+ =?utf-8?B?TEt4Z3VwNU9jZnhrcmV6UjlLczlCZjRzV0NIMFNOUEhxRzdKQTZMYTV2Q0hE?=
+ =?utf-8?B?SDlIQnZ6MzNuZExUd0c5OGc4THl4RzRaazRvL3A4YUdjenlFTGJjd1dFaGty?=
+ =?utf-8?B?ekwrT3F6NWtwa0czeDIxSVBCTk5kSXFZcUJzREhYbE1aa1pEUFlXdUlJTlpM?=
+ =?utf-8?B?UmN4Tm5BbE14VkMxMGxKOTZkaU0vbXA5TmtieXJOVUJzYzkrOURqMXh3aURo?=
+ =?utf-8?B?Y3N1L1E5ZlRYdlJmcDkvVmQrUFRSN0RYUlBuQllRNHhGbUpMWTVDV3dxQnd1?=
+ =?utf-8?B?TTBUT3FwUTBXTWwyN3RtdkQ2eWlKTDB2WHNGRG03SlJUT1p4TVo5czg2N0lh?=
+ =?utf-8?B?cmxMRmNzdElFL0IzMXAveEFDTGlMOHlCVzhQRUFGRTZ5bGcrd2Y1eldsK0dB?=
+ =?utf-8?B?YmI3WjlXV1lSRmFVYk1SdnBiZWRIa0M1TXA4WmxQeldrL0ROdEE1eFBDRFhB?=
+ =?utf-8?B?RFpDMVNXVUNFcFcySFhtY0t1dm51a2dtakE2TXhBTTBJSEQxTmRrcXdaSEJu?=
+ =?utf-8?B?RDV3Rjl2Z2hYcGhpc2hNTzJSaTRhVXpVemxaZkF6NXdVY2x0RFNDdTlkZnJW?=
+ =?utf-8?B?K1R2Qk0wSkdmbmZjQmx3eEVONkNXaFltZGZZbEozd1IyUVFIWEVCTFM3RGJY?=
+ =?utf-8?B?di9vZThJZ1VrNkp5cFhwUUUrbFpmQ3NSRzQ5ZXN6ZlNXSnRXZkM5bXhSQTlk?=
+ =?utf-8?B?RzF6SzB0Mzk3MEVuV05IZnBHRFZoNnNoOUxDRkJNWmFUdFFYSFEvUGhiY2pH?=
+ =?utf-8?B?bnFwZG9lMG54dlppS3lmZFU4Ni9LWUsvUnlLT2wxT01JWUpuMmM2MWZjNXVP?=
+ =?utf-8?B?dTVVQitCaStFOFVNdGFWR1B1Wk9kV21wRUNLU3VlR3UzQnNITlVtYWNTZHg0?=
+ =?utf-8?B?RWFNM1RSemJ5MlgxM01PanZja1BuM3c5cEhBaXpaL0VodjE3SGVQcXg4SVBP?=
+ =?utf-8?B?cDBFNWJvQUkzR1UrMytkK2VJcTc0K0M2em5IL2ZIdVJ3VUlOSkxZV1ZOMHZu?=
+ =?utf-8?B?V2dleWlqbVlQTE1xSStFeEhTeFNhNDh6dGF6ck94elpUaVF3N2JxcVBIdHAy?=
+ =?utf-8?B?eUVnTHBRNjhiK25Sb3hBVXZGNCt3dmxnWTVRVGRtY1FrVFh4aHF2R28wcFZO?=
+ =?utf-8?B?S1VDK2tKY0ZJYVlXUnYvbitsbm1KUk50TXA4c25Oc2JMVExHNEVQSkRQT04v?=
+ =?utf-8?B?QVlNNUVCQnZjZmpEcVozL3ZmZXhXUGdXbzdJQUdGRW12KzBjVVlTWWVjckxL?=
+ =?utf-8?B?RmVzM0Jlc3pYVE5aR2F6KzNoVGpIb2pCYVFjbFFSRWJQRmk4YitFNERib2RF?=
+ =?utf-8?B?alpiRHI2THh5ZElXVmpOeUJDYXpvZjFIMncwMmpPb3V1YUl6cTkxMnVpM3BJ?=
+ =?utf-8?B?OXBmRlozOTJGYk5hRDNQQmh3UmdydVU3K3h4cVpZYlYvMVRMUzJVZnYwUmNE?=
+ =?utf-8?Q?0rnaoQmEfQVm07FFEY?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e9d07e29-aa1a-4772-b110-08df4e93e12a
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 03:41:55.6452
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: LuYrk5pZZMIS23zt4XRHQiDDR9yaZiYUg7AA2L82Uan7Z3V5pjU7CStv9NwpgcEF
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7340
 
-napi_restore_config() re-applies the affinity which netdev stored for a
-NAPI instance.  After the genirq provenance change a bare
-irq_set_affinity() is an explicit pin, which would stop runtime IRQ
-isolation from moving a queue off a CPU handed to an isolated
-partition.
+On Sun Nov 29, 2026 at 5:06 AM EST, David Hildenbrand (Arm) wrote:
+> shmem_partial_swap_usage() counts whole swap entries even when only part
+> of an entry falls within the requested range. Further, when a walk
+> starts inside a large entry, xas_pause() can resume beyond its end and
+> skip subsequent entries.
+>
+> Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
+> smaps_rollup, especially for private writable mappings where the
+> function can be called once per empty PTE, but we can also undercount
+> it.
+>
+> Let's fix it by clamping each entry to the remaining range and advancing
+> "start" to avoid counting pages twice, and by using xas_set() to resume
+> at the first uncounted index after cond_resched_rcu().
+>
+> This has low urgency, as it only affects the "Swap" statistics in
+> /proc/<pid>/smaps and smaps_rollup. No need to CC stable.
+>
+> Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to sup=
+port large folio swap")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>  mm/shmem.c | 24 +++++++++++++++++++++---
+>  1 file changed, 21 insertions(+), 3 deletions(-)
+>
+<snip>
 
-Use irq_set_affinity_auto(), the non-exported helper which records the
-request as automatic placement.  It is core-only on purpose: drivers
-keep using irq_set_affinity_and_hint() or let netdev manage the
-affinity through netif_set_affinity_auto().
+>  		if (need_resched()) {
+> -			xas_pause(&xas);
+> +			/* Resume at the first index that is not counted yet. */
+> +			xas_set(&xas, start);
+>  			cond_resched_rcu();
+>  		}
+>  	}
 
-The affinity notifier reports the requested mask, which netdev stores
-as the affinity to restore.  ARFS steering must follow the mask which
-the core asks the chip to program instead: runtime isolation may filter
-the request or relocate it when its last online target is gone.  Feed
-irq_copy_programmed_affinity() into cpu_rmap_update() while runtime
-isolation is active and fall back to the notified mask otherwise.
-Without isolation the programmed target still tracks the request, so
-the upstream behaviour is kept.
+This part reminds me of Lorenzo's fix to filemap_cachestat()[1]. But
+there is no fix for racing with collapse/split like [2], doing
+xas_set(&xas, start) regardless need_resched(). It is about smaps, so
+maybe it is tolerable.
 
-The effective affinity is deliberately not used here: on chips with
-IRQD_SINGLE_TARGET it describes one CPU, and a reverse map which covers
-several CPUs would collapse to that single entry.  The helper reports
-the mask which the policy asked the chip to program: the right input
-for a multi-CPU map.
 
-Take the snapshot under desc->lock: the helper runs concurrently with
-the reapply path, which may queue a move and update the pending mask.
-While a move is pending the newest request lives there, and the
-descriptor affinity only follows when it completes.  The legacy
-irq_cpu_rmap_add() glue in lib/cpu_rmap.c consumes the same notifier
-for mlx5, sfc and others; it needs the same mask.  A driver which
-registers its own irq_affinity_notify callback replaces that glue and
-is not converted here; bnxt does so for its TPH and aRFS steering and
-would have to take the same snapshot itself.
+[1] https://lore.kernel.org/all/20261111-mason-migrate-et-al-fixes-v1-2-3d2=
+454362e8d@kernel.org/
+[2] https://lore.kernel.org/all/20261111-mason-migrate-et-al-fixes-v1-3-3d2=
+454362e8d@kernel.org/
 
-Initial queue placement is unaffected: default descriptor setup and
-the driver hint path (irq_set_affinity_and_hint()) already record
-automatic placement.  napi_restore_config() is the only place where
-net/core re-applies a stored automatic affinity with a bare
-irq_set_affinity() call, which is why only that call site changes.
+After the patch, the xarray walk code looks very similar to
+the filemap_cachestat() one. So
 
-Signed-off-by: Kris Pan <kris.pan@intel.com>
----
- lib/cpu_rmap.c | 32 +++++++++++++++++++++++++++++++-
- net/core/dev.c | 24 ++++++++++++++++++++++--
- 2 files changed, 53 insertions(+), 3 deletions(-)
+Reviewed-by: Zi Yan <ziy@nvidia.com>
 
-diff --git a/lib/cpu_rmap.c b/lib/cpu_rmap.c
-index c86ab6e55d178..f2e9a3ac135f4 100644
---- a/lib/cpu_rmap.c
-+++ b/lib/cpu_rmap.c
-@@ -6,6 +6,7 @@
- 
- #include <linux/cpu_rmap.h>
- #include <linux/interrupt.h>
-+#include <linux/irq.h>
- #include <linux/export.h>
- 
- /*
-@@ -264,11 +265,40 @@ irq_cpu_rmap_notify(struct irq_affinity_notify *notify, const cpumask_t *mask)
- {
- 	struct irq_glue *glue =
- 		container_of(notify, struct irq_glue, notify);
-+	const struct cpumask *prog;
-+	cpumask_var_t prog_mask;
-+	bool allocated;
- 	int rc;
- 
--	rc = cpu_rmap_update(glue->rmap, glue->index, mask);
-+	prog = mask;
-+	allocated = false;
-+	/*
-+	 * Runtime IRQ isolation may program a mask which differs from the
-+	 * requested one.  A reverse map describes the CPUs the chip is
-+	 * asked to use, so take the filtered mask while isolation is
-+	 * active; without it the upstream behaviour of using the notified
-+	 * mask is kept.  Check the static key before allocating the
-+	 * snapshot buffer, so a system which never isolates keeps the
-+	 * allocation out of the notifier path.
-+	 */
-+	if (irq_isolation_active()) {
-+		allocated = alloc_cpumask_var(&prog_mask, GFP_KERNEL);
-+		if (allocated &&
-+		    irq_copy_programmed_affinity(notify->irq, prog_mask))
-+			prog = prog_mask;
-+	}
-+
-+	/*
-+	 * The notifier reports the requested mask.  The reverse map has to
-+	 * use the mask which was programmed instead: runtime IRQ isolation
-+	 * may have filtered the request, or relocated it when the request
-+	 * lost its last online target.
-+	 */
-+	rc = cpu_rmap_update(glue->rmap, glue->index, prog);
- 	if (rc)
- 		pr_warn("irq_cpu_rmap_notify: update failed: %d\n", rc);
-+	if (allocated)
-+		free_cpumask_var(prog_mask);
- }
- 
- /**
-diff --git a/net/core/dev.c b/net/core/dev.c
-index cd0796a1dbfdf..50d41ad09add9 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -88,6 +88,7 @@
- #include <linux/sockios.h>
- #include <linux/errno.h>
- #include <linux/interrupt.h>
-+#include <linux/irq.h>
- #include <linux/if_ether.h>
- #include <linux/netdevice.h>
- #include <linux/etherdevice.h>
-@@ -7593,6 +7594,9 @@ netif_napi_irq_notify(struct irq_affinity_notify *notify,
- 		container_of(notify, struct napi_struct, notify);
- #ifdef CONFIG_RFS_ACCEL
- 	struct cpu_rmap *rmap = napi->dev->rx_cpu_rmap;
-+	const struct cpumask *prog;
-+	cpumask_var_t prog_mask;
-+	bool allocated;
- 	int err;
- #endif
- 
-@@ -7601,7 +7605,23 @@ netif_napi_irq_notify(struct irq_affinity_notify *notify,
- 
- #ifdef CONFIG_RFS_ACCEL
- 	if (napi->dev->rx_cpu_rmap_auto) {
--		err = cpu_rmap_update(rmap, napi->napi_rmap_idx, mask);
-+		/*
-+		 * The notifier reports the requested mask; the reverse map
-+		 * has to describe the CPUs the chip is asked to use, which
-+		 * runtime IRQ isolation may have filtered or relocated.
-+		 */
-+		prog = mask;
-+		allocated = false;
-+		/* See irq_cpu_rmap_notify(). */
-+		if (irq_isolation_active()) {
-+			allocated = alloc_cpumask_var(&prog_mask, GFP_KERNEL);
-+			if (allocated &&
-+			    irq_copy_programmed_affinity(napi->irq, prog_mask))
-+				prog = prog_mask;
-+		}
-+		err = cpu_rmap_update(rmap, napi->napi_rmap_idx, prog);
-+		if (allocated)
-+			free_cpumask_var(prog_mask);
- 		if (err)
- 			netdev_warn(napi->dev, "RMAP update failed (%d)\n",
- 				    err);
-@@ -7752,7 +7772,7 @@ static void napi_restore_config(struct napi_struct *n)
- 
- 	if (n->dev->irq_affinity_auto &&
- 	    test_bit(NAPI_STATE_HAS_NOTIFIER, &n->state))
--		irq_set_affinity(n->irq, &n->config->affinity_mask);
-+		irq_set_affinity_auto(n->irq, &n->config->affinity_mask);
- 
- 	/* a NAPI ID might be stored in the config, if so use it. if not, use
- 	 * napi_hash_add to generate one for us.
--- 
-2.43.0
+Later, we might want to come up with a common helper for them.
+
+--=20
+Best Regards,
+Yan, Zi
 
