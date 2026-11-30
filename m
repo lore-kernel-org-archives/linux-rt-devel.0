@@ -1,104 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045723;
-	b=O6fdU1hPcrl33o9KTNYLRC/d937TfZlAmmolnCgKljB5AchS8Hbjzr3xxXiYzyq2xwnz
-	 OnUDujlPkyJ3JELSwD4ZtT8JDdJtPVzKXHY2MC82u6DXO6u2M/A8asU06xiPKdY1Gfr2q
-	 E8jNS5/yntT7Bqptm2DX1oJw5/lOGTchZ7bLEquFxYx3+GO3X+aG2bPH/l1t412WH9/1p
-	 PxCB5tLhZkK0LkECs2YLIsbcvBnEnbFWGxfMM0FHofb84Evpn8Tl9QzvdgPZbFl0dg7me
-	 xWZ7YqKmtf8zVgaY2zA/Jin2RZuNsY6QIz/VTuOBrR3J4bS7c6+aCTK92pfzuAwv/7w==
+	t=1796047949;
+	b=pT25t/ruOBdnI24BMU6AnZqTYrzecl3YPBJaYo+xqnswMJhj9h1mvQ829iAUgXqks27h
+	 LFnw1369F9EXwzSAOnKSJx399J2L916R5m5jbV3dN9vXXwtupvnTDVl9uhv2DmVVGq/h3
+	 s3Lba3NH7dXiCAGrsZEcpVQMV9OI+jPKws1mXIgk7w03BZvZGiVVQ3grQagDU1fdlhAVs
+	 zIysZM2PwSJQjQ7x7SdHiI7IKc6SO1J2OMM4A46CMPg9QWMBICdIlvSDhU9CNd80MS1wa
+	 XGW9wRhc3G7OiswllTcQY+BET7dtIV2CWyfiUQcFy2vl1Upyj8j5y6FTw58Hqr/eFeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047949;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=tpaHlMzljkmeg7X7ijUoHjY7N8V+3p5Ib0i9u4lzA2Y=;
-	b=dVCplo6SCWsMV1qS3LuBBB1FpOILeBJ1QDl+1QLNd8f1IjFIcm7EkfD5Q62xu4x4m9CA
-	 uEr3lhsTBQuOcSpfghRRdvV4cs8P1LU6vD/+c78812x5R3OMiGNDeefsP4fi36C4EiPZJ
-	 Wud8xPfrP1bXJfPhZeCzVRQHWopF9HRfLkvKuaSTw3WP47LNvHBl3Kua1E+itwTH1GcFQ
-	 5eBUsoUkM5a/0XWFhbjUmKDBtzQJLZOxTJvANUPzR1Ph3FYRP3oWcXipf1fWmkUDyhsZr
-	 1l5lmT7ci2xeeCCG6eWIC/uC6kUv6siaah9OzMqAv0LH0jaI3niIiVksJtLqJypuvXg==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=A8kaaLF3LbRoc4EYNSmMHmu1512JRet03500xbuEAl4=;
+	b=s0U7qNEXXYAXzNoNgmvcKnpVupfoFLUz9RDClCQMFptYTaNvAMkiSXhMcI7VRxUHeDY3
+	 xjQHrKnk4z6GgUQTMOvVZbQVHhbHarRAJN/c7SOD39ERqtriPej9s/dRKcGlos2Qq3LkO
+	 axEx6tWm82Kdy+YXBWMVwADjxs6CMENtv9sz1JhtNHryPguzAWM7sUxOAii/14oHrmHrZ
+	 LlPf0VoK6wFi7CxLtm7dV2TbJlKShrwWhSdLUld8bRCGAe8B6qtbLZhskij+k8auX0wix
+	 D6ur/zlB4J4VxUrGo14oTSOHNTaXcQ6LSBAN+HpExG49jqphaX2LQtlZExs+C4aqFEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AnHk3VtA;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wFIHc4+T;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE82606A325
-	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 13:35:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BE82606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52289606A32C
+	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 14:12:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52289606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AnHk3VtA
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c4cb6834eaaso825421766b.2
-        for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 05:35:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wFIHc4+T
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-48dee593f18so10076855f8f.3
+        for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 06:12:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796045720; x=1796650520; darn=lists.linux.dev;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=tpaHlMzljkmeg7X7ijUoHjY7N8V+3p5Ib0i9u4lzA2Y=;
-        b=AnHk3VtA42HbH0NDSmHD5loG9G6qtyT8u+5nY68DO1xj+66/WcZzreTSS/MMXQUO55
-         LwNSv8x3x/1Ee2QC7mvvyR7xcDseJ0aO2oRxr0I3hYG3jVMp1U4QC2Tv1lNGb8UeEizo
-         Jgpql98Zz681LaiK8IxURwD8Cxj7VUyIrGYZNmYXyFi8GpKSxNH+YFfH7oiIw2W/AMa8
-         Q5JQYX2Wc959hD8Hl4+xEvbli3Arn3Bf62qn2jOJBcLql4TwHajDZWSvZoiccvOCGaUN
-         pWTk4Uqj0MK8mNAEKDSRz0a+22yYxSDJXXLoWLIM4GyxySMaeN5d6pXTRcAEqKMNq31j
-         zw/g==
+        d=gmail.com; s=20260707; t=1796047948; x=1796652748; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=A8kaaLF3LbRoc4EYNSmMHmu1512JRet03500xbuEAl4=;
+        b=wFIHc4+TjByK7TPpQwlbFlbpXpXrC1S8TRK0Y6Pz/eADY/D5MNkRee+WlCClJ++i3a
+         ZRw60ZBAOIIn3kr1QHi9zQLeuAa7tb0i7LojEvlh1FPuhnpd6uofQ/VqlyQokqxhxwbK
+         ya1UHk/58j43BeyfaiIpYGUUFf7B0dnDl0pa44VEJ+VyzVL6CjE+Ud4/OYT69MOe98j0
+         chMGf/4SoESr71DyYx9TPKw7zvVDwZ0bRSUBDbT3sXlkDVTsqEYi+Grq47B94VVgLfGE
+         cuvzDBAocLgoGYKq+Wv7h7SfCYUYUw99Mr2j3WDbzbtN4+rNsa0LzhtOig716S3gC/7i
+         rnrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796045720; x=1796650520;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1796047948; x=1796652748;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tpaHlMzljkmeg7X7ijUoHjY7N8V+3p5Ib0i9u4lzA2Y=;
-        b=zpAtnhhaYOy2S3TGhvF5kTlg3OIZFIioG29tYJ+XtSM4XSOrQ6e5WuHHEmy24mfuZd
-         UX7yfTZl7ZUFoGDvRgM87nswGkiQdD7EB/TpAizCRRCl+W8Wgsd4cbD6wKghoK2rW3AI
-         AMXaSHotHA69QpBScdAjucyfOiE0EqVes5wpkeuuQzofu4108kKzhMWnd16mdPaKoiBr
-         rW4oxccmBXFQizzAKVjkJjplplGnc2za900Uj7b0mmK07Zvv6oNc2XnSZcb4b6+bbTyk
-         geh0z7h09fggDuGdrpuXwJ7wSC7AC7Mjm+IrhXlFYgBS9KGOAlhrZtbWCU7g3q+Y9cdX
-         FGSg==
-X-Forwarded-Encrypted: i=1; AL+hErH4UMEwWZ9l7XPQUjEfsgSfh3QBNRPWYQ1LNFJVY7aeClhMBIFroWlNbkSwJhJsnG6xON7TI4z5+vQaH59NVg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+BDkaZTJVudF13jD9SkgTUNg6eQdUoEtF7/aNlM+844a6t/dTp
-	t7wX2MF0wgNuPtVS21cxCWOBqq6Vimy5ASI64X+ZV4pIqDZIoqA2Y2FMi59nwbyKD9U=
-X-Gm-Gg: AZFdTZcfVZL5pn630GijPqcxrbv1A0BKbjWheaf11KMCwm3Ut5Rt18Y31EWKWVIiJyM
-	ORwp2q8OYW0LOx8uu1/uzqD9bI737Ju/A2lHKXzkzVd6wK+JxHWRKb8em0VhHKM8d416R26OvQH
-	WsdSl+3aMHgQ4CzK8OOHUPM6lOa5eM1y1bGK4HvMPq8HZruhwgn82ehuG/+sSPZeEq5mSXSOmre
-	CZuEylE/5tCnDgffRdXys3rlbl42V/dZLuquUiYONPoJyXuMm3yEKAawP9W2Aux2MNirbhKAOxm
-	0axuxmg0FP23wIYf6pGcghmExpWEwPjmunexyK4NLK3lW9fHJCJzjraVP0EyBKQDbmhS9uCzxFE
-	G8AClMgRMGiMmRAlaJZJ5Xz6Bhd9IVfhPuXW9E2tGWRNtsUqjJ5cSGQjnjalj9fqJvClovQB8id
-	Pos3B7uGnM296iiq9yZNTVN2R4D87Ydy3PJ7R6/8zZROUri3ibSAfotLU7VQgyilnUsmRveV+hb
-	KzFb/IoZrfbBipveFss6w4g5u4+cLgpUT76xK9uxx0lF1m+A7yb9HCZAGbbbZTjlQokWfdaeqNU
-	CIn9S9pmkowX5K1vMQ20J7D8e9eLqcPzOA==
-X-Received: by 2002:a17:907:1c9c:b0:c49:df95:fd0 with SMTP id a640c23a62f3a-c519ac70721mr1663450266b.48.1796045720348;
-        Mon, 30 Nov 2026 05:35:20 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b00117dsm1153240966b.80.2026.11.30.05.35.18
+        bh=A8kaaLF3LbRoc4EYNSmMHmu1512JRet03500xbuEAl4=;
+        b=mB+2JwjCwM+w+UXtdLPrQniG2iimJaMgBFB7WmOvVVRTSxAzWdlx7h8XjMFGTGSUfh
+         40P7nMt+L5JeHBXLfPmTywQx5HAO2iEpNpovF28jJlM42mAlkIyuyATHOZdGJ8nywB0I
+         B32wZUehNlbxmQfHKUdi4HiJ9f8bygq5i3bfGnZGrdN5NJhCciaqBzcuBHJ8mw6He5fM
+         DTCyMKKsuAWla+XakM5M0neiXW2ja+88m8qwfg8gPQIN4exWrmez2oxpX9kFQV5ums1y
+         2O6/WVhU6pJfIiKUhhNHoHdIJCXpfQUxHrtU87IXnT6VL1+9itgR2OBJQTzA1LL0Gb+4
+         B3XQ==
+X-Forwarded-Encrypted: i=1; AL+hErEZbLNaX6JZmWHLxLSTOFX9w6vIVL2yyuK+EYMIpDJfiHq63FZduNpJEPb3ZKJ3+d7nQtt7EBAxrOTfrMt1wQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9qBs4NBNi4Sjj/KYmCoFZk/s2P9UdvLQkWN30GtGiej55wfZZz
+	qzsMcrK/2BSHYKNRrSCcvMbunmfjenORFcBb86rw2Wpz7qnJP5XFlp3x
+X-Gm-Gg: AZFdTZdJPTWM5nB0X7GY876y7QkFmUrClCBQBMh5ZPHvh0r4eh9xId1pY46bEXpcSkD
+	M0fd6/nAZcwkfupz7Ep+6L8aEpbZht8uUL05h1JrUEsZMGrzNtVRXh3BSzPSu1hzlUEeyhEs2A+
+	smWiM0hTh38Ke9/Ez4TBpcQCCL/rXkTRopsu4c9yBCGnKGz1iOayk3rGKicg5owYtvHGZ/jO4rY
+	0abusmXp5vv+oZ2g4eLTUnEq3NDn65TWgYCfTs6OptTWhgtyqAixUC792o4SYKt1qtnHKHV0Z3g
+	duzUW7CLDLhO7mma2l/iPrE2lKDYWWJJJMErOYJgWSUXaoU7e5s/bIjrrwsitY01XCWKVYlM2Zj
+	SqufC2D6/IG9hYlWqZ6y/hCRwFfaIQy/rKwXtKVTnuxhIhclZWfV1iaMzzG/mq8JrdyxH7DqVuG
+	RdG0OKE1tIljCubs372Grm1Pc12q/A/gb0fi1MD8qwnsszsPeNjtUtRfZaK/ykSZ+j65oVzRMRT
+	tVyPkidqNJxWyoel5qI7I2S2Zq1+02OLnFVyWN+RtVk922PGMN25aHHPHsZWm6Qc3Ggu2D6qIKH
+	lz8ALNnqMvgpsy+M7g+97sP0h/pbJJjj5Z0052A8QJh/HL+lHx6IyDzesR1fw53Qgw==
+X-Received: by 2002:a05:600c:34c9:b0:4a3:5d64:df91 with SMTP id 5b1f17b1804b1-4bb88810d28mr743644175e9.18.1796047947488;
+        Mon, 30 Nov 2026 06:12:27 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb39dd4e7sm259499355e9.0.2026.11.30.06.12.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:35:19 -0800 (PST)
-Message-ID: <feb397b6850f0b25c5fb1304f20bdbb0bb73cd5d.camel@linaro.org>
-Subject: Re: [PATCH v2 4/4] usb: typec: tcpm/tcpci_maxim: only complain
- about vbus when sourcing
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Badhri Jagan Sridharan	
- <badhri@google.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt
- <rostedt@goodmis.org>, Peter Griffin	 <peter.griffin@linaro.org>, Tudor
- Ambarus <tudor.ambarus@linaro.org>, Juan Yescas <jyescas@google.com>, Amit
- Sunil Dhamne <amitsd@google.com>, kernel-team@android.com, 
-	linux-usb@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Date: Mon, 30 Nov 2026 13:35:35 +0000
-In-Reply-To: <aw1uKNpHqBP62jeF@black.igk.intel.com>
-References: <20261125-max77759-wait-v2-0-9914b985c00b@linaro.org>
-	 <20261125-max77759-wait-v2-4-9914b985c00b@linaro.org>
-	 <aw1uKNpHqBP62jeF@black.igk.intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+        Mon, 30 Nov 2026 06:12:27 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:12:25 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
+ vincent.guittot@linaro.org, tglx@kernel.org, will@kernel.org,
+ boqun@kernel.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
+ tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org,
+ longman@redhat.com, ridong.chen@linux.dev, tj@kernel.org,
+ hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, parri.andrea@gmail.com,
+ m.szyprowski@samsung.com, kayracizmeci@gmail.com, weihengqiuu@gmail.com,
+ linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v12 20/43] sched/deadline: Do not truncate a bandwidth
+ to 32 bits in __dl_add/sub()
+Message-ID: <20261130141225.1e78e5f2@pumpkin>
+In-Reply-To: <3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
+	<3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -108,41 +111,74 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Heikki,
+On Fri, 27 Nov 2026 09:35:47 -0500
+Mathieu Desnoyers <mathieu.desnoyers@efficios.com> wrote:
 
-On Mon, 2026-11-30 at 13:38 +0100, Heikki Krogerus wrote:
-> On Wed, Nov 25, 2026 at 12:16:58PM +0000, Andr=C3=A9 Draszik wrote:
-> > get_vbus_regulator_handle() logs a spurious "Failed to get vbus
-> > regulator handle" error during probe and stores the ERR_PTR in
-> > chip->vbus_reg even when sourcing VBUS is not requested.
-> >=20
-> > During tcpci_register_port(), tcpm_init_vbus() calls set_vbus(false,
-> > false) before the PMIC charger providing the vbus regulator has probed
-> > (the charger's power supply waits for the TCPM power supply), or on
-> > sink-only boards without a vbus regulator. Sink-only operation does not
-> > need the vbus regulator, and max_tcpci_set_vbus() already ignores
-> > regulator lookup failures when source is false.
-> >=20
-> > Leave chip->vbus_reg untouched when regulator_get_exclusive() fails,
-> > return the error from get_vbus_regulator_handle() silently, and log an
-> > error in max_tcpci_set_vbus() only when sourcing is requested.
-> >=20
-> > Fixes: 0c8935642cb0 ("usb: typec: tcpm/tcpci_maxim: deprecate WAR for s=
-etting charger mode")
-> > Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
->=20
-> Not for stable?
+> __dl_add() and __dl_sub() spread a change of total_bw over the extra_bw
+> of the active CPUs of the root domain. Commit daec57983670
+> ("sched/deadline: Reclaim bandwidth not used by dl tasks") added this,
+> for the bandwidth of one task. That is at most 1 << 20, the bandwidth
+> of one CPU.
+> 
+> But cpuset_can_attach() reserves the sum of the bandwidths of all the
+> deadline tasks it moves, with dl_bw_alloc(). __dl_add() and __dl_sub()
+> cast the bandwidth to s32 before the division. Past S32_MAX, more than
+> 2048 CPUs of deadline bandwidth, the cast flips its sign. The extra_bw
+> of each CPU then moves the wrong way. GRUB lets reclaiming tasks run
+> more than the free bandwidth, or less. This was found by reading. It
+> needs a machine with more than 2048 CPUs, so no case tests it.
+> 
+> Fix this by dividing on 64 bits, with div_u64().
+> 
+> The Sashiko AI review of the first series found this.
+> 
+> Fixes: daec57983670 ("sched/deadline: Reclaim bandwidth not used by dl tasks")
+> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+> Cc: stable@vger.kernel.org
+> ---
+>  kernel/sched/deadline.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+> index 3f02d150e15d..7a6057326611 100644
+> --- a/kernel/sched/deadline.c
+> +++ b/kernel/sched/deadline.c
+> @@ -205,7 +205,7 @@ void __dl_sub(struct dl_bw *dl_b, u64 tsk_bw, int cpus)
+>  {
+>  	dl_b->total_bw -= tsk_bw;
+>  	if (cpus)
+> -		__dl_update(dl_b, (s32)tsk_bw / cpus);
+> +		__dl_update(dl_b, div_u64(tsk_bw, cpus));
 
-AFAIU, Fixes: commits get ported to stable if they apply cleanly, while
-cc:stable is asking maintainers to do more work to ensure it backports,
-i.e. deal with conflicts.
+It looks like the casts were added to avoid an expensive 64bit divide.
+So I'm not at all sure it is sensible to remove them.
+Changing to (u32) is enough to stop the sign being flipped and requires
+4096 CPU before there is any overflow.
 
-This here is just getting rid of a log message, for which I didn't think
-stable would strictly be required.
+The code seems to have loops across all the cpu - so I'm not sure how
+well it actually scales for large systems.
 
-What do you think, should I explicitly add it?
+I'm also not sure of the locking for the 'rq->dl_extra_bw += bw' in
+__dl_update().
 
+If this code runs every time a deadline process suspends it could
+get very expensive even without the divide.
 
-Cheers,
-Andre'
+David 
+
+>  }
+>  
+>  static inline
+> @@ -213,7 +213,7 @@ void __dl_add(struct dl_bw *dl_b, u64 tsk_bw, int cpus)
+>  {
+>  	dl_b->total_bw += tsk_bw;
+>  	if (cpus)
+> -		__dl_update(dl_b, -((s32)tsk_bw / cpus));
+> +		__dl_update(dl_b, -(s64)div_u64(tsk_bw, cpus));
+>  }
+>  
+>  static inline bool
+
