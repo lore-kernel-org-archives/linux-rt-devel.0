@@ -1,87 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056297;
-	b=06tbzcToGPJ5R0PyNC8LSKs3h4rPeh88p1971C5PnYBua8b3a4nyrXFlGWN6+zXyxUnQ
-	 qjr5LwV+PQIL4IDWGfMiGuHicEIBqbPybg48IFQEicPS8HkeFXxNLNuZnWb+1cWwdNkKk
-	 omN/3W3GA+ka9oYas05B5+q/sOGR33k52FSRoucdudZ3/8i5VRbeg/dwGHFwo/TrZZ/AD
-	 Xm1mjMROuqH30j7D3f93Zx92SAGZsEaAC3q11HB0SGa2MxMy9lCN+KqxE3He7pFrgaCr1
-	 Pf4A6DOgimE6fDgTnLyuw7ZBdJ80Q/zquNTdj1AFWMbEOiHBcXL6DZYFBgUkGww9rqQ==
+	t=1796057235;
+	b=Zb5DjWULHtRSjVgpsN7L1o/7wC2LPuBUZaATpCt5I4abMjTPEhjsPxp0KEOhzvh26rs1
+	 qtNt2b0u9Ym2cKxE/FbcC+4wa/4cFQiGq5xIO3Pi4I1KboPu6nqut8TH+oCCLN2o4uNJd
+	 gIUlmVOOYCmzwHO5/S/oasTgtW0DZrOkYriytzxkHYhkGfpVeJ202LBhgWfnorYo7F5Zm
+	 xDPjqsjQdWEcung06YCGRmVtF7S2Bf6BbAQCNXKclisDmA68nMS60b7OO9Y8OH8jFDgS1
+	 3qWROeNVuY8YX+CLbY9BDti0g/hqqqig59wbnEJaJYoe8/PCl8M03y0PBhimdNbjcqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056297;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=Cfk8klWA5+QW5NC7WzDGdeHoGKZUJ2VQIk2TWhbg8aU=;
-	b=gjndaZkJMZdCuIk2HnRtXo4gY13KNCbKtVT/AoCToOCKYr6X0po/oAqwA+6AkBWgcezz
-	 RyLdP6TJMWCLv+rNx/g7GwRh6i8gelSdZifgJ69ASQFLRWkof0fQrwtaA93i7x3dH7B3k
-	 6JSnp0YVHoFx0bmjMt9PupgocQ6YdLu0U3A9/O6mOhUSwjgGK6fPNIGzBKL37HrVQaIg7
-	 bElKIHI2J7cDAOYPuV12BIwT8aOLCV5VVm7W9W4w9z0qBDM8XEzu91MS3fbWfpHPHKOR5
-	 Yb28qMd07CFtOTSkZUx51iIT5Tqh5QgoEgw2kLtrwPye5fR9tfi7VMM0YnMOLI4J42w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057235;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=R9N9YnOZFX984/dyxCOxd80P6hbJbsbMPxRdBzLvUdk=;
+	b=wCLQF+IFef0jwWY7vk8Fc4bEg2lOQXsLUsdE8Vs/IeMmNt1MXczgSeqW3JofQMdzK9tC
+	 Gx34A7PU3riJr70f+ud6ZB/qCE8mzmeoCZ/wUt0QFTK0czfpFPPGqb79Pq7ZPm5ZV5Hdl
+	 VS9tdHKHSA+3nPizMLoiblAcTTWBXn0SHlEWAi3Jlf9hSP487b5lCnA60v8sBmHZkIOwX
+	 goCAjyF71wXCyOzViV+CHFVt9Bp6+msHx/DU+HfUvvtOJcbZQ6Rl7PQhBHOxHEHUOeio7
+	 gRT4mrN6SwV6dCF5Z+mn70iBofthgbJQyKQhWRlnUZ+eN/szmAMdIsQM9+YirqAcQHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=psm70w2P;
-	arc=none smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BMnwP8dJ;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2B73606A337
-	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 16:31:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2B73606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CFC606A32F
+	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 16:47:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82CFC606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=psm70w2P
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b88b74e54eso13011953a12.0
-        for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 08:31:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796056294; x=1796661094; darn=lists.linux.dev;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Cfk8klWA5+QW5NC7WzDGdeHoGKZUJ2VQIk2TWhbg8aU=;
-        b=psm70w2P3XybjiQzGqfxgLwFz0aamvduGvJJUvSddnvc+CbzgIEW0ANDaYL1Et8R9r
-         lsjtCNN2ssMOwbY7U3iB2yS6Lr/pz0iPZiNEuE8gmJOkVcn697ZjjGDvWTGKQagOSzTI
-         KtqpiwH4e4yB8nuhigp2ec+KX0kkC8Q0nI7+ffScU4aiJhja1TX6e2DdVjuIxBgIzzZA
-         WGBBMUG/IV6HlKgVgFqTeizCVFfLR4AjwjYACZYvOtYwhzQSTbLIefbxg4FZAWakDgok
-         FTUvVgUIcSI6KUAE1AcLsWIdhPZZUFhG5YFVLbaBa6Hj3YFMRe3ytVcRxBFoDRJjgzQ/
-         fsSQ==
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BMnwP8dJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796057233;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=R9N9YnOZFX984/dyxCOxd80P6hbJbsbMPxRdBzLvUdk=;
+	b=BMnwP8dJUd9xDcxJlouLagbQqBbhQ/q7Xs/FOOqH6tLEUf95E9sDngvwFwYhcPJkaMRcUw
+	p31Nb36tp9Hb06kO8/ccVyePIlVlQ//QxfX+ajaocCle2ubVeON1fyJIZn7kk7b0DvKY38
+	G2zQrCLDc/pVlrebohTqJvnKCZjqN0o=
+X-MC-Rep: binary re single
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-228-xXPQcGNdPzCS4QuzTi1Stg-1; Mon, 30 Nov 2026 16:47:10 +0000
+X-MC-Unique: xXPQcGNdPzCS4QuzTi1Stg-1
+X-Mimecast-MFC-AGG-ID: xXPQcGNdPzCS4QuzTi1Stg_1796057229
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a20e41008cso58378485e9.1
+        for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 08:47:09 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796056294; x=1796661094;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Cfk8klWA5+QW5NC7WzDGdeHoGKZUJ2VQIk2TWhbg8aU=;
-        b=LMxNVFrkPPRK8MQnRe8v2kn6XJeiMZi7zvQfOdPjJ+H4iygzz3hX4qxpcU/PZT7Vju
-         47qhEqmCcO4qmiNPJV+dpZDENJSGUCBFt6WmarBnNvnFwd8SYXkEEvwDgMyn1/TGbnOT
-         zkZGZrVZB3waJ2bM6jiZtCcPW3aNGV/DQpW3VMRIE9UvdSiJTGNHJM7M90O39K/AlzUs
-         pO8k5wWNn0rDUJl2yVNxy5af2WlMec/sttZDbRTVe2JVaqc5+csDQAqYKUIYmdMYOSze
-         DifWloJc8FYinFfmYOAsGLtVTW3V3nOSXUCoTZ26fnLC+fa2RukgOIdLUJuwsnvPU3yy
-         Gghw==
-X-Forwarded-Encrypted: i=1; AL+hErHGYdmJaO0SdLeeb5FOJyX0GnDlAYayfLvOIPAR0dln/yBc8bHtGJjJ6vnCpTBto5dytw6fL8qLsnRq0VUHDA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+3nPXfxEVfx3G2Jf4VjL758rDEkcmfBfqrIvrMvbldCSgCKY2U
-	BLZapl5qYfHSidiwrWIP9CpDueOaRfIFSSo5Gg/jgXuTdYJjASv47ZfttoGFBSUJl74=
-X-Gm-Gg: AZFdTZcmfqVJCNQs+QHMA7Fsdl65NH8H0n2dmeTutRnciR/o9DipwAj6bHsaEJTD763
-	hMAILNyFzqLsCO2XPBtJHjVFOYuNzuliuArfT9T/3aZi2AmF2u7M+SnMtdY/brGOHsoQdhhmYRs
-	sYJyvqvAsv//PPbQJom/4TP9v4cHC3SXf+26ncPYvxVhkNRhmSHwBK4qn5N+IffEr85RgFIDAT8
-	JahLQFgA0W/Y/KVkTwLvTv5fq7GkQCJ7pf69ReFyDaRIBqob5uiyVznWbhcc6SOYodYlOdJRIVc
-	h0DEmhV1ItoNIpRvusAhnIbPS+IrRva5132nwsJgOaQ2xgs8q+2C/7iWg2XEQWRzX0nn4tp/wTC
-	GuQWNd2lhb8jUwkeP+kdr57TMUUosCk5egYIjZjYF+J7N6klbQMZNM+RiayEd4nGYtlmcKv60FT
-	3KLukEC8Ea6zwDn2+dhD/4TFwiBked3WLJrdVUgfbz+GkaPF3jHAByPqIY/QaFUwxezU1QusNLo
-	RfqV5zRkTEJSadYvjnTp/Xhh3TcpKwz5t1bmi1/ZI+J0DfomI7XK1aHSGLNSzT9wHcAp2EQrreu
-	DHSDm/ZTDFFYgj3CppTs9KDOchaUVvmwxSkfyABg7rAYr4j6CHTf2tJXccPGaA9z7V5OJ0qLnNe
-	bfOpV3lIsNWWq5K54ZA==
-X-Received: by 2002:aa7:d842:0:b0:6b6:e808:9703 with SMTP id 4fb4d7f45d1cf-6ba37c774camr17617623a12.4.1796056293954;
-        Mon, 30 Nov 2026 08:31:33 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba36e355easm13875765a12.3.2026.11.30.08.31.33
+        d=1e100.net; s=20260707; t=1796057229; x=1796662029;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=R9N9YnOZFX984/dyxCOxd80P6hbJbsbMPxRdBzLvUdk=;
+        b=VzgfsTYRvlluFM/rUc9RNt1qU1k+mYyJwnT/N4zTxWb0Fb9ibOMB0ZuJfqIkWS00R5
+         AdeKG6hqgSeuhP6XatIiYvH54XRDV3NwTdvd/5R3gtXsr4N+tOeo8Ig93HK4CDBlKPxo
+         JgFZ9Xo9oTB7kE0b5j25LGDAdJw3Sk+El2mNYkOMNddbkQ+QJ+jfc39egn6IyYOLfHFX
+         WE2qTlBCzIzbEy5orcO4HnyFGw1/J8UQKJ2BnCxPPguo5PDShrayI7FqUEbsWmJV6puZ
+         dzx3yh2MhAIKbErGLgXe25vPxlhOB7KmaG7E9a/w2q+28TiI5QJHFNyTs6Di73dK5Nk4
+         D9ag==
+X-Forwarded-Encrypted: i=1; AL+hErEhYJyaR8zvL8meRMhqnJQ7/OO/S7oB0rlQIYgZNDpYBV9k4kR3TrmM4T/iQLm78/pYJZD8wHQi6rXjAyygnw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8MSeaz3g3p1MK3KhqTbB7t/L+1y6uzq9FNfgsaGrrRcNonhyvK
+	Hp1pi4u5nUAVcwcUBUAjOHfhtpAaogQBSbrByeNIWK/wPFd+1djltG5huNjEjoHcQF0trMr32Px
+	6ezwhNvWcBou8iwhwVKH/SOOfoLavqumor4X5h1DlT4+UjZ7xMrTaSyLw9+BSSAKMReNA
+X-Gm-Gg: AZFdTZeZCJl05/cpuNcuMpjMP4okgT8qFOOePYObIq8ghL9py0r612U0L22MCjont2Z
+	rYiUlq+wLvlA4waF98TMpec2F7zeyQTrIyCkiATGKrlXAJS69yGghztpnJO7bVG/3gFMps+iSnj
+	wHL5C2egTQ1VgKgHPmXLDHSEt6vgU9+BGlxYC0fi/m+71nFfiDzNTx8k7ctod2fjJLfTIDwvF9O
+	7sF07DLKGhtG56H4HStUUrEFT+BHdQ8EvrDyauuBDVAC+Q96tcaT42DfC8htO0lt9JbaS9LmQt/
+	w/NCOlzgvpWllrTCDd6BoAmZMHwG9Htn2vGC9N/6J/96agOOVzyi84yuT2LauiN/+FhoqrjIafD
+	f9c819rQ7olvEAjzmJrF3TpCxHxk1QzvrYNjQ+37x1KK5rSMyMY+3Ng+LXLxy45zB5rmh7dUR2p
+	ZkwcNg
+X-Received: by 2002:a05:600c:870b:b0:4bb:c3b3:13c3 with SMTP id 5b1f17b1804b1-4bbc3b31449mr84436635e9.32.1796057228860;
+        Mon, 30 Nov 2026 08:47:08 -0800 (PST)
+X-Received: by 2002:a05:600c:870b:b0:4bb:c3b3:13c3 with SMTP id 5b1f17b1804b1-4bbc3b31449mr84435985e9.32.1796057228439;
+        Mon, 30 Nov 2026 08:47:08 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.146.153])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8533579csm802328665e9.2.2026.11.30.08.47.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:31:33 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Mon, 30 Nov 2026 16:31:31 +0000
-Subject: [PATCH v2] pinctrl: samsung: keep bus clock enabled
+        Mon, 30 Nov 2026 08:47:07 -0800 (PST)
+Date: Mon, 30 Nov 2026 17:47:05 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, will@kernel.org, boqun@kernel.org,
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH v12 25/43] sched/deadline: Count the 0-lag time from the
+ next period
+Message-ID: <aw2oiW0VDlbUiq7N@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
+ <6d4923bb2cc2d45c2b06e81a9246a77bb9c60cab.1795771148.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -91,617 +116,54 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-samsung-pinctrl-busclk-v2-1-52e7897cd54e@linaro.org>
-X-B4-Tracking: v=1; b=H4sIAOKkDWsC/4WNQQ6CMBBFr0Jm7RhmUCCuvIdhUWsLE7ElLTQaw
- t2tXMDle8l/f4VogpgIl2KFYJJE8S4DHwrQg3K9QXlkBi65JuIKo3rFxfU4idNzGPG+RD0+sWE
- iy5pLe24hj6dgrLz38K3LPEicffjsP4l+9m8yERLWTcWaStXYU3sdxangjz700G3b9gXl5IlHv
- QAAAA==
-X-Change-ID: 20261123-samsung-pinctrl-busclk-7211f2c20f58
-To: Krzysztof Kozlowski <krzk@kernel.org>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Linus Walleij <linusw@kernel.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-X-Mailer: b4 0.14.3
+In-Reply-To: <6d4923bb2cc2d45c2b06e81a9246a77bb9c60cab.1795771148.git.mathieu.desnoyers@efficios.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: lu3vYR9XAoLeP1CtNR00BZ9SRWVJETgzPrbeHKaus-4_1796057229
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-With CONFIG_PROVE_RAW_LOCK_NESTING=y, lockdep reports:
+Hello,
 
-    [ BUG: Invalid wait context ]
-    irq/130-1-0025/196 is trying to lock:
-    (enable_lock){....}-{3:3}, at: clk_enable_lock+0x68/0x110
-    other info that might help us debug this:
-    context-{5:5}
-    locks held by irq/130-1-0025/196: 1, on CPU#0:
-     #0: (&irq_desc_lock_class){-.-.}-{2:2}, at: irq_finalize_oneshot
-    Call trace:
-     _raw_spin_lock_irqsave+0x60/0x98
-     clk_enable_lock+0x68/0x110
-     clk_disable+0x34/0x68
-     exynos_irq_unmask+0xd8/0x1c0
-     unmask_threaded_irq+0x58/0x80
-     irq_finalize_oneshot.part.0+0x98/0x108
-     irq_thread_fn+0x68/0xc0
-     irq_thread+0xd0/0x1e0
-     kthread+0x118/0x138
-     ret_from_fork+0x10/0x20
+On 27/11/26 09:35, Mathieu Desnoyers wrote:
 
-The driver enables the optional bus clock ("pclk") around each register
-access using clk_enable() and clk_disable(). Both acquire the clock
-framework's enable_lock, which is a spinlock_t. On PREEMPT_RT,
-spinlock_t turns into a sleeping lock and must not be acquired in hard
-interrupt context or while holding a raw_spinlock_t. Most register
-accesses happen in such contexts:
+...
 
-* The IRQ core invokes the irq_chip callbacks .irq_mask(),
-  .irq_unmask(), .irq_ack() and .irq_set_type() with the raw_spinlock_t
-  irq_desc::lock held.
-* exynos_irq_demux_eint16_31() is a chained interrupt handler and runs
-  in hard interrupt context.
-* The gpio_chip callbacks don't sleep, so GPIO consumers may call them
-  in hard interrupt context or with a raw_spinlock_t held.
+> Fix this by counting the 0-lag time from the next period, with
+> dl_next_period(). Update the formula in
+> Documentation/scheduler/sched-deadline.rst too.
 
-Lockdep reports this only when enable_lock is contended, because
-clk_enable_lock() tries spin_trylock_irqsave() first and lockdep
-doesn't check the wait context of trylocks.
+...
 
-Enable the bus clock once during probe instead, keep it enabled for as
-long as the driver is bound, and drop all per-access clk_enable() and
-clk_disable() calls. Also revert samsung_pinmux_setup() back to void
-and drop the now-unused pclk member of struct samsung_pinctrl_drv_data.
+> @@ -1756,7 +1764,7 @@ static inline void dl_check_constrained_dl(struct sched_dl_entity *dl_se)
+>  {
+>  	struct rq *rq = rq_of_dl_se(dl_se);
+>  
+> -	if (dl_time_before(dl_se->deadline, rq_clock(rq)) &&
+> +	if (dl_se->deadline && dl_time_before(dl_se->deadline, rq_clock(rq)) &&
+>  	    dl_time_before(rq_clock(rq), dl_next_period(dl_se))) {
+>  		if (unlikely(is_dl_boosted(dl_se) || !start_dl_timer(dl_se)))
+>  			return;
 
-This reverts only the per-access clk_enable()/clk_disable() portion of
-commit f9c744747973 ("pinctrl: samsung: support a bus clock"). The
-driver still has to acquire and enable the bus clock: without a
-consumer, the clock framework turns off unused gate clocks on kernels
-or DTs without automatic clock gating, and gs101's alive GPIO clocks
-don't set CLK_IGNORE_UNUSED.
+Nit: the patch also makes dl_check_constrained_dl() skip a task with no
+period yet (deadline of 0), which could otherwise be taken for one in
+its constrained gap right after boot. That isn't obvious from the code,
+so maybe a comment before the check, something like
 
-The in-tree DTs provide this clock for Google Tensor gs101 only. Since
-commit 298fac4f4b96 ("clk: samsung: Implement automatic clock gating
-mode for CMUs"), the gs101 clock driver registers this clock as an
-automatically gated clock, for which the enable and disable operations
-are no-ops, so keeping the clock enabled doesn't stop the hardware from
-gating it. Without automatic clock gating (in older kernels, and with
-old DTs whose CMU register range size is not 0x10000), the clock stays
-enabled for as long as the driver is bound.
+	/*
+	 * A deadline of 0 means the task has no period yet: this enqueue
+	 * starts one. Skip it, or the check below would see a deadline in
+	 * the past and, while rq_clock is still below dl_period (right
+	 * after boot), throttle the task until a next period computed
+	 * from that 0.
+	 */
 
-The DT binding requires this clock for Exynos8890 as well, but the tree
-contains neither a DT nor a clock driver for Exynos8890.
+and a sentence in the changelog?
 
-Fixes: f9c744747973 ("pinctrl: samsung: support a bus clock")
-Cc: stable@vger.kernel.org
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
----
-Changes in v2:
-- rebase onto pinctrl/samsung.git pinctrl-next (Krzysztof)
-- collect tags
-- Link to v1: https://lore.kernel.org/r/20261123-samsung-pinctrl-busclk-v1-1-6732c10a7f48@linaro.org
----
- drivers/pinctrl/samsung/pinctrl-exynos.c  |  80 ----------------------
- drivers/pinctrl/samsung/pinctrl-samsung.c | 106 +++---------------------------
- drivers/pinctrl/samsung/pinctrl-samsung.h |   2 -
- 3 files changed, 9 insertions(+), 179 deletions(-)
+Apart from that, this fix maybe should go at the top of the series so
+that it can be picked up more easily?
 
-diff --git a/drivers/pinctrl/samsung/pinctrl-exynos.c b/drivers/pinctrl/samsung/pinctrl-exynos.c
-index 81fe0b08a9af..6b8ee7c3905d 100644
---- a/drivers/pinctrl/samsung/pinctrl-exynos.c
-+++ b/drivers/pinctrl/samsung/pinctrl-exynos.c
-@@ -13,7 +13,6 @@
- // the Samsung pinctrl/gpiolib driver. It also includes the implementation of
- // external gpio and wakeup interrupt support.
- 
--#include <linux/clk.h>
- #include <linux/device.h>
- #include <linux/interrupt.h>
- #include <linux/irqdomain.h>
-@@ -69,12 +68,6 @@ static void exynos_irq_mask(struct irq_data *irqd)
- 	else
- 		reg_mask = our_chip->eint_mask + bank->eint_offset;
- 
--	if (clk_enable(bank->drvdata->pclk)) {
--		dev_err(bank->gpio_chip.parent,
--			"unable to enable clock for masking IRQ\n");
--		return;
--	}
--
- 	raw_spin_lock_irqsave(&bank->slock, flags);
- 
- 	mask = readl(bank->eint_base + reg_mask);
-@@ -82,8 +75,6 @@ static void exynos_irq_mask(struct irq_data *irqd)
- 	writel(mask, bank->eint_base + reg_mask);
- 
- 	raw_spin_unlock_irqrestore(&bank->slock, flags);
--
--	clk_disable(bank->drvdata->pclk);
- }
- 
- static void exynos_irq_ack(struct irq_data *irqd)
-@@ -98,15 +89,7 @@ static void exynos_irq_ack(struct irq_data *irqd)
- 	else
- 		reg_pend = our_chip->eint_pend + bank->eint_offset;
- 
--	if (clk_enable(bank->drvdata->pclk)) {
--		dev_err(bank->gpio_chip.parent,
--			"unable to enable clock to ack IRQ\n");
--		return;
--	}
--
- 	writel(1 << irqd->hwirq, bank->eint_base + reg_pend);
--
--	clk_disable(bank->drvdata->pclk);
- }
- 
- static void exynos_irq_unmask(struct irq_data *irqd)
-@@ -134,12 +117,6 @@ static void exynos_irq_unmask(struct irq_data *irqd)
- 	else
- 		reg_mask = our_chip->eint_mask + bank->eint_offset;
- 
--	if (clk_enable(bank->drvdata->pclk)) {
--		dev_err(bank->gpio_chip.parent,
--			"unable to enable clock for unmasking IRQ\n");
--		return;
--	}
--
- 	raw_spin_lock_irqsave(&bank->slock, flags);
- 
- 	mask = readl(bank->eint_base + reg_mask);
-@@ -147,8 +124,6 @@ static void exynos_irq_unmask(struct irq_data *irqd)
- 	writel(mask, bank->eint_base + reg_mask);
- 
- 	raw_spin_unlock_irqrestore(&bank->slock, flags);
--
--	clk_disable(bank->drvdata->pclk);
- }
- 
- static int exynos_irq_set_type(struct irq_data *irqd, unsigned int type)
-@@ -159,7 +134,6 @@ static int exynos_irq_set_type(struct irq_data *irqd, unsigned int type)
- 	unsigned int shift = EXYNOS_EINT_CON_LEN * irqd->hwirq;
- 	unsigned int con, trig_type;
- 	unsigned long reg_con;
--	int ret;
- 
- 	switch (type) {
- 	case IRQ_TYPE_EDGE_RISING:
-@@ -192,20 +166,11 @@ static int exynos_irq_set_type(struct irq_data *irqd, unsigned int type)
- 	else
- 		reg_con = our_chip->eint_con + bank->eint_offset;
- 
--	ret = clk_enable(bank->drvdata->pclk);
--	if (ret) {
--		dev_err(bank->gpio_chip.parent,
--			"unable to enable clock for configuring IRQ type\n");
--		return ret;
--	}
--
- 	con = readl(bank->eint_base + reg_con);
- 	con &= ~(EXYNOS_EINT_CON_MASK << shift);
- 	con |= trig_type << shift;
- 	writel(con, bank->eint_base + reg_con);
- 
--	clk_disable(bank->drvdata->pclk);
--
- 	return 0;
- }
- 
-@@ -242,14 +207,6 @@ static int exynos_irq_request_resources(struct irq_data *irqd)
- 	shift = irqd->hwirq * bank_type->fld_width[PINCFG_TYPE_FUNC];
- 	mask = (1 << bank_type->fld_width[PINCFG_TYPE_FUNC]) - 1;
- 
--	ret = clk_enable(bank->drvdata->pclk);
--	if (ret) {
--		dev_err(bank->gpio_chip.parent,
--			"unable to enable clock for configuring pin %s-%lu\n",
--			bank->name, irqd->hwirq);
--		return ret;
--	}
--
- 	raw_spin_lock_irqsave(&bank->slock, flags);
- 
- 	con = readl(bank->pctl_base + reg_con);
-@@ -259,8 +216,6 @@ static int exynos_irq_request_resources(struct irq_data *irqd)
- 
- 	raw_spin_unlock_irqrestore(&bank->slock, flags);
- 
--	clk_disable(bank->drvdata->pclk);
--
- 	return 0;
- }
- 
-@@ -275,13 +230,6 @@ static void exynos_irq_release_resources(struct irq_data *irqd)
- 	shift = irqd->hwirq * bank_type->fld_width[PINCFG_TYPE_FUNC];
- 	mask = (1 << bank_type->fld_width[PINCFG_TYPE_FUNC]) - 1;
- 
--	if (clk_enable(bank->drvdata->pclk)) {
--		dev_err(bank->gpio_chip.parent,
--			"unable to enable clock for deconfiguring pin %s-%lu\n",
--			bank->name, irqd->hwirq);
--		return;
--	}
--
- 	raw_spin_lock_irqsave(&bank->slock, flags);
- 
- 	con = readl(bank->pctl_base + reg_con);
-@@ -291,8 +239,6 @@ static void exynos_irq_release_resources(struct irq_data *irqd)
- 
- 	raw_spin_unlock_irqrestore(&bank->slock, flags);
- 
--	clk_disable(bank->drvdata->pclk);
--
- 	gpiochip_unlock_as_irq(&bank->gpio_chip, irqd->hwirq);
- }
- 
-@@ -342,19 +288,11 @@ static irqreturn_t exynos_eint_gpio_irq(int irq, void *data)
- 	unsigned int svc, group, pin;
- 	int ret;
- 
--	if (clk_enable(bank->drvdata->pclk)) {
--		dev_err(bank->gpio_chip.parent,
--			"unable to enable clock for handling IRQ\n");
--		return IRQ_NONE;
--	}
--
- 	if (bank->eint_con_offset)
- 		svc = readl(bank->eint_base + EXYNOSAUTO_SVC_OFFSET);
- 	else
- 		svc = readl(bank->eint_base + EXYNOS_SVC_OFFSET);
- 
--	clk_disable(bank->drvdata->pclk);
--
- 	group = EXYNOS_SVC_GROUP(svc);
- 	pin = svc & EXYNOS_SVC_NUM_MASK;
- 
-@@ -729,20 +667,6 @@ static void exynos_irq_demux_eint16_31(struct irq_desc *desc)
- 
- 	chained_irq_enter(chip, desc);
- 
--	/*
--	 * just enable the clock once here, to avoid an enable/disable dance for
--	 * each bank.
--	 */
--	if (eintd->nr_banks) {
--		struct samsung_pin_bank *b = eintd->banks[0];
--
--		if (clk_enable(b->drvdata->pclk)) {
--			dev_err(b->gpio_chip.parent,
--				"unable to enable clock for pending IRQs\n");
--			goto out;
--		}
--	}
--
- 	for (i = 0; i < eintd->nr_banks; ++i) {
- 		struct samsung_pin_bank *b = eintd->banks[i];
- 		pend = readl(b->eint_base + b->irq_chip->eint_pend
-@@ -752,10 +676,6 @@ static void exynos_irq_demux_eint16_31(struct irq_desc *desc)
- 		exynos_irq_demux_eint(pend & ~mask, b->irq_domain);
- 	}
- 
--	if (eintd->nr_banks)
--		clk_disable(eintd->banks[0]->drvdata->pclk);
--
--out:
- 	chained_irq_exit(chip, desc);
- }
- 
-diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.c b/drivers/pinctrl/samsung/pinctrl-samsung.c
-index 5bcc6ffbcfc2..0094b7350b98 100644
---- a/drivers/pinctrl/samsung/pinctrl-samsung.c
-+++ b/drivers/pinctrl/samsung/pinctrl-samsung.c
-@@ -370,8 +370,8 @@ static void pin_to_reg_bank(struct samsung_pinctrl_drv_data *drvdata,
- }
- 
- /* enable or disable a pinmux function */
--static int samsung_pinmux_setup(struct pinctrl_dev *pctldev, unsigned selector,
--				unsigned group)
-+static void samsung_pinmux_setup(struct pinctrl_dev *pctldev,
-+				 unsigned int selector, unsigned int group)
- {
- 	struct samsung_pinctrl_drv_data *drvdata;
- 	const struct samsung_pin_bank_type *type;
-@@ -381,7 +381,6 @@ static int samsung_pinmux_setup(struct pinctrl_dev *pctldev, unsigned selector,
- 	unsigned long flags;
- 	const struct samsung_pmx_func *func;
- 	const struct samsung_pin_group *grp;
--	int ret;
- 
- 	drvdata = pinctrl_dev_get_drvdata(pctldev);
- 	func = &drvdata->pmx_functions[selector];
-@@ -397,12 +396,6 @@ static int samsung_pinmux_setup(struct pinctrl_dev *pctldev, unsigned selector,
- 		reg += 4;
- 	}
- 
--	ret = clk_enable(drvdata->pclk);
--	if (ret) {
--		dev_err(pctldev->dev, "failed to enable clock for setup\n");
--		return ret;
--	}
--
- 	raw_spin_lock_irqsave(&bank->slock, flags);
- 
- 	data = readl(reg + type->reg_offset[PINCFG_TYPE_FUNC]);
-@@ -411,10 +404,6 @@ static int samsung_pinmux_setup(struct pinctrl_dev *pctldev, unsigned selector,
- 	writel(data, reg + type->reg_offset[PINCFG_TYPE_FUNC]);
- 
- 	raw_spin_unlock_irqrestore(&bank->slock, flags);
--
--	clk_disable(drvdata->pclk);
--
--	return 0;
- }
- 
- /* enable a specified pinmux by writing to registers */
-@@ -422,7 +411,8 @@ static int samsung_pinmux_set_mux(struct pinctrl_dev *pctldev,
- 				  unsigned selector,
- 				  unsigned group)
- {
--	return samsung_pinmux_setup(pctldev, selector, group);
-+	samsung_pinmux_setup(pctldev, selector, group);
-+	return 0;
- }
- 
- /* list of pinmux callbacks for the pinmux vertical in pinctrl core */
-@@ -445,7 +435,6 @@ static int samsung_pinconf_rw(struct pinctrl_dev *pctldev, unsigned int pin,
- 	u32 data, width, pin_offset, mask, shift;
- 	u32 cfg_value, cfg_reg;
- 	unsigned long flags;
--	int ret;
- 
- 	drvdata = pinctrl_dev_get_drvdata(pctldev);
- 	pin_to_reg_bank(drvdata, pin, &reg_base, &pin_offset, &bank);
-@@ -457,12 +446,6 @@ static int samsung_pinconf_rw(struct pinctrl_dev *pctldev, unsigned int pin,
- 	width = type->fld_width[cfg_type];
- 	cfg_reg = type->reg_offset[cfg_type];
- 
--	ret = clk_enable(drvdata->pclk);
--	if (ret) {
--		dev_err(drvdata->dev, "failed to enable clock\n");
--		return ret;
--	}
--
- 	raw_spin_lock_irqsave(&bank->slock, flags);
- 
- 	mask = (1 << width) - 1;
-@@ -482,8 +465,6 @@ static int samsung_pinconf_rw(struct pinctrl_dev *pctldev, unsigned int pin,
- 
- 	raw_spin_unlock_irqrestore(&bank->slock, flags);
- 
--	clk_disable(drvdata->pclk);
--
- 	return 0;
- }
- 
-@@ -574,22 +555,12 @@ static int samsung_gpio_set(struct gpio_chip *gc, unsigned int offset,
- 			    int value)
- {
- 	struct samsung_pin_bank *bank = gpiochip_get_data(gc);
--	struct samsung_pinctrl_drv_data *drvdata = bank->drvdata;
- 	unsigned long flags;
--	int ret;
--
--	ret = clk_enable(drvdata->pclk);
--	if (ret) {
--		dev_err(drvdata->dev, "failed to enable clock\n");
--		return ret;
--	}
- 
- 	raw_spin_lock_irqsave(&bank->slock, flags);
- 	samsung_gpio_set_value(gc, offset, value);
- 	raw_spin_unlock_irqrestore(&bank->slock, flags);
- 
--	clk_disable(drvdata->pclk);
--
- 	return 0;
- }
- 
-@@ -600,23 +571,13 @@ static int samsung_gpio_get(struct gpio_chip *gc, unsigned offset)
- 	u32 data;
- 	struct samsung_pin_bank *bank = gpiochip_get_data(gc);
- 	const struct samsung_pin_bank_type *type = bank->type;
--	struct samsung_pinctrl_drv_data *drvdata = bank->drvdata;
--	int ret;
- 
- 	reg = bank->pctl_base + bank->pctl_offset;
- 
--	ret = clk_enable(drvdata->pclk);
--	if (ret) {
--		dev_err(drvdata->dev, "failed to enable clock\n");
--		return ret;
--	}
--
- 	data = readl(reg + type->reg_offset[PINCFG_TYPE_DAT]);
- 	data >>= offset;
- 	data &= 1;
- 
--	clk_disable(drvdata->pclk);
--
- 	return data;
- }
- 
-@@ -661,22 +622,13 @@ static int samsung_gpio_set_direction(struct gpio_chip *gc,
- static int samsung_gpio_direction_input(struct gpio_chip *gc, unsigned offset)
- {
- 	struct samsung_pin_bank *bank = gpiochip_get_data(gc);
--	struct samsung_pinctrl_drv_data *drvdata = bank->drvdata;
- 	unsigned long flags;
- 	int ret;
- 
--	ret = clk_enable(drvdata->pclk);
--	if (ret) {
--		dev_err(drvdata->dev, "failed to enable clock\n");
--		return ret;
--	}
--
- 	raw_spin_lock_irqsave(&bank->slock, flags);
- 	ret = samsung_gpio_set_direction(gc, offset, true);
- 	raw_spin_unlock_irqrestore(&bank->slock, flags);
- 
--	clk_disable(drvdata->pclk);
--
- 	return ret;
- }
- 
-@@ -685,23 +637,14 @@ static int samsung_gpio_direction_output(struct gpio_chip *gc, unsigned offset,
- 							int value)
- {
- 	struct samsung_pin_bank *bank = gpiochip_get_data(gc);
--	struct samsung_pinctrl_drv_data *drvdata = bank->drvdata;
- 	unsigned long flags;
- 	int ret;
- 
--	ret = clk_enable(drvdata->pclk);
--	if (ret) {
--		dev_err(drvdata->dev, "failed to enable clock\n");
--		return ret;
--	}
--
- 	raw_spin_lock_irqsave(&bank->slock, flags);
- 	samsung_gpio_set_value(gc, offset, value);
- 	ret = samsung_gpio_set_direction(gc, offset, false);
- 	raw_spin_unlock_irqrestore(&bank->slock, flags);
- 
--	clk_disable(drvdata->pclk);
--
- 	return ret;
- }
- 
-@@ -1032,7 +975,6 @@ static int samsung_gpio_set_config(struct gpio_chip *gc, unsigned int offset,
- 	struct samsung_pin_bank *bank = gpiochip_get_data(gc);
- 	struct samsung_pinctrl_drv_data *drvdata = bank->drvdata;
- 	unsigned int value;
--	int ret = 0;
- 	unsigned long flags;
- 
- 	switch (pinconf_to_config_param(config)) {
-@@ -1049,19 +991,11 @@ static int samsung_gpio_set_config(struct gpio_chip *gc, unsigned int offset,
- 		return -ENOTSUPP;
- 	}
- 
--	ret = clk_enable(drvdata->pclk);
--	if (ret) {
--		dev_err(drvdata->dev, "failed to enable clock\n");
--		return ret;
--	}
--
- 	raw_spin_lock_irqsave(&bank->slock, flags);
- 	samsung_gpio_set_pud(gc, offset, value);
- 	raw_spin_unlock_irqrestore(&bank->slock, flags);
- 
--	clk_disable(drvdata->pclk);
--
--	return ret;
-+	return 0;
- }
- 
- static const struct gpio_chip samsung_gpiolib_chip = {
-@@ -1262,6 +1196,7 @@ static int samsung_pinctrl_probe(struct platform_device *pdev)
- 	struct samsung_pinctrl_drv_data *drvdata;
- 	const struct samsung_pin_ctrl *ctrl;
- 	struct device *dev = &pdev->dev;
-+	struct clk *pclk;
- 	int ret;
- 
- 	drvdata = devm_kzalloc(dev, sizeof(*drvdata), GFP_KERNEL);
-@@ -1290,9 +1225,9 @@ static int samsung_pinctrl_probe(struct platform_device *pdev)
- 		}
- 	}
- 
--	drvdata->pclk = devm_clk_get_optional_prepared(dev, "pclk");
--	if (IS_ERR(drvdata->pclk)) {
--		ret = PTR_ERR(drvdata->pclk);
-+	pclk = devm_clk_get_optional_enabled(dev, "pclk");
-+	if (IS_ERR(pclk)) {
-+		ret = PTR_ERR(pclk);
- 		goto err_put_banks;
- 	}
- 
-@@ -1340,13 +1275,6 @@ static int __maybe_unused samsung_pinctrl_suspend(struct device *dev)
- 	struct samsung_pin_bank *bank;
- 	int i;
- 
--	i = clk_enable(drvdata->pclk);
--	if (i) {
--		dev_err(drvdata->dev,
--			"failed to enable clock for saving state\n");
--		return i;
--	}
--
- 	for (i = 0; i < drvdata->nr_banks; i++) {
- 		bank = &drvdata->pin_banks[i];
- 		const void __iomem *reg = bank->pctl_base + bank->pctl_offset;
-@@ -1382,8 +1310,6 @@ static int __maybe_unused samsung_pinctrl_suspend(struct device *dev)
- 			drvdata->suspend(bank);
- 	}
- 
--	clk_disable(drvdata->pclk);
--
- 	if (drvdata->retention_ctrl && drvdata->retention_ctrl->enable)
- 		drvdata->retention_ctrl->enable(drvdata);
- 
-@@ -1402,20 +1328,8 @@ static int __maybe_unused samsung_pinctrl_resume(struct device *dev)
- {
- 	struct samsung_pinctrl_drv_data *drvdata = dev_get_drvdata(dev);
- 	struct samsung_pin_bank *bank;
--	int ret;
- 	int i;
- 
--	/*
--	 * enable clock before the callback, as we don't want to have to deal
--	 * with callback cleanup on clock failures.
--	 */
--	ret = clk_enable(drvdata->pclk);
--	if (ret) {
--		dev_err(drvdata->dev,
--			"failed to enable clock for restoring state\n");
--		return ret;
--	}
--
- 	for (i = 0; i < drvdata->nr_banks; i++) {
- 		bank = &drvdata->pin_banks[i];
- 		if (drvdata->resume)
-@@ -1453,8 +1367,6 @@ static int __maybe_unused samsung_pinctrl_resume(struct device *dev)
- 				writel(bank->pm_save[type], reg + offs[type]);
- 	}
- 
--	clk_disable(drvdata->pclk);
--
- 	if (drvdata->retention_ctrl && drvdata->retention_ctrl->disable)
- 		drvdata->retention_ctrl->disable(drvdata);
- 
-diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.h b/drivers/pinctrl/samsung/pinctrl-samsung.h
-index 7c60375d5924..5390c6d1d7a5 100644
---- a/drivers/pinctrl/samsung/pinctrl-samsung.h
-+++ b/drivers/pinctrl/samsung/pinctrl-samsung.h
-@@ -302,7 +302,6 @@ struct samsung_pin_ctrl {
-  *             through samsung_pinctrl_drv_data, not samsung_pin_bank).
-  * @dev: device instance representing the controller.
-  * @irq: interrpt number used by the controller to notify gpio interrupts.
-- * @pclk: optional bus clock if required for accessing registers
-  * @ctrl: pin controller instance managed by the driver.
-  * @pctl: pin controller descriptor registered with the pinctrl subsystem.
-  * @pctl_dev: cookie representing pinctrl device instance.
-@@ -322,7 +321,6 @@ struct samsung_pinctrl_drv_data {
- 	void __iomem			*virt_base;
- 	struct device			*dev;
- 	int				irq;
--	struct clk			*pclk;
- 
- 	struct pinctrl_desc		pctl;
- 	struct pinctrl_dev		*pctl_dev;
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 
----
-base-commit: a47853cef90c0553457e690df693a6cc806a3849
-change-id: 20261123-samsung-pinctrl-busclk-7211f2c20f58
-
-Best regards,
--- 
-André Draszik <andre.draszik@linaro.org>
-
+Thanks,
+Juri
