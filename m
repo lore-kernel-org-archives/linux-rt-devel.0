@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796078364;
-	b=WnZjx+4DGRHKU/bu+hU9cEOlKU5Jl3tjjIOZ3ESHQpbA9DIL84+xPi6Cm0gfgNHmp/Yo
-	 eQD+Tg6wPwXNGgxbsQ4BB8GKe/SE4wAUYdz41D9HSMEk+GjbOCd7hUdXmc24UkiXZYvqh
-	 amHKxWQ7/odEpBEM825T+EEHq6YCkCFiDLGgAOWOb2hrJiT5Q+ajy3fa7f2FDLEzTNzEy
-	 +yjPZVZ1ymu+I1D6Xq7jVP+0jZ/VDVr213w2B3GEipGy8gI5yEAhW84OQ0fzamv5SQAxm
-	 jXm7szf6ibGC3obSdO9rKHPax/aKqEx2heFHtL5Uv5C2o+7NSXiWNi6UiJvv+WvhaGw==
+	t=1796078519;
+	b=A91M4RPiDB+uugoCS6CwkB8rb3uzMeQXgqgyy74am1wzQKKgwUxxXJ5Pl9t/nlt0f3qD
+	 1me2/nyfBKnIViPJFqqRrb3d8WT3s7AY2fa4A2iYHry0mtDY0fXPYZqPYImCP/ZNkE3He
+	 BUj2cZhCLKCVEUE16wt8Ctt5gawNBN38J4e7chPsfTl5gWAMhuPYv+r/ZdLaxCsVH8hs9
+	 xTHnL8EA7Dr6PXzwpHd9oQMTs7GT2oAV5sR0kzxVAFBPEhllmqmyX4P2/Iex7ofj0QI5O
+	 w55QUzDLGRhIGwpDhC98k29mJtbPBAuXufzOAJI1PAAb/ItZNGYqw2xoPRpZ3wyEOkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078364;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796078519;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
 	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=ynDgQ5WT6rrdNz6vxQlu31p8kOxZ+EwMip/fj/jRMWc=;
-	b=Z4OcWpprC7+Dhr8pFOgU+DfX8hvG7WiI0a8C5S0ehiFOc8/TTRQv8d0StlyO3PE4m2y7
-	 OapKMrLfRsk9UVLz5q5+mrYm1ABemhwSapwBVd/EFVXUrW19tKuUqbMd0YMcrG1rUMvFW
-	 DjIR1SFrTJQEQfj8fSWKPse3PIi8HfbKNy+V+rgUGqM24A2IBSFTFMME8bO+wTk4zQHWq
-	 rszuCo9CwRNjdssELIH+PSvW1E+tZjPttTptp0wUzqpDvI2ijKfyGJ/w6LFNBdTcVdE+c
-	 zVBOv/ezQGl82CzGZoqUi/j+a7BawW/jpJ/hHzEJ0aUqoeWqCfRTskcvYWIZshijaJQ==
+	bh=2Ti4oC34FwT9UyrsVvfSJW0F8NguvOmdJxqFC8bZEq0=;
+	b=SfR5F0x2+RTsY2jkHrcgEfpcRTNKBURNwfkjQawbDqGmee43P6QZ3odQkfJjC4Q04ClX
+	 3/CCSIB9bOodD8xuxM+72jUtoR97uwoku4yp3pTsqb0fW9CXjLMwDDhESFqXJmtoQOLJJ
+	 VU/E+GqQVZHGGRj7QWz/7QbINM48S2K1CVqXZeF7YMnDdsEhx1df49c7fLAbqz/Nl5UiQ
+	 66WsxpeblS0mJ+KPtBd6rlVUE9CyP9p7BrjwMBW06DYea3Hu6rz9OYOuqk9MoTYQX+Qm/
+	 RdPTrkzwcDbYggDOnsYeseoWWaMcutkThYmgKOZUfckzffP/C99HOViOwaxiCxOvfDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=lvdr022U;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b="iyuWHH8/";
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14247606A32C
-	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 22:39:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14247606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CAD606A327
+	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 22:41:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3CAD606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=lvdr022U
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-9211efaca89so57936296d6.3
-        for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 14:39:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=iyuWHH8/
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-949657a20d7so989588985a.1
+        for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 14:41:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796078363; x=1796683163; darn=lists.linux.dev;
+        d=gourry.net; s=google; t=1796078518; x=1796683318; darn=lists.linux.dev;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=ynDgQ5WT6rrdNz6vxQlu31p8kOxZ+EwMip/fj/jRMWc=;
-        b=lvdr022UlveEHvW1geVoxY8uIowHNwo16Go5D5LAOkW48Zxu58uEMAPyqIDzgftbzX
-         ZJADjqyK2VOlOH4tIOeTMFZaO++chJukvgyLjkFDqWzFSeKFdoZCZDsMznp/QMoDI9/s
-         bEhZRgcY9SKAJGGDCJL7Myh8Me0YTOtnFsInQ5A1b9o4KDv7SdL1oGBXhjxYTEIRg13d
-         LqHuOudp2UEQWVxggkQqKxaxaVFwdRfJrzHtlqbH/D9UNtIItFdMs0nL7VDfK20gD99U
-         2EJQPJltTC2pmSRRkGgIDVI7xxAjLCuJOBwvDCJiN07n3kNTvl6amcE1zHDBXqlqM+lR
-         lK6A==
+        bh=2Ti4oC34FwT9UyrsVvfSJW0F8NguvOmdJxqFC8bZEq0=;
+        b=iyuWHH8/Nus4CWFd3srvZ2bYm0SyNz2cLRWy71zKtiOeSsrkBvqJqceHKVzcxH7HGd
+         pfqO6N91agAE0RMmzqo/0TYzk9NOHwgMmnjbE8dq0El9iTEe1jo7HsnvxZ6ar3QJbJsh
+         DdRmit5ZdxffFlghi3iUrvDBxtWB2RmRvXMGw0GzdLsLqDV+ZvPXyVgFeEeITge+eSDA
+         gaHVS1vuTqz984F2wpHq7nZDihlHUWlZIpSga9NxWwec6GyvISfsY3r8RpmbODh+9wPF
+         JzI9RkF9zPUKla79Z30Af4dAhK766tvkCLJLKf9nDquIFiSYhHcIdiAJ6aPysoUR3YdN
+         7cHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796078363; x=1796683163;
+        d=1e100.net; s=20260707; t=1796078518; x=1796683318;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ynDgQ5WT6rrdNz6vxQlu31p8kOxZ+EwMip/fj/jRMWc=;
-        b=13no/4bkOTmaKzD/3yG0/VMxRmkriQN4zmNb2RzdKbjrmM2LsSzS5hGrfZtdLiut+Z
-         VRFODl5koXW8xfE3KK+gaHq+3F8Qovo+J3ZoXtJ/nrcWjHVqMOO44JD8WIjT359Z1c5u
-         lFxxstCtTttxmsS4b4NNouZ9SW43Khw9896xwv+haFLgFOHB+1/39SFjnoEeArh7VqXD
-         2xSB48YnJz8i6AFsyP1AcProhlslL0oLlXr1OYvDPx8LWL96du4Cdq1KcenXe/kDoO6H
-         GpdIyOX+9xg51LLs83n1p4Oc9Tx3ey/DEIGhlTvLME2spMsBE9cpeeBZyF4LqMhifj7W
-         t11g==
-X-Forwarded-Encrypted: i=1; AL+hErEzG8xieQnj0gxyDIcF5I1bC3AJRuyI91NrkWJ405DCVE0I/J/yBEpB9L0Y4e5OaPY9if+mFWZYtdAVHCQdkQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9jOQhrHTExY4668i06IiquatsCbeV2iwwlddJtjSP5UA0Le1/H
-	EHLjCQkvKEEwNV/BULse+Gc0QvCQ9+vtqMJ57ubjkUH2v8YMofrw2dSoS8eVa6EH9Qs=
-X-Gm-Gg: AZFdTZcelVK0rk2n95z4FdMeUdIZE3FHp7EVSditeLT+6RD3V8CGDHQUyaBK3cRGpMk
-	y2yzndSgKUK4IdBKHAwn1OB18ppWoqUdyrGaZMNcDt4G9+fa1j3R3ZwZH5P+gHJ9fqfYdb8iL8K
-	BFZmJTgSMWPQ28JjTXo1GVOeVk7YjC5wbSENRciz4x1kP6Gj+EDLkSm/PLamMBHNrA3/DlznaOn
-	nAupTUGIw3ANrGHzZTf7ioY2zfwJwWs+U3Fncw2uYyv58COlFZzq6uP2KhBvLO1pgUjRfHu16kT
-	8k3kp0Pv2/9r+WY+KsRYLYp6lOvE7YvxT6iyVPNhj366CTvz/MV8gHw0Czl9zlCm5t7nGkJV/G8
-	fRUczPGOoB2NqRKdbxwWmErAMB0NYUTagDR9zWUxDwGjspA7hsBx3/TO3B3eQfbBMZz/856o/QB
-	qK22Pf4ZmSMQxci3VY7Jhtciiw/4MSlcesS4Srh0Uevhfy9Kw4lHM0ENXuqhM/a6Bxsn9Y5WoxV
-	mhbM8waflH8U6qeqMGlhcazbCrVQxW/eESjjDKo/YBe/6bzCd8PzYzziHA4GL6DpPREM8AjcUoY
-	dAO4Iu7j4K3DVirrL4S6DR3Lrd/1B2NRDvEutl9jMYKt3Ermnqvn+U8AFkpstvAGola3Y/qeIaC
-	dFz525pZMZwOuT16/HryRAtxAVeaT
-X-Received: by 2002:a05:6214:8616:b0:91c:7a04:e7d with SMTP id 6a1803df08f44-9213498ae90mr668582796d6.4.1796078362782;
-        Mon, 30 Nov 2026 14:39:22 -0800 (PST)
+        bh=2Ti4oC34FwT9UyrsVvfSJW0F8NguvOmdJxqFC8bZEq0=;
+        b=zYXUpnUf1XiyOoSz3No6PQgzRqts+GxfwYqZqIY9eo349Wu5E6pJZAjFhUORanQGh/
+         3Nny/onDO+Epe/WNK7CMapUemHdXTQRSmOP4fKKRBs4tEUGgdg43LIpX8fQbH3gIkitB
+         wPfDMHWoCVBMNVLKJLcd/njItvX1/rU4Xdb3FZSbv4xzDx1pOxGZfFVTDKb5zhnI3swJ
+         PKsdlE+pSW8Lqp/hR45x0xdAUPXj6y2sh5Fxvg6TAhj1fCnKqE1hvUA7IQew4ecmZUGj
+         OthA8CAoWq1kuBnNuvMqBakNvfMP0y4MhnHf4YXAA15o2OAK2io7sY+I1/8YB4SDmWqN
+         8fbg==
+X-Forwarded-Encrypted: i=1; AL+hErHqaNl37joxZvETLwUI0D4hoWu9LdOBNRC9cFj1MKn+nU6j0J7+V3Z23tdV2yxGQoRHGnudBFKnI66eLkPzMg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9+1w/LveAaCKSR291uVqBuDDhXH4N97a5oeosQE6oLOxKNHyn5
+	4STQ0fMvpzBXL/u4I7/+tLO6yEHRR8qjFlDZTRwZb4KReiVAGuZKA8aOPGCYN7o2+Qc=
+X-Gm-Gg: AZFdTZdifHkHVJFav17YPi6jHM0xXg5GGP2U3a3fXVJ0mJMcCLgFBDFj/JXDeF+nb8H
+	LrgSPWZdgm9IXKprfy8FloUSL2CwIiQhHNpppi7fZBMU4yyd8emXGjW2JIADLaXT+vpDR9GmDcg
+	Yyvp17aGnijx70QrAKD3z/2Wb5D4VneTCq6gGtLq0yIVuQHGcjw0P6epGutS/VHA5iSNus7oHZZ
+	yQDcikOwKe135Dkxape8K62TqlEaKU1GYv/DGKHofYfogPeRQWyH0chV2cL90RNT8juOGbisvfM
+	lkutE22IOoC7CxTLK1FmtoKJa2WI3iHfi+z7GAvsaH+z4hj33vMysPc299xmmxQmUfks+VEitI5
+	ZE4TRTp7IqVWndYt4aphKsMyj+xMGse6+eQcD81bTKIy7BPVliV3r1n3OL7//bdnM0I+sXKz3XU
+	IFNe9JWjWf7rTljKdZhZMP4BXnrgtY5iapjlBp5vgyzyvdJnc24pP0hSGn0In7WLxg+pe2H8oQw
+	n6NYO0eer7t5g5o1NiJQ9WskaE0RNewasLmq1ou62VEvZqj1dkois0KRlG7Pnb6H/XCaoLyyoan
+	Xh4k0AKtozD+nEv3iCXxwbbdZuAHt5C+IsboySYFvhoFzVSoRYw4uViD4VXleB6KAMh5wGoWbel
+	GZ5lCNWfMBAOx92mXYiGULa51LTO+
+X-Received: by 2002:a05:620a:27ce:b0:949:9388:41db with SMTP id af79cd13be357-949ba9f1bcbmr6728232885a.58.1796078517821;
+        Mon, 30 Nov 2026 14:41:57 -0800 (PST)
 Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349d14d1sm308309456d6.18.2026.11.30.14.39.20
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949ca6a0693sm2422051385a.20.2026.11.30.14.41.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:39:22 -0800 (PST)
+        Mon, 30 Nov 2026 14:41:57 -0800 (PST)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -91,8 +91,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 04/32] mm/shmem: fix commit limit bypass with very
- large shmem sizes
+Subject: Re: [PATCH 06/32] mm/shmem: seal the size of SysV and shared anon
+ files
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Hugh Dickins <hughd@google.com>, 
@@ -141,44 +141,55 @@ Cc: Hugh Dickins <hughd@google.com>,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
  stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
-Date: Mon, 30 Nov 2026 17:39:20 -0500
-Message-Id: <179607836008.412063.11366741692063526398.b4-reply@b4>
+ <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
+Date: Mon, 30 Nov 2026 17:41:55 -0500
+Message-Id: <179607851565.412063.2683253406086915180.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
 On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> VM_ACCT() uses PAGE_ALIGN() on a loff_t, a signed type, which overflows
-> for sizes in the last page up to LLONG_MAX (MAX_LFS_FILESIZE on 64-bit).
+> A process can resize the underlying shmem file of a SysV shm segment or of
+> a shared anonymous mapping through /proc/<pid>/map_files.
 > 
-> With the default shmmax and shmall, userspace can trigger this through
-> shmget(IPC_PRIVATE, LLONG_MAX, IPC_CREAT).
+> We account these files by their size when creating them and unaccount
+> them by their size when destroying them, so resizing them can underflow
+> vm_committed_as and the RLIMIT_MEMLOCK count of SHM_LOCK, and add pages
+> that are charged to neither.
 > 
-> Consequently, the resulting negative count makes __vm_enough_memory()
-> succeed and lowers vm_committed_as such that it will go negative. This
-> effectively disables the commit limit with vm.overcommit_memory = 2 for
-> as long as the shmem file exists.
+> Consequently, an underflowed vm_committed_as lets the whole system commit
+> memory beyond the limit of vm.overcommit_memory=2, and the RLIMIT_MEMLOCK
+> underflow triggers a WARN_ON_ONCE().
 > 
-> Let's fix it by avoiding PAGE_ALIGN() and just using DIV_ROUND_UP_POW2(),
-> which cannot overflow. We now reject such problematic sizes with ENOMEM,
-> like any other size above the limit.
+> Since commit 77142517990f ("shmem: update memory reservation on truncate")
+> we adjust the commit charge on truncation, but not when writing or
+> fallocating beyond EOF, and we never adjust the RLIMIT_MEMLOCK count.
 > 
-> On 32-bit, VM_ACCT() can still return numbers that don't fit into
-> the long that __vm_enough_memory() consumes. However, only ftruncate()
-> to 8 TiB or more, through an fd obtained via /proc/$PID/map_files for a
-> shared anonymous mapping, can trigger that, which requires CAP_SYS_ADMIN
-> or CAP_CHECKPOINT_RESTORE. So we'll leave that alone for now.
+> Let's fix it by sealing these files against growing and shrinking when
+> creating them instead, similar to what is being done for SysV segments on
+> hugetlbfs [1].
 > 
-> This has low urgency, as it only affects systems with
-> vm.overcommit_memory = 2.
+> Truncating such files and writing or fallocating to them beyond EOF will
+> now fail with EPERM, and F_GET_SEALS will now report these two seals.
+> As udmabuf requires F_SEAL_SHRINK, it will now accept these files, which
+> shouldn't matter, as obtaining an fd for them requires
+> CAP_CHECKPOINT_RESTORE.
 > 
-> Fixes: 09cbfeaf1a5a ("mm, fs: get rid of PAGE_CACHE_* and page_cache_{get,release} macros")
+> It's highly unlikely that any user would rely on this: e.g., CRIU only
+> maps and reads these files through /proc/<pid>/map_files, and only
+> resizes memfds. A search didn't reveal any other relevant cases.
+> 
+> This has low urgency, as it requires CAP_CHECKPOINT_RESTORE.
+> 
+> [1] https://lore.kernel.org/all/20261125-hugetlb_fixes_2-v1-17-db27fd2f71a8@kernel.org/
+> 
+> Fixes: 640708a2cff7 ("procfs: introduce the /proc/<pid>/map_files/ directory")
 > Cc: stable@vger.kernel.org
 > Reported-by: Chris Mason <mason@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-reproduced with overcommit_memory=2 and some crafted shmget()'s
+reproduced the wrong seal reporting and that previously successful
+operations now fail with EPERM
 
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
