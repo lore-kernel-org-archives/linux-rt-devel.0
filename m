@@ -1,163 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054126;
-	b=voVrVp9gNrXepvc4FBkhfYzMce3Er5bboCmCM2gSgYD2eX4NBwpAK7qlSLNAV6waOSbs
-	 Pip9/5/2hvGhWCFpMndnLlbyI6BEwAcfedjYcVuw4+anYj+VVB/GZYvIE/mRK2ip/3l/L
-	 M8a8puHoE+2VktfXoRnStkjLaHJl0Id7g5CM99MngfG6ouXdk1/O0x7yP+isSWbuq3qTA
-	 5KWk0Y6JGhhWwsUGBXb8sHbgPtww71Yi11BzgytBlrJ2rApVF9zve7OGIaZarNrjD6MU2
-	 jLa2kLyRQHPAIS/uCakGq3c9i7CQSGPLtzY0Wjs4soHzNyEiZOIsXz6px0PcYsteK/w==
+	t=1796054662;
+	b=Ku/JZHGcZLDPFtMurNceccDCFjMrXYtDYQmivAjNBTUlD4oOISfZMLfgiYrz0Q1UaJIr
+	 UDmZUAP4vOjbt+78fwOKhBC55wDFkHyLl4BCeH6IJxvMCs/Zd7yy+2UtxJSPdC/zs70sB
+	 E3VOLGnIQgftsElEGrHyGMVJMDYVK6pK959bXmC5wsiDr/TNADZj4MjSYcvsznp/aFoPU
+	 4tIpIzjUoDZgz5OSm+bfgTLmMVJBSdb0YQPsGKOVIAcRTiJuYn08mnQwiXAibU1dp8iX4
+	 NX5R9Uxj3nucmR+9aJSYLPHEMYCF8nbEpTBaSU7BH7mIIAnH7dLthJe0TXsb+GJyHpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054662;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
-	b=fm0Nk4VrFe1TSvrwJ/Vs8QdH1fmvlfRA+EFjfGLanjKbh0y7e6wvCrzSxAvPzKOu1UmN
-	 hxSrvrr9nW7Ji5+OKpxswcyEVUju649+AyOyoR0vr92tcDdHTHMEsFroB0d354EnQpZrb
-	 KyG8Xl2mO/TmlJut6acX4vSweMjT+X0mXKfKM4qQml+2eUn0nCK1kJZd0uZ9y7PhvU41C
-	 CiDiRmNRuIOGr8z4hwSRRL+CI2rII/Vsh9vmB/kbxgjlmUEnv+b12R5D3pl0DnaMzHXje
-	 t3pTtAAXjBS6U0wuyQB8L7Jp4YVVnlSiFar+ths1zShggaZgYKzU5ash7EvMFSZGjAw==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=Bb2pym3bBKQeRbVNzF+zsD/n5YguUpy2kpoK31bBF34=;
+	b=vchGu1H5Dzo++qXST2umrdXv8SBU0ipEbPMopCkvtxtg0gqgWllU3Hwni2vqwIcNI+Gw
+	 yEyGpHCt7GxV5+KJPm2hKj3NxDFqJp7DBALFCfIzSgAUE8Q1YexL2UcZAv2r8Rji93Nzw
+	 yOL48YxWRZtenuYI8dtafUGvr8ZivhhMJ9qOjwAe2WSt8CAgCPIjlhSA/A5Ud2pVyLXAP
+	 BPp+PCyQMkhW6oUChivyEXozxDuGqAHm2xQ3D+uoehb2WtudZVpGjKdS91Foa9ZA6knTr
+	 9wpMY4adM6y4mP4TIOnbW0XhWggj3GGbTj9Y0V2RHvVvu/26IrU+FmJA61DMlaWHI2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sX41RizQ;
-	arc=none smtp.remote-ip=209.85.161.42
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=i07dp71a;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0A00606A327
-	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 15:55:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0A00606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1F9B606A32F
+	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 16:04:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1F9B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sX41RizQ
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-7190d9bdb2cso6454115eaf.0
-        for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 07:55:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=i07dp71a
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c513a854320so770060966b.0
+        for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 08:04:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796054124; x=1796658924; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
-        b=sX41RizQUxdFpuG8XfpqIhQvOaaaTp+vduHGq7XcyxL7/ZE8m7kHxWy2VNEvw/ONH+
-         lk0GAqIKIDiU/w1racWMNsQFaBOrrrd6kGKeBRgqbudChBHE80EK6n6HgwMpGsm0IlNn
-         xxrwVfGAHyBlq/GZaGSi9SeQIIyDzOl/zdJTXHGRGis8OE04ADfkaJt1PMaDomgq4nhG
-         rilAzqYFU1pPT11+QCWl5g3WBx22/THK3t6HYCjeQPotOK9G3geJpkQNl/ZWp3y9kNIV
-         3S8xeIYZhPdnQmR4X375Z1HVQqaww7sJrGi1Wq84ObQy6KfQL1YY+aGC+FJCqZbavl1M
-         4ssA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054124; x=1796658924;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=linaro.org; s=google; t=1796054660; x=1796659460; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
-        b=gEonU4m6jxFgOcnQoLJ47jD0+HvOBHLIABZxZ0bUe6VT0xGxtxIdx9JlYIaAW76MtJ
-         QFT8QQSwfCIA+LzeZsurlTO660qfHdENpe43TLvpZAPxsKEfBVMaiKjy0gjk0RikhKmt
-         /aQ1DcZhsDrqgpfUxcVh9yn9h9KkvmEwxPUY/Ef/nj3MxKUQ/c/Y3qKKL1LpEasNzT3R
-         4F5tRGlXHVxzx1fYmanYqfrw94ZzCRg0/FVEOn5bNS2+CGVXDYBH6f92d5L6ykJdUQvR
-         O3yPCc8nHQj5yjZcbuAFKbTNRE0nzI4okEDV7AFEQ9h84jTh0wEzlrP1zS1sT6a/SCeB
-         ToSQ==
-X-Forwarded-Encrypted: i=1; AL+hErF1YBgX6a8QEtF26Gm1bLjfw5Xd0lvWOuEF6S3WqzmISgIRQ7OLrfNrjIp6SZv3PezOMNYBdliaf25Jd7AOzg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8zesDIPhis4kt1u9SahVpr3eP/1PPeCd0DpDHTtRztKcWTExFJ
-	qVEITmOHP3zJPH+TFw2MY6+G4c8DZtYVieJ85wG31HxVvtzD8bIU9/dK
-X-Gm-Gg: AZFdTZeF/BoLlPyk/O1S8ekt+ItBEqEH+0V9+x99SjKGiU7ytE4NIlH6W56e9DfD/If
-	M0kiLbRDXBzS5aCHDQadIkcPEu32nHFG6PQx2Yzn1DcOBqXha+XcDvmUttSLKnFpg3fuVTMll6z
-	TQe4I4LbE6G+Hs/LX932/5eTkVpm2PZn5U4gGGO/TrUEot3taH6PRoJa6AnRlsF4RgMoxhyLIbb
-	0wCBY5HRNNOzO9y18cKhF8HHh5znIDsmZtiMKw+Ikv794SBPJ9NlTiNcLy2Soja/6xGAsxYtNLy
-	dV3EYFPnTxg74glYuP37FE5iYrQfhZi1tDxh4zq//KTMSqzO/TxMBCRMYuEjeGphVqkILtMc0Sa
-	jKzWLK/pWVzvVZle0GOR5lhlcYDaXZngzrxZvx23A1tEOdYfubeCSt250MRyh5PrB1794zhfify
-	gqHoY3m5CSIL3kbWqMR1d57BeTw5wXO0KJmXp9lTcCMLkMJRDIL/Ds9sgBLdpn9blWbJQROt68d
-	i4Ocrd4GFB+v+sRDNTef3rTRVsYW3ylOEjsR+pznpJjULkARPFb5vQdQt9bqXDwYA0dyaruyQzt
-	cu7OLqbveK1qCd3G13QFTuESpyXk9/1IUwr7cjaOam1vBn5QwF8pg3Dzoljg
-X-Received: by 2002:a05:6820:441a:b0:6da:9dae:a2a with SMTP id 006d021491bc7-71b39571fdbmr26894275eaf.55.1796054124419;
-        Mon, 30 Nov 2026 07:55:24 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:44::])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b380c6815sm22645860eaf.12.2026.11.30.07.55.23
+        bh=Bb2pym3bBKQeRbVNzF+zsD/n5YguUpy2kpoK31bBF34=;
+        b=i07dp71aGkYjo5O6NCaXOjPoWQs+Jq5QOETB4Rs0IdwtYFB9kEHmWfebc4eK7jcyZ7
+         m1HyE3y4pr1LwL9vgj8dEgwbi5NNU0oFUDsRRU+V2Lp3aVbZvlD87feBW30jtVaqZwqv
+         U9Rv2pl5IFjXggqWA/hYg/sUmPBXg3H0FPbK7QrhrO+it/nqilTVogv4DBiywTxRcNvY
+         CS/bFBetcE9hkpSPa1DK5YXjqew0EgrV+zTRFIgFIiIm0HvXgp3QgP3UjxCrGRMscFaM
+         6pWzZkdnFEGaVR/iZbk4hmCtNbOMBqEhBxOygasqiW124QRm8YeQa8Fwn5txtLiLQBWM
+         ++Dg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796054660; x=1796659460;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Bb2pym3bBKQeRbVNzF+zsD/n5YguUpy2kpoK31bBF34=;
+        b=uHAM49X77W58KoKzCcqL8eN898HaHV4hkmPz0c/pLZsmSze/jfhpKV+DP0D75oBJum
+         w1CqIRQe2TTXZqQFbetSEFRbqNzVGj5PlqwLXu2I/iIPq1aKqeby0b4jWLnPD6Qsb5G/
+         iFZaM31BlTcOj8M2IT/mGd06Fhb6qt54ZI/Woo+LHy8JETllnXH8CCfJW7QXkYL/vb11
+         9607mEErAZ4/3uTiOSfKC8xlYv8L/7JlgOeN0qpLzfH0iSviSx84rEgtzUGzZ751ZsWq
+         6BMEDjJPk3ufVBjE5uDhNUjZU5z1tTBAzPDH9J49k5kwKhlMEd6hmdiCxt9+QbxoZxXl
+         FRLA==
+X-Forwarded-Encrypted: i=1; AL+hErEUX99smYyeEYwTRpRq9pDqDNJ9VeyrXZs5BP/o8dQQZKgOZNrFYgNLm85z475A7ls+d3ZreCP86v0i3RoU+A==@lists.linux.dev
+X-Gm-Message-State: APuU4Z81AII55HeYIrpunp6VnguWG4tWgvgJqkzIBcv3WVjwwVHQwi1v
+	XjkfQZPNLVEeKEQ7+r0O3N2TkiqPbK511kJrsBPIcT5yjy/7axbTYssm7DHI5OKUS4yq7LQI3gq
+	aAMnhkQs=
+X-Gm-Gg: AZFdTZfO1S/nR9L8rm/wX2LADMOIxfN3+W7H+jNPDQW3veHbKbsT9fHxvvfkHgP581E
+	h711vQypkiPe0CsHm4sux6wZVt3eToOr+NupTf+C5ogeF31emDmoPemIEBIUDUSobH/2Uk/4ba/
+	EEW7wyhw6PKcQJ0R4VkpvqYxDiJ3CkWNPCYtIqQMSvh7TEYbFtHk/t2yTbU6hYExOuluY/BMaGg
+	w4IEG3NBFBFYn2uXJs5TlJFuD5ESzIFQR3l2gzyKeEOuHKrKxLLE1kZLv4Z7Fin1iYTqNpMZ2Yu
+	//KnIO16xEzDbHyHPo+V/lc3em8r9a+jz6sZ0/LNzLQk7NVQnVkdLcw18OMZSlCTJC6fpUo3JpW
+	4RyePZ31UmfLSNSBS9RWZ+S2Nd8Q7rw4ZPxcUkeN33GYLXkmj//Tc67kw01tXHgn4Hgs7Xzd0Df
+	CUinXxm5ECvWyzRenUazCj8MThG0QW00q4r19NaVh7wjmPr09MS6cASwjDFZehRAxah1hG2AKlC
+	p5/KjG165RyJkABtwbaxsU9jRVCt+npZKn0k3jpKVaoOhzWxelm1LmTSAzgYNZcb0n47VTdELmb
+	7giWEVvUTRLIpGw9OWcCNwlRujUfQGjvwA3432J2gVUr8eY9uf8IfPnNzN8qBdcoqXxBfdFBx9E
+	2GAmedqLFBzkwDsyJog==
+X-Received: by 2002:a17:906:7b48:b0:c26:1648:a062 with SMTP id a640c23a62f3a-c513a9ae0d9mr2075495866b.29.1796054659715;
+        Mon, 30 Nov 2026 08:04:19 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfe25asm1166455766b.11.2026.11.30.08.04.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:55:24 -0800 (PST)
-Date: Mon, 30 Nov 2026 07:55:23 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
-	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
-	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
-	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
-Message-ID: <aw2cCGYgk7XnIbv8@devbig011.atn3.facebook.com>
-Mail-Followup-To: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
-	Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>, 
-	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
-	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+        Mon, 30 Nov 2026 08:04:18 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Subject: [PATCH v3 0/4] usb: typec: tcpm/tcpci_maxim: lockdep, wakeup and
+ vbus regulator fixes
+Date: Mon, 30 Nov 2026 16:03:58 +0000
+Message-Id: <20261130-max77759-wait-v3-0-1ee9034dd228@linaro.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -167,164 +94,74 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAG6eDWsC/3XM0Q6CIBiG4VtxHEfjR5DoqPtoHYCi/luJA0c25
+ 72HHlVbh9+3Pe9CogvoIjkXCwkuYUQ/5FEeClL3ZugcxSZvwhmvAHhJH2ZWSklNnwYnCkwr0Yq
+ 6BN6QbMbgWpz33vWWd49x8uG15xNs779SAspo1RopjJJgrbrccTDBH33oyJZK/JPLX84z1xqE1
+ SdZM2a/+Lqub99jvSfqAAAA
+X-Change-ID: 20261123-max77759-wait-10974f4c312d
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Badhri Jagan Sridharan <badhri@google.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Juan Yescas <jyescas@google.com>, 
+ Amit Sunil Dhamne <amitsd@google.com>, kernel-team@android.com, 
+ linux-usb@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.14.3
 
-On Sun, Nov 29, 2026 at 11:06:56AM +0100, David Hildenbrand (Arm) wrote:
-> kmalloc_nolock() must not wait for locks, including seqlocks.
-> get_from_any_partial() therefore skips read_mems_allowed_begin() if
-> spinning is not allowed.
-> 
-> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
-> mempolicy_slab_node() calls interleave_nodes() or
-> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
-> since commit 274519ed414b ("mm/mempolicy: protect task interleave
-> functions with tsk->mems_allowed_seq"). The same applies to
-> apply_strict_numa_policy() with slab_strict_numa.
-> 
-> Consequently, a BPF program that allocates using kmalloc_nolock() within
-> the write section of that seqcount, for example in
-> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
-> the seqcount can then even sleep in atomic context.
-> 
-> Let's fix it by passing whether spinning is allowed to
-> mempolicy_slab_node(), simply using the local node for interleave
-> policies if disallowed.
-> 
-> While not perfect, it shouldn't matter in practice, is in line with
-> !in_task() handling, and slab interleaving is best-effort either way,
-> unless slab_strict_numa is set.
+Hi,
 
-In general this one looks good to me but I just want to note that below,
-we turn the strict slab_strict_numa into a best-effort case when
-spinning is not allowed. Maybe something that is worth documenting?
+These four patches fix a lockdep invalid wait context splat, a
+probe/unbind wakeup-event race, and two vbus regulator lifetime and
+logging bugs in the Maxim 77759 TCPCI driver:
 
-Otherwise, LGTM:
-Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+- Call pm_wakeup_event() from the threaded IRQ handler instead of the
+  hard IRQ handler (the driver uses IRQF_ONESHOT, so the primary handler
+  runs in hard IRQ context even on PREEMPT_RT).
+- Initialise device wakeup before requesting the IRQ, so a pending alert
+  or an interrupt during unbind cannot miss recording a wakeup event.
+- Fix a vbus regulator use-after-free on driver unbind.
+- Drop an irrelevant error message when VBUS sourcing is not requested.
 
-> This has low urgency, as it requires a BPF program to allocate with
-> kmalloc_nolock() while the task's mems_allowed are being updated.
-> 
-> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->  include/linux/mempolicy.h |  2 +-
->  mm/mempolicy.c            |  8 +++++++-
->  mm/slub.c                 | 15 +++++++++------
->  3 files changed, 17 insertions(+), 8 deletions(-)
-> 
-> diff --git a/include/linux/mempolicy.h b/include/linux/mempolicy.h
-> index 828e7de6dee73..93ad83fe25a81 100644
-> --- a/include/linux/mempolicy.h
-> +++ b/include/linux/mempolicy.h
-> @@ -147,7 +147,7 @@ extern int huge_node(struct vm_area_struct *vma,
->  extern bool init_nodemask_of_mempolicy(nodemask_t *mask);
->  extern bool mempolicy_in_oom_domain(struct task_struct *tsk,
->  				const nodemask_t *mask);
-> -extern unsigned int mempolicy_slab_node(void);
-> +extern unsigned int mempolicy_slab_node(bool allow_spin);
->  
->  extern enum zone_type policy_zone;
->  
-> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-> index 746fd0a137515..c93a278d840b3 100644
-> --- a/mm/mempolicy.c
-> +++ b/mm/mempolicy.c
-> @@ -2236,7 +2236,7 @@ static unsigned int interleave_nodes(struct mempolicy *policy)
->   * Depending on the memory policy provide a node from which to allocate the
->   * next slab entry.
->   */
-> -unsigned int mempolicy_slab_node(void)
-> +unsigned int mempolicy_slab_node(bool allow_spin)
->  {
->  	struct mempolicy *policy;
->  	int node = numa_mem_id();
-> @@ -2253,9 +2253,15 @@ unsigned int mempolicy_slab_node(void)
->  		return first_node(policy->nodes);
->  
->  	case MPOL_INTERLEAVE:
-> +		/* We'd have to spin on tsk->mems_allowed_seq. */
-> +		if (!allow_spin)
-> +			return node;
->  		return interleave_nodes(policy);
->  
->  	case MPOL_WEIGHTED_INTERLEAVE:
-> +		/* We'd have to spin on tsk->mems_allowed_seq. */
-> +		if (!allow_spin)
-> +			return node;
->  		return weighted_interleave_nodes(policy);
->  
->  	case MPOL_BIND:
-> diff --git a/mm/slub.c b/mm/slub.c
-> index 5c33d12470601..f970f1e5a9e6a 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -4027,7 +4027,8 @@ static void *get_from_any_partial(struct kmem_cache *s, gfp_t gfp_flags,
->  		if (allow_spin)
->  			cpuset_mems_cookie = read_mems_allowed_begin();
->  
-> -		zonelist = node_zonelist(mempolicy_slab_node(), gfp_flags);
-> +		zonelist = node_zonelist(mempolicy_slab_node(allow_spin),
-> +					 gfp_flags);
->  		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
->  			struct kmem_cache_node *n;
->  
-> @@ -4640,12 +4641,14 @@ static void *___slab_alloc(struct kmem_cache *s, gfp_t gfpflags, int node,
->  	return object;
->  }
->  
-> -static __always_inline int apply_strict_numa_policy(int node)
-> +static __always_inline int apply_strict_numa_policy(int node,
-> +		unsigned int alloc_flags)
->  {
->  #ifdef CONFIG_NUMA
->  	if (static_branch_unlikely(&strict_numa) &&
->  			node == NUMA_NO_NODE) {
->  
-> +		const bool allow_spin = alloc_flags_allow_spinning(alloc_flags);
->  		struct mempolicy *mpol = current->mempolicy;
->  
->  		if (mpol) {
-> @@ -4658,7 +4661,7 @@ static __always_inline int apply_strict_numa_policy(int node)
->  			 */
->  			if (mpol->mode != MPOL_BIND ||
->  					!node_isset(numa_mem_id(), mpol->nodes))
-> -				node = mempolicy_slab_node();
-> +				node = mempolicy_slab_node(allow_spin);
->  		}
->  	}
->  #endif
-> @@ -5016,7 +5019,7 @@ static __fastpath_inline void *slab_alloc_node(struct kmem_cache *s,
->  	if (unlikely(object))
->  		goto out;
->  
-> -	node = apply_strict_numa_policy(node);
-> +	node = apply_strict_numa_policy(node, ac->alloc_flags);
->  
->  	object = alloc_from_pcs(s, gfpflags, ac->alloc_flags, node);
->  
-> @@ -5577,7 +5580,7 @@ static void *__kmalloc_nolock_noprof(DECL_TOKEN_PARAMS(size, token), gfp_t gfp_f
->  	if (!can_spin_trylock())
->  		return NULL;
->  
-> -	node = apply_strict_numa_policy(node);
-> +	node = apply_strict_numa_policy(node, ac->alloc_flags);
->  
->  retry:
->  	if (unlikely(size > KMALLOC_MAX_CACHE_SIZE))
-> @@ -7481,7 +7484,7 @@ __refill_objects_any(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min
->  
->  	do {
->  		cpuset_mems_cookie = read_mems_allowed_begin();
-> -		zonelist = node_zonelist(mempolicy_slab_node(), gfp);
-> +		zonelist = node_zonelist(mempolicy_slab_node(/* allow_spin */ true), gfp);
->  		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
->  			struct kmem_cache_node *n;
->  			unsigned int r;
-> 
-> -- 
-> 2.56.1
-> 
+Tested on Pixel 6 (Oriole) with CONFIG_PROVE_RAW_LOCK_NESTING=y enabled,
+including tcpci_maxim module unload and reload cycles.
+
+Cheers
+Andre'
+
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
+---
+Changes in v3:
+- collect Heikki's Acked-by on patch 3
+- also add Cc: stable@vger.kernel.org to patch 4/4
+- Link to v2: https://lore.kernel.org/r/20261125-max77759-wait-v2-0-9914b985c00b@linaro.org
+
+Changes in v2:
+- add patches for two more issues, a UAF and a spurious irrelevant
+  warning
+- collect Heikki's Acked-by on patches 1 and 2.
+- rebase onto next-20261123.
+- Link to v1: https://lore.kernel.org/r/20261123-max77759-wait-v1-0-6fa54a751bb7@linaro.org
+
+---
+André Draszik (4):
+      usb: typec: tcpm/tcpci_maxim: fix invalid wait context
+      usb: typec: tcpm/tcpci_maxim: init wakeup before irq
+      usb: typec: tcpm/tcpci_maxim: fix vbus regulator UAF on unbind
+      usb: typec: tcpm/tcpci_maxim: only complain about vbus when sourcing
+
+ drivers/usb/typec/tcpm/tcpci_maxim_core.c | 62 +++++++++++++++++--------------
+ 1 file changed, 35 insertions(+), 27 deletions(-)
+---
+base-commit: 3191063649dbf7c0d0b768e1f3655e4c5fc6edb5
+change-id: 20261123-max77759-wait-10974f4c312d
+
+Best regards,
+-- 
+André Draszik <andre.draszik@linaro.org>
+
