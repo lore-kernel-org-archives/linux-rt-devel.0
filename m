@@ -1,109 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062607;
-	b=Cddg/Z/WC20ki9jKJKkfYjcDPxpq7Kvk+7vWeTGI11Pux63lP4T7o0/DzQXy7fjULwJ/
-	 5Ozq1f+MTDasFvrUqJIlk4fJwNRqVIIqy7JWlKefPDwzpURLDG5s2Dia66fHxHHdOsy6w
-	 lCHuH+PTpARRNv7VKLl0J28hfPkY0GWaTt8aICy9wpHVUgdx6wdlHM5Xnu+KxL8Hx9m/P
-	 skCj5i+FxrcT0siKAAWHumgC5Ku0nom3w1YQzOz4oV/FrEQAaS3uWcRgBmLPJtA+U06F5
-	 6tNT54e5mxlDme9Al2uP9yLPXtbbG6y5/x3GTKC/VUiobnpuEYtV4NOzVwRyv9CHCtA==
+	t=1796078364;
+	b=WnZjx+4DGRHKU/bu+hU9cEOlKU5Jl3tjjIOZ3ESHQpbA9DIL84+xPi6Cm0gfgNHmp/Yo
+	 eQD+Tg6wPwXNGgxbsQ4BB8GKe/SE4wAUYdz41D9HSMEk+GjbOCd7hUdXmc24UkiXZYvqh
+	 amHKxWQ7/odEpBEM825T+EEHq6YCkCFiDLGgAOWOb2hrJiT5Q+ajy3fa7f2FDLEzTNzEy
+	 +yjPZVZ1ymu+I1D6Xq7jVP+0jZ/VDVr213w2B3GEipGy8gI5yEAhW84OQ0fzamv5SQAxm
+	 jXm7szf6ibGC3obSdO9rKHPax/aKqEx2heFHtL5Uv5C2o+7NSXiWNi6UiJvv+WvhaGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796078364;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=50YdDMIUbLDq2T74wVTm0cCLnyGoKtEPRQ9K/cADVcc=;
-	b=niEY1uqf5ENuEaV1wjvi86sYQ9wtnsAF2S6nQvqj93AZOjlog4qeitCxG4dvtlSPOqkt
-	 CWLIDmNmMYO1oW5xUgp7+FGf/G+PQ1bzuSlyP1hw0+rZ3tn6SlpPk7tbvQ5VxGMMc7ir2
-	 d93PuvAQpZO8TK5l4JxbUf4rfIU2yWJvUQaUn46SRlYBZ0Du5aGq6wkoFpRmLTdkwG8n0
-	 M/1qafXQz9tHGX3EWWDYUNi7aQi5GV1CzpGNClFFVZyyXs46/pJCRF9xSXdVWJt6QCPIY
-	 Q/1uX4AsUTvzxzqyTUR5EUCL5fOFZzdzdR8jv2u23DxU4UXpPgurwoC1O5vgwCTu0UQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=ynDgQ5WT6rrdNz6vxQlu31p8kOxZ+EwMip/fj/jRMWc=;
+	b=Z4OcWpprC7+Dhr8pFOgU+DfX8hvG7WiI0a8C5S0ehiFOc8/TTRQv8d0StlyO3PE4m2y7
+	 OapKMrLfRsk9UVLz5q5+mrYm1ABemhwSapwBVd/EFVXUrW19tKuUqbMd0YMcrG1rUMvFW
+	 DjIR1SFrTJQEQfj8fSWKPse3PIi8HfbKNy+V+rgUGqM24A2IBSFTFMME8bO+wTk4zQHWq
+	 rszuCo9CwRNjdssELIH+PSvW1E+tZjPttTptp0wUzqpDvI2ijKfyGJ/w6LFNBdTcVdE+c
+	 zVBOv/ezQGl82CzGZoqUi/j+a7BawW/jpJ/hHzEJ0aUqoeWqCfRTskcvYWIZshijaJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YKlRucgC;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=lvdr022U;
+	arc=none smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 883E0606A329
-	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 18:16:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 883E0606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14247606A32C
+	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 22:39:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14247606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YKlRucgC
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb61185057so68834145e9.1
-        for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 10:16:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=lvdr022U
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-9211efaca89so57936296d6.3
+        for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 14:39:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796062606; x=1796667406; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=50YdDMIUbLDq2T74wVTm0cCLnyGoKtEPRQ9K/cADVcc=;
-        b=YKlRucgCMF859mcKQ/4QEu4d78TxMFRmLpYAD60uI0TDH+MJkRrywc1Pxd9z2aHI4S
-         e8n8zJIzfeXA/yiWsHx6H0q3LUY/CCAFRAlAsFZwNLifJi/ScMlcSiC/rbABtI1xCA0V
-         gwfJp+dGFlyddkWYxaIvG2m0mvkWMVWto6UXJifxQF/aQMdfSbNyQGy79wkd9WGiWDM+
-         tvsyhIwSsmiyqfEqW3GyoinGBFkANvOyjK4yzB9gkvetNP03GyXXpSzkwfnMUgK0Jc+j
-         UI/LZyV5HxFwtoH5RlXrbRRrnvsC2PCl0x6mxQ8LvSV/gIerA46wssIZwhdPWIOt1xD1
-         pCLw==
+        d=gourry.net; s=google; t=1796078363; x=1796683163; darn=lists.linux.dev;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ynDgQ5WT6rrdNz6vxQlu31p8kOxZ+EwMip/fj/jRMWc=;
+        b=lvdr022UlveEHvW1geVoxY8uIowHNwo16Go5D5LAOkW48Zxu58uEMAPyqIDzgftbzX
+         ZJADjqyK2VOlOH4tIOeTMFZaO++chJukvgyLjkFDqWzFSeKFdoZCZDsMznp/QMoDI9/s
+         bEhZRgcY9SKAJGGDCJL7Myh8Me0YTOtnFsInQ5A1b9o4KDv7SdL1oGBXhjxYTEIRg13d
+         LqHuOudp2UEQWVxggkQqKxaxaVFwdRfJrzHtlqbH/D9UNtIItFdMs0nL7VDfK20gD99U
+         2EJQPJltTC2pmSRRkGgIDVI7xxAjLCuJOBwvDCJiN07n3kNTvl6amcE1zHDBXqlqM+lR
+         lK6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796062606; x=1796667406;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796078363; x=1796683163;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=50YdDMIUbLDq2T74wVTm0cCLnyGoKtEPRQ9K/cADVcc=;
-        b=0OBqln2fEoZ6BTKNGm/5C3KrJpMsZU7AT2UnY05AhyOKzpsMkJYgPLyJ7s/cZ1tVFc
-         wwQ3i5Xghq9AgGHwM3pwJKNoc5Os2urFn8q8lqOvGQS4OrJZh0l3tZCFtRONN0wbv89Q
-         KP2PI8BKlqr/wJQhLfv8CeowuXEwbsjgxbNtSOWhwsxWJhYTVWGWFl0BI1jVolwi6OD4
-         8XKXrWIxy2ugh1wD2WHCRpbYPKFthadBe/NLRISrz1nHp0dc4wHk6skW1el7VJBFrJb1
-         cLxqaCZoPeTP2eeAPFS0qtu30RfHQHhrtuBlKhOtGeL0H/jMYwbDMIrxW1txThRBgc//
-         CzLg==
-X-Forwarded-Encrypted: i=1; AL+hErE5rMw7li2msI6ywHD0Cr2QYkDYFWhfcp340IUR9sD3OM8XE3PMXTWL7lJPIJC+k4FN07Jbi4xEfCdVfY42Gw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+vCJ5RebdTta32ChV06wo9Dk3Wk9vlnKkMLe5tJa+whYgqnygI
-	RIzzmJqKN3yqJL6e6fpA2h9mrLM1gHWQ0Yn7KdKF2k/btiquGueMEZIq
-X-Gm-Gg: AZFdTZcuDU2JdmndkqDLxgr3Sz7DKr/EzsyQA5eDKLS04kGWwKw7rDstM5mxLk+PpUh
-	RZuwPf6gIp4kH1QMeGIvWQR5UgdW4i8bn6TkaKKzX+6eCDTuEc3RZTpo8NorwfU4EVd0UjYs109
-	qgCKOH9MHcruXb70RwOEpvQpjiGc83CG/lbFDdiww2mFodjIqAVG76s73dIFMMub1khS7lM8yPZ
-	oP3hZfWId2406WiKhlTo/H4dH9K77uvakiJEez8Dv/A/lKPgbEID9CWKaSeK7y0B4GoPaIBI+EV
-	j9nxCofozXcoIZ+PB4cnJiuPyQgH1fvXZHiQxemlBCWH6Xn7wFtCRFCG16dqqJrTzsXvOKBLPQ1
-	osuq15m2emq3jFITQTsBRrRVBhgp3+oxB/PPY0eBodUoqD6cMPzuUK6PJ7R9tA/GkWa3tgNNqR3
-	an0/rqoC3ooe5R6WCQnC8jJS7Gt+upV9YSunHODZAwhq+tIxJjw4cHjGPLLvI1Fh2uCrrC5jp3G
-	fWVmHVmzc2tLPLUS7n+xlbQU/z0dSgd0XdVYpd2d7WRliu3gE6JaM2JTSOXGoutuDqpKAYPDxU3
-	x/fZO/kBSjWPBsULDgiccxU8L5u5TjHrLwqKGRZKvc4qumSH/KWxR0/fzh6Drdk9Ew==
-X-Received: by 2002:a05:600c:1c08:b0:4bb:7757:fe6d with SMTP id 5b1f17b1804b1-4bb88804c5fmr859245005e9.11.1796062605660;
-        Mon, 30 Nov 2026 10:16:45 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88f148aasm383984005e9.0.2026.11.30.10.16.44
+        bh=ynDgQ5WT6rrdNz6vxQlu31p8kOxZ+EwMip/fj/jRMWc=;
+        b=13no/4bkOTmaKzD/3yG0/VMxRmkriQN4zmNb2RzdKbjrmM2LsSzS5hGrfZtdLiut+Z
+         VRFODl5koXW8xfE3KK+gaHq+3F8Qovo+J3ZoXtJ/nrcWjHVqMOO44JD8WIjT359Z1c5u
+         lFxxstCtTttxmsS4b4NNouZ9SW43Khw9896xwv+haFLgFOHB+1/39SFjnoEeArh7VqXD
+         2xSB48YnJz8i6AFsyP1AcProhlslL0oLlXr1OYvDPx8LWL96du4Cdq1KcenXe/kDoO6H
+         GpdIyOX+9xg51LLs83n1p4Oc9Tx3ey/DEIGhlTvLME2spMsBE9cpeeBZyF4LqMhifj7W
+         t11g==
+X-Forwarded-Encrypted: i=1; AL+hErEzG8xieQnj0gxyDIcF5I1bC3AJRuyI91NrkWJ405DCVE0I/J/yBEpB9L0Y4e5OaPY9if+mFWZYtdAVHCQdkQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9jOQhrHTExY4668i06IiquatsCbeV2iwwlddJtjSP5UA0Le1/H
+	EHLjCQkvKEEwNV/BULse+Gc0QvCQ9+vtqMJ57ubjkUH2v8YMofrw2dSoS8eVa6EH9Qs=
+X-Gm-Gg: AZFdTZcelVK0rk2n95z4FdMeUdIZE3FHp7EVSditeLT+6RD3V8CGDHQUyaBK3cRGpMk
+	y2yzndSgKUK4IdBKHAwn1OB18ppWoqUdyrGaZMNcDt4G9+fa1j3R3ZwZH5P+gHJ9fqfYdb8iL8K
+	BFZmJTgSMWPQ28JjTXo1GVOeVk7YjC5wbSENRciz4x1kP6Gj+EDLkSm/PLamMBHNrA3/DlznaOn
+	nAupTUGIw3ANrGHzZTf7ioY2zfwJwWs+U3Fncw2uYyv58COlFZzq6uP2KhBvLO1pgUjRfHu16kT
+	8k3kp0Pv2/9r+WY+KsRYLYp6lOvE7YvxT6iyVPNhj366CTvz/MV8gHw0Czl9zlCm5t7nGkJV/G8
+	fRUczPGOoB2NqRKdbxwWmErAMB0NYUTagDR9zWUxDwGjspA7hsBx3/TO3B3eQfbBMZz/856o/QB
+	qK22Pf4ZmSMQxci3VY7Jhtciiw/4MSlcesS4Srh0Uevhfy9Kw4lHM0ENXuqhM/a6Bxsn9Y5WoxV
+	mhbM8waflH8U6qeqMGlhcazbCrVQxW/eESjjDKo/YBe/6bzCd8PzYzziHA4GL6DpPREM8AjcUoY
+	dAO4Iu7j4K3DVirrL4S6DR3Lrd/1B2NRDvEutl9jMYKt3Ermnqvn+U8AFkpstvAGola3Y/qeIaC
+	dFz525pZMZwOuT16/HryRAtxAVeaT
+X-Received: by 2002:a05:6214:8616:b0:91c:7a04:e7d with SMTP id 6a1803df08f44-9213498ae90mr668582796d6.4.1796078362782;
+        Mon, 30 Nov 2026 14:39:22 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349d14d1sm308309456d6.18.2026.11.30.14.39.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:16:45 -0800 (PST)
-Date: Mon, 30 Nov 2026 18:16:42 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
- vincent.guittot@linaro.org, tglx@kernel.org, will@kernel.org,
- boqun@kernel.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
- tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org,
- longman@redhat.com, ridong.chen@linux.dev, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
- bigeasy@linutronix.de, clrkwllms@kernel.org, parri.andrea@gmail.com,
- m.szyprowski@samsung.com, kayracizmeci@gmail.com, weihengqiuu@gmail.com,
- linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- stable@vger.kernel.org
-Subject: Re: [PATCH v12 20/43] sched/deadline: Do not truncate a bandwidth
- to 32 bits in __dl_add/sub()
-Message-ID: <20261130181642.23d46e0a@pumpkin>
-In-Reply-To: <777f6ac1-d7e2-43cf-b9c0-19cd5bebf8a6@efficios.com>
-References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
-	<3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
-	<20261130141225.1e78e5f2@pumpkin>
-	<777f6ac1-d7e2-43cf-b9c0-19cd5bebf8a6@efficios.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Mon, 30 Nov 2026 14:39:22 -0800 (PST)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -113,99 +89,100 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 04/32] mm/shmem: fix commit limit bypass with very
+ large shmem sizes
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
+Date: Mon, 30 Nov 2026 17:39:20 -0500
+Message-Id: <179607836008.412063.11366741692063526398.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Mon, 30 Nov 2026 10:26:19 -0500
-Mathieu Desnoyers <mathieu.desnoyers@efficios.com> wrote:
+On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+> VM_ACCT() uses PAGE_ALIGN() on a loff_t, a signed type, which overflows
+> for sizes in the last page up to LLONG_MAX (MAX_LFS_FILESIZE on 64-bit).
+> 
+> With the default shmmax and shmall, userspace can trigger this through
+> shmget(IPC_PRIVATE, LLONG_MAX, IPC_CREAT).
+> 
+> Consequently, the resulting negative count makes __vm_enough_memory()
+> succeed and lowers vm_committed_as such that it will go negative. This
+> effectively disables the commit limit with vm.overcommit_memory = 2 for
+> as long as the shmem file exists.
+> 
+> Let's fix it by avoiding PAGE_ALIGN() and just using DIV_ROUND_UP_POW2(),
+> which cannot overflow. We now reject such problematic sizes with ENOMEM,
+> like any other size above the limit.
+> 
+> On 32-bit, VM_ACCT() can still return numbers that don't fit into
+> the long that __vm_enough_memory() consumes. However, only ftruncate()
+> to 8 TiB or more, through an fd obtained via /proc/$PID/map_files for a
+> shared anonymous mapping, can trigger that, which requires CAP_SYS_ADMIN
+> or CAP_CHECKPOINT_RESTORE. So we'll leave that alone for now.
+> 
+> This has low urgency, as it only affects systems with
+> vm.overcommit_memory = 2.
+> 
+> Fixes: 09cbfeaf1a5a ("mm, fs: get rid of PAGE_CACHE_* and page_cache_{get,release} macros")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-> On 2026-11-30 09:12, David Laight wrote:
-> > It looks like the casts were added to avoid an expensive 64bit divide.
-> > So I'm not at all sure it is sensible to remove them. =20
->=20
-> The divide runs rarely, so I do not think its cost matters here.
-> __dl_add() and __dl_sub() run only when deadline bandwidth is
-> admitted, released, or moved to another root domain:
-> - sched_setattr() and sched_setaffinity();
-> - a cpuset attach, CPU hotplug and a rebuild of the root domains;
-> - a write to the parameters of a deadline server in debugfs;
-> - the load or the unload of a sched_ext scheduler;
-> - a task that leaves the deadline class or exits;
-> - a task that wakes up or migrates into a root domain that does not
->   count its bandwidth. Patch 14 of this series adds this case.
->=20
-> Each caller first counts the active CPUs of the root domain, with
-> dl_bw_cpus().
+reproduced with overcommit_memory=2 and some crafted shmget()'s
 
-=46rom the above it seems like that is 'almost constant' so doesn't
-need recalculating all the time.
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
-> __dl_update() then writes the extra_bw of each of them.
-> Next to these two loops, one divide costs little. div_u64() is one
-> divide instruction on 64-bit, and one or two divl on 32-bit x86.
->=20
-> > Changing to (u32) is enough to stop the sign being flipped and requires
-> > 4096 CPU before there is any overflow. =20
->=20
-> Two problems with (u32):
-> - In __dl_add(), -((u32)tsk_bw / cpus) is an unsigned int. The s64
->   argument of __dl_update() then gets a large positive value.
-
-Nope, the unsigned int is converted to u64 before being converted to s64.
-The existing code is doing a signed divide so can generate 'very large
-positive values'; just changing 'int cpus' to 'unsigned int cpus'
-would also have the same effect.
-
-> So
->   extra_bw would grow instead of shrinking.
-> - x86 with MAXSMP allows 8192 CPUs. A sum of bandwidths can then still
->   pass U32_MAX.
-
-That probably means that a lot of the '<< 20' should be '<< 19'.
-
->=20
-> > If this code runs every time a deadline process suspends it could
-> > get very expensive even without the divide. =20
->=20
-> No. A deadline task that blocks or wakes up changes only running_bw
-> and this_bw of its runqueue. At a wakeup, only the last case of the
-> list above calls __dl_sub() and __dl_add(). It does so once, when the
-> task changes root domain.
->=20
-> > The code seems to have loops across all the cpu - so I'm not sure how
-> > well it actually scales for large systems. =20
->=20
-> Those loops are already in v7.4-rc2, and this patch does not change
-> them. They run only on the paths listed above.
-
-Indeed - that doesn't mean it is a good idea...
-There is nothing in the commit I read that added this code that mentioned
-anything about performance.
-
-> > I'm also not sure of the locking for the 'rq->dl_extra_bw +=3D bw' in
-> > __dl_update(). =20
->=20
-> Good point. __dl_update() writes extra_bw under the dl_bw lock of the
-> root domain.
-
-Are you saying that either there is only one rd->span, or that they are
-all disjoint.
-Otherwise there can be two updates of the field under different locks.
-
-David
-
-> grub_reclaim() reads it under the lock of its own
-> runqueue only, and reads it twice. A write between the two reads could
-> make u_act wrap around. A 32-bit kernel could also read a torn value.
-> init_dl_rq_bw_ratio() also writes extra_bw without the dl_bw lock, from
-> the handler of the sched_rt_runtime_us and sched_rt_period_us sysctls.
-> It sets extra_bw back to max_bw, which forgets the bandwidth already
-> admitted. All of this is already in v7.4-rc2. I have only checked it by
-> reading. I would rather fix it in a separate patch.
->=20
-> Thanks,
->=20
-> Mathieu
->=20
->=20
+-- 
+~Gregory
 
