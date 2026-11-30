@@ -1,77 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.45.249
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796003639;
-	b=drbGiNEys60IuWGRHqqzXSwMF/fdvELLH5UARUPprgFAifDpXhje+Tbpt1VRN8bLupui
-	 WmucdVrPcyXbpm5ooJ51EfQSdAa7rdh1DW7YdhF8PQg9tuxeBCD7CADB60xa4l92Uquf3
-	 +WEWBszENUObRUBBW62no13kLqY8NgUb8ab+7cPbXt+lcbaR5v1SXBhQfxp2e3CyftGo2
-	 xMQbrf02EmWSj/w/bgiSowQGk+SB6MO6AuWUUDQEa2EsZe23WKZxHSPqOzct68Ghbe8pz
-	 ZAic8GU8vkgPurqBfU0xevDqlN91+hhf3zCAVmkIH4+A0B5jR3GB8DzXkpRCgbftDhw==
+	t=1796003644;
+	b=umSyTpE1rcmVhXC21vPqxoWsMt0rRtE1hOut2um7uljeagL6QI0zuZgeOWcQvat6KXJf
+	 2GPlDjBrxfkbFUHlmPsguQof4nE7WTpfbmSrvYdSmhVP7ii/c/OcSWOXcQxB8OXbfig/r
+	 87gaxg/Ey8Q9pOXMIq17zVMOj5voMME0fs5gutVyeX8OtglzaM6gODTkNGOMwX8LJ6j+e
+	 A4Dvp5wHPQl5ei6NVslrk3hvUj8W+/vsN40S4Hr95Q3lPT1fo3uNyUnJ1/iYPoejdQ+M2
+	 /b9aAGNmfXwdBZYQICi6y+azc5ZdOaYGFhNGW0TtIbU8tfVJ/ahyYPzAP1j59NNuDNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796003639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796003644;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uzma+LlWDwPUXn6B0+LzO6Mr2YZxqdwQ/EqvqBcLJSY=;
-	b=UdZQxSQWfKMJb9OFLQGGuG/THNT/oxFRV036gzXBq123j5KSWHTrkPpDpdPIn+6UQ/ms
-	 AH64Ru7BnlAd6XNTrit5tryd0zly6O+lK4P1mz4cQeJpRgo1qxTWdWxjnA5D6dhydbuKZ
-	 EjqOJ/tNPJUjY/IgaR1dkm2M73mdyCj1ciI8qvjAvgQGc0Oy6LA6OKwlHFo1y0HM9LA3n
-	 8pR4bRb+9wqLIkeFTAh5KkXVHniVT2Vbr/MQIGvWjccMZ8ftTgSeG0OTOQt6UEBeIFH2k
-	 ev75rmWR8Fzey2At2gt+s3yfz/KPthu8NZe8WkZLRngrTpzxtDe19MPaiwq6qU6prwg==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Fm9NNLO7OYXH+m1yuwMJ6+bXcGkXR9yNfrtMDQH0xck=;
+	b=LIYh72wWnJNUDwBiHZe5LydbdbYkwugF29YXD8YRbhBmMYXvUKhl1t9Ow+znj5LbkrzZ
+	 7ijeaUxl2DFU9wZUQtQ8xKFy/fJj/F/Di6/rgFHKYHaVwzQz5LSDg2tSmECgg/KDrbewT
+	 P/CxMbrZ+Qj/D8Cts5Tip5K+SmCSbRY/aTXs2NdGBIKJUgHzd4wsxAEjGxhhDCheldFud
+	 6xFOMU2O9YRUHKkL0Nnk9ib08VwJwNyYU+gTEihLC9zourf4U4BSnCQdIy07YbjZxUh9X
+	 nXnMbCXsLTKOU6bL6xOU80cn8EfRg62+S3H/TY8wlzTx6lPm2ouuUnKcVRkq2gF9r9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hitachi.com;
 	spf=pass smtp.mailfrom=hitachi.com;
-	dkim=pass header.d=hitachi.com header.i=@hitachi.com header.a=rsa-sha256 header.s=hitachi-com-20240118 header.b=O22K8afv;
+	dkim=pass header.d=hitachi.com header.i=@hitachi.com header.a=rsa-sha256 header.s=hitachi-com-20240118 header.b="Cws69ga/";
 	arc=none smtp.remote-ip=139.138.45.249
 Received: from esa.hc514-86.ap.iphmx.com (esa.hc514-86.ap.iphmx.com [139.138.45.249])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EFE3606A325
-	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 01:53:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EFE3606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCC9606A31C
+	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 01:54:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FCC9606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hitachi.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hitachi.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hitachi.com header.i=@hitachi.com header.a=rsa-sha256 header.s=hitachi-com-20240118 header.b=O22K8afv
+	dkim=pass (1024-bit key) header.d=hitachi.com header.i=@hitachi.com header.a=rsa-sha256 header.s=hitachi-com-20240118 header.b=Cws69ga/
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
   d=hitachi.com; i=@hitachi.com; q=dns/txt;
-  s=hitachi-com-20240118; t=1796003638;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=jhqXCgT54JsDaOf14qZLPxHhwA7wc7RmfbcfV0ocBAM=;
-  b=O22K8afvwgSRj5l8GhkD1nOiPk+mt0Z+v28bx6Rk316gocKk+xOsgDvN
-   oNGWHhnAaYOUqLzU8V4rLCLbTAaYYlqechDoS8l67iCthu93guKZ4g5dV
-   0pcMlBFqG9aRsVjOYHFTP9bbNm7uqjtWAs449MDXF/kZPazzcRH/plMyb
-   w=;
-X-CSE-ConnectionGUID: lowjWkh8T1GDtKZ4u7/TrA==
-X-CSE-MsgGUID: gbpJiolzQmGwTtibFlSq9A==
+  s=hitachi-com-20240118; t=1796003643;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=1NzTuUp56lvdvQQylWhm3dMWY8iZneas2Hy9Z0mvhBw=;
+  b=Cws69ga/9AmXY7fwHUlBMMeKjoVPEjE/fXjLR6TOh58jLKR6b/DMnIw/
+   snhtrQXzXatQ4+1lGEd5g8arseH+iI3Ngkwy1U0bQ5ATf4Ymi4+6JPlth
+   twdS5vyJ7kMF8S5uXulZ1JPYvr/p0oWahd4zdD+6DNVWj6jIYjI49E1g0
+   I=;
+X-CSE-ConnectionGUID: xI7RJnaNR56PlVtgdAsENA==
+X-CSE-MsgGUID: PU4rx+fVSdmKXlFcwY1Y/w==
 X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
-   d="scan'208";a="595222600"
-Received: from unknown (HELO mlsv2.hitachi.co.jp) ([20.18.96.99])
-  by ob1.hc514-86.ap.iphmx.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 30 Nov 2026 01:53:50 +0000
-Received: from mfgw12.hitachi.co.jp (unknown [10.178.97.249])
-	by mlsv2.hitachi.co.jp (Postfix) with ESMTP id 7E010405169;
-	Mon, 30 Nov 2026 10:53:49 +0900 (JST)
+   d="scan'208";a="550110313"
+Received: from unknown (HELO mlsv1.hitachi.co.jp) ([20.18.96.99])
+  by ob1.hc514-86.ap.iphmx.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 30 Nov 2026 01:53:54 +0000
+Received: from mfgw10.hitachi.co.jp (unknown [10.178.97.247])
+	by mlsv1.hitachi.co.jp (Postfix) with ESMTP id C4233405C14;
+	Mon, 30 Nov 2026 10:53:53 +0900 (JST)
 Received: from bandara-OptiPlex-5070.yrl.intra.hitachi.co.jp
  ([133.144.234.40])
-	by mfgw12.hitachi.co.jp with ESMTP
-	id XqaTxHHCl9Y0LXqaTxFT4C; Mon, 30 Nov 2026 10:53:49 +0900
+	by mfgw10.hitachi.co.jp with ESMTP
+	id XqaXx8lF1QV4BXqaXxHRfn; Mon, 30 Nov 2026 10:53:53 +0900
 From: Takuo Koguchi <takuo.koguchi.sw@hitachi.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: cip-dev@lists.cip-project.org,
+To: cip-dev@lists.cip-project.org
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Harry Yoo <harry@kernel.org>,
 	linux-rt-devel@lists.linux.dev,
 	linux-mm@kvack.org,
-	cgroups@vger.kernel.org,
 	Steven Rostedt <rostedt@goodmis.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Harry Yoo <harry@kernel.org>
-Subject: Re: [PATCH] memcontrol: protect drain_local_stock() with get_cpu_var()
-Date: Mon, 30 Nov 2026 11:15:15 +0900
-Message-Id: <20261130021515.2135441-1-takuo.koguchi.sw@hitachi.com>
+	Jan Kiszka <jan.kiszka@siemens.com>,
+	Pavel Machek <pavel@nabladev.com>,
+	Ulrich Hecht <uli@fpond.eu>
+Subject: [PATCH 4.4.y-cip-rt v2] mm/memcontrol: Disable preemption in drain_local_stock()
+Date: Mon, 30 Nov 2026 11:15:20 +0900
+Message-Id: <20261130021520.2135485-1-takuo.koguchi.sw@hitachi.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261125151934.-RufHHEw@linutronix.de>
-References: <20261125043900.3618611-1-takuo.koguchi.sw@hitachi.com> <awb6bJ1-_8zeyTYQ@thinkstation> <20261125151934.-RufHHEw@linutronix.de>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -83,50 +81,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Sebastian,
+On v4.4-rt, drain_all_stock() calls drain_local_stock() directly for
+the local CPU, in the context of the task that hit the memcg limit in
+try_charge(). Since commit 6026be2f750c ("mm/memcontrol: Don't call
+schedule_work_on in preemption disabled context") that path holds only
+get_cpu_light(), which disables migration but not preemption; without
+CONFIG_SMP it is just barrier(). For the other CPUs it runs from a
+per-CPU worker, which is pinned but also preemptible.
 
-> This breaks PREEMPT_RT and is nonsense. this_cpu_ptr() should not create
-> any warning here and if it is then something else is broken.
+consume_stock() and refill_stock() use get_cpu_var() and assume they
+have the per-CPU stock to themselves, but drain_stock() can be
+preempted. It reads stock->nr_pages separately for the memory uncharge,
+the memsw uncharge and css_put_many(), then clears nr_pages, drops the
+css reference and clears stock->cached. If another task on the same CPU
+uses the stock in between:
 
-Sorry, my changelog was misleading. There is no warning. The problem is
-a race on the per-CPU stock that corrupts the memcg counters.
+ - pages taken from the stock after they were uncharged leave usage
+   below cache+rss;
+ - a batch remainder added before nr_pages is cleared stays charged
+   with nothing behind it, and memsw no longer matches memory when it
+   lands between the two uncharges;
+ - a refill between clearing nr_pages and clearing cached leaves the
+   stock as {NULL, N}. Older 4.4-rt kernels then oops in
+   page_counter_uncharge() on the next refill_stock(); with the
+   "if (!old) return;" check the N pages go to whichever memcg charges
+   next.
 
-> There is no need to disable preemption here, this is invoked from a
-> per-CPU worker.
+On a single-CPU ARM board running PREEMPT_RT_FULL at its memcg limit,
+a stress test makes memsw and memory drift apart within an hour. In
+the field, memory and memsw were over-counted until the memcg was
+OOM-killed with far less memory in use, and a 4.4.62-rt73 based kernel
+hit the NULL pointer oops.
 
-On v4.4-rt it is also called directly, from drain_all_stock() for the
-local CPU:
+Disable preemption in drain_local_stock() with get_cpu_var(), as
+consume_stock() and refill_stock() do. This is fine on RT:
+drain_stock() only calls the lockless page_counter_uncharge() and
+css_put*(), which releases through swork, and refill_stock() already
+calls it with preemption disabled since commit 8f3f54d23507 ("Revert
+"memcontrol: Prevent scheduling while atomic in cgroup code""). With
+this patch the stress test shows no drift and, with
+CONFIG_DEBUG_ATOMIC_SLEEP=y and CONFIG_DEBUG_PREEMPT=y, no splats.
 
-	curcpu = get_cpu_light();
-	for_each_online_cpu(cpu) {
-		...
-			if (cpu == curcpu)
-				drain_local_stock(&stock->work);
+Mainline and v4.19-rt are not affected: drain_local_stock() runs with
+interrupts disabled there since commit db2ba40c277d ("mm: memcontrol:
+make per-cpu charge cache IRQ-safe for socket accounting").
 
-This runs in the task that hit the limit in try_charge(). Since
-6026be2f750c only get_cpu_light() is held, which does not disable
-preemption (on our !SMP board it is just barrier()). The per-CPU worker
-is pinned but preemptible too.
+Fixes: 6026be2f750c ("mm/memcontrol: Don't call schedule_work_on in preemption disabled context")
+Signed-off-by: Takuo Koguchi <takuo.koguchi.sw@hitachi.com>
+---
+v2:
+ - Tag the subject for linux-4.4.y-cip-rt (against v4.4.302-cip115-rt63).
+ - Rewrite the changelog to explain the race (v1 read like a warning
+   report) and add Fixes:.
+ - Comment: get_cpu_light() disables migration but not preemption.
+ - No functional change.
 
-So drain_stock() can be preempted while another task on the same CPU
-uses the stock through consume_stock() or refill_stock(). drain_stock()
-reads stock->nr_pages separately for the memory and memsw uncharges and
-clears nr_pages and cached in separate steps, so the counters drift
-apart and the stock can be left as {NULL, N}. On our 4.4.62-rt73 based
-kernel that ends in a NULL pointer oops in
-page_counter_uncharge() called from drain_stock(), on every charge until
-a reboot. On v4.4.302-cip115-rt63 our reproducer shows the drift within
-an hour; with the patch, it shows none.
+v1: https://lore.kernel.org/r/20261125043900.3618611-1-takuo.koguchi.sw@hitachi.com
 
-As for RT: refill_stock() already calls drain_stock() with preemption
-disabled since 8f3f54d23507, page_counter_uncharge() is lockless and
-css_put*() releases through swork. With CONFIG_DEBUG_ATOMIC_SLEEP=y and
-CONFIG_DEBUG_PREEMPT=y I saw no splats. Is there a sleeping lock on this
-path that I am missing?
+ mm/memcontrol.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-I will send a v2 with a changelog that explains the race and a Fixes:
-tag. If you prefer a local lock covering all the stock users, I can do
-that instead.
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index f9d80952723c9..adaedb369c26a 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -1933,14 +1933,22 @@ static void drain_stock(struct memcg_stock_pcp *stock)
+ }
+ 
+ /*
+- * This must be called under preempt disabled or must be called by
+- * a thread which is pinned to local cpu.
++ * Drain this cpu's stock.  Called directly by drain_all_stock() for the
++ * local cpu and as a work item for the other cpus.  Preemption is
++ * disabled here because neither caller guarantees it on PREEMPT_RT:
++ * drain_all_stock() only holds get_cpu_light(), which disables
++ * migration but not preemption, and the work item runs in a pinned but
++ * preemptible kworker.  consume_stock() and refill_stock() run with
++ * preemption disabled, so this keeps every user of the per-cpu stock
++ * serialized.
+  */
+ static void drain_local_stock(struct work_struct *dummy)
+ {
+-	struct memcg_stock_pcp *stock = this_cpu_ptr(&memcg_stock);
++	struct memcg_stock_pcp *stock = &get_cpu_var(memcg_stock);
++
+ 	drain_stock(stock);
+ 	clear_bit(FLUSHING_CACHED_CHARGE, &stock->flags);
++	put_cpu_var(memcg_stock);
+ }
+ 
+ /*
+-- 
+2.34.1
 
-Thanks,
-Takuo
