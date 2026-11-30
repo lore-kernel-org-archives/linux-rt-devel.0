@@ -1,106 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.99
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796052483;
-	b=zR9GPwYUBL6ZSumRJq8Uf2OahegHvKgeaDuy0TFo9eWXpc0h3yp6NBKase5Hic+cUF/g
-	 NgZmMaAb031R2YLaS4pWa0axTOKAhGYXVNUovVtxbLOd2rP8axesQ9vsnX5LBshChGF6u
-	 9n1w6ARiuRjlGT3gNzj2NRA5BLGKZSwvflsGvMiLy/MickWtn6vRYI7PBsdAYMfRUVnVT
-	 zb2k8kdQb6zznMRNluKC0ICOQU7pMJUQ7bnds+tH3jczDP2Una0DLomIaA4qMVN1WeLyr
-	 OH+0NvI0v01qkqDaW6nsP8oaG05Z41F79rdoZWdJgMLp/4wT1+mYjDn2+ESGN6Mu3vg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052483;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=SeD0O2/DffWmj9i/TGkm7XiOI1Y+6iFu1EjI59Pbz98=;
-	b=XgtS4Tff5IQwWLqMrwnDYlR+nE1nJM/LRTTBN2SZr87eMKF3RAR9dsLrhkHZlYv3vgVU
-	 TkiYJDgD4VQVtM7DVVLZSt/JaRokn6LpktWTQE6mrnxgxL8G1BiC7iTwLqZs1i7MPuMQF
-	 Uzw0xpFwKayZxKUZGElFRJFGHz3JdsXJmFfOvXCQtrNu47kFctrNxtcQQv7nN0k72gt0N
-	 GnDQ4PsI3MQRmZP2IBdMAm7EwV0DSEVVNzPclOcf/Ew0ymWumFXwWTS3VCAWNB6JSypTL
-	 eujUG7BqlVF/BipA0gNkszP906xeNTJnGhMO8hZVUe+kqGvWV5nN3nupIM7ZXxkObOw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=iOGTmR9I;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.99
-Received: from YT3PR01CU008.outbound.protection.outlook.com (mail-canadacentralazon11020099.outbound.protection.outlook.com [52.101.189.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796053176;
+	b=BdC24L7q/dWJNlj6p2Yr/oxIbdbEJOqfcMkPRQTrjfhHF+xNmvUB1dyGgC60o5yH+eyt
+	 HLOrAKHV2Rf9F7T6pIftCkw9Pt8+SYRFUpvkP4+A5ljJzsd/Lszqkr75fKAWurdpNnkZp
+	 Dov+IYA4rGfNm2tlycu2Gl5uxfM671AGRN7gF2UNj7iUdNHeRVSyjD29AAt9FIaJvBOdv
+	 vedVLp4WVMg13l6xM+h7KJCjeOqAb/EuDAgvjQkfeqRw2TlgFdYkcpp8YSVcMN1OValsl
+	 18RI7OsDOKSQUtyXIwd0f08fXUFgBsVEty3vRafaMv7HhCoCNoSpn00JGp/NN4s13Uw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053176;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=ZknYY32bOLMWj4X3svF5I/RKfngrsY8Ri+Hmz4W2LVc=;
+	b=zJjAxbf2jVmow7csThDZTmSlVSCs4GxkVOTNbLEapL0z4OvkHXsFcL2zulbgKgjIVJxn
+	 1FtlsB/FMgMwEd642cJagWWDefimsQ6QrXq1X+GDffLMpjigW7ksWc1HP69D9beHI0ckY
+	 vZXHx/RX7lg6Sy/eYRmelw2f4ELfh/YQIPClx6uuiMs2ItO+FCDNtUIi7mFcaT8Q1MEMF
+	 zxQz2xvzjLrzA8fAkF3I0qXqtXF3/dQ9SNbl+oFhD3DpsCIrIVZoP7MQFzf3xZwXgNNUX
+	 oA8If0i0tx2zeHSenhwgpA54lLR5W//6B41wtV2QqMIPILHLKZGiuixC5BPQibt2gWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="dwnwKvU/";
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D842606A320
-	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 15:28:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D842606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1891F606A325
+	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 15:39:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1891F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=iOGTmR9I
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vj8qWUCS6eMtZdMQjPaVZhRMLnqKpUTS12xi9aBDNr75rmN7kXOphONBo7sX3xOyM9W8luk/tinrKiHhvnbCalbiXiU35Gl2JQbUOYUNP3TvBCrOmGjgavSfXVozdopjrX/4g0Iy/ZAviCa3Pu2QoXINQKfwssmVrwwgkrBgAlcvMSga7IZFKYKBShsGMWD9JwC0gacakZ9X/EVhVKwz5Q4n3OcZwSx3ux/T60IX4YChLLVpKfRC9v6HbCRM0fa2QlGsL6kfzoXMl5t2onF2M1+5mn8qvcseFdudBJF3p50o7poN0hZ0c4iHXG+OH3vnvR8EeM4gaxVQITSvYBlxyg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SeD0O2/DffWmj9i/TGkm7XiOI1Y+6iFu1EjI59Pbz98=;
- b=MnHVwilk2sm4gp8cHER0q4VxpSV/2ao3m6yI04paTEuHBJJg2iuaXZfVT78PbGLB2R7w3mL7MUtMG2Lx6wKi2WmYgUo183neB6N0LmR6xtrQ3vbzNuSt6lhNOyyqCS41MiD8poEPXn2UZDvARPLxUK5lNn12tthwzcQQzj+ZNsdlZZyANkpuImFWHObm/h+MFzYvdFAWKfHRVqm/lxnIlk5OPuQz2rnTdD43f9tfA4tbVM0hgm1vaotJbD4u78sEfZG6FEc6Hcq1lBimmU0QkBK2CCMW+aliS3kH76BObTVr/Y+s07lyF2f5457/yTfidyxuy5C5WokOJ5Y8CK+uyQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=SeD0O2/DffWmj9i/TGkm7XiOI1Y+6iFu1EjI59Pbz98=;
- b=iOGTmR9I5m4KDb3H0BPLUn8V8OE4gHqGPswHQELAt9ZuVPwN9kbcWfVWy+Gf7fMTfFJk66D/xQdUdhVSYJMas/6Cpl7JYdPyy7eJ8WBAaw8gOnWy/RWkyI/lVhmgfUt6W9IK2LP2CVQtuHT+mT8h+kiERkRkpfFHw8S3vZ3uCCDlmlpp4awZD086+fCcQ7qGXNAK4roGeMnxPyhpVA1hIQlo5yikaj5fUm/PFJeZOOKu1fqgDaeNNLLzmhAlJRgiLCUwvqZ3OrcUksXUH0RMRamCy5+ZqoN8mqIaCaZnFfh+OolduuRs5O29AdWH1IvwmT2xi0Xf/ds+WNSuxQKnRg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by YT4PR01MB9751.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:e7::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 15:27:58 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 15:27:58 +0000
-Message-ID: <a7dfc111-d114-42f7-98be-4d1489cc6a21@efficios.com>
-Date: Mon, 30 Nov 2026 10:27:57 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 27/43] sched/deadline: Replenish a throttled task
- boosted while asleep
-To: Juri Lelli <juri.lelli@redhat.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
- tglx@kernel.org, will@kernel.org, boqun@kernel.org,
- dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
- luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
- mathieu.poirier@linaro.org, longman@redhat.com, ridong.chen@linux.dev,
- tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
- bigeasy@linutronix.de, clrkwllms@kernel.org, parri.andrea@gmail.com,
- m.szyprowski@samsung.com, kayracizmeci@gmail.com, weihengqiuu@gmail.com,
- linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- stable@vger.kernel.org
-References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
- <20a888f86e1cf2d286e5848b10e419c0a5e2a3af.1795771148.git.mathieu.desnoyers@efficios.com>
- <aw2MywDTn3-4OkuK@jlelli-thinkpadt14gen4.remote.csb>
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <aw2MywDTn3-4OkuK@jlelli-thinkpadt14gen4.remote.csb>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YQBPR0101CA0338.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:6b::6) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dwnwKvU/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796053176; x=1827589176;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=ZknYY32bOLMWj4X3svF5I/RKfngrsY8Ri+Hmz4W2LVc=;
+  b=dwnwKvU/jKgJxEZw9kyDH/mUdrJc8CeSZTgyNLGidODHHLXxvH7M5DCG
+   UmM6U4Ncx33lvOaLjFaO8nc9Wl5qs3pE2QSOrA6giZ70rWSEH4S8xp1SE
+   cqhFzi72zEAzt4GFqtcyoHLF9vCvJOWPu00tutw16NC+UjNkpnDPne9M7
+   XBMeYM6KIAtaYwCoJsYNloJFC1fy0dBIHXttjYvXqHAqf3yIs7vFj/EXT
+   Bw8FmKiAsfCdNdzJkbx2BI9WwldjTPMTFB7VxKA6CXJpXdS6ADqfw+HGM
+   s64Ttp638eqKoy5xx/KCNBVDtvPFq7yWGd3vunIbYRw3I3EcKvLXR7wgO
+   w==;
+X-CSE-ConnectionGUID: PEWVhz2STnmJ2u7zDdXsnA==
+X-CSE-MsgGUID: P6HXH5Q2RbaSznsUvdJs9w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4770539"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4770539"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 07:39:35 -0800
+X-CSE-ConnectionGUID: jHAHAYamRj+M/FRGh2dr1Q==
+X-CSE-MsgGUID: 6x08+ftCQfaAwk1MfTzEbg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13204888"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa002.fm.intel.com with ESMTP; 30 Nov 2026 07:39:33 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 7E7EC98; Mon, 30 Nov 2026 16:39:31 +0100 (CET)
+Date: Mon, 30 Nov 2026 16:39:31 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Badhri Jagan Sridharan <badhri@google.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Juan Yescas <jyescas@google.com>,
+	Amit Sunil Dhamne <amitsd@google.com>, kernel-team@android.com,
+	linux-usb@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v2 4/4] usb: typec: tcpm/tcpci_maxim: only complain about
+ vbus when sourcing
+Message-ID: <aw2Ys_-rHqdv_rMZ@black.igk.intel.com>
+References: <20261125-max77759-wait-v2-0-9914b985c00b@linaro.org>
+ <20261125-max77759-wait-v2-4-9914b985c00b@linaro.org>
+ <aw1uKNpHqBP62jeF@black.igk.intel.com>
+ <feb397b6850f0b25c5fb1304f20bdbb0bb73cd5d.camel@linaro.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -110,92 +92,56 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT4PR01MB9751:EE_
-X-MS-Office365-Filtering-Correlation-Id: f4af1ed4-aaf1-4661-89f8-08df4ef683a7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|18002099003|22082099003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	5Bw6s3ElURsNiQBj7ASxjXaOeJHM3y9DiyvQfr1xXRBrcnb3F7sLxhxaoUguEQmlUZLjCzFO/otEPWI73lchRAn0+CrGp7W/zfSdbADhewDZZAzZ/+kXxYoccVnulOxks3VBiG29nWH5IZlnEtFVN4twAa9jSj8UdTQxUGTFYmwC84PY8QckjEbRpZXshdwujFuX+q108/Bw1CykaKCCAHWq+NH11+yloHSDRKVoi1sqlsdCmstqdPZfvBof05gwTEfqkdVP9q42PDsJK9PX5wSgJh7t3rcnvqWt3eqZ/r4UJvnQZbLjnqH4MoR+ZRVY6ITlf97yalHmT7Oi31JJJdk3stQhdw8l0V4p56cENl2frpxxDD0p3uwv/tmRy/zuI0+yFzyThJ2D27INmLUWbl1YN21ySasUZ2/oOLjRA/JNuniGE+rEDD83ofis5WAKEFw+pKr9JaHTWga73SCxL4ATCgZLSETo4+xydijkFpDoczhzG9Mpc5PkVEJY9oJBkTWM7S8hM8t+r3V9LxRVqN8xIEnpw4Lsk26EoyHhl8IolUrtPiAtRkTHcAJp6lLMJKu8iTuwkETNaGrTGjroi5Z0DQgrJRDZvVK8HnLhsGc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?S3A4S1ZSc2lnVG16eWJGQ2RFWExYNjE3dmVUOWozckNaeTdlRzZkU1JvS21M?=
- =?utf-8?B?TWVQaTB5U1JjQXM0UEt0V2R2WHlQclJvb3YzZnA3cUlCK3RTam96aCtEUmFC?=
- =?utf-8?B?U0pBZWZaalRLaWp4eWE5MmNpaGZuWC92V2txRmlaWkZXSUtWNmJSU3ZpdDZF?=
- =?utf-8?B?bFd3U2JSWUg2MW4vVUdXY00yd1RwZ0k3M2QrZkdDU3lxUVJBU0lLRFFVbUVT?=
- =?utf-8?B?WG51KzZWeFFNcVBHdTZLM0FPRFVFLythTVNhdzljTGpQdzg0ZnY2Q2tSdTlw?=
- =?utf-8?B?MysyM2N0ZkJjVmZlUFZqN09nQUpKUTNpck1QQlZUNXNmYi9qUHNTWk9LNkc1?=
- =?utf-8?B?OERuUElEbUM2b29raGVJTm1lbkduT3M1NS9YcjN6UlYvNkVCdkNjcGVsSXRX?=
- =?utf-8?B?bEZPTUoyYzd6MGltWjJST0RxTGtJZ2tvM0J1NkMrZ0czcXZWdGlTN0xvY0pz?=
- =?utf-8?B?dzdFMWxETWl1VjRMMjF4Y21ESlZ5dWJ6RlVCQUdjaWNRd1lwbUp3TGMydjYr?=
- =?utf-8?B?bG9tZEUxN1BXWW5UZWZTTnF5YlpHY0lZRWMxSkw3ck5Vc3ZEZnJoN3orWWh3?=
- =?utf-8?B?bTVxZWtsS3FFWmZtVGs3aE1jQmhMSHpCZWk0cU5FM3hnWXZCeERRVWppL2Nv?=
- =?utf-8?B?Umh2WFdtZUFVdXJIY0crMTJMelpieUdFMjlEMmNDK0JnMkN6cEw5bkV3ZEdC?=
- =?utf-8?B?VngwV3FMVFlMZEc5end3azE2eUY3NkpMbWJNMjYvN2oyNE8zUlZWT1JxT3FT?=
- =?utf-8?B?U3JWTHJzQkR6dnBqZkJva1pnNWRrckJMSUZTa21xVEEzT01BYllBb3hiTmti?=
- =?utf-8?B?Q0RaY0diaHBSZFNTaHVHVmJDcXNkM29UTFVtblhpVTh0K1ZrMXNRT250Nzho?=
- =?utf-8?B?QWJPTzRSaUVEVWhQdTBhR2NObHp4YjdlT3JNT05TTDRGVzN1Y1N2UU9jZzE1?=
- =?utf-8?B?L3JscWlBenA3bnUyUTBIdlI1ZXRyazBhQzJFbUcrdWgwdzQvY0dOaVBRWGpn?=
- =?utf-8?B?MURhNlEwNEl3ZVFjZnNNY2dvd283ZCtQcEtxQlR1REhySHpzN3dhc0xQZXpH?=
- =?utf-8?B?UmV4WG1jelNZVDBMVUN5S2R6a0dnYlNtNnQ0MEtVNCtTNExhdlBYK3JnWE4v?=
- =?utf-8?B?bVBMaW1rODRHSThibEYwNy9pVmMvVWNSemk3V1hwREpJcUd4NDBrR25UeTJy?=
- =?utf-8?B?Y3VNcU9pb3lWeVAwSFFsaG9WME9FbFNkbmFNb2VtK0huRDZvMEMvN3NtQlJj?=
- =?utf-8?B?bkNmdy9sQ3ZnRnkwMDVMbnRUUm5tR0ZMYkVURVBkcG9BKy8xYTdSL29wQXJ3?=
- =?utf-8?B?YVIvOGY0VUhYT0tCUGp4Nkd0eGRNVmUyYkFmNUhreHVYRFpHNUMyaUhqOFBp?=
- =?utf-8?B?RmVxVzRhNVBXSkdyL1ROQ29ZcjhxNFh4SzN5ZDZHeHFuRVlnUEwramhMQk5m?=
- =?utf-8?B?VEJ1Wjcyc3VLS2I0dHVuaGJmZzNHVmk3bExzMm5TTjR2RW1jVStNUnhnSEYr?=
- =?utf-8?B?TmpqSm9JVEhWMDJ2dEcrUWNVd3BQcUhjTmVpMnE2c1phMWdtMGFVajJKdFFT?=
- =?utf-8?B?UXJVNnEvSXYwNUpNRjBKcFE4MTA0R3dqOWovSExPcE84SXFldUQ1WlFNSzl5?=
- =?utf-8?B?WW9GRWlJamlnK2tHaTRFOXNmU1NEMUYwWHVyWUpwZCtHK1ZFNnMxNjg4RXcy?=
- =?utf-8?B?Tm5KanVVaFdsV3ZiZ25na0FDNFdqcTR0QzN5dWxLT2pmd1BGek1kbGx2aito?=
- =?utf-8?B?cnVHT25wNUZxa1p5TDZhVGw2SHNzS0grV3JYa0NZcDdFVVNIZVFNVDVoUm1F?=
- =?utf-8?B?QkRRN3phOERDTHpQaFhjWmcwZktZY3o2VzJ3VTBPWDRid1lRU1JFZFh2UldG?=
- =?utf-8?B?cnB3N3NiRHo4amZzaU9SVVY3OFJjK09SZW9oWXlpdk9RdUtxNE1PR0l4RWVn?=
- =?utf-8?B?a0s3ZlQ4MUNYY3B6NThSZ0FZMmRSWVd5MlRkRlN4UjcyYjlxSjl5cmd3WUhB?=
- =?utf-8?B?MUpoQVVOamRCSGNYQkp2UDdEWEdST3NNUjhMNlhrZUpRVUpzYzJEZFlpcUds?=
- =?utf-8?B?NEtERDQrMVlwOXRHcmpqdFhGcjI4MXlUVG9PSW0yS2psUkRhVnVLWks1NzVZ?=
- =?utf-8?B?Z3RWSjZqL2M1WW9jMEZMOVNIOVdreHdzNHIzekgvdkd5S0dSa2doTFdJV1JI?=
- =?utf-8?B?c1Z6cm5ObURVaVRmc2I4VVNkRm83NGNodDJFaFNGNXhTTm03M2JUSlJHSWtF?=
- =?utf-8?B?V1NiUlZkSXo1WE45K0NiK0lieEc5WDhBRnp6UEY0UCs3UG1HaXF3VU96Q28y?=
- =?utf-8?B?eEtLNWs0a1AxejIrZFROOHNrN3VGT0VabUZQcnNpU1N1YjBwU2grN3BXVkNr?=
- =?utf-8?Q?RGUH/RqsToyCx8Cc=3D?=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f4af1ed4-aaf1-4661-89f8-08df4ef683a7
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 15:27:58.8476
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vQ+kK0ZTTgC+1MqeX5aSCIxmsd+MYzhROjzVnOazIFJy9xFbmU+GEBLRxtkKhmEnql/8JOwVAKYx8s1dfVnpKPJ1KSJQ6WEAUDSsptPRtU8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT4PR01MB9751
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <feb397b6850f0b25c5fb1304f20bdbb0bb73cd5d.camel@linaro.org>
 
-On 2026-11-30 09:48, Juri Lelli wrote:
-> I think the second one should rather be "sched/deadline: Hold a
-> reference on the deadline donor of a boosted task" (23/43)?
+On Mon, Nov 30, 2026 at 01:35:35PM +0000, André Draszik wrote:
+> Hi Heikki,
+> 
+> On Mon, 2026-11-30 at 13:38 +0100, Heikki Krogerus wrote:
+> > On Wed, Nov 25, 2026 at 12:16:58PM +0000, André Draszik wrote:
+> > > get_vbus_regulator_handle() logs a spurious "Failed to get vbus
+> > > regulator handle" error during probe and stores the ERR_PTR in
+> > > chip->vbus_reg even when sourcing VBUS is not requested.
+> > > 
+> > > During tcpci_register_port(), tcpm_init_vbus() calls set_vbus(false,
+> > > false) before the PMIC charger providing the vbus regulator has probed
+> > > (the charger's power supply waits for the TCPM power supply), or on
+> > > sink-only boards without a vbus regulator. Sink-only operation does not
+> > > need the vbus regulator, and max_tcpci_set_vbus() already ignores
+> > > regulator lookup failures when source is false.
+> > > 
+> > > Leave chip->vbus_reg untouched when regulator_get_exclusive() fails,
+> > > return the error from get_vbus_regulator_handle() silently, and log an
+> > > error in max_tcpci_set_vbus() only when sourcing is requested.
+> > > 
+> > > Fixes: 0c8935642cb0 ("usb: typec: tcpm/tcpci_maxim: deprecate WAR for setting charger mode")
+> > > Signed-off-by: André Draszik <andre.draszik@linaro.org>
+> > 
+> > Not for stable?
+> 
+> AFAIU, Fixes: commits get ported to stable if they apply cleanly, while
+> cc:stable is asking maintainers to do more work to ensure it backports,
+> i.e. deal with conflicts.
+> 
+> This here is just getting rid of a log message, for which I didn't think
+> stable would strictly be required.
 
-Yes. In the next version, the changelog cites 23 in place of the chain
-walk patch. It also says that a stale donor only makes the refill less
-accurate.
+So why do you need the Fixes tag then?
 
-> So maybe 23 and this one can go together, ahead of the rest of the
-> series? If it makes sense, could you please fix the changelog
-> accordingly?
+The only case where you can skip the stable kernels (CC stable tag),
+is if your patch is fixing a commit still in -rcX.
 
-Yes. In the next version, 23 and this patch are patches 1 and 2. This
-one needs only 23 and the first series. It carries your Reviewed-by.
+If you disagree, and think that the Cc stable line is unnecessary,
+then you need to update the kernel documentation. You can explain why
+the Cc stable line is not necessary in the commit message for the
+patch where you update the documention.
 
-Thanks for the review,
+But before that, please always include the Cc stable line.
 
-Mathieu
-
+Thanks,
 
 -- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+heikki
