@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051059;
-	b=Yg8TryuKJnvH/GiW6QtM80zqsWo49rUZHuYNvEXZbKZ0lpR3jIMlY7N/rYvqUtMMs2DB
-	 RJB4SXc2/xCE5ipL43Aqdt26ti+taB5/Uq7CrQpFBpGJ0/zH0si7GQomsg3gOZuQFbHSC
-	 hVZVxGET5UVkM5/1AvtJ9c9UXaE0651rA4wJMzK/ivlW9GbfCE7Y1/5lvbFShvi9kZZhb
-	 +DPriCgBqLaPUI13T6MWvt8rBujaKATh6Dgd20R34SzwbFXszk5BbeBXojhuHtBjCI0OK
-	 p+i/OKGLB4pWfq4bWzzSza8IfOlHE6OsMQt0oFCCUdtW4v8WRpB1DF7gQ+n7Gi8VUSQ==
+	t=1796052234;
+	b=FRubLNVG56+nH/p0Y5rnTjMwMl9VIzuMT1Jtbf5CwPWfHdVWxymMiu67cpI7e5idEed6
+	 xQKSB2BXC5jc7WhVp7FyfluCy0suLpIVqfldv/6XA4ziDxffh+SXtSdJZ+IaLLKgpPqXm
+	 g83ZptPzcLaONmqHVKTwsh3JiOEo5bH5YRRaFcYCPOo4tf+smVR3IN35Ws8gx5fzyBkzh
+	 C5mUJ/nSx+CXMTlBYtAyEpO2DF0JBvsGMjp9QKadoYRzrF04+HAZtW9/jUSKKNuRmh9co
+	 q7ng8JkfnMDZrcCzesiPgbAw3sdJjnPnubWiSLViibNHPX2KY4oeuVFwiKwUZh4AMjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052234;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=piBpSDOB89s4XQ22wgU3nnJUFnzHUwscHN3aiv51H7E=;
-	b=w4m+B4yrN2bt9FnsO5iFOzEp+ETLx1ASqriVXqW9Tm4F/2mrNXX71mZblhG8mcrTcBSr
-	 mKOV65cQD9JC4atiJhClILC3pmwOhXqUJyhFstQJ+Lohh4vNa8IRbA08b37ARbBeMRBwq
-	 EFpB9lDftlYFxs9O0uMICNBjchjHQn9gjxv7uYNCdUaXAr4wWDuXS4PiqJUKLdS+8/Rdc
-	 zcHYGzjsiBH+BGBEO1JnlQUiIViZX0BrLUSvIxXrmW1diOGpbJuW7vZcuniZXjYvb1TZs
-	 /c1tYOKCeQGOfetOdGiDqR57m420PeQyWaaxH069Uf0ltVFMhQQG3Gh/F6Xy0EAr6gg==
+	bh=B1qBNyw/FlKm7o7oAYTCu0sssFQ3N/EbRH9X9FwAUuc=;
+	b=gSFq2gvpxB9FhvBqq0/5EK70hBOyCFQ4BMarbCzPI5ViAVSCzEc3zrlXwgFOb/tw/dvq
+	 xRGc3x2dt35fOZpCfmKTS/IIoryWEc/zzGTK7yMlyYEKW0/XJKslAKBah1BoFefZGofgL
+	 yXW3Jp63Mkx6QRWu1jyPYZTPjn0WqHMEhw3HVRgjFRqtpuH4B9ANqByc9Tx5mOyAi3bnl
+	 6Kq02PRgO6S7aTnOGL9aUqpl9dGjYcJfp+SdxNowcftP5jmWmNDLOhEcN1sAdvh2Blg37
+	 pUW2djaNfpUxK7XOUlzrPP5nyWlUi4m//4X3Q5ANfORstVNuMxlIAMwAuvSWpldvYsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=A0UH9m8c;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6Khufdum;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0tvWkfiu;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cSYVDreS;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B770E606A332
-	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 15:04:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B770E606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D53A606A320
+	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 15:23:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D53A606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=A0UH9m8c;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6Khufdum
-Date: Mon, 30 Nov 2026 16:04:13 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0tvWkfiu;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cSYVDreS
+Date: Mon, 30 Nov 2026 16:23:49 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796051056;
+	s=2020; t=1796052232;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=piBpSDOB89s4XQ22wgU3nnJUFnzHUwscHN3aiv51H7E=;
-	b=A0UH9m8cWqRQD0peMPwdutxeyR4wF7ng2lyRzZoK3tSP9dDfoNnBWkXzJPbFV/pecFoook
-	fWyjyVcOnACixJncYd9Unu0GQnXrUn6fC1h8vrmTyI+LtQyeMkhxuRwM3uLE6/t0T2VWyy
-	KuSGjbE9/eJaOItyXMBY7+LnO9HXPQIaltFLYZdIyOqHPCI5BavO4bnhBMjG7aenuiGx/x
-	TOKqAVYQK5jAKxKaBBe5wbvj5wKTx57MjB4gaKf1HtX6fqh/LfQZ3nFFMnRWi3YyP1cK8S
-	KFYcSs5ZhxcURnIfJH/g3IENNCBqQ5xWzi8r2tDaLhFpkvofw4kgVVJQT9BKuQ==
+	bh=B1qBNyw/FlKm7o7oAYTCu0sssFQ3N/EbRH9X9FwAUuc=;
+	b=0tvWkfiulDXE6T8fN8A4NFIjTNPS1ZMaUy4QB8P7lze6tjjaosdb5JlrK9pZpDV9HMBFsg
+	RIhlXe+euSJ5hH3/OV4dnQHOpjCobhNKtj+bn8e1EEP7KnWh5ygTb/4GSY3o0oBfaeV+Ct
+	eo0EzqaHIm1zye7U+4tr6EqxKvH9flCdKqGBG6/DhT6fcEfolywrZ4dV5zxCwZffQzLDiF
+	aT/wn++J4PRaQG5ca5CZ8XkDelxJbNrOaYIGdT/XDsfawzdHXtf1kcohKWedcFMJPllEte
+	NL4OlFJnTjpJc+W9byRsF53wyPQVQeqj5iXXrlPU8Phmbqr+/lz+Hzx1m3J+eQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796051056;
+	s=2020e; t=1796052232;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=piBpSDOB89s4XQ22wgU3nnJUFnzHUwscHN3aiv51H7E=;
-	b=6KhufdumIBqfvnFSxR1NA/YS2TGhF2SR1TFPqTrHALXntz4XFfCSRc0qSpEEpPT0YiVADZ
-	z72xUwh3NYKfDdCQ==
+	bh=B1qBNyw/FlKm7o7oAYTCu0sssFQ3N/EbRH9X9FwAUuc=;
+	b=cSYVDreSpmF5/kpu5trlMxT6Q1HqmPuQMynHMTAJ/sRv2bCP8fr1bH+52szIvnLb8hDLQC
+	1HgYGmUZ1S+f1LBw==
 From: "Ahmed S. Darwish" <darwi@linutronix.de>
 To: Zixin Wang <w1355457260@gmail.com>
 Cc: linux-doc@vger.kernel.org, linux-rt-devel@lists.linux.dev,
@@ -63,7 +63,7 @@ Cc: linux-doc@vger.kernel.org, linux-rt-devel@lists.linux.dev,
 	rostedt@goodmis.org, corbet@lwn.net, wagi@monom.org,
 	atomlin@atomlin.com, linux-kernel@vger.kernel.org
 Subject: Re: [PATCH v7] Documentation: real-time: Add runtime tuning guide
-Message-ID: <aw2QbdKENwxOIu_L@lx-t490>
+Message-ID: <aw2VBdwgmYWvwnN5@lx-t490>
 References: <20261126114102.615558-1-w1355457260@gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
@@ -78,24 +78,33 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <20261126114102.615558-1-w1355457260@gmail.com>
 
+Hi Zixin,
+
 On Thu, 26 Nov 2026, Zixin Wang wrote:
->
-> +``CONFIG_RCU_NOCB_CPU``
-> +-------------------------
 > +
-> +:Expectation: allowed
-> +:Severity: *info*
+> +CPU isolation
+> +=============
 > +
-> +Enable support for offloading RCU callback invocation from selected CPUs
-> +to per-CPU ``rcuo`` kthreads.  Use it when RCU callback processing causes
-> +jitter on CPUs dedicated to latency-sensitive tasks.  See
-> +:ref:`real_time_rcu_offload` for the runtime parameters and
-> +Documentation/admin-guide/cpu-isolation.rst for the isolation model.
+> +CPU isolation and the parameters that control it, including
+> +``isolcpus=``, ``nohz_full=``, and ``irqaffinity=``, are documented in
+> +Documentation/admin-guide/cpu-isolation.rst.  That guide covers the
+> +housekeeping model, managed interrupts, and the limitations of CPU
+> +isolation; use it together with the build-time options in
+> +Documentation/core-api/real-time/kernel-configuration.rst.
 > +
 
-I think this should be 'expectation: enabled', with a severity low.
+It's nice that we're linking to the official docs.  I would also advise
+adding a small real-world example related to PREEMPT_RT.
 
-Then, integrators can have the freedom to use rcu_nocbs=, or not.
+That is, mention that on a system with 4 CPU cores, a common PREEMPT_RT
+setup would be to set CPU #0 as the housekeeping CPU, and CPUs 1-3 as the
+"isolated" CPUs intended for real-time tasks.  Then the kernel parameters
+for such a system would be something like:
 
-Thanks,
+    isolcpus=1-3 rcu_nocbs=1-3 irqaffinity=0
+
+Users who are new to all this can then get a feeling of what to do, and
+consult cpu-isolation.rst in a more targeted way.
+
+Thanks!
 Ahmed
