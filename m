@@ -1,97 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031259;
-	b=w6s1Yshv3RNyUIpQdyMCYxm79xoQJ5zRzfHUiOGJkOlhLXGQy99smEFhx1n6lYtlxcSk
-	 m/dNQ7zHMjhpyujvn/ZDT52nDdrdUamMl0CoMMxUubM116R7/Dvq7qFKgitN8J7cfKWvU
-	 S0bsbFyTWx6osROwBkEuIQKy6u3C7FXz+/pEfUZA+a1lLdLwV9UxtTaPYKUYKjXKF6KNS
-	 J8UJWv53aRLTztZXBCvYDpSvauNozhLGpa4cxCVwmmVcpJ9aQPK5xgMJ6cZjKYkk5XUag
-	 30aMW/bu0mNk47mpMZC5pPpNLYvbaPrdgiPl1rQaJsiDGHMMe9Crf51pneaWTILSb8Q==
+	t=1796031335;
+	b=S5ySy0WjfWZN7/PC4sZLFWS6DhpMeQG/oP0xiqLNtXEH6EqyGdJORu4+urMgZGF/cVKI
+	 OqOsOCeCmr0HI86peffPGQCU1TNA7OTj4U+bsZ7Nam7vN1SwGprC8gEih96vCnbZi7LWu
+	 MjpU2NTZCxh/wnHpKq0w2uXR6zSjwTRodlJECF/VyuqZhGKrujkakN+S1ZnU4SEZz1XN2
+	 xfsN0Kc4gO8OHJZCq0Vb08d+rbWnbqDtfQ7Ul8DQJsKI7T7w7AsxaG0vMgh/7IDF7M4CG
+	 LS+696BLiw7t/1LBoRP9mdOt4f9q1/FEnhZnwg31ec8gL7ypJxmMzeIGW/7GXZNbhYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031259;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031335;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=j5+ryoMdplJQQ62fiISgLypJTDyFIwsUf7qpzfNeQdQ=;
-	b=hpRRX45zJnV+Qp1WZnw9qhhgnRd1Pzb8g/xIlGlrMrgq9V9/QOxXceQU6q+csbP7SRHl
-	 vz9FZlzgj9FmuBcVlOq+ry3DRc44qW9hc/UfaI0TQLwJ+2a6N9/Nx552X+jhZEDKUcjrW
-	 KdqhHbtqcNlJeWbLwMtZMhSypm6EPj+OqFy1N9z+cEDrdMpSR5OQtwQLCiGKpdhfMHIoa
-	 WX4M3sa/sKepmGiDZzzN4slTvbeewoHGZwdbck91WJTCCgjDoQdoTxo4RQDiF+/Z2YGWa
-	 78hncAcy4JrdjyoLYKAesOQ1pU70UjMO6CmMMqOhfJOad75ZgFoyOsZIknaxDbevtuw==
+	bh=gJuxdwm0eYNmOhD+kJgShuV71WjJ0ZKtPDK8Ts+n6Ok=;
+	b=Q43Vp4GcyaYgxBhI81kRbeiMNoRYcaaDj3I7m+Kw0+iAnS2IX5IaDKj1KTV7a9OdDe5g
+	 2T9NdLpiDC8/PdOLfvz16uS3Ti7g25b3T+V5vTkDVQEc0GP1M9C5xIFprYbCnmXc20ttH
+	 OcSieyUhLMtXIO2j/PsS5vW9vvXtPKXFf9PxX+5OHCKbr3TpVZDsBPZGsVNReeiyHCLTG
+	 DaGIkr/uXtoVnGJbjm5cOLAsPvoAduqw99QY0oowJPlUAce/gPVIptkDN4g6W6VG/Zzlx
+	 iBBQX4350OaCE1pIxNvGy5h+XfQaBKF/F4pV8ofTUPNQISdM5QN3g3H1faiWv6mWmfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qgAUag3x;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=01i2Jlp8;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C82E5606A33F
-	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 09:34:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C82E5606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AD8A606A33B
+	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 09:35:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AD8A606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qgAUag3x
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48dee593f18so9774586f8f.3
-        for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 01:34:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=01i2Jlp8
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so104331065e9.3
+        for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 01:35:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796031257; x=1796636057; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796031330; x=1796636130; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j5+ryoMdplJQQ62fiISgLypJTDyFIwsUf7qpzfNeQdQ=;
-        b=qgAUag3xMjygJcm36rrtsxE63tj23TD5G4TbApGnLgMHMzesaz2o+RlFr4OwFjiEkn
-         S60gnHJjos6zz4h7Iv9sIXvDaNRvXhXDhxXSYLPKyXbAy4+IXIagiKpVNoShpKqQ4mCr
-         dUmgV9FHJEDEkWKtOOPRS9E36NJyDCG7mj0DgPay5Hxselz/BCcvBPErz5gdsLMrwXwz
-         iXOJos2uU2gkx+8L1Yx+a9HriiVYLdIB4YgOGBXFY5lm9Ud5mQP8r0RJkWECdZtcaKGC
-         a4JE1w4+FMkznxmW20jsFqVSIfqwk25Q1A1KBCATIZpfI1y38+YnpDt2FJ+GjVFT8nDv
-         /bVw==
+        bh=gJuxdwm0eYNmOhD+kJgShuV71WjJ0ZKtPDK8Ts+n6Ok=;
+        b=01i2Jlp8xUoPv+B2fyaZ9VrydsyFwa7J33g/kNK9iAjCBKxySmDI1JCBAaBgSinZq+
+         jDoDcA32e62Cpc4JaM8/kl+MbIOl08mHPgNaOyRMPrrKcjIX9efQhdJtyRA5UWFeEt+7
+         hgjjxHvXae35xrVqWU/qS3czGXSgyz0NMP5jp8gcdqF+PxJ4pQgefBnWYQf7RyFMpuJA
+         YNM8QtNRNSztzHRR02qtsvcC69TOHVZqcCxu58tFc63WiUUR5pT9LFxZaDUbWN5DYqJK
+         3azVHSxWVGy6Xa2Iza8/swGMZUiQVVYfPydF7qqFYLF/fezBDkDaB10SJpDkpGPEcSIP
+         gDLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796031257; x=1796636057;
+        d=1e100.net; s=20260707; t=1796031330; x=1796636130;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j5+ryoMdplJQQ62fiISgLypJTDyFIwsUf7qpzfNeQdQ=;
-        b=P/T7lLE1zg2hIIYU7KEEMbpkncb+0NbqNc0VDDPMhGDw1FHNHjgxgNdYQPBAfcFvd7
-         W2T+26QV6F47Xq0ZRaCUjOqw09pdOHxjQXhQuLgMpA6NCCs3TdLuuV0dtCe/ZLuQBGhH
-         fodgoSLrJW026LF4ytIl3EazuLxMrQOGn5CI6N5YWUlqcByDXtvorARhmm/ZVbtflCOA
-         IOYElQrEQKdc6NcfIef3Lx7qvgE4+cX0YK+037bT3cp7+TKlKpdK8bzo4SFerqKKi+Ut
-         2Widhhq+qL7cXLKQ/Vuw1DhWOLoSu6pvCUtSzUKgjj9TDAifCYlt4xqOb5fJPPHGI40f
-         zMWw==
-X-Forwarded-Encrypted: i=1; AL+hErGGfwPBcTSsgw3bSyZx3AMCgkxzKyvBvkzu8pX5pFkz+dMH3Re5lyiowmiLXBZF4SygHW7BJmkRAFRu4ePYGA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8/PPrXbQ8h+2lbiJK7i1mU8GwxIUIBxJ8pwq63iz735qMv5XBa
-	79iYi80NSEkSQ++WyVBfjmEewJ5tZxKOJcgiKbVAO1rdvyVmJ6lK1Vp/
-X-Gm-Gg: AZFdTZeLutU+a1ZBAutk4fC3GKmIacGKznDOvzy0G+Rbbb9tCs+VZzD5MDMxoyBYqzg
-	IlQGfKmxuxhQKGH9I/fu/xlcz7yO51hcy+RXZ4y/wfnwKaw+AQXzH9roNUeMLlLWKRshuwRJ+5a
-	441/iqydF+V4wsG0ABMiTr78ejC60pxHvzDLDHs2TeSd6L3errHnFegFFq7t5AKo7HFrqcOWHla
-	mh8bx36s5x2+px31nia07piDsEXlZEb/y0A0JE6oKjiwtpnXBLZ7fHZuzn1aQOos6tNpN3J5ysH
-	R30A+2yAQEGvGo+Mf+1qgal6OPMFjEWs25zlV5tDRfwwbEHBrGVUe+BO9FH4m8uynqIa1jzXGdF
-	5Xa20edec/xIwH/qYCfKf+Hnr0+5Hk0NkDZdqusB02ccCI8X2MDN4gnxWTiFLETWnyUabtDHV4P
-	RjN6KK/n/p/mJ6GPl9NU4GWY18odqRsGTvuOzzATPB8y/uRdrBctePDDU4gIk2mIE3cB3cdeztg
-	o3xUm0GeVk1fkhlQfqb13kKEm6G/fZPl4SvBob18g51zPWucXovV0FAKQf+H7dHGcM9AivrZIlB
-	VvpO7USMPo7ytbikmUkOkQNUSBY+poxJvtUaQJUp1kbQqz9Dc6gLSVXtmC5IsL1SpPNRkw3yLrn
-	VfUoz9qlyfu+NO1D1J+cS7abD8b4rgIsYd3u1sCs=
-X-Received: by 2002:a5d:574e:0:b0:4a4:f208:6a4c with SMTP id ffacd0b85a97d-4abb41f4dbbmr49884739f8f.43.1796031256864;
-        Mon, 30 Nov 2026 01:34:16 -0800 (PST)
+        bh=gJuxdwm0eYNmOhD+kJgShuV71WjJ0ZKtPDK8Ts+n6Ok=;
+        b=F22JYVZXwy+C9hANXWm1Ytm0puRAJH17OHAPjVPsEZTFYx/AYEISxTDx33a1tO7fFF
+         mFA11zRQWI2u4vhGYOYNJzt2QDvlIhY+//iSsot2YV4a5UNv7qrFn4jy57y5yYMLSkCk
+         8vUJgygD36nTCh0b9Ez6mP1DujJAyIrgdtjoBUUx13z8uyyhysxl1kTtye8vo/jRbYFB
+         VK4wJH1EtM1L5vwh7fBeFqlAK7TEMprzwfxNldyvx/W/GmFOqmEtrh2hoXyLXK4UqA3K
+         +rcXaFTnJ4DUKrKdCFnlrx/yfWnOfKMXBuWvaWa46SHqE+2H0w/FRNlxG/rlOr7rZnUb
+         ua/w==
+X-Forwarded-Encrypted: i=1; AL+hErHLDkubdVRmhVP9Pq1jQyoQpiBP/RjxScC0+YyeR1DGU1Q5pEyYuSY7XViA7f2aXUWCal6kFSMHDppzxpU9ow==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+hIwZ+9/0bKE5x9IxUz29axX3CMnzJpCoSJcQnEnTLEkiKLO7f
+	R6N165fHJ6FRQdJnMJz/pcEyiTuPLAmIaPHEAbDIP429IbZ8StjItAixoGm3ZA==
+X-Gm-Gg: AZFdTZefPB0UJiMv5MssmCnESU8iRukoXb4H2yADerSInDLII4wcUQuHNez0swK+H+a
+	Onko1xoVrC7LS3cgUEF2feRtms55hiUkKe44lTqQjd9BX9feO2gSUNRcDKlnukVkKg40tlOQwOk
+	f3p4VpQ+/kKmU8iijtA3pGHNjqcADHHLV4lh702kMIxPH62xgafTeYQh1BSZEoJpVjUj8snpjTM
+	QaCit/YL2V+ShTRRi4ypBemX++m2qqhpy+9fpWc+Bicgc8e6KV1WuUVdptt3co3UWdRERzX3V2s
+	eShH/GlczW7dY+adObIVIIDxLV+V1uGPgWLfrpo4Uxi/QMwnJLVrIYedV8ZgSaUWCm1dkW6Nh/+
+	ctI03jOUGZCWpcQXY5uBCH5Py2VXm77Gw+BFYL0jZ9X1McEe8aw/rtpiEd3HG5+Q3+r8O1yPdNY
+	zcLV/oPRcPcO25qUl7aFRTVin5Ymw6i+BLo6K4EJnvsGhFz0KWZfa5Q9q/SWPkQQii7eGCVN7jH
+	YEVM6VGQvzn9XSj/ftSxavAJO3P7b9iRAnMSnCI9gEose9PoMUbOIWJFfGEPaqbp0xHhgSCZJ9e
+	RKFEBlJhgraWLUa3mGN5AW8h+8IDcL4l4B43WvlecwVI53NhFTvLtr3HSBIhN1ZpzCfJxmEc1c+
+	Jpy0FbV5ZWjNCw/8W0xxi3qDnjNFsBK+Yen+w4g==
+X-Received: by 2002:a05:600c:4f84:b0:4bb:5f3b:25a9 with SMTP id 5b1f17b1804b1-4bb88820f39mr610832195e9.30.1796031330278;
+        Mon, 30 Nov 2026 01:35:30 -0800 (PST)
 Received: from andreayoga.localdomain (93-42-14-189.ip84.fastwebnet.it. [93.42.14.189])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b8e564e39asm27934876f8f.57.2026.11.30.01.34.15
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61f558sm65429049f8f.58.2026.11.30.01.35.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 01:34:16 -0800 (PST)
+        Mon, 30 Nov 2026 01:35:29 -0800 (PST)
 From: Andrea Parri <parri.andrea@gmail.com>
 To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Peter Zijlstra <peterz@infradead.org>,
 	Thomas Gleixner <tglx@kernel.org>
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Steven Rostedt <rostedt@goodmis.org>,
+Cc: Steven Rostedt <rostedt@goodmis.org>,
 	Clark Williams <clrkwllms@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Vlastimil Babka <vbabka@kernel.org>,
 	linux-rt-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH] irq_work: Fix use-after-free in irq_work_run_cpu() on PREEMPT_RT
-Date: Mon, 30 Nov 2026 10:34:10 +0100
-Message-ID: <20261130093411.5582-1-parri.andrea@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] irq_work: Fix use-after-free of hard irq_work on PREEMPT_RT
+Date: Mon, 30 Nov 2026 10:35:15 +0100
+Message-ID: <20261130093516.5653-1-parri.andrea@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
@@ -104,163 +103,224 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On PREEMPT_RT, irq_work_sync() on a !IRQ_WORK_HARD_IRQ item waits for
-IRQ_WORK_BUSY to clear and then calls synchronize_rcu(), because
-irq_work_single() still dereferences @work after it clears
-IRQ_WORK_BUSY.  This relies on irq_work_single() running such items
-inside an RCU read-side critical section, which run_irq_workd() ensures
-with guard(rcu)().
+On PREEMPT_RT, when the architecture has an irq_work interrupt,
+irq_work_sync() on an IRQ_WORK_HARD_IRQ item spins until IRQ_WORK_BUSY
+clears and returns without waiting for an RCU grace period, so the
+caller can free the item right away.  irq_domain_remove_sim(), for
+example, frees the structure holding its hard item just after
+irq_work_sync().
 
-irq_work_run_cpu(), called from smpcfd_dead_cpu() on the control CPU,
-runs the dead CPU's lazy_list in preemptible task context without
-holding the RCU read lock.  If it is preempted after IRQ_WORK_BUSY is
-cleared, irq_work_sync() on another CPU can return before
-irq_work_single() is done with @work, because the grace period it waits
-for does not wait for irq_work_run_cpu().  The caller can then free
-@work while irq_work_single() still uses it:
+irq_work_single() reads work->node.a_flags again after clearing
+IRQ_WORK_BUSY, in irq_work_is_hard(), to decide whether to call
+rcuwait_wake_up().  For a hard item that read can hit freed memory, and
+if the freed memory has IRQ_WORK_HARD_IRQ clear, rcuwait_wake_up() then
+dereferences work->irqwait as well:
 
-  CPU 0                               CPU 1
-  smpcfd_dead_cpu()
-    irq_work_run_cpu()
-      irq_work_single(work)
-        work->func(work)
-        atomic_cmpxchg()  // clear BUSY
-        <preempted>
+  CPU 0 (hardirq)                     CPU 1
+  irq_work_single(work)
+    work->func(work)
+    atomic_cmpxchg()  // clear BUSY
                                       irq_work_sync(work)
-                                        rcuwait_wait_event()  // !BUSY
-                                        synchronize_rcu()
+                                        // spins until !BUSY
                                       free work
-        irq_work_is_hard(work)  // use-after-free
-        rcuwait_wake_up(&work->irqwait)
+    irq_work_is_hard(work)  // use-after-free
 
-Take guard(rcu)() in irq_work_run_cpu() as run_irq_workd() does, over
-the whole drain.  This should be safe because irq_workd runs the same
-callbacks under the RCU read lock across a whole batch, with preemption
-enabled and sleeping spinlocks allowed.
+Test IRQ_WORK_HARD_IRQ in the flags that irq_work_single() read on
+entry instead.  The bit is set when the item is initialized and never
+changes afterwards, so the result is the same.  With an irq_work
+interrupt, irq_work_single() then no longer touches a hard item after
+clearing IRQ_WORK_BUSY.  The rcuwait_wake_up() path, which relies on
+the synchronize_rcu() in irq_work_sync(), is unchanged.
 
-The fix, the changelog and the test were written with the help of an
-LLM.
+The bug was found with the help of an LLM, which was also used to write
+the fix, the changelog and the test.
 
-Fixes: 40dcc9bdbef3 ("irq_work: Flush lazy work CPU down on PREEMPT_RT")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20260911143815.997254-1-bigeasy@linutronix.de?part=2
+Fixes: 09089db79859 ("irq_work: Also rcuwait for !IRQ_WORK_HARD_IRQ on PREEMPT_RT")
 Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
 ---
-Sashiko reported this on v1 of the series [1] and Sebastian acknowledged
-it [2], but the patch was applied unchanged.
+Found while preparing "irq_work: Fix use-after-free in
+irq_work_run_cpu() on PREEMPT_RT", sent at the same time.  The two
+patches touch different functions and apply in either order.
 
-Tested on a 4-vCPU PREEMPT_RT=y x86_64 guest (v7.4-rc5, PROVE_LOCKING,
-PROVE_RCU, DEBUG_ATOMIC_SLEEP) with the module below.  It queues a
-!IRQ_WORK_HARD_IRQ irq_work from a kprobe on smpcfd_dying_cpu(), so that
-irq_work_run_cpu() runs it on the control CPU.  100 offline/online
-rounds of CPUs 1-3:
+The schedutil change "cpufreq: schedutil: Run irq_work in hardirq
+context on PREEMPT_RT" [1], queued for 7.5, adds another hard item
+that sugov_stop() syncs before sugov_exit() frees it.
 
-  before: irqw_hp: queued=300 runs=300 remote=300 preemptible=300 rcu_read_lock_held=0
-  after:  irqw_hp: queued=300 runs=300 remote=300 preemptible=300 rcu_read_lock_held=300
+Tested on a 4-vCPU PREEMPT_RT=y x86_64 guest (v7.4-rc5, KASAN,
+PROVE_LOCKING, PROVE_RCU) with the module below.  It queues an
+IRQ_WORK_HARD_IRQ item on CPU 1, then calls irq_work_sync() and kfree()
+on CPU 0.  To widen the window, a kprobe holds CPU 1 for 20 ms at the
+instruction after the atomic_cmpxchg() in irq_work_single(); the
+offsets of those instructions come from objdump of the build.
 
-No lockdep, RCU or might_sleep splats in either run.  The use-after-free
-itself was not reproduced: the window between the IRQ_WORK_BUSY clear
-and rcuwait_wake_up() is a few instructions.
+Before, the first of 10 rounds reports:
 
-The fix relies on the synchronize_rcu() in irq_work_sync(), whose cost
-is under discussion [3].  If that is replaced by a scheme in which
-irq_work_single() no longer touches @work after clearing IRQ_WORK_BUSY,
-the guard(rcu)() added here and the one in run_irq_workd() can go.
+  BUG: KASAN: slab-use-after-free in irq_work_single+0xf4/0x2a0
+  Read of size 4 at addr ffff88800c498788 by task swapper/1/0
 
-I kept the guard at the call site, as in run_irq_workd(), rather than
-taking rcu_read_lock() inside irq_work_single().  The latter would
-cover every caller and keep the read-side critical sections short, but
-it changes the scheme for all callers, which seems better decided
-together with [3] than in an -rc fix.
+  CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Tainted: G           O        7.4.0-rc5 #2 PREEMPT_{RT,(lazy)}
+  Call Trace:
+   <IRQ>
+   dump_stack_lvl+0x5d/0x80
+   print_report+0x153/0x4c6
+   kasan_report+0xe4/0x1a0
+   kasan_check_range+0x125/0x200
+   irq_work_single+0xf4/0x2a0
+   irq_work_run+0x7e/0x110
+   __sysvec_irq_work+0x4f/0x2f0
+   sysvec_irq_work+0x6e/0x80
+   </IRQ>
+   [ ... ]
 
-With the guard at the call sites, nothing checks that irq_work_single()
-runs inside an RCU read-side critical section, so lockdep does not flag
-a preemptible caller like this one.  If the guards stay at the call
-sites, I can follow up with an RCU_LOCKDEP_WARN() on
-!rcu_read_lock_any_held() in irq_work_single() for the next merge
-window.
+  Allocated by task 142:
+   [ ... ]
+   __kmalloc_cache_noprof+0x22b/0x530
+   irqw_hard_run+0x59/0x1a0 [irqw_hard]
+   work_for_cpu_fn+0x54/0xb0
+   [ ... ]
 
-[1] https://lore.kernel.org/all/20260911145555.8BE8C1F000FF@smtp.kernel.org/
-[2] https://lore.kernel.org/all/20260914072623.OegMPpLL@linutronix.de/
-[3] https://lore.kernel.org/all/5c553fca-3a7a-4bd6-b41a-00594f854440@kernel.org/
+  Freed by task 142:
+   [ ... ]
+   kfree+0x1bc/0x4c0
+   irqw_hard_run+0x12b/0x1a0 [irqw_hard]
+   work_for_cpu_fn+0x54/0xb0
+   [ ... ]
+
+  The buggy address is located 8 bytes inside of
+   freed 32-byte region [ffff88800c498780, ffff88800c4987a0)
+
+After, 50 rounds with the delay in place report nothing, also with
+"irq_work: Fix use-after-free in irq_work_run_cpu() on PREEMPT_RT"
+applied.  The use-after-free was only seen with the injected delay.
+Also compile-tested with PREEMPT_RT=n (x86_64, W=1).
+
+[1] https://lore.kernel.org/all/20261125103451.1385246-1-zhongqiu.han@oss.qualcomm.com/
 
   // SPDX-License-Identifier: GPL-2.0
   /*
-   * Put a !IRQ_WORK_HARD_IRQ irq_work on a dying CPU's lazy_list after its
-   * irq_workd thread has parked, so that the PREEMPT_RT flush in
-   * smpcfd_dead_cpu() -> irq_work_run_cpu() runs it on the control CPU.
-   * The callback records the context it runs in.
+   * Free an IRQ_WORK_HARD_IRQ item right after irq_work_sync() while the
+   * CPU running it is held, by a kprobe, just after irq_work_single() has
+   * cleared IRQ_WORK_BUSY.  With KASAN, any access to the item by
+   * irq_work_single() after that point is reported as a use-after-free.
+   *
+   * offsets= are the offsets in irq_work_single() of the instructions after
+   * each copy of the atomic_cmpxchg() that clears IRQ_WORK_BUSY; the
+   * compiler may emit more than one (build-specific).
    */
   #include <linux/module.h>
   #include <linux/kprobes.h>
   #include <linux/irq_work.h>
-  #include <linux/rcupdate.h>
+  #include <linux/workqueue.h>
+  #include <linux/delay.h>
+  #include <linux/slab.h>
   #include <linux/smp.h>
 
-  static atomic_t queued, runs, remote, preempt_on, rcu_held;
-  static int queued_cpu = -1;
+  static unsigned long offsets[4];
+  static int nr_offsets;
+  module_param_array(offsets, ulong, &nr_offsets, 0444);
+  static int src_cpu, dst_cpu = 1, loops = 10, delay_ms = 20;
+  module_param(src_cpu, int, 0444);
+  module_param(dst_cpu, int, 0444);
+  module_param(loops, int, 0444);
+  module_param(delay_ms, int, 0444);
 
-  static void irqw_hp_func(struct irq_work *work)
+  struct irqw_hard_item {
+  	struct irq_work work;
+  };
+
+  static DEFINE_PER_CPU(bool, irqw_hard_hold);
+  static atomic_t ran, held;
+
+  /* Runs in hardirq on dst_cpu, just before irq_work_single() clears BUSY. */
+  static void irqw_hard_func(struct irq_work *work)
   {
-  	atomic_inc(&runs);
-  	if (raw_smp_processor_id() != READ_ONCE(queued_cpu))
-  		atomic_inc(&remote);
-  	if (preemptible())
-  		atomic_inc(&preempt_on);
-  	if (rcu_read_lock_held())
-  		atomic_inc(&rcu_held);
+  	atomic_inc(&ran);
+  	this_cpu_write(irqw_hard_hold, true);
   }
 
-  static struct irq_work irqw_hp_work = IRQ_WORK_INIT(irqw_hp_func);
-
-  /* smpcfd_dying_cpu() runs on the dying CPU, IRQs off, irq_workd parked. */
-  static int irqw_hp_pre(struct kprobe *p, struct pt_regs *regs)
+  /* Next hit on this CPU is the instruction after our item's cmpxchg(). */
+  static int irqw_hard_pre(struct kprobe *p, struct pt_regs *regs)
   {
-  	WRITE_ONCE(queued_cpu, smp_processor_id());
-  	if (irq_work_queue(&irqw_hp_work))
-  		atomic_inc(&queued);
+  	if (!this_cpu_read(irqw_hard_hold))
+  		return 0;
+  	this_cpu_write(irqw_hard_hold, false);
+  	atomic_inc(&held);
+  	mdelay(delay_ms);
   	return 0;
   }
 
-  static struct kprobe irqw_hp_kp = {
-  	.symbol_name	= "smpcfd_dying_cpu",
-  	.pre_handler	= irqw_hp_pre,
-  };
+  static struct kprobe irqw_hard_kp[ARRAY_SIZE(offsets)];
+  static struct kprobe *irqw_hard_kps[ARRAY_SIZE(offsets)];
 
-  static int __init irqw_hp_init(void)
+  /* IPI on dst_cpu: queue the item there (irq_work_queue_on() is not exported). */
+  static void irqw_hard_queue(void *work)
   {
-  	return register_kprobe(&irqw_hp_kp);
+  	irq_work_queue(work);
   }
 
-  static void __exit irqw_hp_exit(void)
+  /* Runs on src_cpu: queue on dst_cpu, wait, free. */
+  static long irqw_hard_run(void *arg)
   {
-  	unregister_kprobe(&irqw_hp_kp);
-  	irq_work_sync(&irqw_hp_work);
-  	pr_info("irqw_hp: queued=%d runs=%d remote=%d preemptible=%d rcu_read_lock_held=%d\n",
-  		atomic_read(&queued), atomic_read(&runs), atomic_read(&remote),
-  		atomic_read(&preempt_on), atomic_read(&rcu_held));
+  	int i;
+
+  	for (i = 0; i < loops; i++) {
+  		struct irqw_hard_item *it = kzalloc(sizeof(*it), GFP_KERNEL);
+
+  		if (!it)
+  			return -ENOMEM;
+  		it->work = IRQ_WORK_INIT_HARD(irqw_hard_func);
+  		smp_call_function_single(dst_cpu, irqw_hard_queue, &it->work, 1);
+  		irq_work_sync(&it->work);
+  		kfree(it);
+  		msleep(2 * delay_ms);
+  	}
+  	return 0;
   }
 
-  module_init(irqw_hp_init);
-  module_exit(irqw_hp_exit);
-  MODULE_DESCRIPTION("Exercise irq_work_run_cpu() on CPU offline");
+  static int __init irqw_hard_init(void)
+  {
+  	long ret;
+  	int i;
+
+  	if (!nr_offsets || src_cpu == dst_cpu || !cpu_online(src_cpu) ||
+  	    !cpu_online(dst_cpu))
+  		return -EINVAL;
+  	for (i = 0; i < nr_offsets; i++) {
+  		irqw_hard_kp[i].symbol_name = "irq_work_single";
+  		irqw_hard_kp[i].offset = offsets[i];
+  		irqw_hard_kp[i].pre_handler = irqw_hard_pre;
+  		irqw_hard_kps[i] = &irqw_hard_kp[i];
+  	}
+  	ret = register_kprobes(irqw_hard_kps, nr_offsets);
+  	if (ret)
+  		return ret;
+  	ret = work_on_cpu(src_cpu, irqw_hard_run, NULL);
+  	unregister_kprobes(irqw_hard_kps, nr_offsets);
+  	pr_info("irqw_hard: loops=%d ran=%d held=%d ret=%ld\n",
+  		loops, atomic_read(&ran), atomic_read(&held), ret);
+  	return ret ? ret : -EAGAIN;	/* nothing to keep loaded */
+  }
+
+  module_init(irqw_hard_init);
+  MODULE_DESCRIPTION("Free a hard irq_work while irq_work_single() is past the BUSY clear");
   MODULE_LICENSE("GPL");
 
- kernel/irq_work.c | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/irq_work.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/kernel/irq_work.c b/kernel/irq_work.c
-index 73eabcbdcd50c..121f604569d17 100644
+index 73eabcbdcd50c..0969f62d94c71 100644
 --- a/kernel/irq_work.c
 +++ b/kernel/irq_work.c
-@@ -271,6 +271,7 @@ void irq_work_run_cpu(unsigned int cpu)
- 	if (!IS_ENABLED(CONFIG_PREEMPT_RT))
- 		return;
+@@ -227,7 +227,7 @@ void irq_work_single(void *arg)
+ 	 */
+ 	(void)atomic_cmpxchg(&work->node.a_flags, flags, flags & ~IRQ_WORK_BUSY);
  
-+	guard(rcu)();
- 	irq_work_run_list(per_cpu_ptr(&lazy_list, cpu));
+-	if ((IS_ENABLED(CONFIG_PREEMPT_RT) && !irq_work_is_hard(work)) ||
++	if ((IS_ENABLED(CONFIG_PREEMPT_RT) && !(flags & IRQ_WORK_HARD_IRQ)) ||
+ 	    !arch_irq_work_has_interrupt())
+ 		rcuwait_wake_up(&work->irqwait);
  }
- 
 -- 
 2.53.0
 
