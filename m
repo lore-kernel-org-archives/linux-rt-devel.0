@@ -1,87 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116568;
-	b=maZnabs6e7drWKa33BW12hm025iFrL38fU9UZrpFUDpMTVuSbNO0GgNDU/mzm3IN2TdM
-	 4bDxWsnEonYwj9ajf5NZGMfipP/YU72+sqEH++vIeKP6Ix8m1n42ligqwhJSx90v3Oj6i
-	 75l4VJbWOmtcKYHbKXOpy7UVgU7AQs4VBNSJA0ufG5PNDGlwlsZl7wuQQbeddQF90Cik8
-	 azTegQnC82lSwqHyA9OtbZnxSgMWbQbWXWT85Y1ZVsa2eTIpr/7r2utCS8jDaNr4Rk4qj
-	 34Pz1p6KKpJ5n2PbEpESlFH9Uok4sNg4fb+Xdv3mxcCYYJ4lBXfnHWrAZw40Jq7sgKw==
+	t=1796117076;
+	b=B13OwM85s/ZpyDa6hIC1g6xCDSO6vibT0gOK1oa9apxegJ8nWqfN4/5DNAI6JMAh61L2
+	 R93evI5uOauddLutGRHkZn4u4gzOEL3I3IhqS56ms9qeCcIkT48su0OCmaRTg75smsmBT
+	 f2mxyJEgvRkdNlLQHuEKXWKnLkbRzIMwKdGz5qRqYinQcfdUdOqTPwhDgYkqXvslaSRR6
+	 WX5n0ny1nXMErvz0i4vww0ljAe8/hroQB4Hcarfl9ELZ4p4WguHSpDSpe5kpJX3+II/nc
+	 jm78z6EVGIXP7ftjF2elmmVs1jZnqTAON+I9dpznZ7Yj/hT0XRESLUrz9sJgi5ih9zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116568;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=x4pI1YWzfD3A250xPKIOx18WDk9dImfQbKIU/JcrV+A=;
-	b=beFrKrNgDYrDO3OBLTK58tnVZwMVqeckoxWyo1oTZzQXW7TTCJR/i+KUF/9kQxbOs4Yz
-	 H4iS7UyO+KMGCXje+uvx5C9gFg1sRWSHEfCRxy+nd37BGzJ2FfM55UfVj0IrzoD5mxU5F
-	 6I1oKjIRGZgrg12wcvXdTiBeE5GKD8Neqc3tbEtO3swm4B9mKevUTL14/ataYxvXbpNl7
-	 raC7ws6LT+/I5nzRWMK2E3TnkiS+8qAgVxaJraqbyheatNarbg2EC9mxg6yMweOL9DXl+
-	 47lgYbdPh2iWRHoxS1VyUAFSiy7V6alXHnlipXAkGky/J3jErsXfxSLghkfyDGSj40A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117076;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3v84djez9KyJ7RJmfsQT1DH3J/mPZ7EtFy+Tln8UCfk=;
+	b=FZgnel2Cfh60URHvqYiMoy1PsXAdulzymEeCI5v5PwU7IGQkzVzady9ojdmkzi2l8KVk
+	 39P4iMbHcgQXRuh9h7UbyLOAk4LO6se7AkxzVyi2EYJmspmiQwUU85jsky+pJXX0h/BYt
+	 YVvXJA9o4gsx0e5KVfO34Zn+csQHnk/aTzDdeLtAA/jzzaPPPUfq5rwddCMbEH5Aa6ZK/
+	 MH3R9jesTt8jBbC1UNAd+8Kwq0gfgE8IGhTcXd7uxvaMUT/xvQmFmOEzEiT4vB2pmU/nE
+	 TlkbfyBkPiqIBx1YyE8u7Yd7owzXONMwV+tf+4z7W63z+tXTI3GOis/KIezVdEfBT0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="GLKh/Ivr";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oVAy2c+q;
+	arc=none smtp.remote-ip=74.125.227.132
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52373606A325
-	for <linux-rt-devel@lists.linux.dev>; Tue,  1 Dec 2026 09:16:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52373606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56CFE606A325
+	for <linux-rt-devel@lists.linux.dev>; Tue,  1 Dec 2026 09:24:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56CFE606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GLKh/Ivr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796116567;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=x4pI1YWzfD3A250xPKIOx18WDk9dImfQbKIU/JcrV+A=;
-	b=GLKh/IvrCJYqwxN/RrlbSCukoMgDTH0O/uc+4aPr3oDAx1ariaKSZnyJwMMxWQYb0qajeM
-	T3e2Of+3pKU8j6Pu9iFpGB8TaQQ589o621lZQlB3tlOtEfs7t0hWI/6IdZsjGs4r37asdm
-	u1RqkMONjct30LE/oZpU/14i+Tp9fzE=
-X-MC-Rep: binary re single
-Received: from mail-lj1-f199.google.com (mail-lj1-f199.google.com
- [209.85.208.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-319-o-TZaOoAPdSdcx84HEmiQw-1; Tue, 1 Dec 2026 09:16:05 +0000
-X-MC-Unique: o-TZaOoAPdSdcx84HEmiQw-1
-X-Mimecast-MFC-AGG-ID: o-TZaOoAPdSdcx84HEmiQw_1796116564
-Received: by mail-lj1-f199.google.com with SMTP id 38308e7fff4ca-3adf04b1c28so8018861fa.3
-        for <linux-rt-devel@lists.linux.dev>; Tue, 01 Dec 2026 01:16:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oVAy2c+q
+Received: by mail-pj2-f4.google.com with SMTP id 98e67ed59e1d1-3b497279c25so4110087a91.0
+        for <linux-rt-devel@lists.linux.dev>; Tue, 01 Dec 2026 01:24:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796117074; x=1796721874; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3v84djez9KyJ7RJmfsQT1DH3J/mPZ7EtFy+Tln8UCfk=;
+        b=oVAy2c+qLh1BLa6S3A/x27T3VMyoNMORhn5KRwzsnZkPVzz8zeRWjefsyBxTsAPo09
+         5VLu9GeUb1uuM1Nk4NAB6V9nAl8z6T/4uLx3IySZ6HxugO9dICQC/Q0ZC8+GE0LW2T4S
+         N3nPwafk8jzfQPXHIKy5zLWU7s25NUm03yzZxBpI5Rgvy//bHq4nFcooJoxyPuTGreHl
+         67gpeaqmdWv2D7pI4mDND3jI4zrbh4FH3npeC0G8IeqgYp3qvsur037OUwB3z+9/VdS2
+         /rGcms3Nq1Lg2v9uziiD1m+j5NFGnPWykoV4J15+ZaQ8Qqy29aousYxra4goB9rgZI+9
+         TIGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796116564; x=1796721364;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x4pI1YWzfD3A250xPKIOx18WDk9dImfQbKIU/JcrV+A=;
-        b=QkXD392qhLgac9LAJbpSvnhcqHWoMR0WB4xJ4FuUGgaayDIi31pTq02T81h9p9lF1J
-         4N1XAbgKt6OE6POIQewAsVKX5imiUc6o5ukvFcu65F86HxWv92nvqhyculA9o6kgj8SH
-         n0S6SF+MsQdsW1wYk1RjKVwJ6KSqF3h1ulFScw8WmEi2nsZmpOCOGxX+cIhDzL6Pc8xS
-         //riC+52HmqdmJMclPJbqQVwcRa/FORdbogo945zSoeFt1FSbFKlV8TUUFj5ny0BETsk
-         3W7TqltGqbMtj2CvkW2WgYpv2LasONz+sTi8k1/JiKhMN1EFdFBzQByRRrHiSfi+AQrt
-         D0aA==
-X-Forwarded-Encrypted: i=1; AL+hErE20+HP0YpcCzpbG59Aj4omrC0Ek56m7ztiG1NqCoM4G0NcjvUhZG+7Ygc+pJ7DaN4PppPWfJeueYxSGuNYHw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+pjHhPis3jDK3Ac+Q90hucfYrDIlN2OV0lSKIzw2hI4oPO9J9C
-	BXISKz4eS7BwyXxLH8g2nTznOBTMZ16+ADttOb75lK1s4YuoyGIGnll54f/trITUXyLdrBz/JQn
-	iBSideQ5uxQbbbCBz0HgTEu+YTyS/ipnWWHGLS+eykOJDBR/VnTPCG8QPrlONyXLoYRe0pV9Wd7
-	I1wfS+w75u/uZVWhOq3LK6U4PJu5GJVcrpYxAQwDcvjrk=
-X-Gm-Gg: AZFdTZeUKLxb2sKswOV184sT/Lre8qsU/9AatLmAeRFfykXbxb6iNe9kTyWjhdjg4nH
-	j4zWvV5UoGpLpWIB1cD51h3jT0pFAri7OI4BcauEqzO9xEJGmidy/GXf0Aq/XIGZfIMkTSfuWOc
-	IxkjuesKXQy/hoSsZWRidzVWqow+2cvYrTrIenDaS884EGgISYr48t4pR8
-X-Received: by 2002:a05:6512:31c3:b0:5bf:e6a1:3115 with SMTP id 2adb3069b0e04-5c1bc76a33fmr13941450e87.2.1796116563973;
-        Tue, 01 Dec 2026 01:16:03 -0800 (PST)
-X-Received: by 2002:a05:6512:31c3:b0:5bf:e6a1:3115 with SMTP id
- 2adb3069b0e04-5c1bc76a33fmr13941429e87.2.1796116563420; Tue, 01 Dec 2026
- 01:16:03 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796117074; x=1796721874;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3v84djez9KyJ7RJmfsQT1DH3J/mPZ7EtFy+Tln8UCfk=;
+        b=lXOFgYljhZVYYuMz0wTGjupgjMEtixKiwj0ziozGjszC7e8vtzS8MXLsGeOZG6Vq5P
+         fjvPRZw2eF38qHS33YjEu6a2GlyPxkC0USILD0pxCvlchbPOIxHZSPi4XuD2PMJT0KCb
+         SgKO91jBc20RtnwgZ/RXl1VgpgFvKMb3Q30U3v3oklsY/H8de+AvrjRLrEaixAlRe964
+         oot6zGp7dvo+dDluUywLubuV60Lu0J9HCFLwxsX0sIZVmoC7GhfWDzHhUCWJi8Mnz4+G
+         Ix97xTH9XDic/NzmWCbBEcU5CkINXiP80+orKiEH1p6wrOpLd0u3CwZGTjM8vmNKxBpz
+         vENg==
+X-Gm-Message-State: APuU4Z+r19Sik2O1fMQrkk45PMu8fzwlMADF+ZM8M3a3CA0s/+vJDKRd
+	1ealFeZTIKRf14Vm6fx6+R4csvFU0IFo+8ywcqxmgGeUObbsIbGQhLYi
+X-Gm-Gg: AZFdTZdPQiaxW03QgpLKyBV735QzyF5DEy8eQeBjiwEcVFpBsX5P2gc8hBJRLlSiIjW
+	dSXaHHsIOMTb+Cg0CPynvVzu7NlPxtnOtuFO8ZLmK3sg30h63xNbRYSd7TiSIlk/mmq97Ah1Kdn
+	uQZ7LhCaRNvjSgJ9NwG+1GCWlnhLwYyL+CxsFeEWettMZIlXuultGIvAONLMBD7TDyYD2Cn2fqq
+	vFn+UEowPlkGiTt497khDvb0AvPLG7L0ljVjl7aJohqcKot3ec7r11hj/Xv1yIedPIaaccGRy3a
+	NOW9l81jGkbGKJSOduRdK0161EuZQt4BrDB/VkEuV43GfSI0kyoFepgepCcUEVJ9fGW6VP5egUe
+	Cl8V/8yLMT+wT2PEyUAqrihGQ/f3c2of2o2bqqEjceJMDwiNovBIsbhStgHEOcSLr2+TgVwLMkg
+	BP6lEjqn8kf9e9KCXrDIVZ8npNtEpXp2PYE5bybuz24HAbRrzimzQGYnHqPfspjWItx3lTDPirt
+	EeGuGKrkbxnYiCN/P8kwT6FdcAGtUkni5MlgXVP6PMwjBDNZ1kxYSEjWEojiPAf4/g1PjyJIh+2
+	Ty2OlOJRd18C//yv6fjfRodMPQ==
+X-Received: by 2002:a17:90b:5543:b0:3ac:7556:8ee0 with SMTP id 98e67ed59e1d1-3b41c8d9bb8mr36343291a91.19.1796117074395;
+        Tue, 01 Dec 2026 01:24:34 -0800 (PST)
+Received: from nixos ([2409:8a28:ae4:7f20:f19c:719b:b7de:b33a])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d96bd3sm59807018a91.12.2026.12.01.01.24.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 01:24:33 -0800 (PST)
+From: Zixin Wang <w1355457260@gmail.com>
+To: linux-doc@vger.kernel.org
+Cc: linux-rt-devel@lists.linux.dev,
+	bigeasy@linutronix.de,
+	frederic@kernel.org,
+	darwi@linutronix.de,
+	john.ogness@linutronix.de,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	corbet@lwn.net,
+	wagi@monom.org,
+	atomlin@atomlin.com,
+	linux-kernel@vger.kernel.org,
+	Zixin Wang <w1355457260@gmail.com>
+Subject: [PATCH v8] Documentation: real-time: Add runtime tuning guide
+Date: Tue,  1 Dec 2026 09:24:18 +0000
+Message-ID: <20261201092418.804018-1-w1355457260@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -91,270 +102,306 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261105-nxp-stm-fixes-v3-0-8129b912e74b@redhat.com> <c160d4a6-9b47-4591-bfc1-98509e792f80@oss.nxp.com>
-In-Reply-To: <c160d4a6-9b47-4591-bfc1-98509e792f80@oss.nxp.com>
-From: Enric Balletbo i Serra <eballetb@redhat.com>
-Date: Tue, 1 Dec 2026 10:15:52 +0100
-X-Gm-Features: Aa3M54qKOwyIcc2Nk8yFsn77twYlFRSmzG-nyNdcchNBpQ6JGqYQO8s1tVmniJE
-Message-ID: <CALE0LRvTpAQ2kT1KK-Qjq4yMzwQSuR72AMDwr4Wdgi2em4Jfcg@mail.gmail.com>
-Subject: Re: [PATCH v3 0/3] Fix NXP STM clockevent bugs causing lockups
-To: Khristine Andreea Barbulescu <khristineandreea.barbulescu@oss.nxp.com>
-Cc: Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rt-devel@lists.linux.dev, 
-	Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>, NXP S32 Linux Team <s32@nxp.com>, stable@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: nC9A84Tw7QwWCuJv_aypNlX3L-H00Iig7uSNLM9XVpc_1796116564
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi all,
+Runtime tuning options such as C-state limits, EFI runtime services,
+CPU isolation, RCU callback offloading, and interrupt affinity are not
+kernel configuration options.  Move them out of the configuration guide
+into a separate real-time runtime tuning guide, so the configuration
+guide stays focused on Kconfig options.
 
-Just a gentle ping on this series. Khristine has successfully tested
-v3 on S32G hardware with heavy stress loads [1], and looks stable.
+Keep the existing configuration section anchors in place and link to the
+new guide from the relevant configuration options.  This preserves the
+documentation links generated by kconfig-checker.
 
-Please let me know if these patches look good or if any further
-adjustments are needed for-rc / fixes.
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=220633
+Link: https://github.com/elisa-tech/wg-aerospace/issues/222
+Signed-off-by: Zixin Wang <w1355457260@gmail.com>
+---
+v7 -> v8:
+  - Set CONFIG_RCU_NOCB_CPU to expectation enabled and severity low,
+    as suggested by Ahmed S. Darwish.
+  - Add a four-CPU PREEMPT_RT CPU isolation example, as suggested by
+    Ahmed S. Darwish.
+  - Drop the Reviewed-by carried over from v6, since the patch has
+    changed since that review; please re-review.
 
-Thanks,
-   Enric
+Testing:
+  make SPHINXDIRS="core-api" htmldocs and checkpatch.pl pass.
 
-On Fri, Nov 6, 2026 at 9:43=E2=80=AFAM Khristine Andreea Barbulescu
-<khristineandreea.barbulescu@oss.nxp.com> wrote:
->
-> On 11/5/2026 10:18 AM, Enric Balletbo i Serra wrote:
-> > This series fixes three bugs in the NXP STM clocksource driver that can
-> > cause soft lockups and missed timer events, particularly visible on
-> > PREEMPT_RT kernels running on S32G platforms.
-> >
-> > The NXP STM generates an interrupt only on an exact match between the
-> > counter and the comparator registers. If the counter passes the
-> > programmed value before the comparator takes it into account, the match
-> > is missed and the hardware must count through all 2^32 ticks (~32.2s at
-> > 133 MHz) before firing again, causing soft lockups.
-> >
-> > Two independent bugs made that possible:
-> >
-> >   - The overshoot check in set_next_event() only detected a counter
-> >     wraparound, not the counter advancing past the programmed value
-> >     during the read/write sequence.
-> >
-> >   - The channel-enable write at the end of set_next_event() lands after
-> >     the overshoot check. If the counter passes the programmed value
-> >     before the enable write takes effect, the check has already passed
-> >     and the match is missed. No min_delta can close that window.
-> >
-> > Patch 1 fixes max_delta: on 64-bit platforms, ULONG_MAX exceeds the
-> > hardware's 32-bit compare register width, making it possible to program
-> > an unreachable compare value.
-> >
-> > Patch 2 replaces the broken overshoot check with a margin based
-> > comparison following the pattern of hpet_clkevt_set_next_event(), and
-> > derives the minimum programming delta from that margin.
-> >
-> > Patch 3 keeps the compare channel armed for the whole ONESHOT operation
-> > and manages it from the state callbacks, like the HPET driver does, so
-> > that the comparator write is the last hardware access of the programmin=
-g
-> > path and is covered by the overshoot check.
-> >
-> > With this in place, any delay of the programming sequence - however
-> > long the accesses to the timer module are stalled - degrades to a
-> > -ETIME retry by the clockevents core instead of a 32-bit wraparound
-> > stall.
-> >
-> > Measurement procedure for the overshoot constants
-> > --------------------------------------------------
-> >
-> > Both constants (STM_MIN_CYCLES and STM_MIN_PROG_DELTA) are sized from
-> > measurements on S32G, collected with temporary instrumentation on
-> > compare channel 1 (which the driver never touches):
-> >
-> >   - A write-to-match sweep programs the comparator at CNT + n for
-> >     increasing n and measures how far the counter advances between the
-> >     ordering read and the comparator write taking effect. Targets
-> >     within ~32 ticks are never reachable (the write needs at least
-> >     that long to land) and the window grows beyond ~256 ticks under
-> >     bus stress. No misses were seen at larger targets, so the landing
-> >     window is bounded on this platform. STM_MIN_CYCLES =3D 512 keeps a
-> >     factor of two on the observed tail.
-> >
-> >   - Tracking the read/write/read round trip of set_next_event() under
-> >     the lockup reproducer (stress-ng matrix/memthrash plus 1ns
-> >     clock_nanosleep hammers) shows a worst case of 574 counter ticks
-> >     (~4.3us at 133 MHz), against ~146 ticks (~1.1us) without load.
-> >
-> > The minimum programming delta must absorb the worst case round trip and
-> > still leave STM_MIN_CYCLES to the event when it reaches the check,
-> > otherwise a minimum delta program fails deterministically and spins in
-> > -ETIME retries (CONFIG_GENERIC_CLOCKEVENTS_MIN_ADJUST is not selected
-> > on arm64). 574 + 512 exceeds the HPET-derived 1.5 * STM_MIN_CYCLES =3D
-> > 768, so that factor does not cover this platform; use
-> > STM_MIN_PROG_DELTA =3D 3 * STM_MIN_CYCLES =3D 1536 ticks (~11.5us), whi=
-ch
-> > covers the measured worst case with headroom.
-> >
-> > Reproducer
-> > ----------
-> >
-> > The lockup can be reproduced on an unpatched S32G board with:
-> >
-> >   # ./trigger_lockup &
-> >   # stress-ng --matrix 0 --memthrash 0 & dmesg -w | grep -i "soft locku=
-p"
-> >
-> > Where trigger_lockup.c is:
-> >
-> >   #define _GNU_SOURCE
-> >   #include <stdio.h>
-> >   #include <stdlib.h>
-> >   #include <time.h>
-> >   #include <pthread.h>
-> >   #include <sched.h>
-> >   #include <unistd.h>
-> >
-> >   void *timer_hammer(void *arg) {
-> >       long cpu =3D (long)arg;
-> >       cpu_set_t cpuset;
-> >       CPU_ZERO(&cpuset);
-> >       CPU_SET(cpu, &cpuset);
-> >       pthread_setaffinity_np(pthread_self(), sizeof(cpu_set_t), &cpuset=
-);
-> >
-> >       /* Request 1 ns to force the kernel to clamp to min_delta (2 us) =
-*/
-> >       struct timespec req =3D { .tv_sec =3D 0, .tv_nsec =3D 1 };
-> >
-> >       while (1) {
-> >           clock_nanosleep(CLOCK_MONOTONIC, 0, &req, NULL);
-> >       }
-> >       return NULL;
-> >   }
-> >
-> >   int main(void) {
-> >       long ncpus =3D sysconf(_SC_NPROCESSORS_ONLN);
-> >       pthread_t threads[ncpus];
-> >
-> >       printf("[+] Hammering hrtimers with minimal deltas across %ld cor=
-es...\n", ncpus);
-> >       printf("[+] Check dmesg for: 'BUG: soft lockup - CPU#... stuck fo=
-r 32s!'\n");
-> >
-> >       for (long i =3D 0; i < ncpus; i++) {
-> >           pthread_create(&threads[i], NULL, timer_hammer, (void *)i);
-> >       }
-> >
-> >       for (long i =3D 0; i < ncpus; i++) {
-> >           pthread_join(threads[i], NULL);
-> >       }
-> >       return 0;
-> >   }
-> >
-> > The soft lockup trace looks like:
-> >
-> >   watchdog: BUG: soft lockup - CPU#1 stuck for 32s! [swapper/1:0]
-> >   Modules linked in: nft_ct nft_fib_inet nft_fib_ipv4 nft_fib_ipv6 nft
-> >    nft_masq nft_chain_nat nf_nat nf_conntrack nf_defrag_ipv6 nf_defrag_=
-ipv4
-> >    nf_tables veth bridge stp llc rfkill binfmt_misc nls_ascii nls_cp437=
- vfat
-> >    fat ina2xx rtc_pcf85063 regmap_spi micrel phy_package aquantia crc_i=
-tu_t
-> >    ci_hdrc_imx dwmac_s32 crct10dif_ce ci_hdrc ghash_ce sha2_ce sha256_a=
-rm64
-> >    sha1_arm64_ce udc_core stmmac ulpi phy_generic pcs_xpcs usbmisc_imx
-> >    phylink ptp pps_core i2c_imx fsl_edma virt_dma flexcan can_dev s32g_=
-wdt
-> >    watchdog sch_fq_codel drm fuse drm_panel_orientation_quirks nfnetlin=
-k
-> >    dmi_sysfs ipv6
-> >   CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Tainted: G               X   ---=
----  ---   6.12.0-274.el10iv.aarch64 #1 PREEMPT_RT
-> >   Tainted: [X]=3DAUX
-> >   Hardware name: Unknown Unknown Product/Unknown Product, BIOS 2022.04-=
-15.el10_4 04/01/2022
-> >   pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=3D--)
-> >   pc : default_idle_call+0x3c/0x170
-> >   lr : default_idle_call+0x30/0x170
-> >   sp : ffff80008011bdd0
-> >   x29: ffff80008011bdd0 x28: 0000000000000000 x27: 0000000000000000
-> >   x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
-> >   x23: 00000000000000c0 x22: ffff0008803ac840 x21: ffff0008803ac840
-> >   x20: 0000000000000000 x19: 0000000000000000 x18: 0000000000000000
-> >   x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
-> >   x14: 003369266b813144 x13: 0000000000000000 x12: 00000000000002eb
-> >   x11: 00000000000000c0 x10: 00000000000010a0 x9 : ffff800080350ff4
-> >   x8 : ffff0008803ad940 x7 : 0000000000000000 x6 : 0000000000000000
-> >   x5 : 0000000000000004 x4 : 000000000c1c684 x3 : 0000000000000001
-> >   x2 : ffff0008803ac840 x1 : ffff800081712628 x0 : 0000000000000001
-> >   Call trace:
-> >    default_idle_call+0x3c/0x170 (P)
-> >    cpuidle_idle_call+0x1a8/0x248
-> >    do_idle+0xa4/0x118
-> >    cpu_startup_entry+0x3c/0x50
-> >    secondary_start_kernel+0x124/0x168
-> >    __secondary_switched+0xc0/0xc8
-> >   hrtimer: interrupt took 7246 ns
-> >
-> > Signed-off-by: Enric Balletbo i Serra <eballetb@redhat.com>
-> > ---
-> > Changes in v3:
-> > - Code review and commit message editing assisted by Claude:claude-opus=
--4-6.
-> > - Rework the overshoot check following review feedback on v2: replace
-> >   the signed <=3D 0 comparison with a margin based check in the style o=
-f
-> >   hpet_clkevt_set_next_event(), and derive min_delta from the margin
-> >   (3 * STM_MIN_CYCLES) instead of increasing it to a fixed 20us.
-> > - Add a new patch which keeps the compare channel armed during the
-> >   whole ONESHOT operation instead of enabling it on every event: the
-> >   trailing channel-enable write was a posted write landing after the
-> >   overshoot check, which no min_delta could compensate for.
-> > - Size the margin constants from measurements on S32G instead of the
-> >   estimated timings.
-> >
-> > Changes in v2:
-> > - Update the code comment in nxp_stm_clockevent_starting_cpu() and the
-> >   commit message: clarify that 20us prevents repeated -ETIME retry
-> >   latency, removing the misleading reference to 32s wraparounds.
-> > - Link to v1: https://lore.kernel.org/r/20261026-nxp-stm-fixes-v1-0-20a=
-64a4ea454@redhat.com
-> >
-> > ---
-> > Enric Balletbo i Serra (3):
-> >       clocksource/drivers/nxp-stm: Fix max_delta overflow on 64-bit pla=
-tforms
-> >       clocksource/drivers/nxp-stm: Fix overshoot detection in set_next_=
-event
-> >       clocksource/drivers/nxp-stm: Arm the compare channel from the sta=
-te callbacks
-> >
-> >  drivers/clocksource/timer-nxp-stm.c | 101 +++++++++++++++++++++++-----=
---------
-> >  1 file changed, 65 insertions(+), 36 deletions(-)
-> > ---
-> > base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> > change-id: 20261023-nxp-stm-fixes-ab0163517e6f
-> >
-> > Best regards,
->
-> Hi Enric,
->
-> Tested v3 on S32G399A-RDB3:
-> - trigger_lockup reproducer from the cover letter with stress-ng
->   (matrix/memcpy/vm) for 30 min: no soft lockup or RCU stall
-> - stress-ng timer/timerfd stress: all stressors passed
-> - all 8 per-CPU STM clockevents register with the expected
->   min_delta/max_delta, each IRQ fires only on its own CPU
->
-> Looks good to me.
->
-> Tested-by: Khristine Andreea Barbulescu <khristineandreea.barbulescu@oss.=
-nxp.com>
->
-> Regards,
-> Khristine
->
+  kconfig-checker preempt_rt rules: all generated documentation links
+  resolve to anchors in the built HTML.
+---
+ Documentation/core-api/real-time/index.rst    |   8 +-
+ .../real-time/kernel-configuration.rst        |  44 +++---
+ .../core-api/real-time/runtime-tuning.rst     | 148 ++++++++++++++++++
+ 3 files changed, 175 insertions(+), 25 deletions(-)
+ create mode 100644 Documentation/core-api/real-time/runtime-tuning.rst
+
+diff --git a/Documentation/core-api/real-time/index.rst b/Documentation/core-api/real-time/index.rst
+index a17a3de..28b65cf 100644
+--- a/Documentation/core-api/real-time/index.rst
++++ b/Documentation/core-api/real-time/index.rst
+@@ -4,9 +4,10 @@
+ Real-time preemption
+ =====================
+ 
+-This documentation is intended for Linux kernel developers and contributors
+-interested in the inner workings of PREEMPT_RT. It explains key concepts and
+-the required changes compared to a non-PREEMPT_RT configuration.
++This documentation is intended for Linux kernel developers, contributors, and
++system integrators interested in the inner workings of PREEMPT_RT. It explains
++key concepts and the required changes compared to a non-PREEMPT_RT
++configuration.
+ 
+ .. toctree::
+    :maxdepth: 2
+@@ -16,3 +17,4 @@ the required changes compared to a non-PREEMPT_RT configuration.
+    hardware
+    architecture-porting
+    kernel-configuration
++   runtime-tuning
+diff --git a/Documentation/core-api/real-time/kernel-configuration.rst b/Documentation/core-api/real-time/kernel-configuration.rst
+index d7f08e7..edccfec 100644
+--- a/Documentation/core-api/real-time/kernel-configuration.rst
++++ b/Documentation/core-api/real-time/kernel-configuration.rst
+@@ -13,6 +13,8 @@ Introduction
+ 
+ This document lists the kernel configuration options that might affect a
+ real-time kernel's worst-case latency.  It is intended for system integrators.
++Runtime tuning options are covered in
++Documentation/core-api/real-time/runtime-tuning.rst.
+ 
+ Configuration options
+ =====================
+@@ -93,14 +95,9 @@ states.
+ 
+ While disabling this option eliminates cpuidle-related latencies, doing so can
+ significantly impact hardware longevity, warranty, and thermal behavior.
+-Users should cap the maximum C-state to C1 instead.  For ACPI platforms, this
+-can be achieved by using the boot parameter [1]_::
+-
+-  processor.max_cstate=1
+-
+-Higher C-states can be acceptable depending on the user workload's latency
+-requirements.  For ACPI-based platforms, use the ``cpupower idle-info``
+-command to inspect the available idle states.
++Users should cap the maximum C-state instead.  See
++:ref:`real_time_cpu_idle_limits` for the boot parameters that limit C-state
++depth.
+ 
+ For more information, please see:
+ 
+@@ -151,15 +148,8 @@ to perform a context switch.  This can cause significant latency spikes for
+ the real-time system.
+ 
+ ``CONFIG_PREEMPT_RT`` enables this option by default.  If this option is
+-manually disabled at build time, the following boot parameter [1]_ may be used
+-to disable EFI runtime at boot up::
+-
+-  efi=noruntime
+-
+-Alternatively, confine EFI runtime service calls to a housekeeping CPU by
+-restricting the ``efi_runtime`` workqueue CPU affinity.  For example, set that
+-workqueue's affinity to CPU #0 and pin your RT tasks to a different CPU range.
+-See Documentation/core-api/workqueue.rst
++disabled at build time, EFI runtime services can still be disabled or confined
++at boot.  See :ref:`real_time_efi_runtime` for the runtime options.
+ 
+ ``CONFIG_NO_HZ`` / ``CONFIG_NO_HZ_FULL``
+ ----------------------------------------
+@@ -179,6 +169,9 @@ the extra accounting and state book-keeping.
+   ``NO_HZ_FULL`` may be beneficial.  In such cases, users should offload the
+   kernel housekeeping to dedicated CPUs and isolate compute cores.
+ 
++See :ref:`real_time_cpu_isolation` for the boot parameters that control
++tickless operation and CPU isolation.
++
+ See also Documentation/timers/no_hz.rst
+ 
+ ``CONFIG_PREEMPT_RT``
+@@ -190,6 +183,18 @@ See also Documentation/timers/no_hz.rst
+ This option must be enabled, or the resulting kernel will not be fully
+ preemptible and real-time capable.
+ 
++``CONFIG_RCU_NOCB_CPU``
++-------------------------
++
++:Expectation: enabled
++:Severity: *low*
++
++Enable support for offloading RCU callback invocation from selected CPUs
++to per-CPU ``rcuo`` kthreads.  Use it when RCU callback processing causes
++jitter on CPUs dedicated to latency-sensitive tasks.  See
++:ref:`real_time_rcu_offload` for the runtime parameters and
++Documentation/admin-guide/cpu-isolation.rst for the isolation model.
++
+ ``CONFIG_TRACING`` (and tracing options)
+ ----------------------------------------
+ 
+@@ -300,8 +305,3 @@ establish and constrain the system's maximum latency.
+ With that in mind, any incorrect real-time kernel configuration could cause a
+ new maximum latency that shows up at the wrong time and is catastrophic for
+ the real-time system's latency.
+-
+-References
+-==========
+-
+-.. [1] See Documentation/admin-guide/kernel-parameters.rst
+diff --git a/Documentation/core-api/real-time/runtime-tuning.rst b/Documentation/core-api/real-time/runtime-tuning.rst
+new file mode 100644
+index 0000000..32802e9
+--- /dev/null
++++ b/Documentation/core-api/real-time/runtime-tuning.rst
+@@ -0,0 +1,148 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++.. _real_time_runtime_tuning:
++
++==============================
++Real-time runtime tuning
++==============================
++
++.. contents:: Table of Contents
++   :depth: 2
++   :local:
++
++Introduction
++============
++
++Kernel configuration options alone do not determine a real-time system's
++worst-case latency.  Integrators commonly rely on boot parameters and
++runtime tunables as well, to keep kernel housekeeping work away from
++latency-sensitive tasks.  This document describes those runtime options;
++the build-time options are covered in
++Documentation/core-api/real-time/kernel-configuration.rst.
++
++The parameters below complement the configuration options described in
++that document.  Some of them correspond to a configuration option; the
++configuration guide links to the relevant section here when necessary.
++Each parameter is documented in detail in
++Documentation/admin-guide/kernel-parameters.rst; the notes here focus on
++the aspects that matter for real-time latency.  Consider these options
++only when the workload suffers from the corresponding interference;
++leave them disabled otherwise, as each of them trades flexibility or
++power for a lower worst-case latency.
++
++The notes below cover CPU idle state limits, EFI runtime services, and
++RCU callback offloading.  CPU isolation and interrupt affinity are
++documented in Documentation/admin-guide/cpu-isolation.rst; this guide
++links to that document instead of duplicating its content.
++
++.. _real_time_cpu_idle_limits:
++
++CPU idle state limits
++=====================
++
++CPU idle states (C-states) allow the processor to enter low-power modes
++during periods of inactivity.  Very-low CPU idle states may require
++flushing the CPU caches and lowering or disabling the clocking.  This can
++lower power consumption, but it also increases the entry and exit latency
++from such states.
++
++While disabling ``CONFIG_CPU_IDLE`` eliminates cpuidle-related latencies,
++doing so can significantly impact hardware longevity, warranty, and
++thermal behavior.  Users should cap the maximum C-state to C1 instead.
++For ACPI platforms, this can be achieved by using the boot parameter::
++
++  processor.max_cstate=1
++
++On x86 systems using ``intel_idle``, the ``intel_idle.max_cstate=`` boot
++parameter sets the maximum C-state depth.  A value of 0 disables
++``intel_idle`` and falls back to ``acpi_idle``; it does not disable
++C-states.
++
++Higher C-states can be acceptable depending on the user workload's latency
++requirements.  For ACPI-based platforms, use the ``cpupower idle-info``
++command to inspect the available idle states.
++
++For more information, please see:
++
++- ``linux/tools/power/cpupower``
++- Documentation/admin-guide/pm/cpuidle.rst
++- Documentation/admin-guide/pm/index.rst
++
++.. _real_time_efi_runtime:
++
++EFI runtime services
++====================
++
++EFI is the standard boot and firmware interface for multiple architectures.
++EFI runtime services provide callback functions to be called from the kernel;
++e.g., as utilized by (``CONFIG_EFI_VARS*``) or (``CONFIG_RTC_DRV_EFI``).  For
++the former, the kernel calls into EFI to update the EFI variables.
++
++Calling into EFI means invoking firmware callbacks.  During such invocations,
++the system might not be able to react to interrupts and will thus not be able
++to perform a context switch.  This can cause significant latency spikes for
++the real-time system.
++
++``CONFIG_PREEMPT_RT`` enables ``CONFIG_EFI_DISABLE_RUNTIME`` by default.
++If that option is disabled at build time, the following boot parameter may
++be used to disable EFI runtime at boot up::
++
++  efi=noruntime
++
++Alternatively, confine EFI runtime service calls to a housekeeping CPU by
++restricting the ``efi_runtime`` workqueue CPU affinity.  For example, set that
++workqueue's affinity to CPU #0 and pin your RT tasks to a different CPU range.
++See Documentation/core-api/workqueue.rst.
++
++.. _real_time_cpu_isolation:
++
++CPU isolation
++=============
++
++CPU isolation and the parameters that control it, including
++``isolcpus=``, ``nohz_full=``, and ``irqaffinity=``, are documented in
++Documentation/admin-guide/cpu-isolation.rst.  That guide covers the
++housekeeping model, managed interrupts, and the limitations of CPU
++isolation; use it together with the build-time options in
++Documentation/core-api/real-time/kernel-configuration.rst.
++
++For example, on a four-CPU system, a common PREEMPT_RT setup is to use
++CPU 0 for housekeeping and CPUs 1-3 for latency-sensitive tasks::
++
++  isolcpus=1-3 rcu_nocbs=1-3 irqaffinity=0
++
++This is only a starting point; the CPU isolation documentation explains
++the full model and its limitations.
++
++.. _real_time_rcu_offload:
++
++RCU callback offloading
++=======================
++
++``CONFIG_RCU_NOCB_CPU`` in
++Documentation/core-api/real-time/kernel-configuration.rst enables support
++for offloading RCU callback invocation from selected CPUs to per-CPU
++``rcuo`` kthreads.  The offload is selected with ``rcu_nocbs=``, implied
++by ``nohz_full=``, or enabled for all CPUs by
++``CONFIG_RCU_NOCB_CPU_DEFAULT_ALL`` when neither parameter is given.
++
++``rcu_nocbs[=cpu-list]``
++  Offload RCU callback invocation from the listed CPUs to the
++  corresponding ``rcuo`` kthread, which can run on a housekeeping CPU.
++  This reduces callback-processing jitter on the CPU that enqueued them.
++  On a non-real-time kernel this also moves invocation out of softirq
++  context; with PREEMPT_RT, callbacks already run in kthread context
++  because ``rcutree.use_softirq`` is false, and the offload only changes
++  where they run.  If the parameter is given without a CPU list, no CPU
++  is offloaded at boot; the mode can still be toggled at runtime through
++  cpusets.  The parameter takes precedence over
++  ``CONFIG_RCU_NOCB_CPU_DEFAULT_ALL``.
++
++``rcu_nocb_poll``
++  Make the ``rcuo`` kthreads poll for callbacks instead of requiring the
++  offloaded CPUs to wake them.  This removes the wakeup from ``call_rcu()``
++  when the callback list was empty, shortening the time spent in its
++  IRQ-disabled critical section; the benefit is likely small except on
++  small systems.  However, the kthreads poll every jiffy, so callback and
++  grace-period processing can be delayed by up to one jiffy, and polling
++  also increases power consumption.
+-- 
+2.54.0
+
