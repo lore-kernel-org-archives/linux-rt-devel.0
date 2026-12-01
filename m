@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796147077;
-	b=4ofL0Mp6Gl5XVag1AiAA31oMfyOVmZGPny/4ywb1y+V2khLYy+aJtj5IyXJhGsWF44qM
-	 ynZv26/s2GF4uebBouAZBBliKNtfFtLs9D9SjVKiQzuKrKaD3Qfc6TUw0wQ5PcI+N56vf
-	 JxwCrD50KyUKyAYIgkuYPj02KX86Xs4L+aDvoSaCRt/FY91JQyNJh3ZwH8LQtiLVeTMlf
-	 Jx/EObQ/nbq8Cz5Sh9jtCAGoL4QylE1G6fKwWlCoXPYwKO2HLVn3cPAwRqLIDzAI/9v+o
-	 DAHzp8gwTnlC8vAKTPUWcO4Fgz7t+1EzN8vUZyxUGTT73YdqUkYQZj2L806ngcwklxA==
+	b=qAecgrW9SrJJqTXsLV0noYELxOhUryhlV0etBR1HRgXtrNkphl8mtrNE5p4svfWEZb3J
+	 jQThl833e5qrNWSkalggVvzfVWsKfJW4olY685ikUJHjJotOZrFfwQ1jLPHOo0ad30aoD
+	 rAQSy9FgM6jfO8zxpzVPWHUhKLFc74ILKyPswytokTajtb7FVljvYbXvtYJUK3+xK1Iw2
+	 mEWQTzSTxpLRj/01pExWSUOicQdt31y9AkqT1NbZQGzf/cGsNfGewzszxYQ3/DE2NVvl/
+	 cJu93D/1ykArXNxymsylLl5cw8Vt4B+hcxvGyJpkhAWZoIVEwdh59dK/hI9UY1JVYmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796147077;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=vBJWdQuWCA3eIBqzuU7InrXq4MflR//DO4ZOlz9Olj4=;
-	b=juKelXfCUylfv1zrVTJL1R03s1T5zlIgkTg/Y4Zi9ukfJIFiXIWBRu+2CXDM5sE99UNQ
-	 TJNYFbHHaPzJLPcUuH2KhUY60vV00a0phZ/9kjOW1hcl2/RR1MyWCMfmP9KQGQM67GaEd
-	 WyTdtfUO9EFS74U1VDbLPF3fLideHiUj/ajjfzXgV9wOEk7WH0K+Qcb3dneHRa9NE1XRL
-	 Gv+KOt11nHiEay8ZMGHGskI+Nj7H6Clws6fnhUkEugn5mY56ki7abPVoQBQuyf6q6Z6E2
-	 //wmy7fmVH4jWU9uKxl4Y+jPXRE7FKchLW4ARWU5fioSzYu9gsULTS4qHXaMYl+3dyA==
+	bh=WvdeB19QuMRN7CYSrBiwgf/L5hh3KNF6NvFxpb2SL8k=;
+	b=BGKh9GfkkP6blJ0IdxewSjUKurTfFJq0oY28AS1RK+Ey+2amJ2xUYKDmqeyApsmCBEWq
+	 WsBPsB0HlazNjvbl3eDSLh4YqYbhavPzfvD3Q8hTqtayUN+slS+UZNedlERuBNmfYi6r3
+	 9GYBx/MKFsFsxkjzUkglJwisyih02rAylgLr68cPpPNKdP1O7KnHF0BSSO2phC/VyuNgL
+	 aFl111/u1hHGsTC2YypJF0Agbizl1tFClt7AY0qITL96hbO1PY46xK061NFYIGHr7IxbE
+	 XZKmIX5B44EzNQ57Xq7/pCcWSEUo6d1uTineguV3pA4SHVs+d6HwM3VRMWDfjdaQBLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=BbhF8HSh;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pb1WAp+F;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB50606A686
-	for <linux-rt-devel@lists.linux.dev>; Tue,  1 Dec 2026 17:44:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EB50606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D262B606A690
+	for <linux-rt-devel@lists.linux.dev>; Tue,  1 Dec 2026 17:44:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D262B606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=BbhF8HSh
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pb1WAp+F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796147075;
-	bh=vBJWdQuWCA3eIBqzuU7InrXq4MflR//DO4ZOlz9Olj4=;
+	s=smtpout1; t=1796147074;
+	bh=WvdeB19QuMRN7CYSrBiwgf/L5hh3KNF6NvFxpb2SL8k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=BbhF8HSh8uRVTIkmHunU8MSVg6XhwiaZgEiZ9uqKiL2F4i/J06NNVZ0GtmCpAh5+v
-	 6UgQ80MeSF3E0OvA2pi73A37ZiYlCO7xyhv+fWo1IP0dxPTGY+sbxUyLs8ABIEpsUw
-	 moX2ibpqVJqm4I4qv9ymVAUyf+fApHMAbWZZudDfHAOJBHtFqZ3l88sOQtxyX3BQKS
-	 AZs11FilBLavgruq9fGsGsMB8MehhQRKSp+rDCc3TP5w1i8y6pVIz4V5ADJh8fYNk0
-	 ykH0fIAtsllwldQWNhr1NyPsIbsU3fIEjId0wx1I9x+Y1OsHQxLLwXqv1hL6v7pm0+
-	 I+Qijah8Tjziw==
+	b=pb1WAp+F7qHRGLZ7I7FUout10uip1wWR5QjFMkaJ0lvPoBUXiDEaPUubDmypRSPje
+	 blJRL5FYCI/2Unvg+loag7bv1/82IsaeZ+/GCwuvCVtspIhTG9GXLF05qbGQoCHx6v
+	 le2iBE8FWDUa+UiuL32kpyc9Pbi5cWw0dS89eA5992V+OG3ARZ+pDEnRMiGGcS8h6h
+	 ZC6/EGoajqgy3WZVzsr7wUABUx3KkFu3K5J0C432fiNdGh8YvDNCm/nfskCB8/5s4P
+	 zmyCtkQe/+pe9BsCixE8Wcc2XXcMdIPwkVLgWNW6GeYHetL81DofnO/6I3xoFcT7uy
+	 kPyn3D6eyoU3w==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yv2wr9zZ1B;
-	Tue, 01 Dec 2026 12:44:35 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yt0hHVzYXB;
+	Tue, 01 Dec 2026 12:44:34 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -83,9 +83,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	oleg@redhat.com,
 	brauner@kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v13 12/36] sched/deadline: Move a task's bandwidth only where room was made
-Date: Tue,  1 Dec 2026 12:44:06 -0500
-Message-ID: <a987d1fd7f93923768871c002baf67d7b9ad4d9a.1796146461.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v13 05/36] sched/deadline: Keep a departing constrained task until its next period
+Date: Tue,  1 Dec 2026 12:43:59 -0500
+Message-ID: <835511935d961be832cbaf24e902762d1926e611.1796146461.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
@@ -100,186 +100,321 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 7f51412a415d ("sched/deadline: Fix bandwidth check/update when
-migrating tasks between exclusive cpusets") moves a deadline task's
-bandwidth in two halves. cpuset_can_attach() reserves it in the
-destination root domain. set_cpus_allowed_dl() then frees it in the
-source, when the task's affinity changes. Its comment relies on the
-first half: "We already made space for us in the destination domain".
+A task that leaves SCHED_DEADLINE keeps its bandwidth until its 0-lag
+time, so that leaving and coming back gains nothing. Two patches
+which this one builds on also clear its deadline at that time:
+- "sched/deadline: Reset the deadline and the runtime with the
+  parameters" resets the deadline in __dl_clear_params().
+- "sched/deadline: Release the bandwidth of a task that leaves the class
+  asleep" calls __dl_clear_params() for a task that leaves asleep with
+  no timer pending.
 
-But set_cpus_allowed_dl() runs on every change of affinity. It frees the
-bandwidth whenever the new mask leaves the task's root domain, with or
-without a reservation. sched_setaffinity() gets there too, if the task's
-cpuset spans two root domains. With isolcpus="domain", any cpuset that
-is not a partition root can hold isolated CPUs and other CPUs, which are
-in two root domains. With admission control on, __sched_setaffinity()
-refuses such a mask. With sched_rt_runtime_us at -1, nothing refuses it.
-The bandwidth is then freed in the source and added nowhere: no root
-domain counts it any more. The destination would underflow when the task
-leaves.
+For an implicit deadline, this changes nothing. A wakeup after the
+0-lag time starts a new period anyway. A constrained task is different.
+Commit df8eac8cafce ("sched/deadline: Throttle a constrained deadline
+task activated after the deadline") throttles a task that wakes up
+after its deadline until its next period. Without this throttle, the
+task could run for runtime / deadline, more than its bandwidth.
 
-Fix this by flagging the affinity changes that come with a reservation,
-as SCA_DL_BW_RESERVED. cpuset_attach_task() sets it, through the new
-set_cpus_allowed_bw_reserved(). set_cpus_allowed_dl() moves the
-bandwidth only with the flag. Without it, the bandwidth stays where it
-is counted, until the next rebuild of the accounting counts it anew.
-The flag also skips the early exit of __set_cpus_allowed_ptr_locked()
-for a mask that does not change. The task may already have that mask
-from a change that moved no bandwidth, such as a sched_setaffinity()
-without admission control.
+With a constrained deadline, the 0-lag time can come before the next
+period. A task that is out of the class at any time between the two
+loses its deadline. If it comes back before its next period, its
+wakeup starts a new period at once. Repeated, this gives the task more
+than its bandwidth. Other deadline tasks could then miss their
+deadlines.
 
-The attach still flags a task that sched_setattr() made a deadline task
-after cpuset_can_attach(), with nothing reserved for it. "sched: Make
-deadline policy and affinity changes wait for a cpuset attach" fixes
-that.
+For example, take a task with a runtime of 10ms, a deadline of 20ms and
+a period of 500ms. Its period starts at 0ms.
+ 1. It runs 2ms, then sleeps with 8ms left. Its 0-lag time is
+    500 - 8 * 500 / 10 = 100ms.
+ 2. At 150ms, another thread calls sched_setattr() to make it
+    SCHED_OTHER, then SCHED_DEADLINE again. Leaving the class releases
+    its bandwidth and clears its deadline.
+ 3. At 155ms, it wakes up. Its wakeup starts a new period at once, not
+    at 500ms. Between 0ms and 500ms, it can run 12ms, not 10ms.
 
-No case of deadline_bw_test fails before this patch and passes with it.
-no_admission_affinity_moves, added later in this series, covers this
-path together with "sched/deadline: Move a task's bandwidth to the root
-domain it runs in".
+Fix this by keeping the bandwidth and the deadline of a constrained
+task that leaves the class until its next period. task_non_contending()
+and inactive_task_timer() wait for the later of the 0-lag time and the
+next period. In the example, the task keeps its deadline at 150ms. Its
+wakeup throttles it until 500ms. "sched/deadline: Reset the deadline and
+the runtime with the parameters" calls such a throttle a symptom. There,
+the task had released its bandwidth at its 0-lag time. Here, it keeps
+its bandwidth until its next period.
 
-Fixes: 7f51412a415d ("sched/deadline: Fix bandwidth check/update when migrating tasks between exclusive cpusets")
+The proof of Lemma 5.1 in [1] uses the same rule for its H-CBSD-W
+server.
+
+Two timer cases need more care. First, inactive_task_timer() now
+restarts itself until the next period. It decides this under the rq
+lock, then drops the lock and returns HRTIMER_RESTART. If the task
+comes back in between, switched_to_dl() cannot cancel the timer. The
+timer is then queued again with the task back in the class. The next
+task_non_contending() now cancels it first. If the timer fires before
+that, its handler now leaves the task alone when dl_non_contending is
+clear. Without this check, a handler that fires while the task exits
+would clear its parameters while the task is still queued. Its last
+dequeue would then leave its bandwidth in running_bw and this_bw.
+
+Second, the task can leave the class while the handler waits for the
+rq lock. T is a constrained deadline task on CPU 1. W and S are other
+threads. They take the rq lock of CPU 1.
+
+  CPU 0                          CPU 1
+                                 T blocks before its 0-lag time
+                                   task_non_contending() arms the timer
+  inactive_task_timer() runs
+    task_rq_lock(T) waits
+                                 W wakes T up
+                                   task_contending() cannot cancel
+                                 S: sched_setattr(T, SCHED_OTHER)
+                                   switched_from_dl()
+                                     task_non_contending()
+                                       cannot cancel
+                                       hrtimer_active() is true
+                                       releases the bandwidth now
+
+Since commit 1b02cd6a2d7f ("sched/deadline: Correctly handle active
+0-lag timers"), task_non_contending() acts as if the 0-lag time had
+passed when the timer is active. For a task that blocks, this drops
+its active utilization at once, as "the safest thing to do". For a
+departing task, this releases its bandwidth and clears its deadline
+before its next period.
+
+hrtimer_try_to_cancel() fails from the expiry until the handler
+returns. In that window, the handler is in one of three states:
+- It waits for the rq lock. It will release the bandwidth or restart
+  the timer.
+- It has dropped the rq lock and will restart the timer.
+- It has done its work and dropped the rq lock.
+In the first two states, the handler still acts on the task. So
+task_non_contending() must not release the bandwidth, nor arm the
+timer again. In the third state, nothing acts on the task any more,
+unless task_non_contending() arms the timer again.
+
+A new flag, dl_inactive_pending, tells the first two states from the
+third. task_non_contending() sets it when it arms the timer. The handler
+clears it when it ends, unless it restarts the timer. When
+task_non_contending() cannot cancel the timer of a departing task:
+- With the flag set, it returns. The handler will release the
+  bandwidth, or restart the timer.
+- With the flag clear, it goes on as if no timer were armed. It arms
+  the timer, or releases the bandwidth at once if the 0-lag time and
+  the next period have both passed.
+A task that blocks in the class keeps the rule of 1b02cd6a2d7f.
+
+The Sashiko AI review of this series found these timer cases.
+
+The cost: a constrained task that leaves the class keeps its bandwidth
+in total_bw up to one period longer. Until then, sched_setattr() can
+fail with EBUSY for a new deadline task.
+
+The two patches named at the top carry Cc: stable. A backport of them
+needs this patch, and "sched/deadline: Count the 0-lag time from the
+next period" before it. Without either one, a constrained task that
+leaves the class and comes back can get more than its bandwidth.
+
+"selftests/sched: Test parameter changes in deadline_bw_test", later in
+this series, adds the reenter_asleep_late_in_gap case. It runs the
+example above. The case fails without this patch, and passes with it.
+
+[1] D. Casini, L. Abeni, A. Biondi, T. Cucinotta, G. Buttazzo,
+    "Constant Bandwidth Servers with Constrained Deadlines", RTNS 2017,
+    https://retis.santannapisa.it/~a.biondi/papers/CBS_CD_RTNS17.pdf
+
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- include/linux/sched.h   |  2 ++
- kernel/cgroup/cpuset.c  | 13 ++++++++++++-
- kernel/sched/core.c     | 26 +++++++++++++++++++++++++-
- kernel/sched/deadline.c | 14 +++++++++-----
- kernel/sched/sched.h    |  2 ++
- 5 files changed, 50 insertions(+), 7 deletions(-)
+ include/linux/sched.h   | 10 +++++
+ kernel/sched/deadline.c | 91 +++++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 98 insertions(+), 3 deletions(-)
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index b5409eb318c2..3cd06ea96e98 100644
+index 88cda9c10cb8..79e02494dcca 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1976,6 +1976,8 @@ extern void set_cpus_allowed_force(struct task_struct *p, const struct cpumask *
-  * Return: zero if successful, or a negative error code
-  */
- extern int set_cpus_allowed_ptr(struct task_struct *p, const struct cpumask *new_mask);
-+extern int set_cpus_allowed_bw_reserved(struct task_struct *p,
-+					const struct cpumask *new_mask);
- extern int dup_user_cpus_ptr(struct task_struct *dst, struct task_struct *src, int node);
- extern void release_user_cpus_ptr(struct task_struct *p);
- extern int dl_task_check_affinity(struct task_struct *p, const struct cpumask *mask);
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 7628cf77bdfd..194a438e25c3 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -3261,6 +3261,7 @@ static cpumask_var_t cpus_attach;
- 
- static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
- {
-+	bool reserved = false;
- 	struct mm_struct *mm;
- 
- 	lockdep_assert_cpuset_lock_held();
-@@ -3270,11 +3271,21 @@ static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
- 	else
- 		cpumask_andnot(cpus_attach, task_cpu_possible_mask(task),
- 			       subpartitions_cpus);
-+	/*
-+	 * cpuset_reserve_dl_bw() made room in @cs for the bandwidth of the
-+	 * deadline tasks that cpuset_can_attach() counted. Flag the move, so
-+	 * that the bandwidth of this task moves with it.
-+	 */
-+	if (dl_task(task) && dl_task_needs_bw_move(task, cs->effective_cpus))
-+		reserved = true;
- 	/*
- 	 * can_attach beforehand should guarantee that this doesn't
- 	 * fail.  TODO: have a better way to handle failure here
+@@ -680,6 +680,15 @@ struct sched_dl_entity {
+ 	 * conditions between the inactive timer handler and the wakeup
+ 	 * code.
+ 	 *
++	 * @dl_inactive_pending tells that the handler of the inactive timer
++	 * still has to act on the task. task_non_contending() sets it when
++	 * it arms the timer. The handler clears it when it ends, unless it
++	 * restarts the timer. A cancel leaves it set: task_non_contending()
++	 * reads it only when it cannot cancel the timer.
++	 * It is a bool at the end of the struct, not a bit field:
++	 * check_dl_overrun() clears @dl_overrun without the rq lock, which
++	 * can undo a change to another bit of the same word.
++	 *
+ 	 * @dl_overrun tells if the task asked to be informed about runtime
+ 	 * overruns.
+ 	 *
+@@ -756,6 +765,7 @@ struct sched_dl_entity {
  	 */
--	WARN_ON_ONCE(set_cpus_allowed_ptr(task, cpus_attach));
-+	if (reserved)
-+		WARN_ON_ONCE(set_cpus_allowed_bw_reserved(task, cpus_attach));
-+	else
-+		WARN_ON_ONCE(set_cpus_allowed_ptr(task, cpus_attach));
+ 	struct sched_dl_entity *pi_se;
+ #endif
++	bool				dl_inactive_pending;
+ };
  
- 	if (cpuset_v2() && !attach_ctx.mems_updated)
- 		return;
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index b9304b6629fd..6a0eb07e9186 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -3207,7 +3207,15 @@ static int __set_cpus_allowed_ptr_locked(struct task_struct *p,
- 	}
- 
- 	if (!(ctx->flags & SCA_MIGRATE_ENABLE)) {
--		if (cpumask_equal(&p->cpus_mask, ctx->new_mask)) {
-+		/*
-+		 * A move with SCA_DL_BW_RESERVED must reach
-+		 * set_cpus_allowed_dl(), even if the mask does not change.
-+		 * @p may have this mask from a change that moved no
-+		 * bandwidth, such as sched_setaffinity() without admission
-+		 * control.
-+		 */
-+		if (cpumask_equal(&p->cpus_mask, ctx->new_mask) &&
-+		    !(ctx->flags & SCA_DL_BW_RESERVED)) {
- 			if (ctx->flags & SCA_USER)
- 				swap(p->user_cpus_ptr, ctx->user_mask);
- 			goto out;
-@@ -3280,6 +3288,22 @@ int set_cpus_allowed_ptr(struct task_struct *p, const struct cpumask *new_mask)
- }
- EXPORT_SYMBOL_GPL(set_cpus_allowed_ptr);
- 
-+/*
-+ * Like set_cpus_allowed_ptr(), for a caller that has made room for the
-+ * deadline bandwidth of @p in the root domain of @new_mask. Move that
-+ * bandwidth there with @p. Return 0 on success, or a negative error
-+ * code.
-+ */
-+int set_cpus_allowed_bw_reserved(struct task_struct *p, const struct cpumask *new_mask)
-+{
-+	struct affinity_context ac = {
-+		.new_mask  = new_mask,
-+		.flags     = SCA_DL_BW_RESERVED,
-+	};
-+
-+	return __set_cpus_allowed_ptr(p, &ac);
-+}
-+
- /*
-  * Change a given task's CPU affinity to the intersection of its current
-  * affinity mask and @subset_mask, writing the resulting mask to @new_mask.
+ #ifdef CONFIG_UCLAMP_TASK
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 829abed03bed..6acead2d0c3e 100644
+index a02975eb91f6..cd7f2ada8cdf 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -3772,12 +3772,16 @@ static void set_cpus_allowed_dl(struct task_struct *p,
- 	WARN_ON_ONCE(!dl_task(p));
+@@ -515,6 +515,7 @@ static void task_non_contending(struct sched_dl_entity *dl_se, bool dl_task)
+ 	struct rq *rq = rq_of_dl_se(dl_se);
+ 	struct dl_rq *dl_rq = &rq->dl;
+ 	s64 zerolag_time;
++	bool running, pending;
  
  	/*
--	 * Migrating a SCHED_DEADLINE task between exclusive
--	 * cpusets (different root_domains) entails a bandwidth
--	 * update. We already made space for us in the destination
--	 * domain (see cpuset_can_attach()).
-+	 * Migrating a SCHED_DEADLINE task between exclusive cpusets
-+	 * (different root_domains) entails a bandwidth update. Move the
-+	 * bandwidth only if the caller made room for it in the destination,
-+	 * as SCA_DL_BW_RESERVED says. Only cpuset_attach_task() sets it.
-+	 * Otherwise, the bandwidth stays where it is counted, until the next
-+	 * rebuild of the accounting. Moving it without room would leave no
-+	 * root domain counting it.
+ 	 * If this is a non-deadline task that has been boosted,
+@@ -528,13 +529,50 @@ static void task_non_contending(struct sched_dl_entity *dl_se, bool dl_task)
+ 
+ 	WARN_ON(dl_se->dl_non_contending);
+ 
++	/*
++	 * inactive_task_timer() restarts itself for a constrained task that
++	 * has left the class. If the task came back while the handler ran,
++	 * switched_to_dl() could not cancel the timer, which may be queued
++	 * again. Cancel it here. A running handler cannot be canceled.
++	 * dl_inactive_pending then tells whether it will still act on the
++	 * task, once it gets the rq lock or after its restart.
++	 */
++	if (dl_server(dl_se)) {
++		running = hrtimer_active(timer);
++		pending = running;
++	} else {
++		int ret = hrtimer_try_to_cancel(timer);
++
++		if (ret == 1)
++			put_task_struct(dl_task_of(dl_se));
++		running = ret < 0;
++		pending = running && dl_se->dl_inactive_pending;
++	}
++
+ 	zerolag_time = dl_time_to_zerolag(dl_se, rq);
+ 
++	/*
++	 * A constrained task that leaves the class keeps its bandwidth and its
++	 * deadline until its next period, if that comes after its 0-lag time.
++	 * Back in the class before then, it goes on with its current period,
++	 * as if it had stayed. A new period at once would give it more than
++	 * its runtime in this period. A dying task does not come back, so it
++	 * releases its bandwidth at its 0-lag time.
++	 */
++	if (!dl_task && !dl_server(dl_se) && !dl_is_implicit(dl_se) &&
++	    dl_se->deadline &&
++	    READ_ONCE(dl_task_of(dl_se)->__state) != TASK_DEAD) {
++		s64 next = dl_next_period(dl_se) - rq_clock(rq);
++
++		if (next > zerolag_time)
++			zerolag_time = next;
++	}
++
+ 	/*
+ 	 * If the "0-lag time" already passed, decrease the active
+ 	 * utilization now, instead of starting a timer
  	 */
--	if (dl_task_needs_bw_move(p, ctx->new_mask)) {
-+	if ((ctx->flags & SCA_DL_BW_RESERVED) &&
-+	    dl_task_needs_bw_move(p, ctx->new_mask)) {
- 		unsigned int src_cpu = dl_task_root_domain_cpu(p);
- 		struct dl_bw *src_dl_b = &cpu_rq(src_cpu)->rd->dl_bw;
- 		unsigned int cpu;
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 4a73661b62b1..ff839e3f0940 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -3049,6 +3049,8 @@ extern struct task_struct *pick_task_idle(struct rq *rq, struct rq_flags *rf);
- #define SCA_MIGRATE_ENABLE	0x04
- #define SCA_USER		0x08
- #define SCA_DL_CHECK		0x10
-+/* The caller made room for the deadline bandwidth in the new root domain. */
-+#define SCA_DL_BW_RESERVED	0x20
+-	if ((zerolag_time < 0) || hrtimer_active(&dl_se->inactive_timer)) {
++	if ((zerolag_time < 0) || (running && (dl_task || pending))) {
+ 		if (dl_server(dl_se)) {
+ 			sub_running_bw(dl_se, dl_rq);
+ 		} else {
+@@ -543,6 +581,14 @@ static void task_non_contending(struct sched_dl_entity *dl_se, bool dl_task)
+ 			if (dl_task)
+ 				sub_running_bw(dl_se, dl_rq);
  
- extern void update_group_capacity(struct sched_domain *sd, int cpu);
++			/*
++			 * The pending handler of a task that has left the
++			 * class releases its bandwidth, or restarts for its
++			 * next period.
++			 */
++			if (pending && !dl_task &&
++			    READ_ONCE(p->__state) != TASK_DEAD)
++				return;
+ 			if (!dl_task || READ_ONCE(p->__state) == TASK_DEAD) {
+ 				struct dl_bw *dl_b = dl_bw_of(task_cpu(p));
  
+@@ -559,8 +605,10 @@ static void task_non_contending(struct sched_dl_entity *dl_se, bool dl_task)
+ 	}
+ 
+ 	dl_se->dl_non_contending = 1;
+-	if (!dl_server(dl_se))
++	if (!dl_server(dl_se)) {
+ 		get_task_struct(dl_task_of(dl_se));
++		dl_se->dl_inactive_pending = 1;
++	}
+ 
+ 	hrtimer_start(timer, ns_to_ktime(zerolag_time), HRTIMER_MODE_REL_HARD);
+ }
+@@ -2321,6 +2369,40 @@ static enum hrtimer_restart inactive_task_timer(struct hrtimer *timer)
+ 	if (dl_server(dl_se))
+ 		goto no_task;
+ 
++	/*
++	 * A constrained task which has left the class keeps its bandwidth
++	 * and its deadline until its next period, as in
++	 * task_non_contending(). This timer may have been armed for the
++	 * 0-lag time while the task was still in the class.
++	 */
++	if (!dl_task(p) && READ_ONCE(p->__state) != TASK_DEAD &&
++	    !dl_is_implicit(dl_se)) {
++		s64 left = dl_next_period(dl_se) - rq_clock(rq);
++
++		if (left > 0) {
++			ktime_t at = ktime_add_ns(hrtimer_cb_get_time(timer), left);
++
++			/*
++			 * The timer is not queued: while this handler runs,
++			 * task_non_contending() finds dl_inactive_pending set
++			 * and does not arm it.
++			 */
++			WARN_ON_ONCE(hrtimer_is_queued(timer));
++			hrtimer_set_expires(timer, at);
++			task_rq_unlock(rq, p, &rf);
++			return HRTIMER_RESTART;
++		}
++	}
++
++	/*
++	 * A task back in the class, with dl_non_contending clear, can still
++	 * have a timer that restarted while the task was out of it. Leave
++	 * such a task alone, even if it is dying. Its last dequeue needs its
++	 * parameters to remove its bandwidth.
++	 */
++	if (dl_task(p) && !dl_se->dl_non_contending)
++		goto unlock;
++
+ 	if (!dl_task(p) || READ_ONCE(p->__state) == TASK_DEAD) {
+ 		struct dl_bw *dl_b = dl_bw_of(task_cpu(p));
+ 
+@@ -2347,6 +2429,7 @@ static enum hrtimer_restart inactive_task_timer(struct hrtimer *timer)
+ unlock:
+ 
+ 	if (!dl_server(dl_se)) {
++		dl_se->dl_inactive_pending = 0;
+ 		task_rq_unlock(rq, p, &rf);
+ 		put_task_struct(p);
+ 	} else {
+@@ -3674,7 +3757,8 @@ static void switched_from_dl(struct rq *rq, struct task_struct *p)
+ 	 * the "inactive timer" fires, it can continue to consume its current
+ 	 * runtime using its current deadline. If it stays outside of
+ 	 * SCHED_DEADLINE until the 0-lag time passes, inactive_task_timer()
+-	 * will reset the task parameters.
++	 * will reset the task parameters. For a constrained task, the reset
++	 * waits for its next period, if that is later.
+ 	 */
+ 	if (task_on_rq_queued(p) && p->dl.dl_runtime)
+ 		task_non_contending(&p->dl, false);
+@@ -4152,6 +4236,7 @@ void init_dl_entity(struct sched_dl_entity *dl_se)
+ 	 */
+ 	dl_se->pi_se = dl_se;
+ #endif
++	dl_se->dl_inactive_pending = 0;
+ }
+ 
+ bool dl_param_changed(struct task_struct *p, const struct sched_attr *attr)
 -- 
 2.47.3
 
