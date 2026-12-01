@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141949;
-	b=1LZ7p/KZXmEddXUnTEkPh1p8+DHD0OGHzE5SCmVnyvpls+OahJ77clk9H9HxUDz+ZOAr
-	 l3I/W4vxKceCQD2XGAZTqAj+icMFYuGpp5mlLnlQKe+L7v86DaIyhuKQVG5GE3fNejw7Y
-	 sgKIlgzSqaoIm9DQ20s7Tl5Stt5aBX4l06xbXyemgvCW3P6PUHcK/t7KmNq3/4LgVdjSe
-	 u9HJTThvG42tbwMPnU+bVTO1C0EVGaQUV3IZAFhUHkioJNoyQQ/SvxLrjagN3pUV926/y
-	 HA+Hm6028xIaJOLmISHv7jxTtu6NwWeI0NpiIjbFmjGayCD4TiXCA/5GSl3LWvHPncA==
+	t=1796141947;
+	b=VIlNRPi0eY8/QUXP5sroUdVHQyPtwHPbztJf4tDjs5VuUt4BHchlW6ML4+w9t9TvVYwO
+	 J471EeJSsBJ9Vqyr4Et75lj6qliZ5PiHbFCba7kIRzgV0IVfEH7AzqdkNAL/yUA9uVKpe
+	 c/evWSTsc9tkE1SB638d0EIkFZ+aDZSf5rIqhDZI8GhlkMwToUhqsGhmsNKIwWvnSUQea
+	 82E6DUTtXRLUvBb+tdXKEsJ7rXjks5fCUxa94fqSfuDdwSdKiTz/e+iGVSVPC+woIiqet
+	 NcPytj04LeNoY3Z8QBXGOABy+2xHpT2yP/NO2rMqSFCRf8kLmvyB2iZWu2JgvkBQ74A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141947;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=b40jwK66YacxpdmPm3tdTL0KvXb2v3UJuaOry6vdVaQ=;
-	b=5Wyb+W4Y8/wMP6VFW2Nuy1oexSCyoviB8thsjyHQCVfWgr8q61RBDYBu0FVxU/SXTLK/
-	 umC8HArkzS3Rhnfx/bG/3S6MrauyLrfqElpbkSS5cFA046w2ZT7ZRZ7BgSNueUtRq+yS4
-	 uSozrXY75573xAmxlk2pQ5L4w85e2usdujC3w6oG1bXVv3w1TX5Jj8VIojwLvTdh0kWyi
-	 QHgoKiTTsRCgOR2YqqJ2v6qs9bfHtxiLIxl+6CcywPhInGk2fUu2qfHJGPl9aoPWiSb1B
-	 70P7rEuVdPGdPCGKYK2Hk6qQAWh3iyVjE8fQ1hbTgGW7hMNTMsmYVq2L7i4w+7zbuig==
+	bh=xActMcUK+vgX9lGoLc0fNz6rqh8qgDopThv/759/1Ms=;
+	b=Hb7m6KJEV/4koxq/EMrxbuZvwIKTB4rbBZr3hhbe4aDrnEz3ZPHh9JTBVLcIOUnybJk3
+	 0MqtOCQs4FxACBI0sPbN7JDmg53lHq+Cb1NvueONmf2QupYPos2hPCiz3fl3RN8rB06hb
+	 feeuMIiDX1FSlV8AbBictl63UI4ielDeBflhqotzCb3oNOaiz5lLDb/q204biS86pzM+7
+	 UkNF10h2nhE6kdr208j0od42WCHrVyjXO7YLCPa6vAYSOjgb25004gChCFTHy2xsTYaXO
+	 xYAtQZ+JYVhP/AVQPRTwYfI+9BTqicgVIsiy9gSoUFZ3NKLaoxyoDt5fIM/HiUFFTQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=GqUpnD0h;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=ZFydnHMH;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C097260A2635;
-	Tue,  1 Dec 2026 16:19:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C097260A2635
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D719D606A68C;
+	Tue,  1 Dec 2026 16:19:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D719D606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=GqUpnD0h
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=ZFydnHMH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796141941;
-	bh=b40jwK66YacxpdmPm3tdTL0KvXb2v3UJuaOry6vdVaQ=;
+	s=smtpout1; t=1796141940;
+	bh=xActMcUK+vgX9lGoLc0fNz6rqh8qgDopThv/759/1Ms=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=GqUpnD0hAVYWaB1IncRWLxOpKW2gBnEwWkwYHY1GEqqKWM9sUrJ3AY4cBHywPJ/HS
-	 xlXPy6yA/batHgobwrnvEBdK71cANpAVkNC+JGyWlFTlhYUhpIgVsNluUn69MLKEFR
-	 yk/hNJ1avJF9nXzPCd91l/1yh6VoaLAxWaqMc364gvYFIHF904EpwmF7J8LlK2N5r3
-	 XcMPNUUNikiI6bxXqSrXmolJwpHEjEMorTIVqUNpkfMyZp2g0EXCN1n1RI4KKzuYsV
-	 A1wKyq1es+PstWGNkFPLcN9vJmuTqoHFIri1k5gP3vVbMGsJ3Duj147ciwP49cbWJj
-	 FYQK39D/A3Tew==
+	b=ZFydnHMHudzhxvDFJz1cET8uObsw7XNrZsiqO31bLYi3NqzDRarNDtYhuT8Jg7ZJ3
+	 UuwI1X2LkpRXPzw/tnpai2+R77z0dNqrRRek3T32cvJKOzFz8ypcbxfDTR9nMoocfC
+	 SBrAJxb/tQgtIyC2sq86pKLm6ANKg8m4HqeS0x04pyUKR+EaZbj5v1aZG/Y44mvFcU
+	 rJ0yK6IflBjgOTWfoThEZiC6C2zEX6RpwU2yK7iJI4wwPYqVYIhjSWV7qQi/0BXPoj
+	 11wHitAk/VysvoGla5tHBNOOS4AVIw7Cnl3I2NcDsB7Gc2I5mdNMmjfO5Y3iAvr3RD
+	 nGUbPB6UcRmiA==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf5g95jV7zYHr;
-	Tue, 01 Dec 2026 11:19:01 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf5g84vtnzYnS;
+	Tue, 01 Dec 2026 11:19:00 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v12 42/43] selftests/sched: Test parameter changes in deadline_bw_test
-Date: Tue,  1 Dec 2026 11:18:59 -0500
-Message-ID: <20261201161900.284450-14-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v12 18/43] selftests/sched: Test the root domain of a task in deadline_bw_test
+Date: Tue,  1 Dec 2026 11:18:49 -0500
+Message-ID: <20261201161900.284450-4-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-238121@kernel.org>
-References: <cover.1795771147.git.mathieu.desnoyers@efficios.com> <e42c6ca948ebfe1bccef4d533e4d1d33fb4ce7f5.1795771148.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-238121@kernel.org>
+In-Reply-To: <sashiko-outbox-237842@kernel.org>
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com> <bd056b300844440d73b5b27b5d36d1b9491fa0e3.1795771148.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-237842@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -71,22 +71,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Does calling set_other(0) at the start of T's second 500ms constrained
-> period cause measured() to probe before T's bandwidth is released?
+> Will set_deadline() fail with EPERM here when more than two CPUs are
+> isolated with isolcpus=domain (nisol > 2)?
 
-Yes. T keeps its bandwidth until its third period, at about 1000ms,
-and measured() probes at about 800ms. A run with timestamps shows it.
-The five cases still pass because T takes 2% of the CPU. The probe
-counts tasks of 10%, and T fits in the room left after the last one. So
-the count does not change. With sched_rt_runtime_us at 950000, all five
-cases fail.
-
-In v13, each case will wait for the third period of T before it returns:
-- reenter_pi_blocked_in_gap, reenter_asleep_in_gap and
-  reenter_asleep_late_in_gap, in v13;
-- pi_owner_asleep_in_gap and pi_owner_wakes_in_gap_later, in the PI
-  series, which will follow v13.
-They then pass at both values of sched_rt_runtime_us.
+Yes. Admission control needs the affinity of the task to hold every CPU
+of def_root_domain. hotplug_user_mask_refused() allows only two of the
+isolated CPUs. With three or more isolated CPUs, set_deadline() fails,
+and so does the case. In v13, the task will allow every isolated CPU at
+first. The case then passes with three and four isolated CPUs.
 
 Thanks,
 
