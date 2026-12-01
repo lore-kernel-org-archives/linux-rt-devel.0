@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796147076;
-	b=bgoKWCCRe68ylT/TcVOiNIiMcqlLGo4YKjXuhYmrJGX/cuZIw1dKg/BejIom98kDM4JL
-	 ZziMEE6HgunA5lAzO5ozPeD47cJbs7QPz/tWGr7S9G90j0N/m8+zh7TrwI5U9J/xs4UtI
-	 lstamZCo7aBK4nrqyOUW743sfoHQblA0dgyEcziedLMPmhXIrW36oFcpmD3bLPezhLN+3
-	 5EFnIgrJmPdz7R7EUtoPIhNquvnSglx11uF3z8mzyoNzR6Zt1NM+fdcWzgvi17eaEO+02
-	 gy9Pm+bq7LDUMiCvSGpnrcKPURwzI+KLyVEb584VEiWwDebU91stSuGSfyRe6icEaBA==
+	b=HxnookxT+utWxyRvoh+HKPZZG5Z+TRwGDzmmGw6NtoJDvBi4vnT+XFO4SIPw3GF0mz/a
+	 aRbpZPypZwUc6soa4jUFQWKhm1kBYE+elF6uCwCxPmdr6DOsh4hQ+EOQexD03kny7H+Su
+	 kloTrJ4Fh+yOZmEz+Hpi9vIMm+SajUwSEO3Y9l+bJcw+PYqQ6aSFEqiIJN/UyZottwydP
+	 jPiFXn7Hwu3cihNX5aGRsHyPgsKobICFDPmas4VRSyp2HEe07ChwO+oKrJCQtMIGgmY7X
+	 /ts273/lB2ZUpvPq40OiDBzRs74LvwdP+65Cc08eQTm5mSVf8RRi50uxQK37956fYwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796147076;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ng96vELL4VFUn0HJxxE6nwJXOAukoGBBRZBHeQ3x4Rw=;
-	b=bJSsmJ/F9R+4PljAMTUtYmdSL9btWvVdi1N6RSpamrDecym78Rl3rZJ7Xtc0N2cyeUBX
-	 8p/NCJVZ4KgYdmKhVot9+iyBO/9VXN2l5/5NaOBT2/pz9K4xOc2EVtwW5WCnyFMr6SfwI
-	 4sVYupq6UeJ4Hblf02I4QEsT9qHf37cxIthYO/mXSdZ0VrKRc774GofGBgzDgdg9ugHFH
-	 gGbWG6JAD9jYK4cr4av14Vm7jTBry0AoEripIGbUzYGasWH0dwwLFi9fSY//D2AdsbkBs
-	 efRCkl02QQ/tiF4orhYUFHpluSdZpShlqAQ5szeUIM1g2woWHmxFPza3bAtKYjO1aUA==
+	bh=+Q1MU0VGlIEur6iYZp4nzJs+Dome88Ll6FwPU7GcE4U=;
+	b=dR1IvjpKCh5WOBB6WDFcfwBnZa4ELYvxp3f60cYgmEkJ4crVY6bYlZEUvNKaUBf6um+x
+	 wwo30rnY2HbGLxtn+efElWjpB5HpjicxsPmtNZEchmMpvmp+QkusMFjeTBdx6ue9Dlcxg
+	 A/EhgIag2850VoNdtmgGuAMAAjx2BT3RoWXAhEeGEpGsBT49oxSF/L4UipETBoApTD8i9
+	 pXthPs+9vrWIxKMvAhCUsLkvGuogB+dFrzdfPL4j8UOTQWnf9S9opJ8zZ/kH88bH53FC0
+	 +CRUMDsqOFUOWLdJfUxir6gWCGpVsrKy/9KbVrBifpb+bF4MDNr1XAPjJfhqMJ2EdiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=OaPahqK9;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=ab58wgFG;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD942606A32E
-	for <linux-rt-devel@lists.linux.dev>; Tue,  1 Dec 2026 17:44:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD942606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9518606A68F
+	for <linux-rt-devel@lists.linux.dev>; Tue,  1 Dec 2026 17:44:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9518606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=OaPahqK9
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=ab58wgFG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1796147074;
-	bh=ng96vELL4VFUn0HJxxE6nwJXOAukoGBBRZBHeQ3x4Rw=;
+	bh=+Q1MU0VGlIEur6iYZp4nzJs+Dome88Ll6FwPU7GcE4U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=OaPahqK9CeBRG250FZhV+m4A99wdpq44ouK0zYyHl1HVrVPU7bc/JuaQc43Xp6QQP
-	 te+/tGWNXsM1g0wBLiQXBVFJQwaqtpRnGuLFttchAy06U8AERNkSIpZrUbqeg9Cs0o
-	 sPY2DSR4iIbgjbtp6sEEdiusL+8RFhVFNuE68FrEkGCjB/OemAZ5HSBv0BTCwKQqNH
-	 Mb6EoweOC6RYQ28m7VjfCdrs4dVtTrZrmj41XUs4MftntZTDMPPMYd34XE65PGqomq
-	 Q45AqmptTpUJpofv3XgQnQWpnmEQmGmfJKWBuExGGmhDiul7LVLOKadfmKvxUi6pSr
-	 jOfkmppmeyW3g==
+	b=ab58wgFGCjNQCO6IpbXvHow9mfJ48EHpfOo8APFtO+H87pkZp/UDXE38ARWD0hgUx
+	 GXSSGZv9p0OVWpO8eTvv0FPMRJjs5G+MKEcr4MTSWgTWfkwnREooTX3duw5Ddex51g
+	 Qyv63Ou0CQGYedLKJ389PiRMjai7aV9EfH1jbPZ3gpLL76aT9OTPGYoFHVP1vFOME7
+	 MmjxCne9VC3ZemGdQabBudPk0+Hrt+F8YCwQkCMvbVlVhEse3zMzZqkpr47r6NPri6
+	 isBFOEK2js9SzaKayfiarZY0cyn2xwlzZywdIuVVmNzMFvV2F41TwFfjXQDjwjp2CC
+	 LNeiAHareiB8g==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Ys6f16zZ4M;
-	Tue, 01 Dec 2026 12:44:33 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yt213ZzYgS;
+	Tue, 01 Dec 2026 12:44:34 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -83,9 +83,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	oleg@redhat.com,
 	brauner@kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v13 04/36] sched/deadline: Count the 0-lag time from the next period
-Date: Tue,  1 Dec 2026 12:43:58 -0500
-Message-ID: <13165145b0317cf69aa236d1a34f3532b94ebe73.1796146461.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v13 06/36] sched/deadline: Keep departing bandwidth across a root domain rebuild
+Date: Tue,  1 Dec 2026 12:44:00 -0500
+Message-ID: <6b669993ed9589032ec88900ad05418673030fc5.1796146461.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
@@ -100,206 +100,519 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A deadline task that blocks keeps counting in running_bw until its
-0-lag time. Commit 209a0cbda7a0 ("sched/deadline: Improve the tracking
-of active utilization") added this for GRUB. A task that leaves the
-class or exits also keeps its bandwidth in total_bw until then.
-Commit 387e31300b57 ("sched/deadline: Fix the update of the
-total -deadline utilization") added that.
+A task that leaves SCHED_DEADLINE, or dies, keeps its bandwidth in
+total_bw until its 0-lag time. This keeps admission control on the safe
+side. Then inactive_task_timer() removes it from the root domain of the
+task's CPU. Two things break this:
 
-The 0-lag time is when the task, served at its bandwidth since the
-start of its period, has received the runtime it used. That is:
+ - A rebuild of the accounting clears every root domain, then adds back
+   the deadline tasks of the cpusets. It misses a task that left
+   SCHED_DEADLINE, or a dead one. Their bandwidth is dropped, and the
+   timer removes it again.
+ - A task that left SCHED_DEADLINE can also move to another root
+   domain. The timer then takes total_bw from that one, which never
+   had it.
 
-  next period - runtime * dl_period / dl_runtime
+Either way, a root domain admits deadline tasks beyond its capacity
+until the next rebuild.
 
-Here runtime is the runtime left. GRUB [1] has the same formula (rule 5
-of section 4.1), with the deadline in place of the next period. In
-GRUB, the deadline is always the end of the period (rules 1 and 3). For
-a constrained deadline, rule R6 of [2] puts the end of the period at
-deadline - dl_deadline + dl_period. This is what dl_next_period()
-returns.
+Fix this with dl_departed_list. A departing task goes on it with the
+CPU it is on. A rebuild puts its bandwidth back in that CPU's root
+domain. The timer removes it from there, and so does
+sched_dl_overflow() for a task that returns to SCHED_DEADLINE.
 
-dl_time_to_zerolag() uses the deadline in place of the next period. The
-two are the same only for an implicit deadline. A constrained deadline
-comes dl_period - dl_deadline before the next period. So the 0-lag time
-comes that much too early.
+switched_from_dl() puts a task that leaves the class on the list when
+its inactive timer is armed. "sched/deadline: Keep a departing
+constrained task until its next period", earlier in this series, adds
+a case with no timer to arm. The task leaves the class while the timer
+handler runs, and that handler will still act on it.
+task_non_contending() then puts the task on the list itself.
 
-For example, take a task with a runtime of 10ms, a deadline of 20ms and
-a period of 500ms. It runs 2ms into its period, then sleeps with 8ms
-left. dl_time_to_zerolag() puts its 0-lag time at
-20 - 8 * 500 / 10 = -380ms, before the task even blocked. Counted from
-the next period, it is 500 - 400 = 100ms.
+Priority inheritance can boost a departed task back into the class,
+after it moved to another root domain. The boost cancels the timer and
+takes the task off the list. Keep the CPU recorded then. When the boost
+ends, the bandwidth is taken from the root domain that counts it, not
+from the one the task runs in. The pi_departed_moved case, added to
+deadline_bw_test later in this series, tests this.
 
-On v7.4-rc2, this would affect a constrained task:
-- When it blocks, GRUB reclaiming would give its bandwidth to
-  SCHED_FLAG_RECLAIM tasks too early. Schedutil could lower the CPU
-  frequency too early. Deadline tasks could then miss their deadlines.
-- When it exits or leaves the class, admission control could admit
-  other tasks into a temporary overload.
-This was found by reading.
+A rebuild still drops the bandwidth of a task whose CPU is inactive, or
+that dies during the rebuild. Each task records a count of the rebuilds,
+dl_bw_gen, with its bandwidth. The timer removes nothing if a rebuild
+dropped the bandwidth since.
 
-Fix this by counting the 0-lag time from the next period, with
-dl_next_period(). Update the formula in
-Documentation/scheduler/sched-deadline.rst too.
+Make dl_cookie and dl_bw_visited() static: only deadline.c uses them.
 
-A task with no period yet has a deadline of 0. dl_next_period() then
-returns dl_period - dl_deadline, which is above 0 for a constrained
-deadline. Right after boot, rq_clock can still be below that value.
-Counted from that next period, the 0-lag time would be ahead. Make
-dl_time_to_zerolag() return no 0-lag time for such a task.
+deadline_rebuild_test, added later in this series, fails every time on
+v7.3 and v7.4-rc2 kernels. A one-CPU partition root admits two tasks of
+600ms every second there, where it has room for one. It passes with
+this patch.
 
-dl_check_constrained_dl() has the same problem since
-commit df8eac8cafce ("sched/deadline: Throttle a constrained deadline
-task activated after the deadline"). It sees a deadline of 0 as passed,
-and the next period as ahead. So a task that enters the class with a
-constrained deadline right after boot would be throttled until rq_clock
-reaches dl_period - dl_deadline. Make dl_check_constrained_dl() skip a
-deadline of 0 too.
-
-This needs "sched/deadline: Fix an overflow of the 0-lag time with long
-periods", which adds dl_time_to_zerolag().
-
-A task that leaves the class and comes back after its 0-lag time
-starts a new period. "sched/deadline: Reset the deadline and the
-runtime with the parameters" does this. So a constrained task can come
-back after the early 0-lag time, before its next period. It then runs
-again before that next period. Three cases of deadline_bw_test check
-this: reenter_runnable_in_gap, reenter_asleep_in_gap and
-reenter_pi_blocked_in_gap. "selftests/sched: Test parameter changes in
-deadline_bw_test", later in this series, adds them. They fail without
-this patch and pass from it on.
-
-[1] L. Abeni, G. Lipari, A. Parri, Y. Sun, "Parallel and sequential
-    reclaiming in multicore real-time global scheduling", arXiv
-    1512.01984, 2016, https://arxiv.org/abs/1512.01984
-[2] D. Casini, L. Abeni, A. Biondi, T. Cucinotta, G. Buttazzo,
-    "Constant Bandwidth Servers with Constrained Deadlines", RTNS 2017,
-    https://retis.santannapisa.it/~a.biondi/papers/CBS_CD_RTNS17.pdf
-
-Fixes: 209a0cbda7a0 ("sched/deadline: Improve the tracking of active utilization")
-Fixes: df8eac8cafce ("sched/deadline: Throttle a constrained deadline task activated after the deadline")
+Fixes: 387e31300b57 ("sched/deadline: Fix the update of the total -deadline utilization")
+Fixes: f9a25f776d78 ("cpusets: Rebuild root domain deadline accounting information")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
 ---
- Documentation/scheduler/sched-deadline.rst | 12 ++++---
- kernel/sched/deadline.c                    | 39 +++++++++++++++-------
- 2 files changed, 34 insertions(+), 17 deletions(-)
+ include/linux/sched.h          |  16 ++
+ include/linux/sched/deadline.h |   5 +-
+ kernel/cgroup/cpuset.c         |  11 +-
+ kernel/sched/deadline.c        | 259 +++++++++++++++++++++++++++++----
+ 4 files changed, 253 insertions(+), 38 deletions(-)
 
-diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/scheduler/sched-deadline.rst
-index 9019b66f6a5b..3529b667c07f 100644
---- a/Documentation/scheduler/sched-deadline.rst
-+++ b/Documentation/scheduler/sched-deadline.rst
-@@ -171,12 +171,14 @@ Deadline Task Scheduling
-       The 0-lag time for a task entering the ActiveNonContending state is
-       computed as::
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 79e02494dcca..32297c4b9e99 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -748,6 +748,22 @@ struct sched_dl_entity {
+ 	 */
+ 	struct hrtimer			inactive_timer;
  
--                        (runtime * dl_period)
--             deadline - ---------------------
--                             dl_runtime
-+                           (runtime * dl_period)
-+             next period - ---------------------
-+                                dl_runtime
++	/*
++	 * A task that leaves SCHED_DEADLINE, or dies, before its "0-lag
++	 * time" keeps its bandwidth in its root domain until the inactive
++	 * timer removes it. Meanwhile, @dl_departed_node links the task on
++	 * the list that a rebuild of the root domains' accounting reads.
++	 * @dl_departed_cpu is a CPU of the root domain that counts the
++	 * bandwidth. It stays recorded while priority inheritance boosts the
++	 * task back into the class. Otherwise @dl_departed_cpu is -1.
++	 *
++	 * @dl_bw_gen is the value of dl_bw_gen when the bandwidth was last
++	 * counted. If a rebuild dropped it since, there is nothing to remove.
++	 */
++	struct list_head		dl_departed_node;
++	int				dl_departed_cpu;
++	unsigned int			dl_bw_gen;
++
+ 	/*
+ 	 * Bits for DL-server functionality. Also see the comment near
+ 	 * dl_server_update().
+diff --git a/include/linux/sched/deadline.h b/include/linux/sched/deadline.h
+index 273538200a44..bdf39ac1d43d 100644
+--- a/include/linux/sched/deadline.h
++++ b/include/linux/sched/deadline.h
+@@ -32,7 +32,7 @@ static inline bool dl_time_before(u64 a, u64 b)
+ struct root_domain;
+ extern void dl_add_task_root_domain(struct task_struct *p);
+ extern void dl_clear_root_domain(struct root_domain *rd);
+-extern void dl_clear_root_domain_cpu(int cpu);
++extern void dl_clear_root_domains(void);
+ /*
+  * Return whether moving DL task @p to @new_mask requires moving DL
+  * bandwidth accounting between root domains. This helper is specific to
+@@ -43,9 +43,6 @@ extern void dl_clear_root_domain_cpu(int cpu);
+ extern bool dl_task_needs_bw_move(struct task_struct *p,
+ 				  const struct cpumask *new_mask);
  
--      where runtime is the remaining runtime, while dl_runtime and dl_period
--      are the reservation parameters.
-+      where runtime is the remaining runtime, next period is the start of
-+      the task's next period, and dl_runtime and dl_period are the
-+      reservation parameters. When dl_deadline equals dl_period, the next
-+      period starts at the deadline.
+-extern u64 dl_cookie;
+-extern bool dl_bw_visited(int cpu, u64 cookie);
+-
+ static inline bool dl_server(struct sched_dl_entity *dl_se)
+ {
+ 	return dl_se->dl_server;
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 3219f927c35e..4159abfbbbb5 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -985,22 +985,15 @@ void dl_rebuild_rd_accounting(void)
+ {
+ 	struct cpuset *cs = NULL;
+ 	struct cgroup_subsys_state *pos_css;
+-	int cpu;
+-	u64 cookie = ++dl_cookie;
  
-   (b) If the task wakes up before the inactive timer fires, the task re-enters
-       the ActiveContending state and the "inactive timer" is canceled.
+ 	lockdep_assert_cpuset_lock_held();
+ 	lockdep_assert_cpus_held();
+ 	lockdep_assert_held(&sched_domains_mutex);
+ 
++	dl_clear_root_domains();
++
+ 	rcu_read_lock();
+ 
+-	for_each_possible_cpu(cpu) {
+-		if (dl_bw_visited(cpu, cookie))
+-			continue;
+-
+-		dl_clear_root_domain_cpu(cpu);
+-	}
+-
+ 	cpuset_for_each_descendant_pre(cs, pos_css, &top_cpuset) {
+ 
+ 		if (cpumask_empty(cs->effective_cpus)) {
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index a12b26b94642..a02975eb91f6 100644
+index cd7f2ada8cdf..f345216deb77 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -375,20 +375,24 @@ static void dl_change_utilization(struct task_struct *p, u64 new_bw)
- 	dl_rq_change_utilization(task_rq(p), &p->dl, new_bw);
+@@ -163,7 +163,13 @@ static inline unsigned long dl_bw_capacity(int i)
+ 	}
  }
  
-+static inline u64 dl_next_period(struct sched_dl_entity *dl_se);
- static void __dl_clear_params(struct sched_dl_entity *dl_se);
- 
- /*
-  * Return the time from now to the 0-lag time of @dl_se, or a negative
-  * value if the 0-lag time has passed.
-  *
-- * The 0-lag time is when a task running at its reserved bandwidth would
-- * use up the runtime it has left:
-+ * The 0-lag time is when the task, served at its reserved bandwidth
-+ * since the start of its period, has received the runtime it used. From
-+ * there to the next period, the bandwidth gives exactly the runtime left:
-  *
-- *   0-lag = deadline - runtime * dl_period / dl_runtime
-+ *   0-lag = next period - runtime * dl_period / dl_runtime
-  *
-  * Example: 30ms every 100ms, blocking 10ms into its period with 20ms
-- * left. 0-lag = 100 - 20 * 100 / 30 = 33ms. From there to the deadline,
-- * 30% of the CPU is exactly the 20ms left.
-+ * left. 0-lag = 100 - 20 * 100 / 30 = 33ms.
-+ *
-+ * Do not count from the deadline. A constrained deadline comes before
-+ * the next period, so the 0-lag time would come too early.
-  *
-  * The product can overflow 64 bits, so mul_u64_u64_div_u64() multiplies
-  * on 128 bits. Its quotient must still fit: on x86-64 it traps
-@@ -400,12 +404,16 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se);
-  */
- static s64 dl_time_to_zerolag(struct sched_dl_entity *dl_se, struct rq *rq)
- {
--	/* Time to the deadline. Negative if the deadline has passed. */
--	s64 left = dl_se->deadline - rq_clock(rq);
-+	/* Time to the next period. Negative if it has started. */
-+	s64 left = dl_next_period(dl_se) - rq_clock(rq);
+-bool dl_bw_visited(int cpu, u64 cookie)
++/*
++ * Used for dl_bw check and update, used under sched_rt_handler()::mutex and
++ * sched_domains_mutex.
++ */
++static u64 dl_cookie;
 +
-+	/* A task with no period yet has received nothing: no 0-lag time. */
-+	if (!dl_se->deadline)
-+		return -1;
++static bool dl_bw_visited(int cpu, u64 cookie)
+ {
+ 	struct root_domain *rd = cpu_rq(cpu)->rd;
  
- 	if (dl_se->runtime < 0) {
- 		/*
--		 * Overrun: the 0-lag time is after the deadline, by the time
-+		 * Overrun: the 0-lag time is after the next period, by the time
- 		 * needed to pay the overrun back at the reserved bandwidth.
- 		 */
- 		u64 overrun = -dl_se->runtime;
-@@ -426,8 +434,8 @@ static s64 dl_time_to_zerolag(struct sched_dl_entity *dl_se, struct rq *rq)
+@@ -217,6 +223,112 @@ __dl_overflow(struct dl_bw *dl_b, unsigned long cap, u64 old_bw, u64 new_bw)
+ 	       cap_scale(dl_b->bw, cap) < dl_b->total_bw - old_bw + new_bw;
+ }
+ 
++/*
++ * A task that leaves SCHED_DEADLINE, or dies, before its 0-lag time keeps
++ * its bandwidth in total_bw until that time. Then the inactive timer
++ * removes it. Meanwhile the task may run anywhere, under another policy.
++ * The timer holds a reference to it.
++ *
++ * A rebuild of the root domains' accounting (dl_clear_root_domains() and
++ * dl_add_task_root_domain()) does not find such a task among the deadline
++ * tasks of the cpusets. So dl_departed_list holds these tasks, from their
++ * departure to their timer. The rebuild puts their bandwidth back in the
++ * root domain of the CPU each one was on when it left.
++ *
++ * dl_bw_gen numbers the rebuilds of the accounting: how many times the
++ * root domains were wiped and reconstructed (dl_clear_root_domains()
++ * increments it). A task records the number of its last definite
++ * state, counted or settled. That number dates the state:
++ *
++ *  - Current: the bandwidth is counted, or a release settled it since
++ *    the rebuild began. A release subtracts; the walk of the cpusets
++ *    skips.
++ *  - One behind: the clear that just ran wiped it. The rebuild puts
++ *    it back.
++ *  - Older: an earlier rebuild dropped it. A task on the departed list
++ *    stays out, and its release removes nothing. A task that is in the
++ *    class is counted again.
++ *
++ * Only equalities are compared, so the wrap of the counter is
++ * harmless.
++ *
++ * A rebuild drops the bandwidth when the CPU recorded is no longer
++ * active. It also drops the bandwidth of a task that dies while the
++ * rebuild runs. The cpuset walk skips that task, and it was not dead yet
++ * when the list was put back.
++ *
++ * dl_departed_lock protects the list and both counts. Take it with
++ * interrupts disabled, under the task's rq lock or pi_lock or in the
++ * rebuild, and before any dl_bw lock.
++ */
++static LIST_HEAD(dl_departed_list);
++static DEFINE_RAW_SPINLOCK(dl_departed_lock);
++static unsigned int dl_bw_gen;
++
++/*
++ * Put @p on dl_departed_list with @cpu, a CPU of the root domain that
++ * keeps its bandwidth. @p leaves SCHED_DEADLINE, or dies, before its
++ * 0-lag time. Do nothing if @p is on the list already. Keep the CPU
++ * recorded if @p has one: priority inheritance boosted @p back into the
++ * class and its boost ends. The caller holds the rq lock of @p.
++ */
++static void dl_task_depart(struct task_struct *p, int cpu)
++{
++	struct sched_dl_entity *dl_se = &p->dl;
++
++	lockdep_assert_irqs_disabled();
++	guard(raw_spinlock)(&dl_departed_lock);
++	if (!list_empty(&dl_se->dl_departed_node))
++		return;
++	if (dl_se->dl_departed_cpu < 0)
++		dl_se->dl_departed_cpu = cpu;
++	list_add(&dl_se->dl_departed_node, &dl_departed_list);
++}
++
++/*
++ * Take @p off dl_departed_list. Priority inheritance boosts @p back into
++ * the deadline class. Keep the CPU recorded: its root domain still counts
++ * the bandwidth, wherever @p runs now. The caller holds the rq lock of
++ * @p.
++ */
++static void dl_task_undepart(struct task_struct *p)
++{
++	struct sched_dl_entity *dl_se = &p->dl;
++
++	lockdep_assert_irqs_disabled();
++	guard(raw_spinlock)(&dl_departed_lock);
++	list_del_init(&dl_se->dl_departed_node);
++}
++
++/*
++ * Remove the bandwidth of @p from the root domain that counts it. That is
++ * the root domain of the CPU recorded when @p departed, or else of @cpu.
++ * Clear the record. Take @p off dl_departed_list. Remove nothing if a
++ * rebuild dropped the bandwidth since it was counted. Then record the
++ * current dl_bw_gen in @p, so that a rebuild in progress does not count it
++ * again. The caller holds the rq lock of @p.
++ */
++static void dl_task_release_bw(struct task_struct *p, int cpu)
++{
++	struct sched_dl_entity *dl_se = &p->dl;
++	struct dl_bw *dl_b;
++
++	lockdep_assert_irqs_disabled();
++	guard(raw_spinlock)(&dl_departed_lock);
++	if (dl_se->dl_departed_cpu >= 0) {
++		cpu = dl_se->dl_departed_cpu;
++		dl_se->dl_departed_cpu = -1;
++		list_del_init(&dl_se->dl_departed_node);
++	}
++	if (dl_se->dl_bw_gen == dl_bw_gen) {
++		dl_b = dl_bw_of(cpu);
++		raw_spin_lock(&dl_b->lock);
++		__dl_sub(dl_b, dl_se->dl_bw, dl_bw_cpus(cpu));
++		raw_spin_unlock(&dl_b->lock);
++	}
++	dl_se->dl_bw_gen = dl_bw_gen;
++}
++
+ static inline
+ void __add_running_bw(u64 dl_bw, struct dl_rq *dl_rq)
+ {
+@@ -584,19 +696,18 @@ static void task_non_contending(struct sched_dl_entity *dl_se, bool dl_task)
+ 			/*
+ 			 * The pending handler of a task that has left the
+ 			 * class releases its bandwidth, or restarts for its
+-			 * next period.
++			 * next period. Until then, a rebuild finds the task
++			 * on the departed list.
+ 			 */
+ 			if (pending && !dl_task &&
+-			    READ_ONCE(p->__state) != TASK_DEAD)
++			    READ_ONCE(p->__state) != TASK_DEAD) {
++				dl_task_depart(p, task_cpu(p));
+ 				return;
++			}
+ 			if (!dl_task || READ_ONCE(p->__state) == TASK_DEAD) {
+-				struct dl_bw *dl_b = dl_bw_of(task_cpu(p));
+-
+ 				if (dl_task && READ_ONCE(p->__state) == TASK_DEAD)
+ 					sub_rq_bw(dl_se, &rq->dl);
+-				raw_spin_lock(&dl_b->lock);
+-				__dl_sub(dl_b, dl_se->dl_bw, dl_bw_cpus(task_cpu(p)));
+-				raw_spin_unlock(&dl_b->lock);
++				dl_task_release_bw(p, task_cpu(p));
+ 				__dl_clear_params(dl_se);
+ 			}
+ 		}
+@@ -606,8 +717,17 @@ static void task_non_contending(struct sched_dl_entity *dl_se, bool dl_task)
+ 
+ 	dl_se->dl_non_contending = 1;
+ 	if (!dl_server(dl_se)) {
+-		get_task_struct(dl_task_of(dl_se));
++		struct task_struct *p = dl_task_of(dl_se);
++
++		get_task_struct(p);
+ 		dl_se->dl_inactive_pending = 1;
++		/*
++		 * A dying task keeps its bandwidth in the root domain of the
++		 * CPU it runs on. Record that CPU. switched_from_dl() records
++		 * a task that leaves SCHED_DEADLINE.
++		 */
++		if (READ_ONCE(p->__state) == TASK_DEAD)
++			dl_task_depart(p, task_cpu(p));
  	}
  
- 	/*
--	 * Runtime left: the 0-lag time is before the deadline. It has
--	 * passed if the deadline has.
-+	 * Runtime left: the 0-lag time is before the next period. It has
-+	 * passed if the next period has started.
- 	 */
- 	if (left < 0)
- 		return -1;
-@@ -435,7 +443,7 @@ static s64 dl_time_to_zerolag(struct sched_dl_entity *dl_se, struct rq *rq)
- 	/*
- 	 * runtime * dl_period / dl_runtime > left: the 0-lag time has
- 	 * passed. The runtime left is more than the bandwidth gives until
--	 * the deadline, as a wakeup would find with dl_entity_overflow().
-+	 * the next period.
- 	 */
- 	if (dl_se->runtime > mul_u64_u64_div_u64(left, dl_se->dl_runtime,
- 						 dl_se->dl_period)) {
-@@ -1468,7 +1476,14 @@ static inline void dl_check_constrained_dl(struct sched_dl_entity *dl_se)
- {
- 	struct rq *rq = rq_of_dl_se(dl_se);
+ 	hrtimer_start(timer, ns_to_ktime(zerolag_time), HRTIMER_MODE_REL_HARD);
+@@ -2404,17 +2524,13 @@ static enum hrtimer_restart inactive_task_timer(struct hrtimer *timer)
+ 		goto unlock;
  
--	if (dl_time_before(dl_se->deadline, rq_clock(rq)) &&
+ 	if (!dl_task(p) || READ_ONCE(p->__state) == TASK_DEAD) {
+-		struct dl_bw *dl_b = dl_bw_of(task_cpu(p));
+-
+ 		if (READ_ONCE(p->__state) == TASK_DEAD && dl_se->dl_non_contending) {
+ 			sub_running_bw(&p->dl, dl_rq_of_se(&p->dl));
+ 			sub_rq_bw(&p->dl, dl_rq_of_se(&p->dl));
+ 			dl_se->dl_non_contending = 0;
+ 		}
+ 
+-		raw_spin_lock(&dl_b->lock);
+-		__dl_sub(dl_b, p->dl.dl_bw, dl_bw_cpus(task_cpu(p)));
+-		raw_spin_unlock(&dl_b->lock);
++		dl_task_release_bw(p, task_cpu(p));
+ 		__dl_clear_params(dl_se);
+ 
+ 		goto unlock;
+@@ -3681,12 +3797,33 @@ void dl_add_task_root_domain(struct task_struct *p)
+ 	dl_get_task_effective_cpus(p, msk);
+ 	cpu = cpumask_first_and(cpu_active_mask, msk);
+ 	BUG_ON(cpu >= nr_cpu_ids);
++
++	raw_spin_lock(&dl_departed_lock);
 +	/*
-+	 * A deadline of 0 means the task has no period yet: this enqueue
-+	 * starts one. Skip it, or the check below would see a deadline in
-+	 * the past. While rq_clock is still below dl_period - dl_deadline
-+	 * (right after boot), it would then throttle the task until a next
-+	 * period computed from that 0.
++	 * Skip a task whose dl_bw_gen is current. Either
++	 * dl_clear_root_domains() put it back as a departed task, and
++	 * priority inheritance boosted it into the class since. Or it died
++	 * since the rebuild started, and dl_task_release_bw() released its
++	 * bandwidth. A task that died since with its 0-lag time ahead is on
++	 * the departed list. Count it in the root domain of the CPU
++	 * recorded, if that CPU is active.
 +	 */
-+	if (dl_se->deadline && dl_time_before(dl_se->deadline, rq_clock(rq)) &&
- 	    dl_time_before(rq_clock(rq), dl_next_period(dl_se))) {
- 		if (unlikely(is_dl_boosted(dl_se) || !start_dl_timer(dl_se)))
- 			return;
++	if (p->dl.dl_bw_gen == dl_bw_gen)
++		goto unlock;
++	if (p->dl.dl_departed_cpu >= 0) {
++		cpu = p->dl.dl_departed_cpu;
++		if (!cpu_active(cpu))
++			goto unlock;
++	}
+ 	rq = cpu_rq(cpu);
+ 	dl_b = &rq->rd->dl_bw;
+ 
+ 	raw_spin_lock(&dl_b->lock);
+ 	__dl_add(dl_b, p->dl.dl_bw, cpumask_weight(rq->rd->span));
+ 	raw_spin_unlock(&dl_b->lock);
++	p->dl.dl_bw_gen = dl_bw_gen;
++unlock:
++	raw_spin_unlock(&dl_departed_lock);
+ 	raw_spin_unlock_irqrestore(&p->pi_lock, rf.flags);
+ }
+ 
+@@ -3744,9 +3881,51 @@ void dl_clear_root_domain(struct root_domain *rd)
+ 		dl_server_add_bw(rd, i);
+ }
+ 
+-void dl_clear_root_domain_cpu(int cpu)
++/*
++ * Clear every root domain before a rebuild of their accounting, and count
++ * the rebuild in dl_bw_gen. Put back the bandwidth of their servers. Put
++ * back the bandwidth of the tasks on dl_departed_list, which no cpuset
++ * holds as deadline tasks. Put each in the root domain of the CPU
++ * recorded for it, or drop it if that CPU is not active.
++ * dl_add_task_root_domain() then adds the deadline tasks of the cpusets.
++ */
++void dl_clear_root_domains(void)
+ {
+-	dl_clear_root_domain(cpu_rq(cpu)->rd);
++	struct sched_dl_entity *dl_se;
++	u64 cookie = ++dl_cookie;
++	struct dl_bw *dl_b;
++	int cpu;
++
++	guard(raw_spinlock_irqsave)(&dl_departed_lock);
++	dl_bw_gen++;
++	for_each_possible_cpu(cpu) {
++		if (!dl_bw_visited(cpu, cookie))
++			dl_clear_root_domain(cpu_rq(cpu)->rd);
++	}
++	list_for_each_entry(dl_se, &dl_departed_list, dl_departed_node) {
++		cpu = dl_se->dl_departed_cpu;
++		/*
++		 * Skip bandwidth that an earlier rebuild dropped. It is not
++		 * counted now, and its release removes nothing
++		 * (dl_task_release_bw()).
++		 */
++		if (dl_se->dl_bw_gen != dl_bw_gen - 1)
++			continue;
++		/*
++		 * Drop the bandwidth of a task whose CPU is inactive. A CPU
++		 * that goes offline is in the default root domain by then.
++		 * The root domain that counted the task cannot be found
++		 * from the recorded number. The release then removes
++		 * nothing, and no later rebuild restores it.
++		 */
++		if (!cpu_active(cpu))
++			continue;
++		dl_b = dl_bw_of(cpu);
++		raw_spin_lock(&dl_b->lock);
++		__dl_add(dl_b, dl_se->dl_bw, dl_bw_cpus(cpu));
++		raw_spin_unlock(&dl_b->lock);
++		dl_se->dl_bw_gen = dl_bw_gen;
++	}
+ }
+ 
+ static void switched_from_dl(struct rq *rq, struct task_struct *p)
+@@ -3803,9 +3982,21 @@ static void switched_from_dl(struct rq *rq, struct task_struct *p)
+ 	 * We cannot use inactive_task_timer() to invoke sub_running_bw()
+ 	 * at the 0-lag time, because the task could have been migrated
+ 	 * while SCHED_OTHER in the meanwhile.
++	 *
++	 * For the same reason, the timer cannot take the task's bandwidth
++	 * from the root domain of the CPU the task is on by then. And a
++	 * rebuild of the root domains meanwhile would not find the task
++	 * among the deadline tasks. So record a CPU of the root domain that
++	 * keeps the bandwidth until the timer removes it (dl_task_depart()).
++	 * Test dl_non_contending: it tells that the timer is armed and its
++	 * handler has not run. hrtimer_active() stays true for a while after
++	 * the handler returns. task_non_contending() puts the task on the
++	 * list itself when it leaves the task to a handler still to act.
+ 	 */
+-	if (p->dl.dl_non_contending)
++	if (p->dl.dl_non_contending) {
+ 		p->dl.dl_non_contending = 0;
++		dl_task_depart(p, task_cpu(p));
++	}
+ 
+ 	/*
+ 	 * Since this might be the only -deadline task on the rq,
+@@ -3825,6 +4016,17 @@ static void switched_from_dl(struct rq *rq, struct task_struct *p)
+ static void switched_to_dl(struct rq *rq, struct task_struct *p)
+ {
+ 	cancel_inactive_timer(&p->dl);
++	/*
++	 * A task on the departed list gets here when priority inheritance
++	 * boosts it back into the class before its 0-lag time. (A policy change
++	 * took it off the list in sched_dl_overflow().) The inactive timer no
++	 * longer removes its bandwidth: the task does when it leaves the class
++	 * again. So take it off the list. The task keeps the CPU recorded. It
++	 * takes the bandwidth from the root domain of that CPU, even if it
++	 * moved to another root domain meanwhile.
++	 */
++	if (!list_empty(&p->dl.dl_departed_node))
++		dl_task_undepart(p);
+ 
+ 	/*
+ 	 * In case a task is setscheduled to SCHED_DEADLINE we need to keep
+@@ -3939,12 +4141,6 @@ DEFINE_SCHED_CLASS(dl) = {
+ #endif
+ };
+ 
+-/*
+- * Used for dl_bw check and update, used under sched_rt_handler()::mutex and
+- * sched_domains_mutex.
+- */
+-u64 dl_cookie;
+-
+ int sched_dl_global_validate(void)
+ {
+ 	u64 runtime = global_rt_runtime();
+@@ -4065,8 +4261,6 @@ int sched_dl_overflow(struct task_struct *p, int policy,
+ 
+ 	if (dl_policy(policy) && !task_has_dl_policy(p) &&
+ 	    !__dl_overflow(dl_b, cap, 0, new_bw)) {
+-		if (hrtimer_active(&p->dl.inactive_timer))
+-			__dl_sub(dl_b, p->dl.dl_bw, cpus);
+ 		__dl_add(dl_b, new_bw, cpus);
+ 		err = 0;
+ 	} else if (dl_policy(policy) && task_has_dl_policy(p) &&
+@@ -4092,6 +4286,19 @@ int sched_dl_overflow(struct task_struct *p, int policy,
+ 	}
+ 	raw_spin_unlock(&dl_b->lock);
+ 
++	/*
++	 * A task that comes back before its 0-lag time still has the
++	 * bandwidth it left with. The new bandwidth replaces it, so remove the
++	 * old one from the root domain that keeps it (dl_task_release_bw()).
++	 * No rebuild can run meanwhile: the caller holds cpuset_mutex.
++	 */
++	if (!err && dl_policy(policy) && !task_has_dl_policy(p)) {
++		lockdep_assert_cpuset_lock_held();
++		if (p->dl.dl_departed_cpu >= 0)
++			dl_task_release_bw(p, -1);
++		p->dl.dl_bw_gen = dl_bw_gen;
++	}
++
+ 	return err;
+ }
+ 
+@@ -4236,6 +4443,8 @@ void init_dl_entity(struct sched_dl_entity *dl_se)
+ 	 */
+ 	dl_se->pi_se = dl_se;
+ #endif
++	INIT_LIST_HEAD(&dl_se->dl_departed_node);
++	dl_se->dl_departed_cpu = -1;
+ 	dl_se->dl_inactive_pending = 0;
+ }
+ 
 -- 
 2.47.3
 
