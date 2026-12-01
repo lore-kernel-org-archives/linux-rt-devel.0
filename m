@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141948;
-	b=3/3BAWh98t73LsJoYKLXrp+900pHHLRh3U/RbbxPmazby0KuxqJoSXS5rAJobBeXuQZd
-	 2KxbgLCIrrwyfoFjoP7aRB33YT37wh9cWNjdzbugWk2NXU9TJiivyJpDVo3xVm28bVuK7
-	 TuLGEIkTt38ZGbe2osyQknBTIgcE/ffIptBlR4l+eMZZx4hJWYrN9d/ZKcnI298aIp2zN
-	 1nX6MHNLiE8VZzsywH/7VQLZdEUqw6nh4nEwV6JzDswCh/47E029yHoHOm6vKRNhgq8Q6
-	 pMpkUV5tvTzalDPSik2OrHRbrAbOl4eveBKXtOZq/oKsmbSeOEYUDY3b25v+6sjbbBg==
+	t=1796141949;
+	b=1LZ7p/KZXmEddXUnTEkPh1p8+DHD0OGHzE5SCmVnyvpls+OahJ77clk9H9HxUDz+ZOAr
+	 l3I/W4vxKceCQD2XGAZTqAj+icMFYuGpp5mlLnlQKe+L7v86DaIyhuKQVG5GE3fNejw7Y
+	 sgKIlgzSqaoIm9DQ20s7Tl5Stt5aBX4l06xbXyemgvCW3P6PUHcK/t7KmNq3/4LgVdjSe
+	 u9HJTThvG42tbwMPnU+bVTO1C0EVGaQUV3IZAFhUHkioJNoyQQ/SvxLrjagN3pUV926/y
+	 HA+Hm6028xIaJOLmISHv7jxTtu6NwWeI0NpiIjbFmjGayCD4TiXCA/5GSl3LWvHPncA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141949;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NTASlO72CbghqCjQxz+zGHEVyHq9lCkBFiYTXOg3xYI=;
-	b=r6f+FaGbpif4f+nSaceOvLA/FXY04ojDRlIv/UtwaOFQjF7NaSOZf3yGyYX6yptvbkzQ
-	 GKOxdIBcILqNTbe7rkG4B3F2bEb5YL8fLo7/e0uxFEtb7wNwnuCoAH9hLeaO1QTg7oweg
-	 g0ob3yb9ZwyfTMumokPKT5lyhjdD8cJH2yfq635bop2vaiHv5XOCOP7+AHJnh5ub2yhld
-	 u/xahn18K4jKhjC3u1+fe29V1tYgLehYyNrp39V7YTsdJ6ktiavFI6RdnsyGilmliSlTO
-	 UYZ5btNVwZWpcALnrM6IU2yHTyybUwwf9pfsnI2qXdvHfI6VYVnGJIbmc9Sovyvky6Q==
+	bh=b40jwK66YacxpdmPm3tdTL0KvXb2v3UJuaOry6vdVaQ=;
+	b=5Wyb+W4Y8/wMP6VFW2Nuy1oexSCyoviB8thsjyHQCVfWgr8q61RBDYBu0FVxU/SXTLK/
+	 umC8HArkzS3Rhnfx/bG/3S6MrauyLrfqElpbkSS5cFA046w2ZT7ZRZ7BgSNueUtRq+yS4
+	 uSozrXY75573xAmxlk2pQ5L4w85e2usdujC3w6oG1bXVv3w1TX5Jj8VIojwLvTdh0kWyi
+	 QHgoKiTTsRCgOR2YqqJ2v6qs9bfHtxiLIxl+6CcywPhInGk2fUu2qfHJGPl9aoPWiSb1B
+	 70P7rEuVdPGdPCGKYK2Hk6qQAWh3iyVjE8fQ1hbTgGW7hMNTMsmYVq2L7i4w+7zbuig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=UwzByIoL;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=GqUpnD0h;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5173660A260E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C097260A2635;
 	Tue,  1 Dec 2026 16:19:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5173660A260E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C097260A2635
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=UwzByIoL
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=GqUpnD0h
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1796141941;
-	bh=NTASlO72CbghqCjQxz+zGHEVyHq9lCkBFiYTXOg3xYI=;
+	bh=b40jwK66YacxpdmPm3tdTL0KvXb2v3UJuaOry6vdVaQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=UwzByIoLb1MjeUtjOvIqPnlwrxScB8Ay7bOYWk3hb6sX/5zmJw8laFO7czVplMBYb
-	 NWUiVoDAQfJ8GggbWirFo+Uz9lbemhmfi2AAefytEnj7vAa0Zs9g6obr0vxV7NZ2tv
-	 G/6EQmjeqKGzHk1hG54+QO0Wk2UJQ2yQiDylLPO6IcLPbmxAnl9vzZ9q8bokR6gUGV
-	 vHVag4s25wznLAXrQKhPVmE/u1v06dStmiE4DaR3s/Sib54Dxofit9Zgyp5tSaKFqj
-	 5lpbC4yUUs3U2sPrXOY8tA7Rqq2MjSn0XBjMe0K+/rOAGaNK5xExZn8bBncfh6p+Fg
-	 6ei/wIApKEGwg==
+	b=GqUpnD0hAVYWaB1IncRWLxOpKW2gBnEwWkwYHY1GEqqKWM9sUrJ3AY4cBHywPJ/HS
+	 xlXPy6yA/batHgobwrnvEBdK71cANpAVkNC+JGyWlFTlhYUhpIgVsNluUn69MLKEFR
+	 yk/hNJ1avJF9nXzPCd91l/1yh6VoaLAxWaqMc364gvYFIHF904EpwmF7J8LlK2N5r3
+	 XcMPNUUNikiI6bxXqSrXmolJwpHEjEMorTIVqUNpkfMyZp2g0EXCN1n1RI4KKzuYsV
+	 A1wKyq1es+PstWGNkFPLcN9vJmuTqoHFIri1k5gP3vVbMGsJ3Duj147ciwP49cbWJj
+	 FYQK39D/A3Tew==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf5g948ryzZ63;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf5g95jV7zYHr;
 	Tue, 01 Dec 2026 11:19:01 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v12 39/43] sched/deadline: Boost an owner throttled after its waiter blocked
-Date: Tue,  1 Dec 2026 11:18:57 -0500
-Message-ID: <20261201161900.284450-12-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v12 42/43] selftests/sched: Test parameter changes in deadline_bw_test
+Date: Tue,  1 Dec 2026 11:18:59 -0500
+Message-ID: <20261201161900.284450-14-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-238021@kernel.org>
-References: <cover.1795771147.git.mathieu.desnoyers@efficios.com> <128cc48c0630c9f7197e29fab8cbc086ed34bd83.1795771148.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-238021@kernel.org>
+In-Reply-To: <sashiko-outbox-238121@kernel.org>
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com> <e42c6ca948ebfe1bccef4d533e4d1d33fb4ce7f5.1795771148.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-238121@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -71,25 +71,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can rt_mutex_ask_dl_boost() observe a stale pi_tree.prio when a blocked
-> waiter was promoted to SCHED_DEADLINE before becoming the lock's top
-> waiter?
+> Does calling set_other(0) at the start of T's second 500ms constrained
+> period cause measured() to probe before T's bandwidth is released?
 
-Yes. The stale pi_tree keys are a bug of v7.4-rc2. My rtmutex series
-fixes it, in "locking/rtmutex: Clone the sort keys in
-rt_mutex_enqueue_pi()". With that patch, rt_mutex_enqueue_pi() copies
-the keys of a waiter as it puts it in pi_waiters. try_to_take_rt_mutex()
-and remove_waiter() both call it. rt_mutex_ask_dl_boost() then reads
-keys that are up to date.
+Yes. T keeps its bandwidth until its third period, at about 1000ms,
+and measured() probes at about 800ms. A run with timestamps shows it.
+The five cases still pass because T takes 2% of the CPU. The probe
+counts tasks of 10%, and T fits in the room left after the last one. So
+the count does not change. With sched_rt_runtime_us at 950000, all five
+cases fail.
 
-> Should dl_boost_start() also hold the boost when dl_se->runtime <= 0?
-
-Yes. In the PI series, which will follow v13, dl_waiter_boosts() and
-dl_boost_start() will both use the new dl_cannot_run_own(). It is true
-for a task that is throttled, in its constrained gap, or out of runtime
-with its deadline still ahead. So dl_boost_start() will also hold the
-boost of an owner out of runtime before its deadline, and run it on a
-period of the donor.
+In v13, each case will wait for the third period of T before it returns:
+- reenter_pi_blocked_in_gap, reenter_asleep_in_gap and
+  reenter_asleep_late_in_gap, in v13;
+- pi_owner_asleep_in_gap and pi_owner_wakes_in_gap_later, in the PI
+  series, which will follow v13.
+They then pass at both values of sched_rt_runtime_us.
 
 Thanks,
 
