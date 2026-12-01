@@ -1,62 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796101217;
-	b=DdFlF1j7PPTBeOqPq5Qf4vnVVvDyGrX3soy5SASn/1fqjUVt+Wc7KAedau+iAu5AwDM5
-	 XBecNpp/RnH2rr34RKvQ9yn/dIg73w0qkKIGgynuhDrPg2l8earO+kPQqzyrqvFXe57Ep
-	 9dH8JOyGB2eAf1fhN2PSelzjB+Mb0JLvoSJUSBMxI0kn5iGZAboxNQf6mj7yZci94K3SG
-	 rnaGGK9x9chy4CHZgLJJPnsjkl6hEWk2bX8ZpQD3zMMLdx4U6YjLpjstEwUls5glXsa38
-	 TBVxkonXe9Vyg9aVqMBVIaSYezGD/gvErgxqYRuSCyBQJmmumdB9qEcofUwvFVEM+jg==
+	t=1796102173;
+	b=Kwqz5W2zL1oTgJfJ7hLM+mKdOu/l0qPDPB+HB27PZG/YFtMRqQupxXE2vN+fOP4mip+6
+	 WqAq6CBXKZpvOP3K8MW3uhCkVvziqN3A265un1xdim+Rp0kpTYQLZ/Gzg0mUF9c9mdF4V
+	 zd2xTj7KkRyiVGK3uzXZKTlWwD+LOJgKfqZHaQdqy/xuoYUC8/bbLAn/gC1KSrUtJpwo7
+	 8h73WOwvxLZgCCu5exzEgqzsV1+Io87af2wAe+Z9+K8L/L3vJJaI+llWjF8nsiHlRaaTP
+	 IAwVnUz64uyK6KSmqvyFcOQhUU0vUYyS9kMr6WUVrVlPi4tptZNIa2SSMx8tx7Cr62w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796101217;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=W952jAAA1mdGisEsKZUvmXPagDHxDZZoXIheGoBiamw=;
-	b=XkZUJKWRC+yltBPzhLIaox4MkzlwAecuY23J98mUE2wcaLSA6eozLA/y6s+/AKROM21l
-	 95H79i7JKxkZeiE5UhbbQDrjKHGFjf5QtaNdpT4oEyz2wT24q3RGVhTsoojWRCWlnc8hO
-	 GgQSeiMmzAMIYf3peyHE2OrIqQjwy+wxcAFYr7LcGis6EFpvLCAF5wuxtz/kMckIdzyhP
-	 SE7SD+dBSQzzNa5JpJENLEqlBZaXIZutpsBTKr5dEcX4s/hfeEjb2zykhwBqCkzBNVz2+
-	 zt66fzmceIDZKYrBx+5XAc5cKFWGla46ank2TeeaWUvlOwFNP9/G0IGbW5xJYLR/4TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102173;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=zlJhOKPAYgVLHCzOReLjjL1tbTThNjMu5bxd++2+fw4=;
+	b=VsxZ6d8s6QZN0UH62p475E8iplZ4W6UT16IM1PvsYjcE/f9DQwydMkXpzrLuf4FFFc4B
+	 CBmMymSHzlAMv7p0hVqC5BAhOq7JscsOragvmRYvuGA29J/Nb+6a7dRU80TL/iBhILezK
+	 SxUHeGtmdZP54YbgVZ7T6kfX1CEze0yB128drIyVa3L2uxwwOQq2Xm/CLBMpD0WA0hYsb
+	 lJkWwwUWYAX7cQ/IqmwP6EXK52/fc9jQqHDg/e1h7awR9tZCL2H1J2sxEuDKvmadr7Hju
+	 Cpz7slzTdFhAa+PK03aStUCd7JEuM7S7VHzvo/I8h/S6CQr/92CB1qtKjNqfNd0kxYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FyAcNghZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lbpWHBdi;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31356606A31A;
-	Tue,  1 Dec 2026 05:00:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB10606A31A;
+	Tue,  1 Dec 2026 05:16:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DB10606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FyAcNghZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECAFB1F000C1;
-	Tue,  1 Dec 2026 05:00:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796101216;
-	bh=W952jAAA1mdGisEsKZUvmXPagDHxDZZoXIheGoBiamw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=FyAcNghZugYjwLtqZTkB/9mGVN8qgn4J7HOzlPRtIT9qJpLNyBDrrofoPrIyDIg5H
-	 ybJYr3URUw66Tq7wB9UG53uLTNkpmg9rfYQiUxCzyUtFxvspCMbqR8fhlAMlp23MRI
-	 PtATsnb9HGYByoBciKVyPynF86n2iEe5UbRu5kIBQjj4pGKgbhNiKSEczAFZQFSRm0
-	 0KtT2gYBaRAQWxGD7RDpZHmrdz58Z4GaXo7b1XM6m0Bt27dSPjhAUDWTO8q8JUP9Tu
-	 51aLRe5ZV4YUt2jRaAjknvrHXkV3YslvWo/BQuzenLxKKyYp2uPyPOKmF3Z/EGMn/J
-	 X6W6hmMXTcziA==
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Linus Walleij <linusw@kernel.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261130-samsung-pinctrl-busclk-v2-1-52e7897cd54e@linaro.org>
-References: <20261130-samsung-pinctrl-busclk-v2-1-52e7897cd54e@linaro.org>
-Subject: Re: [PATCH v2] pinctrl: samsung: keep bus clock enabled
-Message-Id: <179610121199.59657.2239886737034593176.b4-ty@b4>
-Date: Tue, 01 Dec 2026 06:00:11 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lbpWHBdi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796102172; x=1827638172;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=zlJhOKPAYgVLHCzOReLjjL1tbTThNjMu5bxd++2+fw4=;
+  b=lbpWHBdixVp/kpU4ePB2KwWobp8jGFksOandrQ5xuHdV01RBzTY9y9WH
+   Nq43ft6JT9E6LwKhhQnPn/Beuy+wsYhx+1z24fYeGDSBXvgfqWfja/3nt
+   B/0GoPihG/95USdctun6ZwEzVQbUUw4XEO3mmHZUe9EpbLOnxCRVAfRzY
+   TOgELdZQIAQSt4N9JFTzCNNnNwXrTKk4x4ily6TmwSHCS80rJwYakX9w7
+   fc5ffSyzD5TZnZqUhcqQ+dxJallNCOAjB+xUICPu/CCpCeSZ9SFdAfJFN
+   B5erlLZjFi5pchr0MOFHBNny68t8Z+w7BTTT0ZmAv5ZBJmNYD6O+wyKTT
+   w==;
+X-CSE-ConnectionGUID: /BWKHkVBQyqSt0dNJsF/2Q==
+X-CSE-MsgGUID: X3fSEKVAS9GRlX9fiMZS8A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4851430"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4851430"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 21:16:11 -0800
+X-CSE-ConnectionGUID: pmjLvzsdT3K4XyDcC4g4CA==
+X-CSE-MsgGUID: G3QvItfaRlCwAVlCcJjwhQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13722840"
+Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
+  by fmviesa010.fm.intel.com with ESMTP; 30 Nov 2026 21:16:02 -0800
+From: Kris Pan <kris.pan@intel.com>
+To: Thomas Gleixner <tglx@kernel.org>,
+	Marc Zyngier <maz@kernel.org>
+Cc: baolu.lu@linux.intel.com,
+	bhelgaas@google.com,
+	bigeasy@linutronix.de,
+	bp@alien8.de,
+	clrkwllms@kernel.org,
+	corbet@lwn.net,
+	dave.hansen@linux.intel.com,
+	davem@davemloft.net,
+	decui@microsoft.com,
+	dwmw2@infradead.org,
+	edumazet@kernel.org,
+	frederic@kernel.org,
+	haiyangz@microsoft.com,
+	hpa@zytor.com,
+	iommu@lists.linux.dev,
+	joro@8bytes.org,
+	juri.lelli@redhat.com,
+	kuba@kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	longman@redhat.com,
+	lpieralisi@kernel.org,
+	mingo@redhat.com,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com,
+	peterz@infradead.org,
+	radu@rendec.net,
+	robin.murphy@arm.com,
+	steve.wahl@hpe.com,
+	suravee.suthikulpanit@amd.com,
+	tj@kernel.org,
+	vasant.hegde@amd.com,
+	vincent.guittot@linaro.org,
+	wei.liu@kernel.org,
+	will@kernel.org,
+	x86@kernel.org
+Subject: Re: [RFC PATCH 00/10] genirq/cpuset: Evict unmanaged IRQs from runtime-isolated CPUs
+Date: Tue,  1 Dec 2026 13:13:10 +0800
+Message-ID: <20261201051310.3791344-1-kris.pan@intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130033709.2704805-1-kris.pan@intel.com>
+References: <20261130033709.2704805-1-kris.pan@intel.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -66,20 +118,13 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev
 
+Please ignore this series.
 
-On Mon, 30 Nov 2026 16:31:31 +0000, André Draszik wrote:
-> pinctrl: samsung: keep bus clock enabled
+It is an early work-in-progress version; please do not spend time
+reviewing it.
 
-Applied, thanks!
-
-[1/1] pinctrl: samsung: keep bus clock enabled
-      https://git.kernel.org/pinctrl/samsung/c/d795f062a8d693600b8bda45ad820ac39ef2b9e9
-
-Best regards,
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
-
+Sorry for the noise,
+Kris
