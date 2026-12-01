@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155043;
-	b=fgYKvESRFVf9BG4Nttr0sMZOjzxpjeOXM1vka93lxP78CnrU5u1mJib2rHH/r2nrjc4Q
-	 D0Se1NsZtuQtpuaLBY/Ihvsjbmvk27q+OcPE34JxJnP7MbMMKGnpl0UAxMtKfSxLGF6P1
-	 1IeknapGeEPc+nciB/GpJsXBk+Gyd/61a9sYgw1YA3S25E+TEFSHQaqOD9zr7YQKcnKA8
-	 IIY9SCFlmCS7+BTPTi8pa3XDUSJAncKEPw0wBTW63WbMn9CBlXQPtT4UXI3Sj3A1GqCD1
-	 uJGxpuL/fNi2epOJjGXGXP0RVC9xYrQSMFc6hhRtrz208ASUHYkS9rI24iB0VYCatLA==
+	t=1796157798;
+	b=s9iQgkfOkEH/2m0wvrCBMjPVgbUVFYkDwSuIKdt0J6CLV85rZogOWkiFlmd8ux9nftyR
+	 YrgwaDmxzpczx5Fau+La1UKN6nqXWh/4z3bDtzwxu3pigclATvb2cbv7Tp5QU3IL8w7df
+	 IFr0e9FDne/jF/oF2k8orRgRsVl4ns2vRXFjDe/I6ltqtwKgJTHpqYYaUgWoA0IGY0054
+	 47CgQ4bSVuIEGsuApE2rUvln3zzoCI6Isc+1GBHKM5vXeYRBQg9bC/4uANKxH+ScMebCp
+	 dls8L24zB+4G+lIlZ1QAmywLWJMNZXmjGOxHmw+MY1wvaXsZ3N5gk6XIhEQcyNA8wfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155043;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=1D+2YBNi3MulC3a7Dj53/MwPGlDR4Md7+IvUiV1AHd4=;
-	b=tbxgYvpt7KhIPnwoW3kgC6L+ZWQ+dxT21Kpmvt5BdIX9kSuqZIwFgTVp/wyFBsJQ2Qxw
-	 LOTJkbAM0bmeDGAOJxXWY/8XjVIZ4abMf+s596Bh3th/kSa6+RmDA/zMz9bRQB+k3oH1l
-	 koLLCwiYKPp6M5XsG3ArbtDLU3s3XhXQG1x7JHYXKTeSmhRnESoV8yYhQf3AskTDsc7Qb
-	 dUD7nRgEHZ/cvXNmZiQNQTTVaVYqXvSJtx6S11IYC+8mQDvtmQ9+YKQ8QPxg2fIeLvuas
-	 uyteOe1g0oJrynyUXIaWsYLMbLCio0NqxOLbit38A7cXc4aHrIRql17xMHPlgYzp0vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157798;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=4XY5Uv5HXXkIq50BhOeg2vevdufEVFbIBTiVc+r6FlI=;
+	b=H8JmfwdLAEiyJ15MP3iFe+JNu9dXAUTpDHxqA8mXf9Hv9ShrgqyjamSb/TGRLI5tbpCK
+	 8DuaeG8llaLq2tZ7ZCvJQ4RpdxcYOMvEmIQPwA1XcwMX8VRSdCO8YyclZ0bc8z+M8eitN
+	 aKWf/8KVOE0TzbPlMNTozaF9u1bN2DgF2CwzmUkqpQrW3JvClE72obXVZxrfyA5ZUfwii
+	 E+9Q3JQragD/QpH/a3bYJwZgHBbQYWUOnRHxa6o5Pkb5nicjhHClooyeBgnFtesYXTJUM
+	 0cwuEJjI4I5TBDUvXPPVAIya2sA58roNHEdgPGjNAmhXyQFcs7S2AFXXNASlO4AGHQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+Siypi4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JXITrrCq;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D9FC606A31A;
-	Tue,  1 Dec 2026 19:57:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A070E606A320
+	for <linux-rt-devel@lists.linux.dev>; Tue,  1 Dec 2026 20:43:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A070E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+Siypi4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13DA01F000C1;
-	Tue,  1 Dec 2026 19:57:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796155043;
-	bh=1D+2YBNi3MulC3a7Dj53/MwPGlDR4Md7+IvUiV1AHd4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=a+Siypi4ZS0RTJTCeODJlpI6vNurAR+gk0eMNsEeWUdo/tqaeHXsrABsnO2Ic1Gj9
-	 8e6k8fGrqHCPqEl7RhP6O1z8lKrQYCQ8F/CPFSWY8Bn2ucgCz6n4FEmGOIuBDIxTzF
-	 kg6JDG7Yq1EgYtyMGhkj8byeuT30l/fN5h0qdAEPrK+sLRHr4wiCPiuqZsvRWb5tTZ
-	 n2JNmo1n6M8+RK5VOHZqfw4o1BHN9RHxkiSWN68XsfWF4Q69Bggjjmb1G6OL5Zkybq
-	 0RCc4HRpKa//HV722dpEEOk3Zp+zeYykYZkXm78ERtV2fUpOYqZDwVA0pctfy5/WOl
-	 DIpLcrIF/BrIA==
-Message-ID: <sashiko-outbox-244136@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 33/36] sched/deadline: Keep a reaped deadline task
- in a rebuild
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <3edb25262589e32cd881312999f521f9bab9d910.1796146461.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
- <3edb25262589e32cd881312999f521f9bab9d910.1796146461.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 19:57:22 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JXITrrCq
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb995ade6cso9767615e9.2
+        for <linux-rt-devel@lists.linux.dev>; Tue, 01 Dec 2026 12:43:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796157796; x=1796762596; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4XY5Uv5HXXkIq50BhOeg2vevdufEVFbIBTiVc+r6FlI=;
+        b=JXITrrCq9Tebk+ciL80WNvco/OFTvcI/pBx4SQEyzdW/VnubOiMdIwF7PbDh2p0xSv
+         8dZkbbl4yPXOqj9/trJ67edw4x9PAeg2Ihp0c0sPmFej3BXqCakVhxnF4p48toHPqxcI
+         r+1tppCAV75VYKa7SlCa2FYMNuaOUUZOJuukxjFmF5uk5mDcQwi0faDsrNGe6qa+y44t
+         VQcRByWCgORdtPJGOkxbihOUgP+7iXIgkJaKTSS74fmV4M5wzCCTbzaudNCjiVBh+SxO
+         oET6OrnCjFaXAkrIxzeKHLVEyEwTuPX3q8J65UCnSZ2JYMcOdKfOE+MLWJ7wds6xqdVz
+         MbUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796157796; x=1796762596;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4XY5Uv5HXXkIq50BhOeg2vevdufEVFbIBTiVc+r6FlI=;
+        b=LwV4B6es3rPpVYEln+f9XZM46z66OxwudZiD9fmC1jRY6WnTmLpzpV5gfx+N5g1DID
+         h1kPAitllEKOQsssYdBqulxFoZ4GL6ovwBbUAhFhyvTnKVlhOsTe1K5oXnGcLwjgCNx/
+         IPxT3ACeW2J6lE2EIxMvnRyluBwb+hzyMTypuJZeEcVs6SSP+LRZrZRRYD/d73gsFfYx
+         +QBc4wF8ysI6mTnNMlVMgkxCQA6ezFC4pL0AdOTspaozxMZQvTeI33ZeITrs8FRitGTI
+         hSXQwxDrsh2bEssXiyQ+TmQkaE2DA6FwcZN2Za5XQZzfgnNfnaW5geIeFpeDJE4NXCIu
+         MqIg==
+X-Forwarded-Encrypted: i=1; AL+hErF8pkMKPN7fNHXFMpdV44gDtNvuwWCda282nVGKHLm0zaoMPlTjZ77BSejNMX9v2gnC1+UUbcg7TGiVqDeh5Q==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/Gn6bsbi0mc7ir9BaYi7+BInbjEXo5fL96StVMkRXWHmwh2MlH
+	oCqRQBkN/NxtwbiPK0AnGOi3Ha+UaRH/7mtgbdBxV7DoCdxA1h+IGXF5718UTA==
+X-Gm-Gg: AZFdTZf1THwCDd70LUsFDuyuPNRwllEKa5dH4UwBbRNkcNNCmoMgpcNIBYkZtn8lJDW
+	Zi/qnOeCvNTT40ZrYPxikPgzL02+FvqFE4tPW/AlTLtYett9skRPe4+s4TSDj8x2ggMvwYbE2Yj
+	SzDp/SlpF3xVQLmzzkbcNdS9mIyHT6FNWF3KjnZ0k6ALMBFpURPlZ/b8LekMtpkJqvTz27+fOJs
+	HskMzebgRc0spd/v59fYf2Xev6JKk9f14oR7uyD1FDchsks/hZiY9J7/DajPHeyysSo6USxy2pn
+	gniDoNmCQlTGg4bzSx3Wn4UMJMnIhbIlO5dbERSWKpdiymrSc7PHcymOj5X77Ashq0vqYaqG/bZ
+	tyDKDegucfCkQphwHaNRkZzbIQdj9KTU6IqEObNQDEgGxSVWwXbFCKw1TIGG8fM6Y8foovEAy59
+	Le9/SIzr9nTbcsXVzq5D2sCSFrjRB40ua7DdkX1LLtJdKMx2PcwItjGz5fMHi+6x/gbP9PgxTm2
+	sQZ/w4hynjvVk9YftHJdTVIzXFl1FSQxeWSDZo5iNAOzGbO1+W9toLnX4lbobI6R0g5qh0UxUiy
+	TGSLAOyxSAunSKuJ3N+FYQzDWRGqnEh3cdW2CV4X95n5cwK0JiCK2Xg=
+X-Received: by 2002:a7b:c011:0:b0:4bb:b631:92e3 with SMTP id 5b1f17b1804b1-4bbb6319ba0mr209450885e9.2.1796157795784;
+        Tue, 01 Dec 2026 12:43:15 -0800 (PST)
+Received: from scheduler.schedules ([85.100.65.216])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ad644140b5sm69275393f8f.17.2026.12.01.12.43.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 12:43:14 -0800 (PST)
+Date: Tue, 1 Dec 2026 23:43:10 +0300
+From: Kayra Cizmeci <kayracizmeci@gmail.com>
+To: Peng Huang <penghuang@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Waiman Long <longman@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [RFC PATCH v2 0/6] rwsem: priority boost for holders blocking
+ high-priority waiters
+Message-ID: <aw8ixo21YMqkLQe9@scheduler.schedules>
+References: <20261201062738.1047159-1-penghuang@google.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -60,155 +104,104 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261201062738.1047159-1-penghuang@google.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] sched/deadline: stale dl_bw_cpu when dl_task_depart() skips
-  queued task
-- [Medium] sched/deadline: rebuild drops bandwidth of active task on
-  dl_departed_list
-- [Medium] sched/deadline: lockless dl_bw check in dl_task_unhash()
-  races with setattr
---
+Hi Peng,
 
-commit 4c28f4a343df6c19b2f8f610ef54bf2893d243f4
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+On Mon, Nov 30, 2026 at 10:27:27PM -0800, Peng Huang wrote:
+> Hi,
+> 
+> High-priority threads (e.g. UI/render) can stall for tens to hundreds
+> of milliseconds on shared rw_semaphores like mmap_lock or i_rwsem when
+> preempted low-priority or SCHED_IDLE readers block a writer.  Outside
+> PREEMPT_RT, rwsems have no PI, Proxy Execution covers only mutexes,
+> and read-owners are anonymous.  This hits both servers (/proc/pid/
+> cmdline, background MADV_COLD) and phones (nice -10 UI vs. background
+> MADV_PAGEOUT on small cores, where we found it).
+> 
+> This RFC raises the fair load weight of contended rwsem holders:
+> - Patches 1-2: per-task tracking of up to 4 held rwsems (no atomics);
+>   btrfs untracks i_rwsem before cross-task io_uring completion.
+> - Patch 3: pack top waiter priority into sem->count bits 3..8 (no
+>   struct rw_semaphore growth).
+> - Patches 4-5: apply boost in set_load_weight() (p->prio and PI
+>   untouched); re-check queued holders on enqueue, preemption, and
+>   tick; drop on unlock.
+> - Patch 6: KUnit suite (16 cases, 20 tests).
+> 
+> Opt-in via CONFIG_RWSEM_SCHED_BOOST; disable at boot with
+> rwsem_sched_boost=0.
+> 
+> Questions for this RFC
+> ----------------------
+> - Is per-task tracking + weight boost acceptable for readers, or
+>   should this wait for Proxy Execution to cover rwsems?
+> - Track readers and writers, or readers only (leaving writers to PE)?
+> - Raw pointer slots (+56 B/task, explicit untrack) or a hash table?
+> - Reweight via set_load_weight() (stays in cgroup share, moves PELT)
+>   or a floor on flattened EEVDF weight (crosses cgroups, skips PELT)?
+> 
+> Known limits
+> ------------
+> - Weight is not PI; only runnable holders benefit (not I/O-blocked).
+>   Queued holders wait up to one tick; at most 4 rwsems/task tracked.
+> - Waiter priority is sampled on queue (so rwsem-to-rwsem propagates
+>   when a boosted holder queues, but not across mutexes or futexes);
+>   concurrent readers share the boost.
+> - Under FAIR_GROUP_SCHED, boost stays within the holder's cgroup
+>   share; a boosted SCHED_IDLE holder still yields to non-idle wakeups.
+> - Under Proxy Execution, a fair task running for a non-fair donor is
+>   linked only on its next enqueue or preemption.
+>
+> Results (mean high-priority waiter latency)
+> -------------------------------------------
+> - KUnit (UML, nice +19 reader + 4 nice 0 hogs, nice -10 writer):
+>   1813 -> 50 ms (-97.2%, median of 3; control 1.77-1.81 s).
+> - QEMU x86_64 -smp 4 (TCG), mmap_lock, same setup (10 runs):
+>   445.8 -> 8.7 ms within one image (-98.1%, max 14.9 ms, 0/200 > 16 ms;
+>   BASE 394.4 ms, TCG shifts up to 20% across images).
+> - ARM64 phone (older 6.18 backport), mmap_lock, nice -10 vs. 7 hogs:
+>   46.95 -> 8.89 ms (-81.1%) unpinned, 229.5 -> 19.4 ms (-91.5%) mid.
+> 
+> Costs and non-results
+> ---------------------
+> - UML uncontended fastpath (boost=0 -> 1, median of 3): read 16.9 ->
+>   20.2, write 17.1 -> 19.8, nested read 16.9 -> 21.8 ns/op; boosted
+>   holder cycling an unrelated rwsem: 28.5 ns/op.
+> - Tick scan: walks up to 16 queued holders per tick under rq->lock
+>   (round-robin, up to 4 sem->count reads each); not measured alone.
+> - Waiter prio rescan: O(1) when waiters share priority; losing a sole
+>   top waiter rescans remaining waiters under wait_lock (O(waiters)).
+> - QEMU (boost=0 -> 1, 10 runs): madvise +2.4%, mprotect +1.4% (+0.4%
+>   median); equal-priority contention -4.3% mean, -5.6% median
+>   (196-240 ms on vs. 195-268 ms off).
+> - ARM64 (same backport): madvise -2.2%, mprotect +0.2%; boot-time
+>   hackbench +6.6% and pipe +0.2% (settled -8.7% and -0.7%);
+>   equal-priority contention -10.6% mid-pinned, -2.8% mean / +12.1%
+>   median unpinned.
 
-sched/deadline: Keep a reaped deadline task in a rebuild
+...
 
-This commit adds dl_task_unhash() to place a deadline task on
-dl_departed_list in release_task() before unhashing it, and keeps exited
-tasks on dl_departed_list in dl_task_undepart().
+> - Browser warm launch from zRAM (same backport, 22 vs. 23 runs):
+>   +2.4% (p=0.45); holders spent 91-96% of inversion in D state (I/O).
+> - Reader count loses 1 bit (22 bits on 32-bit, > PID_MAX_LIMIT).
+>   Memory: +56 B/task_struct, +16 B/rq.
 
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index d84a459e7a640..e759e4f27cc7a 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
-[ ... ]
-> @@ -442,6 +443,27 @@ static void dl_task_depart(struct task_struct *p)
->  	list_add(&dl_se->dl_departed_node, &dl_departed_list);
->  }
-> =20
-> +/*
-> + * Put @p on dl_departed_list if it is a deadline task with a bandwidth.
-> + * release_task() calls this before it takes @p off the task list, so
-> + * that a rebuild still counts @p until its last schedule. That schedule,
-> + * or the inactive timer after it, takes @p off the list. The caller hol=
-ds
-> + * tasklist_lock for writing: no walk of the task list runs meanwhile.
-> + */
-> +void dl_task_unhash(struct task_struct *p)
-> +{
-> +	struct rq_flags rf;
-> +	struct rq *rq;
-> +
-> +	lockdep_assert_held_write(&tasklist_lock);
-> +	if (!READ_ONCE(p->dl.dl_bw))
-> +		return;
+Well if that is the case I can't see increasing the weight would help
+atleast on this browser thing.
 
-[Severity: Medium]
-Can the lockless check of p->dl.dl_bw race with __sched_setscheduler()
-admitting p to SCHED_DEADLINE?
+Even Proxy Exec. wouldn't help that much. You can't make a sleeping
+task run earlier while it is sleeping.
 
-__sched_setscheduler() checks p->exit_state under task_rq_lock() without
-holding tasklist_lock, and only assigns p->dl.dl_bw later in
-__setparam_dl():
 
-CPU0                                  CPU1
-__sched_setscheduler(p)
-  task_rq_lock(p)
-  if (p->exit_state) // 0
-  sched_dl_overflow()
-                                      do_exit()
-                                        exit_notify()
-                                          write_lock_irq(&tasklist_lock)
-                                          p->exit_state =3D EXIT_DEAD
-                                          release_task(p)
-                                            dl_task_unhash(p)
-                                              !READ_ONCE(p->dl.dl_bw)
-                                                --> returns early
-                                            __exit_signal()
-                                              __unhash_process()
-  __setparam_dl()
-    dl_se->dl_bw =3D ...
-  task_rq_unlock(p)
+But aside from that if we really want this, I think it would be better
+to try to make this compatible with Proxy Exec. rather than
+trying to implement a new mechanism, no :-)?
 
-p is then off the task list and not on dl_departed_list while holding
-deadline bandwidth, so a root domain rebuild before p's final schedule
-drops its bandwidth from total_bw.
 
-> +	rq =3D task_rq_lock(p, &rf);
-> +	if (dl_task(p) && dl_task_holds_bw(p))
-> +		dl_task_depart(p);
-> +	task_rq_unlock(rq, p, &rf);
-> +}
+Thanks!
 
-[Severity: Medium]
-If p migrates to another active CPU in the same root domain between
-release_task() and its final schedule in do_task_dead(), does
-dl_task_depart() leave a stale p->dl.dl_bw_cpu?
-
-Because the migration stays within the same root domain,
-dl_task_bw_elsewhere() is false and dl_task_move_bw() does not update
-dl_bw_cpu.  When p later reaches do_task_dead() and task_non_contending()
-calls dl_task_depart(p), p is already on dl_departed_list from
-dl_task_unhash(), so dl_task_depart() returns early before reaching
-dl_record_bw_cpu():
-
-kernel/sched/deadline.c:dl_task_depart() {
-	...
-	if (!list_empty(&dl_se->dl_departed_node) || dl_se->dl_bw_cpu < 0)
-		return;
-	...
-	if (dl_se->dl_bw_gen =3D=3D dl_bw_gen && !dl_bw_rebuilding() && cpu_active=
-(cpu) &&
-	    cpu_rq(cpu)->rd =3D=3D cpu_rq(dl_se->dl_bw_cpu)->rd)
-		dl_record_bw_cpu(dl_se, cpu);
-
-If the old dl_bw_cpu goes offline before p's 0-lag time while the CPU p
-actually departed from remains active, dl_clear_root_domains() sees an
-inactive dl_bw_cpu and drops p's bandwidth.
-
-> @@ -462,7 +484,12 @@ static void dl_task_undepart(struct task_struct *p, =
-int cpu)
->  	if (list_empty(&dl_se->dl_departed_node))
->  		return;
->  	guard(raw_spinlock)(&dl_departed_lock);
-> -	list_del_init(&dl_se->dl_departed_node);
-> +	/*
-> +	 * Keep a task that has exited on the list. It may be off the task list
-> +	 * already (dl_task_unhash()), and a rebuild must still count it.
-> +	 */
-> +	if (!p->exit_state)
-> +		list_del_init(&dl_se->dl_departed_node);
->  	if (dl_se->dl_bw_gen !=3D dl_bw_gen && !dl_bw_move_blocked(p) &&
->  	    cpu_active(cpu))
->  		dl_task_count_bw(p, cpu);
-
-[Severity: Medium]
-Can keeping an active exited task on dl_departed_list cause a rebuild to
-drop its bandwidth while it is still running in SCHED_DEADLINE?
-
-Both dl_clear_root_domains() and dl_add_task_root_domain() treat any task
-with !list_empty(&dl_se->dl_departed_node) as a departed task: they
-require dl_se->dl_bw_gen =3D=3D dl_bw_gen - 1 and cpu_active(dl_se->dl_bw_c=
-pu)
-instead of picking an active CPU via dl_task_rebuild_cpu(p).
-
-This drops the bandwidth of an in-class task in two cases:
-1. If an earlier rebuild dropped an exited task's departed bandwidth
-   (dl_se->dl_bw_gen !=3D dl_bw_gen) and the task is PI-boosted back into
-   SCHED_DEADLINE while dl_bw_rebuilding() is true, dl_bw_move_blocked(p)
-   prevents dl_task_undepart() from calling dl_task_count_bw().  When
-   dl_clear_root_domains() and dl_add_task_root_domain() run next, both
-   see !list_empty(&dl_se->dl_departed_node) with
-   dl_se->dl_bw_gen !=3D dl_bw_gen - 1 and skip the task.
-2. If an exited task on dl_departed_list (via dl_task_unhash() or kept
-   there by dl_task_undepart()) is running on an active CPU when its
-   recorded dl_bw_cpu goes offline, dl_clear_root_domains() and
-   dl_add_task_root_domain() check !cpu_active(dl_se->dl_bw_cpu) and drop
-   its bandwidth even though the task is still running in the root domain.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796146461.gi=
-t.mathieu.desnoyers@efficios.com?part=3D33
+Kayra
