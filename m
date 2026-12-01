@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132983;
-	b=mwiskOtlMknjuluH/wdTsCW+ZhdGoAbF6yN+yifQISgTv05FpURhryGKyKKx/+wu9NPj
-	 49xAO5BvWaDOg7dJLgg/Qs1oEYpR9lRlmr0ZrmpBrZDc7dF0+Heey/wW2qZt5pWo44R1D
-	 BGAHdCa86N6ApCOLgodrSCfl22VCGDHV3wZXwQoNvPURNfW78WEfv9zVssqASwj8tQqGo
-	 M5p1uWoV2G+ld+CHB2S7kTBS5jeDZaZKtlbB2qvrIhltm4UkP6/fDvzi4j4k1YO1rlLkY
-	 AVaAaCpW3RotXUE3GSpdr0y4KDModIKEZ2CY1HSuiL4H+Z0fb5SRlCMEPCR20sy31yw==
+	t=1796133099;
+	b=dR5nG6+TB3CqN6OSKGZgq/mwaq4I51uYbCaLvSdwo1UYmaQuhORiWU9jgWEQUz8aew+P
+	 085Kj18f2/Xc/cejJr/JTT5T2XQx0AtdS2OwFTEYUolqEZBl4pcp785LAIWdcT2rLLhu7
+	 TDukeCB6vnFXrexPJv/r6jBkAJ91iGj+qocnZyHNgVisWRbiF10UNg5L0eveFuZaCnDWH
+	 TdlsvUMhvzRSHU7hRILeXrH3Bd9FkTPgQEG1Yx0HYowDBdwqns/HvXZFnPNucRpi0DbdU
+	 6iGyaMLvEDQOF1fMPIsM8I8g9D9yPAMRLmeMNVYFD468H62u8F6bHhYOwQ1uAgO4SJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133099;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
 	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=6f6FP4jPvC/+c1Nwfn/nIxtqFlqI8vkXKmMomK7y/4I=;
-	b=d0CfdWsmMpsgBWwww5iSjlFPhU+pX5L8CDJawI178kFTrFznbGRodRWuEdYM22zW0wRq
-	 LZP95/jjtlVR5drijWKBt9GinCciKpUKj8v92MBLB3cdkVLSEZLPpWsxBOZy+ojlqH9KO
-	 jUrcwCoP6PZv+PHU5qhLjf8whNgn4kmUd+PjejkX/SfNI+PDk6m7oqPs4zxeOtkvnc8mb
-	 /YT4z7aFT1QrC4m4eEOPrquAQ9OEeW/HJH3AyZI+3OD0uUeFXW/eM7YJUMjVhITRbo63b
-	 0l9mLH9J0tnE9cKlArqrICyDT+i9wB/P/p4mempcGzWIRfgtEaMkz7V6QJ4InJ1Ey/w==
+	bh=7ZSyjDXDYJlS+fU1bTLDgIBEXsmNmL+Ptqq8M1+ebN4=;
+	b=cwM8Wt0cRi83++caUtWNHEQ7g4rxHHkO0Zoc3Vlw4rquGJkJTXcHttGYBztRE2TZsCJQ
+	 IOQLdBrQgGgBsAc7YCYnDnfKN68gkizSw2Q3nob1P1wJrrDu84Qs/7ynij+PKueKPTxGP
+	 l8Su7VXDNqLr5EECa9oA/DQyb3qruT5aSWVQkH+gyd5MujTFoqGWsyKOHyK3Pw5zVoB4z
+	 uG8nLH2s1jyNX8WMEydzFuQbNpLPCA95yqmi5s7MzLUKizqpGlc+7ZsxB7Mdfvnij7ZA1
+	 Q/M/B9cogGVw4IjOZXyE7rDjvRNhd/2jK3FvwrHCyVUOJ7V9OL4xNN6IVHGIXMako2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=OUCZPI4o;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=joucUuXT;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2882606A325
-	for <linux-rt-devel@lists.linux.dev>; Tue,  1 Dec 2026 13:49:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2882606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C2AF606A329
+	for <linux-rt-devel@lists.linux.dev>; Tue,  1 Dec 2026 13:51:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C2AF606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=OUCZPI4o
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55d846e884eso74281881cf.2
-        for <linux-rt-devel@lists.linux.dev>; Tue, 01 Dec 2026 05:49:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=joucUuXT
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9211bbce3abso90479926d6.3
+        for <linux-rt-devel@lists.linux.dev>; Tue, 01 Dec 2026 05:51:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796132982; x=1796737782; darn=lists.linux.dev;
+        d=gourry.net; s=google; t=1796133098; x=1796737898; darn=lists.linux.dev;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=6f6FP4jPvC/+c1Nwfn/nIxtqFlqI8vkXKmMomK7y/4I=;
-        b=OUCZPI4om6j+YMXo4j6X9bzseELeEuRRC0FzaNUgXVaQlpXMpVx57TR/9tlkByIc/Q
-         GlKdi/LogvCoFR+SvBVdFpQxh76n/PFyn7zTHCgOBU6sMs7DUhlteEm2FzNXE1eN90Kn
-         1gGl3f/SvpHllwOLdCyQm1CaQxFUrAFfTs3p8Rce4c55r55NUpg6Uwxk0PzZDjJ/i17L
-         fX8w6iiKIpbBAEqGnPmPeGPVj7JmbTYzNeCmkUS5cUwBe/oOoXjiLpNnfIMI50teJw16
-         qn4zKmAic0mW7jIb6ckItEPw3FzWRGe8Gz6YK72RoJR5Sn0+dDfEF7+Ob2iC3mD/s8w8
-         eFig==
+        bh=7ZSyjDXDYJlS+fU1bTLDgIBEXsmNmL+Ptqq8M1+ebN4=;
+        b=joucUuXT7QqnjZI7Y6Lpv2xzxxOI2pyWYKtORaqCmswUSCxVs2hbDIEjDkiSFbIg/h
+         5f1Hgw8ZetPZYGVRyf/eX6ZALJOA5IQBkbWn24ma7VTHMpr6dbtvbTKAo8NBUe7G+1WY
+         hmeqGeY3zQanDvyRlVSFp+assxsRQq0r8/idXymTxlRVtMofrmLa9uBplOdRk/8o4tMq
+         En9xZtY4dmU12EtHf1oJa2wTF7t2judWsUUCCv1evAe78kSA9TqHZp/RyZHBNaN4YWZn
+         +3Ujuy+qcu7T2MtEFhQLM1K1G4F27oZ60rHlTVaUItsFwdrVLJ+BGAcwr9IZk8nOKcSl
+         ATvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796132982; x=1796737782;
+        d=1e100.net; s=20260707; t=1796133098; x=1796737898;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6f6FP4jPvC/+c1Nwfn/nIxtqFlqI8vkXKmMomK7y/4I=;
-        b=IGt/2agTG5SOtq+R2O0+BcH7jDyWrtNeg3+G4FH8GZDwC3FAGMRSCoasgQPwVeoF8o
-         5jJ927/h7pUsWo0htkm3UnTT1LSYtrpGjOBFCjLMkVVpxNhRYYkAwMmPBeKFutC8QG98
-         nEyvoIDV1ETF4xU4U/38GOnrCB3xyePPXTc9cYBe4xrzvNM72lowEGv0x5Dl/T8MSiGF
-         jcvoTIzgrqkPEC0aSG3WlbQUALCB5G9MsueR/UdGXXSxvv30onYDLs1qaS1QhD4RCnoD
-         ZycohKnsx8Guc/BImAb+M7qu+Gp6eoD21H+bklvUUDvnPbsR/oGct4HMM5OAtK8nZRYK
-         ugag==
-X-Forwarded-Encrypted: i=1; AL+hErFokyJ8q/pSuXqh8zVnjwtn0oP9wYwEMneD0/q4R1wrAnTQEG6OMRTGQokvQD/0w3t0zablZfPRROO/K6h6Xg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+5nxhn37yFiVwk60+Siz5FA3jLwyW1rLyMhJGq8Xv9WaXWRb7U
-	cZ+Y9a+gByKlZ2GfnpfouoV1xSVL5jLAfvtug9jxDzu9nq+j9f1VLdCOREeBJKTRAW0=
-X-Gm-Gg: AZFdTZem1BSpqVlvyOFuYbDtCGHTQGdN8vabaW0M06XZhy1gUaTmyXi0A0COj9T3bxR
-	HXtoWOvFraqFxk9xMdoBSqoiULuseIVemp9xwFw/fIiiHYT/Rm7ts1qvDQ//Pzocsyja/R4+Ucx
-	Bl1HenTjyn5Em/FKgkyA39JyL7+gvEl6e6YhOqoC/I7Ka4QlW1y+Y1Dh5BJmlEcjMhlRIh9aVGg
-	CK0/jElI7E1VCv3GP/upGoYgSOd7BrwLfRCKAm8KW6dnZn1l0oqLNayZUVYUyXYDpiblHDhqVBW
-	gF5Zg5jwUh7ZIjPZGLd/IyXonQHKpiJc76JjbJryo3EQLBlrx69k7df5VRWcDAJ2crWpztwxaBY
-	6oXW+HeIXfc3QRg5zM6MTgfgcwzV6pNWoSeBFG5jB4DxrTNPxNUtTSlssWb8CgyH4AAfJwrQOlq
-	Z//Y83ppBaQXkromjCPdAo81DI9lKL2eDvh4/Z072N5FPp9AUbabSOJ37x8KyBS/SJYuOG+kgbq
-	VD4XMjTQRR9QklA19tlKSvH0Adjwn4e8XSS7+jlp4WR6iWXKPRGl6HVIecNeeQkCtro2CmRYxyY
-	6/tNGMl+AVzHCrChxCWsPqOVToIXchZU52m0Jtfxll4OIvRL52Uh5R9GtldvV5jspSdO2azA9O2
-	vGROSEgw=
-X-Received: by 2002:a05:622a:4894:b0:532:9ef1:729e with SMTP id d75a77b69052e-55d7693d3e4mr699960511cf.10.1796132981903;
-        Tue, 01 Dec 2026 05:49:41 -0800 (PST)
+        bh=7ZSyjDXDYJlS+fU1bTLDgIBEXsmNmL+Ptqq8M1+ebN4=;
+        b=DrJJQhuxH0Q0kIvkGv9OannFz86+Besm8W5+PdLK3KBHZAyTdx9v5gjqMMhCZrlUDH
+         zO5n3AXhtA2s2/coljtNN0O+IWoEXozRd0b+Twu3T1nfaoRwpEdGsWcfQd0WlBjpaSUg
+         AqCVnudrb/rq6xj0Lp/NFJT9/88RlQqn4KNJpVU/9wXap3qx9CANKknN4ZnsIR9lWy48
+         R44DLne+tIkbsDUMgaf0K5DwisOP19YfkNjTPVJRPO1B++UKrEgoRyFymVcUV6a24CS/
+         Ece6VvgrxMMaYV1DXBUEuzZcIJKySqWGZyZ7pJZHSUCfSDNJkBchBByIGJ/zbpCI5hOe
+         E4mw==
+X-Forwarded-Encrypted: i=1; AL+hErFWUVIaoH2dJ6BgiIotK6qHE7XvwzYugz+iDsXuKfoWAxBEMnUap/1jIu1jih1xDgNm3xZ49Guk5zXptrUEXQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8Ymw4HjuXHXz3GQaKX7hP6SBnprmM/HRM36rNmv+buhL1Hw6o7
+	U/u81+zSr2w/hOihUdBvSVrqC401LdB9kJyrs7MJmG1rinld9mPH/KPSxiCZP20AMVY=
+X-Gm-Gg: AZFdTZc+HlQxs/K45YZD2/nIiTfTgGmpo2e4wQODa8Oz/Gp3LY0/q1d7ITu6DszfMvO
+	JDiImOb7G7VvKB3Cqxyf8bU6MN6c74hVOmJaUQNcrZ5C7XPg16Ba1+onBSi3HKlsdBkKFCp/J/S
+	Hth4/moVoU3O0lQ2YORBOQBVpo0lxjqNal9HoWN0qAsLSPRj+SsAmQjUEGaNUUVF43ZAzsuoEW6
+	pWJP7rmWbCIa8LDXtj8hQcPn97C/YGkylVCz8/hDLFbHN9NdoqYNupWPTAkcco5vz2tCwYtD7q/
+	MV1bl3vadjk4ameBHK3cRC3fUj/1Bg7MrGr8GJzgmpI3IqavwHImV+c68mIysHV/DvoN20d5nRj
+	aJsTaiy1KwHjC5zMls/1Qem492fWT2GEcEeOwdh5mlVH7ZkKxfwb1ydOaTgUeqn/cyIuGRetstk
+	a0xEDLZlNvGf1UKnBjlWD9+6tdchd+Y9rs1ur88D+T0eXLR24DEC42+p6tbXfl/KZs1dEGxcz1V
+	k2Wxk1oq1afldvGDztyTvD/0Mro/9Myy33JEsmvuMvFcnXqWozc34tu9S9T16cusqKMIlch4otn
+	sAAD5tqb5L8yFo2bSCy4XZrIdpnUXexJrycHn/0gUU7LpLpPZuJ+4EQb6gES6BY+ahHtuj2nGNf
+	J5ZxxJfM=
+X-Received: by 2002:a05:6214:33c5:b0:921:65e5:5da8 with SMTP id 6a1803df08f44-92165e568e4mr492490846d6.56.1796133098015;
+        Tue, 01 Dec 2026 05:51:38 -0800 (PST)
 Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7882e2d1sm309556111cf.14.2026.12.01.05.49.39
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349f2186sm329255206d6.29.2026.12.01.05.51.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:49:41 -0800 (PST)
+        Tue, 01 Dec 2026 05:51:37 -0800 (PST)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -91,8 +91,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 03/32] mm/shmem: reject userfaultfd fills during hole
- punch
+Subject: Re: [PATCH 14/32] mm/huge_memory: split huge zero PMDs on unshare
+ faults
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Hugh Dickins <hughd@google.com>, 
@@ -140,52 +140,40 @@ Cc: Hugh Dickins <hughd@google.com>,
  linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-3-f66094116801@kernel.org>
+ Chris Mason <mason@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-14-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-3-f66094116801@kernel.org>
-Date: Tue, 01 Dec 2026 08:49:39 -0500
-Message-Id: <179613297931.412063.11723247459504916236.b4-reply@b4>
+ <20261129-fixes_core_3-v1-14-f66094116801@kernel.org>
+Date: Tue, 01 Dec 2026 08:51:35 -0500
+Message-Id: <179613309561.412063.10046964756705914254.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
 On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> While punching a shmem/tmpfs hole, regular page faults in the range wait
-> for the hole punch to finish, but UFFDIO_COPY, UFFDIO_ZEROPAGE and
-> UFFDIO_CONTINUE keep mapping pages into it. The hole punch must then
-> repeatedly walk the file's VMAs to unmap these pages, while holding
-> i_rwsem.
+> FAULT_FLAG_UNSHARE breaks COW without making the mapping writable.
+> Unlike FAULT_FLAG_WRITE, it must leave write protection in place so
+> that a later write still faults.
 > 
-> Consequently, punching a hole can become very slow if userfaultfd keeps
-> filling the range, blocking other writers. Any user that can read the
-> file can trigger that through a MAP_PRIVATE mapping and UFFDIO_CONTINUE.
+> A read-only long-term pin can trigger an unshare fault on a huge zero
+> PMD. do_huge_zero_wp_pmd() treats it as a write fault: it marks the
+> replacement THP dirty, makes it writable if the VMA allows writes, and
+> drops any UFFD write protection.
 > 
-> Let's fix it by making UFFDIO_COPY, UFFDIO_ZEROPAGE and UFFDIO_CONTINUE
-> return -EAGAIN when faults in the range are blocked, so user space can
-> retry, instead of waiting in the uffd code.
+> Consequently, a later write no longer faults, which, for example,
+> bypasses UFFD write protection.
 > 
-> Returning -EAGAIN simplifies the implementation. These ioctls already
-> return -EAGAIN, including before making any progress: for example,
-> UFFDIO_CONTINUE can encounter this when khugepaged removes a shmem page
-> table concurrently.
+> Let's fix it by returning VM_FAULT_FALLBACK for unshare faults, so the
+> caller splits the PMD. The PTE fault path already handles unsharing
+> while keeping the mapping read-only and preserving UFFD write protection
+> and soft-dirty state.
 > 
-> QEMU, for example, prevents concurrent RAM discards and page placement
-> during incoming postcopy entirely. Applications that allow concurrent
-> hole punching and do not handle -EAGAIN could be affected, although
-> existing races would already require proper -EAGAIN handling.
+> This has low urgency, as it requires a read-only long-term pin of a huge
+> zero PMD. No need to CC stable.
 > 
-> The existing uffd code already handles partial progress and wakes
-> resolved faults properly.
-> 
-> Share the range check with shmem_falloc_wait() and preserve -EAGAIN from
-> the filesystem in the UFFDIO_CONTINUE path.
-> 
-> This has medium urgency, as unprivileged users can make a hole punch,
-> and writers of the file, stall for minutes.
-> 
-> Fixes: 4c27fe4c4c84 ("userfaultfd: shmem: add shmem_mcopy_atomic_pte for userfaultfd support")
-> Cc: stable@vger.kernel.org
+> Fixes: 1ced09e0331f ("mm: allocate THP on hugezeropage wp-fault")
 > Reported-by: Chris Mason <mason@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+
+I continue to think UFFD is the un-gift that keeps on un-giving :[
 
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
