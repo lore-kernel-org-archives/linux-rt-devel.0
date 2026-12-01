@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796141948;
-	b=IHOJS9t5Sv/hd+V5KR//XSgkSGbBBzOZLY4UrJXE25vUWyp3l3QrX85ZLY69hhConN4M
-	 vtKTUrzmzSCl+1Blpa65LDhEURIl6VBN5SK5E1rjfPSZvroTlj6xMpOls4wq0IXx7fL9z
-	 Y2ZG8sm9znpPn+VVj2e5r+HhIDDPPrfGWrTV1/JrEyv44AKTqeEURzF914WMCsoxhowPv
-	 D7+kIKR9JdeBDtM5J86F0l3dPdh73qpSk4CTK7r1Mhtzq7oyK6rZzkdNAneh9NvHklvK/
-	 7TFQo0tpbDXmPGcMUmS0wua2CCmJ8V6nSZgVf3/XC9La9AUJ0O/5qJKTJnkgtDevO/A==
+	b=w837pyX3uWEmqtKz5cyzTcv7Wl9y9UxXQE3WhOAfivX1Ehj6gG0z5g1brvwCd6tQOWCU
+	 Y6+G/BDWzZ8cjILb2g9wYUcPg28RJ1ccvp0RhEUaRgD8Qlrdozmrda5OJa0GrADv5Qvc1
+	 p4rIskY6s9xUw6zgUFrKw4P2uY7RMTHnM5Q4x4kwfALtwvIIFE49EdAbWS7eqSDUvdXwm
+	 xg/bg5PsaSR62+MhXiOmWBO0nQjPqTGgjzV+ZHCdQBWo3hsb2vu9MFkqkvqfX9NQe7my/
+	 ySn0h17VU40SInzn4MtJ2kMj9qEYleljVZ63cJ6wru3t1xQaZQTdatpvp2ed84Ix5HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796141948;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OnQ/r4C9SviCAZSusbppRLyLRqJyu2mUC0SHkX3hBLs=;
-	b=vQdAk1Vl5+X67wpFXaek4t2AAb2vOrlmbZ9faIRhAANMEKGTGp2avyr7mB+k7I8Vi2WM
-	 7cOaTPRUn/jgsbLkC74snwHOO907cWpSFU4G+6WfjUnQIOzMt15L5s2U8oK5zl2Y9twVI
-	 1zSwT1felEKTfnpS6YUk/k3jvsoEUS7Eco9ukfkVL89kgxMBkpkhwr1gMNeysHZ4jpxyT
-	 yobyDvHcaZYapvYnHjX/qMieCLNL5/vVT6FGQ0E4wGYa9FP7lP+dsxEvsv/Wc4nQp5vCa
-	 ISmuPqB79AReGcHdrYxo3ZVm/LnR7uiYNl/rLauJ247B/2G9ze9InjoWgzNwN2RLV3w==
+	bh=EH2uH/9neN8sypOfDhwsK4ByoK5oVD0wbVoPoTPaSqI=;
+	b=1fPESAxZ1l8hBjBHd7OKdqH8zdQizDH5nOlr0amG48kvfU5WdVblLgEzyds2szpKX68V
+	 gRCY9MeoBe4DL1FJ2vN2SN7Lv2mVcWAPOyeQLgT6ubDD+bLbeFhm0JoKkLGU4mt8wNoP7
+	 fb82VHx8DLfiXYgeEWTlHileSF2mAnPgmwCIcC75PQWV6almKqfdldXLtCivvQ2BKYokQ
+	 FEKWcpXgW2OskmlCEJrZVzWk0R1L4nGCjkf4nu0hlDhzGeOBUsJnDt6YISx6B/N3u3iqd
+	 FhefFE38MagAMd/7ud8XeOTtd3GomDAwEvrNp472hwYPHcPTej+Cu1gVFAQuRik4AIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=T6VN3XvP;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DqmgDyBD;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD37606A6BE;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3056D60A2600;
 	Tue,  1 Dec 2026 16:19:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FD37606A6BE
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3056D60A2600
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=T6VN3XvP
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DqmgDyBD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1796141941;
-	bh=OnQ/r4C9SviCAZSusbppRLyLRqJyu2mUC0SHkX3hBLs=;
+	bh=EH2uH/9neN8sypOfDhwsK4ByoK5oVD0wbVoPoTPaSqI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=T6VN3XvP1iqc5FgnoOnR5ud6hbXpQyRwTWL8MNxDHbRqZzxe5mYQ6ZGzURJBxZ2wh
-	 Yie2Lp9Me015aFQRMUXNYMe5W5OXrqcdyxc8wzP1DX3BM/6LS27Pn3628hiyECZAiE
-	 qDNqmyeYjjZACFFEi/uf5BNJ+cxkc1evcQFn58FOgdDX1Depnm2KwYfsqXuoIyAM2D
-	 o2tsDOPoPrPgA27Yvn9NJUL9ZN7kUTOYFEzVNK0UsosX107ssNSbvrSgEjAEqvDQ4Z
-	 +T7eScS52Zi2Xb+YOt0MP6z2TXn16XROtdnxuVNKqHRIrvjr/EoY3XHdKzyC5RVw4X
-	 1VOszC96HzHUg==
+	b=DqmgDyBDrCE1Dhg+b2CY/WRbeSiuBDyHKOMu2wuFGoFsbSW5B3WP8odfx/EZNgtdN
+	 S6LiD6adqNgHUjMPzhk65B0UCZsqrRL/1KIgkPa0yOC/tz6updrgwqV0nGUtcHsSjG
+	 CT5W2jDgGSPV/k1bCcJ7LjeZnbSyYavTkr43JzbkfDncWJUjnHPdHh1+5jLOlXyNw2
+	 ySyIRC626MdakK/DARgHfny55fTNQBQYpbymMBA5+421xKm4ZjWIb6yZKHYdBuih40
+	 5K8yfIyncGqqlqeH7RozzKEU5AXaZqD1GUyc2SPZkD9/13tCykd1lnUE2b8ShXg9sj
+	 SGWp/+CNtS9sw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf5g92Zd7zZ62;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf5g910kTzYX5;
 	Tue, 01 Dec 2026 11:19:01 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v12 34/43] sched/deadline: Cancel the replenishment timer with the parameters
-Date: Tue,  1 Dec 2026 11:18:55 -0500
-Message-ID: <20261201161900.284450-10-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v12 31/43] sched/deadline: Restore the owner's period at a deboost out of the class
+Date: Tue,  1 Dec 2026 11:18:53 -0500
+Message-ID: <20261201161900.284450-8-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-237994@kernel.org>
-References: <cover.1795771147.git.mathieu.desnoyers@efficios.com> <bf332219b2e9744e536502a4eb04baa0674e4fa8.1795771148.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-237994@kernel.org>
+In-Reply-To: <sashiko-outbox-237990@kernel.org>
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com> <a802201284a7bff640a793ee06356eda187bf59e.1795771148.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-237990@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -71,26 +71,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can dl_task_timer() advance dl_next_period(dl_se) before cancel_replenish_timer()
-> is reached, extending a departed constrained task's bandwidth reservation by
-> an extra period?
+> Can a task waking up while boosted be enqueued onto dl_rq with
+> dl_se->runtime == 0 and its exhausted own_deadline instead of being
+> replenished from its donor?
 
-Yes. This errs on the safe side. The refill starts the next period of
-the task, with runtime. A task that comes back during that period runs
-in it. So its bandwidth stays counted until the end of that period. v13
-leaves it as it is.
-
-> Also, the commit message says that a constrained-deadline task that overran
-> by little reaches its 0-lag time before the end of its period and has its
-> timer cancelled at the 0-lag time, which does not match counting the 0-lag
-> time from dl_next_period(dl_se) and keeping departing constrained tasks
-> until dl_next_period(dl_se).
-
-You are right. The second bullet holds on v7.4-rc2. In this series,
-"sched/deadline: Count the 0-lag time from the next period" puts the
-0-lag time of an overrun after the next period. The first bullet, a task
-that yielded, holds either way. In v13, the message will say that the
-second case holds on v7.4-rc2.
+Yes, for a task that left SCHED_DEADLINE and is boosted back in.
+rt_mutex_setprio() calls dl_boost_start() only for a task with a
+deadline policy. So this task is queued by its own deadline until it
+first runs. update_curr_dl_se() then refills it from the donor at once.
+The PI series, which will follow v13, will leave this as it is. Its
+cover will list it as a known limit. For a
+task with a deadline policy, the PI series will make dl_boost_start()
+hold such a boost: see my reply on patch 39.
 
 Thanks,
 
