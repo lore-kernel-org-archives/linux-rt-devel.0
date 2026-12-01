@@ -1,72 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126521;
-	b=iqH0g0y0uH4PspsTX69TgDi3FDARZSNam5qnI5E/JpjvX33KZO+ieVIedUFU/m4xp9yZ
-	 dXfid/RNxXWslWk/8jmChZv14/jfUhSy0TL5/fKDrTXbbfzbg/ULVPGE4tET3ZentppsV
-	 aO9lMCMkyytVcluJXKuQUBbGCIFp1NmyICdTJerMLIaBJHK2jefCp+l2CZhA9Zy0TgEeq
-	 KxcUH4Bad3/T08qHXxovRVDA4FhNz66K9rD4kl+kKpmf4YKij6H34Njfy8Dt5nLHxxVi7
-	 mWS2Yb9BufXvdraHVw2hEVQ3BoHcE7mXmaUr6UIyi/vm24owm0R3LYiutBvwYlFWN6g==
+	t=1796126570;
+	b=2iV1SYIxdXY7xXXpUv+ZK0ZUbsncJJJ2/DWv0QEQNUJiyKVozuRpeJYBH7vry+tlbySS
+	 QejVdBq7X0NsgRytJ2xXi3aKfg/1DlIRxoaU+f0LRP9CPulgRjoCP8A3w3GDAesXhb4By
+	 HYIk+a6G60N7nqVbL12RFdTByhcpJYOl8UBvzdneP1xUoo7DqGzacBFEdxA175y3JNfdk
+	 Udp59qZDVlG5PEV+Mep0cOOP10JwkQOixNsebMKQQuKsIPlDggJJLh76Hh3xtb64XNzID
+	 5K37EiwLBZiUrrIbNucmP3RpL47wAsYgasy09D+33B26GWDzkvwHoRphINXQdDCim+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126521;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:From:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Spam-Status:
-	 X-Spam-Checker-Version:X-purgate:X-purgate-type:X-purgate-ID;
-	bh=V+6qK7Adl+7IFD24OGOYjD9iMw6vWoUxxf+SbigfbYs=;
-	b=cpB0xu9nX5Bl0tCQ1eJacWwE/9R0X5pa9N5EW/TqTWncwr/7pVVfMAptDhb94j5BxYSN
-	 5IwaYgTie5+EwuLNC6q3gazhTHgxgPF5t6bjdy5VaCyuGu927L8HtUoy25bsEgwgY1/Gu
-	 X62qqfpxIeaxljgBMfzNrn6A/AiExT+kaVFV9HAbxyy2LY+J5TzrUw4uUwLwE9Z0iSXCc
-	 hh7LSAgYlzCfEo4YWXxorliceMT9IFBJf3p71nZ3fdDdxPKZq9nQzxFaiLyz2lu8YaMLt
-	 WhSv9WwABKxwLHsU6QdYnpRYkoiYhlhdT9Y7vG+aDz2i6Aos7JVGYtYyiNg1E+qPoXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126570;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PFLXXNGAhlMn2SkemVFES+9JO6OwNT/1b+ah0hEaj4w=;
+	b=rMeYgLGTteJTvb3LUGCLaIjkOrwN4Uwy1oectKb+0n2jraQ5oXpii7mf2nf6P05tqu6S
+	 uSRID7Ye+BWAQKOl5oF0oeizcGSzuxf5Yd5Zogs6aL1jGT0MsP1HF0Du5xciinpb2cCIB
+	 EImdgR0dn1lOm5J6jTeRmGyBAKJScz0Ti8J/JSlaqhvBRK2ADGJ5gv8SEpizbEtkcFgPb
+	 A6NFXkSpe9rKBYQg6rI2Br9Ro9/UYWCwDH8bQh4jsXQ82RWIZCGKWlJM4PUvyF8usgy+x
+	 7qk1KK8E0dO+KWkQY4pLsjSdK0lON4411RInGsN8pOzGtzj3V0VJgod/hH1MPiD3pmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=rfBhv+Rk;
-	arc=none smtp.remote-ip=194.37.255.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qtB3Uy+y;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E506606A327;
-	Tue,  1 Dec 2026 12:02:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E506606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 929AF606A327
+	for <linux-rt-devel@lists.linux.dev>; Tue,  1 Dec 2026 12:02:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 929AF606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=rfBhv+Rk
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.92)
-	(envelope-from <prvs=6809d4f748=ms@dev.tdt.de>)
-	id 1xYMYC-009MbB-L4; Tue, 01 Dec 2026 13:01:36 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.92)
-	(envelope-from <ms@dev.tdt.de>)
-	id 1xYMYA-00ENCl-UQ; Tue, 01 Dec 2026 13:01:34 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1796126494;
-	bh=V+6qK7Adl+7IFD24OGOYjD9iMw6vWoUxxf+SbigfbYs=;
-	h=From:Subject:Date:To:Cc:From;
-	b=rfBhv+RkpIP+O3DtlcjTnwcEKVh02a9EYWBbhkzNQj5KcoDFUo0dFWwHnDXKFDsXm
-	 c2kM9uq2KWbj60sI/Jqyc9nFSOMP/7/qR2swz6PjVfE1S6LDVS3Cst2T5ZmIkh62XX
-	 PIX6ThnaWTxh7Jt7xrDLn4NCEBS9AIWvXXUeS/UV9el1gADvCm19BmYFMPNkVoqNfI
-	 XNtS+rywMj8mh8a5NS11NJoI5Ie+wQMxAScCF11nokwpH5OiFwXFPrHdDyWSxLPc7d
-	 RRUDfMercMpHpVAuL++78tE6fOe9UbHUlrt/4pl1Zqb8GOxJPkwrJxF25i3cOGE49H
-	 ljvq44vzGTLrg==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id 370B1240041;
-	Tue,  1 Dec 2026 13:01:34 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id 1C541240036;
-	Tue,  1 Dec 2026 13:01:34 +0100 (CET)
-Received: from [127.0.1.1] (unknown [10.2.3.19])
-	by mail.dev.tdt.de (Postfix) with ESMTPSA id AA46F2B315;
-	Tue,  1 Dec 2026 13:01:33 +0100 (CET)
-From: Martin Schiller <ms@dev.tdt.de>
-Subject: [PATCH net v3 0/2] net/x25: don't call lock_sock() from softirq in
- x25_kill_by_neigh()
-Date: Tue, 1 Dec 2026 13:01:22 +0100 (CET)
-Message-ID: <20261201-x25-kill-by-neigh-v3-0-7f05bdff15b1@dev.tdt.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qtB3Uy+y
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so8209343f8f.3
+        for <linux-rt-devel@lists.linux.dev>; Tue, 01 Dec 2026 04:02:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796126568; x=1796731368; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PFLXXNGAhlMn2SkemVFES+9JO6OwNT/1b+ah0hEaj4w=;
+        b=qtB3Uy+yNUR9cWBUCC+V3vXrVcC8Ginsuk8bWGH9Xpru6yoAacIROni2NJnd/1TVCH
+         zEPRVBBfH+g6t4OEI5tR7ZeaNGhklIKIskbN8/rWl9sY3d2nl/qbv9NDo/sqF+dHSDaH
+         3wqODkXokSnOFUQqOv808LPndxipdGMbsw0byjS2KINRXDlFAw+SCyIThAXIyJc60Ast
+         JLFj8OZmYjeAsGURU7oF+Jk1r+MgW9WnWk+/PC46oVlQgbDlSemf/EpAaC3EQL8cexjF
+         mZ5nFq6jCkbJbB89SFjbx1+SuCHbj/s1S4RGT5mfvZx2MOAMmjzfQGAhYXo5Wk4uyLpd
+         LF7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796126568; x=1796731368;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PFLXXNGAhlMn2SkemVFES+9JO6OwNT/1b+ah0hEaj4w=;
+        b=gfd8iyT69wbCRgYOhFolpY0KraLjgyrDRNx4gSy5v0QegqNnVoQBdFkg6TvmnmRRZB
+         vEFbsYgtQL6BYaibr5fXQmIFm3+PGmojPoz1LcbtoK2Ykg7JzDRML/PsKtc1pAgpjYdg
+         ImexkVO/3DhSB5FZxTc0NB+vkISZ6gQh5/jhG/Fxnosb1sAt9wK/ITnvkaeYhO0Iun26
+         xPnx2eXujKoYhIVEhUCB3rmpCdvt8eFi8uRZBZicMXanXOKYkjSNaT2khDtSKmveevw+
+         aJ1axLLAVjxu4DgIvcC62l+SvQOdTbspF9TcJb6wcl+q4FZLjBX6cM0vXprWi0sVIdOx
+         j9iQ==
+X-Forwarded-Encrypted: i=1; AL+hErG9UYGa30DO8ikMcNi52vHl16jKqYB7VJBOq/V7bNutn3praIab3l9QkYBmYSC7mtxMLx9jzahZ99lrYU5YzA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+ipBVOYAueQvE9v778y1xGFk5K+4rTjNIQ2D+x0bYQVBDJolyf
+	RS5h12ZlFMhaMkac5Z9uuhZUB3sp+yLGWM+cQbgE+VAiotiDYxsXk4JA
+X-Gm-Gg: AZFdTZfYC0uzBniVqgJIIy5BwyGPbo2to1cSQINMio0KBUPE/4ivPBEQOdLiwmaRXER
+	4YJQzXlaFCfGCVgjCd+JZZm+vy2FkXRZAUTunMiVClH4gSKDDE4Lwz4KiTf8CRXOQt/zzNnFp4a
+	xiu5Ip91zOc6wxtqbc0wGsSvRHTXvDXGKv/MftZDdKUg0WV5WVu89UEhvdrVj6s7q+x2CFIlFpL
+	affZs6lFQbyE+Y7yiuUY25PXtIh0U5r5bN4gCb6UqVsI7hFTEXrDYuBqsFhXTZrobljkCMalog4
+	EZZv06su2rm0/vqnM2dbSDKRmuXWauD8DOK74um8V7j4inbfqatsmSPRSjGUms5kmM1PTb3kUQb
+	zJ6KufUdXpxP1JEtM8hqwGMNw6Rd97mrPMa6Oypw1VgH1C8Rd2XDsIascAQvU2+ZtFjQw5Hm5zJ
+	WG39UQnHY1vdC8t0rlW6qxMwzOf8n8yJ/iuFCi2K8IVazoXHoD5Ihel6+xybRHlIG+W25UGew0k
+	rS/9o9qI2Q54uDNlpjAfVuRT9L97ycQEr+FsmPZZJ29Jn1YWQ62LkNvwZTUbWoKMjUhQx7sEvuU
+	QxjCLDXTQXy7XthoklqPVSlVtWREsHFNOuz5OPUzjnnX7Fa1ukLn92c=
+X-Received: by 2002:a05:6000:26ca:b0:4a7:8406:1e6f with SMTP id ffacd0b85a97d-4abb0c5d691mr65772785f8f.17.1796126567785;
+        Tue, 01 Dec 2026 04:02:47 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a68048esm74100747f8f.29.2026.12.01.04.02.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 04:02:47 -0800 (PST)
+Message-ID: <499c2776-eb2f-4419-8a89-baae30224a7b@gmail.com>
+Date: Tue, 1 Dec 2026 13:02:42 +0100
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -76,145 +92,137 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 15/32] mm/huge_memory: don't map huge PFN entries if the
+ arch restricts PFNs
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-15-f66094116801@kernel.org>
+ <4db79aac-b8bd-4dcc-ab19-9008eeb8fb74@gmail.com>
+ <fcaeaf27-b0b8-437b-a7e9-dcb31c37be63@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <fcaeaf27-b0b8-437b-a7e9-dcb31c37be63@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIABK3DmsC/22NwQqDMBBEf0X23JVkbRV76n8UDzVZdanEkoSgi
- P/eID32+GaYNzsE9sIB7sUOnpMEWVyG6lKAmV5uZBSbGUhRrTVdcaUbvmWesd/QsYwTUt+ooba
- 6bWsNeffxPMh6Op/gOEKXw0lCXPx2/iQ6q5+y+aNMhApNY6wx7aArUg/LqYw2lpahO47jC8Wjl
- 6y4AAAA
-X-Change-ID: 20261124-x25-kill-by-neigh-2b70f6d19961
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Lin Ma <linma@zju.edu.cn>,
-	Duoming Zhou <duoming@zju.edu.cn>,
-	Xiyu Yang <xiyuyang19@fudan.edu.cn>, Xin Tan <tanxin.ctf@gmail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-x25@vger.kernel.org, netdev@vger.kernel.org,
-	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
-	Shuai Liu <847807867@qq.com>,
-	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
-	syzbot+300375dfd44665f063a6@syzkaller.appspotmail.com,
-	syzbot+9faa82ae2e94c5c7d2ef@syzkaller.appspotmail.com,
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	Martin Schiller <ms@dev.tdt.de>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796126493; l=5204;
- i=ms@dev.tdt.de; s=20260220; h=from:subject:message-id;
- bh=t0ZC4/wnXaTKyKmJOLDjj+/f9jB26w1bKs/PYuHpVzY=;
- b=6TCU4HhHp9BQOpm7tbAR3iwISpfKYWerAWhzz9iPopGEhd7oTURzsXhl8wzTrvkdzkEbl8O5Y
- AqRq34xX4pRCQDRg+ZqbBt1xepvB9KVCFHRssJ8gGDzQfpsTCiR+yyy
-X-Developer-Key: i=ms@dev.tdt.de; a=ed25519;
- pk=MAojd7D5IafMnqCYSFC7hY/u/jppX58CLIEhsEsSOYE=
-X-purgate: clean
-X-purgate-type: clean
-X-purgate-ID: 151534::1796126495-CF680872-E975476E/0/0
 
-x25_kill_by_neigh() takes lock_sock() on all sockets of a neighbour,
-but it also runs in softirq context when the link layer reports a
-disconnect or the peer restarts the link. syzbot hits this on mainline,
-net, net-next and the LTS trees. A plain "ip link set lapb0 down" with a
-connected peer is enough: LAPB sends a DISC, and the peer clears its
-calls from softirq.
+On 12/1/26 10:54 AM, David Hildenbrand (Arm) wrote:
+> On 11/29/26 21:41, Jose A. Perez de Azpillaga wrote:
+>> On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
+>>> change_huge_pmd() and change_huge_pud() temporarily invalidate huge
+>>> entries, for example during mprotect(). The invalidated entry is not
+>>> present, but still contains the PFN.
+>>>
+>>> On x86 with L1TF, we invert the PFN of a not-present entry, which for a
+>>> PFN at or above l1tf_pfn_limit() points into the lower half of the
+>>> physical address space, where RAM might be. That's why
+>>> pfn_modify_allowed() forbids such entries for unprivileged users. But
+>>> we never check it when mapping huge PFN entries.
+>>>
+>>> This was not a problem as long as only DAX used huge PFN mappings,
+>>> where all PFNs have a memory map. But vfio-pci now maps BARs, which can
+>>> be at or above the limit, with huge entries.
+>>>
+>>> Consequently, an unprivileged user with access to such a BAR can make us
+>>> temporarily create not-present entries that point at RAM, which is what
+>>> the L1TF mitigation is supposed to prevent.
+>>>
+>>> Let's fix it by not mapping huge PFN entries at all in
+>>> vmf_insert_pfn_pmd() and vmf_insert_pfn_pud() if the architecture
+>>> restricts PFN modifications, and fall back to PTEs instead. We clear
+>>> PTEs instead of invalidating them when modifying them, and mprotect()
+>>> already checks for PROT_NONE PTEs.
+>>>
+>>> This only affects old CPUs that suffer from L1TF; not worth optimizing
+>>> for.
+>>>
+>>> This has low urgency, as it requires a CPU affected by L1TF and access
+>>> to a vfio-pci device.
+>>>
+>>> Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
+>>> Cc: stable@vger.kernel.org
+>>> Reported-by: Chris Mason <mason@kernel.org>
+>>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>>> ---
+>>>  mm/huge_memory.c | 14 ++++++++++++++
+>>>  1 file changed, 14 insertions(+)
+>>>
+>>> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+>>> index 0b4834f843c73..38b16333d3987 100644
+>>> --- a/mm/huge_memory.c
+>>> +++ b/mm/huge_memory.c
+>>> @@ -1732,6 +1732,13 @@ vm_fault_t vmf_insert_pfn_pmd(struct vm_fault *vmf, unsigned long pfn,
+>>>  	if (unlikely(is_huge_zero_pfn(pfn)))
+>>>  		return VM_FAULT_SIGBUS;
+>>>  
+>>> +	/*
+>>> +	 * Disallow huge mappings if we cannot reliably temporarily invalidate
+>>> +	 * them later.
+>>> +	 */
+>>> +	if (arch_has_pfn_modify_check())
+>>> +		return VM_FAULT_FALLBACK;
+>>
+>> if I'm not wrong, that only checks the CPU, not the PFN, so
+>> drm_gem_shmem RAM pages lose the PMD mappings too. is that okay?
+> 
+> I'd say, people running on these old buggy CPUs should have other problems than
+> benefiting from huge PMD/PUD entries for somne odd things.
+> 
+> Not interested in adding more hacks to core-mm to make that work. :)
+> 
+> Long story short: I thing this is just fone.
+> 
 
-Patch 1 is based on Nguyen Ngoc Thang's fix [1]. Sockets that are not
-owned are cleared right away under the socket spinlock, owned sockets
-are flagged and cleared from a new release_cb, and NETDEV_DOWN still
-waits for owners. A flagged socket no longer matches incoming frames and
-no longer transmits, so a new call on its LCI after a restart reaches
-the listener, and child sockets do not inherit the flag. v3 addresses
-the AI review of v2 [6]: the flag is only cleared once the socket's LCI
-has been reset, and transmissions in process context and the backlog
-processing take the socket spinlock, so that an owner cannot send
-frames of the old call after the restart has been confirmed.
+okay, then:
 
-Patch 2 fixes a pre-existing NULL pointer dereference in x25_sendmsg(),
-x25_output() and x25_recvmsg() after they retake the socket lock. The
-AI review of v1 [2] pointed out the first two, Krystian Kaniewski found
-the x25_recvmsg() case and reproduced all three at runtime [7]. It does
-not depend on patch 1. The AI review of v2 also notes [8] that a
-reconnect on the same socket while x25_output() waits would pass the
-new check; that is a separate, pre-existing issue that this series does
-not address.
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-Deferring the whole cleanup to a workqueue [3][4] also avoids the
-splat, but the restart is then confirmed while the old calls are still
-bound to their LCIs. [5] had the same design as v1. Both have been
-withdrawn in favour of this series.
-
-Tested in QEMU (single CPU) with lockdep and DEBUG_ATOMIC_SLEEP, using
-two lapbether devices on a veth pair. A sender stalled in x25_sendmsg()
-via userfaultfd keeps the calling socket owned during the link event:
-
-                                       unpatched  v1    v3    wq [4]
-  1  link loss, calls idle             splat      ok    ok    ok
-  2  link loss, caller owned           -          FAIL  ok    FAIL
-  3  restart, caller owned, then a
-     CALL REQUEST on the caller's LCI  -          FAIL  ok    FAIL
-  4  ip link set lapb0 down            splat      ok    ok    ok
-
-In test 2, the old call brings the link back up (SABM) before it is
-cleared. In test 3, the new call does not reach the listener, and the
-old call sends a DATA packet on the reused LCI.
-
-Tests 2 and 3 were not run unpatched, as that kernel would sleep in
-softirq. With v3, lockdep reports nothing in these tests, including the
-new uses of the socket spinlock. Krystian tested v2 with the syzbot
-reproducers of both reports, also with the PREEMPT_RT config of the
-second one [7], and Shuai Liu tested and reviewed v2; their tags are
-kept for patch 2 only, as patch 1 changed. The two races fixed in v3
-are not covered by a test.
-
-Changes in v3:
-- clear X25_KILL_FLAG only after x25_disconnect() has reset the LCI
-- take the socket spinlock around transmissions in process context and
-  around the backlog processing
-- update the comments of __x25_find_socket() and x25_new_lci()
-- patch 2: describe the runtime reproduction, add Tested-by and
-  Reviewed-by
-- Link to v2: https://lore.kernel.org/all/20261127-x25-kill-by-neigh-v2-0-c7cdcc9f1320@dev.tdt.de/
-
-Changes in v2:
-- skip flagged sockets in __x25_find_socket()
-- no transmission from flagged sockets in x25_kick() and
-  x25_write_internal()
-- clear the flag in x25_make_new()
-- add the current syzbot report
-- new patch 2
-
-The changes on top of v1, patch 2 and the tests were prepared with the
-help of an AI assistant (Claude, Anthropic).
-
-[1] https://lore.kernel.org/all/20261001150118.128470-1-ngocthang2710.1999@gmail.com/
-[2] https://lore.kernel.org/all/179121364205.434549.10310203820251738113@kernel.org/
-[3] https://lore.kernel.org/all/tencent_F7C2DC0FA42B5866E5C39A9E70D3C52C2609@qq.com/
-[4] https://lore.kernel.org/all/tencent_8BA4FF587EE5579AB67149C5062618DC7109@qq.com/
-[5] https://lore.kernel.org/all/00f667e3-a158-4fb5-84a3-9ecda4718ce8@mail.kernel.org/
-[6] https://lore.kernel.org/all/179585053119.3135.1065383095936227619@kernel.org/
-[7] https://lore.kernel.org/all/5ad2c46b-4ed9-4689-950f-93753fa1586e@gmail.com/
-[8] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127-x25-kill-by-neigh-v2-0-c7cdcc9f1320%40dev.tdt.de
-
----
-Martin Schiller (1):
-      net/x25: re-check x25->neighbour after re-acquiring the socket lock
-
-Nguyen Ngoc Thang (1):
-      net/x25: don't call lock_sock() from softirq in x25_kill_by_neigh()
-
- include/net/x25.h  |   1 +
- net/x25/af_x25.c   | 123 +++++++++++++++++++++++++++++++++++++++++++++++------
- net/x25/x25_in.c   |   7 ++-
- net/x25/x25_out.c  |   9 +++-
- net/x25/x25_subr.c |   4 ++
- 5 files changed, 129 insertions(+), 15 deletions(-)
----
-base-commit: d73525e6950b982fb67c74a1a64163529305a003
-change-id: 20261124-x25-kill-by-neigh-2b70f6d19961
-
-Best regards,
 -- 
-Martin Schiller <ms@dev.tdt.de>
-
+cheers,
+jose a. p-a
