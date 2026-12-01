@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151758;
-	b=V8jJfsDckMr7mBWHlFI1rT9EuQwEL9eg7sh7o5NcdeGg0meYBCvNUWHo7ndtOOHgmKD9
-	 5roHGei97Xqw5WfPzYx2ybXV8/8KKVMs4H2NlD3Q87G8nMT21VVh6aZE/Qs1o6zu300bQ
-	 dWXuUrtQOiCNhnc0goXQxeAvZW4XNqxaU8aAQHlTELt2EGBQuVRI+uB77QHhIM+RzMYP+
-	 TMYwsUEtAHFD8w7bu64mKVnHTUoFQ/jV4RRU5Uzumpd1gCFDIGs6yAxCcw9qIhu8v926L
-	 rJ+6bgJyl5gXn7jidqwbSoRRydhMB/4IOUfDAx5rNyMaLBD1GxTkAz6gYfDJTQS5QuQ==
+	t=1796152316;
+	b=cOMCgAvN5S/26h3TMUiGYsaI88cHoG1bSwh3HZ8Si/Lg3Rphz3kdYUAvKQP1AljIBvpg
+	 Cfz6/N/H6yVrhRMe6j95iwCg3uIDfrutHDIbJImg7bM6wLjxWjFOJmA8d/kk9sP3k1HAC
+	 ZNY2M0gRX14A38CqWDKP2J2tRMMpe1WIBXIj5jr0u57qVm+Uu18oNsAaMNzPU9nZYw5Y+
+	 IWSa7B+l9bFXQQotBs8hUBj2Z8v2Z//nmuSKPKBUcUy6vUw8aarHBp6JIr1BmE+8KL50J
+	 RRkXo6DZ02RmKg+uNwKBKqS3SlQAQhFLWPc4PvZzDR/U0eck0jYMECL7vo/lQdZsqhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796152316;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=vYMqgc8m1qaneg2SZ8kL2HRf0K4w92SodD50OeJmb4I=;
-	b=FTMJYcqTS4G63/WJV59g0A2MPe8VVjvrpfvh9976lsvnyUIWuyvSESN99r5v7Nfu7bVG
-	 2e0aZkjvNp1uZMX1scRxrejhi4jh7rAYBdkVfG4511b0X8VEXhOODjt+xxhhLnwl9K915
-	 UsVgxoiddRFCub2FTkGZ5Cg2HUxPhL/hGvs9obfqndiHkbxFiRCvd/SMg/UkzVs6yNZrh
-	 NlxrgffAB1tuGLQrhReU5UceIZlPcx4mdGWHyvJjpLz13DwHOxmm1tr8phc41EZvyCFsZ
-	 a/TDFt7JCLI/PYkHMxbyT+im8YpMPt8ikXrMi0ozN5ATQBVVYcTfqDaVGh0qgJ9oOPQ==
+	bh=UnuxYc3jEO8uADIUzFC4kSonxDaF4uJNVQEK6ECVFxc=;
+	b=4512ilFKSpbJRXXzK32nfQpWaIfN983jZo6tp7ufF4FddX27rB61B+pRxZrT1u3O7Jlp
+	 xvcqVDB6qeb1YBCrRdcqd+VlTsUNueKmLa2DJLHncH42Bm0mhk4qiz/kiNIw+B/62GYzA
+	 Y2uct3yE99bU+Ju9WXdHVGG+OeVjUFMp4fK5gJyduhVhMuRQ+AQIVESchj3XnrZiIjmzI
+	 TdyEJOHfT2u+zL8dEjIucFHIhim0Q/O168Q+5Fd6Q2j+o6QtQXCq9jh5lt12SoNhzAUEU
+	 LDGLtC9dsKwDGT540NS3yrfTdC5ldt/pQZ4AXW6TAA0OGZ+kVOSKDKaHcpPHK9F4tig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgG3gnNJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkrzmXaO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6CA6606A31A;
-	Tue,  1 Dec 2026 19:02:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C74C3606A31A;
+	Tue,  1 Dec 2026 19:11:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgG3gnNJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCC0E1F00897;
-	Tue,  1 Dec 2026 19:02:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkrzmXaO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5336F1F008A0;
+	Tue,  1 Dec 2026 19:11:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796151758;
-	bh=vYMqgc8m1qaneg2SZ8kL2HRf0K4w92SodD50OeJmb4I=;
+	s=k20260515; t=1796152316;
+	bh=UnuxYc3jEO8uADIUzFC4kSonxDaF4uJNVQEK6ECVFxc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FgG3gnNJoxoEMtTvMEeMEbcy+wcdyCwSw/CN7+YWsOX6PRtbl6Nf/wfe5qgJfGTk7
-	 12Ma/arwXYC37cv4A4znZm+RhSRH75LtA5jhW7Af8SpnKblnE+XCgjkrPm1HBGkTnj
-	 biu/Y69AT4JiQ1iPuDH+nJtAVhE7eqh/v5OTrIIaIqzp2MA9NroW6Pfg7rXxg9sKMF
-	 ObzdFl80/CIT+Gv5QKNF529AaTnOo2tl9DgtNkv2Pgkr9jZ2uSRlueMTT7ZvcrnsS9
-	 wPSD2DhhHQHLnO6nQPK4YuWUk0W6SPyDEwB+TF/rJHIaNcJTDeW8n4709ptzKHgMRe
-	 p7l3oUsk+ZVPA==
-Message-ID: <sashiko-outbox-244007@kernel.org>
+	b=DkrzmXaOKvZFeslZVftj0lz1YoS0in7um3P8ljzFJDacgNjoOxA4TCrZSKwVQUl4V
+	 MRp6lTiAUYPBbfWRHhEjGXmoVl1iJGSeYtQiZmqy2r1GVaGnm5cYCrS8IIK8b552Ca
+	 ds3Nf+TS10W9zKXUHiY9FzpHxgrSJ9SBSlD+eQCR/IX9dHN0qEwJC1uEb/GvQkQeTE
+	 x5kikpFVhnBVhxIVDlyyw5lm5OZ1h9QDt+gc4Go7RBvDxPoZtvgT3Y0joUdYKQkZbM
+	 rHvPia4AyfY+/Noht3PYWntMNN65CtxRf+vKZnAXfDPyaja9/FkydrGadUBRGWdMwk
+	 hiNT6s82Iwc6g==
+Message-ID: <sashiko-outbox-244012@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 20/36] sched/deadline: Keep a task in the root
- domain that counts its bandwidth
+Subject: Re: [PATCH v13 18/36] sched/deadline: Make a rebuild count a task
+ in the root domain it runs in
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <ed252d9e5a0378c5b212bef2da7b6892ca5fd92b.1796146461.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <aff9227eb6cd2d2f2ff0a4833905e36452808bfb.1796146461.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
- <ed252d9e5a0378c5b212bef2da7b6892ca5fd92b.1796146461.git.mathieu.desnoyers@efficios.com>
+ <aff9227eb6cd2d2f2ff0a4833905e36452808bfb.1796146461.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 19:02:37 +0000
+Date: Tue, 01 Dec 2026 19:11:55 +0000
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -63,74 +63,90 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] sched/deadline: stale dl_bw_def for departed tasks in
-  dl_clear_root_domains()
+- [Medium] sched/deadline: missing dl_bw_gen check in
+  __dl_task_bw_move_cpu()
 --
 
-commit 951a7fe2fe695c77ff8cf06e107558af78b19d1b
+commit 7839622ca2175dc96fddcd96c7f89dcd473e1cdd
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-sched/deadline: Keep a task in the root domain that counts its bandwidth
+sched/deadline: Make a rebuild count a task in the root domain it runs in
 
-This commit introduces dl_task_bw_span() and dl_bw_def tracking to keep
-SCHED_DEADLINE tasks and their bandwidth in the root domain that admitted
-them across CPU selection, hotplug, and sched domain rebuilds.
+This commit introduces dl_task_rebuild_cpu() to select the root domain
+where a deadline task's bandwidth is counted during a rebuild, leaves out
+live tasks that have no active CPU, and switches
+dl_get_task_effective_cpus() to HK_TYPE_DOMAIN_BOOT.
 
 > diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index 67dfd3e11832b..0a925f91ebec7 100644
+> index f618fee64f5bc..4b3c73c2a0d34 100644
 > --- a/kernel/sched/deadline.c
 > +++ b/kernel/sched/deadline.c
 
 [ ... ]
 
-> @@ -4272,7 +4465,7 @@ void dl_add_task_root_domain(struct task_struct *p)
->  	raw_spin_lock(&dl_b->lock);
->  	__dl_add(dl_b, p->dl.dl_bw, cpumask_weight(rq->rd->span));
->  	raw_spin_unlock(&dl_b->lock);
-> -	p->dl.dl_bw_cpu =3D cpu;
-> +	dl_record_bw_cpu(&p->dl, cpu);
->  	p->dl.dl_bw_gen =3D dl_bw_gen;
->  unlock:
->  	raw_spin_unlock(&dl_departed_lock);
-> @@ -4428,7 +4621,11 @@ void dl_clear_root_domains(void)
->  	 * has not reached still waits for it: see dl_bw_move_blocked().
->  	 */
->  	WARN_ON_ONCE(!(dl_bw_rebuild_seq & 1));
-> -	WRITE_ONCE(dl_bw_rebuild_seq, dl_bw_rebuild_seq + 1);
-> +	/*
-> +	 * After the writes of rq->rd and of dl_bw_gen: pairs with the
-> +	 * acquire in dl_task_bw_rd().
-> +	 */
-> +	smp_store_release(&dl_bw_rebuild_seq, dl_bw_rebuild_seq + 1);
->  	WRITE_ONCE(dl_bw_walking, true);
->  	for_each_possible_cpu(cpu) {
->  		if (!dl_bw_visited(cpu, cookie))
+> @@ -3992,12 +4059,20 @@ void dl_add_task_root_domain(struct task_struct *=
+p)
+>  		return;
+>  	}
+> =20
+> -	msk =3D this_cpu_cpumask_var_ptr(local_cpu_mask_dl);
+> -	dl_get_task_effective_cpus(p, msk);
+> -	cpu =3D cpumask_first_and(cpu_active_mask, msk);
+> -	BUG_ON(cpu >=3D nr_cpu_ids);
+> -
+> +	cpu =3D dl_task_rebuild_cpu(p);
+>  	raw_spin_lock(&dl_departed_lock);
+> +	if (cpu >=3D nr_cpu_ids && list_empty(&p->dl.dl_departed_node)) {
+> +		/*
+> +		 * No active CPU can count the bandwidth of this task. Leave it
+> +		 * out of this rebuild. dl_bw_gen then keeps its release from
+> +		 * removing anything. A later rebuild, or
+> +		 * dl_task_offline_migration(), counts it again. Do not leave
+> +		 * out a departed task: the code below counts it on the CPU
+> +		 * recorded, if that CPU is active.
+> +		 */
+> +		goto unlock;
+> +	}
 
 [Severity: Medium]
-Should the dl_departed_list loop in dl_clear_root_domains() also call
-dl_record_bw_cpu(dl_se, cpu) when it re-counts a departed task's bandwidth?
+When a rebuild leaves a sleeping task out because its allowed isolated CPUs
+went offline, p->dl.dl_bw_gen stays behind dl_bw_gen while
+p->dl.dl_bw_cpu still points to an offline CPU whose runqueue is attached
+to def_root_domain.
 
-kernel/sched/deadline.c:dl_clear_root_domains() {
-    ...
-	list_for_each_entry(dl_se, &dl_departed_list, dl_departed_node) {
-		cpu =3D dl_se->dl_bw_cpu;
-    ...
-		dl_b =3D dl_bw_of(cpu);
-		raw_spin_lock(&dl_b->lock);
-		__dl_add(dl_b, dl_se->dl_bw, dl_bw_cpus(cpu));
-		raw_spin_unlock(&dl_b->lock);
-		dl_se->dl_bw_gen =3D dl_bw_gen;
-	}
+If the sleeping task is then moved via cpuset_attach to a cpuset with
+active CPUs in def_root_domain (such as an active isolcpus=3D"domain" CPU or
+an isolated cpuset partition), can __dl_task_bw_move_cpu() and
+set_cpus_allowed_dl() skip accounting its bandwidth in def_root_domain?
+
+Neither function checks that p->dl.dl_bw_gen =3D=3D dl_bw_gen before treati=
+ng
+p->dl.dl_bw_cpu's root domain as already counting the task:
+
+kernel/sched/deadline.c:__dl_task_bw_move_cpu() {
+	...
+	cpu =3D dl_task_root_domain_cpu(p);
+	if (cpumask_intersects_and(cpu_rq(cpu)->rd->span, new_mask,
+				   cpu_active_mask))
+		return -1;
+	...
 }
 
-If the rebuild moved cpu into or out of def_root_domain (for example, when
-a cpuset partition changes between root and isolated), dl_se->dl_bw_def is
-left stale, and dl_add_task_root_domain() skips the task because
-dl_se->dl_bw_gen is already equal to dl_bw_gen.  If priority inheritance
-then boosts the task back into dl_sched_class before its 0-lag time and
-another rebuild runs, dl_task_rebuild_cpu() will read the stale dl_bw_def
-and move the bandwidth to the wrong side without admission control.
+kernel/sched/deadline.c:set_cpus_allowed_dl() {
+	...
+		if (p->dl.dl_bw && !dl_entity_is_special(&p->dl) &&
+		    cpu_active(ctx->dl_bw_cpu) &&
+		    cpumask_test_cpu(ctx->dl_bw_cpu, ctx->new_mask) &&
+		    cpu_rq(src_cpu)->rd !=3D cpu_rq(ctx->dl_bw_cpu)->rd) {
+	...
+}
+
+Because def_root_domain.span contains both the stale offline dl_bw_cpu and
+the active destination CPUs in def_root_domain, __dl_task_bw_move_cpu()
+returns -1 (and set_cpus_allowed_dl() sees matching root domains), so
+cpuset_can_attach() skips admission control and the task's bandwidth
+remains uncounted in def_root_domain.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796146461.gi=
-t.mathieu.desnoyers@efficios.com?part=3D20
+t.mathieu.desnoyers@efficios.com?part=3D18
