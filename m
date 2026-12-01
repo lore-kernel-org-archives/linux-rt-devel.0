@@ -1,101 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157798;
-	b=s9iQgkfOkEH/2m0wvrCBMjPVgbUVFYkDwSuIKdt0J6CLV85rZogOWkiFlmd8ux9nftyR
-	 YrgwaDmxzpczx5Fau+La1UKN6nqXWh/4z3bDtzwxu3pigclATvb2cbv7Tp5QU3IL8w7df
-	 IFr0e9FDne/jF/oF2k8orRgRsVl4ns2vRXFjDe/I6ltqtwKgJTHpqYYaUgWoA0IGY0054
-	 47CgQ4bSVuIEGsuApE2rUvln3zzoCI6Isc+1GBHKM5vXeYRBQg9bC/4uANKxH+ScMebCp
-	 dls8L24zB+4G+lIlZ1QAmywLWJMNZXmjGOxHmw+MY1wvaXsZ3N5gk6XIhEQcyNA8wfQ==
+	t=1796159420;
+	b=inTbHrnHkTV7GzNXO4Ao1c3ZwC28ZikJtmA/fkOwrHkPF7ag/Go1vbpfl084nOY/hiBo
+	 vY6hUF+C9Z0jbiwmrXwPv/tBgAaNleOcEMj6r2Xc2xJzNsAZM30cmUQhdso1Rn6Si0RUs
+	 +igpcRJnTCTmg2qBYLZ5ZkhxMm4JckhXTMvWa4h8Izs6fc8GONeBO4p9CWKfG/bfx8h/s
+	 +nc8My8m5Syv73qA1+8Dn8OJYyMPLvBmcyPQhYGF1s//j6HmX3G1lpAdMVf7uFJRuzhqK
+	 1TWOoEsu8nVlneEJuD1S4R53P6nKydvRtuyLzLlAswilZKA8h+MYfjP2u3PWIR7abVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796159420;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=4XY5Uv5HXXkIq50BhOeg2vevdufEVFbIBTiVc+r6FlI=;
-	b=H8JmfwdLAEiyJ15MP3iFe+JNu9dXAUTpDHxqA8mXf9Hv9ShrgqyjamSb/TGRLI5tbpCK
-	 8DuaeG8llaLq2tZ7ZCvJQ4RpdxcYOMvEmIQPwA1XcwMX8VRSdCO8YyclZ0bc8z+M8eitN
-	 aKWf/8KVOE0TzbPlMNTozaF9u1bN2DgF2CwzmUkqpQrW3JvClE72obXVZxrfyA5ZUfwii
-	 E+9Q3JQragD/QpH/a3bYJwZgHBbQYWUOnRHxa6o5Pkb5nicjhHClooyeBgnFtesYXTJUM
-	 0cwuEJjI4I5TBDUvXPPVAIya2sA58roNHEdgPGjNAmhXyQFcs7S2AFXXNASlO4AGHQw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=xCK3fLL1MAsv5tb2PF/vKwAiT+T1LmC8PNox4CvD9Ek=;
+	b=wPVbeHMmkjrnWd0TLIe8OgEF4kYz5qc+9avmGR5jKH7TdIibIc2eDzj+/6CWldTJThh1
+	 ZrpP+d9r8Dl1ClLAo4s4rZW0XNz9Tkndfs0DR4A3aGLqaBcuJFnYD2XWNB8HVRSPHVzQV
+	 JjZOWz4NPpcvI6Cth9lXBNQbMNla/OO/z+vIBuDgN8FFgTZ7uKhnq3MvqFNtgxwKuOj4/
+	 dP2GCCEXnh2vPgt+xkguMU7TZnrazZIUGpW2RXGPm81enJYb2gG9TIR7aeMPDU/pdey0T
+	 +136/fq54XY37Xya81ripMxt6ZbTOf/OWmxnv4kQKN2k+6CcmyFQ0oJUGunKxLdV8Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JXITrrCq;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m2PTlFue;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A070E606A320
-	for <linux-rt-devel@lists.linux.dev>; Tue,  1 Dec 2026 20:43:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A070E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B985606A32E
+	for <linux-rt-devel@lists.linux.dev>; Tue,  1 Dec 2026 21:10:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B985606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JXITrrCq
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb995ade6cso9767615e9.2
-        for <linux-rt-devel@lists.linux.dev>; Tue, 01 Dec 2026 12:43:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m2PTlFue
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3869865a304so14481097eec.0
+        for <linux-rt-devel@lists.linux.dev>; Tue, 01 Dec 2026 13:10:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796157796; x=1796762596; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4XY5Uv5HXXkIq50BhOeg2vevdufEVFbIBTiVc+r6FlI=;
-        b=JXITrrCq9Tebk+ciL80WNvco/OFTvcI/pBx4SQEyzdW/VnubOiMdIwF7PbDh2p0xSv
-         8dZkbbl4yPXOqj9/trJ67edw4x9PAeg2Ihp0c0sPmFej3BXqCakVhxnF4p48toHPqxcI
-         r+1tppCAV75VYKa7SlCa2FYMNuaOUUZOJuukxjFmF5uk5mDcQwi0faDsrNGe6qa+y44t
-         VQcRByWCgORdtPJGOkxbihOUgP+7iXIgkJaKTSS74fmV4M5wzCCTbzaudNCjiVBh+SxO
-         oET6OrnCjFaXAkrIxzeKHLVEyEwTuPX3q8J65UCnSZ2JYMcOdKfOE+MLWJ7wds6xqdVz
-         MbUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796157796; x=1796762596;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796159419; x=1796764219; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4XY5Uv5HXXkIq50BhOeg2vevdufEVFbIBTiVc+r6FlI=;
-        b=LwV4B6es3rPpVYEln+f9XZM46z66OxwudZiD9fmC1jRY6WnTmLpzpV5gfx+N5g1DID
-         h1kPAitllEKOQsssYdBqulxFoZ4GL6ovwBbUAhFhyvTnKVlhOsTe1K5oXnGcLwjgCNx/
-         IPxT3ACeW2J6lE2EIxMvnRyluBwb+hzyMTypuJZeEcVs6SSP+LRZrZRRYD/d73gsFfYx
-         +QBc4wF8ysI6mTnNMlVMgkxCQA6ezFC4pL0AdOTspaozxMZQvTeI33ZeITrs8FRitGTI
-         hSXQwxDrsh2bEssXiyQ+TmQkaE2DA6FwcZN2Za5XQZzfgnNfnaW5geIeFpeDJE4NXCIu
-         MqIg==
-X-Forwarded-Encrypted: i=1; AL+hErF8pkMKPN7fNHXFMpdV44gDtNvuwWCda282nVGKHLm0zaoMPlTjZ77BSejNMX9v2gnC1+UUbcg7TGiVqDeh5Q==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/Gn6bsbi0mc7ir9BaYi7+BInbjEXo5fL96StVMkRXWHmwh2MlH
-	oCqRQBkN/NxtwbiPK0AnGOi3Ha+UaRH/7mtgbdBxV7DoCdxA1h+IGXF5718UTA==
-X-Gm-Gg: AZFdTZf1THwCDd70LUsFDuyuPNRwllEKa5dH4UwBbRNkcNNCmoMgpcNIBYkZtn8lJDW
-	Zi/qnOeCvNTT40ZrYPxikPgzL02+FvqFE4tPW/AlTLtYett9skRPe4+s4TSDj8x2ggMvwYbE2Yj
-	SzDp/SlpF3xVQLmzzkbcNdS9mIyHT6FNWF3KjnZ0k6ALMBFpURPlZ/b8LekMtpkJqvTz27+fOJs
-	HskMzebgRc0spd/v59fYf2Xev6JKk9f14oR7uyD1FDchsks/hZiY9J7/DajPHeyysSo6USxy2pn
-	gniDoNmCQlTGg4bzSx3Wn4UMJMnIhbIlO5dbERSWKpdiymrSc7PHcymOj5X77Ashq0vqYaqG/bZ
-	tyDKDegucfCkQphwHaNRkZzbIQdj9KTU6IqEObNQDEgGxSVWwXbFCKw1TIGG8fM6Y8foovEAy59
-	Le9/SIzr9nTbcsXVzq5D2sCSFrjRB40ua7DdkX1LLtJdKMx2PcwItjGz5fMHi+6x/gbP9PgxTm2
-	sQZ/w4hynjvVk9YftHJdTVIzXFl1FSQxeWSDZo5iNAOzGbO1+W9toLnX4lbobI6R0g5qh0UxUiy
-	TGSLAOyxSAunSKuJ3N+FYQzDWRGqnEh3cdW2CV4X95n5cwK0JiCK2Xg=
-X-Received: by 2002:a7b:c011:0:b0:4bb:b631:92e3 with SMTP id 5b1f17b1804b1-4bbb6319ba0mr209450885e9.2.1796157795784;
-        Tue, 01 Dec 2026 12:43:15 -0800 (PST)
-Received: from scheduler.schedules ([85.100.65.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ad644140b5sm69275393f8f.17.2026.12.01.12.43.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 12:43:14 -0800 (PST)
-Date: Tue, 1 Dec 2026 23:43:10 +0300
-From: Kayra Cizmeci <kayracizmeci@gmail.com>
-To: Peng Huang <penghuang@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Waiman Long <longman@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [RFC PATCH v2 0/6] rwsem: priority boost for holders blocking
- high-priority waiters
-Message-ID: <aw8ixo21YMqkLQe9@scheduler.schedules>
-References: <20261201062738.1047159-1-penghuang@google.com>
+        bh=xCK3fLL1MAsv5tb2PF/vKwAiT+T1LmC8PNox4CvD9Ek=;
+        b=m2PTlFue8RK7AoiWvA0M6voWnWT/z8+O2GcZ3iYCqi/TG4l4UeuBRx4H2tNFYBrh+L
+         /hNQNE0t3hLbUD1qH044045I3uRPTBWWx9QGQal2nHgdlYJ6FJAsNXrLSP2jThFLwrWV
+         J4kvguttVhEGpqrBhzd116W4zzLBooAdIi+M51Xr3joz7Z9TI1MgfgA7DPWGLExu7MuC
+         HNwuP7BwQwB0UQ4SSJmX8px7mUyCYdK7KOFAeBitNY0uNr/9C4XedEcoFZZ3SY6VP/bF
+         nk676hyqiV+KIYyQaHrnmGeffaXjSjoMjBtOxw4CnbNn1frr84R+KC5Dh6Y2JYGQUKSm
+         gJFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796159419; x=1796764219;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xCK3fLL1MAsv5tb2PF/vKwAiT+T1LmC8PNox4CvD9Ek=;
+        b=JVVoGaSqi5YsuopuO7Dgh65LFCVJggzkG3nRbsIDjUT56tjn43NhgF2Hqqcq9XmZWV
+         DTZO9Dc6oR1C2nI6M2+sU9NC7RD4DgpV02dsigkIpf9FAUU7N8uv21DDsSrBz3X8xcKm
+         AhPEf1LOYCFiGcShs8t9Dz4fB9NDGbHBRrR2A2z4ZdExpe9/lZSJMwa2fNYbC1/diSXe
+         kIT6IMBjDwkrSc4dSO84d11DCaWgx7+KGhauJ52wrrxWfI7p8X1kEZVMlvhOqBUqRlDn
+         cgASRuAine6WDy6LCKuN5Eede0M9NFDaErD91zZMOuqcxDLecmith0EjiGtKI2oKra3H
+         0wJQ==
+X-Forwarded-Encrypted: i=1; AL+hErEsGw46IGhJSpAV7gTHQgUpEvnk5U49b0jTLwvC3+HnYqRnGq9YwgTKcGxwCeoNXUnImF9Z+x5PdsDJie1+nQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+YpBGE5WVtGr8QvxBF/QBanmELQOX+WnkZnaq3f9yzLKBArom9
+	70TqPKyQhj8hnbwCWfjIzboGJVA212QLFBtFxKa2Ql0tey02vZytTHUGROqZp6przF+XYE89G3X
+	tUiyKMWZdX8SyUH1t5w==
+X-Received: from dycc21.prod.google.com ([2002:a05:693c:60d5:b0:36d:8068:9180])
+ (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:693c:4151:10b0:387:27c3:7fae with SMTP id 5a478bee46e88-38727c38792mr2385509eec.30.1796159418774;
+ Tue, 01 Dec 2026 13:10:18 -0800 (PST)
+Date: Tue,  1 Dec 2026 13:10:18 -0800
+In-Reply-To: <aw8ixo21YMqkLQe9@scheduler.schedules>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -104,104 +78,44 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261201062738.1047159-1-penghuang@google.com>
+Mime-Version: 1.0
+References: <20261201062738.1047159-1-penghuang@google.com> <aw8ixo21YMqkLQe9@scheduler.schedules>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261201211018.41673-1-penghuang@google.com>
+Subject: Re: [RFC PATCH v2 0/6] rwsem: priority boost for holders blocking
+ high-priority waiters
+From: Peng Huang <penghuang@google.com>
+To: Kayra Cizmeci <kayracizmeci@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Waiman Long <longman@redhat.com>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, linux-rt-devel@lists.linux.dev, 
+	Peng Huang <penghuang@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Peng,
+On Tue, Dec 01, 2026 at 11:43:10PM +0300, Kayra Cizmeci wrote:
+> Even Proxy Exec. wouldn't help that much. You can't make a sleeping
+> task run earlier while it is sleeping.
 
-On Mon, Nov 30, 2026 at 10:27:27PM -0800, Peng Huang wrote:
-> Hi,
-> 
-> High-priority threads (e.g. UI/render) can stall for tens to hundreds
-> of milliseconds on shared rw_semaphores like mmap_lock or i_rwsem when
-> preempted low-priority or SCHED_IDLE readers block a writer.  Outside
-> PREEMPT_RT, rwsems have no PI, Proxy Execution covers only mutexes,
-> and read-owners are anonymous.  This hits both servers (/proc/pid/
-> cmdline, background MADV_COLD) and phones (nice -10 UI vs. background
-> MADV_PAGEOUT on small cores, where we found it).
-> 
-> This RFC raises the fair load weight of contended rwsem holders:
-> - Patches 1-2: per-task tracking of up to 4 held rwsems (no atomics);
->   btrfs untracks i_rwsem before cross-task io_uring completion.
-> - Patch 3: pack top waiter priority into sem->count bits 3..8 (no
->   struct rw_semaphore growth).
-> - Patches 4-5: apply boost in set_load_weight() (p->prio and PI
->   untouched); re-check queued holders on enqueue, preemption, and
->   tick; drop on unlock.
-> - Patch 6: KUnit suite (16 cases, 20 tests).
-> 
-> Opt-in via CONFIG_RWSEM_SCHED_BOOST; disable at boot with
-> rwsem_sched_boost=0.
-> 
-> Questions for this RFC
-> ----------------------
-> - Is per-task tracking + weight boost acceptable for readers, or
->   should this wait for Proxy Execution to cover rwsems?
-> - Track readers and writers, or readers only (leaving writers to PE)?
-> - Raw pointer slots (+56 B/task, explicit untrack) or a hash table?
-> - Reweight via set_load_weight() (stays in cgroup share, moves PELT)
->   or a floor on flattened EEVDF weight (crosses cgroups, skips PELT)?
-> 
-> Known limits
-> ------------
-> - Weight is not PI; only runnable holders benefit (not I/O-blocked).
->   Queued holders wait up to one tick; at most 4 rwsems/task tracked.
-> - Waiter priority is sampled on queue (so rwsem-to-rwsem propagates
->   when a boosted holder queues, but not across mutexes or futexes);
->   concurrent readers share the boost.
-> - Under FAIR_GROUP_SCHED, boost stays within the holder's cgroup
->   share; a boosted SCHED_IDLE holder still yields to non-idle wakeups.
-> - Under Proxy Execution, a fair task running for a non-fair donor is
->   linked only on its next enqueue or preemption.
->
-> Results (mean high-priority waiter latency)
-> -------------------------------------------
-> - KUnit (UML, nice +19 reader + 4 nice 0 hogs, nice -10 writer):
->   1813 -> 50 ms (-97.2%, median of 3; control 1.77-1.81 s).
-> - QEMU x86_64 -smp 4 (TCG), mmap_lock, same setup (10 runs):
->   445.8 -> 8.7 ms within one image (-98.1%, max 14.9 ms, 0/200 > 16 ms;
->   BASE 394.4 ms, TCG shifts up to 20% across images).
-> - ARM64 phone (older 6.18 backport), mmap_lock, nice -10 vs. 7 hogs:
->   46.95 -> 8.89 ms (-81.1%) unpinned, 229.5 -> 19.4 ms (-91.5%) mid.
-> 
-> Costs and non-results
-> ---------------------
-> - UML uncontended fastpath (boost=0 -> 1, median of 3): read 16.9 ->
->   20.2, write 17.1 -> 19.8, nested read 16.9 -> 21.8 ns/op; boosted
->   holder cycling an unrelated rwsem: 28.5 ns/op.
-> - Tick scan: walks up to 16 queued holders per tick under rq->lock
->   (round-robin, up to 4 sem->count reads each); not measured alone.
-> - Waiter prio rescan: O(1) when waiters share priority; losing a sole
->   top waiter rescans remaining waiters under wait_lock (O(waiters)).
-> - QEMU (boost=0 -> 1, 10 runs): madvise +2.4%, mprotect +1.4% (+0.4%
->   median); equal-priority contention -4.3% mean, -5.6% median
->   (196-240 ms on vs. 195-268 ms off).
-> - ARM64 (same backport): madvise -2.2%, mprotect +0.2%; boot-time
->   hackbench +6.6% and pipe +0.2% (settled -8.7% and -0.7%);
->   equal-priority contention -10.6% mid-pinned, -2.8% mean / +12.1%
->   median unpinned.
+Right, that's why it's under non-results.  This only helps when the
+holder is runnable and preempted, not blocked on I/O.
 
-...
+> But aside from that if we really want this, I think it would be better
+> to try to make this compatible with Proxy Exec. rather than
+> trying to implement a new mechanism, no :-)?
 
-> - Browser warm launch from zRAM (same backport, 22 vs. 23 runs):
->   +2.4% (p=0.45); holders spent 91-96% of inversion in D state (I/O).
-> - Reader count loses 1 bit (22 bits on 32-bit, > PID_MAX_LIMIT).
->   Memory: +56 B/task_struct, +16 B/rq.
+For writers I agree, once PE supports multi-rq and rwsems.  That's why
+I asked if we should leave writers to PE and only track readers.
 
-Well if that is the case I can't see increasing the weight would help
-atleast on this browser thing.
+For readers it's harder: there is no single owner pointer (sem->count
+only keeps a count) and multiple readers can run concurrently, so PE
+has no single owner to donate to.  And the series already works with
+CONFIG_SCHED_PROXY_EXEC=y.
 
-Even Proxy Exec. wouldn't help that much. You can't make a sleeping
-task run earlier while it is sleeping.
-
-
-But aside from that if we really want this, I think it would be better
-to try to make this compatible with Proxy Exec. rather than
-trying to implement a new mechanism, no :-)?
-
-
-Thanks!
-
-Kayra
+Thanks,
+Peng
