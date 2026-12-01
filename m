@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796078519;
-	b=A91M4RPiDB+uugoCS6CwkB8rb3uzMeQXgqgyy74am1wzQKKgwUxxXJ5Pl9t/nlt0f3qD
-	 1me2/nyfBKnIViPJFqqRrb3d8WT3s7AY2fa4A2iYHry0mtDY0fXPYZqPYImCP/ZNkE3He
-	 BUj2cZhCLKCVEUE16wt8Ctt5gawNBN38J4e7chPsfTl5gWAMhuPYv+r/ZdLaxCsVH8hs9
-	 xTHnL8EA7Dr6PXzwpHd9oQMTs7GT2oAV5sR0kzxVAFBPEhllmqmyX4P2/Iex7ofj0QI5O
-	 w55QUzDLGRhIGwpDhC98k29mJtbPBAuXufzOAJI1PAAb/ItZNGYqw2xoPRpZ3wyEOkg==
+	t=1796096511;
+	b=1sGOx590uQmivQacnpzU5stDu0j5Je7EEANVXplXwOHAHlw1zeRGCzARLDU4sBEW5h2S
+	 jrpuqAwLT4gCivXcL+tYoCm7AftQAKDoGjt3lu0Nkbv7WhHhdWTQQN2dWiF1k4iwj7IgN
+	 cFv7jLwrpsplDunKsBiv/DnaIsmTgKQSRqZhhbWr0H+ZuREVFNiPb86gwBAefCDweUcjR
+	 QfoIYTubIJottCEGIj78gPeFidlQDF+fbf+INBERhIC6a+ZTR7O3lwhrj6plOYNgPQWKv
+	 AuVS4xj0LdUAD8o/0OsmUK8dW+GTqbxcEvGTCOHqTfuAgBpE7R3TRzdA9j9PBC8f74A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078519;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=2Ti4oC34FwT9UyrsVvfSJW0F8NguvOmdJxqFC8bZEq0=;
-	b=SfR5F0x2+RTsY2jkHrcgEfpcRTNKBURNwfkjQawbDqGmee43P6QZ3odQkfJjC4Q04ClX
-	 3/CCSIB9bOodD8xuxM+72jUtoR97uwoku4yp3pTsqb0fW9CXjLMwDDhESFqXJmtoQOLJJ
-	 VU/E+GqQVZHGGRj7QWz/7QbINM48S2K1CVqXZeF7YMnDdsEhx1df49c7fLAbqz/Nl5UiQ
-	 66WsxpeblS0mJ+KPtBd6rlVUE9CyP9p7BrjwMBW06DYea3Hu6rz9OYOuqk9MoTYQX+Qm/
-	 RdPTrkzwcDbYggDOnsYeseoWWaMcutkThYmgKOZUfckzffP/C99HOViOwaxiCxOvfDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796096511;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=jWU85q4P+eWhblogYZT3fQM0ObA/Vin+toKsy9aJOLM=;
+	b=q9ox4qP09/zUK9t6xmzn8D8cW9+vlC2JLEOgtaLNKtYxP6koOVLNTtFm6qZW/meNfJX2
+	 ltnWwAc3ZrgV/563TufBPrtmIHzItkJxpGdOEFHzwIwvzxjcM7qnMbej41CiEbuqvwXjv
+	 +nQKGIwiLW0BwJJr95rzgIQ32MQPEjPRmLwUAD2GO4Sl1md2QSOOXY3g5se/S73/ZI/5s
+	 AtqMUCQjEPdgHqhfi3IBLHbpOWQOGO5gKzC8fxlk4Z5/QGdH1UZLLKFl9tjxZbFmWb25Y
+	 B8goZbuNhf+EhjuKvFEc42FZNDtfkdPXBK9GTjvY+48+wZP1LYmuux6ZENypZJZjMEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b="iyuWHH8/";
-	arc=none smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cvf/ljam";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CAD606A327
-	for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 22:41:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3CAD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D77F606A331;
+	Tue,  1 Dec 2026 03:41:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=iyuWHH8/
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-949657a20d7so989588985a.1
-        for <linux-rt-devel@lists.linux.dev>; Mon, 30 Nov 2026 14:41:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796078518; x=1796683318; darn=lists.linux.dev;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2Ti4oC34FwT9UyrsVvfSJW0F8NguvOmdJxqFC8bZEq0=;
-        b=iyuWHH8/Nus4CWFd3srvZ2bYm0SyNz2cLRWy71zKtiOeSsrkBvqJqceHKVzcxH7HGd
-         pfqO6N91agAE0RMmzqo/0TYzk9NOHwgMmnjbE8dq0El9iTEe1jo7HsnvxZ6ar3QJbJsh
-         DdRmit5ZdxffFlghi3iUrvDBxtWB2RmRvXMGw0GzdLsLqDV+ZvPXyVgFeEeITge+eSDA
-         gaHVS1vuTqz984F2wpHq7nZDihlHUWlZIpSga9NxWwec6GyvISfsY3r8RpmbODh+9wPF
-         JzI9RkF9zPUKla79Z30Af4dAhK766tvkCLJLKf9nDquIFiSYhHcIdiAJ6aPysoUR3YdN
-         7cHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796078518; x=1796683318;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2Ti4oC34FwT9UyrsVvfSJW0F8NguvOmdJxqFC8bZEq0=;
-        b=zYXUpnUf1XiyOoSz3No6PQgzRqts+GxfwYqZqIY9eo349Wu5E6pJZAjFhUORanQGh/
-         3Nny/onDO+Epe/WNK7CMapUemHdXTQRSmOP4fKKRBs4tEUGgdg43LIpX8fQbH3gIkitB
-         wPfDMHWoCVBMNVLKJLcd/njItvX1/rU4Xdb3FZSbv4xzDx1pOxGZfFVTDKb5zhnI3swJ
-         PKsdlE+pSW8Lqp/hR45x0xdAUPXj6y2sh5Fxvg6TAhj1fCnKqE1hvUA7IQew4ecmZUGj
-         OthA8CAoWq1kuBnNuvMqBakNvfMP0y4MhnHf4YXAA15o2OAK2io7sY+I1/8YB4SDmWqN
-         8fbg==
-X-Forwarded-Encrypted: i=1; AL+hErHqaNl37joxZvETLwUI0D4hoWu9LdOBNRC9cFj1MKn+nU6j0J7+V3Z23tdV2yxGQoRHGnudBFKnI66eLkPzMg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9+1w/LveAaCKSR291uVqBuDDhXH4N97a5oeosQE6oLOxKNHyn5
-	4STQ0fMvpzBXL/u4I7/+tLO6yEHRR8qjFlDZTRwZb4KReiVAGuZKA8aOPGCYN7o2+Qc=
-X-Gm-Gg: AZFdTZdifHkHVJFav17YPi6jHM0xXg5GGP2U3a3fXVJ0mJMcCLgFBDFj/JXDeF+nb8H
-	LrgSPWZdgm9IXKprfy8FloUSL2CwIiQhHNpppi7fZBMU4yyd8emXGjW2JIADLaXT+vpDR9GmDcg
-	Yyvp17aGnijx70QrAKD3z/2Wb5D4VneTCq6gGtLq0yIVuQHGcjw0P6epGutS/VHA5iSNus7oHZZ
-	yQDcikOwKe135Dkxape8K62TqlEaKU1GYv/DGKHofYfogPeRQWyH0chV2cL90RNT8juOGbisvfM
-	lkutE22IOoC7CxTLK1FmtoKJa2WI3iHfi+z7GAvsaH+z4hj33vMysPc299xmmxQmUfks+VEitI5
-	ZE4TRTp7IqVWndYt4aphKsMyj+xMGse6+eQcD81bTKIy7BPVliV3r1n3OL7//bdnM0I+sXKz3XU
-	IFNe9JWjWf7rTljKdZhZMP4BXnrgtY5iapjlBp5vgyzyvdJnc24pP0hSGn0In7WLxg+pe2H8oQw
-	n6NYO0eer7t5g5o1NiJQ9WskaE0RNewasLmq1ou62VEvZqj1dkois0KRlG7Pnb6H/XCaoLyyoan
-	Xh4k0AKtozD+nEv3iCXxwbbdZuAHt5C+IsboySYFvhoFzVSoRYw4uViD4VXleB6KAMh5wGoWbel
-	GZ5lCNWfMBAOx92mXYiGULa51LTO+
-X-Received: by 2002:a05:620a:27ce:b0:949:9388:41db with SMTP id af79cd13be357-949ba9f1bcbmr6728232885a.58.1796078517821;
-        Mon, 30 Nov 2026 14:41:57 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949ca6a0693sm2422051385a.20.2026.11.30.14.41.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:41:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cvf/ljam
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6ADB1F00919;
+	Tue,  1 Dec 2026 03:41:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796096511;
+	bh=jWU85q4P+eWhblogYZT3fQM0ObA/Vin+toKsy9aJOLM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cvf/ljamnK+QSmhFtXrUUUgKgVXO6D1fpF6Yh8DpNqMIMDUZbrisaPsfoc+SatTcW
+	 DhmGdK77P9kXYy2xQS1SY9Y/vPEzpcQgNBicFpENvwPbalNKFWVJ/SrJY8KcremZ9v
+	 jJhi4ugNIGSduMXKMEtdCDLjIUWT+x04uLw8wnStfeacIRKm89gfX4R+iFpd30juC9
+	 +wODcXrlnIyulpHk379sokBcdyVCREvfr+aZa4yFthPYDT03F70gLucI/drz/ENWiW
+	 DoVPoNvzQ3jAmiJrYfRW+FUzaWN7FcCUyg7jzFDztfPzfmK2j+uMtaTo7uLoUAtGwk
+	 ps6D37DiqfTHQ==
+Message-ID: <sashiko-outbox-242460@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 05/10] genirq: Reapply unmanaged IRQ affinity on
+ isolation changes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kris Pan" <kris.pan@intel.com>
+Cc: linux-hyperv@vger.kernel.org, linux-pci@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261130033709.2704805-6-kris.pan@intel.com>
+References: <20261130033709.2704805-1-kris.pan@intel.com>
+ <20261130033709.2704805-6-kris.pan@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 03:41:50 +0000
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -88,112 +60,282 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 06/32] mm/shmem: seal the size of SysV and shared anon
- files
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
-Date: Mon, 30 Nov 2026 17:41:55 -0500
-Message-Id: <179607851565.412063.2683253406086915180.b4-reply@b4>
-X-Mailer: b4 0.17-dev
 
-On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> A process can resize the underlying shmem file of a SysV shm segment or of
-> a shared anonymous mapping through /proc/<pid>/map_files.
-> 
-> We account these files by their size when creating them and unaccount
-> them by their size when destroying them, so resizing them can underflow
-> vm_committed_as and the RLIMIT_MEMLOCK count of SHM_LOCK, and add pages
-> that are charged to neither.
-> 
-> Consequently, an underflowed vm_committed_as lets the whole system commit
-> memory beyond the limit of vm.overcommit_memory=2, and the RLIMIT_MEMLOCK
-> underflow triggers a WARN_ON_ONCE().
-> 
-> Since commit 77142517990f ("shmem: update memory reservation on truncate")
-> we adjust the commit charge on truncation, but not when writing or
-> fallocating beyond EOF, and we never adjust the RLIMIT_MEMLOCK count.
-> 
-> Let's fix it by sealing these files against growing and shrinking when
-> creating them instead, similar to what is being done for SysV segments on
-> hugetlbfs [1].
-> 
-> Truncating such files and writing or fallocating to them beyond EOF will
-> now fail with EPERM, and F_GET_SEALS will now report these two seals.
-> As udmabuf requires F_SEAL_SHRINK, it will now accept these files, which
-> shouldn't matter, as obtaining an fd for them requires
-> CAP_CHECKPOINT_RESTORE.
-> 
-> It's highly unlikely that any user would rely on this: e.g., CRIU only
-> maps and reads these files through /proc/<pid>/map_files, and only
-> resizes memfds. A search didn't reveal any other relevant cases.
-> 
-> This has low urgency, as it requires CAP_CHECKPOINT_RESTORE.
-> 
-> [1] https://lore.kernel.org/all/20261125-hugetlb_fixes_2-v1-17-db27fd2f71a8@kernel.org/
-> 
-> Fixes: 640708a2cff7 ("procfs: introduce the /proc/<pid>/map_files/ directory")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] genirq: trapped auto-placed IRQ not moved in
+  irq_reapply_affinity()
+- [Low] genirq: dead and inverted trapped checks in
+  irq_isolation_needs_reapply()
+--
 
-reproduced the wrong seal reporting and that previously successful
-operations now fail with EPERM
+commit 14a3c1ca3828631268f1df40b6be7e180646bfa2
+Author: Kris Pan <kris.pan@intel.com>
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+genirq: Reapply unmanaged IRQ affinity on isolation changes
 
--- 
-~Gregory
+This commit tracks changes to the runtime-isolated CPU set and walks active
+unmanaged interrupt descriptors to reapply their requested affinity masks w=
+hen
+affected by an isolation update.
 
+> diff --git a/kernel/irq/isolation.c b/kernel/irq/isolation.c
+> index af7244ce181a4..4ff45da90f909 100644
+> --- a/kernel/irq/isolation.c
+> +++ b/kernel/irq/isolation.c
+
+[ ... ]
+
+> @@ -221,3 +239,248 @@ bool irq_isolation_widen_mask_full(struct irq_desc =
+*desc,
+>  	return !cpumask_empty(out) && !cpumask_subset(out, mask);
+>  }
+> =20
+> +/*
+> + * Return true when @changed contains a CPU which left a runtime-isolated
+> + * partition and is part of @affinity.  Such a CPU was filtered out befo=
+re
+> + * and is a valid target again.
+> + *
+> + * Must be called under RCU read lock.
+> + */
+> +static bool irq_reapply_restores_target(const struct cpumask *changed,
+> +					const struct cpumask *affinity)
+> +{
+> +	unsigned int cpu;
+> +
+> +	for_each_cpu_and(cpu, changed, affinity) {
+> +		if (!housekeeping_runtime_isolated_cpu(cpu))
+> +			return true;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+> +/**
+> + * irq_isolation_needs_reapply - Does @changed affect this interrupt?
+> + * @desc:	Interrupt descriptor, desc->lock held
+> + * @changed:	Old/current difference of the runtime-isolated set
+> + *
+> + * A change may isolate a CPU the interrupt is running on, take a CPU out
+> + * of the requested mask, return a CPU to it, move the programmed mask, =
+or
+> + * leave an emergency fallback outside the request while isolation is
+> + * going away.  Only the interrupts where one of those applies have to be
+> + * re-applied; everything else keeps its programming untouched.  A CPU
+> + * which enters isolation while it sits in the request changes the policy
+> + * mask even when the chip already targets another member, so a register=
+ed
+> + * notifier has to run and the reverse map has to drop it.  An automatic
+> + * placement which sits outside its request is in the emergency fallback;
+> + * its mask follows the housekeeping set, so every change reaches it.
+> + *
+> + * Returns: true when the interrupt has to be re-applied.
+> + */
+> +bool irq_isolation_needs_reapply(struct irq_desc *desc,
+> +				 const struct cpumask *changed)
+> +{
+> +	struct irq_data *data =3D &desc->irq_data;
+> +	const struct cpumask *eff, *affinity;
+> +	bool restored, trapped =3D false;
+> +	bool unaffected, needs_restore, notify_changed;
+> +
+> +	lockdep_assert_held(&desc->lock);
+> +	WARN_ON_ONCE(!changed);
+> +
+> +	eff =3D irq_data_get_effective_affinity_mask(data);
+> +	affinity =3D desc->irq_common_data.affinity;
+> +
+> +	rcu_read_lock();
+> +
+> +	/*
+> +	 * An automatic placement may be stuck on an isolated CPU, or
+> +	 * parked outside its request after the isolation went away.
+> +	 *
+> +	 * While isolation is active, an automatic placement which sits
+> +	 * outside its request is in the emergency fallback: its programmed
+> +	 * mask is derived from the housekeeping set, not from the request,
+> +	 * so every isolation change can change it.  Converge it even when
+> +	 * the change does not touch the current CPU.
+> +	 */
+> +	if (irq_affinity_is_auto(desc)) {
+> +		if (irq_isolation_active())
+> +			trapped =3D cpumask_empty(eff) ||
+> +				  housekeeping_runtime_isolated_intersects(eff) ||
+> +				  (!cpumask_empty(eff) &&
+> +				   !cpumask_intersects(eff, affinity));
+> +		else
+> +			trapped =3D !cpumask_empty(eff) &&
+> +				  !cpumask_intersects(eff, affinity);
+> +	}
+> +
+> +	/*
+> +	 * A CPU which left a runtime-isolated partition is a valid target
+> +	 * again.  Hand the full requested mask to the irqchip again even
+> +	 * when the current effective mask still intersects it, so a chip
+> +	 * which can place the interrupt on another target includes the
+> +	 * returning CPU, and so that the notifier and the IRQ threads see
+> +	 * the restored request.  The request itself is never changed.
+> +	 */
+> +	restored =3D irq_reapply_restores_target(changed, affinity);
+> +
+> +	/*
+> +	 * A CPU which enters isolation changes the policy mask even if the
+> +	 * chip is not delivering on it: the request loses a target, so a
+> +	 * consumer which follows the programmed mask has to be told.
+> +	 * Only the notifier consumer needs the update, and only it gets
+> +	 * the chip reprogrammed; an interrupt without a notifier keeps its
+> +	 * current target and does not pay for a hardware write.  While a
+> +	 * move is queued, the pending mask carries the newest request and
+> +	 * is the mask the notifier reports.
+> +	 */
+> +	notify_changed =3D desc->affinity_notify &&
+> +			 (cpumask_intersects(changed, affinity) ||
+> +			  (irq_move_pending(data) &&
+> +			   cpumask_intersects(changed,
+> +					      irq_desc_get_pending_mask(desc))));
+> +
+> +	rcu_read_unlock();
+> +
+> +	/*
+> +	 * A CPU which just left a runtime-isolated partition must pull back
+> +	 * an interrupt that was displaced away from it, even while other
+> +	 * partitions remain active.
+> +	 */
+> +	if (cpumask_intersects(changed, affinity) &&
+> +	    !cpumask_intersects(eff, affinity))
+> +		trapped =3D true;
+> +
+> +	/*
+> +	 * An empty effective mask means the chip does not report its
+> +	 * programming; treat the programmed placement as unaffected here
+> +	 * and let @trapped, @restored and @notify_changed decide.  A
+> +	 * change which does not touch the effective CPU and does not
+> +	 * change the request leaves the chip alone.
+> +	 */
+> +	unaffected =3D cpumask_empty(eff) || !cpumask_intersects(changed, eff);
+
+[Severity: Low]
+Are the two trapped assignments in irq_isolation_needs_reapply() doing what
+their comments describe?
+
+In the irq_affinity_is_auto(desc) block, starting the OR chain with
+cpumask_empty(eff) makes the later !cpumask_empty(eff) check dead code and
+marks every automatic interrupt as trapped on chips that do not report
+effective affinity, which conflicts with the comment on unaffected below.
+
+In the second trapped check:
+
+	if (cpumask_intersects(changed, affinity) &&
+	    !cpumask_intersects(eff, affinity))
+		trapped =3D true;
+
+any CPU in changed & affinity that left isolation already sets restored =3D=
+ true
+via irq_reapply_restores_target(changed, affinity).  This check therefore o=
+nly
+changes the result when every CPU in changed & affinity entered isolation, =
+and
+because it also omits !cpumask_empty(eff), it triggers a reapply for explic=
+it
+interrupts without a notifier when eff is empty or was previously displaced
+outside affinity.
+
+> diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
+> index 25f42256aeabf..76c8cb679f4cc 100644
+> --- a/kernel/irq/manage.c
+> +++ b/kernel/irq/manage.c
+> @@ -354,6 +354,66 @@ static int irq_try_set_affinity(struct irq_data *dat=
+a,
+>  	return ret;
+>  }
+> =20
+> +#ifdef CONFIG_CPU_ISOLATION
+> +/*
+> + * Reapply the requested affinity after a global isolation change.
+> + * Does not set IRQD_AFFINITY_SET.
+> + */
+> +void irq_reapply_affinity(struct irq_desc *desc, const struct cpumask *c=
+hanged)
+> +{
+> +	struct irq_chip *chip =3D irq_desc_get_chip(desc);
+> +	struct irq_data *data =3D &desc->irq_data;
+> +
+> +	lockdep_assert_held(&desc->lock);
+> +
+> +	if (!chip || !chip->irq_set_affinity)
+> +		return;
+> +	if (!irq_isolation_can_filter(data))
+> +		return;
+> +	if (irqd_affinity_is_managed(data))
+> +		return;
+> +	if (!irqd_can_balance(data))
+> +		return;
+> +	if (!irqd_is_activated(data))
+> +		return;
+> +
+> +	/*
+> +	 * The caller holds desc->lock, so the query sees a stable request
+> +	 * and effective mask.  Skip interrupts which cannot be affected by
+> +	 * the changed set; the pre-check in the caller is only advisory
+> +	 * and avoids taking desc->lock for clearly inactive descriptors.
+> +	 */
+> +	if (changed && !irq_isolation_needs_reapply(desc, changed))
+> +		return;
+> +
+> +	if (desc->istate & IRQS_SUSPENDED)
+> +		return;
+> +
+> +	if (irq_can_move_pcntxt(data)) {
+> +#ifdef CONFIG_GENERIC_PENDING_IRQ
+> +		if (irqd_is_setaffinity_pending(data))
+> +			goto pending;
+> +#endif
+> +		irq_try_set_affinity(data, desc->irq_common_data.affinity,
+> +				     false);
+> +		return;
+> +	}
+
+[Severity: Medium]
+Can an automatic interrupt that was redirected to a fallback housekeeping C=
+PU
+remain trapped on that CPU when the fallback CPU is later isolated?
+
+If all online CPUs in desc->irq_common_data.affinity (say CPU 2) are isolat=
+ed,
+irq_isolation_select_mask() redirects the effective affinity to a fallback
+housekeeping CPU (say CPU 0) while keeping desc->irq_common_data.affinity as
+{CPU 2}.  If CPU 2 is then taken offline, migrate_one_irq() sees that the
+effective mask {CPU 0} is still online and leaves affinity untouched.  When
+CPU 2 leaves the isolated set and CPU 0 enters isolation,
+irq_isolation_needs_reapply() marks the interrupt trapped and
+irq_reapply_affinity() calls irq_try_set_affinity() with {CPU 2}, but
+irq_isolation_select_mask() returns early because {CPU 2} no longer interse=
+cts
+the runtime-isolated mask:
+
+kernel/irq/isolation.c:irq_isolation_select_mask() {
+    ...
+	housekeeping_runtime_isolated(out);
+	cpumask_andnot(out, src, out);
+	if (cpumask_equal(out, src)) {
+		rcu_read_unlock();
+		return false;
+	}
+
+	auto_placed =3D irq_affinity_is_auto(irq_data_to_desc(data));
+	if (!cpumask_intersects(out, cpu_online_mask) && auto_placed)
+		irq_isolation_fallback_mask(data, src, out);
+    ...
+}
+
+irq_do_set_affinity() then intersects {CPU 2} with cpu_online_mask and fails
+with -EINVAL (or skips the -ENOSPC widening path because prog_mask =3D=3D m=
+ask when
+affinity is online but out of vectors), leaving the interrupt programmed on=
+ the
+newly isolated CPU 0.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130033709.2704=
+805-1-kris.pan@intel.com?part=3D5
