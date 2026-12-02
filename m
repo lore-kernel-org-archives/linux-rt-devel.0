@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796248260;
-	b=M+jnmYuKvngL5B7huMPuSSJBLYNDsJqHOpSjCPkVJv3mA2UK5tCfN6npxKwLJ6+tFSmL
-	 kruZ/PmQcCnYbPfS9XnSwQ8Jz4RdD7OQtDhw/WrA/2Y6F0yr0K6kjFe+0v561FyEOQquD
-	 6LN3NcTXrX9SJgq7yU7Aj6mAkDjHpo/ybfoPeoLEJFSaCeTE4BmVQETmDlt96c80dLDE0
-	 3ei7OnMCgiAU6lkvPSZUvwZl0QCTB3RM+XfWOzHHgkzMPY5UjC7zj4qxoiCIjEnXt8fVE
-	 ONqYej2AzlAnZzel62d7U4vA+iJfEi+1Z9dnjgmCJQet3UxKmq8iiyiVYaIKhXXAGoQ==
+	t=1796248541;
+	b=3BKC7q1LuY3PRs67nUk6t+M1lLPYQ0RfEkXrH34IbLj7Zi2zXmO8Sa1OW9vhr9+HLaje
+	 5FE9cAvnSpnksbCbec5yUVHO+yR0r8qhvBEqFHlP7OWFB1uQX1jdFmQRRTVz7yC1nJP9s
+	 RlLgvC4jLk3fTi2v20uxyWZXLv+dQNuMO4dY9ebgrPT8heDapbgOAg+J0+Hq2acvc42Ax
+	 AtDSMnXnA+Dj+t0rTeiEevTmvMZzntYDD5Cy5jps1JBUi/XW70F/ygTm4yIK93B5iG+9E
+	 LvI6EQ20qIOQS9s9nH4MMh5YFg9smtiIAMWglPZAdby8Klj6SYoFziObRfAzrPRRE5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796248260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248541;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
 	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=0IN4u5/L7Uu348bkajahQo9XFVLsBj8Ts4vo7NScfvs=;
-	b=2GUCaRo8E4OUTn5yxp2Cxogxalhbk0w1IibjZQuMAPwgjOVp6WGyuWbckOWTOFx9xz+a
-	 cl5cs17yZ7S+laEVk4IWZYecAJSj80jcFyjrCFjwuqQVLKF5+hyzvjqeGVaZoPi3I26EI
-	 5tIkgD+HASLJun7c3ojhQN1Qw1eC8GppUdHrrKWAEZxD8PTOdRCJkk6XzEab5Rr7nTIML
-	 7c2wm0q2NN7ZNjvbZgRmW/Yn25mQNSPzB3wM0ZS3UrFy6oqSOSGQ7wt7zYJ2HN6ViB1Px
-	 w3NcoL//rDGbLwB/oESoz2ZyZVBF4QdzhYPfwvCGWEZEE2OljGbCl8olzRXKp32UFUQ==
+	bh=0WuFIoaBrk/w5XMoxNVYnhTHgukuZO1X5H0KiqlEgmE=;
+	b=vhIzwHUQvMV4t+L5K+1Y5S7BJopx3uF3oxt8WnWdoXH5PmFCmGSyohntTGk89N4H83+h
+	 qmywHUU9FTAdx0t+yJ1lJ55YiwOC01v8OxgSek0PIUH2HyrnDCnt8n9nHNazCVkpZNwNP
+	 58rZRl6jFxT53KSWLtD4Jp2mVGE14V0BptLWr1RkXSFb+GyfwYm/qirGNyLXeejr+hmAs
+	 tNo0Y8ywRfJ0nj1nJn5mQ7zdYjwF1U/FW3rEMBfuqAGDLwH/DRH2LP3lYEuHgfxb6Ek3h
+	 WJphtH4QY3J3KL+ZHnoj6iWPesuUea+xAPdN6Pcy981iMsNh2oy7Z5Q1qajU68HCIdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=DG+rZbqk;
-	arc=none smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=jTgsIFp7;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71513606A32C
-	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 21:50:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71513606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D225606A33A
+	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 21:55:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D225606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=DG+rZbqk
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-91ebf4cd218so119222166d6.3
-        for <linux-rt-devel@lists.linux.dev>; Wed, 02 Dec 2026 13:50:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=jTgsIFp7
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94960131b30so1220298385a.0
+        for <linux-rt-devel@lists.linux.dev>; Wed, 02 Dec 2026 13:55:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796248258; x=1796853058; darn=lists.linux.dev;
+        d=gourry.net; s=google; t=1796248540; x=1796853340; darn=lists.linux.dev;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=0IN4u5/L7Uu348bkajahQo9XFVLsBj8Ts4vo7NScfvs=;
-        b=DG+rZbqkP/dtJZO/4oYWO1+GPdwmFFs7ayHY0EYIYa5uxaky+7trwdiXEPCuEA4HZQ
-         X6gJ3Lk79SasqyekzWB9giKJKEFWUPlmtYtK85vh6hFvRo0mzi6wFCuWjhwfzQv+m2P3
-         jg6Cje8WQY70M5GY1ev8cP4NA0MdW8p3BFTpdIYi9QeMcUwW1MLI73cxgwndaLKdgOUx
-         O7p2gdZWxaD6+Lg7Qdnx63BaSuZTS6ue2rM+5Au040nuYDqMjnzaJDOIPIbJF6RyiAhZ
-         FX07vYVbHccRY5Wpx75upjFXt8LrJV1pRrVKkrywVCdWSDIiGwsHVxuEVChAwcUwrK/3
-         4nIg==
+        bh=0WuFIoaBrk/w5XMoxNVYnhTHgukuZO1X5H0KiqlEgmE=;
+        b=jTgsIFp72b9V72CuXazmQaI9cL1waG1q0JoEZdY8/oiz5oj427HTdx8isHTGIDI1E9
+         FACzlp0f+A6tKAXF1YjV0ShR6y21AXqyc9rxYdYrG0SU4doWMoLFxwscxuOkU5jwZpem
+         pTHN284+cM8YhQMkFp5nZmZVgTbqtgHQtX+UOg97VjxDJqSEgCSVAfPHLq51FFqni8DD
+         sj6MuQmP79RohF9IEFSkUXV9Ytsi6vOsfjFyu5hi0ZVtecUFSkw/QM0n3L/TeZS9653a
+         GFeYpXMcAr7sdvMq/tlVn4OKhUFEUUdRWorWAs+rz+EpT+fbt+MneBvtctOBbn3eE6HQ
+         eTiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796248258; x=1796853058;
+        d=1e100.net; s=20260707; t=1796248540; x=1796853340;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0IN4u5/L7Uu348bkajahQo9XFVLsBj8Ts4vo7NScfvs=;
-        b=Hnx6pzwx114kVHG6vyS0P3PFJ+C7F/ZvABDIN4KFxNUxYu6gg3RFETl+/0kn4d2Tvp
-         9uuHlWTm0GdEo+pGl+GWtPSitI0c6CnBnccITjGuheav1MwlObFUtzzK2RmBN64Wc8f1
-         ZFDIzN9vyRE0G3vwQwgSDjk6+jg73g58a+0z7JP93elKbyUV1eKmWdMMihLyjKO6IiD0
-         qpennbOIcPl1KO15/bQV4saBsh5cxStkHaoV1oDmAHKJm7YQr9suKkXs1C74zVGXHuJI
-         alMkQQtEZYbp6wZZNMDGuBhfWhn6HddnJjsqmf3tBXdy+XzrqKSDRVHRrbSJS2B1PijF
-         eW5A==
-X-Forwarded-Encrypted: i=1; AL+hErEtNBD6AQxL724Ng0Jwfy9mBMbyVJeYjPy4rKk86TnadM+T5jHC+LzbkPfwSoDWNOocLpHPS68zirIGDnjXxQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9hAhrDAUcL3hvjYyhU+0fVekpYjnA/yFBxTc7IasJFGaNWSwaq
-	m63ZDuzxKirMEMJHhdQ32yERcr1dFuMTD28pWvDC1a3on2USZeN2FVJNJkW/VhDp3wY=
-X-Gm-Gg: AZFdTZcNq1KfBaUSLKczI4UlDJkBP7KSWqmxW19IzTmsWTPkevMeBiG8UhiS8fPdk2l
-	SeyAfxjD+uyObenT3TXxOdL0xkYGXDJp0fanh6KEy0YoYosu4VUkVHTvC8fCRZBuZhE1faEjFtp
-	XgyvtavtHsZnDha+Pdss4yi6aKCeT8URemg8AJR2nRTJT+yezxRdWKlMiO+UPkKimd/Rto5dQ5E
-	7xpqlB0Qs16YXFtquHz/iCSl0KPIb5SX9HxWJeQUcIKVLZ7hGHoSvxkfIE3fLMFFNwxxyGB+WCP
-	oTfy7AiBMCzABje3iowqP0ksedLPl9WkpgksbVfzK+vH+RABPnd07eNZef9x33haoJNAX0L7jZD
-	DNV5stZ4joPJnpa6zyELOVL/acDRhNja/xhDdp3UnDPopDHRndMKb+OOcvQUXw7ZZmxj2uA+C+p
-	55ahlI13iVBXFkEKAM3MArH6cRDMO/rnhM8/a47e+l7GcuCh5bhtVgtY8gAPpS9sOJ4D+SceIil
-	oE6aYGDysqwyxdsba65g5DA0/mziAL5gPr9ih3q8x48+9VOnxXcZXM0LVTQ1qUqu+O1LdamIoN2
-	bOnUa868bqzA/d33hY8mJMBO8gppJiyYRZu/sNCtdP6iLKQORV0mxIMMQtqFw2pg9CHj6kmQh7c
-	M0URZYhg=
-X-Received: by 2002:a05:6214:8622:b0:921:7b03:3fa2 with SMTP id 6a1803df08f44-9217b0344e2mr468044586d6.55.1796248258347;
-        Wed, 02 Dec 2026 13:50:58 -0800 (PST)
+        bh=0WuFIoaBrk/w5XMoxNVYnhTHgukuZO1X5H0KiqlEgmE=;
+        b=TV1/apqPb+dVu4b5bsKL7/Wcpg3vevEE4l8a5+MPDcS4c/jmFdLSq3ZIt/bTa72F5x
+         49SiTsJP0Wh+xcLSOWXFWCkG1trHRPt6MTcwycEN1Kd0QlkHskG7wKghXH3rbzPhbhym
+         nxw3S3+DEXKMTaSPtloqrVIhSK8YFCiXkse3nVywW17+JUkavOWOPXEUHD4ASQNH0btM
+         iLIrHK5JBDx72QUNe9laJ0bfh1/fhkzbWkn+IHlz1UzUGNE54j3L5woypWOvwUhMQn7b
+         kNre4GHVlMS+6qRolpwXorDf3JrHS4W2onKNLBOrpJ3NhjQUYDQTMtApOYTOApk3d9uf
+         1xcg==
+X-Forwarded-Encrypted: i=1; AL+hErEO4rvq9wKZ5CXTzhpGYY1PZRFbgIKoUpCuihXjsi8XOLl1hRTbl71WgHzG1iULkFd3BeSl76AHbyeZLz4EnQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+EWkzGPqseG+dRApX1Qs/Gslruu6K93IqXF+xwITE2WR331Yxt
+	rKxKGyWxTEZRg1UZ/0NZQiKY2BgrH4Cl2fZfGtw6LSu6nRVzK6Hmi9gqbuLWDZDBUyg=
+X-Gm-Gg: AZFdTZcwEBSuzZSr9LDeB3WxC0GKd/VU1MfuryD5Bf6+mGN3gsj8ZuDTzzDvHDEEyP2
+	6cHFPbOsnxxhpNx1/Zx6Y1cTBaJY9IKn+/6xW3f8RICaZiAIxjEEOJ8Wh7HzDzN5BE9LKvXK7VP
+	L9cGX1gzVt40uOyv/DtUcrAa9Dd/xd/y5m9Doy2Mxa6Dgmk0mSXV9v+Q0k9cRYeT9smqeLgr9oT
+	zu3SQ7OotH/ijVkRd+xnhKN18BchGkWZxdUsRHKZZ2SK/HzyImk+ba3wC3avQp3UULo83DBMD7R
+	wMmaCoHGnEZpU57Q8B1MZ60F38HZ0Qe4Yr6DqB6rk5zfq0FS6YrcWCFOpMRVw6oiPngrBX7dYmG
+	WpfkTIcMDYGlQ9G8Efj3gEeAcXbYllhbYNPDbc351RB7XsQ1YgeyvHRKc4mqXhfR+U4KntI7PYW
+	ICU8m/ehOZdfhpxUMq9fbTYJj7DCVCD6CzIdt2eRpr6pz9K8xP0xwYafmOMG6G/Ch9FrLZvHuwe
+	8ANi1R5PyiXFqgaVSuPakBl4w72MI1rJV6CfjNZfx+QvHimwU9pxAnX6I4CPDyU7gOlEeEUca5l
+	loc+X9tHTQlwB8kRGTpL7NWgPXdcCl2TgNTx+OBF8/yyk62ml2QE4Ni6kCR46lB9B6xN9NoNhr+
+	ntklNh0g=
+X-Received: by 2002:a05:620a:199b:b0:947:1d0a:c8b2 with SMTP id af79cd13be357-949ba9a9672mr7660985485a.45.1796248539406;
+        Wed, 02 Dec 2026 13:55:39 -0800 (PST)
 Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b0b10sm364754306d6.10.2026.12.02.13.50.56
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb34ae74sm3175677985a.8.2026.12.02.13.55.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:50:57 -0800 (PST)
+        Wed, 02 Dec 2026 13:55:39 -0800 (PST)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -91,8 +91,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 26/32] mm/ksm: look up the folio again in
- cmp_and_merge_page()
+Subject: Re: [PATCH 31/32] mm/migrate_device: don't collect KSM folios
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Hugh Dickins <hughd@google.com>, 
@@ -141,40 +140,58 @@ Cc: Hugh Dickins <hughd@google.com>,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
  Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <20261129-fixes_core_3-v1-26-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-31-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-26-f66094116801@kernel.org>
-Date: Wed, 02 Dec 2026 16:50:56 -0500
-Message-Id: <179624825614.2841792.5165852931013364924.b4-reply@b4>
+ <20261129-fixes_core_3-v1-31-f66094116801@kernel.org>
+Date: Wed, 02 Dec 2026 16:55:37 -0500
+Message-Id: <179624853710.2841792.14507225594659927444.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+On 2026-11-29 11:07 +0100, David Hildenbrand (Arm) wrote:
 > From: Chris Mason <mason@kernel.org>
 > 
-> try_to_merge_two_pages() gets a page (not a folio) passed and can end
-> up splitting a large folio in try_to_merge_one_page().
+> KSM can add page table mappings to a KSM folio without holding the folio
+> lock, and only makes them visible to rmap walks afterwards, when adding
+> the rmap_item to the stable node in stable_tree_append().
 > 
-> However, cmp_and_merge_page() does not look up the page's folio again
-> after possibly splitting it, but compares the stale folio against
-> tree_folio since commit a35d8872dae7 ("mm: remove PageTransCompound()").
+> migrate_vma_collect_pmd() finds such a fresh mapping through its page
+> table walk, locks the folio and replaces the PTE by a migration entry.
 > 
-> Consequently, we can end up locking a folio we hold no reference on and
-> never unlocking it, but unlocking another folio that someone else might
-> have locked instead.
+> But when restoring the migration entries, remove_migration_ptes() relies
+> on an rmap walk, and rmap_walk_ksm() might not yet find that PTE:
 > 
-> Let's fix it by looking up the folio after calling
-> try_to_merge_two_pages().
+>     ksmd                            migrate_vma_setup()
+>     ====                            ===================
+>     try_to_merge_with_ksm_page()
+>       replace_page()
+>         PTE maps kfolio
+>                                     migrate_vma_collect_pmd()
+>                                       folio_trylock(kfolio)
+>                                       PTE = migration entry
+>                                     migrate_device_unmap()
+>                                       remove_migration_ptes()
+>                                         rmap_walk_ksm() misses it
+>                                       folio_unlock(kfolio)
+>     folio_lock(kfolio)
+>     stable_tree_append()
 > 
-> This has medium urgency, as ksmd can leave a folio locked.
+> Consequently, we can leave a stale migration entry behind. If migration
+> succeeded, the migration entry will refer to the freed source folio, and
+> waiting on that migration entry will trigger a use-after-free.
 > 
-> Fixes: a35d8872dae7 ("mm: remove PageTransCompound()")
+> Let's fix it by not collecting KSM folios in migrate_vma_collect_pmd().
+> 
+> This has medium urgency, as it can result in a use-after-free, but might
+> be hard to trigger in practice.
+> 
+> Fixes: 8c3328f1f36a ("mm/migrate: migrate_vma() unmap page from vma while collecting pages")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify comment and description ]
+> [ david: clarify comment; simplify and clarify description ]
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-was able to prove and observe the folio changing with a race
-and showed this fixed it.
+I could not reproduce a UAF, but i could trigger the stale migration
+entry and this just seems reasonably correct either way.
 
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
