@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796222539;
-	b=MsuQuLffi5RzKOQ7D0fHxmnaH1BeW066KjMT2+DOt5/IvFVllWDIAkJX4DB/f7BGCzTZ
-	 oXjXdouDnzOHP5wD7E1roppwYhdPUWidUXYoheVNf2XpK1YtJeiJb/HRlQhHFAEY25Cmg
-	 8m5gWSlHGTyeB2HpQvfC3L7Wzq4RaBhsgGzTtpdvuQM1q/Lf8pKbwT4gqhH1QC30b66vh
-	 G/CgFNygxt+ls+rRrOUvMZJFdqwPzWbJRmwij2m4O238fMGCfi+gNieG3YL/z4MFv+bAI
-	 iYtdhWXpPrscedbM6atf4qmIH0oKovcHvwkpiDgz3QeRbu3V4MTXi7l1nR+ylzjkZsw==
+	t=1796223108;
+	b=4NRBuL5OTzf89XcyfOIyYSd4TPuhgp0gGkxaI5E8xU/sxGSxKY3gYRlsFTpJg/gOjxK5
+	 w7nP34gJkWm2tl9BYJ6+pZkFkOsvAeMAGsK1W8Y+i4CvUMHrgvsfyDQtktS5V7qLOoXiQ
+	 OHXTP5SdGNDCTUSvJIZecfLVi3dN/05vVTJnTVU029+cmxtJwEK0PvhmS31+wDFf+G0Rb
+	 K2DMWk0aEaoi1YmHLIDD0apZx030HgaN+/aKsYB9cwjQY8OToAuoTwHjJa9yit7XAepnP
+	 hyGFdSqcaYFikKsHzTww/B3OKPqzbqSks04e0+HtRHk16W0xyX1a9El8alH6OC0N3Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223108;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=yQakxPafboiy0Btu3rSNQb/rYzYQm2lJBaVz/apk7GA=;
-	b=Q08uKyDviUTW7OApHi+nABMaWY+fXdlXuwOTI4MhXqacVN5+8dzKUbMm00qhcShkifbU
-	 A9NKamGnVkZnp27BF4fLCVd7UJyP/Ck+VDxI+typsRK5kn/x6hE8Pa0sMYrqCNsyPdjph
-	 fks9LlR5fKQxaDuLjP5gNH7ACICM56ggEAY0rfS7aB4vEyEiaWR3TPrTW47V7+7R2DB3T
-	 72o3aYMOiQrvon+Tb8vVIEG15ov0/zCMdW0GH+AZBrg/yo2v/T7s7pnIVx9pBnRBX9omh
-	 XPzsXN9JmfzQ/fZ6i67c1xkjOdD3X6gi4FmqL853jN5wPxv7OHnQdB/LNcbhQuVNG8g==
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:
+	 X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
+	bh=PNgSv+e+F9nUa/twk+d/+FMD9T2AjYdQY3BVHnNQSoE=;
+	b=soThbNhEzcXs7VP60UW0WD4T1PLO2iofQkv0ZKXRwPol3QV2V3ugj6VYZTuApwMtsLMu
+	 dKg3KceJ2v7YMxkdLGmWPAklNlmdRN2kZugU42RC8If32CApOxWLijbs/IlL1QHzWub32
+	 fgOY2SMZuZWyr4sdj9tlFwDoswpy5S/VX/83cHZj2ye2yAo+joGwnKkR/XwNTMvhggRBA
+	 F++NyM/hbLeTRxuO2MmMjNLuY5krKIw8OnKWQqSu7jGaNz2UdfKtd/KkkCyj0Ba4wVogl
+	 yP0fFS3Syb9kYlSCXCW7PkYwdLlLjQAe5kBALZP75Uv6vs4gNIjMxCDWtdxf7a5jJbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=suse.cz;
 	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XRglOh4G;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oH3541uR;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Grl2GnLg;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=EwTcblS0;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=jgcjtk2s;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Q/taoxMz";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=jgcjtk2s;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Q/taoxMz";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CEB8606A31A
-	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 14:42:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CEB8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B06C606A32A
+	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 14:51:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B06C606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XRglOh4G;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oH3541uR;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Grl2GnLg;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=EwTcblS0
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=jgcjtk2s;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Q/taoxMz;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=jgcjtk2s;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Q/taoxMz
 Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id CB9B21FB55;
-	Wed,  2 Dec 2026 14:42:14 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 6BCD622721;
+	Wed,  2 Dec 2026 14:51:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796222536; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796223105; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=yQakxPafboiy0Btu3rSNQb/rYzYQm2lJBaVz/apk7GA=;
-	b=XRglOh4G7DJke+rf9ShTLeqxbNGN9AC+obJDSlGwN9yotRjIqaNl8Sb2CLUy4eNOYaqbsI
-	pBTyEbFRcgBWdcijgtUAlTDttXREoSWeov0gajrG7sC3hZqRqrOYUY/nRC73YWHgV+Ca9e
-	dzPcqUQq/JCvCGPIt4KT72JAvKpepj8=
+	bh=PNgSv+e+F9nUa/twk+d/+FMD9T2AjYdQY3BVHnNQSoE=;
+	b=jgcjtk2syjrAhKFlHpjwcL9bSF4wac03XvRHMcRFG1xFffukOq8Nn5zr45s2YV9xgxb1cS
+	jo2Um3LsfnMLB/NqV+7y37mtoHxmbmXP5bqbfz3oBFCkxsgzfr0byzvG0lxsKEtmxjS5jN
+	qa3ugWRjE6AgDyEeQN/etqZQHwLJWu4=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796222536;
+	s=susede2_ed25519; t=1796223105;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=yQakxPafboiy0Btu3rSNQb/rYzYQm2lJBaVz/apk7GA=;
-	b=oH3541uRlUQZ7+wQooF/mXg4snNoVvK+l+P1whU5/1hMdDcgFWMFTNCWhDmnim/ahxeloo
-	XbJouDK7DJrPg1CA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=Grl2GnLg;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=EwTcblS0
+	bh=PNgSv+e+F9nUa/twk+d/+FMD9T2AjYdQY3BVHnNQSoE=;
+	b=Q/taoxMzOyDge+m/l01/HyEO+C1tlCqtD01s5FKEpHr/qs+vWktDl+It+dDYepQIcAEa9Q
+	0hGXd2SOuQeMB+Bg==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=jgcjtk2s;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="Q/taoxMz"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796222534; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796223105; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=yQakxPafboiy0Btu3rSNQb/rYzYQm2lJBaVz/apk7GA=;
-	b=Grl2GnLgtaaYGUAgLq2F8XNXVgItcYFpW12WfKN4Y761t+osI4VWFOXqcCQp9DLpG1soWK
-	F3LAhpB0CBmaaE07WYhiCe+XqH8S0aeJF6ySIYKbZPMRuDPRmuebzKJqq/zoU2erq29Rk0
-	Mt6+IdQ26wVkhM/W3xFodGPifJ1mukQ=
+	bh=PNgSv+e+F9nUa/twk+d/+FMD9T2AjYdQY3BVHnNQSoE=;
+	b=jgcjtk2syjrAhKFlHpjwcL9bSF4wac03XvRHMcRFG1xFffukOq8Nn5zr45s2YV9xgxb1cS
+	jo2Um3LsfnMLB/NqV+7y37mtoHxmbmXP5bqbfz3oBFCkxsgzfr0byzvG0lxsKEtmxjS5jN
+	qa3ugWRjE6AgDyEeQN/etqZQHwLJWu4=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796222534;
+	s=susede2_ed25519; t=1796223105;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=yQakxPafboiy0Btu3rSNQb/rYzYQm2lJBaVz/apk7GA=;
-	b=EwTcblS0lxsrvQ7oqvDTSDMFE2jfNFSX9IA5Db6QkBo2wKXQ4UMD7x4yzAWsMnfjE2MJjU
-	uB+Vm+/2hE1NZRDA==
+	bh=PNgSv+e+F9nUa/twk+d/+FMD9T2AjYdQY3BVHnNQSoE=;
+	b=Q/taoxMzOyDge+m/l01/HyEO+C1tlCqtD01s5FKEpHr/qs+vWktDl+It+dDYepQIcAEa9Q
+	0hGXd2SOuQeMB+Bg==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9A63213505;
-	Wed,  2 Dec 2026 14:42:14 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3D28913505;
+	Wed,  2 Dec 2026 14:51:45 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id C5FiHUYuEGuhbgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 02 Dec 2026 14:42:14 +0000
+	id Yy5dBoEwEGsQeQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Wed, 02 Dec 2026 14:51:45 +0000
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 34D018D3CD; Wed, 02 Dec 2026 15:42:14 +0100 (CET)
-Date: Wed, 2 Dec 2026 15:42:14 +0100
+	id C041B8D3CF; Wed, 02 Dec 2026 15:51:44 +0100 (CET)
+Date: Wed, 2 Dec 2026 15:51:44 +0100
 From: Jan Kara <jack@suse.cz>
 To: Usama Arif <usama.arif@linux.dev>
 Cc: Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org, 
@@ -107,11 +107,11 @@ Cc: Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org,
 	clrkwllms@kernel.org, rostedt@goodmis.org, linux-mm@kvack.org, 
 	linux-fsdevel@vger.kernel.org, linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com, 
 	shakeel.butt@linux.dev, kernel-team@meta.com, stable@vger.kernel.org
-Subject: Re: [PATCH 2/4] mm/filemap: clear PG_dropbehind on lookup under the
- folio lock
-Message-ID: <wv4ov6hkk2kqb6ebn44dqnocy4bil2rkcz44xd6k2saoxxogxc@ygzb4qhokjf4>
+Subject: Re: [PATCH 3/4] mm/filemap: don't drop dropbehind folios with
+ interrupts disabled
+Message-ID: <frt76bduwtbjgtqc42erujy7jpll3lvfzd3bypfcnlsgvsr24p@sjvvcz2exys7>
 References: <20261202142513.2951661-1-usama.arif@linux.dev>
- <20261202142513.2951661-3-usama.arif@linux.dev>
+ <20261202142513.2951661-4-usama.arif@linux.dev>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -123,27 +123,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202142513.2951661-3-usama.arif@linux.dev>
+In-Reply-To: <20261202142513.2951661-4-usama.arif@linux.dev>
+X-Rspamd-Queue-Id: 6BCD622721
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
 X-Spamd-Result: default: False [-11.51 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
 	SUSPICIOUS_RECIPS(1.50)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
 	MIME_GOOD(-0.10)[text/plain];
 	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_TLS_LAST(0.00)[];
 	RCVD_COUNT_THREE(0.00)[3];
 	RCPT_COUNT_TWELVE(0.00)[35];
-	RCVD_TLS_LAST(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
 	MIME_TRACE(0.00)[0:+];
 	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	FREEMAIL_ENVRCPT(0.00)[gmail.com];
 	FREEMAIL_CC(0.00)[linux-foundation.org,infradead.org,suse.cz,kernel.org,kernel.dk,lst.de,cmpxchg.org,columbia.edu,gmail.com,didiglobal.com,nvidia.com,linutronix.de,suse.com,sk.com,gourry.net,intel.com,linux.alibaba.com,goodmis.org,kvack.org,vger.kernel.org,lists.linux.dev,surriel.com,linux.dev,meta.com];
+	DWL_DNSWL_BLOCKED(0.00)[suse.cz:dkim];
 	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
 	FROM_EQ_ENVFROM(0.00)[];
 	FROM_HAS_DN(0.00)[];
@@ -153,84 +160,52 @@ X-Spamd-Result: default: False [-11.51 / 50.00];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
 	DKIM_TRACE(0.00)[suse.cz:+];
 	R_RATELIMIT(0.00)[to_ip_from(RLzpx5pxryempfw56thk9gumsg)];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[linux.dev:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:email,suse.cz:dkim,suse.com:email]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email]
 X-Spam-Score: -11.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: CB9B21FB55
 
-On Wed 02-12-26 06:24:37, Usama Arif wrote:
-> Lookups without FGP_LOCK clear PG_dropbehind and then test PG_dirty to
-> adjust WB_DONTCACHE_DIRTY without holding the folio lock, so they race
-> with dirtying and cleaning and the counter drifts. Do it under the folio
-> lock and inside the wb transaction, and leave the flag set if the lock
-> is contended.
+On Wed 02-12-26 06:24:38, Usama Arif wrote:
+> Forced-threaded interrupt handlers pass the in_task() check in
+> folio_end_dropbehind() but run with interrupts disabled on !PREEMPT_RT,
+> and invalidating the folio turns them back on. ext4 RWF_DONTCACHE
+> overwrites hit this with threadirqs until commit 7d7c9c83c822 ("ext4:
+> complete dropbehind writeback in task context"), and folios marked
+> dropbehind after their writeback was submitted still can.
 > 
-> With a 50us delay widening the race, the counter was left at 25 to 522
-> pages after sync in three five-minute runs; with this it was 0.
+> Skip the drop when interrupts are disabled. The folio stays cached, as
+> it does when the completion runs in hardirq context.
 > 
-> Fixes: 88d6f128d06d ("mm: track DONTCACHE dirty pages per bdi_writeback")
+> Fixes: ae21c0c0ac56 ("ext4: support uncached buffered I/O")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Usama Arif <usama.arif@linux.dev>
 
-Looks good. Feel free to add:
+Ah, this checking for proper context is so subtle it makes me wanna cry.
+Anyway the fix looks good. Feel free to add:
 
 Reviewed-by: Jan Kara <jack@suse.cz>
-
-Although I have a nagging feeling I've seen a fix for this somewhere
-already.
 
 								Honza
 
 > ---
->  mm/filemap.c | 25 +++++++++++++++++++------
->  1 file changed, 19 insertions(+), 6 deletions(-)
+>  mm/filemap.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
 > 
 > diff --git a/mm/filemap.c b/mm/filemap.c
-> index 64eefcdb24b393..a49cca600f8c3e 100644
+> index a49cca600f8c3e..6674c4ef8fe036 100644
 > --- a/mm/filemap.c
 > +++ b/mm/filemap.c
-> @@ -2104,19 +2104,32 @@ struct folio *__filemap_get_folio_mpol(struct address_space *mapping,
->  
->  	if (!folio)
->  		return ERR_PTR(-ENOENT);
-> -	/* not an uncached lookup, clear uncached if set */
-> -	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_clear_dropbehind(folio)) {
-> -		if (folio_test_dirty(folio) &&
-> -		    mapping_can_writeback(mapping)) {
-> +	/*
-> +	 * Not an uncached lookup, clear uncached if set. Dirtying and cleaning
-> +	 * normally hold the folio lock; take it to keep WB_DONTCACHE_DIRTY in
-> +	 * sync.
-> +	 */
-> +	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_dropbehind(folio)) {
-> +		bool locked = fgp_flags & FGP_LOCK;
-> +
-> +		if (!locked && !folio_trylock(folio))
-> +			return folio;
-> +		if (mapping_can_writeback(mapping)) {
->  			struct inode *inode = mapping->host;
->  			struct bdi_writeback *wb;
->  			struct wb_lock_cookie cookie = {};
-> -			long nr = folio_nr_pages(folio);
->  
->  			wb = unlocked_inode_to_wb_begin(inode, &cookie);
-> -			wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
-> +			if (folio_test_clear_dropbehind(folio) &&
-> +			    folio_test_dirty(folio))
-> +				wb_stat_mod(wb, WB_DONTCACHE_DIRTY,
-> +					    -folio_nr_pages(folio));
->  			unlocked_inode_to_wb_end(inode, &cookie);
-> +		} else {
-> +			folio_clear_dropbehind(folio);
->  		}
-> +		if (!locked)
-> +			folio_unlock(folio);
+> @@ -1663,9 +1663,10 @@ void folio_end_dropbehind(struct folio *folio)
+>  	 * but can happen if normal writeback just happens to find dirty folios
+>  	 * that were created as part of uncached writeback, and that writeback
+>  	 * would otherwise not need non-IRQ handling. Just skip the
+> -	 * invalidation in that case.
+> +	 * invalidation in that case, and also when interrupts are disabled,
+> +	 * as they are in forced-threaded interrupt handlers.
+>  	 */
+> -	if (in_task() && folio_trylock(folio)) {
+> +	if (in_task() && !irqs_disabled() && folio_trylock(folio)) {
+>  		filemap_end_dropbehind(folio);
+>  		folio_unlock(folio);
 >  	}
->  	return folio;
->  }
 > -- 
 > 2.53.1-Meta
 > 
