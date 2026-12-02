@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796223272;
-	b=keNt1wRKa54y+oPzavVJE7sMkqi5fD4SvCveuVKgBD5187QmzX7Q27aXW1aaG7dsgfOr
-	 qBNDHcrQx9R8/y/MWLPH20eGfZf1gg3Asuts0THrxUuvEgY46pOHXmwgMoWtzu1bLH70S
-	 5yV4gKW7kId3WBlX4fHahxRaNd9lo/GGRgvIPkoobVns+LtzijAbiQD+FoaJfT4tWapva
-	 Vs4UWlSFejyBFjPxOgViFiqHDAoGQi5j+P/oBrZBqbWgOGl9J5PNIbIJ8Yi0dG1jZxjxB
-	 0/1TNe8JL1rzWXNC/O/ImXAlHaGF296kKuu/RMvCqxclQg5uCOrciup+I1KyGNOh+fg==
+	b=HcCYlppXobFvnSzUPfOKW0NrPsehXPeJ0hOpQCySJ/RKr0lB0ZyMcZ6/g2kkHmR9aUNf
+	 2fKV52VKhzh7VJxD0KtMjHS2ZI0IsHG/+d+qaPyVg6lVp1z3tknUB72ed7t1HJ4ylxleV
+	 IM99Prmlr9a2qoUFzouK6b/Qw2EHncBQs5ONO9nxanfonzve5LkipkrBKl+GNbzR8svJp
+	 Z7YSd/GXGhua4xNjdEyC/iELgxGnW9EaW4nr7toBBPJjoMiEfF9K+4keqtRwf8eQbidl9
+	 qn0azVAUVGcc9cFRgQBP0GIQSlUUDEAWPdoUZC+No0yvCXCKgsXAUs0tUeC0zORLZpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796223272;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TibDWiMP+GjbmjqwmvO9+I+wklVmOIfp+nWTligT5ek=;
-	b=g1lI+hzUQkwMJGHxSdCBqRaH7fVSry6QVJt0B69lVVwh5zRoHj2Hs9aQAJTGwc9H6Gey
-	 GsgwHZ1Mm3n/GJNQZtEjku/3oR0x//uoG9W3KOArEHv7tfh/fOaYv5PreaEX29sUwVBtc
-	 ZXiU52ebHYQn1WOC9v2Ptm6EJOTJ18UwNEh09npYMwQC85O2OvtaF9IJ6NlJkLAczJ07w
-	 5LFDTB0vXH6VaTGuUnzH7gaOTa6aMIHd6hCSpjo9LiQJIoRSw6mGRrKGgCwUu821ox8vc
-	 MKkM7uKBl8q/G6dC0Q8NaJ4J2SpxvmaH9W2JyiKWyD4/G+2Ep1e3vSW7isT18eQfX7w==
+	bh=xNhQjcbLdqytTKmlQUvyl6oj0jV2Q6oUe3GuyYhzpck=;
+	b=F7NqxTbzE98QND1SZA5MxqFDXmKwviHgLTARn86OHkIck4fFxzGGBLsSflX/fhkmTkPd
+	 6Vt2mfNu616/3IZ/YLV/9jgiyQtjT4nsN3GVkoBKoTeaP6l6XYfGTrWbphvFvPq5Pygl1
+	 vOm4b5s086VRlEmIuS0X4Up5jhmA7AnFDiafeReII4OkBywEwnj0e1r6DP2oZoPlw3w1M
+	 x1Wkr4EbsHNA0cb52+62bwDgvn+bSvhLNgnSGZ4pFzNK24I23Icu3bS0xaJkP57H0/3lf
+	 5LuIerQ8rQ5mUIDJ/0W1SBX0nqzI1MoOwoeh/4yqEITX16IrjWkxm9NCpJ2Cso1j6Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=K8nsWZXj;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="udgRU/zH";
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42CA6606A323;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43271606A32D;
 	Wed,  2 Dec 2026 14:54:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42CA6606A323
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43271606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=K8nsWZXj
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=udgRU/zH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1796223270;
-	bh=TibDWiMP+GjbmjqwmvO9+I+wklVmOIfp+nWTligT5ek=;
+	bh=xNhQjcbLdqytTKmlQUvyl6oj0jV2Q6oUe3GuyYhzpck=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=K8nsWZXj7C2aNqvz/4+skaDA9FmLEurTXf4JTIoVhlmJz4RO3ryjtOvnGKDccg88P
-	 9pQqIOZOe6zP+TeTsdOm1pyepX3UF6Vm/cJoaHeimu2dnKeel/4rDrgB6/p8s/HSp3
-	 zCdaqiYhM42Jl6TF6DZorxxlnNKQoM4VxpESKB9cjrUgrJP6ngki12eMxqolKyz15y
-	 +9o5wL6/Dm/RPH2wtIJHkHJXF2dXV30XGSK7A0rMqjApZtugjjZNF9Uv2d+SAW9VtX
-	 YPSw7+pM6lxpuoCIUCfy5+Lz3MyhezKf7IUWRQhJp2wfuGydeWdjIUvYYxorpP5ryh
-	 4GA2Rw8WxJ1hA==
+	b=udgRU/zHD0aKA+nNJ8V43NGm6hqJfaqzAJgmUN04zrIW5w8qjLX1eeaWmBjjXI2m6
+	 qe0bv4Ac/KTVr9Hq68D8Dyjy1FzlNH1tiPsQUq7vmjDdD4efTQ9m81yt5JFRie33Qk
+	 qwFLJW6w4ykow6h/RksrX0870QytPChaNVG4t5nlHQ5vfAQTmUMkEnS+3YjOgSV0NM
+	 RQnB+cdCr+htdXfYYyFI3i0zZRasSkk5538kGBQohhNfUtV2vUwgR/4e8CL/dQ1JC4
+	 RA/aaAcoVuB55ivd9cd/cqf3ORX00kzwx+VoC6bYuotFFroKgJ1lf2Ukk2W4R6cvCk
+	 K4OCeeFRNm3yw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfglB2z5gzYhT;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfglB3p2mzYhV;
 	Wed, 02 Dec 2026 09:54:30 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v13 20/36] sched/deadline: Keep a task in the root domain that counts its bandwidth
-Date: Wed,  2 Dec 2026 09:54:21 -0500
-Message-ID: <20261202145428.341797-4-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v13 22/36] cgroup/cpuset: Refuse to take a deadline task out of its root domain
+Date: Wed,  2 Dec 2026 09:54:22 -0500
+Message-ID: <20261202145428.341797-5-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-244007@kernel.org>
-References: <cover.1796146461.git.mathieu.desnoyers@efficios.com> <ed252d9e5a0378c5b212bef2da7b6892ca5fd92b.1796146461.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-244007@kernel.org>
+In-Reply-To: <sashiko-outbox-244064@kernel.org>
+References: <cover.1796146461.git.mathieu.desnoyers@efficios.com> <1539531b02f82ae36ef7547965cbef9acefbdf4f.1796146461.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-244064@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -71,11 +71,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Should the dl_departed_list loop in dl_clear_root_domains() also call
-> dl_record_bw_cpu(dl_se, cpu) when it re-counts a departed task's bandwidth?
+> Could dl_tasks_hold_bw() be checked on entry to dl_tasks_keep_without()
+> and dl_tasks_keep_root_domain() instead of only inside
+> dl_tasks_keep_cpus()?  Because cpuset_mutex prevents any task from
+> acquiring deadline bandwidth during the check, testing it only at the leaf
+> causes every cpuset mask and partition update to walk all descendant
+> cpusets and recompute effective_cpus_below() even when no task in the
+> system holds deadline bandwidth.
 
-Yes. In v14, dl_clear_root_domains() will call dl_record_bw_cpu()
-when it counts a departed task again. That records dl_bw_def too.
+It could, but the gain is small. dl_tasks_keep_cpus() already calls
+dl_tasks_hold_bw() first. So with no deadline bandwidth held, the walk
+of the tasks does not run. Only the walk of the cpusets stays. It runs
+only when the cpusets change: on a write to a cpuset, or when a CPU
+hotplug makes a partition valid again. update_cpumasks_hier() walks the
+same cpusets on a write. The v12 review asked the same. v14 will leave
+it as it is.
+
+> When cpumask_equal(cp->effective_cpus, new_cpus) is true here, in the
+> second loop below, and in dl_tasks_keep_root_domain(), should the loop
+> advance pos_css = css_rightmost_descendant(pos_css) before continuing?
+> Since valid child partitions are already skipped and non-partition
+> descendants derive their effective_cpus only from their parent's
+> effective_cpus and their own unchanged cpus_allowed, no descendant in cp's
+> subtree can change effective_cpus, yet a plain continue walks every
+> descendant in unaffected subtrees and runs effective_cpus_below() on each
+> of them.
+
+The same answer as above. The extra cost is a walk of the cpusets, and
+only when the cpusets change. v14 will leave it as it is.
+
+> When an update to a valid PRS_ISOLATED partition invalidates it, can
+> returning all of cs->effective_xcpus to a non-isolated parent move a
+> deadline task out of the default root domain without being caught by
+> dl_tasks_keep_given_back()?
+
+Yes. In v14, such a write will fail with EBUSY if a deadline task in
+the partition would then change root domain. To know whether the write
+makes the partition invalid, the check will repeat the tests of
+partition_cpus_change(). A new case, partition_invalidate_refused, will
+test it.
+
+> Can shrinking a partition still move a deadline task in the parent's
+> hierarchy out of its root domain in cases that dl_tasks_keep_given_back()
+> skips?
+
+Yes. In v14, a write to cpuset.cpus or cpuset.cpus.exclusive will fail
+with EBUSY if a deadline task would then leave its root domain. The
+check will cover these writes:
+- A write that only gives CPUs back. It will check the tasks of the
+  parent (paths 1 and 2).
+- A write that takes away all the CPUs of a partition root below. It
+  will check the tasks of that partition (path 3).
+A write that only shrinks a partition root below is not checked. The
+tasks of that partition keep the CPUs left to it. New cases will test
+the refusals: partition_shrink_moves_refused,
+partition_shrink_isolated_moves_refused and
+partition_child_invalidate_refused.
 
 Thanks,
 
