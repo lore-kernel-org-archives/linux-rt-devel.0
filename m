@@ -1,49 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202810;
-	b=YG5xz0TnY5WAlngdikXMJJYQpU0BhQ0hg29pKTSZ6GoyYbSz+19s31MvTwVE6Huy1m9j
-	 jEPhaRwgj/UG+AN1V3P7mLX+YjDpYLp3HmrAbOa6zNuMZIO+EGVOFtA80/zmAckhejmMk
-	 w87R7+JbobVPrE1kp2wqxaD0dLthrgebI8FBlhuBPRKv1wGZiGv8WwTO/dzSxCcty7DZU
-	 YGzm1AaJahy30MtUH86nWuB/y4wN33QFiPDuUaWFHHR0RTfJZSNuTNXHP24Wh3otb1udk
-	 pyPL+CHLC5LtPF8zudLSmklRpmLlkwrlt56yUt2SAxtHaeH3tAqTokGxUr0HQgtAU+g==
+	t=1796202811;
+	b=vGP+/EX6l+zaJYtCYjap63jwyMPVkBmBqpwBM+d30vx8Ww4QnMCuBI0SJJSKqi/w7wHb
+	 PInXTF1xuu6QPMJbqUa7yH5/WBic4mY/acjHv0Ak2Ea8l1fgrtGnta2mZp7SIGkiazaQO
+	 m1pUG8rTRAkJESg01Wdwv0vGbTIy4eYxR6eaLa5jMtaeN4GGng6fdJtQevQozMOAN5XyG
+	 xE1ePiEy0P5BTuvumHCm5h1IfZZG7EYlf/aqeHDT+UTCaxxiu30hLKeXk37o3+ksL5AFF
+	 tbKhXjtwxP4BHFjJM0r2D1ANQUdSSAdycergcgktcAC1Q/jmzbdSW0Q/UHNj0KWozJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202810;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=t07xegmjlK5YW4/DqBXXyaLkAAx7RnITaYnsW2tISTg=;
-	b=Vh16jEufvsFIVnvlrgCVd+oOqt4OSRQpRFNV2jhHmbDV4OGNVxL95txOOSYOOarWrlAl
-	 6994YpJfnJm1Om2e5OlZLarhu4xpG0jnljhpOHuv1JrgCYvnepsOveyoNV0tpM7vDKV4u
-	 XrFvvU/HDmHFmR2CxukC0Lm3n9DX58gS6M7Q00B3MdTFMDVw59QLYcSF1CNTP79MNOIre
-	 6ub3nrC2TIXGePHl+9+grY2zcFOeGhr9uu9qit+MbO89qQ6aNyOaM5BEfhFH6J0zJ2QD0
-	 bvHcEeLkQXLJKVFjkPU+oHFqFowjBycb8/yJcGJZ01o8DyWZ03zr4Mhvw6nBJyDirFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202811;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=xecblcuC48nN3M+Lx+PTZ0eWAWYcO9PhzVt9/3dDn2Q=;
+	b=GskZWfNtIzQMxQGdLHNLDx1PdPcp3U4ordVPgKRp3ay9LJd2DbxZkm9iS3XbcIaXcRGX
+	 f3eXlL+n2YKIznJNQiLsO0WjpH5T1+PYykrzM5SwTTAJBCElmbt4osPViYfZPnhe0gn1w
+	 Vs2XL7nXcRxEFgg81OjI0yI3e+LWPaBbUFSJSERYklvknbV26Qz34mijnhY8hh/A7gGEo
+	 1ymaiuCeonuVJ/oNBJDSvBrUEkAqXOYDEZlaH2fFHPpjABgSiYJoOj9AZ4tCG/QlMn4w9
+	 aymamkaggVWnB6Fh1R8jOEhJXQ2bZyedq+DCSLPsD5HEiItgGM5Bz3I2k4qc6vpl5ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="B4PlUj8/";
-	arc=none smtp.remote-ip=115.124.30.119
-Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kh+ZEWdT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318FC606A322
-	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 09:13:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 318FC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A45606A323;
+	Wed,  2 Dec 2026 09:13:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=B4PlUj8/
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796202807; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=t07xegmjlK5YW4/DqBXXyaLkAAx7RnITaYnsW2tISTg=;
-	b=B4PlUj8/ZrsHEE+6NEgFZpsvLpOklHAytYyfDl8SbMSpFdRFdv84SwxMIJtokuhkzy43G689Kb562Ucgdd7nF4xY9Vz8xV2JRqmFYr/k6Y7ghfgTAsUgfLbtvY76OtuU68LbMVO2eRqKZ2aDovH2OCTJDiikqNnmBFV4c+/6lVI=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R571e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG8kfrX_1796202800;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8kfrX_1796202800 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 17:13:23 +0800
-Message-ID: <7b18ca6f-3066-4b43-a680-b4a5653ba59e@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 17:13:19 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kh+ZEWdT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DD241F00930;
+	Wed,  2 Dec 2026 09:13:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796202810;
+	bh=xecblcuC48nN3M+Lx+PTZ0eWAWYcO9PhzVt9/3dDn2Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kh+ZEWdTmxlj2/EkqZehK65h0RC4xV5zV10UkA5BMWI6sHIXElK8YDsJN2goLzBPn
+	 R/AxcJPHdc8q2+ntFXR9Xpj0W+DvFvd67bNLcshvyoAdjbVjzi5ZFx41NkWkY7blXt
+	 /+97OaB6q+Lam7iCHqmf4VTAyrPgZ0IFmMlwa3mTTR6mS6Xczdr6ure5r+o8Ze9dsy
+	 5tFizwFqMkBz9HDkIz35sffwNvcjPPI4auNd3Too55pIcISJlZMw1LkUMziPIsLTjE
+	 pRTalK3M1T1WsKJls7BCQwclyOmd+oMdh6elCKem3QT+JXNTSELPBtgtmearCBP+gX
+	 x8L6bi6wao9pQ==
+Message-ID: <sashiko-outbox-245253@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] net: stmmac: remove STMMAC_DOWN
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zxyan Zhu" <zxyan0222@gmail.com>
+Cc: linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261201091256.3000677-1-zxyan0222@gmail.com>
+References: <20261201091256.3000677-1-zxyan0222@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 09:13:30 +0000
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -52,92 +58,70 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 08/32] mm/khugepaged: flush file after unlocking folios in
- collapse_file()
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-8-f66094116801@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-8-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [Critical] net: stmmac: use-after-free in stmmac_xdp_xmit() [1]
+--
 
+commit b3472c0c67723fdc6361e7e9ee949e73296b5d41
+Author: Zxyan Zhu <zxyan0222@gmail.com>
 
-On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> collapse_file() calls filemap_flush() when it encounters a dirty folio in
-> a file that is not open for writing. At that point, source folios earlier
-> in the range are still locked. The writable-open check is racy: a writer
-> can open the file after the check.
-> 
-> On ext4, the flush may need a journal handle, while EXT4_IOC_MOVE_EXT
-> takes a journal handle before locking folios, and a journal commit blocks
-> new handles while waiting for existing handles to be released.
-> 
-> Consequently, we can deadlock: collapse_file() waits for a handle, the
-> commit waits for extent movement to finish, and extent movement waits for
-> a source folio lock.
-> 
-> Let's fix it by deferring filemap_flush() until rollback has unlocked all
-> source folios.
-> 
-> This has medium urgency, as it can deadlock ext4 in some scenarios.
-> 
-> Fixes: 75f360696ce9 ("mm/thp: flush file for !is_shmem PageDirty() case in collapse_file()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: rework code; simplify comments and description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
+net: stmmac: remove STMMAC_DOWN
 
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+This commit removes the STMMAC_DOWN state flag so interrupt handlers can
+continue clearing interrupt status during a reset, and replaces the
+remaining checks in stmmac_xdp_xmit() and stmmac_xsk_wakeup() with
+STMMAC_RESETING.
+
+Link: https://lore.kernel.org/netdev/20240327110142.159851-1-cathy.cai@unis=
+oc.com/
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
+net/ethernet/stmicro/stmmac/stmmac_main.c
+> index a685ce4638f61..7f7be965604e0 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+[ ... ]
+> @@ -7150,7 +7129,7 @@ static int stmmac_xdp_xmit(struct net_device *dev, =
+int num_frames,
+>  	int i, nxmit =3D 0;
+>  	int queue;
+> =20
+> -	if (unlikely(test_bit(STMMAC_DOWN, &priv->state)))
+> +	if (unlikely(test_bit(STMMAC_RESETING, &priv->state)))
+>  		return -ENETDOWN;
+> =20
+>  	if (unlikely(flags & ~XDP_XMIT_FLAGS_MASK))
+
+[Severity: Critical]
+This problem wasn't introduced by this patch, but can stmmac_xdp_xmit() and
+stmmac_xdp_xmit_back() hit a use-after-free and NULL pointer dereference
+[1] when racing with XSK pool setup?
+
+CPU0                                  CPU1
+stmmac_xdp_enable_pool()
+  stmmac_disable_tx_queue()
+    netif_tx_stop_queue(txq)
+    __free_dma_tx_desc_resources()
+      kfree(tx_q->tx_skbuff_dma)
+      tx_q->dma_tx =3D NULL
+                                      stmmac_xdp_xmit()
+                                        __netif_tx_lock(nq, cpu)
+                                        stmmac_xdp_xmit_xdpf()
+                                          tx_q->tx_skbuff_dma[...]  <-- UAF
+                                          stmmac_get_tx_desc()      <-- NULL
+
+stmmac_disable_tx_queue() stops the netdev TX queue and frees the queue's
+DMA descriptor ring and tx_skbuff_dma array without setting
+STMMAC_RESETING.  Because stmmac_xdp_xmit() and stmmac_xdp_xmit_back() lock
+the TX queue without checking netif_tx_queue_stopped(nq), a concurrent XDP
+transmit proceeds into stmmac_xdp_xmit_xdpf() after the queue's descriptor
+resources have been torn down.
+
+[1] https://sashiko.dev/#/bug/linux-036a9552-9d2b-427c-9ba1-a4c73d79872e
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201091256.3000=
+677-1-zxyan0222@gmail.com?part=3D1
