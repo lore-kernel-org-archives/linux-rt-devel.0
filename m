@@ -1,98 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796197264;
-	b=HiatocSz+yrXvjgDYhkLj/cS4vNRL8e+f555XdU/prFax7vjMpXB3fMti++EJgwAG6kQ
-	 96D6Ktft4JPkvi/ZNDtfXv9dFlRm9cQsUkiTlA1OgTicc+63OHj5PAyeDOmHnW044ch33
-	 L+4DAwNngMtbXu80NUPFuQdKWUgYCFh6Nk7OT5RnJqA7mZds5xxI1hxXB9/ICExfMlGaW
-	 nSi1aEh9whMaZ4EA9tWt+aB5ZeYqdgAUHe+Tec8X84YW/DW9Xpg5C01XyZYhtBjkh3KiE
-	 IXB/CvnaS87FsA/KX1p5IMIUrhF8NSpRnikoFJs/1TJhiAEYc1lds7oRANzPvHdZjVA==
+	t=1796199045;
+	b=Nzno76eP/VsMIh5dQvg8DTOh75qbBF+iSq1dIEcv7FG8l6anUY9Xzn325WgFTJCzX86a
+	 q3nerJiDLZ3/1W4sjVcWi0Lf07DB6H8YyuSYkZrAITK70o7BazJCob2yt9CJk/xfQXLC6
+	 7bqnY/KPDD/L/e/2DeumXRyRrwzPQaQM4wnFFg8j9YarYM1dsPzEX2rzV2EsS4TzpIvbt
+	 EG071qmehNDJxIEHi2JLise+eN/52l4zdMA7923olZcZaidMoE03sHojUO5ApCC7M87ei
+	 aIjzVrV/4YrRmjj/sQ6P6qMPrJnjyVG/A0fEV+zSv/Q0jZByKGuiBy5eN79cmxeAf5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796197264;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ry66AGvM4eqdL7UuNUOygnpJrWk++WSo++zr6yQPjh0=;
-	b=jpG58YnAFBqIwdSJpQrqs8G98gmVQmVkbVNdOdvfvy44qQG0Es1+iomJnIwVG7eW69z4
-	 5duJBfMChn4wgEHa+3327cOdXg0rqde+OreaTwL1K2OATQCIeblGAUA+bT6gV3Bvt38rI
-	 1n/+NwU2JoCDTHlOQj+keT4DkllmAbtVJD68bF91UhY4yonWKJZLd1ZUR351L3b+I6XJ1
-	 U+drGDBnQATUjdaJ/iQa1ircop8FX4VY72EVxuzDXTkV0szukYxBQdlfo8/0VKuM6ARiH
-	 aMQLqi+voggdUCFftt1FEAyBeiS4sI4i0QPNtWw4oaJd1OqT5d6ybarRWCVzLDImJBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199045;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8wRRBrWTjO92/F3+dLPnT1RVhMvtp0YE3nUrX8YGzc4=;
+	b=pAMrBikijognwF27LTe2nAMrCv35URFz3bypwGbRjN6192firOj1CD0pEdQvovT9DY3X
+	 cvf+XcY0beOYph8VH/xFtlcm9dh1rjeqdxjZK3Jr6sWpJ1L3DQ6j0NmkN+rrJ9x93oVge
+	 b5aeDoIM4mfuCAWGYGhXtYGg26jeXVm1wOdj3LO31c4ahS78Cccyj5N8rNqisqv/wF7GT
+	 ca25dCh1b7snm2A//FpxuiVHAg0m5ZyAd1G22IVzq8wlcXbwItg8jmJY8rR2SkYeGt53T
+	 yGYaKFllAvmHdsOSXttBNb9GfYQXOY8PZ5fCTZD25ffeVPfj4+AkNJC+HR+nf5MH+Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SrCyoQMw;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2Yi8hDS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9C5C606A31A
-	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 07:41:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9C5C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BBB7606A31A;
+	Wed,  2 Dec 2026 08:10:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SrCyoQMw
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0426a65e0so71396695ad.3
-        for <linux-rt-devel@lists.linux.dev>; Tue, 01 Dec 2026 23:41:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796197263; x=1796802063; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ry66AGvM4eqdL7UuNUOygnpJrWk++WSo++zr6yQPjh0=;
-        b=SrCyoQMwmvzx1Sd0VHIvTdmvA0vdt+dqBGW43S6AuxiZKLqJjT85e3/M4y6mpxxt+0
-         CAgg9ZebKtTC/LEUXmNqO/8lTU0j73H/d18vHc5fFNj2Dq9i2sz8Id0SjTDR1fDDXYw3
-         0VE8zm8pWFczK4nLA1cahjcy10efTkY3b8dRqb9v2wgQt61kiIyJlxSHT4p/Kfafcx2P
-         wEk6A0DRVUM1efpHt/zEOVyfR4ORyOK5r1472zcUInuvMC6DtJB1xqnVMvauwnvb8QHU
-         YGZXC/AzGp8ARAY4LgCi/7UXl7Iwvn5lDqHuJcfxFGX2OO1Wo5dQv/eTdaBK5l/VHKBl
-         NZ2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796197263; x=1796802063;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ry66AGvM4eqdL7UuNUOygnpJrWk++WSo++zr6yQPjh0=;
-        b=nLPt60vNl0shVR06dggxA404GixGyroEp4FeBaydUO/fOGfrDioDM/eVKHMQJLaJxQ
-         oQDgoJFsO13oA/HOr452lbM8qyDQ4YlQ7CzVK923R8zHcVUHQ2n95EI/2K85KmPOALv9
-         r0JXe8BQlgq0svpfghIBclUdZx8QpIDb6CxnJE60kZu28jBVpSkiWtfio3LAU9GpVNwa
-         meJon8P68H0qjNGCfsPG8sVihaUEq9kY7912C2JdxjmFPmTLhksJDRIw3AoK9/HPvfma
-         W4OZWBwoywK/FToa8hTYgYI+JE4+LnMiGgKdKfLOXo1Pl/dqiDErN50MrP6FIIQUOksd
-         lagQ==
-X-Forwarded-Encrypted: i=1; AL+hErEGNeo8F6fmLOIIuKWg1AfidMS+DfJdWZn8K7CUTGet3eXZlly4xTyC2iqyNZ8Qf7Bgrb2zqY+2NNc0LXLuZA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/2Bu4ewcIqL1vzqtIHHpgfqUiylfQd6poA5nvNcx/IsUBrwGfA
-	t5wfygZgCFdcaH8yecXm0YPfOimHYiwNKy8fNaxOC+Mpf4dRiOkWvdmR
-X-Gm-Gg: AZFdTZeZE5txK5wWTcWGbk1AjEJXTb0waMn5ao27wc9Bi/cAVaK+HHpz1Osq8FMdlnI
-	vSkeqVB1W7fi9l8NNRsRw1wAZDsxpDII45rJJucBMDvs309D0qeRxKbfca5HLFIwbAV3M7xvmaF
-	QiNCSa8cyIAO54o4kEjp/CTmyMbpG5rYqHHd38nXZaHit5u0/qh6aMu4mX8KAUuxit/llyBmbFx
-	4c83+AVWZs+d731XDHZDO+XqCydWCyvokMxy5JYvt6DUK4rpYdg4oynHPzVEJxMykp1jSqa23o4
-	iRgQpRf+5pB22AOQ0QhFnOLxxjDzBRolZ+xz6BitpmMuwsRqrQNHmo8I5SzK+vub4wWYRlIQQHz
-	XnF8s23AAHIFaWZ46AIXULVLKPbykiykPhf6S3WoK9t6BhOebOz9DS1n5ZzJ3UuhUEjkrW6YDAN
-	0M49Ohf4AVo6jScqeDYXwNaufbRs8josp/9dWQcVGOewlO+ipVYFFeSGEUfbsdY76jDRrfsyoN0
-	UVjQhwKlymvupI7zZLUkZpSJKQjYJ4rGcdS/dZx6NfugHAGgM5c9p487FSaYkhF2mhcRNP9fD0w
-	gmhfShtwa+iG57agYiNIEYuA1GYwLE+FFoRLHCI6gUckuoo3rgXZUIqnLxLaukKV5W+eBJeQ4A=
-	=
-X-Received: by 2002:a17:903:2f90:b0:2df:ad58:cf54 with SMTP id d9443c01a7336-2f03f2158a7mr359481995ad.34.1796197262751;
-        Tue, 01 Dec 2026 23:41:02 -0800 (PST)
-Received: from lenovo.localdomain (211-23-53-87.hinet-ip.hinet.net. [211.23.53.87])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c42a6sm198620915ad.23.2026.12.01.23.41.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:41:02 -0800 (PST)
-From: Yu-Hsiang Tseng <asas1asas200@gmail.com>
-To: linux-wireless@vger.kernel.org
-Cc: Jeff Johnson <jjohnson@kernel.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Yu-Hsiang Tseng <asas1asas200@gmail.com>,
-	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	ath12k@lists.infradead.org,
-	linux-rt-devel@lists.linux.dev
-Subject: [PATCH ath-next] wifi: ath12k: hold RCU read lock when dumping vdev and beacon fw stats
-Date: Wed,  2 Dec 2026 15:40:58 +0800
-Message-ID: <20261202074058.87337-1-asas1asas200@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2Yi8hDS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0A521F000C1;
+	Wed,  2 Dec 2026 08:10:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796199045;
+	bh=8wRRBrWTjO92/F3+dLPnT1RVhMvtp0YE3nUrX8YGzc4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=k2Yi8hDS56SbICjj20jMTLaiuieM4DJZMe/zT5P70+yUYOhFBQY6zlhdNayH7LN3D
+	 8r1JsPC7h7Dz9+2MHghcNwC89e+527BRfNK5GnhdXmKgyc7Q4vwmPfBUjyipp2UD7l
+	 0j4XRHMJ18C2jR+KbgfqBvCUuPUGy+qaPAcLnoseDD6PDIiGo0JMzz62VRoMR03DvH
+	 hpKWGgU7/t1HXvpCkWmZ8QLD78h0axBV1bjUxLVJOwPDuGLZgWqiu/XSlCc0ih1cUT
+	 AmNYC+Pl1/OHGZTVU+mwVG6DaE1tDjdMGkpglCW8OgYqzR0HjPgeFTem8zg5LsJTPi
+	 GKBib47XcMZEQ==
+Message-ID: <38a454d0-1568-453a-a5ef-3cb49ce3843b@kernel.org>
+Date: Wed, 2 Dec 2026 09:10:27 +0100
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -102,77 +51,137 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
+ kmalloc_nolock()
+Content-Language: en-US
+To: "Gregory Price (Meta)" <gourry@gourry.net>,
+ "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
+ Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ SJ Park <sj@kernel.org>, stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+ <179606232333.412063.9827468608746549903.b4-reply@b4>
+ <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
+ <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
+ <5f6a8c3c-1bd3-48ff-bfd2-acaff2ed477c@kernel.org>
+ <179613360848.412063.4518613320510841501.b4-reply@b4>
+From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Autocrypt: addr=vbabka@kernel.org; keydata=
+ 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
+In-Reply-To: <179613360848.412063.4518613320510841501.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Commit 4498664e2d58 ("wifi: ath12k: use lockdep_assert_in_rcu_read_lock()
-for RCU assertions") changed the assertion in ath12k_mac_get_arvif() from
-WARN_ON(!rcu_read_lock_any_held()) to lockdep_assert_in_rcu_read_lock().
-The old check was also satisfied by any non-preemptible context, the new
-one only by rcu_read_lock().
+On 12/1/26 15:00, Gregory Price (Meta) wrote:
+> On 2026-12-01 12:58 +0100, David Hildenbrand (Arm) wrote:
+>> On 12/1/26 12:44, Vlastimil Babka (SUSE) wrote:
+>> > On 12/1/26 10:39 AM, David Hildenbrand (Arm) wrote:> On 11/30/26 19:12,
+>> > Gregory Price (Meta) wrote:
+>> >>>
+>> >>> Should we just blanket ignore mempolicy when spinning is not allowed?
+>> >>> If another mempolicy gets added later we have moles to whack.
+>> >>
+>> >> Yes, that's what we get for merging half-baked things like kmalloc_nolock().
+>> >>>
+>> >>> I think then this just becomes a slub.c-only change where we ignore
+>> >>> mempolicy is spinning isn't allowed and always prefer local.
+>> >>>
+>> >>> That also makes the behavior consistent - no-spin = no policy.
+>> >>
+>> >> I'm not sure if that's preferable. @Vlastimil, @Harry what are your thoughts on
+>> >> this?
+>> > 
+>> > I think it's fine. kmalloc_nolock() are usually bpf allocations from
+>> > tracepoints/probes that do their own thing not related to the main code
+>> > and its policies. Preferring local makes more sense for them anyway? And
+>> > if they get remote allocations, the bpf programs will just be a bit slower?
+>> 
+>> Cool, could one of you take care of handling this in slab code then? Would be
+>> appreciated :)
+>> 
+> 
+> still recombobulating from the holiday, but yeah I can.  Vlastimil let
+> me know if you've already poked at it.
 
-ath12k_wmi_fw_vdev_stats_dump() and ath12k_wmi_fw_bcn_stats_dump() call
-ath12k_mac_get_arvif() from the debugfs fw_stats open handlers with the
-wiphy lock and ar->data_lock (spin_lock_bh()) held, but without
-rcu_read_lock(). On a !PREEMPT_RT kernel with CONFIG_PROVE_RCU=y, opening
-fw_stats/vdev_stats or fw_stats/beacon_stats is therefore expected to
-trigger the WARN_ON_ONCE() in ath12k_mac_get_arvif(). PREEMPT_RT is not
-affected, because spin_lock_bh() takes rcu_read_lock() there.
-
-The warning is a false positive: link vifs are only torn down under the
-wiphy lock, which both paths hold. Take the RCU read lock in the two
-helpers anyway, as ath12k_mac_get_arvif() documents and as all its other
-callers do.
-
-The two callers were found by code inspection, following up on an
-automated review of the above commit [1]. An AI coding assistant was
-used for the analysis and to draft this patch and changelog.
-
-Compile tested only.
-
-Fixes: 4498664e2d58 ("wifi: ath12k: use lockdep_assert_in_rcu_read_lock() for RCU assertions")
-Link: https://sashiko.dev/#/patchset/20260422180814.1938317-1-asas1asas200%40gmail.com [1]
-Signed-off-by: Yu-Hsiang Tseng <asas1asas200@gmail.com>
----
-I don't have access to the WCN7850 machine at the moment, so the splat
-itself is not reproduced; the analysis is from reading the code. I'd
-appreciate it if someone with hardware and a PROVE_RCU kernel could
-confirm.
-
-The review in [1] also claims a use-after-free in the fw stats RX path
-on PREEMPT_RT. I don't think that one is real:
-ath12k_wmi_tlv_fw_stats_data_parse() takes rcu_read_lock() around its
-use of the arvif.
-
-Build tested on x86_64 with CONFIG_PROVE_LOCKING=y and
-CONFIG_ATH12K_DEBUGFS=y, W=1, no new warnings.
-
- drivers/net/wireless/ath/ath12k/wmi.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/net/wireless/ath/ath12k/wmi.c b/drivers/net/wireless/ath/ath12k/wmi.c
-index f41138a7c6..942a3a6cf0 100644
---- a/drivers/net/wireless/ath/ath12k/wmi.c
-+++ b/drivers/net/wireless/ath/ath12k/wmi.c
-@@ -8038,6 +8038,8 @@ ath12k_wmi_fw_vdev_stats_dump(struct ath12k *ar,
- 	u8 *vif_macaddr;
- 	int i;
- 
-+	guard(rcu)();
-+
- 	len += scnprintf(buf + len, buf_len - len, "\n");
- 	len += scnprintf(buf + len, buf_len - len, "%30s\n",
- 			 "ath12k VDEV stats");
-@@ -8116,6 +8118,8 @@ ath12k_wmi_fw_bcn_stats_dump(struct ath12k *ar,
- 	u32 len = *length;
- 	size_t num_bcn;
- 
-+	guard(rcu)();
-+
- 	num_bcn = list_count_nodes(&fw_stats->bcn);
- 
- 	len += scnprintf(buf + len, buf_len - len, "\n");
-
-base-commit: 92adc530e9b0c1f680a3b78326e069b55ccf2029
--- 
-2.56.0
+I haven't, feel free to. Thanks!
 
