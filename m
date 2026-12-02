@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.82
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221554;
-	b=OA2JzjME+sqhNuLvUFYzFqO8ajpTatZXQGABnjsq54eZiZNcZL5PcYwABthzQhJul21x
-	 S/rvJyutc5KfEWVfm6JgqKVrnc/hbpJNpBVQsbWbqDAKQoAzBkWpFrKGJpudFZFbYOKZL
-	 cvNiGYBdjjkQ8sLBzuuDzTv1DdpdValGXHqgcGxfnkGpfCkrHQybBrgs7aI4H2946oQLF
-	 xmCe0IDUW/OLDukMGCLz08Ahxo5yRzJa2moZgicbsIlmSMqOPWbCGV4HPAmiBoEYMXn9k
-	 aV9SM0XdcJ8mzN31GVjew6WpNl3tKBtVHI7aEmHhyxFFvt6BEygUb/0THSz42b0Szcg==
+	t=1796221566;
+	b=1PPeLWmAQaom1O9lpjJqPGKFgJ490iFdt0USnMXNxWSGXSZy36/dafDn1KHPRezOnfOd
+	 Oes9OUpy7a8h52LV10QiqhYNG4iRr8HdwZOZLsBWy+Efv/EP5t/QTJPkKIQjSNAOJ9Lee
+	 zIapp9riemyMKaVyDXKbA+NXXd51lDfnWWM6e3K82fHxeN5pGTN/FT45uwfUj2tYngJs/
+	 PWPGmaHv/SSnua7oU4yJiEUrCXukYfXmjwuM/syQ0Ub0XfHwsOLl1v97bn1zMva0/H+zr
+	 RQGkVHo3TnvRMQaZu70qETakqBn351zMGRjvJmFNJ5jHtIPsx396eXISoOkDMD+BbSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221554;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221566;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=fMkJYWI/wqtpQP/XiBhObjpDipgoOhKIZtj1mmYC2hw=;
-	b=mHNMDMd9ftsc/fYcMSy+8XYFsaFARHcj2p3k24xDKjSu0B/m+ajjmungTDuQu/Wc+/w6
-	 FIIulyovsnUPRCOf4Wwtfm0n46Gn8MLiOTk39isVe/5MUa6g0jzCrVRg1FI+nbWDuW9xH
-	 e1MootWwAWCexM+IluP/XqEu4HSpaf/W/9eN7sKd8Cd+U6ltsfsiKkCIMnynwZ1IMPblM
-	 1vZdz/3UciZR10ER7wjTtn1VK2hsVcH25Tt/tuFlaNstrOAj2lJLLIE3PzxlJGYzflLYf
-	 dsIpdbZcEPcNR9hDZIl2waGhO3UQjQwf6BkwGuDDO85Ynw9rY1epzDUUqOvGziMKNSw==
+	bh=RMtAeSZveH3VHgQ53RF0HVq4dIpkaNpN9R8OsxG7l1k=;
+	b=5hoaDz4eL2fGMjaVDVu6U8PovY6G59ha7LqRfKyrksPCbIYAlegZyR9wXRn+aa08l1C0
+	 5mDDwXiCkEUI19FfjqrRc0i2nCzyRbcY35QvMLLNCkAJrn7c9Qw2DQtNxpKJUvErEyNs/
+	 KqJuKjrkS7qkHfiBQfV99+aGHmIfFf5wgLVnrIIvChxOnNfYxkYU10zy36Uu6TSD1+bEE
+	 RBRyCIlVrdrNaTRaD52gtOB/qbUdIP81oStd4ChjR+1p/RnAqhzy6idF51y7YBR9aTviy
+	 zzXjtLlOGydr1DU0eQ2PSNnAmVIWexpWiNi+zsV/7ZsAyMab6R70ES6/VLCtqP0Ngew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OSq3cJO+;
-	arc=none smtp.remote-ip=91.218.175.62
-Received: from mta0.migadu.com (out-62.mta0.migadu.com [91.218.175.62])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FqM7fi1U;
+	arc=none smtp.remote-ip=91.218.175.82
+Received: from mta0.migadu.com (out-82.mta0.migadu.com [91.218.175.82])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C22F6606A327
-	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 14:25:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C22F6606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9149F606A32D
+	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 14:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9149F606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OSq3cJO+
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FqM7fi1U
 X-Envelope-To: linux-rt-devel@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=2S6Y7RWoz8RSdQ4diYnHuQodgCKx7+pHR8YjCIEb0S4=;
+DKIM-Signature: a=rsa-sha256; bh=fCz9fDr406n0L0HmvdRPjZRliaEX2AZFk4mpornjfO0=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796221551; v=1; x=1796826351;
- b=OSq3cJO+//kAklKuwYgilfTKZeeKbCeHtNZIxXh5lA09vPfiiZuj9mCXJ6U/pAJl8bzsPWNy
- TRjYzwKV6I3aKNNXQPExv58os4IxRN7VSChkCLiBYNhJHHYAGpGprpOjbMgpH4BjzPFyYrbkvFf
- WiRYMRP4O4hSKr+2HFhCwz6o=
+ t=1796221563; v=1; x=1796826363;
+ b=FqM7fi1UQyn/4wg2uDr1L9TujXi0E4Hf5n4x5AHvX1rSIVVI5Ydov/tR3QNG/F7gdGcw/ARh
+ 47LI4isXaiLOoFTOAYJsYU2KKuqxipW7zRukVGVtT7/NjtoQIYXNCSeEXuYSuz/iRwqG5gb+dGm
+ gn4wYIZ7qxfcpG+pyMqW+DmE=
 X-Envelope-To: linux-rt-devel@lists.linux.dev
-Received: by mta12.migadu.com with ESMTPS id 34be4ec6d8f8db3a;
-	Wed, 02 Dec 2026 14:25:44 +0000
-X-Mizu-Trace-ID: 34be4ec6d8f8db3a
+Received: by mta12.migadu.com with ESMTPS id 405b6214515c38cb;
+	Wed, 02 Dec 2026 14:25:54 +0000
+X-Mizu-Trace-ID: 405b6214515c38cb
 X-Migadu-Flow: FLOW_OUT
 From: Usama Arif <usama.arif@linux.dev>
 To: Andrew Morton <akpm@linux-foundation.org>,
@@ -81,11 +81,10 @@ To: Andrew Morton <akpm@linux-foundation.org>,
 	riel@surriel.com,
 	shakeel.butt@linux.dev,
 	kernel-team@meta.com
-Cc: Usama Arif <usama.arif@linux.dev>,
-	stable@vger.kernel.org
-Subject: [PATCH 3/4] mm/filemap: don't drop dropbehind folios with interrupts disabled
-Date: Wed,  2 Dec 2026 06:24:38 -0800
-Message-ID: <20261202142513.2951661-4-usama.arif@linux.dev>
+Cc: Usama Arif <usama.arif@linux.dev>
+Subject: [PATCH 4/4] mm/fadvise: drop folios under writeback on POSIX_FADV_DONTNEED
+Date: Wed,  2 Dec 2026 06:24:39 -0800
+Message-ID: <20261202142513.2951661-5-usama.arif@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261202142513.2951661-1-usama.arif@linux.dev>
 References: <20261202142513.2951661-1-usama.arif@linux.dev>
@@ -100,40 +99,188 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Forced-threaded interrupt handlers pass the in_task() check in
-folio_end_dropbehind() but run with interrupts disabled on !PREEMPT_RT,
-and invalidating the folio turns them back on. ext4 RWF_DONTCACHE
-overwrites hit this with threadirqs until commit 7d7c9c83c822 ("ext4:
-complete dropbehind writeback in task context"), and folios marked
-dropbehind after their writeback was submitted still can.
+POSIX_FADV_DONTNEED starts writeback on dirty folios but skips folios
+under writeback when invalidating. With large folios one writeback bio
+can hold hundreds of megabytes, none of which leaves writeback until all
+of it completes, so on XFS DONTNEED right after writing a new 256 MiB
+file left all of it cached. Syncing first avoids this but blocks the
+caller, and RWF_DONTCACHE does not help writers using a shared mapping.
 
-Skip the drop when interrupts are disabled. The folio stays cached, as
-it does when the completion runs in hardirq context.
+Mark the unmapped dirty folios in the range dropbehind before starting
+writeback, and the unmapped writeback folios after it, so that writeback
+completion drops them as it does for RWF_DONTCACHE writes. Marking the
+dirty ones before submission lets their writeback complete in task
+context, where they can be dropped. Folios that were already under
+writeback and complete in interrupt context stay cached.
 
-Fixes: ae21c0c0ac56 ("ext4: support uncached buffered I/O")
-Cc: stable@vger.kernel.org
+Skip the folio extending past EOF, which an appender calling DONTNEED
+after each write would otherwise have to read back. Only do this for
+regular files on filesystems that support RWF_DONTCACHE: those are
+prepared to drop folios at writeback completion, and unlike block
+devices, regular files rarely dirty an unmapped folio without its lock,
+which would race with the WB_DONTCACHE_DIRTY accounting.
+
+On XFS and ext4, new files and overwrites, written with write() or
+through a shared mapping, were then dropped within a second, apart from
+the EOF folio; before, most stayed cached.
+
 Signed-off-by: Usama Arif <usama.arif@linux.dev>
 ---
- mm/filemap.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ mm/fadvise.c        | 60 +++++++++++++++++++++++++++++++++++++++++----
+ mm/internal.h       |  1 +
+ mm/page-writeback.c | 23 +++++++++++++++++
+ 3 files changed, 79 insertions(+), 5 deletions(-)
 
-diff --git a/mm/filemap.c b/mm/filemap.c
-index a49cca600f8c3e..6674c4ef8fe036 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -1663,9 +1663,10 @@ void folio_end_dropbehind(struct folio *folio)
- 	 * but can happen if normal writeback just happens to find dirty folios
- 	 * that were created as part of uncached writeback, and that writeback
- 	 * would otherwise not need non-IRQ handling. Just skip the
--	 * invalidation in that case.
-+	 * invalidation in that case, and also when interrupts are disabled,
-+	 * as they are in forced-threaded interrupt handlers.
- 	 */
--	if (in_task() && folio_trylock(folio)) {
-+	if (in_task() && !irqs_disabled() && folio_trylock(folio)) {
- 		filemap_end_dropbehind(folio);
- 		folio_unlock(folio);
- 	}
+diff --git a/mm/fadvise.c b/mm/fadvise.c
+index b63fe21416ff21..6e7b86f072fe84 100644
+--- a/mm/fadvise.c
++++ b/mm/fadvise.c
+@@ -13,6 +13,7 @@
+ #include <linux/fs.h>
+ #include <linux/mm.h>
+ #include <linux/pagemap.h>
++#include <linux/folio_batch.h>
+ #include <linux/backing-dev.h>
+ #include <linux/fadvise.h>
+ #include <linux/writeback.h>
+@@ -28,6 +29,43 @@
+  * deactivate the pages and clear PG_Referenced.
+  */
+ 
++/*
++ * Folios under writeback cannot be invalidated. Mark the unmapped dirty and
++ * writeback ones dropbehind so that writeback completion drops them, as for
++ * RWF_DONTCACHE writes. Only filesystems that support those can do that.
++ */
++static void fadvise_mark_dropbehind(struct address_space *mapping,
++		pgoff_t start, pgoff_t end, xa_mark_t tag)
++{
++	loff_t isize = i_size_read(mapping->host);
++	struct folio_batch fbatch;
++	pgoff_t index = start;
++	unsigned int i;
++
++	folio_batch_init(&fbatch);
++	while (filemap_get_folios_tag(mapping, &index, end, tag, &fbatch)) {
++		for (i = 0; i < folio_batch_count(&fbatch); i++) {
++			struct folio *folio = fbatch.folios[i];
++
++			/* Don't mark the EOF folio, appenders write it again */
++			if (folio->index < start ||
++			    folio_next_index(folio) - 1 > end ||
++			    folio_next_pos(folio) > isize)
++				continue;
++			if (folio_test_dropbehind(folio) ||
++			    !folio_trylock(folio))
++				continue;
++			if (folio->mapping == mapping && !folio_mapped(folio) &&
++			    (folio_test_dirty(folio) ||
++			     folio_test_writeback(folio)))
++				folio_mark_dropbehind(folio);
++			folio_unlock(folio);
++		}
++		folio_batch_release(&fbatch);
++		cond_resched();
++	}
++}
++
+ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+ {
+ 	struct inode *inode;
+@@ -37,6 +75,7 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+ 	pgoff_t start_index;
+ 	pgoff_t end_index;
+ 	unsigned long nrpages;
++	bool dropbehind;
+ 
+ 	inode = file_inode(file);
+ 	if (S_ISFIFO(inode->i_mode))
+@@ -111,8 +150,6 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+ 		spin_unlock(&file->f_lock);
+ 		break;
+ 	case POSIX_FADV_DONTNEED:
+-		filemap_flush_range(mapping, offset, endbyte);
+-
+ 		/*
+ 		 * First and last FULL page! Partial pages are deliberately
+ 		 * preserved on the expectation that it is better to preserve
+@@ -135,14 +172,27 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+ 			 * file cache which is not what was asked.
+ 			 */
+ 			if (end_index == 0)
+-				break;
+-
+-			end_index--;
++				start_index = 1;
++			else
++				end_index--;
+ 		}
+ 
++		dropbehind = end_index >= start_index &&
++			     S_ISREG(inode->i_mode) &&
++			     (file->f_op->fop_flags & FOP_DONTCACHE);
++		if (dropbehind)
++			fadvise_mark_dropbehind(mapping, start_index, end_index,
++						PAGECACHE_TAG_DIRTY);
++
++		filemap_flush_range(mapping, offset, endbyte);
++
+ 		if (end_index >= start_index) {
+ 			unsigned long nr_failed = 0;
+ 
++			if (dropbehind)
++				fadvise_mark_dropbehind(mapping, start_index,
++						end_index, PAGECACHE_TAG_WRITEBACK);
++
+ 			/*
+ 			 * It's common to FADV_DONTNEED right after
+ 			 * the read or write that instantiates the
+diff --git a/mm/internal.h b/mm/internal.h
+index 8942e57744a96e..7a64b5c27f3064 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -626,6 +626,7 @@ static inline void hugetlb_folio_restore_rsv_on_unmap(struct vm_area_struct *vma
+ #endif
+ int folio_unmap_invalidate(struct address_space *mapping, struct folio *folio,
+ 			   gfp_t gfp);
++void folio_mark_dropbehind(struct folio *folio);
+ 
+ void page_cache_ra_order(struct readahead_control *, struct file_ra_state *);
+ void force_page_cache_ra(struct readahead_control *, unsigned long nr);
+diff --git a/mm/page-writeback.c b/mm/page-writeback.c
+index 5939f781fc5402..13f4408f068d5e 100644
+--- a/mm/page-writeback.c
++++ b/mm/page-writeback.c
+@@ -2654,6 +2654,29 @@ void folio_account_cleaned(struct folio *folio, struct bdi_writeback *wb)
+ 	task_io_account_cancelled_write(nr * PAGE_SIZE);
+ }
+ 
++/*
++ * Mark a locked page cache folio dropbehind, and account it in
++ * WB_DONTCACHE_DIRTY if it is dirty.
++ */
++void folio_mark_dropbehind(struct folio *folio)
++{
++	struct address_space *mapping = folio->mapping;
++	struct inode *inode = mapping->host;
++	struct wb_lock_cookie cookie = {};
++	struct bdi_writeback *wb;
++
++	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
++
++	if (folio_test_dropbehind(folio))
++		return;
++
++	wb = unlocked_inode_to_wb_begin(inode, &cookie);
++	folio_set_dropbehind(folio);
++	if (folio_test_dirty(folio) && mapping_can_writeback(mapping))
++		wb_stat_mod(wb, WB_DONTCACHE_DIRTY, folio_nr_pages(folio));
++	unlocked_inode_to_wb_end(inode, &cookie);
++}
++
+ /*
+  * Mark the folio dirty, and set it dirty in the page cache.
+  *
 -- 
 2.53.1-Meta
 
