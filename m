@@ -1,106 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.104
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796234540;
-	b=adUxzhe52LAc2eklemyJ/GB1bAH95uGefHqRT3tu9xsELuKJpFwL++2dgZnSU9dTuLQd
-	 SaJCvkE97Ve1gcS/zFjzACvUqAXrZKiFTlhLWLbksNkExVv7SHylyejPTmcjXyvnlatDv
-	 xv0h/MbLtz4JNUEy0IovRvNz57AjRVzcQNBgdAHLYZFahEl9uNYAcmC+jSGSmVBlBslDu
-	 BSgBQG0nki9H+2jFoGuUQkGZkQ+I0qAFfcnxw4792PkM3UItOalvJlqE1+bbBKjN/Cj6C
-	 3pwIX4rGtc5IXxPfHvAIvbLB/AIidfI0X9QM2dKFRwyhwU+utrEiBJoYxBxRDAlmcTg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234540;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=R0K8IgYcQ4j7nurYQUjRTl76ww/xe0CejQiBJdyd2P8=;
-	b=GhwfkJm1uslTEK71XmG4Td2r2od8xXj+lTGDPHlCo5QHa+juMjJwwNvsluFprKiazT83
-	 Sg0ljsD5YuAcKN+cL1cDOx8VdovvYq/OAvJ5l9nEPQKFae1GDW32J9BaEAFna8t4HEWEC
-	 6c/os3MSLz3n/JxBwuAPNi8JShic9iXRqCA9XKbeXRbhAq1A7/c9SXCt30CpKYyb5R3/3
-	 CH4t1MEAiOhXOY9a9aK+8A/PmaPKewncRtzilyaETWCxioGzLZaiSKc1ZfNBF1cneSoY8
-	 ECHRBn1nxP/fY8FhIu8Q6HzeWar08VsyTu5PxC+PxpXdu9eX/fT7XUa2/e/J5ZTi3MA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=M2EqLcqI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.104
-Received: from YT3PR01CU008.outbound.protection.outlook.com (mail-canadacentralazon11020104.outbound.protection.outlook.com [52.101.189.104])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796236923;
+	b=vm9aKObwWlQ9ikPvE5uNwvXdOr0Mcs1L8tPFawyIHkTc3DTiFyeQ1leVe5zDI0lozuq4
+	 GQWUr+ZzzdT0zt51FkXZUkC0ASGRsj1QaVb26MkxXKC7Xw+n5cP6W08TMMF3gyID57bIp
+	 8fej6+VygTw48sr6RdbL8IoqRL2IJar9IR+ACz2NiNUjHTZ2klul0LYdchStVwwCS73k7
+	 KmTM/WlzGafjXXl61C4nCWUrtmcX2blEUEKbPbYMr21xVAvWS1B/xphyaCVREtd3XodgD
+	 aGSxPuxLy7O23qjU//bGYqFfEmOp2eGh3UbPsbcCF5WFD7TMm8+KXnLjFejgUEqSiyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236923;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=SMiMLR4A1RiuplKT3gLQ23d1/Svv1Su66wcOxoD5jJs=;
+	b=g4ecPdn381YOXFHMXbWIyQLbJtt+j2wYcZQpsnHepvPv/XrP2QlTW3pg0pekipFTzSUE
+	 BuMf+bqkLPrbkEmjVY7mUHWfpPyO8Xl5GNMwW1w9Gn6uXqKWBifBbdoakFQbhmLtkm7pA
+	 uCw9eHr5HQgP0eVQhoTCF3ndOrHHtzm/30qKKhgFxZ4mxLocZ6c05dc4+QN6Y5EZPK0VB
+	 jYtDWK2kiRfvvuUDtMUgwSdngqX7nlMrpS7phYy+GIBhxFikiZpAspJG4HktBjHqXtlCE
+	 dDWcW09dLRwp/q7kDF02+t7NUbpRNse2tup1WD1QZC+8WuwztuSC1r5nwEWHpXOqEhg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DC126Eax;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90830606A32D
-	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 18:02:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90830606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E85BA60A5BE7;
+	Wed,  2 Dec 2026 18:42:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=M2EqLcqI
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ihh/g6Vj4wilpbWMI4xHRUqyU1CgVqtqcmchtc99BjW8EJ/tEdsMECPRZjSwH9rMFJb9I7dhFXNuLvggBXJQ5ZFHIPDCOxJ0srG22+nzosQGmcfe+sdb1rQQxh5Nob/fJnQhFK4uC6DpudGKDRccUFq0H55bz0ptxKFcAuUEw+2dyZpc2Qg+XT98ncaK1asfqpRpZrGSeKu+kR5H7MEBGIIjheekISO7ciHNb/bZRzrtTtf1sjn9gKtRQhf/dnxOoS+B3R3PyGf7+pVwKq9pgMINCTiEmqyE5C3GxOhGxPmYkK4iA7gFbTj/AOi4jV8Vz2eTaYYRnS6np4N9OkjrcA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=R0K8IgYcQ4j7nurYQUjRTl76ww/xe0CejQiBJdyd2P8=;
- b=fWML1tCY+jt/VOAcwrmKtQp8kdWQFbfyC6IgirStOrabMfr6yP5EWEjKMIZYWRvjQZAJhS38tw77VpR84BpAeXHr47pg2fqonJl+vHws88+hNz9wTfFVY1+5rfmNiigwGP89p8wxk75dxIcHW0CaHbFcA5VmktLezalfxeoqwn+6Qykv/8F+CTbf4N1jQR26uONXaeQiRyP83cZU+DKxaZUVSZ/06G9F8OtvQIoodEFkAQoDZ5AuyEnqJr5xhS8MrZUVoSqmcM1macFPLDOZq+8aaXAl4Nx8LgLjo4x7+ib6HXBAejwnZl1H7xMBDAdYeeAxpUt3fHIwfr/ZdzjuRg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=R0K8IgYcQ4j7nurYQUjRTl76ww/xe0CejQiBJdyd2P8=;
- b=M2EqLcqIERzaQTzs7xiBWxBxUZT+sxRBuwkCXf/qIXwwJrEpqqwroQf1AoWldt9DWR5K2X5zlB9CLC0oTQ/Peqy+B+aXlS3QaiL1W9Myt6a9WUUg1LNf7aoYGe2HX1GBMkSUBfzIPL0aLy4e+u5Z/R2gmkTJ0qcCYkXeyYmcurlREY4LSffxWzWcLNbRooBtduH4d//Sa14s1yBwGlZHXYJwTBilQPK2TJQSagm75d7wrSIIRidJW1aO4F8e8MqHkjh0axYv7VTfkW1l3Q4YXdRcZE5jHVBfzSYooGRpMIdHwiqfBmJ9BjiAQFrkfGG3FUxCEJ6NXaTxKwx7c+Xv1Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by YT5PR01MB10882.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:136::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 18:02:15 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
- 18:02:14 +0000
-Message-ID: <9430f4cd-bdb6-4003-98a2-740296aed499@efficios.com>
-Date: Wed, 2 Dec 2026 13:02:13 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v13 05/36] sched/deadline: Keep a departing constrained
- task until its next period
-To: Juri Lelli <juri.lelli@redhat.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
- tglx@kernel.org, will@kernel.org, boqun@kernel.org,
- dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
- luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
- mathieu.poirier@linaro.org, longman@redhat.com, ridong.chen@linux.dev,
- tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
- bigeasy@linutronix.de, clrkwllms@kernel.org, parri.andrea@gmail.com,
- m.szyprowski@samsung.com, kayracizmeci@gmail.com, weihengqiuu@gmail.com,
- linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- oleg@redhat.com, brauner@kernel.org, stable@vger.kernel.org
-References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
- <835511935d961be832cbaf24e902762d1926e611.1796146461.git.mathieu.desnoyers@efficios.com>
- <axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.remote.csb>
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.remote.csb>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YT4PR01CA0290.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:10e::23) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DC126Eax
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1FAC1F00893;
+	Wed,  2 Dec 2026 18:41:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796236922;
+	bh=SMiMLR4A1RiuplKT3gLQ23d1/Svv1Su66wcOxoD5jJs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DC126EaxV+LVU0+5sS4XQ4eCJuE1/qmcXypbspeM5wDv6l51khoyX3Q1njpHZjBrx
+	 WXOTod9rflcUfKO1IkwQUx4X17d++sWnTmcmBnKN722NWhF/P68Q4fGmBZiLcMbNcr
+	 MFJydea7VpzxpQqbFhRED55BkDDUBuk3t/NCOxhFBXPQCriXLZrNaigvzhzg1mVSkr
+	 I9Rc9NSIgQ2k1Rcj9SFtPGhh3RDldKMJe83j99OsyJcmWJX8aQB+5H+uW1amlzH0HJ
+	 1cJV3iAUQ5SsHN6f0GhvXfB7Rf+6JGVIgWiHZnonaQT/H8y5/hrDI/6gBOH9Ao5wI5
+	 r5fBjrNzo9ZjQ==
+Message-ID: <84375aa4-d7d6-476b-9d21-a4fd8d7ee36b@kernel.org>
+Date: Wed, 2 Dec 2026 19:41:41 +0100
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -110,190 +51,143 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT5PR01MB10882:EE_
-X-MS-Office365-Filtering-Correlation-Id: f7184bbd-8828-4c6b-3e52-08df509e6510
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|22082099003|18002099003|56012099006|10067099003|261028144727099003|261022105027099003|261022113327099003|261026121527099003|261026140227099003|261009223027099003|9063799003|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	cogoA+k/KgQDhbJPWxqubXR53hzksf0ron3s4StaLE0xrZ7vfMAXVllCIr7pyQmTsK4o0GcXoos1OCQ0NQNleXkQotL1eoDdUEbqW8KjtH2GI/jVN/BK8L9jO3kJXamLwas5clTHUiDSPDMMfc38U2XRrU6EU0GfbGqcbac2/Mi3tM+It7ykpq93iq7/SkEdD0cJhL5tcRhrJYZj6okywhLAmuY/tlwb8ol0qFWkRFjhH1ffmf49HnD+rvA4juxwCwXNaejh4gTg6VweGMglgpTg/uMZVe/nHMIlnbUbRQcmTkZ6NGDsgWSHKcDQj2F6iV5Kx+cYuFF8mUE/Pb5ZSoG//piwFuc+LTkb9UWKXqVCG37mXw+47NO+KaKbdGIxYcZMpuPEGj47uQYx3RfhWEWo0dE+YjiNmB/ZX5GJoKtMIjD0zf8SuR/gxLS2f9/JtoTbup2mnMZz9d8CKchse2YEsjqia7DiESCqRMH3cLw0Gi39xeliYqPwdSJg2F+aZ9RnZ1HgieM02+WVu65tCAUkYcrHr95BEro1lFeOPfdymIy42icKjRGLUvy9FnCb4pjvg81PfRlIo2IoUpQYMK2tBmcn1IydD/AQyfTReH8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(22082099003)(18002099003)(56012099006)(10067099003)(261028144727099003)(261022105027099003)(261022113327099003)(261026121527099003)(261026140227099003)(261009223027099003)(9063799003)(4143699003)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eElmcllqZ0NMYVRqQ1dBcXkzc1oyeHJDYXMrM2ppYW9SVHlwM0lDQko3TGJT?=
- =?utf-8?B?VTNVRlFwQzhYOHI0UTlvVmZVbm1Ncm4yZHA0NnUydHVLWUdXbHNVZEdwWGNB?=
- =?utf-8?B?MTltd3RTT2lLZ1c0Z01VbklYRG40dUVwQWg0Y0ZPYWVpekR2NWo2aVNsMUxk?=
- =?utf-8?B?RmRNbDNvUER2dzBWa2gyNDJGWXd2Q0MzbzBMZXFoeDE4OHlxSTdTZENXUjBO?=
- =?utf-8?B?bGowLzZUQXphNE5JajJFbmFUdkxZL3h4NndkdGJNWngrbUVSMyt6RjZ2VHZH?=
- =?utf-8?B?RlBUUVkvVjBvQ0dYOFVLa3VpQk1MTlUvYUhRTElmMFNyWTREdTNiRDg5MHFU?=
- =?utf-8?B?M1ZDWmd4RTRGWjZHKzhqb20vZlJZWTZjRDBzVFNGc1FoSnAvL2puWjhuMnN6?=
- =?utf-8?B?Sjg3eVhuTmFPVFNBK2xkT0lYYzVIV2xMK3U3cDBRaUhsQnBsYVBXTWoyVklj?=
- =?utf-8?B?QU00alg5Y0s3ZENKOG9QeW54eGZLWmRRZmh4bkp6RjV4T1hPNmtnMVhENWpP?=
- =?utf-8?B?TnZCdXVUZG9DMkFXc3oxaml0S1VFTWFEN2oySkg2Zk1xV3NCQU5qcVBGS1lE?=
- =?utf-8?B?a1pEaXZHL0o1dmhLMjNrcDZRajhLS3lOMExjQlNEUjZRWUxEUkt2dnp2NEVY?=
- =?utf-8?B?K2QvWCtDSlBaeUEyUVYvb3UyeGpRMi9kaW9uZjVPZ2VSR3V1N3QwMzM3L21S?=
- =?utf-8?B?OVhGN3BCajI4cTRMYnFiRzBMNUpaUzYrUEZDaXdsb0U3MUFyYU5wSGJ3UlB3?=
- =?utf-8?B?ZTZtajQ1TUNyT0xMa1NTenNPRDNFN1djSk9JbkRUVXFmUGhMVzRxNTB4enlv?=
- =?utf-8?B?cGw0VERBOEU4WUZTcFZnWEVvR1FkUUloM3pwYWVEZVhWbko4UjlvUzhEWFhX?=
- =?utf-8?B?WnFXU21qQXhTUEZiWVhnV3FRTituemJlWVo2Qmt6WWJpdHErZ2RvcjROUkpF?=
- =?utf-8?B?aXVSSERid0dUSmhWS3h2ZW81RFkwdzFGenFaWlM5K1NyM3ZPV0R1RDdQRFlV?=
- =?utf-8?B?UENRdzJWZHFSclFrNjFVdWxSZk5QNDdjVHdKTGRXbXZGZFhxOUFZUCs1UUND?=
- =?utf-8?B?Um8zNXdQdGo0UTJEVGJMZW9sRG0rOFJ2STFmQWpMc3NlTHEwdktnRGNMUm5j?=
- =?utf-8?B?dGthNzI2c1hQVDdNd293S0tLOVFkSFYxODN1Rk1LVHpBeWJrblFheml0REJV?=
- =?utf-8?B?Vm9JZS9TdlVUcklKYVFOaTFRTjVUZ3JnMmNSbUNLZDR2REQxSmlEZ283dGMr?=
- =?utf-8?B?L0JvVGZXRjNYeGRlMTg0ODRpak15NzVadFhHOWxNNHMrMFlsc1RCYlFIRUM5?=
- =?utf-8?B?Q0VmSDc0NzBTVmxkcWZOWVkrZzBrcmhlUGxIaEdYdHNQQlZUTnNVSlBvS0ha?=
- =?utf-8?B?SDBzZFVGbjNCbmdZUE9ZYTZoTnZ5SklQNG9NU3VkKzdORVN0cHEwaGo0bWlm?=
- =?utf-8?B?UGtRVTUza3Rxd0h4OG1rRExURzlBU0hWRFh2dW5MaldudnVKWERYTjFsUW4w?=
- =?utf-8?B?NlZOeS9TRkhrUlBDWEU0TnRpUTJxekk0QkF5WEJ3RzZEN0luMmlhemRXR1du?=
- =?utf-8?B?ZGh5ek95bmN3Um4wU0VFQW1BNWtEenJzZmUrZDkzZFdBWmc5VWoxTHJXN0x5?=
- =?utf-8?B?RnYxRkJwbGMyTkMxTy9YVUNzck51bWYxT3ZmZitKQ1ppaEUyYTR1WVhGL3FT?=
- =?utf-8?B?M24wa2tlcVA1ZnZiNlVvMnRGK2g2QlRHai9qcDlSeTZkSkdaaEhIM3VpdDZ3?=
- =?utf-8?B?a0FYeHRPbk14TEFOcHBFMjByRXQ1WllYN0c2TTZ5amhYT0JzNU9pZmVtMDBZ?=
- =?utf-8?B?WXFOV1k1WU1CL25aR0xveDdhWXg0d09uNFFPNmdTeFl0ZzdyaERFSnRnd3Jp?=
- =?utf-8?B?ZDluSEFHdFBjVi9MRG9scDF6MUNNdDBrdCtlRHRQS1IvUi84TU1rLy9ZS1hR?=
- =?utf-8?B?b04wTXRUaURBSXZqdlpmVGlXcnVPejlqaFNiQkJ4SXJBSjFwM0JvMFJNSnVM?=
- =?utf-8?B?a3RPRW5DUHF2NE1vSUllalJoZnVPakF1RHl5dittUzFWM09YOThieDNQVEp5?=
- =?utf-8?B?ckRJZjcySVRveVF0TVArMVV1RUwwYm8rdytTR09qMEczOUVVU3RxZHE3a29t?=
- =?utf-8?B?anBMdTg2MUVYbHFDVGVTM1phalU0WWZOdEFNMkNLV3grMlRTbFd5Vmd4bTVF?=
- =?utf-8?B?UWhuRU9BQ3lzZFI5eFpERzM3RDVnWm4ydnd1eEViTVpQY3VPNG5hMEt4eUNG?=
- =?utf-8?B?ZWJmV2NsRERsQVpKeWgyMHVWMWNEY3kxM1BheGtBcHdBSXlJelQ1elJRVGtH?=
- =?utf-8?B?MWIyRkUvWjJtYXR0Rll2WHpXUFdzSndRRmExT2hoTUdDbUdDbGpTMzVzNUs2?=
- =?utf-8?Q?rhjQEB1fkO3GhElg=3D?=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f7184bbd-8828-4c6b-3e52-08df509e6510
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 18:02:14.1364
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Qjk3HVEitFUdVE9K81sX+OPDfWHf5XltEJzqQpULIpMSL+PKmoccy0Fv6BQSJzjSCGPL1i2UXbnEp6MISk65TV8Xp9BTkeyieWF1MA1H0Ew=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT5PR01MB10882
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 30/32] mm/migrate: fix KSM oddity by checking expected
+ refcount without mappings
+To: Zi Yan <ziy@nvidia.com>, Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
+ Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
+ Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-30-f66094116801@kernel.org>
+ <DNAEORLU5NJT.356GC2XF1PXLG@nvidia.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <DNAEORLU5NJT.356GC2XF1PXLG@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Juri,
+On 12/2/26 18:00, Zi Yan wrote:
+> On Sun Nov 29, 2026 at 5:07 AM EST, David Hildenbrand (Arm) wrote:
+>> KSM can add page table mappings to an unmapped folio while it is locked
+>> and getting migrated. While that is completely inconsistent with
+> 
+> The first sentence is confusing, since I read it as if KSM adds mappings
+> while holding the folio lock.
+> 
+> How about ?
+> 
+> KSM can add page table mappings to a folio that the migration code has
+> locked and unmapped.
 
-On 2026-12-02 15:55, Juri Lelli wrote:
+Yes, much better.
+
 [...]
-> The fixes first; neither is new with this series.
->
-> 1. check_dl_overrun() clears dl_overrun with a plain store, without the
-> rq lock.
-[...]
-> Clearing it under
-> task_rq_lock() should do (siglock -> pi_lock -> rq lock is already a
-> valid order, from signal_wake_up_state()).
 
-Agreed. The planned next version will have it as a new patch, right
-after patch 4. check_dl_overrun() will call a new helper,
-dl_task_clear_overrun(), which clears the flag under task_rq_lock().
+>> +++ b/mm/migrate.c
+>> @@ -914,7 +914,7 @@ static int __migrate_folio(struct address_space *mapping, struct folio *dst,
+>>  			   struct folio *src, void *src_private,
+>>  			   enum migrate_mode mode)
+>>  {
+>> -	int rc, expected_count = folio_expected_ref_count(src) + 1;
+>> +	int rc, expected_count = folio_expected_unmapped_ref_count(src) + 1;
+>>  
+>>  	/* Check whether src does not have extra refs before we do more work */
+>>  	if (folio_ref_count(src) != expected_count)
+> 
+> Sigh, another special case to clean up later. Anyway,
 
-> This is also the reason dl_inactive_pending is a bool at the end of
-> the struct (8 bytes more per task at this point of the series)? With
-> dl_overrun fixed, it can be a bit like the others.
+Yeah, KSM should just take proper locks. I played with that but it turned too
+ugly for a quick fix.
 
-Yes, that was the reason. With your approach below, the planned next
-version will not need dl_inactive_pending at all.
-
-> 2. sched_dl_overflow() admits a task coming back to SCHED_DEADLINE
-> before its 0-lag time with old_bw = 0:
-[...]
-> Discounting it when the timer is active (and, after your patch 6, when
-> the recorded root domain is this dl_b) would make the two consistent,
-> and would also close the window where patch 6 counts both.
-
-Agreed. It will be the second new patch. A new case of patch 30,
-params_return_full, tests it. In a partition with no room for two tasks
-of 60%, a task of 60% leaves the class and comes back before its 0-lag
-time. Without the fix, the return gets EBUSY.
-
-From patch 6 on, a departed task records the CPU whose root domain
-counts its old bandwidth. The old bandwidth will be discounted only if
-the task comes back in that root domain. sched_dl_overflow() will then
-swap the old and the new bandwidth in one lock section. If the task
-comes back in another root domain, the old bandwidth is still removed
-in a second lock section. The cover letter will list that as a known
-limit.
-
-> Could you add these two as separate patches ahead of this one (or I can
-> send them, if you prefer)?
-
-I will add them, with your Reported-by.
-
-> Now the approach. IIUC, the only thing a returning constrained task
-> needs is its deadline.
-[...]
-> So, what about keeping the release at the 0-lag time as it is now, and,
-> for constrained tasks only, clearing the runtime but keeping the
-> deadline when we release?
-
-Yes, this works, and the planned next version will do this. The rule
-will be a new helper, dl_release_params(), called in the two release
-paths. The timer restart and dl_inactive_pending will be gone. The
-patch will add about 30 lines, more than half of them a comment.
-
-reenter_asleep_late_in_gap runs the example of the changelog of this
-patch. The task wakes up at 155ms, after its deadline and before its
-next period. If dl_release_params() also clears the deadline, the case
-fails in 3 of 3 runs: the task runs right after its wakeup. With the
-deadline kept, it passes in 3 of 3 runs.
-
-Two details:
-- "Record the start of the period" (patch 28) adds a field,
-  period_start. Patch 29 computes the next period from it. So
-  dl_release_params() will keep period_start with the deadline.
-- Your sketch leaves a runtime of 0. A task that comes back before its
-  deadline with no runtime left is not throttled at once. It runs
-  until the next tick, and pays that back at its next replenishment.
-  "Keep the debt of a task across a change of parameters" (patch 29)
-  makes enqueue_dl_entity() throttle it at once.
-
-There are two costs, which the cover letter will list:
-- A constrained task that leaves with much runtime left can reach its
-  0-lag time before its deadline. If it comes back between the two, it
-  has no runtime left until its next period. Had it stayed in the
-  class, it could have used that runtime until its deadline.
-- A priority inheritance boost of a departed task replaces the deadline
-  it kept, and the deboost clears it. If the task then comes back
-  before its next period, it starts a new period at once. The priority
-  inheritance series will handle this case.
-
-One question. The inactive timer can be armed in one period. Its
-handler can then wait for the rq lock while the task runs a new period.
-If the task leaves the class then, task_non_contending() releases the
-bandwidth at once, as on v7.4-rc2. This is before the 0-lag time of the
-new period. The root domain can then admit another task into that
-bandwidth too early. The task itself keeps its deadline, so it gains no
-runtime. v13 closed this window with the timer restart. Is this window
-fine with you, or should the planned next version close it?
-
-> If you see something that breaks with it, I'd still
-> suggest splitting the current version: the bail in inactive_task_timer()
-> for a task back in the class looks like a standalone fix (exit race,
-> already on v7.4-rc2), then dl_inactive_pending on its own, then the
-> rule. Reading the state once in task_non_contending() (it is read up to
-> four times now) would also help.
-
-The bail will be a patch of its own, after the two fixes above. As you
-say, it fixes a race of v7.4-rc2. A task can wake up and die while the
-handler waits for the rq lock. Its last dequeue then leaves its
-bandwidth in running_bw and this_bw. The changelog will have the
-sequence as a diagram.
-
-With the rework, task_non_contending() reads the task state twice, as
-on v7.4-rc2. Patch 6 adds a third read, for a dying task.
-
-The full test suite passes on the reworked series.
-
-Thanks,
-
-Mathieu
+Thanks!
 
 -- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+Cheers,
+
+David
