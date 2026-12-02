@@ -1,117 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223108;
-	b=4NRBuL5OTzf89XcyfOIyYSd4TPuhgp0gGkxaI5E8xU/sxGSxKY3gYRlsFTpJg/gOjxK5
-	 w7nP34gJkWm2tl9BYJ6+pZkFkOsvAeMAGsK1W8Y+i4CvUMHrgvsfyDQtktS5V7qLOoXiQ
-	 OHXTP5SdGNDCTUSvJIZecfLVi3dN/05vVTJnTVU029+cmxtJwEK0PvhmS31+wDFf+G0Rb
-	 K2DMWk0aEaoi1YmHLIDD0apZx030HgaN+/aKsYB9cwjQY8OToAuoTwHjJa9yit7XAepnP
-	 hyGFdSqcaYFikKsHzTww/B3OKPqzbqSks04e0+HtRHk16W0xyX1a9El8alH6OC0N3Xg==
+	t=1796223272;
+	b=FoEey0/L3Jz+CgRJGiRWc9W9Sn5BepQzvc73GvhLG0BV4GEwK9nza+rcuXOKyGZP0G+s
+	 ISCMUJGBOVQoII+iBOWbeu03d+SiNadH/nfSywpKal+AX5LSsyqZaJe7BxqgF5+Ldjv9Z
+	 4MzAEB01QqyQEdx3y97Mqn5WVZl7Pxovpw5ZcIE3K4rqERu9d16ltotnMdgM5qlWOEtu+
+	 GZFpAqblKfh2ue6LFKcbzBcnpVjhvvFDgSXMe6Je/uGx2N9SBHy0GKBztivhjYq91HCS6
+	 cPv3pDozg6Wu7y/shJzhCAfsJ0KBQz+/TWRi9CrjJLkgdGDawRdfXSmUTR2csdAjVOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223108;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
-	bh=PNgSv+e+F9nUa/twk+d/+FMD9T2AjYdQY3BVHnNQSoE=;
-	b=soThbNhEzcXs7VP60UW0WD4T1PLO2iofQkv0ZKXRwPol3QV2V3ugj6VYZTuApwMtsLMu
-	 dKg3KceJ2v7YMxkdLGmWPAklNlmdRN2kZugU42RC8If32CApOxWLijbs/IlL1QHzWub32
-	 fgOY2SMZuZWyr4sdj9tlFwDoswpy5S/VX/83cHZj2ye2yAo+joGwnKkR/XwNTMvhggRBA
-	 F++NyM/hbLeTRxuO2MmMjNLuY5krKIw8OnKWQqSu7jGaNz2UdfKtd/KkkCyj0Ba4wVogl
-	 yP0fFS3Syb9kYlSCXCW7PkYwdLlLjQAe5kBALZP75Uv6vs4gNIjMxCDWtdxf7a5jJbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223272;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9+4G+HH7y41Hnkh4cmjh/96mlRkk4f5SaPa9G/vkF/Q=;
+	b=RTXK9+UAIpxftgBOhqYtO9IqBrNszkHG6W8bRC6czv5oyA91R6oxoXQ+3j3WYlBsu2pd
+	 FRcOQUS6sy9Dc0zoFQ3Nl1CsRyJ2Sp2FJixmkEShOm2cTB6ncdZb+687n7eMxnzBUk6vc
+	 M++oPthMX/xqW4yi2bufR1f6U64p+h5El/HlWAPvb9Apjt+pJSbjTHv7yRpdW8ZykmYyQ
+	 AiqzNFEP90BMsWrY6XyxN1RG+HT/XoYmwrC9UDdxF4iB+cgkIs4BZK4Ytgwh3yWsxtYd5
+	 yEJR/Kg1mq9DU/kyix7q3sMqvDsg224QVeO61Z/gEqBDqwlR1otNBtq8gylqTMnJVTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=jgcjtk2s;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Q/taoxMz";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=jgcjtk2s;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Q/taoxMz";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=wrLYNG38;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B06C606A32A
-	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 14:51:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B06C606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42CE0606A325;
+	Wed,  2 Dec 2026 14:54:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42CE0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=jgcjtk2s;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Q/taoxMz;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=jgcjtk2s;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Q/taoxMz
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 6BCD622721;
-	Wed,  2 Dec 2026 14:51:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796223105; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PNgSv+e+F9nUa/twk+d/+FMD9T2AjYdQY3BVHnNQSoE=;
-	b=jgcjtk2syjrAhKFlHpjwcL9bSF4wac03XvRHMcRFG1xFffukOq8Nn5zr45s2YV9xgxb1cS
-	jo2Um3LsfnMLB/NqV+7y37mtoHxmbmXP5bqbfz3oBFCkxsgzfr0byzvG0lxsKEtmxjS5jN
-	qa3ugWRjE6AgDyEeQN/etqZQHwLJWu4=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796223105;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PNgSv+e+F9nUa/twk+d/+FMD9T2AjYdQY3BVHnNQSoE=;
-	b=Q/taoxMzOyDge+m/l01/HyEO+C1tlCqtD01s5FKEpHr/qs+vWktDl+It+dDYepQIcAEa9Q
-	0hGXd2SOuQeMB+Bg==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=jgcjtk2s;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="Q/taoxMz"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796223105; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PNgSv+e+F9nUa/twk+d/+FMD9T2AjYdQY3BVHnNQSoE=;
-	b=jgcjtk2syjrAhKFlHpjwcL9bSF4wac03XvRHMcRFG1xFffukOq8Nn5zr45s2YV9xgxb1cS
-	jo2Um3LsfnMLB/NqV+7y37mtoHxmbmXP5bqbfz3oBFCkxsgzfr0byzvG0lxsKEtmxjS5jN
-	qa3ugWRjE6AgDyEeQN/etqZQHwLJWu4=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796223105;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PNgSv+e+F9nUa/twk+d/+FMD9T2AjYdQY3BVHnNQSoE=;
-	b=Q/taoxMzOyDge+m/l01/HyEO+C1tlCqtD01s5FKEpHr/qs+vWktDl+It+dDYepQIcAEa9Q
-	0hGXd2SOuQeMB+Bg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3D28913505;
-	Wed,  2 Dec 2026 14:51:45 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Yy5dBoEwEGsQeQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 02 Dec 2026 14:51:45 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id C041B8D3CF; Wed, 02 Dec 2026 15:51:44 +0100 (CET)
-Date: Wed, 2 Dec 2026 15:51:44 +0100
-From: Jan Kara <jack@suse.cz>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org, 
-	jack@suse.cz, david@kernel.org, axboe@kernel.dk, 
-	Christoph Hellwig <hch@lst.de>, hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org, 
-	tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com, ziy@nvidia.com, 
-	bigeasy@linutronix.de, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, 
-	mhocko@suse.com, apopple@nvidia.com, byungchul@sk.com, gourry@gourry.net, 
-	joshua.hahnjy@gmail.com, matthew.brost@intel.com, ying.huang@linux.alibaba.com, 
-	clrkwllms@kernel.org, rostedt@goodmis.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com, 
-	shakeel.butt@linux.dev, kernel-team@meta.com, stable@vger.kernel.org
-Subject: Re: [PATCH 3/4] mm/filemap: don't drop dropbehind folios with
- interrupts disabled
-Message-ID: <frt76bduwtbjgtqc42erujy7jpll3lvfzd3bypfcnlsgvsr24p@sjvvcz2exys7>
-References: <20261202142513.2951661-1-usama.arif@linux.dev>
- <20261202142513.2951661-4-usama.arif@linux.dev>
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=wrLYNG38
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1796223270;
+	bh=9+4G+HH7y41Hnkh4cmjh/96mlRkk4f5SaPa9G/vkF/Q=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=wrLYNG38fm3+lxnoD/s2SLj4lwul0T58oYeU7M4wYwGxozFgcO6t/mPEbNbsfomD0
+	 0LtUldkjrCFDHeeX+FzXDjz4lcsOiKKpmbZimWb/ZZcbQF7fD5HoicPVs8cvgKcoGh
+	 hmhmSEMfgelvYy0mqT84Edpq4iwLRlZYuTzKL4ifYU2KjSDPEZWP6EAiSeQR8LHwqt
+	 vQtS5sqMxYEnijlEJSFiqsYYcQYDJ9005jlqsztd6/Y1wwBaDVm4BEsNnmAYWthuaX
+	 KIiDlvwapNbKq5Xmbi9L7/6Jc7G/dOuQnQ3ANqGRbKkrGU0lS1EIZYdA3hekxyz+34
+	 ZfNw0dyutaxyg==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfglB0YFRzYXp;
+	Wed, 02 Dec 2026 09:54:30 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-rt-devel@lists.linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v13 05/36] sched/deadline: Keep a departing constrained task until its next period
+Date: Wed,  2 Dec 2026 09:54:18 -0500
+Message-ID: <20261202145428.341797-1-mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-243957@kernel.org>
+References: <cover.1796146461.git.mathieu.desnoyers@efficios.com> <835511935d961be832cbaf24e902762d1926e611.1796146461.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-243957@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -121,94 +69,31 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202142513.2951661-4-usama.arif@linux.dev>
-X-Rspamd-Queue-Id: 6BCD622721
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-11.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_TLS_LAST(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	RCPT_COUNT_TWELVE(0.00)[35];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[linux-foundation.org,infradead.org,suse.cz,kernel.org,kernel.dk,lst.de,cmpxchg.org,columbia.edu,gmail.com,didiglobal.com,nvidia.com,linutronix.de,suse.com,sk.com,gourry.net,intel.com,linux.alibaba.com,goodmis.org,kvack.org,vger.kernel.org,lists.linux.dev,surriel.com,linux.dev,meta.com];
-	DWL_DNSWL_BLOCKED(0.00)[suse.cz:dkim];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	R_RATELIMIT(0.00)[to_ip_from(RLzpx5pxryempfw56thk9gumsg)];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email]
-X-Spam-Score: -11.51
+Content-Transfer-Encoding: 8bit
 
-On Wed 02-12-26 06:24:38, Usama Arif wrote:
-> Forced-threaded interrupt handlers pass the in_task() check in
-> folio_end_dropbehind() but run with interrupts disabled on !PREEMPT_RT,
-> and invalidating the folio turns them back on. ext4 RWF_DONTCACHE
-> overwrites hit this with threadirqs until commit 7d7c9c83c822 ("ext4:
-> complete dropbehind writeback in task context"), and folios marked
-> dropbehind after their writeback was submitted still can.
-> 
-> Skip the drop when interrupts are disabled. The folio stays cached, as
-> it does when the completion runs in hardirq context.
-> 
-> Fixes: ae21c0c0ac56 ("ext4: support uncached buffered I/O")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> Can a throttled constrained task that leaves SCHED_DEADLINE end up keeping
+> its bandwidth and deadline for an extra unused period?
 
-Ah, this checking for proper context is so subtle it makes me wanna cry.
-Anyway the fix looks good. Feel free to add:
+Yes. At the end of the period, dl_task_timer() replenishes the
+departed task, and starts its next period. The task then keeps its
+bandwidth until the end of that period. That is too long, but safe: a
+task that comes back before its new deadline runs in that period.
+Sashiko found the same case in its v12 review of "sched/deadline:
+Cancel the replenishment timer with the parameters". v14 will leave it
+as it is.
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+> Can inactive_task_timer() release a departing task's bandwidth before its
+> 0-lag time when task_non_contending() takes the pending early return?
 
-								Honza
+Yes. The handler can wait for the rq lock while the task wakes up, runs
+in a new period and leaves the class. It then acts on a time computed
+from the old period. This is not new: v7.4-rc2 also releases the
+bandwidth at once in this window. In v14, the handler will compute the
+0-lag time again. For a constrained task, it will also compute the next
+period again, and wait for the later of the two. It will call
+dl_next_period() only when dl_se->deadline is not 0, as
+task_non_contending() does.
 
-> ---
->  mm/filemap.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
-> 
-> diff --git a/mm/filemap.c b/mm/filemap.c
-> index a49cca600f8c3e..6674c4ef8fe036 100644
-> --- a/mm/filemap.c
-> +++ b/mm/filemap.c
-> @@ -1663,9 +1663,10 @@ void folio_end_dropbehind(struct folio *folio)
->  	 * but can happen if normal writeback just happens to find dirty folios
->  	 * that were created as part of uncached writeback, and that writeback
->  	 * would otherwise not need non-IRQ handling. Just skip the
-> -	 * invalidation in that case.
-> +	 * invalidation in that case, and also when interrupts are disabled,
-> +	 * as they are in forced-threaded interrupt handlers.
->  	 */
-> -	if (in_task() && folio_trylock(folio)) {
-> +	if (in_task() && !irqs_disabled() && folio_trylock(folio)) {
->  		filemap_end_dropbehind(folio);
->  		folio_unlock(folio);
->  	}
-> -- 
-> 2.53.1-Meta
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Thanks,
+
+Mathieu
