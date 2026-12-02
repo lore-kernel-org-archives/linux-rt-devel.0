@@ -1,106 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796223990;
-	b=qwmnfuPOSJDaYDEO7AU1rat8G9+u3pLCyQQuVUYJGZUSru8Ug8+W3I9cARTG2SLoA/LU
-	 pk/o2bVbnuX3RlBgO8Ydjx3BJ4vVYYzuy0I6muYY0s/8NJMjwMS48sBRCPh0hETzBSH86
-	 kXRNI4NkcZkJeSXGQ3PT2uwjgo1ZNeG403/WDqC4y7H67q0Qy+uJSYIFOmTVPq9z9D8EB
-	 ZtEoP5O4W+qtJF7r22h/P7om+mfB/pv8JVGNx1ZAfU+xF5C890vmnSPBlzzVBXLpl2JcE
-	 DLlaepUsi9mfzhfCWQN1tIpHr8vAwEF1jJSq9JqEZowRIDrcq6Er3GmeMvbjIhC9YpQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223990;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
-	 From:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ybYUMjA0V9pwfK8UErDhK578g0U45+2iC/iA5ql09uE=;
-	b=odAt1AZgMySdO2SwqTKxWWMQ/Pq/gbC+5vKa8qHVFJp4b1uM3U9LuUujOea5Jj9C+zJs
-	 uPS9sNqSctPWwHacNm4PtozVQDKlxnyAZ/S7zJxtWk4gM74CeIlF++80uREXO/ZvFx4Ri
-	 8lTlcfJxBndXFGPqe4dTkmsRbea02Cjjqh1CIqSAmhAQz0eAUpht01YEun5Ph8GCKGH6o
-	 RU18j/R7bemb0oe97zEwcsP+a23mX1fmJqAVQi1XuOIjw+BONb5wpDRNM4mHRKParJ1R7
-	 HwPvjXF+QY4YrxtqrayOz7W81N0x+YZxv5uqFbEJwu+K4vizhXZ3zOwGPYWlplZPLkQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NRiByvYY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.28
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011028.outbound.protection.outlook.com [40.93.194.28])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796224100;
+	b=SaClURhh3oP7pEHjACoZyQXqaItz8lg86HYRctpmkj3MTkQGNU/9shUizvKgUFOwHrbq
+	 /Uos0sNJ7M5FmgM5CNRQo9T2oq//osNNGYxfJOaQLriI+W88jnCDfAAoiQegl8iGNsukF
+	 7gsns23YCaDs4Rfp0v8xIbxUNdFl8oWxuiFnU5+TMHYxek9TnuQ4uYC642KhSLhh8K7BS
+	 CDFDxg5CzgGEvF32CVtuV0Awu72S3nxO05Szn9XvAlaHpSh1dj/lXZoh5KF1uQc2DuHOJ
+	 /PbLxYF4qrFGce3ni3eIOcQ6tTdo4pT6cs/oaaMCH93cIWxoiBekNzULtLkCVqlnCbg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224100;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=A7zoj6v8rwekYOak1HnTStSxquS/9tKrJExgSTdDbHU=;
+	b=N6goRgkYb8OtSUz17b8z7rnSaH1LEG4jTMRRr3Uz5x8oCAJChqDEtEfBnb92BwFo16dX
+	 8+kWg8fGqroTuKo0Mo6fhfsTDZTMXUeT8fvzutC0r1lr4TkzhelckDfQjCVxK8mRavEMM
+	 aOJBFtBfJ9N9DjP17CmQVIc9rtyxrwOXNBOYCmX21RP1ReSYjkqMh9PmtJcsi8BqXsRhD
+	 HE4D2zbFQN9CdWb0tP59GduOkf1khXWiJEph4aaLQnJZboc+wmzD79fTWrQ4wSAsOQy2l
+	 UwoHzdXqcenXu3r7ftr+xj/brJzJOgxDfxffdrifGUCpxHCSLPyaF126E6WRFMEd5iw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGDPOlGz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86153606A31A
-	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 15:06:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86153606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8846E606A31A;
+	Wed,  2 Dec 2026 15:08:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NRiByvYY
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=m+wSFaOXIEfbqqN1PZzJrooh7ICDs9g1h1vBMmOFQpRmpRfAdW8l2gpRM55GtgBZ45Oif8EJHWZAkN7U/9zzqL0Qd+9/hGsOFovfO4TI3e59bLsPOnOCHLWElROzv0ZTZMIzioK1cP/1IFWHSlO3CQZvPlgZecTI+33KfvPSyxuxcgIbziAsZMOOWjkOlVAon6CGL4G0JQJZlYyGR54TlOWSaFD3pLIcUTTh9kbnlQ0C7E8x5Uonni5TVpXCm20NAU6oh3xeh37gB3YCdC3zan198gWSH1DUxKlnRzfIclIjBO/Ywr8LTf4dicPK1hKlWsWsq3L+YezwbxelYrwqEg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ybYUMjA0V9pwfK8UErDhK578g0U45+2iC/iA5ql09uE=;
- b=g75OjPvs6K2SZPP6tQs8HACR/VxcC7fQk+iQHEKQ5/Qv4IptCHH+cw2j0O8Thi0x6Rbt+Fy6dI3VWksGiJLbOBBel2rP96Ky8+etvXICofsfBy3HJu0rXGFcw8FpEUxMmfXrTMbChW66Lk2HlMXpyUhCw6tT1hWLKtE+YguzsCGm2usLYDRd8SSd5gYPHgWkwz9SPd3kohWMHhJZVEoKoYUpE1XuytAQ3Tv2Tq76V+njd+RBOIoBV6WMWJ4wFXm/nbW2Z+LaibBc2Xxk98v8g0c5lFC5Pi/mOQjYSvOBU3uLdHm8h5Ijl3GIdfyby+KDWQ1kEzzq1N7Rui2XL7IUuw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ybYUMjA0V9pwfK8UErDhK578g0U45+2iC/iA5ql09uE=;
- b=NRiByvYYNI1XRbJmFlDd9+36+wVFQBpLggAKdfjAqlCGdHhSG16e39KRIrGa00ssEzJ4wAff/m8diUrty66/kla3OMWTfBzuMBr+ctpkPwNsFfs1V1APPJ2ZbFWmonY6i87go11rOguFOHBNlTu/6a2ijzLtgUITB5auSsWAprPw4zmuVUsNjoAB6LlXosRm5PzUy0mxmtGvWoqAyIDzz6GJV44U6CMUTen6DiaPtoLXEuxpWJNimpNagkEXYMNvYxhzJrmUqIRuYOLZD0L2f/H2dal6iU5CSluhMcFKJk6j9tOsEyhfOnKjHfAPJJ+rTMOavDtGwZFoKVn3xLrzlA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by LV0PR12MB427133.namprd12.prod.outlook.com (2603:10b6:408:608::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 15:04:02 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
- 15:04:02 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 10:03:59 -0500
-Message-Id: <DNAC7KC3R1HQ.3SAT54TD49G0W@nvidia.com>
-Subject: Re: [PATCH 1/4] mm/migrate: preserve PG_dropbehind across folio
- migration
-Cc: <stable@vger.kernel.org>
-To: "Usama Arif" <usama.arif@linux.dev>, "Andrew Morton"
- <akpm@linux-foundation.org>, <willy@infradead.org>, <jack@suse.cz>,
- <david@kernel.org>, <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>,
- <hannes@cmpxchg.org>, <jlayton@kernel.org>, <brauner@kernel.org>,
- <tz2294@columbia.edu>, <ritesh.list@gmail.com>,
- <chentaotao@didiglobal.com>, <bigeasy@linutronix.de>, <liam@infradead.org>,
- <vbabka@kernel.org>, <rppt@kernel.org>, <mhocko@suse.com>,
- <apopple@nvidia.com>, <byungchul@sk.com>, <gourry@gourry.net>,
- <joshua.hahnjy@gmail.com>, <matthew.brost@intel.com>,
- <ying.huang@linux.alibaba.com>, <clrkwllms@kernel.org>,
- <rostedt@goodmis.org>, <linux-mm@kvack.org>,
- <linux-fsdevel@vger.kernel.org>, <linux-rt-devel@lists.linux.dev>,
- <kas@kernel.org>, <riel@surriel.com>, <shakeel.butt@linux.dev>,
- <kernel-team@meta.com>
-From: "Zi Yan" <ziy@nvidia.com>
-X-Mailer: aerc 0.22.0
-References: <20261202142513.2951661-1-usama.arif@linux.dev>
- <20261202142513.2951661-2-usama.arif@linux.dev>
-In-Reply-To: <20261202142513.2951661-2-usama.arif@linux.dev>
-X-ClientProxiedBy: YQZPR01CA0154.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:8c::13) To IA0PR12MB8374.namprd12.prod.outlook.com
- (2603:10b6:208:40e::7)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGDPOlGz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7637A1F000C1;
+	Wed,  2 Dec 2026 15:08:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796224099;
+	bh=A7zoj6v8rwekYOak1HnTStSxquS/9tKrJExgSTdDbHU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=OGDPOlGzJCo0kZdgq3cte1OKZvkDJ3pZVEHPc2rIovIUIIsHDIx3L5JwIHUhVqoxf
+	 Jtt+oec/+k6fuRYzpG1fFXncOg3FHHLpmOhBpRxF/ZfE/UcmDEA1QluHHQCjklYVBz
+	 dNMVR2fN1oF0YdaCn/lhYDOxkOlns/C8V8Zhv3UWEbWfgBb4eHHYqnfoIbfZp5c8rL
+	 +e3SG41wDn8YHWz+ul8eYdWTKfEXyWJDxPHt5mBm39Sf/fDr8GXJxxc2GiflQSCU65
+	 WoxcTmcac8wJZCD0AvYvMOIbux7NGuRXm0AcRDilnsCmZd6suT3YjdKn0m0vATHQWY
+	 UOmzy6xVevK+w==
+Message-ID: <3f646827-97e8-4b18-93cb-901c57158560@kernel.org>
+Date: Wed, 2 Dec 2026 16:08:05 +0100
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -110,115 +51,111 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|LV0PR12MB427133:EE_
-X-MS-Office365-Filtering-Correlation-Id: c8216546-6484-41dd-1612-08df5085801f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|4143699003|11063799006|18002099003|261009223027099003|921020|22082099003|56012099006|10067099003|261026121527099003|261102123227099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	qLWn7nwJNK2AoousVrenbyyotOT0DB2x3eXOj1He0iUMItmVjEexUbBv+hsGAB88JPCA2Om2bphOIJ67w+6zzL70qV7XclNNX2wT3KODwxqe9XpkGzIyhWbE33t+3zW0MjqdqSXgJ4J+WVDoVPCMLsjIzC50gRhdVqhoMVMmUuljyvb+R9iYdBLXW9yjCx0KCX9mP5KdoIEx33V9JT3cCD4NlBrnNxqmPuIML6ocUXHjYMOGLyrfY8tQnuXIXoNvLuAQceMBGLeIiJ/g0ieAgCURnD/8msmCCILnaV63CvXVrWfhsVMmmEXkKbRjoYOgCbSF7pWaC6ZuYkDE5nesi2rO9IEHc11iyz+rijJv6aDCAg+su9ccaP3f8K0G/cUHu0CckN53lBDpzIdW7aYZwm1rWDsoXAJbnxl6J1Gi4Sb0WzAi8xOjsNrg5gsN36WaCgohQ5P6zt9jH1M8kBdHXcpXMqECtBqq6KO+eY6GoUh6ny4oQ6U1MXqLNWocL+kPco3ZcAAP0/yl7OSxW/TJtgQsPasJxXoXv1HIBZiC4odtAibBuTql8EdB3awH7/MGKyjBAoeUh9yX7Ys0pAztMeUuEd9kHX5LaDxYX/SYPcqOijeOSqEHgxXSxkLc8DeCF/yZ2IYrwtg7DShxGYvNVxYacxEamHtkmoPTiw5xqNBna62UOxREiVvEJPAdprqOL2yfGfb8Cxhgh6jAfaIMVw==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(4143699003)(11063799006)(18002099003)(261009223027099003)(921020)(22082099003)(56012099006)(10067099003)(261026121527099003)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MGc3R09EWWRVUFFPUG5RcThyWG9ZSEdHZDA2YnJ5OElCczJ5R1YxbU1VZnFy?=
- =?utf-8?B?c2x0a05mZzlUNmxKVExaL0k5Wlg0MWxsSXBDTkhtU1RNWGR2ZW5yLytTakU3?=
- =?utf-8?B?bXpqL2tUdWNiS2xETU1BdXVUd1RnYzRQd1pQWWllUzQ1UGFkRzMxZUJBYXpM?=
- =?utf-8?B?Q2JGcUdPZWIyVmhkdzR4bVY1WWxlMUFnYXdOOUJpT2VBWG51Tm9BL0hqQkZ2?=
- =?utf-8?B?YSt5ejFaRldGR05uc0pFNmc3aTZVaVB1MDFyQ1d2cE9PdjVQd1lGdXZ1NzJl?=
- =?utf-8?B?clQzMGtCeGkvSGhGbk8ybjM1Z3FvUHk2ZktuRGVoZDlQMVJueERJdWRqS3hl?=
- =?utf-8?B?OTRScFVQUFNtS1RKamhCRjdreG9jNHpKaDlXY3VuUXQ5RnN2Z0VLY2w4U0lu?=
- =?utf-8?B?eEVkSDlHMmFva3ZyRFNyTHp4TktqZXdPQklldjJqWENJbk1qWUVkL3oxcVZ1?=
- =?utf-8?B?dGdBSGkvcGwreGd4OXFJTEZDelRQanAxOHJEZ1RHMS9xSmVJdWNUMXdyR1pS?=
- =?utf-8?B?d0VGWER4T0l4OU1DSFZpZWtkQXR2bVo1ODJra0t1N2RMeTg1MGFxUCtNb0Iz?=
- =?utf-8?B?bU1RRmdQSlFnTWRuNng2NjhJRGdTUHQ0L1lpMy94UmdzUk9QNWNIS2thTk1Q?=
- =?utf-8?B?UGpOaHJqeXNzUHhycWw0MFBhQTliZFptZFFLM2xmeTlUZUMyd2Q4QllocHJY?=
- =?utf-8?B?NG94Qzc0ZE1jaTVaa1U4dGo0cmdQMndzTmw0T0pUdGdIVjEwbFlGL0ZOd0pP?=
- =?utf-8?B?K1FHM0xMdFJrZmQycVJiY09WYzQwR3N3OXJCcnRDTkRtSVR3R21kMUhIakVo?=
- =?utf-8?B?NjJYNDNINDM1dTlkQ0tzeGFWRkdvUkdoOEEvcDY2by8vclYrWHZJY005RWx1?=
- =?utf-8?B?Z01oRk95Zjhpd0dKYkFUbCtyNHVnZWo2bXNTTGptSUJCMTM1NE9IRWIrTlpU?=
- =?utf-8?B?NndhWWQ1UjVBY2tJanF3cFE0NVIvN1dFZzlyT3Z3VTlwd1hTbkdOQnZmMjRV?=
- =?utf-8?B?ZHh3QmZKZFpCSEFSRVVjMm0yU0s4c0l6dTc2cmNQeVp2K1Jid3FwYzE0YVgw?=
- =?utf-8?B?WEdxc3NHUXlxWFdUWExPWW4relZlRzJnVVlaMjdNM2k5QkZDL0ZXVUlTdWlV?=
- =?utf-8?B?RTVMNy9MUlBaY1Z6eS9meHYzc1lBdHZqWjZJL1N6MHNVN1ZJaDdYSDNFMnRz?=
- =?utf-8?B?Ri92azhtVWsyODhyUWY1MWNwSFhWWDYwNXFJWldDMVpweTdzTVlNRmlERVRq?=
- =?utf-8?B?aloyckUzcUNNVk5PemlLT2N6OUVNVlZYV21mUEpWWVRFaExYZzhVM29yUmRl?=
- =?utf-8?B?TEF6WkVTY0YzaUFrY3JLbVU4RnBmWkwzZmEzQ0pYZ0ZZT3djYU42OVRTZG9l?=
- =?utf-8?B?cHZBZ1l2TFpFVklMcjgvcnArSndtYTRsaE5Vb3RhaW5HdmFaUWw0Y2VGa3Vp?=
- =?utf-8?B?OTFweGJHV3o3WVYzbkp0TFlGaUFMMUQ0U3dXQ29LNHNOaGJCVEdaaUJOTnRK?=
- =?utf-8?B?eGNZTVB2L3ZUek5VV3lONEJ0VE1INzk0ZFVYS3JXQnpUMDg1L0piZHpuaTJi?=
- =?utf-8?B?eFVGdkloaENsNkU3a0NLMnhFS2tJYm9ycFlIVzFVaU4yTG1sTFdQT05MSUxM?=
- =?utf-8?B?RXhVTlBtdFVSL0hiUTV0TnB1TWdHZ3NtOGFQUzlpRyt5akFNL0JoZk1Wa3pu?=
- =?utf-8?B?anQ0eWtBYUtlenZBYS9tR1pMQzNJZXovYU84S3JkMmVYdjZtdHlmUjVzOHdK?=
- =?utf-8?B?dXZnU3NXdXBDeDRyalB3S1B1cHlGNjZ6dFZPLzhwL0k4TUp3WWRCOW8rS09R?=
- =?utf-8?B?aTFwK3d1RVprRFo3ZzY3YkdmbGJtYWZncCtxNkpaOEhKd0tYdWgrNVZqcDBa?=
- =?utf-8?B?M2VZbTkxZXVpZFlEVXFYc2gzZ011ZkhKUWYrd2FpdHJEcnQyR3VDV1JLVU5y?=
- =?utf-8?B?RU9TUk5zSm15L3FMTFdFMDMwZ3RZRVBEeFVVNE80dHA1bmdTaEU4YVkyVy9w?=
- =?utf-8?B?UXF5QndFaU1jNkhBMUgxaHNNZTBYUlYvQW1YSGw5SGJrODhNeEpCSXJZaFU2?=
- =?utf-8?B?U3MwQUpVcTBwUW5HMnA1dXFVNi9iUHZtOUkvUHZnMFRiSUV4eS9MYnNNa0py?=
- =?utf-8?B?dGw3WWRSN1JrZWErTWRLeG1PL1VOTGg2Y1RCekJXVG9ZQUxzSlRGamJYOVIr?=
- =?utf-8?B?RVU0dGtqVHZvQVIrRU1IMjdtZlUwYmRpbDRoUmFDN2xwMmZmMGx0d0tIMHZW?=
- =?utf-8?B?YldtU2dzbThXdGZlOC81cTBJK0t3N1JsOGFtOG1HTCtoSmlqQ3JNcFY2SjRo?=
- =?utf-8?Q?4kZig2zYS+HqrD4/5b?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c8216546-6484-41dd-1612-08df5085801f
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:04:02.1678
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: RFTUZ482oBSQty4A77WpfPSUdRm6wmuJ2KuN4Vpp0koyz9Mkhva1CWXgYSaETSVl
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR12MB427133
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/4] mm/migrate: preserve PG_dropbehind across folio
+ migration
+To: Usama Arif <usama.arif@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org,
+ jack@suse.cz, axboe@kernel.dk, Christoph Hellwig <hch@lst.de>,
+ hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org,
+ tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com,
+ ziy@nvidia.com, bigeasy@linutronix.de, liam@infradead.org,
+ vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, apopple@nvidia.com,
+ byungchul@sk.com, gourry@gourry.net, joshua.hahnjy@gmail.com,
+ matthew.brost@intel.com, ying.huang@linux.alibaba.com, clrkwllms@kernel.org,
+ rostedt@goodmis.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com,
+ shakeel.butt@linux.dev, kernel-team@meta.com
+Cc: stable@vger.kernel.org
+References: <20261202142513.2951661-1-usama.arif@linux.dev>
+ <20261202142513.2951661-2-usama.arif@linux.dev>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261202142513.2951661-2-usama.arif@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed Dec 2, 2026 at 9:24 AM EST, Usama Arif wrote:
+On 12/2/26 15:24, Usama Arif wrote:
 > Migration moves PG_dirty to the new folio but not PG_dropbehind, so a
 > migrated dirty dropbehind folio is cleaned without decrementing
 > WB_DONTCACHE_DIRTY. The counter leaks, and every later RWF_DONTCACHE
 > kick asks the flusher for that many more pages. Copy the flag along with
 > PG_dirty, before the new folio becomes visible.
->
+> 
 > With RWF_DONTCACHE writes and compaction running for five minutes, 1313
 > to 1709 pages leaked, all of them migrated.
->
+> 
 > Fixes: 88d6f128d06d ("mm: track DONTCACHE dirty pages per bdi_writeback")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Usama Arif <usama.arif@linux.dev>
 > ---
 >  mm/migrate.c | 3 +++
 >  1 file changed, 3 insertions(+)
-
-Makes sense to me. Thanks.
-
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-
->
+> 
 > diff --git a/mm/migrate.c b/mm/migrate.c
 > index 96b66a272379f9..81a8e46778610f 100644
 > --- a/mm/migrate.c
 > +++ b/mm/migrate.c
-> @@ -663,6 +663,9 @@ static int __folio_migrate_mapping(struct address_spa=
-ce *mapping,
+> @@ -663,6 +663,9 @@ static int __folio_migrate_mapping(struct address_space *mapping,
 >  		folio_clear_dirty(folio);
 >  		folio_set_dirty(newfolio);
 >  	}
-> +	/* WB_DONTCACHE_DIRTY counts pages that are both dirty and dropbehind *=
-/
+> +	/* WB_DONTCACHE_DIRTY counts pages that are both dirty and dropbehind */
 > +	if (folio_test_dropbehind(folio))
 > +		folio_set_dropbehind(newfolio);
-> =20
->  	if (folio_test_swapcache(folio))
->  		__swap_cache_replace_folio(ci, folio, newfolio);
 
-This "test then set" pattern fills the most of
-__folio_migrate_mapping(), I wonder if we can do that in bulk in a
-follow-up cleanup.
+I think I assigned Jan a Sashiko report about this yesterday :)
 
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
---=20
-Best Regards,
-Yan, Zi
+I assume I can pick this independent of the other ones (this through my tree,
+the other stuff through Andrews tree)?
 
+-- 
+Cheers,
+
+David
