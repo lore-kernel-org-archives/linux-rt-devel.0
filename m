@@ -1,93 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.82
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221566;
-	b=1PPeLWmAQaom1O9lpjJqPGKFgJ490iFdt0USnMXNxWSGXSZy36/dafDn1KHPRezOnfOd
-	 Oes9OUpy7a8h52LV10QiqhYNG4iRr8HdwZOZLsBWy+Efv/EP5t/QTJPkKIQjSNAOJ9Lee
-	 zIapp9riemyMKaVyDXKbA+NXXd51lDfnWWM6e3K82fHxeN5pGTN/FT45uwfUj2tYngJs/
-	 PWPGmaHv/SSnua7oU4yJiEUrCXukYfXmjwuM/syQ0Ub0XfHwsOLl1v97bn1zMva0/H+zr
-	 RQGkVHo3TnvRMQaZu70qETakqBn351zMGRjvJmFNJ5jHtIPsx396eXISoOkDMD+BbSA==
+	t=1796222491;
+	b=h2dJR+px7Yp8CJsakkK/N+xXgYkbuli+YySfH2Ol3HjBTWAPrEYKrWQ/QGb4wGyrusMD
+	 JvxbyBHwxsnbTVoyuVBPCJlo4t2yYSc1eu92q7AUr553eM4akTJnOfh0mdCjEzb0Ym6lv
+	 dr0FtowC4oxt+mpMVbnXjufYckxjaU6G3SYmIlyWNjWfs+sGYyGulPQgoquIy8HRuyTTl
+	 mF6IN3Cq2zFUBT2JSdjrbw4ukOFzBDJDkQtRCpwWfFPi1owBssGuwADo3xy3WcYWo1Rox
+	 yAF2JxirjB9E+jl/xPXmNZtigbP/EAdhmaXWlCNqYkJpYqw05gqeHaqlSuzFPXwZwTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221566;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RMtAeSZveH3VHgQ53RF0HVq4dIpkaNpN9R8OsxG7l1k=;
-	b=5hoaDz4eL2fGMjaVDVu6U8PovY6G59ha7LqRfKyrksPCbIYAlegZyR9wXRn+aa08l1C0
-	 5mDDwXiCkEUI19FfjqrRc0i2nCzyRbcY35QvMLLNCkAJrn7c9Qw2DQtNxpKJUvErEyNs/
-	 KqJuKjrkS7qkHfiBQfV99+aGHmIfFf5wgLVnrIIvChxOnNfYxkYU10zy36Uu6TSD1+bEE
-	 RBRyCIlVrdrNaTRaD52gtOB/qbUdIP81oStd4ChjR+1p/RnAqhzy6idF51y7YBR9aTviy
-	 zzXjtLlOGydr1DU0eQ2PSNnAmVIWexpWiNi+zsV/7ZsAyMab6R70ES6/VLCtqP0Ngew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222491;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:
+	 X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
+	bh=hmVvwIKrhNBC3b3B8aUgHUMiN11blaotjOpTls56pa4=;
+	b=hAkwviz4CXaVWo1tGAcxzysvT1Leo4XnmhGDO9N3xtP6AFvZ6HKEN4WBIZReez6GYmy6
+	 HsSuD3viMWuaBR3/2ypTS9CtrJCau3DKFHkKPnpvGma7/2q9Ft2pqcsF7qhBRjMS2deKJ
+	 rBBscjokdwhR4knZxpyBkD7A3axTSBXkEM5dJMJrPpbU/ARYDNEuSMEXFNtYZUyDXJF7s
+	 IoNhmNfh+icOcdBrTDeBH2fu8CB3mGQ+BVfgxHCIUGHYaQqI32B+wOrXJz3n0e1Amrerc
+	 GMgoWyaXGJVyIoh404rkzz0tDp3EcwrqXm9l4wWP4WXnrXW36FGZ26Jni5Sd6DPY8xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FqM7fi1U;
-	arc=none smtp.remote-ip=91.218.175.82
-Received: from mta0.migadu.com (out-82.mta0.migadu.com [91.218.175.82])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="PCp4Eu/p";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aO3gszm5;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="PCp4Eu/p";
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aO3gszm5;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9149F606A32D
-	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 14:26:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9149F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0250606A322
+	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 14:41:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0250606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FqM7fi1U
-X-Envelope-To: linux-rt-devel@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=fCz9fDr406n0L0HmvdRPjZRliaEX2AZFk4mpornjfO0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796221563; v=1; x=1796826363;
- b=FqM7fi1UQyn/4wg2uDr1L9TujXi0E4Hf5n4x5AHvX1rSIVVI5Ydov/tR3QNG/F7gdGcw/ARh
- 47LI4isXaiLOoFTOAYJsYU2KKuqxipW7zRukVGVtT7/NjtoQIYXNCSeEXuYSuz/iRwqG5gb+dGm
- gn4wYIZ7qxfcpG+pyMqW+DmE=
-X-Envelope-To: linux-rt-devel@lists.linux.dev
-Received: by mta12.migadu.com with ESMTPS id 405b6214515c38cb;
-	Wed, 02 Dec 2026 14:25:54 +0000
-X-Mizu-Trace-ID: 405b6214515c38cb
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	willy@infradead.org,
-	jack@suse.cz,
-	david@kernel.org,
-	axboe@kernel.dk,
-	Christoph Hellwig <hch@lst.de>,
-	hannes@cmpxchg.org,
-	jlayton@kernel.org,
-	brauner@kernel.org,
-	tz2294@columbia.edu,
-	ritesh.list@gmail.com,
-	chentaotao@didiglobal.com,
-	ziy@nvidia.com,
-	bigeasy@linutronix.de,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	apopple@nvidia.com,
-	byungchul@sk.com,
-	gourry@gourry.net,
-	joshua.hahnjy@gmail.com,
-	matthew.brost@intel.com,
-	ying.huang@linux.alibaba.com,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	kas@kernel.org,
-	riel@surriel.com,
-	shakeel.butt@linux.dev,
-	kernel-team@meta.com
-Cc: Usama Arif <usama.arif@linux.dev>
-Subject: [PATCH 4/4] mm/fadvise: drop folios under writeback on POSIX_FADV_DONTNEED
-Date: Wed,  2 Dec 2026 06:24:39 -0800
-Message-ID: <20261202142513.2951661-5-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261202142513.2951661-1-usama.arif@linux.dev>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PCp4Eu/p;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aO3gszm5;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PCp4Eu/p;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aO3gszm5
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 3EF112268C;
+	Wed,  2 Dec 2026 14:41:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796222488; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hmVvwIKrhNBC3b3B8aUgHUMiN11blaotjOpTls56pa4=;
+	b=PCp4Eu/p8B8VuRmqB0+hf6GYSIJy/C7FTQLNhV3n3j9C6O64EPibLwZWjAOtB4rAdHb5+V
+	T8HRM8PoZ4Eu/zitX98GZI9WeUncDJwBHuTh+ZDXI23z19/sw6iJgF6n9d2A4FJzk5G0pN
+	89VfjU8+hKh6eYxYXh9ZuyBzYRSvp44=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796222488;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hmVvwIKrhNBC3b3B8aUgHUMiN11blaotjOpTls56pa4=;
+	b=aO3gszm5M5gsmFWDGE8BxP0UgYrDS/E/LJg48n8ByJPk6UuCUx+vYHmfk28kRssnFNv7jK
+	gIyuYDFxTbLD0ZBA==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b="PCp4Eu/p";
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=aO3gszm5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796222488; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hmVvwIKrhNBC3b3B8aUgHUMiN11blaotjOpTls56pa4=;
+	b=PCp4Eu/p8B8VuRmqB0+hf6GYSIJy/C7FTQLNhV3n3j9C6O64EPibLwZWjAOtB4rAdHb5+V
+	T8HRM8PoZ4Eu/zitX98GZI9WeUncDJwBHuTh+ZDXI23z19/sw6iJgF6n9d2A4FJzk5G0pN
+	89VfjU8+hKh6eYxYXh9ZuyBzYRSvp44=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796222488;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hmVvwIKrhNBC3b3B8aUgHUMiN11blaotjOpTls56pa4=;
+	b=aO3gszm5M5gsmFWDGE8BxP0UgYrDS/E/LJg48n8ByJPk6UuCUx+vYHmfk28kRssnFNv7jK
+	gIyuYDFxTbLD0ZBA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 116D613505;
+	Wed,  2 Dec 2026 14:41:28 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id rMEnORcuEGvPbQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Wed, 02 Dec 2026 14:41:28 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 8B4378D3C6; Wed, 02 Dec 2026 15:41:27 +0100 (CET)
+Date: Wed, 2 Dec 2026 15:41:27 +0100
+From: Jan Kara <jack@suse.cz>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org, 
+	jack@suse.cz, david@kernel.org, axboe@kernel.dk, 
+	Christoph Hellwig <hch@lst.de>, hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org, 
+	tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com, ziy@nvidia.com, 
+	bigeasy@linutronix.de, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, 
+	mhocko@suse.com, apopple@nvidia.com, byungchul@sk.com, gourry@gourry.net, 
+	joshua.hahnjy@gmail.com, matthew.brost@intel.com, ying.huang@linux.alibaba.com, 
+	clrkwllms@kernel.org, rostedt@goodmis.org, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com, 
+	shakeel.butt@linux.dev, kernel-team@meta.com, stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] mm/migrate: preserve PG_dropbehind across folio
+ migration
+Message-ID: <ecfuivjyi7urb77mv47zor3wjqd2dyszvb6cqw574vi2lyjyr4@cxaok4sywhs7>
 References: <20261202142513.2951661-1-usama.arif@linux.dev>
+ <20261202142513.2951661-2-usama.arif@linux.dev>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -97,190 +121,88 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202142513.2951661-2-usama.arif@linux.dev>
+X-Rspamd-Queue-Id: 3EF112268C
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:dkim,suse.cz:email,linux.dev:email,suse.com:email];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[35];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	TAGGED_RCPT(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	R_RATELIMIT(0.00)[to_ip_from(RLzpx5pxryempfw56thk9gumsg)];
+	MISSING_XM_UA(0.00)[];
+	FREEMAIL_CC(0.00)[linux-foundation.org,infradead.org,suse.cz,kernel.org,kernel.dk,lst.de,cmpxchg.org,columbia.edu,gmail.com,didiglobal.com,nvidia.com,linutronix.de,suse.com,sk.com,gourry.net,intel.com,linux.alibaba.com,goodmis.org,kvack.org,vger.kernel.org,lists.linux.dev,surriel.com,linux.dev,meta.com];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[linux.dev:email,suse.com:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:dkim,suse.cz:email]
+X-Spam-Score: -11.51
 
-POSIX_FADV_DONTNEED starts writeback on dirty folios but skips folios
-under writeback when invalidating. With large folios one writeback bio
-can hold hundreds of megabytes, none of which leaves writeback until all
-of it completes, so on XFS DONTNEED right after writing a new 256 MiB
-file left all of it cached. Syncing first avoids this but blocks the
-caller, and RWF_DONTCACHE does not help writers using a shared mapping.
+On Wed 02-12-26 06:24:36, Usama Arif wrote:
+> Migration moves PG_dirty to the new folio but not PG_dropbehind, so a
+> migrated dirty dropbehind folio is cleaned without decrementing
+> WB_DONTCACHE_DIRTY. The counter leaks, and every later RWF_DONTCACHE
+> kick asks the flusher for that many more pages. Copy the flag along with
+> PG_dirty, before the new folio becomes visible.
+> 
+> With RWF_DONTCACHE writes and compaction running for five minutes, 1313
+> to 1709 pages leaked, all of them migrated.
+> 
+> Fixes: 88d6f128d06d ("mm: track DONTCACHE dirty pages per bdi_writeback")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
 
-Mark the unmapped dirty folios in the range dropbehind before starting
-writeback, and the unmapped writeback folios after it, so that writeback
-completion drops them as it does for RWF_DONTCACHE writes. Marking the
-dirty ones before submission lets their writeback complete in task
-context, where they can be dropped. Folios that were already under
-writeback and complete in interrupt context stay cached.
+Looks good. Feel free to add:
 
-Skip the folio extending past EOF, which an appender calling DONTNEED
-after each write would otherwise have to read back. Only do this for
-regular files on filesystems that support RWF_DONTCACHE: those are
-prepared to drop folios at writeback completion, and unlike block
-devices, regular files rarely dirty an unmapped folio without its lock,
-which would race with the WB_DONTCACHE_DIRTY accounting.
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-On XFS and ext4, new files and overwrites, written with write() or
-through a shared mapping, were then dropped within a second, apart from
-the EOF folio; before, most stayed cached.
+								Honza
 
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
----
- mm/fadvise.c        | 60 +++++++++++++++++++++++++++++++++++++++++----
- mm/internal.h       |  1 +
- mm/page-writeback.c | 23 +++++++++++++++++
- 3 files changed, 79 insertions(+), 5 deletions(-)
-
-diff --git a/mm/fadvise.c b/mm/fadvise.c
-index b63fe21416ff21..6e7b86f072fe84 100644
---- a/mm/fadvise.c
-+++ b/mm/fadvise.c
-@@ -13,6 +13,7 @@
- #include <linux/fs.h>
- #include <linux/mm.h>
- #include <linux/pagemap.h>
-+#include <linux/folio_batch.h>
- #include <linux/backing-dev.h>
- #include <linux/fadvise.h>
- #include <linux/writeback.h>
-@@ -28,6 +29,43 @@
-  * deactivate the pages and clear PG_Referenced.
-  */
- 
-+/*
-+ * Folios under writeback cannot be invalidated. Mark the unmapped dirty and
-+ * writeback ones dropbehind so that writeback completion drops them, as for
-+ * RWF_DONTCACHE writes. Only filesystems that support those can do that.
-+ */
-+static void fadvise_mark_dropbehind(struct address_space *mapping,
-+		pgoff_t start, pgoff_t end, xa_mark_t tag)
-+{
-+	loff_t isize = i_size_read(mapping->host);
-+	struct folio_batch fbatch;
-+	pgoff_t index = start;
-+	unsigned int i;
-+
-+	folio_batch_init(&fbatch);
-+	while (filemap_get_folios_tag(mapping, &index, end, tag, &fbatch)) {
-+		for (i = 0; i < folio_batch_count(&fbatch); i++) {
-+			struct folio *folio = fbatch.folios[i];
-+
-+			/* Don't mark the EOF folio, appenders write it again */
-+			if (folio->index < start ||
-+			    folio_next_index(folio) - 1 > end ||
-+			    folio_next_pos(folio) > isize)
-+				continue;
-+			if (folio_test_dropbehind(folio) ||
-+			    !folio_trylock(folio))
-+				continue;
-+			if (folio->mapping == mapping && !folio_mapped(folio) &&
-+			    (folio_test_dirty(folio) ||
-+			     folio_test_writeback(folio)))
-+				folio_mark_dropbehind(folio);
-+			folio_unlock(folio);
-+		}
-+		folio_batch_release(&fbatch);
-+		cond_resched();
-+	}
-+}
-+
- int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
- {
- 	struct inode *inode;
-@@ -37,6 +75,7 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
- 	pgoff_t start_index;
- 	pgoff_t end_index;
- 	unsigned long nrpages;
-+	bool dropbehind;
- 
- 	inode = file_inode(file);
- 	if (S_ISFIFO(inode->i_mode))
-@@ -111,8 +150,6 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
- 		spin_unlock(&file->f_lock);
- 		break;
- 	case POSIX_FADV_DONTNEED:
--		filemap_flush_range(mapping, offset, endbyte);
--
- 		/*
- 		 * First and last FULL page! Partial pages are deliberately
- 		 * preserved on the expectation that it is better to preserve
-@@ -135,14 +172,27 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
- 			 * file cache which is not what was asked.
- 			 */
- 			if (end_index == 0)
--				break;
--
--			end_index--;
-+				start_index = 1;
-+			else
-+				end_index--;
- 		}
- 
-+		dropbehind = end_index >= start_index &&
-+			     S_ISREG(inode->i_mode) &&
-+			     (file->f_op->fop_flags & FOP_DONTCACHE);
-+		if (dropbehind)
-+			fadvise_mark_dropbehind(mapping, start_index, end_index,
-+						PAGECACHE_TAG_DIRTY);
-+
-+		filemap_flush_range(mapping, offset, endbyte);
-+
- 		if (end_index >= start_index) {
- 			unsigned long nr_failed = 0;
- 
-+			if (dropbehind)
-+				fadvise_mark_dropbehind(mapping, start_index,
-+						end_index, PAGECACHE_TAG_WRITEBACK);
-+
- 			/*
- 			 * It's common to FADV_DONTNEED right after
- 			 * the read or write that instantiates the
-diff --git a/mm/internal.h b/mm/internal.h
-index 8942e57744a96e..7a64b5c27f3064 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -626,6 +626,7 @@ static inline void hugetlb_folio_restore_rsv_on_unmap(struct vm_area_struct *vma
- #endif
- int folio_unmap_invalidate(struct address_space *mapping, struct folio *folio,
- 			   gfp_t gfp);
-+void folio_mark_dropbehind(struct folio *folio);
- 
- void page_cache_ra_order(struct readahead_control *, struct file_ra_state *);
- void force_page_cache_ra(struct readahead_control *, unsigned long nr);
-diff --git a/mm/page-writeback.c b/mm/page-writeback.c
-index 5939f781fc5402..13f4408f068d5e 100644
---- a/mm/page-writeback.c
-+++ b/mm/page-writeback.c
-@@ -2654,6 +2654,29 @@ void folio_account_cleaned(struct folio *folio, struct bdi_writeback *wb)
- 	task_io_account_cancelled_write(nr * PAGE_SIZE);
- }
- 
-+/*
-+ * Mark a locked page cache folio dropbehind, and account it in
-+ * WB_DONTCACHE_DIRTY if it is dirty.
-+ */
-+void folio_mark_dropbehind(struct folio *folio)
-+{
-+	struct address_space *mapping = folio->mapping;
-+	struct inode *inode = mapping->host;
-+	struct wb_lock_cookie cookie = {};
-+	struct bdi_writeback *wb;
-+
-+	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
-+
-+	if (folio_test_dropbehind(folio))
-+		return;
-+
-+	wb = unlocked_inode_to_wb_begin(inode, &cookie);
-+	folio_set_dropbehind(folio);
-+	if (folio_test_dirty(folio) && mapping_can_writeback(mapping))
-+		wb_stat_mod(wb, WB_DONTCACHE_DIRTY, folio_nr_pages(folio));
-+	unlocked_inode_to_wb_end(inode, &cookie);
-+}
-+
- /*
-  * Mark the folio dirty, and set it dirty in the page cache.
-  *
+> ---
+>  mm/migrate.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/mm/migrate.c b/mm/migrate.c
+> index 96b66a272379f9..81a8e46778610f 100644
+> --- a/mm/migrate.c
+> +++ b/mm/migrate.c
+> @@ -663,6 +663,9 @@ static int __folio_migrate_mapping(struct address_space *mapping,
+>  		folio_clear_dirty(folio);
+>  		folio_set_dirty(newfolio);
+>  	}
+> +	/* WB_DONTCACHE_DIRTY counts pages that are both dirty and dropbehind */
+> +	if (folio_test_dropbehind(folio))
+> +		folio_set_dropbehind(newfolio);
+>  
+>  	if (folio_test_swapcache(folio))
+>  		__swap_cache_replace_folio(ci, folio, newfolio);
+> -- 
+> 2.53.1-Meta
+> 
 -- 
-2.53.1-Meta
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
