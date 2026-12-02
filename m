@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202453;
-	b=Dy/v24OHgCjRBfa0c9wcdB6+4HgpKfrSudNI7c7cz46C6mTW9S0qUoBTZhBT3nKFALNq
-	 pbJWJtl9XV2t3SEGYg8mXMlOHUA8dHA2YUDSM7k258hayBUudMKkWwtyApbcFIM4slyjN
-	 LVap9ZbLFN5DhVU2qlAVkX9fQOEqIdfmx2NLYnNgPFPC1x0H3h59ldpVNSGV5UUJb6plp
-	 F/5Z6rKQ4QsztSXhRnKGCpgaDslijReqW2t7VqgKT8oS+Fv9dYIPE5b0+eYkXsHSxOR1y
-	 98ceKCJ3J08naEEfb40ECDEGAlaH2D0qFm9waqpKO8pFYyhE3rQEsAOJ/QDTC9WIpHg==
+	t=1796202810;
+	b=YG5xz0TnY5WAlngdikXMJJYQpU0BhQ0hg29pKTSZ6GoyYbSz+19s31MvTwVE6Huy1m9j
+	 jEPhaRwgj/UG+AN1V3P7mLX+YjDpYLp3HmrAbOa6zNuMZIO+EGVOFtA80/zmAckhejmMk
+	 w87R7+JbobVPrE1kp2wqxaD0dLthrgebI8FBlhuBPRKv1wGZiGv8WwTO/dzSxCcty7DZU
+	 YGzm1AaJahy30MtUH86nWuB/y4wN33QFiPDuUaWFHHR0RTfJZSNuTNXHP24Wh3otb1udk
+	 pyPL+CHLC5LtPF8zudLSmklRpmLlkwrlt56yUt2SAxtHaeH3tAqTokGxUr0HQgtAU+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202810;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=YLPqfHoO21lJVpZDLFi0Da6jQzesoK5I1oDo94TZDok=;
-	b=ns8cbkitJShRMNU9WG4GQLxv4jz+ZaHk0WGiGNSvfwf0YzyT8Ik8BAucFpfQpDux3cOd
-	 9UAjBg+mOp75H1eVJeCvYpYTpgmq6zrNOH3iK5PGqMCYKyf2FRConbKpxYeHqA7APCSLM
-	 n5Dun3J5pZIsfYBuhEM2g9/mrN+yum9SzNc2SgesY4msHAv1v3bvQZXUC5UWyxAandO1l
-	 7pUTMwZcbNbCcgeBW2UmU+QrU/2d4PgzDonDlTu2tLGc88LYPR1w/QngXcAS09ukZZRNs
-	 emrv1zVS6LT8X+IgvNaifCQrN28Mx7URZYkT4pKt2ulxb2Uh2ftorkyU6wwXYNzpYsw==
+	bh=t07xegmjlK5YW4/DqBXXyaLkAAx7RnITaYnsW2tISTg=;
+	b=Vh16jEufvsFIVnvlrgCVd+oOqt4OSRQpRFNV2jhHmbDV4OGNVxL95txOOSYOOarWrlAl
+	 6994YpJfnJm1Om2e5OlZLarhu4xpG0jnljhpOHuv1JrgCYvnepsOveyoNV0tpM7vDKV4u
+	 XrFvvU/HDmHFmR2CxukC0Lm3n9DX58gS6M7Q00B3MdTFMDVw59QLYcSF1CNTP79MNOIre
+	 6ub3nrC2TIXGePHl+9+grY2zcFOeGhr9uu9qit+MbO89qQ6aNyOaM5BEfhFH6J0zJ2QD0
+	 bvHcEeLkQXLJKVFjkPU+oHFqFowjBycb8/yJcGJZ01o8DyWZ03zr4Mhvw6nBJyDirFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=hIil2ag1;
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="B4PlUj8/";
+	arc=none smtp.remote-ip=115.124.30.119
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C3D606A31A
-	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 09:07:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2C3D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318FC606A322
+	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 09:13:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 318FC606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=hIil2ag1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=B4PlUj8/
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796202449; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=YLPqfHoO21lJVpZDLFi0Da6jQzesoK5I1oDo94TZDok=;
-	b=hIil2ag10rlZbm99/krW7HcoMfSoL2/3StGWDb9pHYxgS1vTPUvNm60JnTtJBfKCx+N5cL8UDmPg+rIRP8lAtl9gJpUVXc183rqW7v6iaFE/WKJFdBZhX0VZFuSQMC6QHJG1yCcmCHkhUNbkQMhc3MWCdDaJxcJqeXnLUyMOyFA=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG8ycE9_1796202441;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8ycE9_1796202441 cluster:ay36)
+	t=1796202807; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=t07xegmjlK5YW4/DqBXXyaLkAAx7RnITaYnsW2tISTg=;
+	b=B4PlUj8/ZrsHEE+6NEgFZpsvLpOklHAytYyfDl8SbMSpFdRFdv84SwxMIJtokuhkzy43G689Kb562Ucgdd7nF4xY9Vz8xV2JRqmFYr/k6Y7ghfgTAsUgfLbtvY76OtuU68LbMVO2eRqKZ2aDovH2OCTJDiikqNnmBFV4c+/6lVI=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R571e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG8kfrX_1796202800;
+Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8kfrX_1796202800 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 17:07:24 +0800
-Message-ID: <b802190f-17eb-48bc-a8b9-9dd2be984546@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 17:07:20 +0800
+          Wed, 02 Dec 2026 17:13:23 +0800
+Message-ID: <7b18ca6f-3066-4b43-a680-b4a5653ba59e@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 17:13:19 +0800
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -54,8 +54,8 @@ List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/32] mm/khugepaged: check the VMA before walking page
- tables when collapsing
+Subject: Re: [PATCH 08/32] mm/khugepaged: flush file after unlocking folios in
+ collapse_file()
 To: "David Hildenbrand (Arm)" <david@kernel.org>,
  Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
  Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
@@ -101,41 +101,41 @@ To: "David Hildenbrand (Arm)" <david@kernel.org>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-8-f66094116801@kernel.org>
 From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-8-f66094116801@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
 On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
-> through find_pmd_or_thp_or_none() before verifying that the VMA is still
-> as expected.
+> From: Chris Mason <mason@kernel.org>
 > 
-> Calling find_pmd_or_thp_or_none() on a mapping with PUDs
-> (hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
-> a pointer to a PMD table.
+> collapse_file() calls filemap_flush() when it encounters a dirty folio in
+> a file that is not open for writing. At that point, source folios earlier
+> in the range are still locked. The writable-open check is racy: a writer
+> can open the file after the check.
 > 
-> Consequently, we can end up interpreting the memory mapped by a PUD leaf
-> as a PMD table.
+> On ext4, the flush may need a journal handle, while EXT4_IOC_MOVE_EXT
+> takes a journal handle before locking folios, and a journal commit blocks
+> new handles while waiting for existing handles to be released.
 > 
-> Let's fix it by performing the thp_vma_allowable_order() check before
-> the page table walk.
+> Consequently, we can deadlock: collapse_file() waits for a handle, the
+> commit waits for extent movement to finish, and extent movement waits for
+> a source folio lock.
 > 
-> Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
-> by rejecting any pgd/p4d/pud leaves.
+> Let's fix it by deferring filemap_flush() until rollback has unlocked all
+> source folios.
 > 
-> This has high urgency, as unprivileged users can trigger it, although
-> getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
-> in most setups.
+> This has medium urgency, as it can deadlock ext4 in some scenarios.
 > 
-> Fixes: 58ac9a8993a1 ("mm/khugepaged: attempt to map file/shmem-backed pte-mapped THPs by pmds")
+> Fixes: 75f360696ce9 ("mm/thp: flush file for !is_shmem PageDirty() case in collapse_file()")
 > Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: rework code; simplify comments and description ]
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > ---
 
