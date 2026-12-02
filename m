@@ -1,92 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796177562;
-	b=MzD1Z7F8d2wN23TLmcWExHJ2vPw06xc5gW9VmU+zlhc4R6UolgybgKlotZV4g0vcgvOZ
-	 l02zaLrEaL0Iat1Y3l3fzP5TzuKw7DQqxgzER5irQBTur7cU5EU/vMDe+t2sMk5XCSxsv
-	 9JjfIpXoUQLMxzjKXUkjV4ksMMrdG/0gVAmtsav47rtbc1LsS0ZMN+xx1gLiiubBBUBcZ
-	 EUaLtb/qUkMAFzFsXzXurubQwosaooa3eXvmdSs4Yq+U76jmga0/w8e6JqG6ysOZD11R6
-	 pPFfTSGo28YI++oNkYkJkxapx0Rg8K6H8+XUpbMyGdcsj3IWrKf+6abc+6HLT4gm0hw==
+	t=1796178921;
+	b=1+gcUZpKoj4IY9eV4gnDdea2wfzukCgdRWy4WcK7RsjD1SckubShkHhBWcVrmLe/LrJY
+	 0Hb286ITbpUXz6erPEZFuRsXFERD8Vaog6OEA+qYgf1laSZo6bfHtYgw+YB62RKPSPGI6
+	 27QSedDAntiEYm/LgL3ZXSFCCXQclANdDNAfVbntKpDkQ88rkJUoKU7yah+3sqPgZpRJG
+	 9Jl+huyYL+dpB8ekEU0/Wl18y1jJWfkxfaGHlSfRMzVQJx406ZqAeFa9gZ1hswQ0LEKiU
+	 QEzl852ddHYcbFg7UZpu3/tFwAxC1vqtdVjDCxvg7Rg07MaSnYnmO+Kez9rSEtVEX6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796177562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178921;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=T419/zSFQlr0yX1HqbJseGqVC0x2sMW5k5JUHCmmcFg=;
-	b=J2OusYV814xUsgh3Fjrt/TBtoFZ838ZccK0ENVxuLR1SeGbs1ckfJJgYGfneQkR4f+ZX
-	 KJiVFDt4XATIhMOWafFRw5eJisfuJwkAdPfkLQoKQgvNSN7SHNw5lqmHrODSFYEs7ewpJ
-	 f8m3C4CEQbLPSmcKCEYRXj79/5hzE5BOOvR+jA7y+0fZM2xkaDFJe6hFTxHDH+wES0hTS
-	 /wbuHsPWj1sIfMx2JMsytcykHImuW3f5L5pWUyuuDRF5VauxXZGW6QMdMOrCyRmXkPlFv
-	 Z5fQBMMjJzRhhoetzlzEP8krFppD/ZFTZBUP92S/1pB7rEt9FOVI+5QCZadXDA5rnqw==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fGFj/1CKw77FDNsA6i4gP/GtNHeQOiJNKuy2lM4LenU=;
+	b=321EAOlfqQKH4xEs5I1WdD2nxKviXa26150KxTwp51GgAPec0Fy47VEnZwXNyaRNlEO0
+	 2Fr7bwE53cUyNaKDz6TD75fp35UycsicmPY9UEfDvYUQCRociEigPvZfT/42ffemUanAq
+	 wlhpxkLCj2y05t637woeaq7fQx7CW+vPxMfutuC8obR1dwrCOOiEuviwZOaOC/9IVBb8V
+	 jKwA5HMTI5e8qk8D6/+JzT5W94zs5yJg5sp5nxV0wWyHtf5kjupWIZf1tD7+SK/Qk7NW+
+	 VLtqPqFUaNu33Asumc/gU5LI+BpOnOwwU+GWTv8RpGCUoI3RkFRcz3DLkxvtlOXGxMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=NbaDFgFa;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=djnALOjm;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C557B606A323
-	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 02:12:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C557B606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06463606A329
+	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 02:35:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06463606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=NbaDFgFa
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cdab938dc83so4923806a12.3
-        for <linux-rt-devel@lists.linux.dev>; Tue, 01 Dec 2026 18:12:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=djnALOjm
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso96825285e9.0
+        for <linux-rt-devel@lists.linux.dev>; Tue, 01 Dec 2026 18:35:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796177561; x=1796782361; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T419/zSFQlr0yX1HqbJseGqVC0x2sMW5k5JUHCmmcFg=;
-        b=NbaDFgFa313OCeMk/aS2NeuBdCsNTCj3gLpU5MCzZxpDoKgNdZ18sS5xjeOcPe3x6z
-         ys+K+zenZRIQ6FyJ4BkXwo4i6umJRckB3lOs9swQ2WIoE0LdcMAD2NczO5qVFzySYbJc
-         To7vHjZQkX53dpR40luw4HQbDbgUaHX9fF+OC/43aw8VNTjWd3uPchdWpDJ2+UjSEVar
-         nKU9BbHuwiu43W7JBckkOlV7vlTuMyk9QzjJbiIMbjO7dtvb2j2XP+C7279gVSrNgL1r
-         rYIFpDwCOw1m99hOpRCvKD4kmqanD8DNcyER80yMBIHdprAyDWBkuJoHoQmgHzvEyjmd
-         H0Ig==
+        d=gmail.com; s=20260707; t=1796178919; x=1796783719; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fGFj/1CKw77FDNsA6i4gP/GtNHeQOiJNKuy2lM4LenU=;
+        b=djnALOjmgVOila/v3HndFMtkFwVy3O9UVi4i4VDRf5T4v/OIVBlNL6Z3LpMAwc6DMq
+         0XjNQ5CMB8a8MvtTRf8I4Fkomuw+WoZMfj4iHEvDYfa+n9n2r3QxQWG7Ps95iWr51Dp8
+         HE2Z9NESA9e+TrsT0P2mBhRFVlvnTrDP479MJuydt0e7/uLp+80NBRQu9Or2+IPfxclE
+         pvc7b//+n+pVvy9aGFrOXdzwq3aFjyjkCHShCH3rvFd9unSVwlgoUo4Y1aYwDh5KE5+f
+         sik707xWrOPX4M3aq+E0AankECRFoYJA/Wf9y86PEeMErmKYk0oEIxC+PFnPn7QKeXzt
+         vQAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796177561; x=1796782361;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T419/zSFQlr0yX1HqbJseGqVC0x2sMW5k5JUHCmmcFg=;
-        b=1hbmhsKzYTGSO25zOZ5o63sWDdNwSzqMh0SPADzRl6kCtrW4YK5hgpaosG0hn4C6Od
-         rhgM+5fPTXfKACrvkMMEDEvFxKo1UKn3P0S72nHevmAMpJC2PM0T1m/kqbUzYXBTgqfZ
-         cyomS1tuMnCcoLlAC2W7Rr7gZTQgR5nJRrUw4bRkr7F0aE1SPoib1l+H/PHMC/sZ/Jer
-         lPj5rrfjevPb0hiB7wHXIPOg2fVjEbDOoPORMOfKTsqdIuXIlDbPyPv/lmdknrMaBMrC
-         9+nKvaLAnWVat63qKVS9GPq0bLQFb2fvtdGwdsvINeTM5IViUaduBrDptmtZRrk/ul8v
-         OcfQ==
-X-Forwarded-Encrypted: i=1; AL+hErHbPyKb2NCEJ5E7BrR2lbRK3nnYYjUzzlINK0BbcgIByRzEUC3r9U7mRHbR9kLNWiYivXpC89jPnmPQ5bFH2g==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8IWrsKGEFGI1QTy4b2pv3N+PVkhKMNrgLLKUjspMazp8gMrmgE
-	WTJ2fSJqTMFM4gtUhBKiob8rhtrzB31QnlDHcU/5SyF7FySFUZoGFk/2tNcawKna/y8=
-X-Gm-Gg: AZFdTZeeFK1tDTMrBLLYQiEW1S4FKJKGJ3KVOCLfw+DDXrUclyC/P+WbceXvna4eMh4
-	Dv6bgFk7f3zli+yuONJ9gTSRkBqx3EZl/upFipcmvzdOehAftao9yMLviBkIx//iTW34Hz/y9c8
-	TE5LeejY2x1jhSdRDCINhtAuwaJrYUsiCvwlUTnlsr7S6cAFrXvKHFWKKYrdB5searg8Ld8aM7C
-	uIm5mPh3RxfB5lIgKfvrHrItSzAh38ZbX8G14XK8MqgZe42TWyDBq4kLk9Ux7U3ZARvJpY8iYnO
-	sbOoI5XqJDbCVFNYYGxiMpBRXyQBXIJQvYg3zNxsYVQkVKFU/Pbw/gdiVJl2thD7cOvL86DInR2
-	wV0E+jiERtcgTqMF/CfYxBWHDECAxwUYF66O0ypNhzvwD9e1TvH6Z93ltW20REa0+iJNVKpTFqH
-	QQi2XFRwzY2SUdfl+vT6+tj8/eeasAyswYU9q+C6/Q/nsx333BiTUnsBVVzKWSB5KYBycF/tQip
-	5fhuU9q9DW+5ETG0gAd/jzpIMP6w5aV9Y/9MJ15QHQqBefqxF3KQkYv5r8Rr9APeuY9HRF04ui2
-	g84P9CsYThqUJnWuo4O0mTS4mQ==
-X-Received: by 2002:a17:90a:d2cf:b0:3b4:12a9:2dc with SMTP id 98e67ed59e1d1-3b41c7abf82mr40505617a91.8.1796177560961;
-        Tue, 01 Dec 2026 18:12:40 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b5210be133sm28548899a91.11.2026.12.01.18.12.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 18:12:40 -0800 (PST)
-Date: Tue, 01 Dec 2026 18:12:39 -0800
-Message-ID: <20261201181239.f00ecd55d127@baylibre.com>
-From: Kevin Hilman <khilman@baylibre.com>
-To: "Kochidanadu, Scaria" <s-kochidanadu@ti.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, Christian Loehle <christian.loehle@arm.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
-Cc: Maulik Shah <maulik.shah@oss.qualcomm.com>, linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v2] cpuidle: psci: Allow domain idle states in s2idle for all CPU idle states
-In-Reply-To: <3d3924f2-9fd0-4ca9-acc4-aa82bfb2f6e5@ti.com>
-References: <20261117-topic-lpm-psci-domain-callbacks-v2-1-744884105846@baylibre.com> <3d3924f2-9fd0-4ca9-acc4-aa82bfb2f6e5@ti.com>
+        d=1e100.net; s=20260707; t=1796178919; x=1796783719;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fGFj/1CKw77FDNsA6i4gP/GtNHeQOiJNKuy2lM4LenU=;
+        b=P7hYD9ONHY7oAz+vTxOY1G4KvSMSGjYDmb9ZdMSfZCRVmuletQsUlD15Q2bMMMvgRL
+         n3dVhaPFNGYyOGDsLJ1xhnisvlN55ahybeTcxLdP9VaY6lHYRuPEQTr7pbe1mfxPexMM
+         RbLL+fpCjN9uc3jeMB2BWwG21LJ1oiicBoiLCbk5LZRWfNsvuoSaE18PYxIKhAoXJtjP
+         N6GUxe3XKb+GwWjPK6zeaFQG1YXWgQ+PW0VUZ2Cn2td2wdk/cgKFVlOW/MW3ADMhiDHw
+         tbSSAOdAiFrKlCWGkJ70P4FpvngH6UlF65UHGgEJuikG+C9CXAJK8Em2xdTqb+dajFmG
+         I4RA==
+X-Forwarded-Encrypted: i=1; AL+hErGQI+UG08XwkW13xdPBx7wwaW9Rrl/5qC3Xya/B3tm6fD+MthTXAy5HQWpo/r64hMeBDUMgGtIjmMTjWX1TiA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8bOdjKtTJBVOQWqTI475XR1dUHRhF68QfC1jeLHFUMX7O+Dn4m
+	4Tiz1iSFsjZza4B9KaCPB4cvSg6eIcV2+HvMNdN84MTmRj4vNlRBon16
+X-Gm-Gg: AZFdTZcGpMgbGg79vWYLoxhMvEtdb9eKXAWVMPb7rsPxVCsNN32/La9KQ2PxMPoZcDA
+	zrWMwM4fkC3V1Hr+LMOuUibJbi4Hu0k5QqYls5qEaUvr3JRlcGenHXyTGWPF9qbV4qOobCuPe2R
+	jaUNf6XuvS71t3nPRQFwlLXPkoPKFUNv4v88vHJO912u7ybDzxvjQdf9SWDY5jCCkHpn6n3IkMm
+	b6pwYo4yMCnflz2ot6bJw/YmE5olaZDrATumrOqaQ8yGReU31hv7MN9rxfSOSxHzcTq8c+Qa6Iq
+	hoj7dbOYfAIaO9EJ9jbGnU04zzYZQd3jjlDuRpISLomVIiPPpB5bxqoSk5OYozRcY6nEL8IyRvP
+	3M3mLAGUM8Cvbxc/kdi/CA6Y8hTeyNNkuysMw4klh5iS6WRcgZDLflaf05/PH47yvDhQSN8MzSj
+	1JK8b+yO5B53/9Y2rZ09xPe6vNFu06kjha/1S14R+yW4NoFRr/tvi4qaGGkKupEfp71rcBjtZRh
+	1ARqPGtvzi6aPq7IKlTdolWV06S8zgHu6OZRXVyRB/LtJyuDK9n8dhWqw2NnEti8Bvssk2tPcKn
+	F1YmhjrhOPf5fGWC4SqkhuQau5Tsz01VZfqE2nIHxPWBL7lbXtiygXhOZRqnK2VbNfz6IVu6FCx
+	JOuVBzoancYXnMk0Z+tLY6u5hz0cr50raM7LzhFG1/l+w8L5XIaOmpZLIeymO/FnrSowPtg+VWd
+	gH1gfxmjMTifGI3FSUEmn3QIv00njGnf/R
+X-Received: by 2002:a05:600c:45d4:b0:4a2:84c:52f3 with SMTP id 5b1f17b1804b1-4bb8880988cmr796949525e9.6.1796178919367;
+        Tue, 01 Dec 2026 18:35:19 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a02-3100-a5c9-8d01-34fb-c870-a93e-3922.310.pool.telefonica.de. [2a02:3100:a5c9:8d01:34fb:c870:a93e:3922])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90660cb4sm1056804345e9.2.2026.12.01.18.35.17
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 18:35:18 -0800 (PST)
+From: Karl Mehltretter <kmehltretter@gmail.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Harry Yoo <harry@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Amery Hung <ameryhung@gmail.com>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Swaraj Gaikwad <swarajgaikwad1925@gmail.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	bpf@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-rt-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v3 0/2] bpf, mm: Avoid allocator deadlocks on PREEMPT_RT
+Date: Wed,  2 Dec 2026 03:35:04 +0100
+Message-Id: <20261202023506.35176-1-kmehltretter@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -96,31 +125,93 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-"Kochidanadu, Scaria" <s-kochidanadu@ti.com> writes:
+On PREEMPT_RT, a BPF program on sched_waking that creates task storage
+can hang the machine. 
 
-[...]
+kmalloc_nolock() runs in try_to_wake_up(p) with p->pi_lock held and IRQs
+off, and trylocks rtmutex-based slab locks. Unlocking one can wake p
+and re-enter try_to_wake_up(p), deadlocking on p->pi_lock (confirmed in
+GDB). Patch 2 has the details.
 
-> The cpuidle and genpd governor select a domain state considering the
-> next timer event and predicted idle duration.
-> This does not necessarily guarantee that the composite cluster state
-> selected is compatible with the CPU idle state
-> requested by the participating CPUs. Should'nt the firmware act as the
-> final arbitrator, rejecting composite states
-> that are inconsistent with the overall system state?
->
-> Thus I believe domain-aware callbacks could also be enabled for shallow
-> CPU state in the regular idle path.
+v1 restored v6.19's !preemptible() check in kmalloc_nolock(). Alexei
+pointed out that this broke BPF arena on RT, which allocated range-tree
+nodes (and a fallback page on fault) under arena->spinlock. v2 tried to
+make rtmutex trylocks usable from there instead. Following Sebastian's
+feedback, that approach is dropped.
 
-Possibly, but I intentionally left the regular idle path out of v2
-because it's a lot more complicated, and I don't want it to be a
-dependency on the s2idle part working.
+This version moves the arena allocations and range-node frees outside
+arena->spinlock first (patch 1), then restricts can_spin_trylock() to
+preemptible context on PREEMPT_RT (patch 2). A held raw spinlock implies
+!preemptible(), so the check does not need to identify specific caller
+locks. This is deliberately a conservative RT-only guard rather than an
+attempt to classify tracepoint contexts; non-RT is unchanged.
 
-While I agree that the firmware *should* act as the final arbitrator and
-reject states that are inconsistent, I have very large doubts that
-firmware does this today, and how we could be sure it does, so it's not
-something that is safe to assume.
+On PREEMPT_RT, the nolock allocation helpers now return NULL when called
+with preemption or IRQs disabled. This restores the earlier RT
+restriction for kmalloc_nolock() and extends it to alloc_pages_nolock()
+(whose zone and PCP locks are also rtmutex-backed on RT);
+free_pages_nolock() falls back to its deferred list. Sleepable arena
+use, arena faults and preemptible BPF programs keep working. New
+task-storage allocations from sched_waking and kprobes fail on RT, as do
+arena allocations (and reservations, returning -ENOMEM) under an outer
+bpf_spin_lock.
 
-Kevin
+Patch 2 depends on patch 1 so arena does not break on RT. Both should
+be applied in order, ideally through the same tree with subsystem acks.
+
+Open questions:
+
+ - Is !preemptible() in can_spin_trylock() on RT an acceptable tradeoff?
+
+ - Non-sleepable bpf_arena_free_pages() under a bpf_spin_lock on RT now
+   always fails to allocate the deferred-free span, retaining the pages
+   until map destruction. Hardirq and NMI callers already behave this
+   way, but because bpf_arena_free_pages() returns void, callers cannot
+   detect or retry it. What would be the preferred way to preserve
+   deferred freeing from these contexts?
+
+ - kfree_nolock() on RT still trylocks the sheaves and memcg stock locks
+   in non-preemptible context. This is outside the scope of the
+   allocation-side fix here; would Harry's recent kmalloc_nolock()
+   series be a suitable basis for addressing it separately?
+
+Tested on x86-64 QEMU/KVM (4 vCPUs, v7.4-rc5):
+
+ - RT + lockdep, sched_waking: circular lockdep splats in 2/2 unpatched
+   v7.4-rc5 boots; none in 4 patched boots (2 targeted, 2 with the v1
+   reproducer). No task-storage allocations succeeded on RT, as
+   expected.
+ - RT without lockdep, sched_waking + kmalloc-cg-192 churn (40 s): 0/16
+   hangs on patched v7.4-rc5 (unpatched v7.4-rc3 hung 3/21 KVM and 1/12
+   TCG).
+ - Arena test (alloc, free, reserve, faults; single-thread and 4-thread
+   adjacent ranges): passes on RT (4 prod, 2 lockdep) and !RT + lockdep
+   (2 runs).
+ - !RT + lockdep, sched_waking: 2/2 clean, every allocation succeeds.
+ - Both commits build cleanly on their own with W=1 (RT lockdep, RT prod
+   and !RT lockdep).
+
+Assisted by an LLM.
+
+v1: https://lore.kernel.org/r/20260919171443.90512-1-kmehltretter@gmail.com/
+v2: https://lore.kernel.org/r/20261005070625.8871-1-kmehltretter@gmail.com/
+pi_lock thread: https://lore.kernel.org/r/awbvek-HS3OJYJGF@thinkstation/
+Harry's kmalloc_nolock series: https://lore.kernel.org/r/20261115-kmalloc-nolock-fixes-v3-0-9034dd4ecaab@kernel.org/
+
+Karl Mehltretter (2):
+  bpf: Move arena allocations and frees outside arena->spinlock
+  mm: restrict can_spin_trylock() to preemptible context on PREEMPT_RT
+
+ kernel/bpf/arena.c      | 129 +++++++++++++++++++++++++---------------
+ kernel/bpf/range_tree.c |  80 ++++++++++++++++++-------
+ kernel/bpf/range_tree.h |  15 ++++-
+ mm/internal.h           |  10 +++-
+ 4 files changed, 159 insertions(+), 75 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.39.5 (Apple Git-154)
+
