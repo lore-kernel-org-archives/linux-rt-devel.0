@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223364;
-	b=rfKpamwRxmEC9Lyr8fG6tyP0tSFFUzTvZm+51Ecp3oxH3OSzlMhLPL8i7k+OrrihP+1C
-	 BMnCjDErO4pkyxLnx1Td8kx9HSvwBx2T6pfW41pcDP/2QyMIdqVvLKINA2SJXd+jxSCvr
-	 iJe9IBxW/jdkG6bmmyX2sXzx2/UWlGaTIMU1ZmWH+GH1/PGEWbBj0x9aQQ+17M1IzRLKJ
-	 dsOOUAFJbukN2C7DmpgywFzCI+sI7zp9G4/8poC/u4HNBUqXAHuckLeMhA5ip128SUS2g
-	 5Yg5Aaw/Ni+2sKLR2yACS2h34UYlI623/xkQ8Zpr/MVhzMVKE/RFGKFZ3qHAZYOZQrg==
+	t=1796223856;
+	b=cN4GYYyTKaknl3zz9ZIMsikHCBqOYcVuzlpN/lzqwzNYndFkVCJ4gtnnf+xcDoxlaZiC
+	 Q8Z56cvQ8umByO71cqYZmipfZyPfHf7rylv0ZyH5TnP0FoNZGH6281bBPtygmU7wQIOfZ
+	 u2Ol/Cn0yRg0/gGzIjhqKOkzZ4TbuhdZ0wEJtnGWmu8B1HAvCppen0+VbONhk6KyIaWwc
+	 xasyXdLBu9Dx+2cBjOlaQrUu9jSpqx9O3rS/EeyX2YpOaU9L6a4BUNkUHsWtu0UT3p8Gq
+	 KCtfswq7eyLxF48XV3mnf0mHOwzzbneINvuxMOn/R2NosHl2Yu6+vGkVaUnmkrNsxyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223364;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223856;
 	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=inaT5qVxLeRibjq88yw97CeBuYUMAQmb/Adkle16/Jw=;
-	b=OEpTYc6CwHUzq+dwJvRQLEeqBmUirfq1fTLsHSrIDb3PYYzCLyeEHBuUMHb2g80c+JMZ
-	 VAXCysd59NWfdLZfJiYte8C6+oK836DuV3Vd7wLsMSvjPnPRMsOrjEfT398+wT5TnrxDC
-	 zwm7x7ehkehCJeGJ6kvdB46ZIueuP/FF46gYrqLmyIXa9ilN5diUtSaokOT7ljma+sUkF
-	 9MjQbJCpl4iYJTo7I12K1kHmxpuxWpyKBaIT23zTJLWMqzZoNv78CMbnRGf45KD7B/s2K
-	 Yc2Qo/slobFW8y+LTvwf76gWNkCTZdFGbIjrFdx00/sLoZ5T0Kpc7xImt+WOJErP3/w==
+	bh=wlMeAq7fM2P+EIjIFOKTJpcBy+fS6wvHJyYLi/eiknI=;
+	b=ZDXJo0q2QbBqCkdazyfNRyCcaErElk7R2kkZmJ7pVN/LGQ/uRk8cNPKnIRkmjZJuYFNv
+	 F8O7Fix5+62FAkYvUnwQqu7gchJEH0EpGM2aLewPFVEcSxVL4soPrco7cH3MwWq+e5sXV
+	 gfkcmxQMKrQV39g7C6RfzVXJmeiYH7YX7/3FkoRcsZmqz3uswQcnVhs//eqGHBjuHo/5T
+	 PZQrHEHQ9rDgrwIxtn1li9SoKtY4IIhOPuJVsFlcMxHIJ3YPMs++21P6ZrJgZmvEWnvmW
+	 KaefvocdQqr9mlofRgmd0ruLge7ir+2FjFpk8PmXhr2wwyc6MQLB3UvWYemnv+VSczg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJhHGW5U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esAJv77K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 000C3606A687;
-	Wed,  2 Dec 2026 14:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6B5606A325;
+	Wed,  2 Dec 2026 15:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJhHGW5U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4283A1F0089F;
-	Wed,  2 Dec 2026 14:56:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esAJv77K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1513E1F000C1;
+	Wed,  2 Dec 2026 15:04:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223363;
-	bh=inaT5qVxLeRibjq88yw97CeBuYUMAQmb/Adkle16/Jw=;
+	s=k20260515; t=1796223855;
+	bh=wlMeAq7fM2P+EIjIFOKTJpcBy+fS6wvHJyYLi/eiknI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AJhHGW5UMhB9Ztg2tkWJ22U1bTVtLxCl2a4S4p3vAfq8zQGJgiv8fWlacx0DN6LS9
-	 UIseJPR8VToomDIB7M6uI9SjoMZsoGrzEZ1rkblam6Z0c0P5OsBXJ/Ne1kmDwluOYj
-	 K8/qneDBScObgWuT7HVXhJcF1Ps7SBPIf9AjU4m2RPbQ3i5hWQBmxYmH5DomTyWXE8
-	 rCJ0yOh5xD1wMUKX2Hybj9hENqfWBnoRLthkYoAUCSjdsNOKkk6q1zIZeFC4ksOpnb
-	 U0ntSqgWgOX+K8jKEO9RAmA77vuSkYNfyoZmll0Myqy0zIfdO41H8HHniZAVSL93QX
-	 bg1u6bMrQFbSA==
-Message-ID: <1a1b5f8f6798071b002c317fbb7d93d5d548c850.camel@kernel.org>
-Subject: Re: [PATCH 1/4] mm/migrate: preserve PG_dropbehind across folio
- migration
+	b=esAJv77KvxDzMTq54hc3NJX60sTlev8PoO1VFHLObY5AUxwCN88rC9saR3r0kfih8
+	 8S6ZuAiVsDl3P9NxaazBIrgHCAQIm1LH1zqCNKk8oavpC49QI47Hr4mqRqHSGv0+H1
+	 Syv4Sj3eyazLOnoquPZEBPn+n5KBn4a5YDxebHSeIbFSFUtTHUNekoUSg53uCPRE3i
+	 1ntixJEvAsG1WyBwmJ6EVtwpQ0FFATrKL3eyxsAMtTYMG3s8Xy73OxIAQq/bZuyls5
+	 PTSTmaeOAD8wlYfIZhlpEialdbYyVZIJtqznbEWcuNx9rpfWXzN1XsFyQ4yTZwr5sC
+	 VhWHxt45A9oqA==
+Message-ID: <fe8668149949506da73da5fbf9eba32883c0339a.camel@kernel.org>
+Subject: Re: [PATCH 2/4] mm/filemap: clear PG_dropbehind on lookup under the
+ folio lock
 From: Jeff Layton <jlayton@kernel.org>
 To: Usama Arif <usama.arif@linux.dev>, Andrew Morton
  <akpm@linux-foundation.org>, 	willy@infradead.org, jack@suse.cz,
@@ -57,10 +57,10 @@ To: Usama Arif <usama.arif@linux.dev>, Andrew Morton
  linux-rt-devel@lists.linux.dev, kas@kernel.org, 	riel@surriel.com,
  shakeel.butt@linux.dev, kernel-team@meta.com
 Cc: stable@vger.kernel.org
-Date: Wed, 02 Dec 2026 09:56:00 -0500
-In-Reply-To: <20261202142513.2951661-2-usama.arif@linux.dev>
+Date: Wed, 02 Dec 2026 10:04:10 -0500
+In-Reply-To: <20261202142513.2951661-3-usama.arif@linux.dev>
 References: <20261202142513.2951661-1-usama.arif@linux.dev>
-	 <20261202142513.2951661-2-usama.arif@linux.dev>
+	 <20261202142513.2951661-3-usama.arif@linux.dev>
 Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
  keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
  n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
@@ -149,37 +149,66 @@ Precedence: list
 MIME-Version: 1.0
 
 On Wed, 2026-12-02 at 06:24 -0800, Usama Arif wrote:
-> Migration moves PG_dirty to the new folio but not PG_dropbehind, so a
-> migrated dirty dropbehind folio is cleaned without decrementing
-> WB_DONTCACHE_DIRTY. The counter leaks, and every later RWF_DONTCACHE
-> kick asks the flusher for that many more pages. Copy the flag along with
-> PG_dirty, before the new folio becomes visible.
+> Lookups without FGP_LOCK clear PG_dropbehind and then test PG_dirty to
+> adjust WB_DONTCACHE_DIRTY without holding the folio lock, so they race
+> with dirtying and cleaning and the counter drifts. Do it under the folio
+> lock and inside the wb transaction, and leave the flag set if the lock
+> is contended.
 >=20
-> With RWF_DONTCACHE writes and compaction running for five minutes, 1313
-> to 1709 pages leaked, all of them migrated.
+> With a 50us delay widening the race, the counter was left at 25 to 522
+> pages after sync in three five-minute runs; with this it was 0.
 >=20
 > Fixes: 88d6f128d06d ("mm: track DONTCACHE dirty pages per bdi_writeback")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Usama Arif <usama.arif@linux.dev>
 > ---
->  mm/migrate.c | 3 +++
->  1 file changed, 3 insertions(+)
+>  mm/filemap.c | 25 +++++++++++++++++++------
+>  1 file changed, 19 insertions(+), 6 deletions(-)
 >=20
-> diff --git a/mm/migrate.c b/mm/migrate.c
-> index 96b66a272379f9..81a8e46778610f 100644
-> --- a/mm/migrate.c
-> +++ b/mm/migrate.c
-> @@ -663,6 +663,9 @@ static int __folio_migrate_mapping(struct address_spa=
-ce *mapping,
->  		folio_clear_dirty(folio);
->  		folio_set_dirty(newfolio);
->  	}
-> +	/* WB_DONTCACHE_DIRTY counts pages that are both dirty and dropbehind *=
-/
-> +	if (folio_test_dropbehind(folio))
-> +		folio_set_dropbehind(newfolio);
+> diff --git a/mm/filemap.c b/mm/filemap.c
+> index 64eefcdb24b393..a49cca600f8c3e 100644
+> --- a/mm/filemap.c
+> +++ b/mm/filemap.c
+> @@ -2104,19 +2104,32 @@ struct folio *__filemap_get_folio_mpol(struct add=
+ress_space *mapping,
 > =20
->  	if (folio_test_swapcache(folio))
->  		__swap_cache_replace_folio(ci, folio, newfolio);
+>  	if (!folio)
+>  		return ERR_PTR(-ENOENT);
+> -	/* not an uncached lookup, clear uncached if set */
+> -	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_clear_dropbehind(folio))=
+ {
+> -		if (folio_test_dirty(folio) &&
+> -		    mapping_can_writeback(mapping)) {
+> +	/*
+> +	 * Not an uncached lookup, clear uncached if set. Dirtying and cleaning
+> +	 * normally hold the folio lock; take it to keep WB_DONTCACHE_DIRTY in
+> +	 * sync.
+> +	 */
+> +	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_dropbehind(folio)) {
+> +		bool locked =3D fgp_flags & FGP_LOCK;
+> +
+> +		if (!locked && !folio_trylock(folio))
+> +			return folio;
+> +		if (mapping_can_writeback(mapping)) {
+>  			struct inode *inode =3D mapping->host;
+>  			struct bdi_writeback *wb;
+>  			struct wb_lock_cookie cookie =3D {};
+> -			long nr =3D folio_nr_pages(folio);
+> =20
+>  			wb =3D unlocked_inode_to_wb_begin(inode, &cookie);
+> -			wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
+> +			if (folio_test_clear_dropbehind(folio) &&
+> +			    folio_test_dirty(folio))
+> +				wb_stat_mod(wb, WB_DONTCACHE_DIRTY,
+> +					    -folio_nr_pages(folio));
+>  			unlocked_inode_to_wb_end(inode, &cookie);
+> +		} else {
+> +			folio_clear_dropbehind(folio);
+>  		}
+> +		if (!locked)
+> +			folio_unlock(folio);
+>  	}
+>  	return folio;
+>  }
 
 Reviewed-by: Jeff Layton <jlayton@kernel.org>
