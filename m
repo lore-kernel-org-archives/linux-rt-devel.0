@@ -1,67 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213948;
-	b=cdPiThgf93Sf/BWAHszkIaN8ilbkaxX1QQssrc29Fm2k7BQQhASffLaOyYGh2VqnEAje
-	 PFNID+EzMfIvbVkU1pedJfU66mhcF/1cA7HYYzHlX1KjIYuP5BuTfDNmz49cbRC/xD9fa
-	 rxUX7Q45nxECeitCATDqBmahw/lu0MloM6L6P3Ua2xIeb50/JNF1i9fExs2OxXQrcjb69
-	 zlloNgUGnNHcHVGn1oB0SYPq0xSNk6t424fXPYSB92mB3U+y6r7G2BqQ3Vk9ZsXMlbnUT
-	 dJWznW7M8VgddvLAPy9Em9L/GDA6UoMgiA5rFe/XT/Krh9hcJ2Hq0srUDYPCBHT7PJw==
+	t=1796215622;
+	b=pY3SRGyzYw8LquBTZ60EedcquPWdd2tEyHL01QdR/ForrdcNk7Zxf2HcKPrKDFgSprHN
+	 FrtxmE63MfavbiSX0shlybg3d6tFKrb6U0m1l8QdHcfACfK7yaUlO0BSy20CHir5IQtAl
+	 OSCYC0xrLDoBQ3cBb9yWxiMUbqxfsruityCpePRtWZPsCGGMt8erANy3mxoFncXLkRIsH
+	 ltdwUdPk6c5rIBUeXLPrkVXtmbqNtNSocSOFUPRXtdIKpnTE/kjSk3isu0oVHo2GdVqCm
+	 vgW5UNpfMQnr0j8vQ8o2cKHrkrbsO19hWPcS6fI2yIfiMEgSMHzV5d0bCNHgIXP0jWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213948;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
-	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Checker-Version:X-purgate:
-	 X-purgate-ID:X-purgate-type;
-	bh=5uLCSylQmi4vxh6ysl+DQRfXuWy/BhKSLniRWesafsg=;
-	b=sz7XMkqudGvRtDqZ5LgGcwMUFj8Jt2S3lxPQh/n7jEv6G1dKfblpbK6MeI302I77DtmF
-	 h3X3OQbeNizyKFriY7bSMFxhHCq5TXjsTM0rh8BeZrtMOG9ghpD/9Rn8wl4jjrJJ9hTSB
-	 oqYXlx1j/jhNsph49l2brcOrXnj/N9c5P2RUmPFo1KqqkH9ihVTz9jmZHNIx9WIXCS0DP
-	 WMQHu7TbyFODm1UZV4aEVPPXBheM6wHl739Nz/wW3Qo6Rqt1GUSpk8e9nxIeFddJQ6NUi
-	 wnTpVTDdgodWUKEQM1UHLZi/y7y2ImY2Vvl1vssRA6MV3cwWxs/Lzt5qOGYr0nPgr5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215622;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=gV0KDl4gfvN7umYMPJ62Ng6R6wmiFgp/EsapaGRAOTc=;
+	b=k+n+4o2xe+No2GMs87rcHInp/gCmUQcpnx/FtBK4G0SNAUI4zA0ap/S4Nowu671FwNOd
+	 6d3bRhZ6GYUsp/CXqSFi/VYbpUGjCuj8SKeJvnsQrS8oHQpV2v7y80Mc7627Vf4FkEGRJ
+	 Ft6yiW45tfQM8AmcgWX4o1XeEcTFhzlHPh2GdbzuVXKSk+JlBbPBSCn34UPsNZFZZ5nTL
+	 YYfpO7eF7l/ozL69Nb3up0pi2dLUmnuIOFbka5gREWvE0bjGxPzQWhvnz9r43P3lvv6CL
+	 84Z/gp3qAjCUy53J94bVPZnotVQ1FreAIVIbYrp9u6SMOI5jGA6DNRQxYp50e9sMaiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=cpuD33yX;
-	arc=none smtp.remote-ip=194.37.255.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=LhLKLHSj;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DD7606A31A;
-	Wed,  2 Dec 2026 12:19:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36DD7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A4F606A31A;
+	Wed,  2 Dec 2026 12:46:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7A4F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=cpuD33yX
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.92)
-	(envelope-from <prvs=681027888b=ms@dev.tdt.de>)
-	id 1xYjIZ-003dT7-Mh; Wed, 02 Dec 2026 13:18:59 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.92)
-	(envelope-from <ms@dev.tdt.de>)
-	id 1xYjIY-00EyaT-Hz; Wed, 02 Dec 2026 13:18:58 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1796213938;
-	bh=5uLCSylQmi4vxh6ysl+DQRfXuWy/BhKSLniRWesafsg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=cpuD33yXpPxo+rZg3c/moowBfq8KP+FT2YRNeh04X8yVg+LrO6Zdc3Hz4r/uX/nWP
-	 nN3z/P1GLhXRwbZ+Bo/+NmgGaHCjR39ANta7fHcpXEIRflTksTdjJHs0lWQi7CzjrO
-	 9QoiKpRuLM9kL4GddZyGPurVtzZeTOqSZahd52/XqTtN1lfUgDvELGDms0rjRP8NAV
-	 l9UjQybS+P0jL5fMSam0oA4OYe+7N3zJ57FKDa8Pu3ffL2lGD5dFPu4k7pKaTpTelU
-	 p5QVpfjpf3OCqqqRhyodkOFmpjFdlHN2qSIn+7IDv3Bgsw4eU77yebNaQZSWh/jrO3
-	 Ftl+0KWtb28MA==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id F4178240040;
-	Wed,  2 Dec 2026 13:18:57 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id EE2C2240036;
-	Wed,  2 Dec 2026 13:18:57 +0100 (CET)
-Received: from mail.dev.tdt.de (localhost [IPv6:::1])
-	by mail.dev.tdt.de (Postfix) with ESMTP id 882502A88C;
-	Wed,  2 Dec 2026 13:18:57 +0100 (CET)
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=LhLKLHSj
+Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
+	by mail11.truemail.it (Postfix) with ESMTPA id D57E6201AD;
+	Wed,  2 Dec 2026 13:46:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1796215611;
+	bh=gV0KDl4gfvN7umYMPJ62Ng6R6wmiFgp/EsapaGRAOTc=; h=From:To:Subject;
+	b=LhLKLHSj0XHN9z28Pgf7/n+c7GMLNLYzsWAaNnNB+1+3VVQgh/1avDjtyD1UBJa+T
+	 Oaui+2Q8Wdmq6K7Pe2RxKrlxzceaAKSXXJZDyR1OH0efQAKhmM1cqfIzq0qvdaaZmK
+	 zY3DOVbn8lMLtejUMeH0taW1xc8XcMeme9aj18IPZst6ZozZ8dwxc4T6ucHWgtxrP5
+	 O8PqmV6zo1ju4MTGjgkqJwRCHH07atNFjQgUY7OLAbYJfNS9GDSxE4uqm8ewqZUJDZ
+	 MmZYoiXphNdCxC2Aj5KvRxGP382hOv7a4HZFXHCJJavLvdJKVe3m3E+GizeIiswwxA
+	 TdBluGX0IAl2g==
+Date: Wed, 2 Dec 2026 13:46:47 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Peng Fan <peng.fan@linux.dev>
+Cc: Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Francesco Dolcini <francesco@dolcini.it>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Peng Fan <peng.fan@oss.nxp.com>, Peng Fan <peng.fan@nxp.com>,
+	linux-remoteproc@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev,
+	Bjorn Andersson <andersson@kernel.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: Re: [PATCH v3 00/10] mailbox: imx: Use threaded handler to avoid
+ kworker in imx's remoteproc
+Message-ID: <20261202124647.GA59686@francesco-nb>
+References: <av6Wc+kHFKqwFHAR@shlinux89>
+ <20261116102331.K8Sc86V9@linutronix.de>
+ <20261119114041.GA166708@francesco-nb>
+ <av8H7l6C8fmiHdbV@fedora>
+ <av8LQa77SbshHmZD@francesco-nb>
+ <awfqyvcwtK5Hi8j0@fedora>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -71,45 +81,109 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Date: Wed, 2 Dec 2026 13:18:57 +0100 (CET)
-From: Martin Schiller <ms@dev.tdt.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org, linux-x25@vger.kernel.org
-Subject: Re: [PATCH net v3 1/2] net/x25: don't call lock_sock() from softirq
- in x25_kill_by_neigh()
-Organization: TDT AG
-In-Reply-To: <sashiko-outbox-245652@kernel.org>
-References: <20261201-x25-kill-by-neigh-v3-0-7f05bdff15b1@dev.tdt.de>
- <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
- <sashiko-outbox-245652@kernel.org>
-Message-ID: <ab6bf3bd801fbd620494a454e7bc28a5@dev.tdt.de>
-X-Sender: ms@dev.tdt.de
-User-Agent: Roundcube Webmail/1.3.17
-X-purgate: clean
-X-purgate-ID: 151534::1796213939-514B612C-0E4BB0C2/0/0
-X-purgate-type: clean
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awfqyvcwtK5Hi8j0@fedora>
 
-On Wed, 02 Dec 2026 13:02:09 +0100, sashiko-bot@kernel.org wrote:
-> Should x25_process_rx_frame() also bail out when X25_KILL_FLAG is set?
+Hello Peng,
 
-No. Frames on the backlog arrived before the link event and belong to
-the call, so they are still handled: data is delivered to the user, and
-a CLEAR REQUEST from the peer clears the call. Anything they would make
-the socket send is suppressed by X25_KILL_FLAG.
+On Thu, Nov 26, 2026 at 04:16:10PM +0800, Peng Fan wrote:
+> On Thu, Nov 19, 2026 at 03:44:17PM +0100, Francesco Dolcini wrote:
+> >On Thu, Nov 19, 2026 at 10:30:06PM +0800, Peng Fan wrote:
+> >> On Thu, Nov 19, 2026 at 12:40:41PM +0100, Francesco Dolcini wrote:
+> >> >Hello Peng, Sebastian
+> >> >
+> >> >On Mon, Nov 16, 2026 at 11:23:31AM +0100, Sebastian Andrzej Siewior wrote:
+> >> >> On 2026-11-16 10:23:41 [+0100], Francesco Dolcini wrote:
+> >> >> > Our CI shows a ~10-15% eMMC sequential read throughput drop on i.MX8QXP
+> >> >> > and i.MX8DX (Colibri iMX8X, Cortex-A35), starting with v7.2-rc1 and
+> >> >> > still present in v7.4-rc3 (hdparm --direct -t: ~129 MB/s -> 105-120
+> >> >> > MB/s on i.MX8DX). i.MX8QM, i.MX8M and i.MX9 are not affected.
+> >> >> > 
+> >> >> > 5d1c0000.mailbox interrupt count before the test went from ~8k on v6.18
+> >> >> > to 60k+ on v7.3/v7.4.
+> >> >> > 
+> >> >> > Peng: any idea/suggestion? Does it makes any sense to you?
+> >> >> 
+> >> >> Can you pin point it to a patch in this series? My guess is that
+> >> >> something with the masking/ unmasking went wrong. The increase might be
+> >> >> result of the interrupt keeping firing while the threaded interrupt did
+> >> >> not have a chance to run.
+> >> >
+> >> >Reverting 36cac4b5101f, 3225a745f517, e55bea377d49 and 692e1bc96a5d
+> >> >restores 149 MB/s with schedutil.
+> >> >
+> >> >
+> >> >On Thu, Nov 19, 2026 at 02:25:55PM +0800, Peng Fan wrote:
+> >> >> On Mon, Nov 16, 2026 at 10:23:41AM +0100, Francesco Dolcini wrote:
+> >> >> >Peng: any idea/suggestion? Does it makes any sense to you?
+> >> >> 
+> >> >> Please help test whether this helps:
+> >> >> 
+> >> >> diff --git a/drivers/mailbox/imx-mailbox.c b/drivers/mailbox/imx-mailbox.c
+> >> >> index 683ccea6f2ba..e29044cf4b92 100644
+> >> >> --- a/drivers/mailbox/imx-mailbox.c
+> >> >> +++ b/drivers/mailbox/imx-mailbox.c
+> >> >> @@ -635,7 +635,7 @@ static int imx_mu_startup(struct mbox_chan *chan)
+> >> >>  {
+> >> >>         struct imx_mu_priv *priv = to_imx_mu_priv(chan->mbox);
+> >> >>         struct imx_mu_con_priv *cp = chan->con_priv;
+> >> >> -       unsigned long irq_flag = IRQF_NO_THREAD;
+> >> >> +       unsigned long irq_flag = IRQF_NO_THREAD | IRQF_ONESHOT;
+> >> >>         int ret;
+> >> >> 
+> >> >>         pm_runtime_get_sync(priv->dev);
+> >> >
+> >> >It does not help.
+> >> >	
+> >> >The analysis below was done with Claude help, on measurements I took on a
+> >> >Colibri iMX8QXP. I hope you can pick it up from there, this is not my
+> >> >area of expertise, and the best I can do is to send a revert for those 4
+> >> >commits.
+> >> >
+> >> >Every SCU RPC now wakes the SCHED_FIFO irq thread (TX done and RX), and
+> >> >while an RT task is runnable schedutil requests the maximum CPU frequency.
+> >> >The A35 clock is CLK_GET_RATE_NOCACHE, so each frequency change is
+> >> >followed by an SCU RPC reading the rate back, which wakes the irq thread
+> >> >again. The loop never settles, even when idle, and the transitions (ATF +
+> >> >SCU) are what costs the eMMC throughput (and I assume there is more
+> >> >impact on performance than just this).
+> >> 
+> >> Not sure whether this is root cause, per my understanding, cpu freq update
+> >> is not that high frequency call.
+> >
+> >Moving to `performance` from `schedutil` or reverting those 4 patches
+> >solve the issue. And the significant increase on ctx switches and irq
+> >count is real even on idle without any emmc test running.
+> >
+> >> Let me setup a i.MX8QXP board and see what's going on there.
+> >Thanks!
+> >
+> >> BTW, i.MX8QM should
+> >> also have same issue, but seems not impact in your report, a bit werid,
+> >> might be because i.MX8QM has more cores :)
+> >
+> >I agree, I did not run any kind of extensive performance test. What
+> >happened is just that our emmc test started to fail, and this lead to
+> >this series. 
+> >
+> >> Have you tried pin your emmc test thread to core3, or core2, just not core0.
+> >
+> >It was never pinned to any core, so the scheduler decided on its own.
+> >And multiple runs of the test all lead to the same results.
+> 
+> My test on i.MX8QXP-MEK does not show interrupt increasing a lot, ignore the rootfs name.
 
-> For example, a backlogged
-> X25_CLEAR_REQUEST or X25_CLEAR_CONFIRMATION frame calls
-> x25_disconnect(sk, 0, ...), clearing x25->neighbour and setting
-> sk->sk_err = 0, so x25_release_cb() then skips
-> x25_disconnect(sk, ENETUNREACH, 0, 0) and clears X25_KILL_FLAG, losing
-> ENETUNREACH
+Thanks a lot for testing, appreciated.
 
-That matches the current behaviour: x25_kill_by_neigh() takes
-lock_sock(), so release_sock() runs the backlog first, and it then
-only disconnects the socket if x25->neighbour is still the neighbour.
-If the peer cleared the call before the link went away, the socket
-reports that clear, with its cause and diagnostic, in both cases. The
-NULL pointer dereference in x25_recvmsg() is what patch 2 fixes.
+No idea what's going on, there were some scheduler related changes at
+some point, maybe you tested with a later version that includes those
+changes.
+
+I'll try to get some more data in the next days, running on the upcoming
+7.4-rc6, on QXP and also on the dual variant, and I'll update this
+thread with my findings.
+
+Francesco
+
+
