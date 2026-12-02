@@ -1,77 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215622;
-	b=pY3SRGyzYw8LquBTZ60EedcquPWdd2tEyHL01QdR/ForrdcNk7Zxf2HcKPrKDFgSprHN
-	 FrtxmE63MfavbiSX0shlybg3d6tFKrb6U0m1l8QdHcfACfK7yaUlO0BSy20CHir5IQtAl
-	 OSCYC0xrLDoBQ3cBb9yWxiMUbqxfsruityCpePRtWZPsCGGMt8erANy3mxoFncXLkRIsH
-	 ltdwUdPk6c5rIBUeXLPrkVXtmbqNtNSocSOFUPRXtdIKpnTE/kjSk3isu0oVHo2GdVqCm
-	 vgW5UNpfMQnr0j8vQ8o2cKHrkrbsO19hWPcS6fI2yIfiMEgSMHzV5d0bCNHgIXP0jWA==
+	t=1796218306;
+	b=DHOadA2t9YSFHEAPVztbW9lliICWIkG2Vi1yG5Tek1cF8u/Z7lbnlkhL2ph5qU6SEwA1
+	 R4WC+sPfbbeJAx439TX2F91HYU8CZSSsDC+ijewH6732gWZMRJwoTWE+tpfWQ1dvWWHvA
+	 0DzJ+c0jkQoB6XkU8Y9Jeac+VBcpLEHnksKve1taWk4Gi6jilJDui/p/VLjF9JewP0dft
+	 ZcQjir/xCwzgbjwINU6YNfjsinXrQE5bBCYqhTR7F/WOnrOQQfvWI3tGGJr5++fJR/yKd
+	 H/CMuEBrL8RueC3YUYMcCSayVTfzrMDzVKTEfxopJZnD44CMbssqQ6URS/A+yvE3Rhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215622;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=gV0KDl4gfvN7umYMPJ62Ng6R6wmiFgp/EsapaGRAOTc=;
-	b=k+n+4o2xe+No2GMs87rcHInp/gCmUQcpnx/FtBK4G0SNAUI4zA0ap/S4Nowu671FwNOd
-	 6d3bRhZ6GYUsp/CXqSFi/VYbpUGjCuj8SKeJvnsQrS8oHQpV2v7y80Mc7627Vf4FkEGRJ
-	 Ft6yiW45tfQM8AmcgWX4o1XeEcTFhzlHPh2GdbzuVXKSk+JlBbPBSCn34UPsNZFZZ5nTL
-	 YYfpO7eF7l/ozL69Nb3up0pi2dLUmnuIOFbka5gREWvE0bjGxPzQWhvnz9r43P3lvv6CL
-	 84Z/gp3qAjCUy53J94bVPZnotVQ1FreAIVIbYrp9u6SMOI5jGA6DNRQxYp50e9sMaiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218306;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4d7tewAAe/LQjBb3eDa5F8IKd8qUwpQKpnYKSO6ZvbA=;
+	b=LpeF9munt36EvwB4lRilp61m4+OW/SkZCw4SIoU3giShtmTa4lb22f0hpEO0HilD38DE
+	 cTcgxewZ3jxI6Bypj599KtZKFAX2wPpv11YtZQSLoBpUG7ADwezLbH/dYskWFNQ9tZ5MJ
+	 qzjdu8uH9hq2rCKxe/AOVjTLc1zRqr8LdkzSoV/xerdKKhtmbCmGvJLBQT5xhPLG6oKWZ
+	 SXM2cd7ybPdZW5wn9t1R/HAd7vTHtVfEw0u9EEuCwgcAN0otznuWtxZZt+nA4krz2P8BM
+	 rYPMfh0GVYZPUHvySoaoTnVrjEYphCCnumWtQuDCC+PX/aZ0D4wQsuSs+knNFUoGDcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolcini.it;
-	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=LhLKLHSj;
-	arc=none smtp.remote-ip=217.194.8.81
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1J4VV6O;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A4F606A31A;
-	Wed,  2 Dec 2026 12:46:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7A4F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D4F3606A31A;
+	Wed,  2 Dec 2026 13:31:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=LhLKLHSj
-Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
-	by mail11.truemail.it (Postfix) with ESMTPA id D57E6201AD;
-	Wed,  2 Dec 2026 13:46:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1796215611;
-	bh=gV0KDl4gfvN7umYMPJ62Ng6R6wmiFgp/EsapaGRAOTc=; h=From:To:Subject;
-	b=LhLKLHSj0XHN9z28Pgf7/n+c7GMLNLYzsWAaNnNB+1+3VVQgh/1avDjtyD1UBJa+T
-	 Oaui+2Q8Wdmq6K7Pe2RxKrlxzceaAKSXXJZDyR1OH0efQAKhmM1cqfIzq0qvdaaZmK
-	 zY3DOVbn8lMLtejUMeH0taW1xc8XcMeme9aj18IPZst6ZozZ8dwxc4T6ucHWgtxrP5
-	 O8PqmV6zo1ju4MTGjgkqJwRCHH07atNFjQgUY7OLAbYJfNS9GDSxE4uqm8ewqZUJDZ
-	 MmZYoiXphNdCxC2Aj5KvRxGP382hOv7a4HZFXHCJJavLvdJKVe3m3E+GizeIiswwxA
-	 TdBluGX0IAl2g==
-Date: Wed, 2 Dec 2026 13:46:47 +0100
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Peng Fan <peng.fan@linux.dev>
-Cc: Francesco Dolcini <francesco.dolcini@toradex.com>,
-	Francesco Dolcini <francesco@dolcini.it>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Peng Fan <peng.fan@oss.nxp.com>, Peng Fan <peng.fan@nxp.com>,
-	linux-remoteproc@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rt-devel@lists.linux.dev,
-	Bjorn Andersson <andersson@kernel.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: Re: [PATCH v3 00/10] mailbox: imx: Use threaded handler to avoid
- kworker in imx's remoteproc
-Message-ID: <20261202124647.GA59686@francesco-nb>
-References: <av6Wc+kHFKqwFHAR@shlinux89>
- <20261116102331.K8Sc86V9@linutronix.de>
- <20261119114041.GA166708@francesco-nb>
- <av8H7l6C8fmiHdbV@fedora>
- <av8LQa77SbshHmZD@francesco-nb>
- <awfqyvcwtK5Hi8j0@fedora>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1J4VV6O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54A5C1F00919;
+	Wed,  2 Dec 2026 13:31:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796218305;
+	bh=4d7tewAAe/LQjBb3eDa5F8IKd8qUwpQKpnYKSO6ZvbA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=o1J4VV6OoOiYa4SNy/NKHG4rOX4jYznfRM2u9YRE9faTomvZUkjtYQnNisnrI2PBk
+	 usGRe1OGdZoKIzt38BM6IwODLPG+ABmzYbtmTHC7Um5TusddtM18/dmMy64HPbUBbg
+	 zcxLfp7iA5AjM/zNAPHZyp5a+Kd7jEw47MR9v0ZAD4fr6h7lw9SW+vXYFgC9XMlaiP
+	 DNJ4UjBNDZI/7Mt7gkoUDg2wQj3U8BIqRcu6sgpZ66julcP4uovSp0hQjklFDUkadA
+	 Cejm2z1NLPOpDRTULwfwe0OBnJ8CJnnUxZka8FpteabFXL4NhZcCAdYUqHqcu6pUru
+	 Ff61F1IfCRalg==
+Date: Wed, 2 Dec 2026 14:31:26 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
+	Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>, 
+	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+	SJ Park <sj@kernel.org>, stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH 06/32] mm/shmem: seal the size of SysV and shared anon
+ files
+Message-ID: <20261202-demotiviert-zugunsten-lehrstellen-2e48f254f079@brauner>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -81,109 +92,15 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <awfqyvcwtK5Hi8j0@fedora>
+In-Reply-To: <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
 
-Hello Peng,
+On Sun, Nov 29, 2026 at 11:06:37AM +0100, David Hildenbrand (Arm) wrote:
+> Fixes: 640708a2cff7 ("procfs: introduce the /proc/<pid>/map_files/ directory")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
 
-On Thu, Nov 26, 2026 at 04:16:10PM +0800, Peng Fan wrote:
-> On Thu, Nov 19, 2026 at 03:44:17PM +0100, Francesco Dolcini wrote:
-> >On Thu, Nov 19, 2026 at 10:30:06PM +0800, Peng Fan wrote:
-> >> On Thu, Nov 19, 2026 at 12:40:41PM +0100, Francesco Dolcini wrote:
-> >> >Hello Peng, Sebastian
-> >> >
-> >> >On Mon, Nov 16, 2026 at 11:23:31AM +0100, Sebastian Andrzej Siewior wrote:
-> >> >> On 2026-11-16 10:23:41 [+0100], Francesco Dolcini wrote:
-> >> >> > Our CI shows a ~10-15% eMMC sequential read throughput drop on i.MX8QXP
-> >> >> > and i.MX8DX (Colibri iMX8X, Cortex-A35), starting with v7.2-rc1 and
-> >> >> > still present in v7.4-rc3 (hdparm --direct -t: ~129 MB/s -> 105-120
-> >> >> > MB/s on i.MX8DX). i.MX8QM, i.MX8M and i.MX9 are not affected.
-> >> >> > 
-> >> >> > 5d1c0000.mailbox interrupt count before the test went from ~8k on v6.18
-> >> >> > to 60k+ on v7.3/v7.4.
-> >> >> > 
-> >> >> > Peng: any idea/suggestion? Does it makes any sense to you?
-> >> >> 
-> >> >> Can you pin point it to a patch in this series? My guess is that
-> >> >> something with the masking/ unmasking went wrong. The increase might be
-> >> >> result of the interrupt keeping firing while the threaded interrupt did
-> >> >> not have a chance to run.
-> >> >
-> >> >Reverting 36cac4b5101f, 3225a745f517, e55bea377d49 and 692e1bc96a5d
-> >> >restores 149 MB/s with schedutil.
-> >> >
-> >> >
-> >> >On Thu, Nov 19, 2026 at 02:25:55PM +0800, Peng Fan wrote:
-> >> >> On Mon, Nov 16, 2026 at 10:23:41AM +0100, Francesco Dolcini wrote:
-> >> >> >Peng: any idea/suggestion? Does it makes any sense to you?
-> >> >> 
-> >> >> Please help test whether this helps:
-> >> >> 
-> >> >> diff --git a/drivers/mailbox/imx-mailbox.c b/drivers/mailbox/imx-mailbox.c
-> >> >> index 683ccea6f2ba..e29044cf4b92 100644
-> >> >> --- a/drivers/mailbox/imx-mailbox.c
-> >> >> +++ b/drivers/mailbox/imx-mailbox.c
-> >> >> @@ -635,7 +635,7 @@ static int imx_mu_startup(struct mbox_chan *chan)
-> >> >>  {
-> >> >>         struct imx_mu_priv *priv = to_imx_mu_priv(chan->mbox);
-> >> >>         struct imx_mu_con_priv *cp = chan->con_priv;
-> >> >> -       unsigned long irq_flag = IRQF_NO_THREAD;
-> >> >> +       unsigned long irq_flag = IRQF_NO_THREAD | IRQF_ONESHOT;
-> >> >>         int ret;
-> >> >> 
-> >> >>         pm_runtime_get_sync(priv->dev);
-> >> >
-> >> >It does not help.
-> >> >	
-> >> >The analysis below was done with Claude help, on measurements I took on a
-> >> >Colibri iMX8QXP. I hope you can pick it up from there, this is not my
-> >> >area of expertise, and the best I can do is to send a revert for those 4
-> >> >commits.
-> >> >
-> >> >Every SCU RPC now wakes the SCHED_FIFO irq thread (TX done and RX), and
-> >> >while an RT task is runnable schedutil requests the maximum CPU frequency.
-> >> >The A35 clock is CLK_GET_RATE_NOCACHE, so each frequency change is
-> >> >followed by an SCU RPC reading the rate back, which wakes the irq thread
-> >> >again. The loop never settles, even when idle, and the transitions (ATF +
-> >> >SCU) are what costs the eMMC throughput (and I assume there is more
-> >> >impact on performance than just this).
-> >> 
-> >> Not sure whether this is root cause, per my understanding, cpu freq update
-> >> is not that high frequency call.
-> >
-> >Moving to `performance` from `schedutil` or reverting those 4 patches
-> >solve the issue. And the significant increase on ctx switches and irq
-> >count is real even on idle without any emmc test running.
-> >
-> >> Let me setup a i.MX8QXP board and see what's going on there.
-> >Thanks!
-> >
-> >> BTW, i.MX8QM should
-> >> also have same issue, but seems not impact in your report, a bit werid,
-> >> might be because i.MX8QM has more cores :)
-> >
-> >I agree, I did not run any kind of extensive performance test. What
-> >happened is just that our emmc test started to fail, and this lead to
-> >this series. 
-> >
-> >> Have you tried pin your emmc test thread to core3, or core2, just not core0.
-> >
-> >It was never pinned to any core, so the scheduler decided on its own.
-> >And multiple runs of the test all lead to the same results.
-> 
-> My test on i.MX8QXP-MEK does not show interrupt increasing a lot, ignore the rootfs name.
-
-Thanks a lot for testing, appreciated.
-
-No idea what's going on, there were some scheduler related changes at
-some point, maybe you tested with a later version that includes those
-changes.
-
-I'll try to get some more data in the next days, running on the upcoming
-7.4-rc6, on QXP and also on the dual variant, and I'll update this
-thread with my findings.
-
-Francesco
-
-
+Acked-by: Christian Brauner <brauner@kernel.org>
