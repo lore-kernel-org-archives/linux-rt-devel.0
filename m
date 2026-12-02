@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201264;
-	b=C57+bEQI6ldKRWX8hO3fAaLAqRVP7A5BgRJefHjsZS503i14q4AEFWnUMcVGlUz6Tg71
-	 ZyG/PDQClSNcPDexzgVQKYLZTMkTfoqUCNCeRIgmNr36nEIUunVEJW82LNdZM2AQ+nv1L
-	 k5NkOAVDKrbE6E6thDGcNpbaIYlGqqpa5Bdg+g+ir8iTCJ4GPyE1wlAZua+RNVOGubLbV
-	 MI7jsBMOyOznJMtetgxfLViCECWittYjA7o29mLz3oDEz93exFCOW0pDVlXiH2fIkjOeS
-	 qlCYA9tlAJ4xSy4m2gYn/P38wbto3p3ITEgTEbjFWb92PgPGMElonWTahp+lliOAYsQ==
+	t=1796201947;
+	b=DIf21FPKQ6Iph5tZ0eYQ17q4L4qWhgG+yXCMoKhpE9dXfN7OGqyKS7UuPDmlNfjk4osz
+	 0DYwuqR2zXMRzH9YbS3LE6caqyhO62cFZeofa4x4tuSgYE7XF3xzKh35CUnXWwhCuieOK
+	 wAE1vtmFPzJpKwlFpDo6SdmoksBPUyk1b9s6vv2ywATF8zSFeY+8PWayU7kumY/TmVdPy
+	 KKzsvePs6PxLMuRw3CPj6w2piw0kv9PFvNg1xWuZcbi2eYfPY5ssETV7Ybij0pYEQJu6F
+	 VQTEeoj2WLS+xzYeKKuspXIqzw1p1LuNctawQTkV1H8ldNnrsTvlqRloDN38x+llIyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201947;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Kch9ac3GLPv1ldPVndLz9jmJYoyPqJcBNq8aPaX2nGc=;
-	b=zqwt+j/iKGG+QbIA9FOBCgOEMuTOHt0vbrSaUGP15y/91nrS2Tj6EsaKoM6jfUddiN+Y
-	 BT7OBK9tblp5MBN26TyKKYmwdUGdRi1oxmTd9HsHMoyTF7V1pjhWfgAGxtaC9Z+XrYkcI
-	 TW4R9an8YzNYGf4FvZdiAvxuwUTD/LSGMrkJw6DuY+vJw4LkU/LS4mx9EyD8rNa+rdMbE
-	 5khRcYc4JR3o63vDQTdfj3HpfrAK+XYVUb2rn+IEqzJztaa/TIYLQkaqjYR24XNnI/FzO
-	 w3R6LWY7aJxwKMgr7SjzpK6Yv7Cbe0kAsXeM0e1Yq3KeL/3ELZC5Bohd5GtYnueu5ig==
+	bh=Pdt04Q+lP75LEv98gsQarQnrKp2EgQoWKPkV0LudkTA=;
+	b=CFGhwo621mYjluB+X9G6XeYjEYssFc6Psl3s+N8q6V0/2siU3RCu5ysMRYhmGMcxQk/R
+	 aVemDpPa2ln88zc7DLnF76bm25i3egHnsZzEWllnZqBKq8FSfoYq5fp+TPbZ1BmyQeX0r
+	 m/GqDYQimLopn8uv6NM2qOTEzohA9ZBRkBj6/gpq7LXj7RUMaDXA1a4w8exBVUTrKI6UY
+	 JKBcYCsfdqw6JbrPe0PDEzz2qxBM7WaXqk9vfzMe0EGZDkhpbd5RGDcCiAQC9SFXiI3fO
+	 FA/1K9vlybYqxlOnA9dSty7pwgESWFkRMZlh5QYwpuo6pV72l6bw+pXg9HOYqMlEDlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=iS56VAov;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xULQtco8;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 409AC606A684
-	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 08:47:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 409AC606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE871606A33B
+	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 08:59:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE871606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=iS56VAov
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xULQtco8
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796201260; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=Kch9ac3GLPv1ldPVndLz9jmJYoyPqJcBNq8aPaX2nGc=;
-	b=iS56VAovXH6G+hLsYQ9UrY0Q+X6Oo2wla0Io7v5marskGBkH4RxGxe615A2G3N5xoCbzh8es10oj44Z5Z4TdUY0CJkwOsKCXIuSGe8hEMrLO6dkSrTrtaH9ERVsgki6cp8+z6gsY8adM9BGPfrSV6xHuwuX86F0jQTocCWm9Kfk=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG8V3Jp_1796201250;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8V3Jp_1796201250 cluster:ay36)
+	t=1796201943; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=Pdt04Q+lP75LEv98gsQarQnrKp2EgQoWKPkV0LudkTA=;
+	b=xULQtco8byxPq7bHqoP9SlQRM8OiU4YcFwDOTRG3HjUSaLGDvDQQo3cU7iFxbkDG8z9gwDDQjdhkaO1t85DcSpCJef/dsTpWoX+rtFgpruN6qaGQAnXS1wzxpSvLyv+MtsB0cglnJfTD+HsPYnMShdwZ3uImrNCrFWOfsCIHO3U=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG95GVL_1796201935;
+Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG95GVL_1796201935 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 16:47:35 +0800
-Message-ID: <fdf57538-5cfb-4427-9b9c-96595285af6c@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 16:47:30 +0800
+          Wed, 02 Dec 2026 16:58:58 +0800
+Message-ID: <1bdd5934-39e1-44c6-b9c5-6bbac87eeb24@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 16:58:55 +0800
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -54,8 +54,8 @@ List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 05/32] mm/shmem: don't pin inodes with eviction held off
- in the huge shrinker
+Subject: Re: [PATCH 06/32] mm/shmem: seal the size of SysV and shared anon
+ files
 To: "David Hildenbrand (Arm)" <david@kernel.org>,
  Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
  Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
@@ -103,53 +103,50 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
  stable@vger.kernel.org, Chris Mason <mason@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-5-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
 From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-5-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
 On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> shmem_unuse() disallows eviction of an inode while swapping in its
-> pages, and shmem_evict_inode() waits until eviction is allowed again.
+> A process can resize the underlying shmem file of a SysV shm segment or of
+> a shared anonymous mapping through /proc/<pid>/map_files.
 > 
-> However, swapping in folios will end up allocating memory with __GFP_FS,
-> possibly triggering direct reclaim, where the superblock shrinkers can
-> drop the last reference to that very inode.
+> We account these files by their size when creating them and unaccount
+> them by their size when destroying them, so resizing them can underflow
+> vm_committed_as and the RLIMIT_MEMLOCK count of SHM_LOCK, and add pages
+> that are charged to neither.
 > 
-> For example, shmem_unused_huge_shrink() takes and drops an inode reference
-> to split large folios beyond i_size:
+> Consequently, an underflowed vm_committed_as lets the whole system commit
+> memory beyond the limit of vm.overcommit_memory=2, and the RLIMIT_MEMLOCK
+> underflow triggers a WARN_ON_ONCE().
 > 
->      swapoff                             another task
->      =======                             ============
->      shmem_unuse()
->        shmem_disallow_eviction()
->        shmem_swapin_folio()
->          direct reclaim
->            shmem_unused_huge_shrink()
->              igrab()
->                                          unlink(), close()
->              iput()
->                shmem_evict_inode()
->                  waits for eviction to be allowed
+> Since commit 77142517990f ("shmem: update memory reservation on truncate")
+> we adjust the commit charge on truncation, but not when writing or
+> fallocating beyond EOF, and we never adjust the RLIMIT_MEMLOCK count.
 > 
-> Consequently, swapoff can deadlock against itself.
+> Let's fix it by sealing these files against growing and shrinking when
+> creating them instead, similar to what is being done for SysV segments on
+> hugetlbfs [1].
 > 
-> Let's fix it by not pinning inodes whose eviction is disallowed in
-> shmem_unused_huge_shrink(), effectively skipping them in this reclaim pass.
-> Within shmem, shmem_unused_huge_shrink() is the only place where reclaim
-> takes and drops a temporary reference to a shmem inode.
+> Truncating such files and writing or fallocating to them beyond EOF will
+> now fail with EPERM, and F_GET_SEALS will now report these two seals.
+> As udmabuf requires F_SEAL_SHRINK, it will now accept these files, which
+> shouldn't matter, as obtaining an fd for them requires
+> CAP_CHECKPOINT_RESTORE.
 > 
-> We could also avoid the deadlock by swapping in under NOFS scope in
-> shmem_unuse().  However, allocating a lot of folios under NOFS does not
-> sound like the right approach.
+> It's highly unlikely that any user would rely on this: e.g., CRIU only
+> maps and reads these files through /proc/<pid>/map_files, and only
+> resizes memfds. A search didn't reveal any other relevant cases.
 > 
-> This has low urgency, as the race is hard to hit and swapoff is
-> privileged.
+> This has low urgency, as it requires CAP_CHECKPOINT_RESTORE.
 > 
-> Fixes: af53d3e9e040 ("mm: swapoff: shmem_unuse() stop eviction without igrab()")
+> [1] https://lore.kernel.org/all/20261125-hugetlb_fixes_2-v1-17-db27fd2f71a8@kernel.org/
+> 
+> Fixes: 640708a2cff7 ("procfs: introduce the /proc/<pid>/map_files/ directory")
 > Cc: stable@vger.kernel.org
 > Reported-by: Chris Mason <mason@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
