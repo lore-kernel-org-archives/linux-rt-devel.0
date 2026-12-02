@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212029;
-	b=uoxJjJrQ0O7RTRScl2G+nZCnKal3MmrkBvkb9sViy2HDihDAZ9c/1zTrmFAVjCMC3vHd
-	 vcZXkRDj5lfuCiZr2YLP6WASM7Z1/cKo4OwDVF2i0CBURFgVW2vSZggQ1rVXHFqjEvO62
-	 xiDfSjZ+8kvgiawX+9yk+fptvqnr0y7Yt4LOVaI1tsNMVdLrcN3oEFLrob7AUs6KmmCVP
-	 0CznjKhI9V04bZ45QFp61MVirtnYYt3yGEi+ecWg9kYOSOoVVVxjNEzTc5N9vYkjvJP3R
-	 5hbrYkV+dsNFxYBxGpgAyk5UdUzS3iJ8wiVEye43uplbjkRsjmMoDhSGAJ69WGh3a7w==
+	t=1796212930;
+	b=KxBXxXQ/+rj3149TOSgJ6ppWmZzmoYCah43IZr17qZXh1Lu1zu9a1ZlNX6kWcfGmDWax
+	 ElP2e47zDr2lm2wyH1rPyMB8K38e7Tsl1U9XY5nKIOa1B+XS/IHS42cMiMCjdgmGVqqZi
+	 KgDOzkaPTs4YEFqTgSss1ZSzSCqBNaX5vtb6R4deQdu43FY7WhflZtNTn1KSWki+29I0s
+	 4rbWNbH12Z9JhIu+T0+CalLEepCyZ8WG2iAKrI/0yGasRfGtoSLICdIjYadQyP5tkMFoJ
+	 OOvB8Dror3U7RbVDcAjsxSEhLnFbJm/q0i0qwkV2efb/QCxFzzyBx02tMC4RvZ+mw5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212029;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=3AVhcX7zdvFVmnxK//ApGlIX+BlFYnkW3n4U+CIxYvs=;
-	b=DskXnWijFfw5DX2AsMvlCWikDsUx8QnPRWXxB2xLcj+uciaYKJsSI6A+nv3NbaWlSPSZ
-	 RQnq3y1zRhDglyydrUjD9/kXrWAyC0qRoRHTzVrjqOucpz0kLFgXLYxHwj2ZRaHYJkUXU
-	 4bgdBpLEAUZfWB2XXGiVUVBJzJD/ejjHXBU9CL2Xm+7Wbs8foJ8fs8rWBOBL1Nq39ujSF
-	 CrwH8DfqCIh8OuXqrJNmCDJOJMjwqNZ5m8BzrAoaUWKME4sRUG/9w7PEqB4LokJoHjW8F
-	 AjTVdF1Pn0gFuS5+MK+jx5xtvAS8e3rLU/i4E4jleiUx21P0tWdvTsJ8FJ5MM/PH65g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212930;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ge3H/+/UrSWO/nc3aYOCvWic45oO6mm7JagOhGpSddM=;
+	b=bBbzqQYuPeHTaB0M9SQe4zNdPpNodMSGoUIdhuI8Cjwu4jh5T5qdD71p9fBs2dbTtdWm
+	 KbHNkuGu2W5rskPYaK2mC7w07g9sEDLjohcAgU4WQ46nCbY+/ulJc5kK4xvMwLgOD5/Ws
+	 ff2mt6Y4JPPNIk3RWsU1ctVQAKIhZUdJoCmxBvqy0gLSOKwh3zFs2vq6Zf3kEfB7ZmTpL
+	 XhLZGxpqsWO2xGnU8u5lcffo4/wl9gi7iyqrnllLIpxBqYMpf5nsHyhiSogo+5d9RCZeV
+	 aVIZnudWtDBMNhZUyKZNRqBNRQIsCo0SaCBxvAMuHGrfqycnlx6iK0M8fmy8y0RSyaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=DfzMaevM;
-	arc=none smtp.remote-ip=115.124.30.98
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvqZlACU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB783606A32F
-	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 11:47:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB783606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F183606A687;
+	Wed,  2 Dec 2026 12:02:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=DfzMaevM
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796212020; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=3AVhcX7zdvFVmnxK//ApGlIX+BlFYnkW3n4U+CIxYvs=;
-	b=DfzMaevMaaL6Dpu7dufXjNl52VosMrgFD3u5wYXJeo5fLmkiLjVX8Um0kwW6et9hr4vXv6wj1vFjccM0+IOUXHmGvfgdRNRZj9Qj+sb0eo6QCRg3+vKvo3v6rFkWRRvoiKveTBxdV9JWv4UtZ7Nvk9G5Vkw79eRX/BNe/irYgRY=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R731e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XGAFJuz_1796212013;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGAFJuz_1796212013 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 19:46:56 +0800
-Message-ID: <5a59f5c0-14e9-4d0d-b039-97c179ac44a8@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 19:46:53 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvqZlACU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8E351F00899;
+	Wed,  2 Dec 2026 12:02:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796212930;
+	bh=ge3H/+/UrSWO/nc3aYOCvWic45oO6mm7JagOhGpSddM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MvqZlACURb0+ur3QFm7kAN5+KYvTSxuz8+94km1YVOMBGC4n0jZBVGy1YFkBTr9Yr
+	 gsTfx5aawRkpbB3bNbk5B7GidzLdvf5OtMCIW3Iwg/eccSlLrHR6WZiZgSe1uRzEEv
+	 VtTkWKM3oRx0gtkvgMNRuuOcB+UJbAP9gEtX/jVPW/z356C47KNgrRIl5LlwoMLiux
+	 MHm6QtBY7BepL6vqr3azu0BHKuhknmyQZjfpn8tw6D29yZ8OFOMCUqdFJaRu/O1h42
+	 7aoUiXj7LuDR+ybi5B+q7we3U2MSN+25jmKlhpZp0ZXzsAYm0AVRmHGxpA4pRLKeDd
+	 ZnVKGNnRglbZg==
+Message-ID: <sashiko-outbox-245652@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v3 1/2] net/x25: don't call lock_sock() from softirq
+ in x25_kill_by_neigh()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Martin Schiller" <ms@dev.tdt.de>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
+References: <20261201-x25-kill-by-neigh-v3-0-7f05bdff15b1@dev.tdt.de>
+ <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 12:02:09 +0000
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -52,107 +60,70 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/32] mm/shmem: don't skip parts of a split swap entry
- when punching holes
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-2-f66094116801@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-2-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net/x25: missing X25_KILL_FLAG check in
+  x25_process_rx_frame()
+--
 
+commit c78b5f40e4fa8e2412e3a3fc71a271972e1bbfc0
+Author: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 
-On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> The final loop in shmem_undo_range() looks up a batch of entries and
-> calls shmem_free_swap() for each swap entry. Concurrently swapping in a
-> folio that is smaller than the swap entry splits the entry. The first
-> piece keeps the value of the original entry, so shmem_free_swap() only
-> frees that piece and reports success. The loop then continues with the
-> next entry of the batch, skipping the remaining pieces:
-> 
->      hole punch                        read()
->      ==========                        ======
->      find_get_entries()
->        index 192: swap, order 6
->        index 256: swap, order 6
->                                        shmem_swapin_folio(), index 200
->                                          shmem_split_large_entry()
->      shmem_free_swap(), index 192
->        order 0 by now: frees 1 page
->      shmem_free_swap(), index 256
->        /* 193 to 255 are left behind */
-> 
-> While truncate scans again until nothing is left, a hole punch only
-> makes a single pass and does not revisit these entries.
-> 
-> Consequently, punching a hole into a shmem/tmpfs file with large swap
-> entries can leave old data behind if it races with a read of that range:
-> fallocate() succeeds, but later reads return the old data instead of
-> zeroes, and the swap space stays in use.
-> 
-> Let's fix it by letting shmem_free_swap() return the number of pages the
-> swap entry covered, and looking up the remaining entries again starting
-> at the first index that was not freed.
-> 
-> As the first loop in shmem_undo_range() already frees all swap entries
-> within the range, these additional lookups are rare.
-> 
-> This has low urgency, as the race is hard to hit.
-> 
-> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
+net/x25: don't call lock_sock() from softirq in x25_kill_by_neigh()
 
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+This commit replaces lock_sock() in x25_kill_by_neigh() with the socket
+spinlock, deferring x25_disconnect() via X25_KILL_FLAG and a proto
+release_cb when the socket is owned by user context.
+
+> diff --git a/net/x25/x25_in.c b/net/x25/x25_in.c
+> index e47ebd8acd21b..297acfdbfb05d 100644
+> --- a/net/x25/x25_in.c
+> +++ b/net/x25/x25_in.c
+> @@ -450,7 +450,12 @@ int x25_process_rx_frame(struct sock *sk, struct sk_=
+buff *skb)
+> =20
+>  int x25_backlog_rcv(struct sock *sk, struct sk_buff *skb)
+>  {
+> -	int queued =3D x25_process_rx_frame(sk, skb);
+> +	int queued;
+> +
+> +	/* Serialize against x25_kill_sock() like the softirq receive path */
+> +	spin_lock_bh(&sk->sk_lock.slock);
+> +	queued =3D x25_process_rx_frame(sk, skb);
+> +	spin_unlock_bh(&sk->sk_lock.slock);
+> =20
+>  	if (!queued)
+>  		kfree_skb(skb);
+
+[Severity: Medium]
+Should x25_process_rx_frame() also bail out when X25_KILL_FLAG is set?
+
+When a socket is owned by user context, x25_kill_sock() only sets
+X25_KILL_FLAG and leaves x25->state and x25->neighbour intact until
+x25_release_cb() runs.  However, release_sock() drains sk->sk_backlog via
+__release_sock() -> x25_backlog_rcv() -> x25_process_rx_frame() before
+invoking sk->sk_prot->release_cb():
+
+net/x25/x25_in.c:x25_process_rx_frame() {
+	struct x25_sock *x25 =3D x25_sk(sk);
+	int queued =3D 0, frametype, ns, nr, q, d, m;
+
+	if (x25->state =3D=3D X25_STATE_0)
+		return 0;
+
+Because x25_process_rx_frame() does not check X25_KILL_FLAG, frames
+queued on sk->sk_backlog before X25_KILL_FLAG was set still run the
+state machine for the dead call.  For example, a backlogged
+X25_CLEAR_REQUEST or X25_CLEAR_CONFIRMATION frame calls
+x25_disconnect(sk, 0, ...), clearing x25->neighbour and setting
+sk->sk_err =3D 0, so x25_release_cb() then skips
+x25_disconnect(sk, ENETUNREACH, 0, 0) and clears X25_KILL_FLAG, losing
+ENETUNREACH (and without commit a2f4e558b645 ("net/x25: re-check
+x25->neighbour after re-acquiring the socket lock"), allowing
+x25_recvmsg() -> x25_check_rbuf_owned() -> x25_write_internal() to
+dereference a NULL x25->neighbour).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-x25-kill-b=
+y-neigh-v3-0-7f05bdff15b1@dev.tdt.de?part=3D1
