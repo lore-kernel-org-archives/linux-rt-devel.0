@@ -1,130 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796237827;
-	b=LFDTz5dbIMVM774pa6krhWa4tSgyCl4svnjP2qRYPqfCCL3ia5HAasTPnT77YLGbsyhF
-	 hOvZE0NEcT+6O4fSKiNcn65yDjPSHPXV+NTXb8TNQ0Fa4cmf0rXwD8dnnaFyvqF4YZOWr
-	 oLhcVpyBzuLcvhWRX0rNa04S3lWz35LKXRI/lFFQ/8ePh3nMBXd+lbIrGIQkAOU0h9r6P
-	 oFZFNmhAIHHL9xGHrY4MbeF3wkGyr781AQh6ZeLnTXl2tzx0kijHj/egESIZSmsEWePnw
-	 lqEMd1S/oMuQu84XCoWOcFJZ6QzW04U4Mg/mqnqgx1D1aSTpuZ6h7ijgc6CQc3Rgx6A==
+	t=1796239106;
+	b=Y2gh2CCqj2skb+NP88CUQ5y9yGFM6qakn/r2QEuS1GXu19HlnpukG2uGlxrwRhOZ2YeC
+	 NFf+c0mru+8lFAzcpadNZL9EINP0kNyM8tMGpx9Tys74BBJ2SQn8NYttagmrgi4ZkTebM
+	 WvS42LpMhGTYFgLtO2D5CAVo3bUpfRqFCCtzX+WgL+29X2fplEkXOYUX6QMVAMBdIL0wf
+	 xvTBv7+1FzoRpeQyteRx7A7A9zNikJFF6KfeOJ8nIISaO9n6BQh3bA4WLYFjb2Sh9/oRC
+	 Ie01l8qj6URhnQAQ8yQmL2AXmUOxKne50J+gJSrxnyBjDgZTdj8NwYVO9gwNwTpRTpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239106;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=9x/+sF6du1DMqiHjYKQ+7ZH6cyuvbvgXFHHW7ag/jWA=;
-	b=gJWrwprH/7hY9bIuOrD6ImS330/5PpdHnbm44w4QJvWQDWXJbPeRHJCnk3rAGfmDlNLB
-	 ooCz2NA7H0KGdFLcKDBbvv3HeCURzNlRrzhSWDK6367RW60z87S2HW/518T8Cu9hICkKQ
-	 r5Wjy9DzUNoPIMJM1BREVzPCfIeVHHKM0+9mDyG3nWvjv+VMTHAxvfyM9ULS/s5pGJVcC
-	 O+2XM46DI3BVVMgYC4PpuYI4rd9N6IixdVXry2JEZdO4SLWTpFJlz/E7kbIlP3PzfxSEV
-	 Is7TXaI4Ck4ZsWmgdciRcrgJ+Ss2h4ljnnK3B3O1lM8CCp3Xv6hFvQast+DFpsSynxg==
+	bh=32N8w1MJvQTGhte5hOJQCDoXrM4LHZ6nMXbtaCa1U6U=;
+	b=J0riQ9IJqBVeUvSd/9gyxqtX3+Sg8Dw4RD/QJ0wxBTnEac/cH1fxumKnfU3pARFcrV3p
+	 UmUKabpugaMZgldUcbJh3KD3Mvea7rFPxTej1bVbMu9okT6h4b2hFa/qAJbxpkqSE1xjH
+	 l6VAejTj86Tm/aTzCbpa8aLdS6td0Eva+vL6Vd9y7nbQI4bc4KTpinA8YDLR7XrvjYcXZ
+	 BG+J4fg3NQaP+Orvz02L0SceFhsKzD+bl8pIc2L9YkEGseD5XHVMeKA5lRXkPbdlYQepl
+	 voCiolqzdCIHWPqKNjVVIrtPV+ahnIccpDsYjSou9Y9RV2zEPlBfRdtDsRsPi7CIFVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A8tafL87;
-	arc=none smtp.remote-ip=209.85.161.52
-Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JacZwoHw;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05CD606A333
-	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 18:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B05CD606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1C1606A322
+	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 19:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B1C1606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A8tafL87
-Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-6d68de53053so10302240eaf.0
-        for <linux-rt-devel@lists.linux.dev>; Wed, 02 Dec 2026 10:57:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JacZwoHw
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb76bb36c7so11346495e9.3
+        for <linux-rt-devel@lists.linux.dev>; Wed, 02 Dec 2026 11:18:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796237826; x=1796842626; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796239105; x=1796843905; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=9x/+sF6du1DMqiHjYKQ+7ZH6cyuvbvgXFHHW7ag/jWA=;
-        b=A8tafL87jo3ix7nqg9I2YVjGRMR2YZWnH6eAMOPSOTWBEmbGSjmcwoz7bnwI5CCI3e
-         IZbcHLM4onxxRYf/uTOrwjPtcDO7mad/XDoNAwnsYZmaY/uFniZqRn6s2JWnee0wSnfC
-         w2hRLnP9pcynBj+Ne1iPm8c1FWQgzTAw/CW+o9RsuSvniCVG7DHrHcJsf7lFM5dTiCrq
-         b40tCR14qQFfk3OyVWNJixuAxIyRAAipUMLSwAerMS3Xfp7wD9KRXVQMqscZlqOLMaue
-         akJzDxJMF6GjaMKtysPHQrMh8PFaCwETKjHgr00pErdaVp12pPsQk3e//UtrLVb0mvBu
-         Ci/A==
+        bh=32N8w1MJvQTGhte5hOJQCDoXrM4LHZ6nMXbtaCa1U6U=;
+        b=JacZwoHwYkdkvMmwqK8GHhlLcZqt64/dIbgQh1OFl4T8Sk8PLOJ6dAMYgyIQ9qVTbj
+         UIJNZJOkJj+h+WNBxWc3qSfqOvqeKaoO3Q22gXCDBZ0tf+oa/h2Qil35TcHu9jpxKxWa
+         RZwHQ/TYsV9zuJAKJaBknWSEiHnqy2jEgGBvr+lnJu8JRXkoKyQGkdPG4RCGwZ7pV6Ac
+         UaD/T4CDbR5DFoXdee0S8Z/5cjkRjmqBxBpPcBagkZkqV8WwsBlFZvl7vl0hqD1ndhUB
+         VjyF23yrDBdnc0nyd1ohrw0bFv5gb6iMaGBC6o7dlDkpuoEpvdK2//GOVhGQDaCzJ2HA
+         leaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796237826; x=1796842626;
+        d=1e100.net; s=20260707; t=1796239105; x=1796843905;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9x/+sF6du1DMqiHjYKQ+7ZH6cyuvbvgXFHHW7ag/jWA=;
-        b=Kvur0/belQooJ1dxxSzn4FlujfWRrh/dGLx8I5CSRUgsIsHaJ17IkZwMidvRmK7yrW
-         AHB5v3xz1vtnUziKa0aUrB2MfDbPOkKdFVz9uai6GzMIGJBcuLvmDwZ/pcKr4y+eHkEb
-         PdiXrHbPq61py7EsTaQOGOUOsuaYyIoKUgsci2mquaWys4ZJKH0cf9gU3Px+yE5wmVZd
-         6A2jQY7TBCaArZ53WW4j7uA24FUAWS0hfAuCkqA3N1uITUUNuDeuOnUpsQLPRhlw9P6/
-         hBz7BUODVbqjpo3F9Ps2/uelJciBWCquw1VdjpCyFn8Buvt2EG8OYeOSc4lUloHoJKDS
-         DYsA==
-X-Forwarded-Encrypted: i=1; AL+hErE0e9lW03YdsRDwLYY+BJSDRUr+ZqjMACOXFzwm2GySktZ3hqS55VVTB4CGauE9ns+05UA0kFqAyifMd85y+g==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8cKjmSwv+3fppP5Nqhleu1jRp6GQdtUwmUTmgSfHT0sJ7EOFDI
-	X82wq1BvsIoNXHMzpkrM9VYRxs2f0mTugKb87+i5ZjejTr9DU7m3KH2d
-X-Gm-Gg: AZFdTZflNOwrLnu3FrfAdxw4fUkxRd8XTCQnuGs5uNWDncMal1iGi/Uto1qhE3n0tbQ
-	XBH65QradInWAClQtOry1ND4iLf2ECyst2Y898wmhH+ivjPkKnqH8KJ8etuVcXM4V07iVppIRgW
-	vWVXYuTt4U62WhyDR0tko4FX9xOzyh2RtAnHsAnZRBbaLSXIym61LcuWj//OiGLZLAU9vmiPLnd
-	noRb0UZwrFcqpMTgV0Jk+9VQZGbqD5+PFqxQcIlI/Uq7noGBe20CuAocoYLD19seX78hWTumTzg
-	XcUvIWOiAcFjmskB4qz4rgC7DfUAjFBLtMLSlWcDM6Hny4qKNhcL3/FkPd/hP4quyPf6wGSEf7n
-	bBh7nqpZ2GZgo6Fcz47M3AHt5cIU3QO5tvO0e9JuA6QyWDloFsILcKPx9k/jjf+yF/K0t73TEY4
-	qu0oye1Okty9mqDPsHq9SV63NIX5Y2wAX6iztTcsFIiFkuEUuO7re0t5k/zWii9RYoGob+gq6IY
-	h1UXqPnFRyX8Fqx67qsOnQZyXt62AIyvgUqSzUiWG9TIVAolPaVEtG26jtI1M2+gIyWNURFhb9/
-	uma6Am9LuYpQZLDzv8cqLTcU1z4d23Lhll50nVWy3bttjDoPpRAv9dnCB78KdAVGT8Nmjvn6GeB
-	Lpp6Y
-X-Received: by 2002:a05:6820:c2cf:20b0:6f5:217:b0a2 with SMTP id 006d021491bc7-71b3920a765mr24247746eaf.12.1796237825678;
-        Wed, 02 Dec 2026 10:57:05 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:47::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168f784fsm29908544a34.16.2026.12.02.10.57.05
+        bh=32N8w1MJvQTGhte5hOJQCDoXrM4LHZ6nMXbtaCa1U6U=;
+        b=Y5xZk65e6OwkY/j68KNyC1wIlMq4IBgcW4Rp6QdirLwr1thycFsGpPz0egi15vgqVH
+         +rpmwmG8H5Rv/WBkX6GsNsP6cIfrKeYbBH9vN/6PfSxlXMfqCSBKjq0/UNAsK/xuY18A
+         92cd+lhARz5UUg3+TpU1N6fhKboUE3BwmiTQtNQ6TO4wS9ikxtitkw4tLHqdBF5/DsdT
+         ZBiG57y8OXGGEh4QBf/Gdbf0MZF8QUQXNkl+HlfbkiTK5ZR2X7MlnlisbwbDHie9qQZC
+         HYTH4MUdPd8PkXeSDtTsKzFn8kEUrUiM3/O7fq2FUmzCOcw96d+OscTMc4B7IoamVQmY
+         9hag==
+X-Forwarded-Encrypted: i=1; AL+hErF3FZGUjKlTcsImmNsuJfY0SLusHBmo40/YT+dWAcGUXCyefKu2gGVyCm1Y9RdlbLL8By8tiEWn39MlKOo8YQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+xt1tnR7UUjRZIa3KKWAbBur+Ll8njuGrqFPjXF/PXc4b4wdm7
+	KEQWFziLHiUTys0+5gq5Lw2BHbGL/Rh5ou5vPqbcZliEQC0gpC85/zZo
+X-Gm-Gg: AZFdTZdZLdzUqotabfaQKcs7AQXEyHuWKyMkqhVBRZikI724c0p0jO0T2M69iGnV6Dh
+	WMxPVZDVOepiivRWF9aL7TxmDv3JHqsKXTjWF0WVm3B44shSECC7cB2P1wpooBTCdWVqbjdvJEC
+	79JY3an0d95c/VEalfXX04NqCuJHhGhagAW2n1fT5/aDsYkiLHeTqTlksJt9q5muv80O9XKQFKZ
+	gOyQSsx0ijhGA5OrFsz9DADUeTMU6fhW0ueTdLX1eMxvlHp7iqQDrAkTIER6aSP4UCg35in+wAi
+	tpLYo4kU8CvqyOjOieqP2J+16Igk/D2fbx4qNZ78rwo95WOW2tmmL0oxoFWlQ5/CpmIVQsbwOXU
+	0fWFsPVHBOTuBCU+EMVYrdFVwvdKjBOfDKndl6WBbNnwY34d9YGvQ9hbf+k3BrxQK7xhB1ytes3
+	0tswTs1+GWtrNlcId2moCGrRVIfaa9t9ySV07aABb6jXyTiVzWNn8imLuUl2PWCaQAO2wucg+bt
+	ARsfUJVtmI6wrqX4YpvYEP5l/VxFxovSAvVMxCpF6cXxTex/ACTW4ImN24yZ0lggWJpXBz0/ZJJ
+	JLOw1vAM9bVBZSGgQ2LNKK2SQY9SmIzJIZGEflOcvZi4EVW/aEbqu6tT
+X-Received: by 2002:a05:600d:7:b0:4bb:a9f6:8bbe with SMTP id 5b1f17b1804b1-4bbe0d4a495mr248855e9.0.1796239104492;
+        Wed, 02 Dec 2026 11:18:24 -0800 (PST)
+Received: from scheduler.schedules ([85.100.65.216])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0055020sm15249685e9.4.2026.12.02.11.18.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 10:57:05 -0800 (PST)
-Date: Wed, 2 Dec 2026 10:57:04 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
-	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
-	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
-	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
-Message-ID: <20261202184825.2250433-2-joshua.hahnjy@gmail.com>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
- <aw2cCGYgk7XnIbv8@devbig011.atn3.facebook.com>
- <0b0086cf-456b-4db6-babf-3841c50845bb@kernel.org>
+        Wed, 02 Dec 2026 11:18:24 -0800 (PST)
+Date: Wed, 2 Dec 2026 22:18:20 +0300
+From: Kayra Cizmeci <kayracizmeci@gmail.com>
+To: Peng Huang <penghuang@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Waiman Long <longman@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [RFC PATCH v2 0/6] rwsem: priority boost for holders blocking
+ high-priority waiters
+Message-ID: <axBeZylFHcLfAt1u@scheduler.schedules>
+References: <20261201062738.1047159-1-penghuang@google.com>
+ <aw8ixo21YMqkLQe9@scheduler.schedules>
+ <20261201211018.41673-1-penghuang@google.com>
+ <axA_8qPG-WBr9t0l@scheduler.schedules>
+ <20261202174912.648822-1-penghuang@google.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -134,66 +109,46 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <0b0086cf-456b-4db6-babf-3841c50845bb@kernel.org>
+In-Reply-To: <20261202174912.648822-1-penghuang@google.com>
 
-On Tue, Dec 01, 2026 at 10:40:17AM +0100, David Hildenbrand (Arm) wrote:
-> On 11/30/26 16:55, Joshua Hahn wrote:
-> > On Sun, Nov 29, 2026 at 11:06:56AM +0100, David Hildenbrand (Arm) wrote:
-> >> kmalloc_nolock() must not wait for locks, including seqlocks.
-> >> get_from_any_partial() therefore skips read_mems_allowed_begin() if
-> >> spinning is not allowed.
-> >>
-> >> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
-> >> mempolicy_slab_node() calls interleave_nodes() or
-> >> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
-> >> since commit 274519ed414b ("mm/mempolicy: protect task interleave
-> >> functions with tsk->mems_allowed_seq"). The same applies to
-> >> apply_strict_numa_policy() with slab_strict_numa.
-> >>
-> >> Consequently, a BPF program that allocates using kmalloc_nolock() within
-> >> the write section of that seqcount, for example in
-> >> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
-> >> the seqcount can then even sleep in atomic context.
-> >>
-> >> Let's fix it by passing whether spinning is allowed to
-> >> mempolicy_slab_node(), simply using the local node for interleave
-> >> policies if disallowed.
-> >>
-> >> While not perfect, it shouldn't matter in practice, is in line with
-> >> !in_task() handling, and slab interleaving is best-effort either way,
-> >> unless slab_strict_numa is set.
-> > 
-> > In general this one looks good to me but I just want to note that below,
-> > we turn the strict slab_strict_numa into a best-effort case when
-> > spinning is not allowed. Maybe something that is worth documenting?
+On Wed, Dec 02, 2026 at 09:49:12AM -0800, Peng Huang wrote:
+> On Wed, Dec 02, 2026 at 07:39:16PM +0300, Kayra Cizmeci wrote:
+> > Can't we select one of the readers as the owner?
 > 
-> Yes, probably, what would be the best place?
+> I thought about that too, and ran into two things:
+> 
+> With a single reader slot, overlapping readers slip through: if reader A
+> takes the slot and reader B enters while it's taken, once A unlocks B is
+> still blocking the writer with no owner recorded.  We'd also need extra
+> sync in up_read() so the owner task can't exit under PE.
+> 
+> Keeping a full reader list on the rwsem lets us hand off to the next
+> reader, but puts lock/list contention on every down_read()/up_read().
+> 
+> Happy to hear if you have a cleaner way around that!
 
-Maybe in Documentation/admin-guide/mm/slab.rst, right below the
-slab_strict_numa section? Maybe just a sentence that the memory policies
-are best-effort could be good enough:
+Nah, I don't. But then I'm not so optimistic about all this... :-(.
 
- ``slab_strict_numa``
-         Enables the application of memory policies on each
-         allocation. This results in more accurate placement of
-         objects which may result in the reduction of accesses
-         to remote nodes. The default is to only apply memory
-         policies at the folio level when a new folio is acquired
-         or a folio is retrieved from the lists. Enabling this
-         option reduces the fastpath performance of the slab allocator.
-+	 Memory policies are still best-effort, and can be ignored and
-+	 allocated from the local node in contexts that cannot spin.
+Look here:
 
-> Meanwhile I figure out if we can drop mempolicy support for kmalloc_nolock()
-> entirely.
+TA waits on the lock that TB holds. TB has a weight of 1, while TA has a
+weight of 99.
 
-Yeah, that sounds good to me too! It would also make the contract a bit
-easier to follow as well. I had an AI agent look through to see when the
-mempolicy is consulted, and I think without slab_strict_numa it's only
-in get_from_any_partial() anyways. New slabs come from
-alloc_frozen_pages_nolock() which just uses numa_node_id() :p
+Now TA wants to run early, so it needs to donate some of its time to
+TB so that TB finishes its job earlier and TA runs earlier.
 
-Thanks David, have a great day!
-Joshua
+But you just raise TB's weight to TA's. So now there is a problem, no?:
+
+TB runs on TA's donation (weight) but TA doesn't pay anything
+to make the donation. Normally on Proxy Exec, TA would pay the bill.
+While here, TB does. TB is running early because TA wanted to run early,
+and TA was waiting for it. If TA didn't waited TB there is no reason for
+TB to run early. IMO, it doesn't makes sense that TA is the only one
+demanding this, and TB is the one paying the bill.
+
+
+Thanks,
+
+Kayra
