@@ -1,113 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204605;
-	b=p8k6fNqntnKlSg4LTxfE2LiUskjL7SGHFXEwxVlAM1lZSjecQhHMOzg0tZlqi9Zbowts
-	 sHSUI1cIZeu32SqiH+FdfqbF52sJHfy6KMh8Wrv5W3HFnkRLCCqFB1ypcJ8Hox9tNH49B
-	 qXvhZdebmCQWeMgnca3E3PGkXQUltxmgeSwaR8Aj/MLoizNWNDRUHUdZUM8+3OuBA7kdw
-	 dak8AxEJ/8Hh4ti0Jh/PM460vp1Ykbnx8JgMX/tg0C3a1MiLZbjIzTVoFB4ZmZ/krgD4O
-	 Q4FSGPhD547BKZWprCXQEMgk1xWvsidNIqUYAqLHcGbMDbZ2j3uAYTLm8BbK6DVftfA==
+	t=1796210763;
+	b=UQqpdBbf7y1S9epH3VsTuIQjww8xHcQloTtiuNBtm+YEw1Pdwf/YhFnT4Cj+Mvp/6IKy
+	 KDIPJ00ZsrPSJYyZhV0D6TqAxp7bThz+tHSsggQ/xLpu3cFJwXeoeEbgn5+UkkyRKUIJY
+	 fBc59GX7aM2mItTmyxQEE8MmqlB3P3gUkC73zAph9sEeVhC1vsoG+2aME3S+jLV7r1yEA
+	 T4Ey103kBuTs6l7dNZYDHn/dtx9MuKQo0uLjDsvis/DAfoZE/5nmNMonmGVe1D/lO9FaR
+	 he0BE9e5z8FYH/ux/TFU/UDUPMqQ+ulWmpBqfPajligdLg5HkgDuy3rmKOnFTBAhXKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204605;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=qjhYHgA/lMeLUwx/rJ92192NTfZZumdixUpaKAc6Jt8=;
-	b=v5cS9P7OFHz+B4mJywqM6tXp3ss8CGDKvz63mn1caQ8FaMlbwFILxr5KaPmC499Sp0PP
-	 CgC1RbpN+zk+EU4zoZ4kDIDiQc7FYiG2lHaMBH0BbpC5l+D4Nc+hlnkSWHn5JqXHatDAN
-	 8LPvT6ZlGdoR7wC2Y/G1TawBMlQPTWWDJgL/2HOUFBLYSNZo3QTh0xCNsyRdqSTHEMjUe
-	 p5uitwHpDXZ27ubb6JqJvef6bZu07fZKm2QrqDSu9OoQgH5lolz0VfpzYOv014Sro3suo
-	 r9SikOkCH25sMP5A3Z6Dmmswo7iPeMNIxYJ9/0cXwhaeAUQrtHB6nWpW/P6gx3+QEqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210763;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=x4baiFFQZ+PMdJLcB/Dp8uFfMRQCVbl8S2ui6Rs/Kxc=;
+	b=4NmS9lPWxzyEPeZ4JOnURz6ZXraIweip6scsNp7fLhk3MvZuCHeg2KznpkIJYi9beQpi
+	 mfa5OizohwvJLVRTbeaQWUSLolFZWvPXG0ITVWd3McTWzruEZI6X5XU6QhA41z8ElBAen
+	 uf0cA/xOcDT8PVJt0k89JlXizseyJcd/ZUcF+zIlBqo9n9ygRyQpcNQJz6MVMOEi2rx+s
+	 5Vq1iLDurInsBevQrrfMWE+2ZvGGyAU37eNUJI90iFCefNqSchxOEnlzIzWDdiAIox0Y8
+	 7R+mUGVIzfTDVVpc0/6nmsoGymDF6fUaLTkLr8llaLfvFg4iCt9Zp8zmEyhHAThqQgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Tteti/yH";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oEu+YjRT;
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2688606A688
-	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 09:43:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2688606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72467606A323
+	for <linux-rt-devel@lists.linux.dev>; Wed,  2 Dec 2026 11:26:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72467606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tteti/yH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796204600;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qjhYHgA/lMeLUwx/rJ92192NTfZZumdixUpaKAc6Jt8=;
-	b=Tteti/yHf/HrybssGNRWpty6Nl7cfklrtdM8zDoGh/5dJ2lb4A9Ovv8F7MvCmDYwkY0xoG
-	4IwXTk4y5Cuqqfilum0MPHklr/3ibIUkZ7gFTFwJMsXwqJSzclBf9HwWfgagdaitDeC922
-	HB+RMQuHsz/3idg1fGwse1jzECWiGk4=
-X-MC-Rep: binary re single
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-625-qcy4IML_PoKzE-yzmkFiKQ-1; Wed, 2 Dec 2026 09:43:19 +0000
-X-MC-Unique: qcy4IML_PoKzE-yzmkFiKQ-1
-X-Mimecast-MFC-AGG-ID: qcy4IML_PoKzE-yzmkFiKQ_1796204598
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-48df02b91f9so7648631f8f.1
-        for <linux-rt-devel@lists.linux.dev>; Wed, 02 Dec 2026 01:43:18 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796204598; x=1796809398;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qjhYHgA/lMeLUwx/rJ92192NTfZZumdixUpaKAc6Jt8=;
-        b=ZpUg8IpP+5nKt7B9aWXoLOzVdXTOVLHFixVCJGWV9zEAcWnm3OanF84+qhDytsnAxU
-         f8w/d6YIvX4eYHq6AeiEZnkcprWDbwWXVTEO8Rn8igOr1Fp1Wb29U+GcQXZSobbghFlH
-         WyX5IaGXmbzL3s/iRElotpMpX55Xb3iZlZT785NpEjB5bWeTXszkahttHQjKCNCZnKq+
-         YkXwqVddASqyZM5rWs+EpS+OYyPrO9Zs/I/uxRGa0DoAr8tdCZ8XJMQ2NuneprI9RHXv
-         igRMRyU+v6T5lw2MvFlDA/rz+ZBV+HhOoE3mS1YkKpIDliNDgyK8lSsgznHLpEYNrRbm
-         VR7w==
-X-Forwarded-Encrypted: i=1; AL+hErFn9PEuv3IQAR0HsEBYgpuNc1wzooYlXKDhx8r7BIhmG7PXLsbWPfWeDnZX6mA60kd6MmdktvTFu2hwOH3KwA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+hXo3W6GRJnEj9fLcadKImkNRWQnGobAxu7IUfF3CQXTOnMPSB
-	f60m+L6lMRT3sxVpjypOMiBgpxDmvyzorPXjLru+IFXp6QLSBoklx8uxdnEmUDIB2WBZK48RwUF
-	GMF5NCY6xtLujZS+TTIHp13wLj0ZtHNhFF0zhW047HoSDhkvOMTKCxFZJD79UOtDI/ICs
-X-Gm-Gg: AZFdTZfWFqIeLZHKVBhNuyQNhmSKnQIUCMWmfv7xPhicWkaHWw+i9kIPsJuEqYG9KE+
-	AgAiNRGeSWSKlDO9QyUpTYJ1B0GZF4vsMoFj0G8C8yVsnTCPs286qCk2VMgJ/MzTj6Wj+m9hiG5
-	WQzb2xteq+OfDVrSf0n+Mlr/CMH+CsIPWo8r2o7amTBaw8AxEPVweq2uH2uYre3TxnnUm0DmD61
-	EQHPR/D3RAuSBZuJ4U63qoDWeMaeNr3j0y2OdliPyWdGYZMZXDYFfdS2aJSQk6ZPXsEa/MPgyUB
-	/Gt/3GwgFo/FZZtae/2I8VejqpAIu6DKT/0gNgI86YvRWmrMaHMGtpsRuUk4UPxiuNGtTFfcYiV
-	l1hKmkNEZItNsfTrlz0n0joYQxqeX8Lbfo+BmM2niukIi5k3NNAkKdLF6oUSh5UesRRfZohwL0V
-	kk28c=
-X-Received: by 2002:a05:600c:848a:b0:4a2:1960:6fa with SMTP id 5b1f17b1804b1-4bb887fb678mr729847285e9.4.1796204597487;
-        Wed, 02 Dec 2026 01:43:17 -0800 (PST)
-X-Received: by 2002:a05:600c:848a:b0:4a2:1960:6fa with SMTP id 5b1f17b1804b1-4bb887fb678mr729846675e9.4.1796204596629;
-        Wed, 02 Dec 2026 01:43:16 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.146.153])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884ab091sm1467475275e9.11.2026.12.02.01.43.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:43:15 -0800 (PST)
-Date: Wed, 2 Dec 2026 10:43:11 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, will@kernel.org, boqun@kernel.org,
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v13 01/36] sched/deadline: Hold a reference on the
- deadline donor of a boosted task
-Message-ID: <aw_oL0jVjsZnK7h-@jlelli-thinkpadt14gen4.remote.csb>
-References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
- <1fe992bb3b14c04df8e9d2e58fd9ad794e6f806f.1796146461.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oEu+YjRT
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796210754; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=x4baiFFQZ+PMdJLcB/Dp8uFfMRQCVbl8S2ui6Rs/Kxc=;
+	b=oEu+YjRT3XfUcayWxn+0sbBDDTUw2xsBPNy3oiZKgELVc0dANQgEJTKCFv++eO3ZUS0ZxmlX8gNClGzaitTDJg8DVid8Il0Tl9e5zoiux5WxNr0LCxNhp+fIMroGx0S1O/xuSaleS1Kj1Av73nVN2RRR+BqGDlBftsWDSaC8gFo=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam011083073210;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=82;SR=0;TI=SMTPD_---0XG9kMbG_1796210747;
+Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG9kMbG_1796210747 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 19:25:50 +0800
+Message-ID: <d8254720-b966-48ac-b9f9-3e5c75a609aa@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 19:25:47 +0800
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -117,119 +53,100 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <1fe992bb3b14c04df8e9d2e58fd9ad794e6f806f.1796146461.git.mathieu.desnoyers@efficios.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: F-_b0aq4WuoaoukUrdRvEVlKC-ecNLq7x5wDfF4cCaQ_1796204598
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 03/32] mm/shmem: reject userfaultfd fills during hole
+ punch
+To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+ "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins
+ <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-3-f66094116801@kernel.org>
+ <5172b365-1e9f-45ee-a091-c5692c80b940@gmail.com>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <5172b365-1e9f-45ee-a091-c5692c80b940@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hello,
 
-On 01/12/26 12:43, Mathieu Desnoyers wrote:
-> A task boosted by a SCHED_DEADLINE waiter runs on the parameters of a
-> donor, dl.pi_se. Since commit 2279f540ea7d ("sched/deadline: Fix
-> priority inheritance with multiple scheduling classes"),
-> rt_mutex_setprio() copies the donor of the top waiter to the owner. So
-> each owner along a chain points at the deadline task at its head.
+
+On 11/30/26 3:47 AM, Jose A. Perez de Azpillaga wrote:
+> On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
+>> While punching a shmem/tmpfs hole, regular page faults in the range wait
+>> for the hole punch to finish, but UFFDIO_COPY, UFFDIO_ZEROPAGE and
+>> UFFDIO_CONTINUE keep mapping pages into it. The hole punch must then
+>> repeatedly walk the file's VMAs to unmap these pages, while holding
+>> i_rwsem.
+>>
+>> Consequently, punching a hole can become very slow if userfaultfd keeps
+>> filling the range, blocking other writers. Any user that can read the
+>> file can trigger that through a MAP_PRIVATE mapping and UFFDIO_CONTINUE.
+>>
+>> Let's fix it by making UFFDIO_COPY, UFFDIO_ZEROPAGE and UFFDIO_CONTINUE
+>> return -EAGAIN when faults in the range are blocked, so user space can
+>> retry, instead of waiting in the uffd code.
+>>
 > 
-> rt_mutex_setprio() keeps the top waiter, pi_top_task, as a plain
-> pointer. The top waiter is blocked, so it cannot exit. The donor further
-> up the chain has no such guarantee. When it stops waiting, the owners
-> below it are fixed by chain walks. A walk can be preempted, and it runs
-> in the context of the task that started it, not the donor's. So the
-> donor can exit before the walk reaches the last owner.
+> the -EAGAIN approach looks good to me.
 > 
-> M, O and P are SCHED_OTHER tasks. W is a SCHED_DEADLINE task:
+> [snip]
 > 
->   P         O              M                          W
+>> +/* Disallow placing folios while hole-punch or a pin scan is in progress. */
+>> +static bool __shmem_faults_blocked(struct inode *inode, pgoff_t pgoff)
 > 
->   locks L3  locks L2       locks L1
->             blocks on L3
->                            blocks on L2
->                                                       blocks on L1
->                                                         M, O, P get W's parameters
->                            times out on L2
->                              O deboosted
->                              walk from O: preempted
->                                                       times out on L1
->                                                         M not blocked: no walk
->                                                       exits
->   runs out of runtime
->     refill reads P->dl.pi_se:
->       W's freed task_struct
+> to me this reads weird. I would drop the pin scan part, since only the
+> hole punch sets ->waitq.
+
++1.
+
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+
+> otherwise LGTM:
 > 
-> P would run on parameters read from freed memory, until M's walk
-> reaches it. Setting up the deadline task needs CAP_SYS_NICE. The
-> timeout of a FUTEX_LOCK_PI needs no privilege. This was found by
-> reading.
-> 
-> Fix this by holding a reference on the donor's task, for each task whose
-> donor is another task. dl_set_donor() gives a task the donor of its top
-> waiter. dl_clear_donor() ends the boost. Both move the reference. A
-> late walk can still leave P on the parameters of an exited donor for a
-> while. P now reads them from valid memory.
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-...
 
-> +/* Reads of the donor of a waiter before the lookup falls back. */
-> +#define DL_DONOR_TRIES	8
-> +
-> +/*
-> + * Make the deadline donor of the waiter @pi_task the donor of @dl_se. A
-> + * boosted entity holds a reference on the task of its donor. The donor
-> + * is the deadline task at the head of the chain. It can stop waiting
-> + * and exit before the chain walk reaches @dl_se: that walk can be
-> + * preempted.
-> + *
-> + * The donor of @pi_task is read without the locks of @pi_task. Another
-> + * CPU can change it meanwhile, and put the last reference on the old
-> + * donor. That CPU stores the new donor first: read it again then. The
-> + * old task_struct stays readable while the rq lock is held:
-> + * put_task_struct() frees it through call_rcu(), and the rq lock holds
-> + * off the grace period.
-> + *
-> + * Each failed tryget_task_struct() means that another CPU stored a newer
-> + * donor. This holds as long as every writer of pi_se holds a reference
-> + * on the new donor. A writer that breaks this rule could leave a dead
-> + * donor in pi_se, and every read would fail on it. So stop after
-> + * DL_DONOR_TRIES reads, rather than spin forever with interrupts off.
-> + * Warn, and fall back to @pi_task itself. It waits on a lock, so it
-> + * cannot exit. If it has no parameters of its own,
-> + * replenish_dl_entity() handles it as a donor that left the class.
-> + *
-> + * The caller holds the rq lock and the pi_lock of the task of @dl_se.
-> + */
-> +static inline void dl_set_donor(struct sched_dl_entity *dl_se,
-> +				struct task_struct *pi_task)
-> +{
-> +	struct sched_dl_entity *pi_se;
-> +	int tries;
-> +
-> +	for (tries = 0; tries < DL_DONOR_TRIES; tries++) {
-> +		pi_se = READ_ONCE(pi_task->dl.pi_se);
-> +		if (pi_se == dl_se->pi_se)
-> +			return;
-> +		if (pi_se == dl_se ||
-> +		    tryget_task_struct(container_of(pi_se, struct task_struct, dl)))
-> +			goto set;
-> +		/* Pairs with the ordering of refcount_dec_and_test(). */
-> +		smp_rmb();
-> +	}
-> +	WARN_ON_ONCE(1);
-> +	pi_se = &pi_task->dl;
-> +	if (pi_se == dl_se->pi_se)
-> +		return;
-> +	if (pi_se != dl_se)
-> +		get_task_struct(pi_task);
-> +set:
-> +	dl_replace_donor(dl_se, pi_se);
-> +}
 
-This is what I had in mind, and the patch looks OK to me. Wonder what
-Peter/others think of it, but I can give
-
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
-
-Thanks,
-Juri
