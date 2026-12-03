@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313438;
-	b=eqMSLTN+R+3zl7BWvsYQTy/Kn/z6Aa2xD27LXWEd1+WuCUIGIwcx4ovyoVON2oZM6E+f
-	 LS6sgVkWsdXLvlHnN26gGCB5J35m33nqISv46sz711h4widQInE5DXBEMcSqU33yH2AYx
-	 Q73IbaLOvcsS0oEo2D/16799J1UzK0+Lsu8I+DNoDkohDmU0C+WUQvmepP4wdfYwaD8qY
-	 De+kvybvsz4nCm4/2UQ7tBuze7FZ+DQt8PjDk4sk7yfPyUe9nSlGL0/fAc91aUdoCVVVp
-	 81SvrpBBkg9B9K3WiSAwyALo6qAbM+hZtgy5F6/bW8a3xQOu6pBnNp9cq7kX/n5SQVw==
+	t=1796314210;
+	b=E11FxZAqqVfiyQNSiZ8AHhQTYYzRtQT8ZCBA601VtU6OxbDmvSJ0bkDhq7iYUOMHZwIQ
+	 MPkvmQ/1FbVk+YraEzGbocQHWd7DxzKzYfnVsCHgVeghMcEUYtNbMJb0IEFIHhMTcXFk2
+	 lPaZIhFjaOTREhlJl2DjYpGYGbHPlOBkX25J9wFX1dq+SSk1eJKTHH+9yMJDNuC2WR1kM
+	 ZrG4D5uuOrqr1Rjpes+Pfyt3SA0gY7gu6XVX6DX6iWvvDSEBzidyCKoDwL0oQYhgkK3dv
+	 wjjoUUcBBHx0u0rnFkjKnGRGMOkRT+Cajf3tDTGrJnlUyW1BtesogCLr5kltnMt+5Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314210;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=RHDH7RpgugrMX2SoMeiSbILAu7oLWhBHO20Z0xVukLQ=;
-	b=uceg1I1RFSU06JZyoWhCgmddwpajGpel7gm6GTYC8BCPPFWMRnLfp/Tm5jZQ0AQMyAhh
-	 R/4jt/KLAU9lpHB8B0tmajlT+hPLCkI+f6Y7whTz7j1EZon8XKfuD9XnsMLAi9lPFyge4
-	 CZX/3+uJ6huCBCwa/A7hxiLNxsAetDjI6V2C+beq2DxM0sM7vCNIBEg1t8nkv5EkEU0MQ
-	 OZhpBIbzbHmvhB/q1wDhUf9XEsAnz17AGEOAPYnZnjUTzN6gIADQuinrlroThJmqCT4EW
-	 +G500OnuQHa359XpOLb4Cz8L/yy6dh3TE5M1Np5XhO4ES89L7DPnqSm7Hxk3VsbdQ0Q==
+	bh=FR+Jlqj33yJbpKdkNOET0g9vgRM8/3WqqhzoE3/mHCs=;
+	b=jHAlLcrzk+G6oEuv3aJWnfpCyaImOrtfBHIF4A7vuN9lvCsR1ONJcSnnRE7wp/sBSoxQ
+	 O8JYjfzwyjURGQQNTWhUyiNINKwoGdBo2+wNarg8bWQCUW4efxzW2c2MhPSsLNXJYqeuK
+	 68ECtGU83N+TPpDwyYDF8EqYlV6AXQejc9nJxya0dfZSIibOsIoznofjAl90wsaO3u+PI
+	 45Vz0OBCmmgI9anmiKANdXQEWDm6nFkGiq0+NhmMzGKz+bFSFvkNrXZDHNMzGHvmgtFJm
+	 ITdqhsX7sQDGli0s6xNoV98+eFc+MGuBwbduHb6PmukObZNEVSNFKOeySDNctP4pclg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQcKDnuq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1OR1B6o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3176B606A322;
-	Thu,  3 Dec 2026 15:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F30E5606A322;
+	Thu,  3 Dec 2026 16:10:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQcKDnuq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79FFF1F000C1;
-	Thu,  3 Dec 2026 15:57:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1OR1B6o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 464311F000C1;
+	Thu,  3 Dec 2026 16:10:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796313437;
-	bh=RHDH7RpgugrMX2SoMeiSbILAu7oLWhBHO20Z0xVukLQ=;
+	s=k20260515; t=1796314209;
+	bh=FR+Jlqj33yJbpKdkNOET0g9vgRM8/3WqqhzoE3/mHCs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XQcKDnuqTGuNZJqRkgYXZ+F81M7jOgHEGer69YziSN+ghy6vcH4xWag+amVpI4Ruv
-	 QY8eY70J4t3mPWaQeRdtjrVsctlTt2zsjtybakvoWjM+EWkHgoivPqrGg6uv0assSV
-	 96IKVStoltswpdpPQnq33iUsGpDD3LItujSJ7dojG0ufKEV5efHkDOtm3B6D1QNE6I
-	 4z+Hp993o0T7SvIquczOypBIvUg1TsrQNVtcDpzpU2yGs5h7axMpG/gB/Q1ixera9Z
-	 AFg2TNDFztm5OD0XbxAjciVewtpiSCZxJrPVp5x2VlTUnQHCmwpdV8SMXvNVmihQBD
-	 Xop3PJoJsbZOQ==
-Message-ID: <sashiko-outbox-248162@kernel.org>
+	b=K1OR1B6oN6zfxUumuAaxOlkqErN0fqZqcAY0ejeCinX5ofgSSe1rzd06CEsbX0j7L
+	 epY1XpY9uYKemHOU2wmaHOBPPMWiCYsttHY11c6ivsKiNxywB3XjjPr4RbDhonUVCX
+	 +l+SRAIY+FRxanbXcD7dyYLGjDiBQLbqLuXexOP4J5TwFF4jNMnJja1kXYXXnsqNH9
+	 YD0nyc5fDD4k11whqK8YtXfFI7fDs9zEkL9XSKR0+OHwi1C73VA9hy4I70iuKEB91y
+	 byoBxiwdF9NA4ESkBMYsmK9h/UMypDAwF6eFjQEDRiga7JMhaMZ54FokXtZ3dnIXEO
+	 mY5tAwH8fyB6A==
+Message-ID: <sashiko-outbox-248179@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 10/39] sched/deadline: Rebuild the root domains'
- accounting from the task list
+Subject: Re: [PATCH v14 14/39] selftests/sched: Test the root domain rebuild
+ in deadline_bw_test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <ddec085e0ec25b6837ef177f0de1532e017d7d89.1796296313.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <7cc515df44c4d54245ab5c3427cb3a7a3bee04b1.1796296313.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
- <ddec085e0ec25b6837ef177f0de1532e017d7d89.1796296313.git.mathieu.desnoyers@efficios.com>
+ <7cc515df44c4d54245ab5c3427cb3a7a3bee04b1.1796296313.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 15:57:17 +0000
+Date: Thu, 03 Dec 2026 16:10:08 +0000
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -63,192 +63,136 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] sched/deadline: O(all threads) walk under tasklist_lock in
-  dl_rebuild_rd_accounting()
-- [Low] sched/deadline: dead src_cs_head, stale cpuset_locked name,
-  leftover externs
-- [Low] sched: stale cpuset_locked name and lock comments in
-  __sched_setscheduler()
-- [Low] sched/deadline: data race on p->dl.dl_bw in
-  dl_add_task_root_domain()
+- [Medium] selftests/sched: new hotplug cases skip ext_switched_all()
+  guard
+- [Medium] selftests/sched: unchecked probe(NULL) errors and headroom in
+  new cases
+- [Medium] selftests/sched: hotplug_no_admission_pinned() lacks sysctl
+  restore retry
+- [Low] selftests/sched: open-coded bandwidth ratio instead of bw_of()
 --
 
-commit c4ca672f54bfcb613c3239a48123aa44bc43b690
+commit 4704c1b4ece058292b4a960cd1fa4ee1620d2f70
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-sched/deadline: Rebuild the root domains' accounting from the task list
+selftests/sched: Test the root domain rebuild in deadline_bw_test
 
-This commit replaces the cpuset-based walk in dl_rebuild_rd_accounting()
-with a tasklist walk gated by a global count of bandwidth-holding
-deadline tasks (dl_nr_bw_tasks), and adds dl_accounting_mutex to
-serialize admissions against rebuilds when CONFIG_CPUSETS is disabled.
+This commit adds seven test cases to deadline_bw_test covering root domain
+accounting rebuilds during CPU hotplug, zombie deadline tasks, departed
+priority-inheritance owners, and sched_setaffinity() racing with
+sched_setattr().
 
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 4159abfbbbb53..7628cf77bdfd2 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
+Link: https://github.com/jlelli/sched-deadline-tests
 
-[ ... ]
-
-> @@ -3181,9 +3119,7 @@ static void clear_attach_data(struct llist_head *he=
-ad, bool cancel)
->  	llist_for_each_entry_safe(cs, next, lnode, attach_node) {
->  		init_llist_node(&cs->attach_node);
->  		if (cs->nr_migrate_dl_tasks) {
-> -			if (!cancel)
-> -				atomic_add(cs->nr_migrate_dl_tasks, &cs->nr_deadline_tasks);
-> -			else if (cs->dl_bw_cpu >=3D 0) /* && cancel */
-> +			if (cancel && cs->dl_bw_cpu >=3D 0)
->  				dl_bw_free(cs->dl_bw_cpu, cs->sum_migrate_dl_bw);
->  			cs->nr_migrate_dl_tasks =3D 0;
->  			cs->sum_migrate_dl_bw =3D 0;
-> @@ -3272,7 +3208,6 @@ static int cpuset_can_attach(struct cgroup_taskset =
-*tset)
->  			 * contribute to sum_migrate_dl_bw.
->  			 */
->  			cs->nr_migrate_dl_tasks++;
-> -			oldcs->nr_migrate_dl_tasks--;
->  			if (dl_task_needs_bw_move(task, cs->effective_cpus))
->  				cs->sum_migrate_dl_bw +=3D task->dl.dl_bw;
->  		}
-
-[Severity: Low]
-Can src_cs_head be removed now that nr_deadline_tasks and
-oldcs->nr_migrate_dl_tasks-- are gone?  cpuset_can_attach_check() still
-adds oldcs to src_cs_head, and clear_attach_data() only unlinks it
-without reading or updating any source-cpuset state.
-
-Separately, dl_add_task_root_domain(), dl_clear_root_domain(), and
-dl_clear_root_domains() in include/linux/sched/deadline.h no longer have
-callers outside kernel/sched/deadline.c and can be made static.
-
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index 7d1e305049c25..889a70314918c 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
+> diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
+tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> index 6ff9da9644030..ba2a18f354d44 100644
+> --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
 
 [ ... ]
 
-> @@ -3712,7 +3728,13 @@ void dl_add_task_root_domain(struct task_struct *p)
->  	struct cpumask *msk;
-> =20
->  	raw_spin_lock_irqsave(&p->pi_lock, rf.flags);
-> -	if (!dl_task(p) || dl_entity_is_special(&p->dl)) {
-> +	/*
-> +	 * Count nothing for a special entity, or for a task with no
-> +	 * bandwidth. The walk of the task list also finds exited tasks. An
-> +	 * exited task whose bandwidth went with its parameters has a dl_bw
-> +	 * of 0.
-> +	 */
-> +	if (!dl_task(p) || dl_entity_is_special(&p->dl) || !p->dl.dl_bw) {
->  		raw_spin_unlock_irqrestore(&p->pi_lock, rf.flags);
->  		return;
->  	}
-
-[Severity: Low]
-Can the unmarked reads of p->dl.flags and p->dl.dl_bw here race with
-__dl_clear_params()?
-
-CPU0                              CPU1
-__schedule()                      dl_rebuild_rd_accounting()
-  dequeue_task_dl()                 dl_add_task_root_domain(p)
-    dequeue_dl_entity()               raw_spin_lock_irqsave(&p->pi_lock)
-      task_non_contending()
-        dl_task_release_bw()
-        dl_release_params()
-          __dl_clear_params()
-            dl_se->flags =3D 0;         if (... || dl_entity_is_special(&p-=
->dl)
-            dl_se->dl_bw =3D 0;             || !p->dl.dl_bw)  <-- data race
-
-When a dying deadline task past its 0-lag time runs task_non_contending(),
-__dl_clear_params() writes dl_se->flags and 64-bit dl_se->dl_bw under
-only rq->__lock after dl_task_release_bw() has dropped dl_departed_lock.
-Meanwhile dl_add_task_root_domain() holds only p->pi_lock, so KCSAN can
-flag a data race and 32-bit architectures can observe torn 64-bit reads.
-
-Later patches in this series (commit "sched/deadline: Record the root
-domain holding a task's bandwidth" and commit "sched/deadline: Leave a
-dying task out of a rebuild of the accounting") prevent bandwidth
-corruption here, though the unmarked accesses remain.
-
-Using READ_ONCE()/WRITE_ONCE() on dl_bw and flags, or moving the
-!p->dl.dl_bw check under dl_departed_lock, would avoid the race.
-
-[ ... ]
-
-> +void dl_rebuild_rd_accounting(void)
+> +static int hotplug_sleeper_switched(void)
 > +{
-> +	struct task_struct *g, *p;
+> +	int base =3D probe(NULL), base_off, after, cpu, ret =3D KSFT_PASS;
+> +	pid_t pid;
 > +
-> +	lockdep_assert_cpus_held();
-> +	lockdep_assert_held(&sched_domains_mutex);
-> +	lockdep_assert_cpuset_lock_held();
-> +	lockdep_assert_dl_accounting_held();
-> +
-> +	dl_clear_root_domains();
-> +
-> +	/*
-> +	 * Without a task that holds a bandwidth, there is nothing to count.
-> +	 * The walk would still visit every thread of the system. A CPU
-> +	 * that goes offline or comes back runs a rebuild, so a suspend and
-> +	 * a resume run one for each CPU. A task gets a bandwidth under the
-> +	 * locks this rebuild holds, so the count cannot leave 0 meanwhile.
-> +	 */
-> +	if (!atomic_read(&dl_nr_bw_tasks))
-> +		return;
-> +
-> +	read_lock(&tasklist_lock);
-> +	for_each_process_thread(g, p) {
-> +		/*
-> +		 * Test the class without the task's locks, and take them only
-> +		 * for a deadline task. A task enters the class under the locks
-> +		 * this rebuild holds, or by a boost. A boost brings no
-> +		 * bandwidth of its own to count.
-> +		 */
-> +		if (dl_task(p))
-> +			dl_add_task_root_domain(p);
+> +	if (cpu_online(hp_cpu, 0)) {
+> +		ksft_print_msg("CPU %d cannot go offline\n", hp_cpu);
+> +		cpu_up(hp_cpu);
+> +		return KSFT_SKIP;
 > +	}
-> +	read_unlock(&tasklist_lock);
-> +}
+> +	base_off =3D probe(NULL);
 
 [Severity: Medium]
-Does holding read_lock(&tasklist_lock) across for_each_process_thread()
-here introduce a latency and lock-contention regression when a deadline
-task is active?
+Can unchecked probe(NULL) errors cause false passes or wrong skips here?
 
-With CONFIG_CPUSETS, rebuilds previously skipped cpusets with no deadline
-tasks and never took tasklist_lock.  Now, as long as even one task holds
-deadline bandwidth (including a departed task waiting on its 0-lag
-timer), every CPU hotplug or suspend/resume rebuild walks every thread in
-the system with read_lock(&tasklist_lock) held.
+probe(NULL) returns -1 on internal failure, such as disabled admission
+control hitting the thread limit.  Because hotplug_sleeper_switched(),
+hotplug_no_admission_pinned(), and affinity_vs_setattr() never check for
+< 0, repeated -1 returns compare equal and report KSFT_PASS.
 
-On non-PREEMPT_RT kernels that disables preemption for milliseconds (0.7
-to 1.2 ms per rebuild on 10,000 threads) and stalls
-write_lock_irq(&tasklist_lock) callers such as copy_process() and exit
-paths, multiplied across every CPU on suspend and resume.
+In hotplug_sleepers() and hotplug_departed(), a -1 return falls into the
+insufficient-room check and reports KSFT_SKIP instead of KSFT_FAIL.
 
-Tracking bandwidth-holding sched_dl_entity objects on a dedicated list
-updated in __setparam_dl() and __dl_clear_params() would keep rebuilds
-O(deadline tasks) without taking tasklist_lock.
+Separately, hotplug_sleeper_switched() omits a base_off < 3 check for its
+30% sleeper, and hotplug_departed() checks base_off <=3D 0 instead of
+base_off < 4 for its 40% task.  On a tight sched_rt_runtime_us,
+cpu_online(..., 0) can return -EBUSY and fail instead of skipping.
 
-> diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-> index 595bdb9bd04f3..145940d0ce4de 100644
-> --- a/kernel/sched/syscalls.c
-> +++ b/kernel/sched/syscalls.c
-> @@ -568,6 +568,7 @@ int __sched_setscheduler(struct task_struct *p,
->  	if (pi && (dl_policy(policy) || dl_policy(p->policy))) {
->  		cpuset_locked =3D true;
->  		cpuset_lock();
-> +		dl_accounting_lock();
->  	}
+[ ... ]
+
+> +out:
+> +	cpu_up(hp_cpu);
+> +	reap(pid);
+> +	if (write_file("/proc/sys/kernel", "sched_rt_runtime_us", saved)) {
+> +		ksft_print_msg("admission control cannot be turned on again\n");
+> +		return KSFT_FAIL;
+> +	}
+> +	sleep_ns(3 * PERIOD);
+
+[Severity: Medium]
+What happens if restoring sched_rt_runtime_us fails with -EBUSY before
+the killed 50% task reaches its 0-lag time?
+
+When free headroom is under 50% (or cpu_up(hp_cpu) fails),
+sched_dl_global_validate() rejects the write because dl_b->total_bw
+still counts the departing task, and sched_rt_handler() rolls
+sched_rt_runtime_us back to -1.
+
+Because hotplug_no_admission_pinned() returns immediately without
+sleeping 3 * PERIOD or polling with wait_for() as server_restore() does,
+admission control stays permanently at -1 for the rest of hp_cases[] and
+on the host after the test exits.
+
+[ ... ]
+
+> +	bw =3D (ZOMBIE_RUNTIME << 20) / ZOMBIE_PERIOD;	/* as to_ratio() */
 
 [Severity: Low]
-This isn't a bug, but cpuset_locked now tracks dl_accounting_lock() as
-well (and only dl_accounting_mutex without CONFIG_CPUSETS).  Renaming it
-to dl_accounting_locked and updating the cpuset_mutex-only comments in
-__sched_setscheduler() would keep the locking documentation accurate.
+This isn't a bug, but both death_zombie_hotplug() and pi_departed_moved()
+open-code this ratio instead of reusing the existing
+bw_of(ZOMBIE_RUNTIME, ZOMBIE_PERIOD) helper.
+
+[ ... ]
+
+> @@ -4790,6 +5429,7 @@ static const struct p_case {
+>  	{ "death_pi_deadline_owner", death_pi_deadline_owner, MEASURED_IN_P },
+>  	{ "death_group", death_group, MEASURED_IN_P },
+>  	{ "death_zombie_switched", death_zombie_switched, FROM_OUTSIDE },
+> +	{ "death_zombie_hotplug", death_zombie_hotplug, FROM_OUTSIDE },
+>  	{ "yield_switched_out", yield_switched_out, IN_P },
+>  	{ "yield_killed", yield_killed, MEASURED_IN_P },
+>  	{ "overrun_caught", overrun_caught, IN_P },
+> @@ -4808,9 +5448,15 @@ static const struct p_case {
+>  static const struct hp_case {
+>  	const char *name;
+>  	int (*fn)(void);
+> +	int no_hp;		/* takes no CPU offline */
+>  } hp_cases[] =3D {
+> +	{ "hotplug_sleepers", hotplug_sleepers },
+> +	{ "hotplug_sleeper_switched", hotplug_sleeper_switched },
+> +	{ "hotplug_no_admission_pinned", hotplug_no_admission_pinned },
+>  	{ "hotplug_refused", hotplug_refused },
+> +	{ "hotplug_departed", hotplug_departed },
+>  	{ "hotplug_server", hotplug_server },
+> +	{ "affinity_vs_setattr", affinity_vs_setattr, 1 },
+>  };
+
+[Severity: Medium]
+Should death_zombie_hotplug() and the four new hotplug cases in
+hp_cases[] skip when ext_switched_all() is true, as hotplug_server()
+does?
+
+With a full-mode sched_ext scheduler lacking ops.cpu_offline, offlining a
+CPU exits the scheduler in handle_hotplug() and detaches ext_server in
+favor of fair_server.
+
+Because server_init() latches server_dir to ext_server once at startup,
+the later server_* cases in p_cases[] (and hotplug_server(), whose own
+ext_switched_all() guard then returns 0) write to the detached ext_server
+and fail.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796296313.gi=
-t.mathieu.desnoyers@efficios.com?part=3D10
+t.mathieu.desnoyers@efficios.com?part=3D14
