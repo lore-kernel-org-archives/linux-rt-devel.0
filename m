@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309953;
-	b=YeBJWn/3JJwYa+0NZJ7qIbFYwOJOVQxv6hePTbUzWpizK2GaE966XTG0JOO5Syild5tQ
-	 g54IfUgmNWRJuClmJyOZ3o+tIJvpXq8TzlK428BKX6bnmg5uYnZM/Fc2ERncF/rQNOOhd
-	 NTmNTZC65/es04ZNYrfejcDGe8bowASLG+R5Jci08eDkV81YmQnvd/6DwMCDDle+I6obQ
-	 6aaRpX90+Sk5GeKEKQ2S+GUnbwz6f6Lm8xUMbD8MwObzVaQgloYkPACDlqWwnDnat+r3X
-	 SBKxXoCaZHjw42G6mQqtyfunffPQaIX6Vl/qqSMqCWbw2JN0/FQbrrce7fkzotnuzvg==
+	t=1796309954;
+	b=QIh0gCTXQJLnRY7O6r16CyTIXKiYEI3yahLbZacwzE06E+xSk1ruAN0RYAfNzGxRuryx
+	 DxCOmSOak6bK7IAY4/+om21fdjlHMNvkaDN4N6aeMpa/w+KxH2qXq95LDEsRoDd/7eM/l
+	 zZhfKyQhwb4LMZ2Os9KAKga5xoqJE/RrV7ZqSByBiIm0zKJh9q8ekjdZ+mz2iU2wN2X4J
+	 6TpAKMLdN3XgyslsWgQe9YhBiiUXtAW1RuRJMjrjW5DQDSq21HSXL8o4zuJDixgDxzc5I
+	 anK4oaf4hE9y1uD6P+dtUbvFnwzOum+PtjBwbkqlxrs6GBGUrhmhH1XZ/DmmJd5e/jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309954;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=h9nmKUNf26OTsKBhfo2N+k4k44f8u1GdvL/XQO5B1uo=;
-	b=u7mKRnS7VxgsCQiCTdGUkvNjhNqNPfciQM17bCKl9jfXVZGiWvL8yB9ukN7PB8+cCW76
-	 WYwiw8ZFYk0UFOx9iR8dllkM+KgtBfDV5Png3D8/eHlP1FLuRNXqm+WQn/ZBzIVK+tgtM
-	 QsMDjysOwcMfStjVuFa/mlK7zI0XXLcZ5g1mKmmQ1AT+K+npsTrbvDDGeHMGCitE+0jgU
-	 gKvusxhwayOxz1o9IiMbSnoRqWyo1FfDmhbEDRc4tj9E/lRACYCqbZkYrGDipMSloFwnD
-	 u+7TUOEjtTizdgLvFfdS5s2M2G58pP7ooZ95EeMGz0PCalrAywedJkOy4y85uNNF1uQ==
+	bh=OPiyCWID/b2KVQaQFKhqYznUV285f5nsCFpuf6l0Lps=;
+	b=EaqYX63GtXMhTfUdp/zLl+bAVRid9IjmmuwwSpO8KQO0+OaOHwSGU10ky4faRetCkoKa
+	 UH+Y/24CrgVbgKXyNHF7KrxDICxOKpCOhqgpYsG0L6Gy26GwP4WZY7GAmGLERN+VY4iSi
+	 +OU7sqYI/C31pdOXb7dpQxNZirgs/bhqvEnYPkdSNg3CA0eDdGIvL9cLXnN+eREk+XvIq
+	 IRwKSZ6YygKjMwAqTdDtRF9P0M4re7jjhp7apsbq8Ed1XHTj39OrxRyqvu8sRV4B7z5hj
+	 oVsYre3ezim+eUl4CPJXZoXEfsqHgRlpBqdM2rhhZfcY9wvMrlLA8gw9OIm5467CcSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=HapiJgGH;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DDv3UPP8;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A90606A6B9
-	for <linux-rt-devel@lists.linux.dev>; Thu,  3 Dec 2026 14:59:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82A90606A6B9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60250606A336
+	for <linux-rt-devel@lists.linux.dev>; Thu,  3 Dec 2026 14:59:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60250606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=HapiJgGH
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DDv3UPP8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796309951;
-	bh=h9nmKUNf26OTsKBhfo2N+k4k44f8u1GdvL/XQO5B1uo=;
+	s=smtpout1; t=1796309953;
+	bh=OPiyCWID/b2KVQaQFKhqYznUV285f5nsCFpuf6l0Lps=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=HapiJgGHlZtD58R3R259eUFxugValieOmZFy/kx5ghDlSaUmqIqsSOpZc+eVnl665
-	 nKAoxf/EBaLz1tDbqFkYsq139oVdaxmi1gqlD27YaYQuCpyVMtTTShsYFetaoceWzZ
-	 bXfq/N1gqTSzr70RBuk1PB0wvuBm4A6011MChz5+9dgKmUvUvPhsM+z2FeozI8Gr4l
-	 hX9qYwC1bCPa8tMP1a5+SkmqnppfQsE5oi43PFw8da371W8AvSsEp/PHWxoD2VclSO
-	 Dr7teVJApYdQMa4U6JxLb6q4XPlgo1wjSwEmGIkH7bW17qaYMQXx+a5KgINRusUA6V
-	 OYT2A1kCc6Cug==
+	b=DDv3UPP8JHSIT/ZHHSNSsoI82NLr/NMEF6roGUKAszLWbOLWgstKvAWGJdjyWuepg
+	 ZV/SISHrKFgTa8lqqwuWz2fjgOa4YzWCz8d25gFrdtQM/aVYK0FZkmL4iemglTZXag
+	 hAwNZaRgeP6y2rOV29rp29+ASI1gs51/vH7iTIEkixbi5lz/WufPSRmM8LCxIpaANM
+	 28ykThd3Fj/6ltvBpfTyoT3PI81ytU+w0t3qy1OIqFicuxa/YrX1JuSbk/XRfLX8XS
+	 IZPRTEVV89iCMmWiraw7SBLWVTV/+kH8aKTDjYpWr87Z8N2Xh7f194frqD5GbsEmA5
+	 IAiqT+pSMFZQw==
 Received: from thinkos.internal.efficios.com (unknown [IPv6:2605:8d80:7180:6739:ac39:5d4:4093:61c6])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jgHp55mbgzZBQ;
-	Thu, 03 Dec 2026 09:59:09 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jgHp75jdRzZBR;
+	Thu, 03 Dec 2026 09:59:11 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -85,9 +85,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	oleg@redhat.com,
 	brauner@kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v14 06/39] sched/deadline: Admit a returning task without the bandwidth it holds
-Date: Thu,  3 Dec 2026 09:58:20 -0500
-Message-ID: <16136cf033633c7051410b4eb683afe857d32b15.1796296313.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v14 07/39] sched/deadline: Leave an active task alone in the inactive timer
+Date: Thu,  3 Dec 2026 09:58:21 -0500
+Message-ID: <e6990b30f82b49b806e13eb12d3f81dc3a76f50e.1796296313.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
@@ -102,69 +102,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A task that leaves SCHED_DEADLINE keeps its bandwidth in total_bw until
-its 0-lag time. If it comes back before then, sched_dl_overflow()
-removes that old bandwidth and adds the new one. But its admission
-check passes 0 as the old bandwidth:
+inactive_task_timer() runs at the 0-lag time of a deadline task that
+blocked. A wakeup cannot cancel the timer once its handler runs. So
+task_contending() clears dl_non_contending. The comment there says that
+the handler then sees the flag clear, and leaves the active utilization
+alone.
 
-	if (dl_policy(policy) && !task_has_dl_policy(p) &&
-	    !__dl_overflow(dl_b, cap, 0, new_bw)) {
+But the handler first checks whether the task left the class or is
+dying. It checks dl_non_contending after that. For a dying task, this
+first branch releases total_bw and clears the parameters, even if the
+task woke up in between. switched_to_dl() cannot cancel a running
+handler either, so a task that comes back into the class and then dies
+takes the same branch.
 
-So the new bandwidth must fit on top of the old one. The check for a
-task that stays in the class does leave the old bandwidth out. When the
-root domain has no room for both, sched_setattr() returns EBUSY to a
-task that leaves and comes back with the same parameters.
+T is a SCHED_DEADLINE task on CPU 1. It blocked before its 0-lag time,
+so dl_non_contending is set and its inactive timer is armed. The timer
+fires on CPU 0. CPU 0 is then delayed, for example by a preempted vCPU,
+and gets the rq lock of T only after T has exited:
 
-Fix this by passing the old bandwidth to __dl_overflow() when the
-inactive timer is active. This is the same condition as the one for
-removing it.
+  CPU 0                            CPU 1
+  inactive_task_timer() runs
+    task_rq_lock(T) waits
+                                   T wakes up
+                                     task_contending():
+                                       dl_non_contending = 0
+                                       cannot cancel the timer
+                                   T exits
+                                     do_task_dead():
+                                       T->__state = TASK_DEAD
+    gets the lock
+    T is TASK_DEAD:
+      releases total_bw
+      __dl_clear_params()
+                                     __schedule()
+                                       dequeue_task_dl(T)
+                                         task_non_contending():
+                                           dl_runtime == 0, returns
 
-The params_return_full case, which "selftests/sched: Test parameter
-changes in deadline_bw_test" adds later in this series, tests this.
+The last dequeue of T then leaves its bandwidth in running_bw and in
+this_bw of CPU 1. schedutil reads running_bw, so CPU 1 would keep a
+raised minimum frequency. GRUB would also reclaim less runtime there.
 
-Fixes: 387e31300b57 ("sched/deadline: Fix the update of the total -deadline utilization")
-Reported-by: Juri Lelli <juri.lelli@redhat.com>
-Closes: https://lore.kernel.org/all/axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.remote.csb/
+Fix this by leaving the task alone when it is in the class and
+dl_non_contending is clear. Its last dequeue then removes its
+bandwidth, as for any task that dies.
+
+The Sashiko AI review of this series found this case by reading. It was
+not reproduced.
+
+Fixes: 209a0cbda7a0 ("sched/deadline: Improve the tracking of active utilization")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ kernel/sched/deadline.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 0afcb7b53bc4..26b02ae8683a 100644
+index 26b02ae8683a..c88cac6bc5fe 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -3959,6 +3959,7 @@ int sched_dl_overflow(struct task_struct *p, int policy,
- 	u64 period = attr->sched_period ?: attr->sched_deadline;
- 	u64 runtime = attr->sched_runtime;
- 	u64 new_bw = dl_policy(policy) ? to_ratio(period, runtime) : 0;
-+	u64 old_bw;
- 	int cpus, err = -1, cpu = task_cpu(p);
- 	struct dl_bw *dl_b = dl_bw_of(cpu);
- 	unsigned long cap;
-@@ -3979,10 +3980,18 @@ int sched_dl_overflow(struct task_struct *p, int policy,
- 	cpus = dl_bw_cpus(cpu);
- 	cap = dl_bw_capacity(cpu);
+@@ -2321,6 +2321,14 @@ static enum hrtimer_restart inactive_task_timer(struct hrtimer *timer)
+ 	if (dl_server(dl_se))
+ 		goto no_task;
  
 +	/*
-+	 * A task that comes back before its 0-lag time still holds the
-+	 * bandwidth it left with. The new bandwidth replaces it, so leave
-+	 * the old one out of the check, as for a task that stays in the
-+	 * class.
++	 * The task woke up, or came back into the class, while this handler
++	 * waited for the rq lock. Leave it alone, even if it is dying: its
++	 * last dequeue needs its parameters to remove its bandwidth.
 +	 */
-+	old_bw = hrtimer_active(&p->dl.inactive_timer) ? p->dl.dl_bw : 0;
++	if (dl_task(p) && !dl_se->dl_non_contending)
++		goto unlock;
 +
- 	if (dl_policy(policy) && !task_has_dl_policy(p) &&
--	    !__dl_overflow(dl_b, cap, 0, new_bw)) {
--		if (hrtimer_active(&p->dl.inactive_timer))
--			__dl_sub(dl_b, p->dl.dl_bw, cpus);
-+	    !__dl_overflow(dl_b, cap, old_bw, new_bw)) {
-+		if (old_bw)
-+			__dl_sub(dl_b, old_bw, cpus);
- 		__dl_add(dl_b, new_bw, cpus);
- 		err = 0;
- 	} else if (dl_policy(policy) && task_has_dl_policy(p) &&
+ 	if (!dl_task(p) || READ_ONCE(p->__state) == TASK_DEAD) {
+ 		struct dl_bw *dl_b = dl_bw_of(task_cpu(p));
+ 
 -- 
 2.47.3
 
