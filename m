@@ -1,61 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324501;
-	b=VcClmzZilDwQuQRL8l+VfKc/gbkMUweo7y9Ghn2TmCsSuxw/kTYJHddIWqko3NS5NG1M
-	 WfXYmodSdTeWmA+ms5WS0icD+y29g4cY3AqWOBzF1yzg/OMHLH67TSnhulbhcCvRQ4fFC
-	 rOzJ6FvRf2Ank4mN17tsXnIM+iVnT1IncqvkyFqtcvfl5y3Jn5stIhtrjU4t2rJtk84yF
-	 VEnlrt9b6X0eCuD72qrt3v1MUsQvDRsuLJoOa9sjoaOuEkvF27M/dA/vkInqNT8LoJKve
-	 +2frv94YIDldq0dTEvux63VloMThH/dRP83wTtVvwCCgNPbVu5pzvIakPn9GB6sjudg==
+	t=1796338168;
+	b=kxrS2qEngc5NORX6IFn4ec+CLcHyc3NdpOyHknczVvYnOtwsMDOKA4U0IxFLaEK6/7vI
+	 gJK7I7oUwHVoe41Hs+r1IMMzhJfuIxsQgu2PbmOBM/aNNWU8qRFisoQ4JXl+/9Hswzf1U
+	 4z576DFfJC1DgWWlRQ5pzaBz47cFk/MQzxg8286Cb9++t0aRJPylWcNiLr/LctctU4nvu
+	 DuEY0zsYu8/pVqBxMG1asnLEOLL/zHAXbjqt/7lW2LbvB36oJW3WMWE9I3u5GgxqO2QUO
+	 NZqjT6TzEktM3tmjEZYr3gsHfoxdgFjRQtfonKLNk97//bKqEFJuPWpFubRDAjqT3/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324501;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=phIPulS8TFtJsCwtTY4RQVVL9zA9TIR9usrVeVdYQUs=;
-	b=vUUkoMKmT/6fOZs8noUyOmM5+fev/n57M3mu2kiAajLIa2erlfAqnORNsVwnSBih/9S9
-	 aQrFS7VvE14/uYwZt7h1ngtw/PRlaOOQ63W7CPtA5sDum8zW3t7OUuOwTiSI9ZVaGWBsL
-	 5VAEsDh5Acl/QevTHWEh+pX47TqAqe3wBXtsslKzKA70iyFfallLAR+cc5HKxR0j5AxIk
-	 x/NWcpYmf+dQ5S1fuqfOwloznFnyrbHhkmYEkrPlyc0PnaHisG66uQOekQ4ETXD0RzkZF
-	 LPRQzbCyrj04YWHUHvABjOxhnFTAqAhitfn/eBs7HWSSFz1g2P5D3Ziloa0ok7A2abA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338168;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=39O0low0fS1+i4+aE/HGUx5t/29enWpPp2bdpyWEbEo=;
+	b=pojuR1sCkDD6tqJW4F59lbeMGhw5LvZA6c3So+V9Z7WStNFBuaV2zKEDE1RzLeT+3xrb
+	 hoIbFvdMR5P3vgC80q/3LsGgvftojetWJDgqFiSrciJwZXmmyUdexrekd7FN44/Cth3Ai
+	 bUYov6//VMp6undyn0xxcwhEN6GIlKV+vsAVqkF/Bo21VJEi2YCbjcGcaqodDhRBjZUmk
+	 vHKnYuhRFlGtUWmtqu638RqUv0BK4g6K1iDke/FN06aFSFADu3BO4mC2oCWAa8MnfAN7B
+	 +dDDJm/gscvfdNNOPgkjipeCpXYuS7SKsEQEd8b2647ffmRIavpw/nb5GtfAxzMKCKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoL9W28F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1eGCt+d1;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sCBkxRGt;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A32606A32C;
-	Thu,  3 Dec 2026 19:01:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FDC606A322
+	for <linux-rt-devel@lists.linux.dev>; Thu,  3 Dec 2026 22:49:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32FDC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoL9W28F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7CC1F00937;
-	Thu,  3 Dec 2026 19:01:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796324500;
-	bh=phIPulS8TFtJsCwtTY4RQVVL9zA9TIR9usrVeVdYQUs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NoL9W28FlQtL62X1/GhDnR+0BLRGrpjDNelCt2ymjGHbnorm+YWHnMOB+sMuL6qk+
-	 LLCUOlxQz3bfscs2GH92qRWT0eY88JXEO3G7TOCDVuMG5bXXJdVtae1nuQJdxP8WoW
-	 HkgGOMun+n5wxwfBzSMgGDvxIBIpiaYAA6s8/LzXwgih5dgvwePXGwuhskkgVfe647
-	 V4d9kBApQ8aO/tcuZKtha+pMr5JOJKJUCXxkeeRtnOTmqjy+XM7TP/GOqBtDAfoDeJ
-	 sg0k3QhUouhp5Qtrz5o1Fd51okzktw5kEwsdJYTL6V2v+mGNJwo+U++hdFYYUHH0Uk
-	 Rxc+K/ujVFXGQ==
-Date: Thu, 3 Dec 2026 19:01:31 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Rik van Riel <riel@surriel.com>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Ying Huang <huang.ying.caritas@gmail.com>, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	linux-riscv@lists.infradead.org, stable@vger.kernel.org, Kirk Swidowski <swidowski@google.com>, 
-	Huang Ying <ying.huang@linux.alibaba.com>
-Subject: Re: [PATCH v2] mm/rmap: avoid reusing batched TLB flush generations
-Message-ID: <axG4WPrPkjfIl8-7@pazuzu>
-References: <20261125-rmap-v2-1-0ba817662eac@kernel.org>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1eGCt+d1;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sCBkxRGt
+From: "Ahmed S. Darwish" <darwi@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796338165;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=39O0low0fS1+i4+aE/HGUx5t/29enWpPp2bdpyWEbEo=;
+	b=1eGCt+d1Sbv1BOts/bPEtbgeOSOVIN1rY3qbf//qKSBNU4Hi0FHB6RJmlWjb4bMk1W3YZX
+	O+MJzFhDAktfdoibhP9xAZcEknpVN6bbAMQLlrv1BalR8L2nxYcaCeha4wWG78E67+F1aC
+	lgLH7ChY5O/UmjA1frHD6dtR27hpkRTAUqpHTt0KTxJ+rT0O+7MfpeNRTmkNgJdUe71Xvf
+	xuiLzhLImGRq4sDKNj61Rn14Y575RJfPRtDc0aKYZgyKSLR+PZ/5vYS+4baxxmhVYiCfvB
+	DDTfw6G2h5z+32VXuerUHWbnSzstYHXrOCrHOO5Xu5K/NzOcD9l+YzMidFgrFg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796338165;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=39O0low0fS1+i4+aE/HGUx5t/29enWpPp2bdpyWEbEo=;
+	b=sCBkxRGt+vNHFEd6SJRGcQK0X06+wfm23vN2QKz3eb/7AnLqvH07X0jGKrUMKM8eYeAntB
+	kIsm1mGmfMdBahAw==
+To: Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
+	Emanuele Rocca <ema@debian.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ingo Molnar <mingo@redhat.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Derek Barbosa <debarbos@redhat.com>,
+	=?UTF-8?q?Zbigniew=20J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
+	Daan De Meyer <daan.j.demeyer@gmail.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	linux-rt-devel@lists.linux.dev,
+	debian-kernel@lists.debian.org,
+	linux-kbuild@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"Ahmed S. Darwish" <darwi@linutronix.de>
+Subject: [PATCH v2 00/11] tools: Introduce a kernel configuration checker
+Date: Thu,  3 Dec 2026 23:49:01 +0100
+Message-ID: <20261203224916.118064-1-darwi@linutronix.de>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -65,256 +86,248 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-rmap-v2-1-0ba817662eac@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 25, 2026 at 10:34:46AM +0100, David Hildenbrand (Arm) wrote:
-> mm->tlb_flush_batched packs a 15-bit pending and a 15-bit flushed
-> counter into one atomic_t, and resets both once pending gets large.
-> flush_tlb_batched_pending() updates flushed with a cmpxchg() against the
-> value it read before flushing.
->
-> If the counters get reset and reach that same value again while
-> flush_tlb_mm() is running, the cmpxchg() succeeds and unmaps that
-> happened in the meantime are considered flushed. A later zap can then
-> skip the flush and leave stale writable TLB entries behind.
->
-> Use two separate counters, never reset pending, and let the flusher
-> simply store the pending value it read before flushing. To keep pending
-> from wrapping around to flushed, pull flushed to pending - 1 once
-> pending is more than INT_MAX ahead.
->
-> Preventing the wrapping is primarily required because
-> try_to_unmap_flush() as called from migration and reclaim code does
-> *not* go through flush_tlb_batched_pending(), as it does not iterate
-> MMs. So if nothing in the MM triggers flush_tlb_batched_pending(), there
-> would be a problem.
->
-> As the separate counters are no longer read atomically together, we must
-> read "flushed" before "pending" (acquire/release), so a reader can never
-> pair a just moved-forward "flushed" value with an older "pending" value.
->
-> We'll leave the barrier() between clearing the PTE and incrementing
-> "pending" alone for now: it should be a smp_mb__before_atomic(), but
-> existing arch code (x86: inc_mm_tlb_gen(), arm64: dsb(ishst) before the
-> TLBI, riscv: fully-ordered xchg() in ptep_get_and_clear()) implies a
-> barrier. This should be cleaned up or documented separately.
->
-> As dup_mm() copies the counters using memcpy() while they can get
-> updated concurrently, a newly forked child could end up with "flushed"
-> being "pending + 1" and we could skip a later flush in the child. In
-> theory, this might have been possible before (load tearing), but two
-> separate counters make that easier to trigger. So let's just reset them to
-> 0 during fork(). Put it into the existing init_tlb_flush_pending() and
-> rename the function to make the name better match the wider scope.
->
-> Note: if a flusher stalls between reading "pending" and storing it,
-> while "pending" advances by an exact multiple of 2^32, the counters
-> could compare equal and we could miss a flush. The same applies to a
-> writer that stalls while moving "flushed" forward.
->
-> That is irrelevant in practice: both hold the PTL, so without PREEMPT_RT
-> they cannot get preempted, and wrapping within the ~20s soft lockup and
-> RCU stall timeouts would require more than 200 million batched unmaps
-> per second on a single mm, which is impossible in practice. Even with
-> PREEMPT_RT or long vCPU preemption, we would need minutes of unmap and
-> refault churn while the stalled task stays off the CPU, which is highly
-> unlikely and not a realistic attack vector.
->
-> This effectively adds 4 bytes to mm_struct. However, on common 64-bit
-> configs it fits into the existing padding, leaving the size unchanged.
->
-> [ david: use atomic_t instead of atomic64_t, reset counters during fork(),
->          adjust description ]
->
-> Fixes: 5ee2fa2f0636 ("mm/rmap: fix potential batched TLB flush race")
-> Cc: stable@vger.kernel.org
-> Reported-by: Kirk Swidowski <swidowski@google.com>
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Reviewed-by: Huang Ying <ying.huang@linux.alibaba.com>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Hi,
 
-Looks sensible so:
+Last September in Prague I proposed a kernel configuration checker:
 
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+    https://youtu.be/hqnOmdpGBdQ
 
-> ---
-> Changes in v2:
-> - Reset counters during fork()
-> - Adjust description
-> - Pick up tags (thanks!)
-> - Link to v1: https://patch.msgid.link/20261124-rmap-v1-1-e3dc48a4b527@kernel.org
-> ---
->  include/linux/mm_inline.h |  6 +++-
->  include/linux/mm_types.h  |  3 +-
->  kernel/fork.c             |  2 +-
->  mm/rmap.c                 | 70 +++++++++++++++++++++--------------------------
->  4 files changed, 39 insertions(+), 42 deletions(-)
->
-> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> index ab69b9930893f..71fa0596ff6f7 100644
-> --- a/include/linux/mm_inline.h
-> +++ b/include/linux/mm_inline.h
-> @@ -551,9 +551,13 @@ static inline bool anon_vma_name_eq(struct anon_vma_name *anon_name1,
->
->  void pfnmap_track_ctx_release(struct kref *ref);
->
-> -static inline void init_tlb_flush_pending(struct mm_struct *mm)
-> +static inline void mm_init_tlb_flush(struct mm_struct *mm)
->  {
->  	atomic_set(&mm->tlb_flush_pending, 0);
-> +#ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
-> +	atomic_set(&mm->tlb_flush_batch_pending, 0);
-> +	atomic_set(&mm->tlb_flush_batch_flushed, 0);
-> +#endif
->  }
->
->  static inline void inc_tlb_flush_pending(struct mm_struct *mm)
-> diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-> index 1ed35d258d2e3..9f51a0ec67451 100644
-> --- a/include/linux/mm_types.h
-> +++ b/include/linux/mm_types.h
-> @@ -1407,7 +1407,8 @@ struct mm_struct {
->  		atomic_t tlb_flush_pending;
->  #ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
->  		/* See flush_tlb_batched_pending() */
-> -		atomic_t tlb_flush_batched;
-> +		atomic_t tlb_flush_batch_pending;
-> +		atomic_t tlb_flush_batch_flushed;
->  #endif
->  		struct uprobes_state uprobes_state;
->  #ifdef CONFIG_PREEMPT_RT
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> index 77d6c8fc38c66..63014f5fef42f 100644
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
-> @@ -1109,7 +1109,7 @@ static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p)
->  	mm_pasid_init(mm);
->  	RCU_INIT_POINTER(mm->exe_file, NULL);
->  	mmu_notifier_subscriptions_init(mm);
-> -	init_tlb_flush_pending(mm);
-> +	mm_init_tlb_flush(mm);
->  #if defined(CONFIG_TRANSPARENT_HUGEPAGE) && !defined(CONFIG_SPLIT_PMD_PTLOCKS)
->  	mm->pmd_huge_pte = NULL;
->  #endif
-> diff --git a/mm/rmap.c b/mm/rmap.c
-> index 65646ed6fc453..038435994b99a 100644
-> --- a/mm/rmap.c
-> +++ b/mm/rmap.c
-> @@ -731,22 +731,12 @@ void try_to_unmap_flush_dirty(void)
->  		try_to_unmap_flush();
->  }
->
-> -/*
-> - * Bits 0-14 of mm->tlb_flush_batched record pending generations.
-> - * Bits 16-30 of mm->tlb_flush_batched bit record flushed generations.
-> - */
-> -#define TLB_FLUSH_BATCH_FLUSHED_SHIFT	16
-> -#define TLB_FLUSH_BATCH_PENDING_MASK			\
-> -	((1 << (TLB_FLUSH_BATCH_FLUSHED_SHIFT - 1)) - 1)
-> -#define TLB_FLUSH_BATCH_PENDING_LARGE			\
-> -	(TLB_FLUSH_BATCH_PENDING_MASK / 2)
-> -
->  static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
->  		unsigned long start, unsigned long end)
->  {
->  	struct tlbflush_unmap_batch *tlb_ubc = &current->tlb_ubc;
-> -	int batch;
->  	bool writable = pte_dirty(pteval);
-> +	unsigned int pending, flushed;
->
->  	if (!pte_accessible(mm, pteval))
->  		return;
-> @@ -755,23 +745,21 @@ static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
->  	tlb_ubc->flush_required = true;
->
->  	/*
-> -	 * Ensure compiler does not re-order the setting of tlb_flush_batched
-> +	 * Ensure compiler does not re-order the pending count update
->  	 * before the PTE is cleared.
->  	 */
->  	barrier();
-> -	batch = atomic_read(&mm->tlb_flush_batched);
-> -retry:
-> -	if ((batch & TLB_FLUSH_BATCH_PENDING_MASK) > TLB_FLUSH_BATCH_PENDING_LARGE) {
-> -		/*
-> -		 * Prevent `pending' from catching up with `flushed' because of
-> -		 * overflow.  Reset `pending' and `flushed' to be 1 and 0 if
-> -		 * `pending' becomes large.
-> -		 */
-> -		if (!atomic_try_cmpxchg(&mm->tlb_flush_batched, &batch, 1))
-> -			goto retry;
-> -	} else {
-> -		atomic_inc(&mm->tlb_flush_batched);
-> -	}
-> +	atomic_inc(&mm->tlb_flush_batch_pending);
-> +
-> +	/*
-> +	 * If no flusher ran for a long time, "pending" could wrap around and
-> +	 * catch up with "flushed". Move "flushed" forward to prevent that.
-> +	 */
-> +	pending = atomic_read(&mm->tlb_flush_batch_pending);
-> +	flushed = atomic_read(&mm->tlb_flush_batch_flushed);
-> +	if (unlikely(pending - flushed > INT_MAX))
-> +		/* Pairs with atomic_read_acquire() in flush_tlb_batched_pending() */
-> +		atomic_set_release(&mm->tlb_flush_batch_flushed, pending - 1);
->
->  	/*
->  	 * If the PTE was dirty then it's best to assume it's writable. The
-> @@ -805,25 +793,29 @@ static bool should_defer_flush(struct mm_struct *mm, enum ttu_flags flags)
->   * if required. This will cost one additional flush per reclaim cycle paid
->   * by the first operation at risk such as mprotect and mumap.
->   *
-> - * This must be called under the PTL so that an access to tlb_flush_batched
-> - * that is potentially a "reclaim vs mprotect/munmap/etc" race will synchronise
-> + * This must be called under the PTL so that an access to the batch counters
-> + * that is potentially a "reclaim vs mprotect/munmap/etc" race will synchronize
->   * via the PTL.
->   */
->  void flush_tlb_batched_pending(struct mm_struct *mm)
->  {
-> -	int batch = atomic_read(&mm->tlb_flush_batched);
-> -	int pending = batch & TLB_FLUSH_BATCH_PENDING_MASK;
-> -	int flushed = batch >> TLB_FLUSH_BATCH_FLUSHED_SHIFT;
-> +	/*
-> +	 * Read flushed before pending. Pairs with atomic_set_release() in
-> +	 * set_tlb_ubc_flush_pending(), which updates flushed without a flush.
-> +	 */
-> +	const int flushed = atomic_read_acquire(&mm->tlb_flush_batch_flushed);
-> +	const int pending = atomic_read(&mm->tlb_flush_batch_pending);
->
-> -	if (pending != flushed) {
-> -		flush_tlb_mm(mm);
-> -		/*
-> -		 * If the new TLB flushing is pending during flushing, leave
-> -		 * mm->tlb_flush_batched as is, to avoid losing flushing.
-> -		 */
-> -		atomic_cmpxchg(&mm->tlb_flush_batched, batch,
-> -			       pending | (pending << TLB_FLUSH_BATCH_FLUSHED_SHIFT));
-> -	}
-> +	if (pending == flushed)
-> +		return;
-> +
-> +	flush_tlb_mm(mm);
-> +	/*
-> +	 * Only set "flushed" equal to "pending" after flushing the TLB.
-> +	 * Racing flushers that store an older value can only cause an extra
-> +	 * flush.
-> +	 */
-> +	atomic_set(&mm->tlb_flush_batch_flushed, pending);
->  }
->  #else
->  static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
->
-> ---
-> base-commit: 1c1815d259fc11f14cfd80f8cc37fc067bf6c69e
-> change-id: 20261123-rmap-9b4b4cd2f886
->
-> Best regards,
-> --
-> David Hildenbrand (Arm) <david@kernel.org>
->
+This series adds kconfig-audit, a Python tool that checks a kernel .config
+against a YAML configuration policy and reports found issues by severity.
 
---
-Cheers, Lorenzo
+It also adds a PREEMPT_RT configuration policy, support for policy
+overlays, documentation, and a make auditconfig target.
+
+Beside mainline policies, the tool is designed to let downstream projects,
+such as Debian and systemd, check their kernel configuration requirements.
+
+Special thanks to Julian Braha, Nathan Chancellor, Nicolas Schier, and
+Emanuele Rocca for all the v1 reviews.
+
+v1: https://msgid.link/20261106091922.7560-1-darwi@linutronix.de
+
+Changelog v2
+============
+
+(I) Standardize terminology
+---------------------------
+
+Rename the tool to 'kconfig-audit'.
+Use 'policy' for kernel configuration policies, instead of 'rules'.
+Use 'enabled', 'disabled', and 'neutral' for rule expectations.
+
+Adapt all code and documentation accordingly.
+
+(II) Introduce strict schema versioning
+---------------------------------------
+
+This allows repositories outside of the kernel tree (e.g. systemd) to
+include their own kernel configuration policies while being sure that such
+policies will continue to work for future kconfig-audit releases.
+
+Implement a light schema versioning scheme that is similar in spirit to
+Kubernetes object specs; i.e., with an `api_version` and `kind` fields.
+
+Policy files are now required to have on top:
+
+    api_version: kconfig-audit.kernel.org/v1
+    kind: Policy
+
+Overlay files are now required to have:
+
+    api_version: kconfig-audit.kernel.org/v1
+    kind: PolicyOverlay
+
+And the tool's schemas are now structured as:
+
+    $ tree ~/linux/tools/kconfig-audit/schema/
+
+      tools/kconfig-audit/schema/
+      ├── policy-overlay-v1.yml
+      ├── policy-v1.yml
+      └── rule.yml
+
+The Python code loads the appropriate schema according to `api_version`.
+
+After merge, forward compatibility is intended to be strictly enforced.
+
+Also introduce a new sub-command for listing supported APIs:
+
+    $ ./tools/kconfig-audit/audit.py list-api-versions
+
+      kconfig-audit.kernel.org/v1
+
+(III) Introduce a pattern priority mechanism
+--------------------------------------------
+
+Introduce pattern rules priorities, so that a .config symbol matching more
+than one pattern rule can be gracefully handled.
+
+For example, for the policy file below:
+
+    rules:
+      - name_pattern: CONFIG_DEBUG
+        expected: disabled
+        severity: medium
+
+      - name_pattern: CONFIG_DEBUG_INFO
+        pattern_prio: 1
+        expected: enabled
+        severity: low
+
+If the checked .config has CONFIG_DEBUG_INFO_DWARF4, then that symbol is
+expected to be enabled.  That's the case because the CONFIG_DEBUG_INFO
+pattern has a higher priority of 1, while the broader CONFIG_DEBUG pattern
+has a (lower) default priority of zero.
+
+Priorities are enforced by the schema from 1 to 100.
+
+(IV) Handle all kconfig symbol types
+------------------------------------
+
+Model kconfig symbols in a proper python objects data model.  For below
+policy:
+
+    rules:
+      - name: CONFIG_PREEMPT_RT
+        expected: enabled
+        severity: fatal
+
+      - name: CONFIG_CPU_FREQ
+        expected: enabled
+        severity: high
+
+      - name: CONFIG_DRM
+        expected: disabled
+        severity: info
+
+The checked .config:
+
+    CONFIG_PREEMPT_RT=1
+    CONFIG_CPU_FREQ="string"
+    CONFIG_DRM=0x1234
+
+will trigger error reports of a type mismatch for each symbol, since a
+kconfig tristate was expected instead.
+
+Due to the better kconfig symbols modelling, the tool also now complains
+about any invalid syntax in config files.
+
+(V) Add a configuration policies guide
+--------------------------------------
+
+Transform v1 documentation into a full configuration policies guide.
+
+Document kconfig-audit report format, exit codes, policy file format,
+overlay files format, rule matching semantics, rule precedence semantics,
+and a reference for the policy files grammar.
+
+(VI) Maintain stricter separation between YAML parsing and data model
+---------------------------------------------------------------------
+
+Remove all YAML dictionary access from the data model init code.
+
+The tool was already very careful about separating the data model from the
+parsed YAML dictionaries, but some minimal YAML parsing leaked into objects
+initialization logic. This is now fully removed.
+
+The tool's python code has below design:
+
+    KernelConfig      # internal model, typed .config symbols repository
+    KernelConfigFile  # parser
+
+    Policy            # internal model, typed policy rules repository
+    PolicyFile        # parser
+
+    PolicyOverlay     # internal model, typed overrides repository
+    PolicyOverlayFile # parser
+
+    Schema            # internal model, dictionary-like
+    SchemaFile        # parser
+
+(VII) Tighten policy checking
+-----------------------------
+
+Allow pattern rules with `expected: enabled`.
+
+Make explicit rules poke a hole in name_pattern rules, or modify it.  For
+example, below policy:
+
+    rules:
+      - name_pattern: CONFIG_CC_HAS_COUNTED_BY
+        expected: enabled
+        severity: fatal
+
+      - name: CONFIG_CC_HAS_COUNTED_BY_PTR
+        expected: enabled
+        severity: low
+
+If the .config has CONFIG_CC_HAS_COUNTED_BY_PTR disabled, then the conflict
+will be reported with a low (instead of fatal) severity.
+
+Moreover:
+
+* Report conflicting expectations when a symbol matches multiple pattern
+  rules.
+
+* Report an issue if an `expected: enabled` pattern matches no .config
+  enabled symbols.
+
+* Reject invalid .config syntax, repeated CONFIG_* definitions, and policy
+  overlays containing duplicate rules.
+
+* Let pattern rules matching non-tristate symbols report type mismatches.
+
+* Update the PREEMPT_RT policy for CONFIG_DEBUG_FS_ALLOW_{ALL,NONE} and
+  CONFIG_DEBUG_INFO.  Correct the CONFIG_DEBUG_KERNEL rationale.  Add entry
+  for CONFIG_RCU_NOCB_CPU.  Incorporate further review feedback.
+
+(VIII) Move the auditconfig Makefile target to PQ end
+-----------------------------------------------------
+
+Place the `auditconfig` Makefile target after the Python tool and its
+documentation, so it does not block review and merging of the tool itself.
+
+Thanks!
+
+8<-----
+
+Ahmed S. Darwish (11):
+  kconfig-audit: Add schema for policy files
+  kconfig-audit: Introduce a PREEMPT_RT configuration policy
+  kconfig-audit: Add the configuration checker code
+  Documentation: Describe kconfig-audit usage and design
+  kconfig-audit: Split policy schema for component reuse
+  kconfig-audit: Introduce policy overlays schema
+  kconfig-audit: Add support for policy overlays
+  Documentation: kconfig-audit: Describe policy overlays
+  MAINTAINERS: Add entry for kernel configuration audit
+  kconfig: Introduce auditconfig target
+  Documentation: Describe auditconfig build target
+
+ Documentation/admin-guide/README.rst          |   29 +
+ .../real-time/kernel-configuration.rst        |    3 +
+ Documentation/tools/index.rst                 |    1 +
+ Documentation/tools/kconfig-audit.rst         |  628 +++++++++
+ MAINTAINERS                                   |   10 +
+ scripts/kconfig/Makefile                      |   25 +
+ tools/kconfig-audit/audit.py                  | 1151 +++++++++++++++++
+ tools/kconfig-audit/policy/preempt_rt.yml     |  179 +++
+ .../schema/policy-overlay-v1.yml              |   49 +
+ tools/kconfig-audit/schema/policy-v1.yml      |   40 +
+ tools/kconfig-audit/schema/rule.yml           |  117 ++
+ 11 files changed, 2232 insertions(+)
+ create mode 100644 Documentation/tools/kconfig-audit.rst
+ create mode 100755 tools/kconfig-audit/audit.py
+ create mode 100644 tools/kconfig-audit/policy/preempt_rt.yml
+ create mode 100644 tools/kconfig-audit/schema/policy-overlay-v1.yml
+ create mode 100644 tools/kconfig-audit/schema/policy-v1.yml
+ create mode 100644 tools/kconfig-audit/schema/rule.yml
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.0
+
