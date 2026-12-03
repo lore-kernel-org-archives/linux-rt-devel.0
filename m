@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306172;
-	b=5UU/dX14lJyE02n0gmd4KjOGLzm0jfK8YbmLmCBQEWNletmV5zzW//Ab9q4x/dYcELeh
-	 lTzCgHce+d+rUX52HPGwPd601b9XnbuKG1rFNzvCsCPYjnp4eJ7S5Z8K1zvJwP0Dp4Gqi
-	 +cXoGXXl6HpmJGNQMASh1bq8y26Lx9A3wWhk1piNBTJkmH+bn01Z2vvERfQLlRzUdw0ra
-	 3DjQCJufSWqfLl/wnWcsuhnzZvwzhCqldVx4KJbaCy9RTj3ZUy0vtzhw8d//9Lb4dD84f
-	 t5hPAuoYZQdgY38dPH1eeQZ/oV//PcmIGct/8iPHYMQg7DnI2b3uhwNSTGqXFOD2rcQ==
+	t=1796307971;
+	b=3CAOgv3iJPS1yEkqUUqhl/juHMZxuAqfDaG66Cih6NxlnCtapH1frqf984hu7B4wlTkG
+	 F2N/lI/OdbfcAvLMfHhy1yLKm6sqx5uEmcBofC76qJUydDEbiZCR5Gas3ayR2huJeR4oV
+	 Rgbi8IQMYafzxPmvOWxXe2uCK/Kt32+E9Re1j4Qczp0UFnCz6Dnf1RpTyXuvUATNPv5pZ
+	 Fx0wLfkWCLTjp81uKvtgSas4XTzWjF8bB5TE8qin0JLoHjc8XQpJzzxWNN/UPBgpriPgz
+	 XsznVWEEg3WvUz6hWBd7HFaywd5nImCDK+TeKRzDaukRTC1Mn/xJT0XHF4RR6a9I1sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306172;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Ch9btgGR+zqxLCbMl5L4LoVgSWxBmuAnLEaxG1JCgbQ=;
-	b=Vi8HaTVeg4lVN8SQcnMRiIGt/g2RoUJv0Ew6bFZ2pc2cb5RpvaJ3MZAi61pu6jS3j3Ca
-	 WROMUN3+gEzFXvi+/Plx/AeKCoNt6NE/QRNIKS074M6znaEypk3b2YUJXY95TudKL6ura
-	 UPp4PWxvXIwHm00EKT/A4TR8en4r2cn8tcDknC6kWEqDBXMFfpw+T3ynVE/tNPSnoZA2E
-	 C1UVgQMJgd1d7lsdJcInVHOwy/6rQqxExn4fZhETIivgCMjSAxGezBuVWbPqZk8JShSPX
-	 qAjEHvnEhweHvlF9H/H0D8XyTGNANPed5kyZdk1Lp6e/3HA+y/yuln2VABwgeWxDJ3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307971;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=PunW3UPFA76DszS2UdQxqdA+Phm6lMJqECqkJmxfYfU=;
+	b=vj1WuPuVE1VGkEgbBtDdtzoryc79vkSRLZHgoaYIexIwsZUIB6T5fKS84udJ1ZN5F1Ky
+	 P3Uk2oviLB/sTVMJAg93XhlvfsERaD+CW+b9nNYCdgqvijKE6C6II5mWhkspxmqaQYw8p
+	 sDnMujc89c5EzQVXSgkQm8zFaCIQxDvvxc4nJw4Lp3Lip7R/FjqsHA4umoBv2+uHingFI
+	 nydZUthx6anGnxMiw7Fbwt/qwmPpFNAti4Q4SaB5nUHI4wM8z1JwjZhjavkrgC2PcrkU7
+	 RVs8PGN6dIuU619mYq+iklQBxbkehGyVDp50mYWKn0bBK4YdT1jDkdixP9doyx797NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uDfjz5+O;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B336A606A33C
-	for <linux-rt-devel@lists.linux.dev>; Thu,  3 Dec 2026 13:56:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B336A606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7XL6msb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1066D606A322;
+	Thu,  3 Dec 2026 14:26:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uDfjz5+O
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A70D41477;
-	Thu,  3 Dec 2026 05:56:07 -0800 (PST)
-Received: from [10.164.19.62] (unknown [10.164.19.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8086A3F7D8;
-	Thu,  3 Dec 2026 05:55:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796306170; bh=ZR1u/Hwqo13TRHCguYl7U0WO7eWBgUEKIc8+lTsfyl4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=uDfjz5+ODkO5acKnpXujwQlizR2EBDz0qdND36w3PXIf7vpbhlJ+kWZS9MJ6mSWMr
-	 RLjR8U1hnHHJmHwFJMnKlg7EpGENifVcn9ppiijm9HUIPbnEe+3/tqxP1RefwzYCad
-	 3MPNhG4RqBai3GFK0/9u6mon5ABNmV7WrY1pqia0=
-Message-ID: <cf57ebc4-25f8-4532-9b2b-853630c289e6@arm.com>
-Date: Thu, 3 Dec 2026 19:25:47 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7XL6msb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F36A1F00898;
+	Thu,  3 Dec 2026 14:26:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796307970;
+	bh=PunW3UPFA76DszS2UdQxqdA+Phm6lMJqECqkJmxfYfU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E7XL6msbSBZxgtTCAXHTpSYgN/y56n/2nv4QkWFdL22VO4hY93HL3QSpqZVOvMnIU
+	 L+Q1eN3AQTUcokiYQfEt32VJz/zvy9/5YkbmrgyjLAGwYsz5un43xkGlBoArAbKZAI
+	 iFdoLwcIiPC5mEsUpzqDgRWQjRsMDUWhy8zwKc8VDjIIdqYictVbvsAynPVBE02Zlr
+	 6VjUtQGDVhgGkjuf4y7j2Q++6Xn43y97geY5ho63nAnJKRUp99ba2Rc0Y0dXWsm6th
+	 c5hAwoh3+6RusxSNJOF8o1DQerFKzS/uNfxcQoIDZSiGBZm/4Nu4dzS+WDueRlhPXW
+	 wQaXDvs1OPKVA==
+Message-ID: <sashiko-outbox-247961@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/4] mm/filemap: clear PG_dropbehind on lookup under the
+ folio lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Usama Arif" <usama.arif@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, willy@infradead.org, jack@suse.cz, david@kernel.org, axboe@kernel.dk, "Christoph
+ Hellwig" <hch@lst.de>, hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org, tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com, ziy@nvidia.com, bigeasy@linutronix.de, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, apopple@nvidia.com, byungchul@sk.com, gourry@gourry.net, joshua.hahnjy@gmail.com, matthew.brost@intel.com, ying.huang@linux.alibaba.com, clrkwllms@kernel.org, rostedt@goodmis.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com
+Cc: linux-kernel@vger.kernel.org
+In-Reply-To: <20261202142513.2951661-3-usama.arif@linux.dev>
+References: <20261202142513.2951661-1-usama.arif@linux.dev>
+ <20261202142513.2951661-3-usama.arif@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 14:26:08 +0000
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -52,109 +61,68 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 13/32] mm/khugepaged: stop MADV_COLLAPSE on a fatal signal
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
- Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
- Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
-Content-Language: en-US
-From: Dev Jain <dev.jain@arm.com>
-In-Reply-To: <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm/filemap: 32-bit unsigned negation in
+  __filemap_get_folio_mpol()
+--
 
+commit 692fa43d891b2d863f2536d0298d2c5c841d89bb
+Author: Usama Arif <usama.arif@linux.dev>
 
-On 29/11/26 3:36 pm, David Hildenbrand (Arm) wrote:
-> A task that gets a fatal signal during MADV_COLLAPSE keeps collapsing
-> the rest of the range. Consequently, the exit of the task can be delayed
-> for a while for a large range.
-> 
-> Let's fix it by checking for a fatal signal before each PMD, simply
-> breaking out of the loop. User space will never see the return value,
-> so no need to return -EINTR.
-> 
-> This has low urgency, as it only delays the exit of the task. No need to
-> CC stable.
-> 
-> Fixes: 7d8faaf15545 ("mm/madvise: introduce MADV_COLLAPSE sync hugepage collapse")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
+mm/filemap: clear PG_dropbehind on lookup under the folio lock
 
-Reviewed-by: Dev Jain <dev.jain@arm.com>
+This commit clears PG_dropbehind and updates WB_DONTCACHE_DIRTY under the
+folio lock and within the wb transaction during cached folio lookups.
 
-
->  mm/khugepaged.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-> index 091e4136ba037..0495fb1a9e31c 100644
-> --- a/mm/khugepaged.c
-> +++ b/mm/khugepaged.c
-> @@ -4,6 +4,7 @@
->  #include <linux/mm.h>
->  #include <linux/sched.h>
->  #include <linux/sched/mm.h>
-> +#include <linux/sched/signal.h>
->  #include <linux/mmu_notifier.h>
->  #include <linux/rmap.h>
->  #include <linux/swap.h>
-> @@ -3372,6 +3373,9 @@ int madvise_collapse(struct vm_area_struct *vma, unsigned long start,
->  	for (addr = hstart; addr < hend; addr += HPAGE_PMD_SIZE) {
->  		enum scan_result result = SCAN_FAIL;
->  
-> +		if (fatal_signal_pending(current))
-> +			break;
+> diff --git a/mm/filemap.c b/mm/filemap.c
+> index 64eefcdb24b39..a49cca600f8c3 100644
+> --- a/mm/filemap.c
+> +++ b/mm/filemap.c
+> @@ -2104,19 +2104,32 @@ struct folio *__filemap_get_folio_mpol(struct add=
+ress_space *mapping,
+> =20
+>  	if (!folio)
+>  		return ERR_PTR(-ENOENT);
+> -	/* not an uncached lookup, clear uncached if set */
+> -	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_clear_dropbehind(folio))=
+ {
+> -		if (folio_test_dirty(folio) &&
+> -		    mapping_can_writeback(mapping)) {
+> +	/*
+> +	 * Not an uncached lookup, clear uncached if set. Dirtying and cleaning
+> +	 * normally hold the folio lock; take it to keep WB_DONTCACHE_DIRTY in
+> +	 * sync.
+> +	 */
+> +	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_dropbehind(folio)) {
+> +		bool locked =3D fgp_flags & FGP_LOCK;
 > +
->  		if (mmap_unlocked) {
->  			cond_resched();
->  			mmap_read_lock(mm);
-> 
+> +		if (!locked && !folio_trylock(folio))
+> +			return folio;
+> +		if (mapping_can_writeback(mapping)) {
+>  			struct inode *inode =3D mapping->host;
+>  			struct bdi_writeback *wb;
+>  			struct wb_lock_cookie cookie =3D {};
+> -			long nr =3D folio_nr_pages(folio);
+> =20
+>  			wb =3D unlocked_inode_to_wb_begin(inode, &cookie);
+> -			wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
+> +			if (folio_test_clear_dropbehind(folio) &&
+> +			    folio_test_dirty(folio))
+> +				wb_stat_mod(wb, WB_DONTCACHE_DIRTY,
+> +					    -folio_nr_pages(folio));
 
+[Severity: Medium]
+On 32-bit architectures, does passing -folio_nr_pages(folio) to
+wb_stat_mod() corrupt WB_DONTCACHE_DIRTY?
+
+folio_nr_pages() returns unsigned long, so negating it directly produces
+an unsigned 32-bit value that zero-extends to a large positive s64 amount
+in wb_stat_mod() instead of subtracting the page count.  Keeping the
+signed long nr variable or casting folio_nr_pages(folio) to long before
+negating would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202142513.2951=
+661-1-usama.arif@linux.dev?part=3D2
