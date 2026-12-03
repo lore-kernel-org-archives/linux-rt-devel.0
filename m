@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314853;
-	b=4lKS1TkQnHTmGa3slHUidHgu0wtYMQe4Q25dlHdwG8c6lSlVBpOJFxQKkxXxfP3MYjs3
-	 ro7W8E62OPFihC9kuHma6ju0+OEqM1O5A2oyBxqOueYdW4JeVsBior8+tYuNsdQ930MhT
-	 ycZ8Lz3UleCFSLKYl0Bvy0GCG0Bk860pWpNwkLrNSrdnSn1y1O0DxWRiNKEstLs6EFHrt
-	 a/6N8doJgyQ7yNJngzdrfPKvi7cmRHN8Se1JaGlC1Wdkio3XZ6+JZz7CLD18SA1pO+MNU
-	 CmCR/eruW6xCUUzORmJCVGAWiZBJU3K4oaCr/eBMfF2lCFsFfllUIAstWqh2SKZGFtg==
+	t=1796314931;
+	b=ccfAbiVCo9pEqc9tvkN6Lvgd1SetSpsFwEBKgssOQdt5M7PQVLGzojgYrh7mef4HTFtM
+	 QmKhtlA086upJPlvGwsqHniah/9PkpPSt0mP16mARDr2uh8g2MSGpVIwViV9xnfURop9a
+	 hYXtV2NX9JLfUyVZKx+0VgmX9K2JueBJFenPWJzgmhF/clFhswyQ2iUzAhZqbSOdn77wm
+	 B3mnzOIPW/5sVWSl0ps89cxoOrDGcgq2Ovs6WyWeaH6AYeZ4dYjy+4dpGheQJPOYxcHsJ
+	 K+w1dTR159Xy6SmrcyU4unKjeIwwHAwNMFMD+MBSlYkOHh8mPnCwaI3nBcTuuPbC0ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314931;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=apZzq3eR2cjpES4RH+c6ydvCEzisv7fNUal3LMRnQKs=;
-	b=ZZmKtTJR8RbndEzZwQPlSCg4wuGa+3UiLxRYOEK3jKNf6HROAIqeAXIA6nHQy6/ft2iF
-	 fVoVk8TgWf2XW5oY+Q/saFVlqyf85JI15ms9ivelZeY8jnYrYRo8zWrCXky/aT9C7GqyF
-	 WVe3Ay9aO1O8yY6GYSChPZFjoG0daozGcOOAX0Hv/PkjgEDTlgRjbbw7tKwK9+gHUgO4p
-	 BYRucSRmT6tP05eOCkUE4WT1eCyD7IaySJPCC3LQNWitk1dmBOxkpLkrSOl1NeJbSOg1x
-	 wPOU+jXukSwLz9eyXa5aDL2HCAR28D1K8te2SFNRxmefXDE6MW8pVOsSEf4XffhWpHA==
+	bh=Lwyu0bSA7GHgNtx9EAJSxHHRY+sM1v0GlMSbV5EkDng=;
+	b=UEJhI/H2FRlCzsSn95S0oSZnG46zjFkkfApN+eHceywGTNO/QRNWK/5cgkpf+jh8AXP+
+	 kK1fYTghJFCJ+6FdxXuEopgdxm+XvTJIpecGXTcfqkeH/1BMGBGHK1l/Xi9TRV/EalirN
+	 rYE3GRoNCgfCeWuvhU7dFxutauakdvXeBLaskiD50BCOkDCpSrdxEmpiRbW+/C7QALrwf
+	 CdrUj667+7J4ewmMHdx3n/+HqCd3/7rBghMUQbhjw+3y3EmOcVLEQKcvDAesXOwQpBsWZ
+	 Ja9nDACIihkYgMvcek88vTrP4eiBNiilGpwKki5JYL4I1+iCULdame5WXiHHaY/LXlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6b5L1cO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bME3W1SO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F98C606A322;
-	Thu,  3 Dec 2026 16:20:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5172606A685;
+	Thu,  3 Dec 2026 16:22:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6b5L1cO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 732831F00893;
-	Thu,  3 Dec 2026 16:20:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bME3W1SO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46F4C1F00929;
+	Thu,  3 Dec 2026 16:22:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314852;
-	bh=apZzq3eR2cjpES4RH+c6ydvCEzisv7fNUal3LMRnQKs=;
+	s=k20260515; t=1796314931;
+	bh=Lwyu0bSA7GHgNtx9EAJSxHHRY+sM1v0GlMSbV5EkDng=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V6b5L1cOWpXBh2y05CCQz0koNN4R33CeT7EZ4VDurCkXl2lTgV07XrHviAx9TAlr1
-	 Bb1bVH4jO/F0tIL5CpXcwe7fyCFYcWbR5y2HcusYOGP2eIeRGdNUEfbVmiPkGVk/yW
-	 qIidEY0UfYVGB+BCRQinoOS8fZLtI2OFPidUJ7zKowK+CcSyqBHyhEnV56S9sh1M+e
-	 TPYIJXLGFqxa9zJCYdwgiFw4OmaJME96aaVrJtoSHwy0a6ra0uggMSonJDIgGp+1KB
-	 bfT3JvSalBS6rHd7Mohr/aW3otRokDrbnTQmIHfQUSOpd5Nw3dPK97epFK355b8/+w
-	 fkseuifeUMCfA==
-Message-ID: <sashiko-outbox-248189@kernel.org>
+	b=bME3W1SOS9f/nGoAO8tyZul/2CvftrXUoYH9ZnwkWZwls77BKiLy2oarlGdnmaBBr
+	 Xc0p2vSGxieOWC/hXgXwIVK/11Fh6klI8S4aOrd6Zj7nfEmKWSzE4M3U0ffSqMWPgz
+	 hkWoULOAvUb0cXs68CBQYVJ+bQh1S5NdnSWFje27YMo2AYUFxlGs5Bh5BrLor8PtSz
+	 wiyz+364wzCvGjO75XBoVZmP6HlsAF3QZPQWCTEANChH6ihH7S0pGRffkPkn5e5sTq
+	 NNQFvqKI+APGQ2fuytmBmVSLISk7nadp0aQzCN3fBGIpgGTkYP+mzQU/p7i8J0jn65
+	 5cCeskZ4HjqcA==
+Message-ID: <sashiko-outbox-248191@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 12/39] sched/deadline: Leave a dying task out of a
- rebuild of the accounting
+Subject: Re: [PATCH v14 16/39] cgroup/cpuset: Wait for an attach before
+ rebuilding the sched domains
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <850691678744bca537b969748aa6a45a2837b400.1796296313.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <ad12b1a3991d0da676b51dd56d82fb3aa7c2d0b3.1796296313.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
- <850691678744bca537b969748aa6a45a2837b400.1796296313.git.mathieu.desnoyers@efficios.com>
+ <ad12b1a3991d0da676b51dd56d82fb3aa7c2d0b3.1796296313.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 16:20:52 +0000
+Date: Thu, 03 Dec 2026 16:22:10 +0000
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -61,86 +61,77 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] sched/deadline: double dl_release_params() wipes constrained
-  deadline
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] cgroup/cpuset: duplicated cpuset_full_lock() in cpuset write
+  handlers
+- [Low] cgroup/cpuset: commit message inaccurately claims CPU hotplug
+  never waits
 --
 
-commit e4f9d3bf8a229c9738af54b6d2c8666c12642fa7
+commit e516c72d81ecf2f1dd9c839b6545bc2ce4e858aa
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-sched/deadline: Leave a dying task out of a rebuild of the accounting
+cgroup/cpuset: Wait for an attach before rebuilding the sched domains
 
-This commit skips dead deadline tasks with no recorded dl_bw_cpu in
-dl_add_task_root_domain() so a root domain rebuild does not re-count
-bandwidth that was already released before dl_bw was cleared.
+This commit updates cpuset_full_lock() and
+rebuild_sched_domains_cpuslocked() to call wait_attach_done_lock()
+instead of mutex_lock(&cpuset_mutex), preventing sched domain rebuilds
+from dropping deadline bandwidth reservations made during a cpuset
+attach.
 
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index 03a6699151cfe..fc0f32a7f80ac 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
-> @@ -3861,6 +3861,17 @@ void dl_add_task_root_domain(struct task_struct *p)
->  		if (recorded < 0 || !cpu_active(recorded))
->  			goto unlock;
->  		cpu =3D recorded;
-> +	} else if (READ_ONCE(p->__state) =3D=3D TASK_DEAD && p->dl.dl_bw_cpu < =
-0) {
-> +		/*
-> +		 * Count nothing for a dead task with no record. Its last
-> +		 * schedule released the bandwidth under its rq lock, and has
-> +		 * not cleared dl_bw yet. The release clears the record under
-> +		 * dl_departed_lock, which this walk holds. A dead task with a
-> +		 * record has not reached its last schedule. Count it as a
-> +		 * live task. That schedule then releases what the walk
-> +		 * counted, or puts the task on the departed list.
-> +		 */
-> +		goto unlock;
->  	}
->  	rq =3D cpu_rq(cpu);
->  	dl_b =3D &rq->rd->dl_bw;
+> Fix this by waiting for an attach in progress in
+> rebuild_sched_domains_cpuslocked() and in cpuset_full_lock(). The
+> latter then takes its locks in the order of the writes of cpus and
+> cpus.partition. Two kinds of callers never wait:
+> - a rebuild from CPU hotplug finds no attach in progress;
 
-[Severity: Medium]
-In commit "sched/deadline: Keep the deadline of a departed constrained
-task", can a second call to dl_release_params() wipe the preserved
-dl_se->deadline of a constrained-deadline task?
+[Severity: Low]
+Is the claim that a rebuild from CPU hotplug never waits accurate?
 
-When a constrained-deadline task has an armed inactive_timer that starts
-running on CPU1 (making hrtimer_active() return true) before acquiring
-task_rq_lock(), CPU0 can wake or PI-boost the task and leave
-SCHED_DEADLINE via switched_from_dl() -> task_non_contending() first:
+cpuset_can_fork() also increments attach_ctx.in_progress on
+CLONE_INTO_CGROUP without holding cpus_read_lock().  CPU hotplug
+reaching rebuild_sched_domains_cpuslocked() can therefore wait for
+cpuset_fork() or cpuset_cancel_fork() to finish.
 
-CPU0                                CPU1
-                                    inactive_task_timer()
-                                      (hrtimer_active() is true)
-switched_from_dl()
-  task_non_contending(..., false)
-    hrtimer_active() -> true
-    dl_task_release_bw(p)
-    dl_release_params(dl_se)
-      __dl_clear_params(dl_se)
-      dl_se->deadline =3D deadline
-                                      task_rq_lock(p, &rf)
-                                      !dl_task(p) -> true
-                                      dl_task_release_bw(p)
-                                      dl_release_params(dl_se)
-                                        dl_is_implicit() -> true (0 =3D=3D =
-0)
-                                        __dl_clear_params(dl_se)
-                                          <-- dl_se->deadline wiped to 0
+Memory hotplug via cpuset_track_online_nodes() also calls
+cpuset_handle_hotplug() under cpus_read_lock(), so it can wait on
+regular attach migrations when subpartitions_cpus is non-empty.
 
-On the second call to dl_release_params(), dl_deadline and dl_period are
-both 0, so dl_is_implicit() evaluates to true and __dl_clear_params()
-overwrites the preserved dl_se->deadline with 0.
+[ ... ]
 
-If the task re-enters SCHED_DEADLINE before its next period, it bypasses
-dl_check_constrained_dl() throttling and can consume more than its
-admitted bandwidth, potentially causing other deadline tasks to miss
-deadlines.
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index 194a438e25c31..51b6be4607946 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+> @@ -296,17 +296,20 @@ void lockdep_assert_cpuset_lock_held(void)
+>  	lockdep_assert_held(&cpuset_mutex);
+>  }
+> =20
+> +static void wait_attach_done_lock(void) __acquires(&cpuset_mutex);
+> +
+>  /**
+>   * cpuset_full_lock - Acquire full protection for cpuset modification
+>   *
+>   * Takes both CPU hotplug read lock (cpus_read_lock()) and cpuset mutex
+> - * to safely modify cpuset data.
+> + * to safely modify cpuset data. Waits for an attach in progress before
+> + * it takes cpuset mutex.
+>   */
+>  void cpuset_full_lock(void)
+>  {
+>  	mutex_lock(&cpuset_top_mutex);
+>  	cpus_read_lock();
+> -	mutex_lock(&cpuset_mutex);
+> +	wait_attach_done_lock();
+>  }
 
-Returning early from dl_release_params() when dl_se->dl_runtime is
-already 0 would avoid wiping the preserved deadline.
+[Severity: Low]
+Now that cpuset_full_lock() runs this three-step sequence, can
+cpuset_write_resmask() and cpuset_partition_write() call it instead of
+open-coding the same locks?  Duplicating the sequence risks future
+divergence if the cpuset full-locking order changes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796296313.gi=
-t.mathieu.desnoyers@efficios.com?part=3D12
+t.mathieu.desnoyers@efficios.com?part=3D16
