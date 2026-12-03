@@ -1,87 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796338205;
-	b=L7wI8y1glB1KuA2FZVPYRookLDeEdhJnwhJ3oe77fYnUJ2yxAj7l0wvmi36Zjr6rROZu
-	 Ohg10z19pjbw7I2xQhCs435y87Bblnu/hDjUn1lJjC6JMuCBQq8Gm77xmKjisx73dcMGg
-	 4pMCKkpkW8B51wACQI4OmnvX6GxGHVZW3br2lfRTQmosvSgcc13lE/IJj0g880I54sJTv
-	 tp58rarke2S8wdWbj7DN1rtDfPV00LAmEMiY1RGGNv/LM3s+6j9OVkbM5xerx7SVoGynh
-	 RDRfzqfZEBRsKZzwJEe7gZ43l/JGhZiPYrVTwEqv02bjAiO+cOFe2kCmMHTQtZgK8cQ==
+	t=1796338719;
+	b=TUkx+AeDipn5D3pcDtGKgz/BRS3y1v6ZPbiL7pjBsvNgoG35Y9Jn6Am4ca6rOUpQVWJD
+	 /LvcZ26eGDXNvOOGpsklneNzhiPqYJrQxXhTRJQB3FnqeKaY0Znkpr60hJHvJitPVOx15
+	 jS/DsPZkkV10t4ByQRxOYEkGvYb7IvsQFYkU1q0jBz9km5mYUr3/uDDetI5EfpSlQBagc
+	 +L4elbcuAjrI7wbGwqOGXrdnLMYQkyHAwemBH38556SwJvWLV7Hi7tdczUSAvWH36WJXh
+	 IAUE52crpLJJ4qrNvrEfgYsjqAc6udcsoYdVO25eNA41BRaSVELUSVVrhdM5gooR8XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796338205;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338719;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=d/f49ngv4peaQ2DS1DI/A1wk8gq5E2wvaBmlg1hu/+U=;
-	b=nI87mZaV6avPYhGV4zkFiaZIulQICRNYXgL5BeAISc2X+KY+y5jjoHQFzlHvWpsaNcms
-	 wvKfYWH1aJuqrf0om4fV3Iutd1u5b6q0uW7KbyLng6xLew975FKoRSHKWbXsDdkMFj8ht
-	 rbMZrJrPTLGjKUfUt3S8bAL67vciiM4ENiU9kw3NQsgjhcpxun9swagNSSdGUubK2ZDr4
-	 WlVPOIdeCfdcsgWqjQxOfyTuHN5rDlj6Ni8aMEdrG42rZz/8evSdOPquzHiP+LDL2xcZG
-	 SzP6JOOaaCPr80GIwYkAVHD82AdRZPen/bUZqaMP4QnxWis4nG1qaqRnfToj3sb1GIA==
+	bh=fqq+GjdomL0xtcLYi4iQwPDWBL2EWiEJJCl/gFOdtUA=;
+	b=xKj/KXZGHhHIFCf83QrJVsQojtWjQ3lo1OHVJvoOq6jupV+8aSx6wPyjRrNDqWRIfdo1
+	 YU2O8Uzvabc37J4xLn3dOl+ricDdKrdQwcH4MaGxGR/6wyTB5acZDZ2VC81FUeKKQzacZ
+	 MAPkSakzTjKIfLOQheAcUbLpuXnugP3DWh41IW7hiVr8cAViIR5SPoDFdlD952JAIT2Ns
+	 uejRwcth8OxVatLM4N2wSwWqUXhdBnW5RJu55iMJgOakJw0ZSnllQU/5mJZKFkpseK5Oo
+	 iqZSCVxVtrEH+pc4d4Y/EMNtC6ZoCB4xJD71TF/TbUejk/+vQCdsoqZVbOezfT+gdgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bjreO58F;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="/F6J+071";
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zJbQyujC;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 593D9606A32C
-	for <linux-rt-devel@lists.linux.dev>; Thu,  3 Dec 2026 22:50:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 593D9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAFF5606A322
+	for <linux-rt-devel@lists.linux.dev>; Thu,  3 Dec 2026 22:58:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAFF5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bjreO58F;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=/F6J+071
-From: "Ahmed S. Darwish" <darwi@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796338203;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=d/f49ngv4peaQ2DS1DI/A1wk8gq5E2wvaBmlg1hu/+U=;
-	b=bjreO58F1vd9rgxm1vQdUHwLyxiimltc6TRmPfvK+ZshrwwGu4EL7xYJL9TeeH2t+P6+NB
-	GrEEv/yea/+VioYoYSS3aVQbmdGIw28T+2gNFGqHLkOfLYYVMgDlmW1ZM8S+diYw1T5mmm
-	zG1Sx3EwfYs798TiOcgzoGATzlU17bCswHcbGuRpLzjTbQzXZAYpEj66uOtnUMdLMvhWi6
-	qNsswfdJA1HwDZNxCzXTxDkyd2mvWXBLA4aQmWx29UoRmXOhbyCrhw14cxGDpHfW+GmLq3
-	jPZggXq5f7VWN4u+XG65IeuNxG9WNluMGExjDjh58YYLg9A0FNyPrbWFfmP/Cw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796338203;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=d/f49ngv4peaQ2DS1DI/A1wk8gq5E2wvaBmlg1hu/+U=;
-	b=/F6J+071OF8HsQNyME4r9abaEmdXM8nrD7zRqFlz82NQlOkVWNdE8Zy/XXwlgOF2shvHtU
-	vQQihbhim+lKILBw==
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Julian Braha <julianbraha@gmail.com>,
-	Emanuele Rocca <ema@debian.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zJbQyujC
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so180712a91.1
+        for <linux-rt-devel@lists.linux.dev>; Thu, 03 Dec 2026 14:58:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796338718; x=1796943518; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fqq+GjdomL0xtcLYi4iQwPDWBL2EWiEJJCl/gFOdtUA=;
+        b=zJbQyujCy0fqg9jJg70oEfccoy6GAqLsA4vzNlf+aYphNE2SbH+ESxGkGq5NI8UPEt
+         F8QT3Kvc23ilYHJEeFYsYs88OJGG/0DyE7KN8fXK7RCWXwIhAV1tCJad2fadV9L5yZLd
+         vMD0rdHhxV56yVtvzdPrUBIPqsJXpnihRDaEVwiUUa41eIPx5GzFRGHZIAanp1+TGay5
+         szs4a/RSaf6mX3n8LfGoe90hj/yBGE31LFpOfjz7ZV2BYJrchEFM0w6BLy15Uq6xcpz7
+         a9Sx5l1TewHTAoIV92hWnz4Sk7PC8SNtgNy5EFlkWNcD0T99zbvtlg7p2r/NTXvLsl/G
+         PwTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796338718; x=1796943518;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fqq+GjdomL0xtcLYi4iQwPDWBL2EWiEJJCl/gFOdtUA=;
+        b=c3wFO9X91lpzExD1wDG3XNer3t+bcbFMhF+3LZKH4p0ZgZO+UyoJFeSvxl2ZGSflux
+         6kAi9npTX0T4RK6E/W2JzlJ0yG2aEtlPy5GVsCBhLzOxXjhll0VvnyJLXJQZcsPzKdBK
+         5TbNu3/kfTGO4O/2aLJtUp60Oe7O3IhmZsFn8oBk/RDcKBbMw5+Wg6FAGrTxpeJwpquG
+         hwpXA4/bKLHYRLN2eWCkSOnTZeJzkXviEe0V4FtySfaJOGQYjqZ1S4qooRaOPDkUccyO
+         C6/6pMOacy8fxCL4RHb2XUmR2LDO1CmuQ2f0Ho3+BkbsEzOuztsBAKVbmHF+BwhfD/Q2
+         V9wA==
+X-Forwarded-Encrypted: i=1; AL+hErF1r+w6mtUK1l2SU1UzujkJCqbwFf3H03q8V251ODpu5hGpuT4GtC5MHiky8PqffeYq0nOOJvKgnacc47cJbQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+97U8LX6XxybqrGy+d1FeZ30pMkhlWg5AvaIgq7LqHTTUKAgY+
+	S9V1OnevTU94hMl6OE4QG3zeE2638w4FvwCD8viHwmf/zR+tDkFTvrc0
+X-Gm-Gg: AZFdTZeZ6urPDA/zToT1D4Ev7UFS4ZHziTMf89pEhCYev7PGSPS3jERqD76BVjWT+P2
+	Hn6R1tgfdE6gm7QBOBxFXe3mwts2GBJGrnuRf0XGfWabTC5YwLqyVzw4yTYJHE2XO3lhiCpwIf+
+	uBchYNfmRbazBmki9b2GCTdiBVexZ8AlvDoexpdizvAGIIhgpja5Gari3wUJ2/s7qZkWKhzT44Z
+	gi5MCnRnj8SUvSpcvTG3X+VYagklgtf71WkZGd6Bzcrm1+90iXjLqBJMnxAm6nD97xTjaMyVvxx
+	yndDG6RekUbHq8/l1JrrwUE14rvBaqHjvLBtCb2tMo+UXDSa0MXldWWuVmduPa2gWgE0s8T7mdi
+	vuUtYsiJnR2YhkGStZR2gld7szJG0F+nwuZO2MlZ1YV0WWRkE8VXdg0D6afC7NwIH3yS6H4/WX0
+	84JNAt5fAT5G5zzgX7tVRdRM42DVbBeAMbcR0kY/N6eDuhGWlQfrb+4p7Oh7UQbVJ0+gGOqlHnI
+	kDnRDNr+eXHK9NNF7f7lk9dZ8/iYVRDcYcyFYkEotrUUxjXAf1WEJiPK9lqofL1w5NSCsa87Sep
+	gffyunY3h+wEN2Wd91sYV/xdgBjzCiqtU9OtpydahJQJaBKc3Mn6wABdBco71WN8zRdIUixaQK6
+	8mVH67iXuPg+TsAs7l3NG6B/cFFHhSumEVvpCWLZubK3O6ReBU87S/RmI3mIRy99x3tmDofeUMT
+	Qc4w==
+X-Received: by 2002:a17:90b:5292:b0:3b4:ac3:8af2 with SMTP id 98e67ed59e1d1-3b5e0622d21mr10419a91.27.1796338717853;
+        Thu, 03 Dec 2026 14:58:37 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de1348e8a5sm301494b3a.47.2026.12.03.14.58.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 14:58:37 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Clark Williams <clrkwllms@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
-	Ingo Molnar <mingo@redhat.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Derek Barbosa <debarbos@redhat.com>,
-	=?UTF-8?q?Zbigniew=20J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
-	Daan De Meyer <daan.j.demeyer@gmail.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	linux-rt-devel@lists.linux.dev,
-	debian-kernel@lists.debian.org,
-	linux-kbuild@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	"Ahmed S. Darwish" <darwi@linutronix.de>
-Subject: [PATCH v2 11/11] Documentation: Describe auditconfig build target
-Date: Thu,  3 Dec 2026 23:49:12 +0100
-Message-ID: <20261203224916.118064-12-darwi@linutronix.de>
-In-Reply-To: <20261203224916.118064-1-darwi@linutronix.de>
-References: <20261203224916.118064-1-darwi@linutronix.de>
+	Rosen Penev <rosenp@gmail.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	linux-gpio@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH 0/2] gpio: mvebu: resume and PREEMPT_RT irq mask fixes
+Date: Thu,  3 Dec 2026 14:58:18 -0800
+Message-ID: <20261203225820.83277-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -93,69 +105,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Document the auditconfig target, its POLICY and OVERLAY arguments, and the
-diagnostics it reports.
+Two fixes for the irq mask registers.
 
-Signed-off-by: Ahmed S. Darwish <darwi@linutronix.de>
----
- Documentation/admin-guide/README.rst  | 29 +++++++++++++++++++++++++++
- Documentation/tools/kconfig-audit.rst |  3 +++
- 2 files changed, 32 insertions(+)
+Patch 1 closes a race in resume. The mask registers were rebuilt from a
+snapshot of the irqchip mask cache taken under gc->lock, but written
+after the lock was dropped. A mask or unmask in between was lost, and
+could leave a level line unmasked behind genirq's back.
 
-diff --git a/Documentation/admin-guide/README.rst b/Documentation/admin-guide/README.rst
-index 77fec1de6dc8..6f78988d4005 100644
---- a/Documentation/admin-guide/README.rst
-+++ b/Documentation/admin-guide/README.rst
-@@ -256,6 +256,35 @@ Configuring the kernel
-       should probably answer 'n' to the questions for "development",
-       "experimental", or "debugging" features.
- 
-+Checking the kernel configuration
-+---------------------------------
-+
-+The kconfig build system can validate the generated kernel ``.config``
-+against a selected rules profile. Running ``make auditconfig`` prints
-+usage information and the available profiles::
-+
-+  Usage: make POLICY=<profile> [OVERLAY=<overlay>] auditconfig
-+  Available POLICY: preempt_rt
-+
-+For example, to validate the current configuration against the PREEMPT_RT
-+profile, run::
-+
-+  make POLICY=preempt_rt auditconfig
-+
-+``auditconfig`` reports kconfig options whose values do not match the
-+selected rules profile. Each diagnostic includes a severity, such as
-+``FATAL`` or ``INFO``, plus the suggested configuration change.
-+
-+Apply the reported changes as needed and run ``make auditconfig`` again,
-+against the same rules, until no relevant diagnostics remain.
-+
-+The ``OVERLAY=`` parameter specifies an overlay file whose rules overrides
-+the built-in mainline profile selected by ``POLICY=``. It is intended for
-+distributions kernel packaging scripts, CI systems, and board support
-+packages.
-+
-+For more information, see Documentation/tools/kconfig-audit.rst
-+
- Compiling the kernel
- --------------------
- 
-diff --git a/Documentation/tools/kconfig-audit.rst b/Documentation/tools/kconfig-audit.rst
-index e83eb56e43ed..7c1280e7e352 100644
---- a/Documentation/tools/kconfig-audit.rst
-+++ b/Documentation/tools/kconfig-audit.rst
-@@ -37,6 +37,9 @@ Example invocation from within the kernel tree:
-    ~/linux$ make defconfig
-    ~/linux$ tools/kconfig-audit/audit.py check -c .config -p preempt_rt
- 
-+As described in Documentation/admin-guide/README.rst, the checker is also
-+used by ``make auditconfig``.
-+
- External dependencies
- =====================
- 
+Patch 2 extends commit 42269cdb3d3b ("gpio: mvebu: fix sleeping-while-
+atomic in mvebu_gpio_level_irq_mask()") to Armada 7K/8K. There the
+driver used the parent's syscon regmap, which has an ordinary spinlock,
+so the mask/unmask callbacks still slept under the raw gc->lock on
+PREEMPT_RT. The driver now maps the parent's range and uses its own
+raw-locked regmap.
+
+The series is based on gpio/for-current, which has commit d8e27d042747
+("gpio: mvebu: fix Armada XP per-CPU mask register save/restore") that
+patch 1 builds on.
+
+Each patch builds with W=1 for arm64 (defconfig + PREEMPT_RT +
+PROVE_LOCKING). Neither has been tested on hardware yet.
+
+Rosen Penev (2):
+  gpio: mvebu: restore suspend-time irq masks under gc->lock
+  gpio: mvebu: use a raw-locked regmap on Armada 7K/8K too
+
+ drivers/gpio/gpio-mvebu.c | 114 +++++++++++++++++++++++---------------
+ 1 file changed, 70 insertions(+), 44 deletions(-)
+
+
+base-commit: f4379936003e4a233ed8d7b8ab299630bae85fec
 -- 
-2.56.0
+2.56.1
 
