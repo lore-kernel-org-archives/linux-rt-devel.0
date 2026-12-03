@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796338191;
-	b=oiFHb9AoMNDFTfBAwQuERVCkeMBmH2iT1eBHbDlH5vbVpu325C37qDMqshSjqOf3XMsB
-	 RwTE4J0JhJKBi9JqL8L2Ad2CpyJvquQsE0enMDIXPRO6hNAR8sXWicRLG01aj2GObHbkV
-	 3CcdN4zZVKY3OJLU9OCW6y4gais7xzltOXAMYM5X1O81wjQb05F1mJpPHWD8E03jknFa6
-	 tyKHjIAnwvwTWVcE92dgCELj8hmkazc87AHsKgarPC0y1bmOg/AIwbx6ttZjtYblQ7OX2
-	 Q6ILUTLZw1BaPfq+lGbsKE8wdA6jaU534dWdL+M71Uvd3WaxQrnkzaoVuprwZWufRig==
+	t=1796338194;
+	b=v5uvBN4sEdFncjWkJWBP9nVa1LvH4L41/j5CzJq0vTfGvyaiv5e7OPfMwvfR+uBDHIrP
+	 rwlwfzSwAvT1N5GweTLHrNQiRiD9uR1AoOXPHISQSYpAa85mqyBZG0ehBSG6J1z30Li9m
+	 824EEhMOvNI5OWuyZrcvt0ne+xwx3bHK1Ap8yYecrj0/aSoN8UlM9pWZSH4X+RomtGs3y
+	 WK4TIfMHtIWFyPORDRSEFiTFhJmg/cNQxbKsrJAwu1kJNyUhXmmFY0uv21xsTLwgalwjM
+	 bekKAqKeOGHF4AaacvmGTeeF0jA4LIYPkUgCamWV39I7HmO1DZG6qxowdVAWfm0PVLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796338191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338194;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3nWwpKvbrtLCLb4UiY20IjdqUTgPK7ivPewgcPngUxY=;
-	b=PlHw1M9oTPqQ5okrYJMo6o4q0AHhIRJGjFC5S6U1d3bGQkeF+OPpY+8byMB+NA9NGvy3
-	 kiOjUet1jVc4ThNdd2GhG7ID6t1gqX3DlSMbfUE0/W5Mx8v78Tx7ajJiX8pb9ztAVEk47
-	 GDqydZ38P7zYm4kXkvU9mCo0RYe+aQKMsYzPjWAvVHhr9aj/7S91BOi5rG5gWt8DBa34F
-	 WGdPpl65PtEquLhys4743/XLW1WCP0D5e27b6Bp4DHATzKEVym+05MPQTiOB8BQFAM3DC
-	 tKtbyvvuyGjmrOcEtVKl9DFlC53eeC8+I1TDehsQfc2AF+8MbrbmibvyEljzFs7+2iQ==
+	bh=DrSi1YB1fdvi771cQR1/+kSAyRBvXTgCjaTGRYEJNPk=;
+	b=nVsPIuZtU4wNuWaFjE2oTXERCd9bDLs3iQDR+dU8EN9Gq3VujEK1jqr3Ej6d5F7eLWS7
+	 b2JBRj8URca/i/9DTREBLCYbBqbmXkx6NQ1yQrJkvpF/zeF4ut1p37yVEyGCu91QfKsDf
+	 bnzWfeAv8fiO/kwiTFJKBWig5eHC8CNA/keTIEYxDcUayK2rnurdLv2I9pAhJu1v+XHmR
+	 iW89IgYorQfiHsbnb3W8335810Tdr2ikAYGEqSVOuCaaMuQ29aZRAleoG26mVsmWnYKxv
+	 24HKpEspTRpp2NgxeFKuHRIn31y7IwKAfiFDYnJ/Pd2WzlZLg411Q0dN/pbMwGoNXDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=37Brf9Hs;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=vkKvjFQ0;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=U5+H5wsM;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=scfEHztT;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12082606A68C
-	for <linux-rt-devel@lists.linux.dev>; Thu,  3 Dec 2026 22:49:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12082606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C79606A685
+	for <linux-rt-devel@lists.linux.dev>; Thu,  3 Dec 2026 22:49:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38C79606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=37Brf9Hs;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=vkKvjFQ0
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=U5+H5wsM;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=scfEHztT
 From: "Ahmed S. Darwish" <darwi@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796338189;
+	s=2020; t=1796338192;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3nWwpKvbrtLCLb4UiY20IjdqUTgPK7ivPewgcPngUxY=;
-	b=37Brf9HsQqtMcqtQYFKVOWBETfxfzeDVxHaSX38EkIcacpV7AQIjdbnLAGBS3BrIlljEjb
-	NQufUXjPVrHfEyLZMsG24MrooXRxUg3W6cznOiBFablTOC1if96ELlOimUQi2xU/NfPoiu
-	py4CT2icn2WQdZJ6njX0XD6PlIV9cjnCQaH+zMA0/uzsg92lLCumod4pVgukFYcfdIVHuo
-	WI3Kr1rfd5RzxT2H4hqGNfVCjGBG2MeW1vH2edLbhwI/y5CP/S7LvRg21fUMy+vtR9ecCd
-	N1q8rm24GxWTkN027WoY3fuNzhsU/0od118BqI6UuvKu+wuTrSeujpePKWx7yg==
+	bh=DrSi1YB1fdvi771cQR1/+kSAyRBvXTgCjaTGRYEJNPk=;
+	b=U5+H5wsMvyJlPceaj1j2h4Sq1Rf6PDqpU0OpxMmdUt/U4Tg7Qcvk0zIN4RJHHGf0ZyEpX+
+	B/WIUt6D8/J+hYB70fZuI/mOltD01EUmOfxJylNw0n6NWsHkctxWc6FjIATpdDQga6XMa4
+	A+COx0wvf60k8CK1+mTtzcWqFmsjunbsznuxxeJixF1vU53VO4noi4PrE5ef58u1bFpetl
+	gKhMELcICLjuQU21WqjMeXzBvA8sBkU/Ct4GvYK2RO+WdYhMN5Xx0vS1uaeVcY7QNAKNkM
+	qjqbt/PlFf1Nr9GUo5DHv35yCpMORaOf0gDNswkgrkrBsUqNYwuKg0Oagre8mA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796338189;
+	s=2020e; t=1796338192;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3nWwpKvbrtLCLb4UiY20IjdqUTgPK7ivPewgcPngUxY=;
-	b=vkKvjFQ0un9Aa6ugfGIFJweLLf5w9fw9RWQHy7Gugb3PdqsTByBqADyCdcu6f19Xfjs8Lr
-	ltpudHeuzynNJ4AA==
+	bh=DrSi1YB1fdvi771cQR1/+kSAyRBvXTgCjaTGRYEJNPk=;
+	b=scfEHztTm7TzTTZzmm9FTTEFFaABblfOT7obBHOtc6KGvSrthDE2S1pGVa1dA8AJQe7iiV
+	czRO8EXz/F9GW4CA==
 To: Nathan Chancellor <nathan@kernel.org>,
 	Nicolas Schier <nsc@kernel.org>,
 	Julian Braha <julianbraha@gmail.com>,
@@ -77,9 +77,9 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	"Ahmed S. Darwish" <darwi@linutronix.de>
-Subject: [PATCH v2 07/11] kconfig-audit: Add support for policy overlays
-Date: Thu,  3 Dec 2026 23:49:08 +0100
-Message-ID: <20261203224916.118064-8-darwi@linutronix.de>
+Subject: [PATCH v2 08/11] Documentation: kconfig-audit: Describe policy overlays
+Date: Thu,  3 Dec 2026 23:49:09 +0100
+Message-ID: <20261203224916.118064-9-darwi@linutronix.de>
 In-Reply-To: <20261203224916.118064-1-darwi@linutronix.de>
 References: <20261203224916.118064-1-darwi@linutronix.de>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -93,278 +93,201 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A kconfig-audit policy overlay is a YAML file applied on top of an existing
-policy file.  Overlays are intended for distribution kernel packaging
-scripts, CI environments, and board support packages; where the base rules
-may need local adjustments.  Overlays may override any rule's field.  They
-may also update the documentation URL or introduce totally new rules.
-
-Add support for such an overlay mechanism at the kconfig-audit Python code.
-
-Introduce a data model for rule overlays first, then extend the checker's
-logic in terms of that.
+Document kconfig-audit's policy overlays structure and usage.
 
 Signed-off-by: Ahmed S. Darwish <darwi@linutronix.de>
 ---
- tools/kconfig-audit/audit.py | 210 ++++++++++++++++++++++++++++++++++-
- 1 file changed, 208 insertions(+), 2 deletions(-)
+ Documentation/tools/kconfig-audit.rst | 128 ++++++++++++++++++++++++--
+ 1 file changed, 118 insertions(+), 10 deletions(-)
 
-diff --git a/tools/kconfig-audit/audit.py b/tools/kconfig-audit/audit.py
-index 94ff427715d1..ba6ba86f2791 100755
---- a/tools/kconfig-audit/audit.py
-+++ b/tools/kconfig-audit/audit.py
-@@ -9,7 +9,7 @@
- #     $ audit.py list-policies
- #     $ audit.py list-api-versions
- #
--#     $ audit.py check -c path/to/.config -p preempt_rt
-+#     $ audit.py check -c path/to/.config -p preempt_rt [-o path/to/overlay.yml]
- #
- # Development rules:
- #
-@@ -31,6 +31,9 @@
- #       Policy            # internal model, typed policy rules repo
- #       PolicyFile        # parser
- #
-+#       PolicyOverlay     # internal model, typed overlays repo
-+#       PolicyOverlayFile # parser
-+#
- #       Schema            # internal model, dictionary-like
- #       SchemaFile        # parser
- #
-@@ -78,7 +81,9 @@ import textwrap
- from dataclasses import dataclass, field
- from enum import Enum, auto
- from pathlib import Path
--from typing import Any, ClassVar, Final, Mapping, NoReturn, Optional, Protocol
-+from typing import (
-+    Any, ClassVar, Final, Mapping, NoReturn, Optional, Protocol, Union,
-+)
+diff --git a/Documentation/tools/kconfig-audit.rst b/Documentation/tools/kconfig-audit.rst
+index 5b8e2fa842b1..e83eb56e43ed 100644
+--- a/Documentation/tools/kconfig-audit.rst
++++ b/Documentation/tools/kconfig-audit.rst
+@@ -26,6 +26,10 @@ Check a ``.config`` against a policy known to the checker::
  
- #
- # Initial sanity checks:
-@@ -546,6 +551,195 @@ class PolicyFile(VersionedYamlFile):
-         # Schema should guard against this
-         Helpers.unreachable('YAML rule entry without `name` or `name_pattern`')
+    audit.py check -c path/to/.config -p preempt_rt
  
-+#
-+# Policy overlays model:
-+#
++An optional overlay may be supplied with ``-o``::
 +
-+@dataclass(frozen=True)
-+class SymbolOverlay:
-+    """Overlay for a .config symbol rule"""
++   audit.py check -c path/to/.config -p preempt_rt -o path/to/overlay.yml
 +
-+    symbol: str
-+
-+    @property
-+    def rule_id(self) -> str:
-+        return self.symbol
-+
-+@dataclass(frozen=True)
-+class PatternOverlay:
-+    """Overlay for a .config regex pattern rule"""
-+
-+    symbol_regex: str
-+
-+    @property
-+    def rule_id(self) -> str:
-+        return self.symbol_regex
-+
-+OverlayTarget = Union[SymbolOverlay, PatternOverlay]
-+
-+@dataclass
-+class RuleOverlay:
-+    """Typed overlay for a (symbol or regex) .config rule"""
-+
-+    target: OverlayTarget
-+    expected: Optional[ExpectedValue]
-+    severity: Optional[Severity]
-+    rationale: Optional[str]
-+    docs_hint: Optional[str]
-+
-+    @property
-+    def rule_id(self) -> str:
-+        return self.target.rule_id
-+
-+@dataclass
-+class PolicyOverlay:
-+    """Policy overlays repository / data model"""
-+
-+    docs_url: Optional[str]
-+
-+    # Store rule overlays in a dictionary to easily detect duplicates
-+    rules: dict[OverlayTarget, RuleOverlay]
-+
-+    def add_rule(self, rule: RuleOverlay) -> None:
-+        """Add the given rule overly to the overlays repository"""
-+        target = rule.target
-+
-+        if target in self.rules:
-+            if isinstance(target, SymbolOverlay):
-+                error(
-+                    f'Duplicate overlay rule: {rule.rule_id}',
-+                    os.EX_DATAERR,
-+                )
-+            if isinstance(target, PatternOverlay):
-+                error(
-+                    f'Duplicate overlay pattern: {rule.rule_id}',
-+                    os.EX_DATAERR,
-+                )
-+            raise TypeError(f'Unsupported target type: {type(target).__name__}')
-+
-+        self.rules[target] = rule
-+
-+class PolicyOverlayFile(VersionedYamlFile):
-+    """YAML overlay files parser (to PolicyOverlay)"""
-+
-+    SCHEMAS = {
-+        VersionedYamlFile.AUDIT_API_V1: 'policy-overlay-v1.yml',
-+    }
-+
-+    def parse(self) -> PolicyOverlay:
-+        """Parse the YAML overlay file into a typed PolicyOverlay"""
-+        docs_url = self.yaml.get('docs_url')
-+        overlay = PolicyOverlay(docs_url, {})
-+
-+        for rule_mapping in self.yaml.get('rules', []):
-+            overlay.add_rule(self._parse_rule(rule_mapping))
-+
-+        return overlay
-+
-+    def _parse_rule(self, rule: YamlDict) -> RuleOverlay:
-+        """Parse passed single YAML overlay rule (to RuleOverlay)"""
-+        if 'name' in rule:
-+            symbol = rule['name']
-+            target: OverlayTarget = SymbolOverlay(symbol)
-+        elif 'name_pattern' in rule:
-+            regex = rule['name_pattern']
-+            target = PatternOverlay(regex)
-+        else:
-+            Helpers.unreachable('Overlay rule without `name` or `name_pattern`')
-+
-+        expected = (
-+            ExpectedValue[rule['expected']]
-+            if 'expected' in rule else None
-+        )
-+        severity = (
-+            Severity[rule['severity']]
-+            if 'severity' in rule else None
-+        )
-+
-+        return RuleOverlay(
-+            target,
-+            expected,
-+            severity,
-+            rule.get('rationale'),
-+            rule.get('docs_hint'),
-+        )
-+
-+class Overlayer:
-+    """Apply a parsed policy overlay to a policy"""
-+
-+    @staticmethod
-+    def apply(overlay: PolicyOverlay, policy: Policy) -> Policy:
-+        """Apply passed overlay to policy and return the updated policy"""
-+        if overlay.docs_url:
-+            policy.docs_url = overlay.docs_url
-+
-+        for rule_overlay in overlay.rules.values():
-+            rule = Overlayer._find_rule(rule_overlay, policy)
-+            if rule:
-+                Overlayer._update_rule(rule_overlay, rule)
-+            else:
-+                new_rule = Overlayer._new_rule(rule_overlay)
-+                policy.add_rule(new_rule)
-+
-+        return policy
-+
-+    @staticmethod
-+    def _find_rule(overlay: RuleOverlay, policy: Policy) -> Optional[Rule]:
-+        """Find the actual policy rule targeted by passed rule overlay"""
-+        if isinstance(overlay.target, SymbolOverlay):
-+            return policy.get_symbol_rule(overlay.rule_id)
-+
-+        if isinstance(overlay.target, PatternOverlay):
-+            return policy.get_pattern_rule(overlay.rule_id)
-+
-+        Helpers.unreachable('Unknown overlay target type')
-+
-+    @staticmethod
-+    def _update_rule(overlay: RuleOverlay, rule: Rule) -> None:
-+        """Apply an overlay's specified fields to an existing rule"""
-+        if overlay.expected:
-+            rule.expected = overlay.expected
-+
-+        if overlay.severity:
-+            rule.severity = overlay.severity
-+
-+        if overlay.rationale:
-+            rule.rationale = overlay.rationale
-+
-+        if overlay.docs_hint:
-+            rule.docs_hint = overlay.docs_hint
-+            rule._normalize_docs_hint()
-+
-+    @staticmethod
-+    def _new_rule(overlay: RuleOverlay) -> Rule:
-+        """Create a new policy rule from an overlay that has no matching rule"""
-+
-+        # A policy overlay over a base rule has all required fields
-+        # provided by its parent. New rules have no parent, and thus all
-+        # required fields must be manually checked.
-+        if not overlay.expected:
-+            error(
-+                f'`expected` is missing from {overlay.rule_id}',
-+                os.EX_DATAERR,
-+            )
-+        if not overlay.severity:
-+            error(
-+                f'`severity` is missing from {overlay.rule_id}',
-+                os.EX_DATAERR,
-+            )
-+
-+        args = (
-+            overlay.expected,
-+            overlay.severity,
-+            overlay.rationale,
-+            overlay.docs_hint,
-+        )
-+
-+        if isinstance(overlay.target, SymbolOverlay):
-+            return SymbolRule(*args, overlay.rule_id)
-+
-+        return PatternRule(*args, re.compile(overlay.rule_id))
-+
- #
- # Error reporting model:
- #
-@@ -904,6 +1098,14 @@ def parse_args(policies: list[str]) -> argparse.Namespace:
-         help='policy file to check against',
-     )
+ Example invocation from within the kernel tree:
  
-+    check_parser.add_argument(
-+        '-o',
-+        '--overlay',
-+        metavar='OVERLAY_FILE',
-+        type=Path,
-+        help='policy overlay file to apply after the selected policy',
-+    )
+ .. code-block:: shell
+@@ -121,6 +125,24 @@ The supplied PREEMPT_RT policy resides in the kernel source tree at::
+ For field-by-field descriptions of the policy's top-level and rule fields,
+ see :ref:`Policy file reference <policy-file-reference>`.
+ 
++Policy overlays format
++======================
 +
-     return parser.parse_args()
- 
- def main() -> None:
-@@ -932,6 +1134,10 @@ def main() -> None:
-         policy_f = policy_dir / f'{args.policy}.yml'
-     policy = PolicyFile(policy_f, schema_dir).parse()
- 
-+    if args.overlay:
-+        overlay = PolicyOverlayFile(args.overlay, schema_dir).parse()
-+        policy = Overlayer.apply(overlay, policy)
++Policy overlay files are YAML documents applied on top of the requested
++configuration policy.  A policy overlay typically looks like:
 +
-     checker = Checker(kconfig, policy)
-     report = checker.make_report()
++.. code-block:: yaml
++
++   api_version: kconfig-audit.kernel.org/v1
++   kind: PolicyOverlay
++
++   rules:
++     - name: CONFIG_DRM
++       severity: high
++
++where in the above case, the base policy's ``CONFIG_DRM`` rule severity is
++overriden to high.
++
+ Rule matching
+ =============
  
+@@ -285,10 +307,86 @@ Duplicate exact symbol rules are rejected.  The policy below:
+ 
+ is considered malformed.
+ 
++Writing overlay files
++=====================
++
++Overlays are intended for local policy, distribution kernel packaging, CI
++environments, and board support packages.  Use an overlay to adjust the
++behaviour of a mainline kernel configuration policy.
++
++Overriding an existing rule
++---------------------------
++
++An overlay identifies an existing rule by its exact ``name`` or exact
++``name_pattern`` string.  It changes only the fields it supplies.  Omitted
++fields keep their values from the base policy.
++
++For example, if the mainline PREEMPT_RT policy contains below rules:
++
++.. code-block:: yaml
++
++   rules:
++     - name: CONFIG_DRM
++       expected: disabled
++       severity: info
++
++     - name: CONFIG_EFI_DISABLE_RUNTIME
++       expected: enabled
++       severity: medium
++
++A board support package may override such rules with an overlay like:
++
++.. code-block:: yaml
++
++   api_version: kconfig-audit.kernel.org/v1
++   kind: PolicyOverlay
++
++   rules:
++     - name: CONFIG_DRM
++       expected: neutral
++       rationale:
++         This product requires a display controller and accepts the latency
++         cost.
++
++     - name: CONFIG_EFI_DISABLE_RUNTIME
++       expected: disabled
++       rationale:
++         The efi_runtime workqueue is pinned to housekeeping CPU#0.
++
++Note that an overlay ``name_pattern`` does not select every base rule whose
++regex matches the same symbols.  It selects only a base rule with the
++*identical* regular expression pattern text.  If no base rule has that
++target, the overlay creates a new rule.
++
++Adding a new rule
++-----------------
++
++When an overlay target is not in the base policy, a new rule is created.
++In that case, the new rule must provide both ``expected`` and ``severity``
++as well.  Below is an example overlay file which adds a new rule:
++
++.. code-block:: yaml
++
++   api_version: kconfig-audit.kernel.org/v1
++   kind: PolicyOverlay
++
++   rules:
++     - name: CONFIG_USB_STORAGE
++       expected: disabled
++       severity: high
++       rationale: This appliance does not accept removable storage.
++
++Overlay behavior
++----------------
++
++An overlay cannot delete a base rule.  Use ``expected: neutral`` to exempt
++a symbol from policy checking.  To retain inherited values, omit those
++fields.
++
+ .. _policy-file-reference:
+ 
+-Policy file reference
+-=====================
++Policy files reference
++======================
+ 
+ Top-level fields
+ ----------------
+@@ -304,11 +402,16 @@ tag is supported so far::
+ ``kind``
+ ++++++++
+ 
+-*Required*.  Identifies the YAML document's type.  For a configuration
+-policy file, the value must be::
++*Required*.  Identifies the YAML document's type.
++
++For a configuration policy file, the value must be::
+ 
+    Policy
+ 
++For a policy overlay file, the value must be::
++
++   PolicyOverlay
++
+ ``docs_url``
+ ++++++++++++
+ 
+@@ -323,7 +426,7 @@ A rule may then provide ``docs_hint`` to form a full rationale URL.
+ ``rules``
+ +++++++++
+ 
+-*Required*.  A non-empty list of rule entries.
++*Required for policy files*.  A non-empty list of rule entries.
+ 
+ Each rule describes either one exact configuration symbol or a pattern that
+ matches several symbols.  See :ref:`Rule fields <rule-fields>`.
+@@ -408,10 +511,12 @@ an exact ``name`` rule.
+ ``expected``
+ ++++++++++++
+ 
+-*Required*.  Describes the expected state of the matching symbol or
+-symbols.
++*Required for all rules in policy files*.
++
++*Required for newly-added rules in policy overlays*.
+ 
+-Allowed values are:
++Describes the expected state of the matching symbol or symbols.  Allowed
++values are:
+ 
+ ``enabled``
+    The symbol must be set to ``y`` or ``m``.
+@@ -441,9 +546,12 @@ Allowed values are:
+ ``severity``
+ ++++++++++++
+ 
+-*Required*.  Describes how serious a rule violation is.
++*Required for all rules in policy files*.
++
++*Required for newly-added rules in policy overlays*.
+ 
+-Allowed values are, from highest to lowest::
++Describes how serious a rule violation is.  Allowed values are, from
++highest to lowest::
+ 
+     fatal
+     high
 -- 
 2.56.0
 
