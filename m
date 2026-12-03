@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796338168;
-	b=kxrS2qEngc5NORX6IFn4ec+CLcHyc3NdpOyHknczVvYnOtwsMDOKA4U0IxFLaEK6/7vI
-	 gJK7I7oUwHVoe41Hs+r1IMMzhJfuIxsQgu2PbmOBM/aNNWU8qRFisoQ4JXl+/9Hswzf1U
-	 4z576DFfJC1DgWWlRQ5pzaBz47cFk/MQzxg8286Cb9++t0aRJPylWcNiLr/LctctU4nvu
-	 DuEY0zsYu8/pVqBxMG1asnLEOLL/zHAXbjqt/7lW2LbvB36oJW3WMWE9I3u5GgxqO2QUO
-	 NZqjT6TzEktM3tmjEZYr3gsHfoxdgFjRQtfonKLNk97//bKqEFJuPWpFubRDAjqT3/Q==
+	t=1796338170;
+	b=qKBUqcZHDjaXbYbDGbFuUJqr6k/w8fVLXoG5GX4kRY2diifw/KJlaNq7EcyIAV5an/M3
+	 h/kB4wJY5Mg8EKK6BSO96/8JSo62aYa6E7+8Vw/drO4klhNgNxhnI4qfnYzgLjmHWh+Wc
+	 qAQ15KVliIjpsyBS3LGCCC+yPG/g6Pybm7WGp5ygB+w4iDG6D2h/eBzuBNNrXXQaaWuib
+	 26/zLnxaYJPYruJaAjNRBqpwRGW8Qr0lKsyv53JJLhhNgoGZ3in4qDgaf43JbL6yHNNc3
+	 bALEWZLEr8f/SEE/b6X4RV/wPi/vTSf/JJr4txrWdOubkYblaoCpuD8gAqwuvQQvnDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796338168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338170;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=39O0low0fS1+i4+aE/HGUx5t/29enWpPp2bdpyWEbEo=;
-	b=pojuR1sCkDD6tqJW4F59lbeMGhw5LvZA6c3So+V9Z7WStNFBuaV2zKEDE1RzLeT+3xrb
-	 hoIbFvdMR5P3vgC80q/3LsGgvftojetWJDgqFiSrciJwZXmmyUdexrekd7FN44/Cth3Ai
-	 bUYov6//VMp6undyn0xxcwhEN6GIlKV+vsAVqkF/Bo21VJEi2YCbjcGcaqodDhRBjZUmk
-	 vHKnYuhRFlGtUWmtqu638RqUv0BK4g6K1iDke/FN06aFSFADu3BO4mC2oCWAa8MnfAN7B
-	 +dDDJm/gscvfdNNOPgkjipeCpXYuS7SKsEQEd8b2647ffmRIavpw/nb5GtfAxzMKCKw==
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2TzMPXj5VKye5zHbOrGTnyUJzXfbZbNHX/7DijtST2s=;
+	b=zrgVxy/LoLRMASArHRy2VtHcAJ1T5r5v9/cIHq9jxWkaHZmaCsc9XBBtY8Grs6V9T03I
+	 qkV7gmSHsk1BAKH7vd/tFC4iVFbdU7cKAWkqpDzJRWBlwWE2WmkJZddm6tnm+wwXxt+0C
+	 YKh+4KhAj2oLYLWEtcPzBmStkyeHg9rTeDOfa+Ds+oziBZABNcbahxUmE4UHmmbs1PYQb
+	 fAJOBYeErx28FQGYpFwwSAntiYr8p7iOPvbLonw2o7mgyodESlpNSxpck56pmPYnLUfTU
+	 bG55q9km3B9uiMg9wukb/cIPfK0CTplZ2fOtP5tj7+c1UP4oOgtnpfS8v0hYcDScl3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1eGCt+d1;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sCBkxRGt;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=wMdp53hR;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ePOkpEdL;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FDC606A322
-	for <linux-rt-devel@lists.linux.dev>; Thu,  3 Dec 2026 22:49:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32FDC606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C47606A683
+	for <linux-rt-devel@lists.linux.dev>; Thu,  3 Dec 2026 22:49:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66C47606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1eGCt+d1;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sCBkxRGt
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=wMdp53hR;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ePOkpEdL
 From: "Ahmed S. Darwish" <darwi@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796338165;
+	s=2020; t=1796338167;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=39O0low0fS1+i4+aE/HGUx5t/29enWpPp2bdpyWEbEo=;
-	b=1eGCt+d1Sbv1BOts/bPEtbgeOSOVIN1rY3qbf//qKSBNU4Hi0FHB6RJmlWjb4bMk1W3YZX
-	O+MJzFhDAktfdoibhP9xAZcEknpVN6bbAMQLlrv1BalR8L2nxYcaCeha4wWG78E67+F1aC
-	lgLH7ChY5O/UmjA1frHD6dtR27hpkRTAUqpHTt0KTxJ+rT0O+7MfpeNRTmkNgJdUe71Xvf
-	xuiLzhLImGRq4sDKNj61Rn14Y575RJfPRtDc0aKYZgyKSLR+PZ/5vYS+4baxxmhVYiCfvB
-	DDTfw6G2h5z+32VXuerUHWbnSzstYHXrOCrHOO5Xu5K/NzOcD9l+YzMidFgrFg==
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2TzMPXj5VKye5zHbOrGTnyUJzXfbZbNHX/7DijtST2s=;
+	b=wMdp53hRREwrURnHbpItEAjd0eui4MhJbMcocJ9o6munddNS4PWBJVNcGdSPuLwePQajUc
+	FwIGGb2X2+fo0qazN3DtAOhO6oGvJBTCdweq4g2SUR+jVwHgjb+AN79hq4fukllc9KX5D9
+	6v7619oBX28tBjd9J9LIbgcrtE8XdPkHXZ8KMsx4p7Wecok+tLiCpzULNbBRoMr3rObQeq
+	OE3azd0HZwPt/yVExwY0w3SktU3QIMV63O0Xtgo1sHil1cxVAgaFHTknvsCPfPqVtOrjtu
+	S4mw7ycNX2VYw+Ox9MeiqN4S4rYFuHP0nBaPaSNq8Tt5m9GnodOLe6alUMrdGg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796338165;
+	s=2020e; t=1796338167;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=39O0low0fS1+i4+aE/HGUx5t/29enWpPp2bdpyWEbEo=;
-	b=sCBkxRGt+vNHFEd6SJRGcQK0X06+wfm23vN2QKz3eb/7AnLqvH07X0jGKrUMKM8eYeAntB
-	kIsm1mGmfMdBahAw==
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2TzMPXj5VKye5zHbOrGTnyUJzXfbZbNHX/7DijtST2s=;
+	b=ePOkpEdLa7FV/jegXiydBUxbdfCIs4wdmLucvMOUAjSsYG2RtqUZk+P88JjXn1AUJDq/eR
+	liUBhqeMosjOdGCQ==
 To: Nathan Chancellor <nathan@kernel.org>,
 	Nicolas Schier <nsc@kernel.org>,
 	Julian Braha <julianbraha@gmail.com>,
@@ -74,9 +77,11 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	"Ahmed S. Darwish" <darwi@linutronix.de>
-Subject: [PATCH v2 00/11] tools: Introduce a kernel configuration checker
-Date: Thu,  3 Dec 2026 23:49:01 +0100
-Message-ID: <20261203224916.118064-1-darwi@linutronix.de>
+Subject: [PATCH v2 01/11] kconfig-audit: Add schema for policy files
+Date: Thu,  3 Dec 2026 23:49:02 +0100
+Message-ID: <20261203224916.118064-2-darwi@linutronix.de>
+In-Reply-To: <20261203224916.118064-1-darwi@linutronix.de>
+References: <20261203224916.118064-1-darwi@linutronix.de>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -86,248 +91,165 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-Last September in Prague I proposed a kernel configuration checker:
-
-    https://youtu.be/hqnOmdpGBdQ
-
-This series adds kconfig-audit, a Python tool that checks a kernel .config
-against a YAML configuration policy and reports found issues by severity.
-
-It also adds a PREEMPT_RT configuration policy, support for policy
-overlays, documentation, and a make auditconfig target.
-
-Beside mainline policies, the tool is designed to let downstream projects,
-such as Debian and systemd, check their kernel configuration requirements.
-
-Special thanks to Julian Braha, Nathan Chancellor, Nicolas Schier, and
-Emanuele Rocca for all the v1 reviews.
-
-v1: https://msgid.link/20261106091922.7560-1-darwi@linutronix.de
-
-Changelog v2
-============
-
-(I) Standardize terminology
----------------------------
-
-Rename the tool to 'kconfig-audit'.
-Use 'policy' for kernel configuration policies, instead of 'rules'.
-Use 'enabled', 'disabled', and 'neutral' for rule expectations.
-
-Adapt all code and documentation accordingly.
-
-(II) Introduce strict schema versioning
----------------------------------------
-
-This allows repositories outside of the kernel tree (e.g. systemd) to
-include their own kernel configuration policies while being sure that such
-policies will continue to work for future kconfig-audit releases.
-
-Implement a light schema versioning scheme that is similar in spirit to
-Kubernetes object specs; i.e., with an `api_version` and `kind` fields.
-
-Policy files are now required to have on top:
-
-    api_version: kconfig-audit.kernel.org/v1
-    kind: Policy
-
-Overlay files are now required to have:
-
-    api_version: kconfig-audit.kernel.org/v1
-    kind: PolicyOverlay
-
-And the tool's schemas are now structured as:
-
-    $ tree ~/linux/tools/kconfig-audit/schema/
-
-      tools/kconfig-audit/schema/
-      ├── policy-overlay-v1.yml
-      ├── policy-v1.yml
-      └── rule.yml
-
-The Python code loads the appropriate schema according to `api_version`.
-
-After merge, forward compatibility is intended to be strictly enforced.
-
-Also introduce a new sub-command for listing supported APIs:
-
-    $ ./tools/kconfig-audit/audit.py list-api-versions
-
-      kconfig-audit.kernel.org/v1
-
-(III) Introduce a pattern priority mechanism
---------------------------------------------
-
-Introduce pattern rules priorities, so that a .config symbol matching more
-than one pattern rule can be gracefully handled.
-
-For example, for the policy file below:
-
-    rules:
-      - name_pattern: CONFIG_DEBUG
-        expected: disabled
-        severity: medium
-
-      - name_pattern: CONFIG_DEBUG_INFO
-        pattern_prio: 1
-        expected: enabled
-        severity: low
-
-If the checked .config has CONFIG_DEBUG_INFO_DWARF4, then that symbol is
-expected to be enabled.  That's the case because the CONFIG_DEBUG_INFO
-pattern has a higher priority of 1, while the broader CONFIG_DEBUG pattern
-has a (lower) default priority of zero.
-
-Priorities are enforced by the schema from 1 to 100.
-
-(IV) Handle all kconfig symbol types
-------------------------------------
-
-Model kconfig symbols in a proper python objects data model.  For below
-policy:
-
-    rules:
-      - name: CONFIG_PREEMPT_RT
-        expected: enabled
-        severity: fatal
-
-      - name: CONFIG_CPU_FREQ
-        expected: enabled
-        severity: high
-
-      - name: CONFIG_DRM
-        expected: disabled
-        severity: info
-
-The checked .config:
-
-    CONFIG_PREEMPT_RT=1
-    CONFIG_CPU_FREQ="string"
-    CONFIG_DRM=0x1234
-
-will trigger error reports of a type mismatch for each symbol, since a
-kconfig tristate was expected instead.
-
-Due to the better kconfig symbols modelling, the tool also now complains
-about any invalid syntax in config files.
-
-(V) Add a configuration policies guide
---------------------------------------
-
-Transform v1 documentation into a full configuration policies guide.
-
-Document kconfig-audit report format, exit codes, policy file format,
-overlay files format, rule matching semantics, rule precedence semantics,
-and a reference for the policy files grammar.
-
-(VI) Maintain stricter separation between YAML parsing and data model
----------------------------------------------------------------------
-
-Remove all YAML dictionary access from the data model init code.
-
-The tool was already very careful about separating the data model from the
-parsed YAML dictionaries, but some minimal YAML parsing leaked into objects
-initialization logic. This is now fully removed.
-
-The tool's python code has below design:
-
-    KernelConfig      # internal model, typed .config symbols repository
-    KernelConfigFile  # parser
-
-    Policy            # internal model, typed policy rules repository
-    PolicyFile        # parser
-
-    PolicyOverlay     # internal model, typed overrides repository
-    PolicyOverlayFile # parser
-
-    Schema            # internal model, dictionary-like
-    SchemaFile        # parser
-
-(VII) Tighten policy checking
------------------------------
-
-Allow pattern rules with `expected: enabled`.
-
-Make explicit rules poke a hole in name_pattern rules, or modify it.  For
-example, below policy:
-
-    rules:
-      - name_pattern: CONFIG_CC_HAS_COUNTED_BY
-        expected: enabled
-        severity: fatal
-
-      - name: CONFIG_CC_HAS_COUNTED_BY_PTR
-        expected: enabled
-        severity: low
-
-If the .config has CONFIG_CC_HAS_COUNTED_BY_PTR disabled, then the conflict
-will be reported with a low (instead of fatal) severity.
-
-Moreover:
-
-* Report conflicting expectations when a symbol matches multiple pattern
-  rules.
-
-* Report an issue if an `expected: enabled` pattern matches no .config
-  enabled symbols.
-
-* Reject invalid .config syntax, repeated CONFIG_* definitions, and policy
-  overlays containing duplicate rules.
-
-* Let pattern rules matching non-tristate symbols report type mismatches.
-
-* Update the PREEMPT_RT policy for CONFIG_DEBUG_FS_ALLOW_{ALL,NONE} and
-  CONFIG_DEBUG_INFO.  Correct the CONFIG_DEBUG_KERNEL rationale.  Add entry
-  for CONFIG_RCU_NOCB_CPU.  Incorporate further review feedback.
-
-(VIII) Move the auditconfig Makefile target to PQ end
------------------------------------------------------
-
-Place the `auditconfig` Makefile target after the Python tool and its
-documentation, so it does not block review and merging of the tool itself.
-
-Thanks!
-
-8<-----
-
-Ahmed S. Darwish (11):
-  kconfig-audit: Add schema for policy files
-  kconfig-audit: Introduce a PREEMPT_RT configuration policy
-  kconfig-audit: Add the configuration checker code
-  Documentation: Describe kconfig-audit usage and design
-  kconfig-audit: Split policy schema for component reuse
-  kconfig-audit: Introduce policy overlays schema
-  kconfig-audit: Add support for policy overlays
-  Documentation: kconfig-audit: Describe policy overlays
-  MAINTAINERS: Add entry for kernel configuration audit
-  kconfig: Introduce auditconfig target
-  Documentation: Describe auditconfig build target
-
- Documentation/admin-guide/README.rst          |   29 +
- .../real-time/kernel-configuration.rst        |    3 +
- Documentation/tools/index.rst                 |    1 +
- Documentation/tools/kconfig-audit.rst         |  628 +++++++++
- MAINTAINERS                                   |   10 +
- scripts/kconfig/Makefile                      |   25 +
- tools/kconfig-audit/audit.py                  | 1151 +++++++++++++++++
- tools/kconfig-audit/policy/preempt_rt.yml     |  179 +++
- .../schema/policy-overlay-v1.yml              |   49 +
- tools/kconfig-audit/schema/policy-v1.yml      |   40 +
- tools/kconfig-audit/schema/rule.yml           |  117 ++
- 11 files changed, 2232 insertions(+)
- create mode 100644 Documentation/tools/kconfig-audit.rst
- create mode 100755 tools/kconfig-audit/audit.py
- create mode 100644 tools/kconfig-audit/policy/preempt_rt.yml
- create mode 100644 tools/kconfig-audit/schema/policy-overlay-v1.yml
+kconfig-audit validates the passed kernel's .config against a selected
+configuration policy.
+
+Define the YAML schema for kconfig-audit policy files, and document the
+purpose of each field.
+
+Signed-off-by: Ahmed S. Darwish <darwi@linutronix.de>
+---
+ tools/kconfig-audit/schema/policy-v1.yml | 139 +++++++++++++++++++++++
+ 1 file changed, 139 insertions(+)
  create mode 100644 tools/kconfig-audit/schema/policy-v1.yml
- create mode 100644 tools/kconfig-audit/schema/rule.yml
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/tools/kconfig-audit/schema/policy-v1.yml b/tools/kconfig-audit/schema/policy-v1.yml
+new file mode 100644
+index 000000000000..10672226415b
+--- /dev/null
++++ b/tools/kconfig-audit/schema/policy-v1.yml
+@@ -0,0 +1,139 @@
++# SPDX-License-Identifier: GPL-2.0-only
++
++"$schema": "https://json-schema.org/draft-07/schema#"
++
++title: kconfig-audit policy schema
++type: object
++required: [api_version, kind, rules]
++additionalProperties: false
++
++properties:
++  api_version:
++    type: string
++    const: kconfig-audit.kernel.org/v1
++
++  kind:
++    type: string
++    const: Policy
++
++  #
++  # Optional base URL for the documentation page used by rationale
++  # links.  See `docs_hint`.
++  #
++  docs_url:
++    type: string
++    format: uri
++
++  rules:
++    type: array
++    minItems: 1
++    items:
++      type: object
++      oneOf:
++        - required: [name]
++        - required: [name_pattern]
++      allOf:
++        - if:
++            required: [name]
++          then:
++            not:
++              required: [pattern_prio]
++      required: [expected, severity]
++      additionalProperties: false
++
++      properties:
++        #
++        # Exact kernel configuration symbol to check.
++        #
++        # Example: CONFIG_PREEMPT_RT
++        #
++        name:
++          type: string
++          pattern: '^CONFIG_[A-Z0-9_]+$'
++
++        #
++        # Regex matching one or more kernel configuration symbols.
++        #
++        # Example: CONFIG_DEBUG_.*
++        #
++        name_pattern:
++          type: string
++          format: regex
++
++        #
++        # Optional priority for a pattern rule.
++        #
++        # Higher numbers imply a higher priority.  All pattern rules have a
++        # default priority of zero, so specifying a zero here is of no use.
++        #
++        pattern_prio:
++          type: integer
++          minimum: 1
++          maximum: 100
++
++        #
++        # Expected value for the matching kernel configuration option.
++        #
++        # Values:
++        #
++        #   enabled  option is expected to be enabled (built-in or module).
++        #   disabled option is expected to be either absent or unset.
++        #   neutral  option can be enabled or disabled. This is used to exempt
++        #            one or more symbols from a `name_pattern` rule.
++        #
++        expected:
++          type: string
++          enum: [enabled, disabled, neutral]
++
++        #
++        # Issue severity to report when the configuration rule is not met.
++        #
++        # Higher severities should be reserved for rules affecting correctness.
++        #
++        severity:
++          type: string
++          enum: [fatal, high, medium, low, info]
++
++        #
++        # Optional documentation anchor for this rule.
++        #
++        # The rationale URL is built from `docs_url` plus an HTML fragment
++        # identifier.
++        #
++        # If `docs_hint` is set to `config`, then the HTML fragment id is
++        # derived from the kernel configuration symbol name:
++        #
++        #   CONFIG_DRM  ->  #config-drm
++        #
++        # For example, with below docs_url:
++        #
++        #   https://docs.kernel.org/core-api/real-time/kernel-configuration.html
++        #
++        # and the symbol entry:
++        #
++        #   - name: CONFIG_DRM
++        #     expected: disabled
++        #     severity: info
++        #     docs_hint: config
++        #
++        # the rationale URL becomes:
++        #
++        #   https://docs.kernel.org/core-api/real-time/kernel-configuration.html#config-drm
++        #
++        # If `docs_hint` is any other string, that string is used directly as
++        # the HTML fragment identifier.
++        #
++        docs_hint:
++          type: string
++          anyOf:
++            - const: config
++            - pattern: '^\S+$'   # URI fragments cannot have spaces
++
++        #
++        # Optional human-readable explanation for the rule.
++        #
++        # This text should explain why the option is expected to have the given
++        # value, and may span multiple lines.
++        #
++        rationale:
++          type: string
 -- 
 2.56.0
 
