@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796353775;
-	b=w0VsVgHxtTxooCfsmveDlZfC3ooeOWCovb1GOxD4isL5vuRxa6MWXHBNHsGFw91HMtYe
-	 27MzNe8GoK8fkth2RnjbLyaR5CpS7hLP/cxUSJTDVu45rMEFMNIMX3af11tQ9039NueiS
-	 kIPd6bNULIDxmFrrRQjktHuzG3pl3yjH0PQnBCS7fl7wewhmetMgWzdT8ejmy8cfHvcNm
-	 0xe5a7qCcxymSoajJA5UtUvlbpaC5QBZMDo/SjpgQTbtPByNYcuogOMDUxik3W08CifKC
-	 EZxyJNjk7tQhK7QHHjDAUHuZxTy0M/l2EM6FQ8X8nZRsJ/sYZmCw/xFGHpyqxjqrJCw==
+	t=1796365989;
+	b=smnaZshyRsSQNhfUqrxH5cbEFIUboTq7KNt/ncqXZTLq4cDN6T+LrMmoU1uBSVh+fPjo
+	 Yeok0sPLPwE5Bc5xSVZb7UXcJASjXWnTY5l4KGME3YLgpgJqDyvge2YrTIM12k5Kwq3u8
+	 YQCSVxUShiyZ0Jxm7VvyfKiZ2DlL4jhbbcXoCSi/E2YZiWRFIrdO7Sn6oERaITU4l7xcw
+	 6VJgcFQSEB3OpsOIfOty7LiGj68nGxA2vGW0BgR+Kb1Or/vGlQ/ccvHDyWgDo5b9Khx8a
+	 ODSnFl4hf/4ohqYcP9b8Ohzh2FrSfDzO4tOQfggPR8DN8MOmKTSXE2EoBOqnoIkvF4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796353775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365989;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=chXcGVg7OIbCkbwkzBWiSfXxYiHYwL3si7u42P6SITM=;
-	b=w15Mx0dMVXnDkBN177otRbvGqq+lRKjM9mQDUDqBta4nb2buYJmGjaw+M4bqhShGu5qj
-	 WCFyeXBwEJLVT9raWziUNqmniXHbFbBaUXhbg9gQpnZ53xBlH9ZQi5s3iX0wMpSdKO34W
-	 m1GpPzuY3u6rrmYGqtwWmDEJFWY3sSV4Rmr3Jb7Xsl9AiTN1IAj/Q6+RKe4Rp0Q5Nktij
-	 9CuL49Ys6zfqb50NCPDbGv3n0wYiPsHS/kH+h672/E8ji9E1dLYpDF4hXTpR9kGlsz5m3
-	 VIQ6f6OZt8NWnn0BcSgEgE843hN2Yt/ErlPYM5KJLIi0/aUHpEOrM9q/bcW0dDAmLLQ==
+	bh=89ph9MkyhWkeVwe61ccqhTx0Kovjo4a+BhHEgmsgv0k=;
+	b=tyTcuI1M96+aztaSLDSnHgwLNs3KwNZ44QcWIpTvNqBsrJmQxUyctPp0vJCkNBXE6RXu
+	 Cc6ogkuVTNynYeHIMJ9COaqZ3ZYfU5421rg5jix25KN+EaS6S2PhPog22AJx6O00voI2w
+	 yg3xsKRtdamaGSqOKM+GbiYYMkAvgWCZD9NWRnj6eUHYBVTBnhjtvkSB26WUnPuo0/T/j
+	 CWzrGrHAaqzxi+gcLYSvhkl4eDnhuKQ1HGhm32kaElTNa4arKXSpc4TiI0NLHjx1F66Zb
+	 woOwrILQigm3aZvoMaDnZhlfWdpfSdsJqSHCnw2AKNbSuHRcXhmO3yV//Mf/cGsdlZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y2eRSNYA;
-	arc=none smtp.remote-ip=95.215.58.77
-Received: from mta1.migadu.com (out-77.mta1.migadu.com [95.215.58.77])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Xu/vTMC+";
+	arc=none smtp.remote-ip=95.215.58.25
+Received: from mta1.migadu.com (out-25.mta1.migadu.com [95.215.58.25])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D49E0606A322
-	for <linux-rt-devel@lists.linux.dev>; Fri,  4 Dec 2026 03:09:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D49E0606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71A95606A332
+	for <linux-rt-devel@lists.linux.dev>; Fri,  4 Dec 2026 06:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71A95606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y2eRSNYA
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Xu/vTMC+
 X-Envelope-To: linux-rt-devel@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=WFIaRxyY4MPyj6z/HclbT6a4lBAvwrMO9Hm2EtG8TgI=;
+DKIM-Signature: a=rsa-sha256; bh=OoyZ7olSwN4DATd1io9fWyDTvHY92Qzz10rLUwJhqCs=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796353772; v=1; x=1796958572;
- b=Y2eRSNYAiXHU/tNesSR4aQGnYvwoqbF42ZIauRPQzXhWuAbKvY+51gCxsIpVZQuzXWL71Q+w
- x5oo0JibojyqgQl843dt447YOccH551tKtv6rnRUqj+SNr5AGl99K3xFenpbZaXo35R+hwOKOgT
- bI3vH6Nz0OFYwDqYbjDZJxvY=
+ t=1796365986; v=1; x=1796970786;
+ b=Xu/vTMC+SIFwVjXmROXJfP02/SY/tIcEJujYbn44NcKltfUDrnisU/H8VgABAPW9sjtPa2R4
+ Gx2GU/WZDkC8FLUARkP8ASxzoz0wJrD5Sxv7CGAARQFbG6L5BkIrpMszxIO+pNTk+qtOL4ms0FH
+ pM4sG9d1/1B1sM/HQoT9HFsU=
 X-Envelope-To: linux-rt-devel@lists.linux.dev
-Received: by mta11.migadu.com with ESMTPS id 6b20903da0a6cc25;
-	Fri, 04 Dec 2026 03:09:31 +0000
-X-Mizu-Trace-ID: 6b20903da0a6cc25
+Received: by mta12.migadu.com with ESMTPS id af2ea1f6b4bfda5e;
+	Fri, 04 Dec 2026 06:33:04 +0000
+X-Mizu-Trace-ID: af2ea1f6b4bfda5e
 X-Migadu-Flow: FLOW_OUT
 From: xu.xin@linux.dev
 To: david@kernel.org
@@ -130,12 +130,12 @@ Cc: Felix.Kuehling@amd.com,
 	yuanchu@google.com,
 	ziy@nvidia.com,
 	zokeefe@google.com
-Subject: Re: [PATCH 26/32] mm/ksm: look up the folio again in cmp_and_merge_page()
-Date: Fri,  4 Dec 2026 11:08:54 +0800
-Message-Id: <20261204030854.515947-1-xu.xin@linux.dev>
+Subject: Re: [PATCH 28/32] mm/ksm: don't convert a shared anon folio into a KSM folio
+Date: Fri,  4 Dec 2026 14:32:27 +0800
+Message-Id: <20261204063227.646753-1-xu.xin@linux.dev>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261129-fixes_core_3-v1-26-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-26-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-28-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-28-f66094116801@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -147,51 +147,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> From: Chris Mason <mason@kernel.org>
+> So far we were under the assumption that only VM_MERGEABLE VMAs may
+> contain KSM folios, because we unmerge when clearing VM_MERGEABLE, and
+> KSM only merges within VM_MERGEABLE VMAs. Various infrastructure (e.g.,
+> rmap walks) relies on related properties: for example that a KSM folio
+> is always mapped at rmap_item->address, also in child processes.
 > 
-> try_to_merge_two_pages() gets a page (not a folio) passed and can end
-> up splitting a large folio in try_to_merge_one_page().
+> We ignored one scenario: turning a COW-shared folio into a KSM folio in
+> one process will make all processes mapping it suddenly see a KSM
+> folio, even if VM_MERGEABLE is not set for them.
 > 
-> However, cmp_and_merge_page() does not look up the page's folio again
-> after possibly splitting it, but compares the stale folio against
-> tree_folio since commit a35d8872dae7 ("mm: remove PageTransCompound()").
+> Consequently, rmap walks can miss such folio mappings, resulting in
+> the KSM folio no longer being reclaimable or migratable.
 > 
-> Consequently, we can end up locking a folio we hold no reference on and
-> never unlocking it, but unlocking another folio that someone else might
-> have locked instead.
+> Worse, if such a process calls mremap() while the kernel is migrating a
+> KSM folio, mremap() moves the migration entry that try_to_migrate()
+> installed, and remove_migration_ptes() will not find it at its new
+> address. Once migration frees the source folio, the moved PTE still
+> holds a migration entry that refers to the freed, and possibly already
+> reused, folio: the next access through that PTE will hang, or worse.
 > 
-> Let's fix it by looking up the folio after calling
-> try_to_merge_two_pages().
+> Further, if ksmd scans the child, rmap walks will not even find the
+> parent's VMA: the child's rmap_item references the child's anon_vma,
+> which the parent's VMA is not linked into.
 > 
-> This has medium urgency, as ksmd can leave a folio locked.
+> Let's fix it all by refusing to convert a folio into a KSM folio if it
+> might be shared with another mm. When merging two folios that are not
+> KSM folios yet, try both directions: as long as one folio is not shared,
+> we can merge.
+
+Hi David, two quick thoughts:
+
+1. Dose refusing to merge two CoW-shared folios might reduce merging
+efficiency in some workloads (e.g., QEMU)? I' wondering if we have another
+approach instead of blocking it, could we store the original folio's
+folio_anon_vma() (and linear_page_index) in rmap_item under the folio lock
+and drop the addr check in rmap_walk_ksm()? That would allow rmap_walk_ksm()
+to find the parent's VMA even without VM_MERGEABLE or after mremap().
+
+Or does exposing KSM folios to non-VM_MERGEABLE VMAs still break too many
+other mm assumptions?
+
+2. If blocking two CoW-shared merges is the only viable option, it's deserved to
+explicitly document this limitation in Documentation/admin-guide/mm/ksm.rst.
+
 > 
-> Fixes: a35d8872dae7 ("mm: remove PageTransCompound()")
+> Shared folios can still be merged into an existing KSM folio, the shared
+> zeropage or an identical folio that is not shared. Only identical folios
+> that are all shared will no longer be merged, which should be fine for
+> the known use cases.
+> 
+> Note that other processes might only hold a swap entry for the folio,
+> and map it after swapping it in. As the previous commit only copies KSM
+> folios at swap-in into VMAs without VM_MERGEABLE, also refuse to convert
+> a folio that is in the swap cache, unless we can free the swap entry.
+> 
+> This has medium urgency, as an unprivileged process can trigger a
+> use-after-free if KSM is enabled.
+> 
+> Fixes: 80e148226028 ("ksm: share anon page without allocating")
+> Fixes: 5beb49305251 ("mm: change anon_vma linking to fix multi-process server scalability issue")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify comment and description ]
+> Reported-by: Chris Mason <mason@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > ---
->  mm/ksm.c | 2 ++
->  1 file changed, 2 insertions(+)
+>  mm/ksm.c | 47 ++++++++++++++++++++++++++++++++++++++++++-----
+>  1 file changed, 42 insertions(+), 5 deletions(-)
 > 
-> diff --git a/mm/ksm.c b/mm/ksm.c
-> index 444bb7bb62cfe..90cc83275764d 100644
-> --- a/mm/ksm.c
-> +++ b/mm/ksm.c
-> @@ -2361,6 +2361,8 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
->  
->  		kfolio = try_to_merge_two_pages(rmap_item, page,
->  						tree_rmap_item, tree_page);
-> +		/* We might have split the folio. */
-> +		folio = page_folio(page);
->  		tree_folio = page_folio(tree_page);
->  		/*
->  		 * If both pages we tried to merge belong to the same (large)
-> 
-> -- 
-> 2.56.1
-> 
-
-Simple enough, and make sense.
-
-Reviewed-by: Xu Xin (vivo) <xu.xin@linux.dev>
