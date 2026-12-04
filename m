@@ -1,141 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365989;
-	b=smnaZshyRsSQNhfUqrxH5cbEFIUboTq7KNt/ncqXZTLq4cDN6T+LrMmoU1uBSVh+fPjo
-	 Yeok0sPLPwE5Bc5xSVZb7UXcJASjXWnTY5l4KGME3YLgpgJqDyvge2YrTIM12k5Kwq3u8
-	 YQCSVxUShiyZ0Jxm7VvyfKiZ2DlL4jhbbcXoCSi/E2YZiWRFIrdO7Sn6oERaITU4l7xcw
-	 6VJgcFQSEB3OpsOIfOty7LiGj68nGxA2vGW0BgR+Kb1Or/vGlQ/ccvHDyWgDo5b9Khx8a
-	 ODSnFl4hf/4ohqYcP9b8Ohzh2FrSfDzO4tOQfggPR8DN8MOmKTSXE2EoBOqnoIkvF4Q==
+	t=1796369784;
+	b=D2bsCjvCJvRgxs5zKMAC4lxNk6dbQ7jtKuDJTD4mlSfOdK8MCHLj2CVQA3f9zMpfnpd7
+	 UGUghJ8BC5RgQ2gfrgtHceGCPabJbEyG3jes7q1Dnh+0bCzp2rfceoiE8ukiI3AISnXr0
+	 5dbn7i/QbZkrteGY0B+m8yHcJ1r/DB/gjYSyybUKBy7oFYvbrnzLXkkZaX+9mKFhTk3+G
+	 Uv3xIMQ13y1m5nV+GvqJ+3Prv0MuSrpr0yACCOQ5k8BCaU8cPAJCIx1MCDZY6B3YUQ72+
+	 a+2H1eYKENJJ9w+IbPnRyiDGjx+jB8vmHhwdSCHz29utE381c7qPDfkul9tL3grOBNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365989;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=89ph9MkyhWkeVwe61ccqhTx0Kovjo4a+BhHEgmsgv0k=;
-	b=tyTcuI1M96+aztaSLDSnHgwLNs3KwNZ44QcWIpTvNqBsrJmQxUyctPp0vJCkNBXE6RXu
-	 Cc6ogkuVTNynYeHIMJ9COaqZ3ZYfU5421rg5jix25KN+EaS6S2PhPog22AJx6O00voI2w
-	 yg3xsKRtdamaGSqOKM+GbiYYMkAvgWCZD9NWRnj6eUHYBVTBnhjtvkSB26WUnPuo0/T/j
-	 CWzrGrHAaqzxi+gcLYSvhkl4eDnhuKQ1HGhm32kaElTNa4arKXSpc4TiI0NLHjx1F66Zb
-	 woOwrILQigm3aZvoMaDnZhlfWdpfSdsJqSHCnw2AKNbSuHRcXhmO3yV//Mf/cGsdlZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369784;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=27dluXQVCFPvc8UqyCOI82aJ5NNDQ8/Z+7xdTrjf9eI=;
+	b=I12Cv9PinmUaw1vPatLaLrcNk+BH38AM1ANkJPH84vdf8E92bPW+VmEWrQhjZaXZ/N0G
+	 oBvDV6Up1I0m3KV7VgQ12YfN3FFLh7CDbSmvmdBC5Dt6ErxGi61bD4f6ECnMjPyivIQUD
+	 RFbHgFaUWaPnDyoKRyWAyWfBOjuZGQBiC9yWEvAWvJOppBPKVILKKo6UzlwmQ9imn4m2D
+	 eCdQYpRF8U79BmGmL2PG0kFTd/34N5W7h4cDIN8USuYm5k6AAE1kyhr2OZFKmho154sfY
+	 sjCvTFWv93dvrQsHaz5cfQXMaZfg1MOQvQw1FTzNVBUPPyc8tpv2rmbGfxhiH1X/5IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Xu/vTMC+";
-	arc=none smtp.remote-ip=95.215.58.25
-Received: from mta1.migadu.com (out-25.mta1.migadu.com [95.215.58.25])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1yE0B789;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="1mjW7xE/";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71A95606A332
-	for <linux-rt-devel@lists.linux.dev>; Fri,  4 Dec 2026 06:33:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71A95606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EE7B606A32C
+	for <linux-rt-devel@lists.linux.dev>; Fri,  4 Dec 2026 07:36:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EE7B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Xu/vTMC+
-X-Envelope-To: linux-rt-devel@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=OoyZ7olSwN4DATd1io9fWyDTvHY92Qzz10rLUwJhqCs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796365986; v=1; x=1796970786;
- b=Xu/vTMC+SIFwVjXmROXJfP02/SY/tIcEJujYbn44NcKltfUDrnisU/H8VgABAPW9sjtPa2R4
- Gx2GU/WZDkC8FLUARkP8ASxzoz0wJrD5Sxv7CGAARQFbG6L5BkIrpMszxIO+pNTk+qtOL4ms0FH
- pM4sG9d1/1B1sM/HQoT9HFsU=
-X-Envelope-To: linux-rt-devel@lists.linux.dev
-Received: by mta12.migadu.com with ESMTPS id af2ea1f6b4bfda5e;
-	Fri, 04 Dec 2026 06:33:04 +0000
-X-Mizu-Trace-ID: af2ea1f6b4bfda5e
-X-Migadu-Flow: FLOW_OUT
-From: xu.xin@linux.dev
-To: david@kernel.org
-Cc: Felix.Kuehling@amd.com,
-	James.Bottomley@HansenPartnership.com,
-	airlied@redhat.com,
-	akpm@linux-foundation.org,
-	alex.sierra@amd.com,
-	alex@shazbot.org,
-	apopple@nvidia.com,
-	ast@kernel.org,
-	axelrasmussen@google.com,
-	balbirs@nvidia.com,
-	baohua@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	baoquan.he@linux.dev,
-	bigeasy@linutronix.de,
-	byungchul@sk.com,
-	chengming.zhou@linux.dev,
-	cl@gentwo.org,
-	clrkwllms@kernel.org,
-	dave.jiang@intel.com,
-	dave@stgolabs.net,
-	dev.jain@arm.com,
-	djbw@kernel.org,
-	gorcunov@gmail.com,
-	gourry@gourry.net,
-	hagen@jauu.net,
-	hao.li@linux.dev,
-	harry@kernel.org,
-	hughd@google.com,
-	jack@suse.cz,
-	jannh@google.com,
-	jgg@ziepe.ca,
-	jhubbard@nvidia.com,
-	joshua.hahnjy@gmail.com,
-	kas@kernel.org,
-	kasong@tencent.com,
-	kraxel@redhat.com,
-	lance.yang@linux.dev,
-	liam@infradead.org,
-	linmiaohe@huawei.com,
-	linux-cxl@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-rt-devel@lists.linux.dev,
-	ljs@kernel.org,
-	manfred@colorfullife.com,
-	mason@kernel.org,
-	matthew.brost@intel.com,
-	mgorman@suse.de,
-	mhocko@suse.com,
-	muchun.song@linux.dev,
-	nico.pache@linux.dev,
-	osalvador@suse.de,
-	peterx@redhat.com,
-	qi.zheng@linux.dev,
-	rakie.kim@sk.com,
-	riel@surriel.com,
-	rientjes@google.com,
-	roman.gushchin@linux.dev,
-	rostedt@goodmis.org,
-	rppt@kernel.org,
-	ryan.roberts@arm.com,
-	shakeel.butt@linux.dev,
-	shivankg@amd.com,
-	shy828301@gmail.com,
-	sj@kernel.org,
-	song@kernel.org,
-	stable@vger.kernel.org,
-	stevensd@chromium.org,
-	surenb@google.com,
-	usama.arif@linux.dev,
-	vbabka@kernel.org,
-	vivek.kasireddy@intel.com,
-	wangkefeng.wang@huawei.com,
-	weixugc@google.com,
-	willy@infradead.org,
-	xu.xin@linux.dev,
-	ying.huang@linux.alibaba.com,
-	yuanchu@google.com,
-	ziy@nvidia.com,
-	zokeefe@google.com
-Subject: Re: [PATCH 28/32] mm/ksm: don't convert a shared anon folio into a KSM folio
-Date: Fri,  4 Dec 2026 14:32:27 +0800
-Message-Id: <20261204063227.646753-1-xu.xin@linux.dev>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261129-fixes_core_3-v1-28-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-28-f66094116801@kernel.org>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1yE0B789;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=1mjW7xE/
+Date: Fri, 4 Dec 2026 08:36:19 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796369780;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=27dluXQVCFPvc8UqyCOI82aJ5NNDQ8/Z+7xdTrjf9eI=;
+	b=1yE0B789prI/XowcS2vWOj1kiV8VNl3sl0k+kX6kPxBJN08SslIGt8j2ZF8g7wStkXrEfk
+	c5OWnuGOCj5fyAmaKgcWoIgPvkOtg7Shffp0FCztBuOC1xIy4JNg9pSEcu5gUjvZMLE7PA
+	DS4yiT8dUBsvfTbQ6wdeHCPfvJ2g26fxbhM+5CA7Bbo/QgSfBdpbKuxnNFJ2/nfFcpWCZm
+	Ak2jm64kviSwrsT9c7o1GbA4mLAcwq8xTJ6PUHwaDtY5bOMB3iGbizMx+9iLWaBkz8J2xA
+	7Eu1DIE3BO0ga/NJCOxAYlDAPy0MyN007l5Sac6uLMFCumjQzc3a4DsnkWRqNQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796369780;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=27dluXQVCFPvc8UqyCOI82aJ5NNDQ8/Z+7xdTrjf9eI=;
+	b=1mjW7xE/4xPjd91m+a5m43jiHRBQRxkTKHbK/zKPw+G6eRsaIiQhj+r/HtB6XaJxDppsER
+	wE6e6Ec67lUgQeAw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Rosen Penev <rosenp@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH 1/2] gpio: mvebu: restore suspend-time irq masks under
+ gc->lock
+Message-ID: <20261204073619.WtUqMqas@linutronix.de>
+References: <20261203225820.83277-1-rosenp@gmail.com>
+ <20261203225820.83277-2-rosenp@gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -145,72 +78,26 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261203225820.83277-2-rosenp@gmail.com>
 
-> So far we were under the assumption that only VM_MERGEABLE VMAs may
-> contain KSM folios, because we unmerge when clearing VM_MERGEABLE, and
-> KSM only merges within VM_MERGEABLE VMAs. Various infrastructure (e.g.,
-> rmap walks) relies on related properties: for example that a KSM folio
-> is always mapped at rmap_item->address, also in child processes.
-> 
-> We ignored one scenario: turning a COW-shared folio into a KSM folio in
-> one process will make all processes mapping it suddenly see a KSM
-> folio, even if VM_MERGEABLE is not set for them.
-> 
-> Consequently, rmap walks can miss such folio mappings, resulting in
-> the KSM folio no longer being reclaimable or migratable.
-> 
-> Worse, if such a process calls mremap() while the kernel is migrating a
-> KSM folio, mremap() moves the migration entry that try_to_migrate()
-> installed, and remove_migration_ptes() will not find it at its new
-> address. Once migration frees the source folio, the moved PTE still
-> holds a migration entry that refers to the freed, and possibly already
-> reused, folio: the next access through that PTE will hang, or worse.
-> 
-> Further, if ksmd scans the child, rmap walks will not even find the
-> parent's VMA: the child's rmap_item references the child's anon_vma,
-> which the parent's VMA is not linked into.
-> 
-> Let's fix it all by refusing to convert a folio into a KSM folio if it
-> might be shared with another mm. When merging two folios that are not
-> KSM folios yet, try both directions: as long as one folio is not shared,
-> we can merge.
+On 2026-12-03 14:58:19 [-0800], Rosen Penev wrote:
+> --- a/drivers/gpio/gpio-mvebu.c
+> +++ b/drivers/gpio/gpio-mvebu.c
+> @@ -1069,50 +1105,18 @@ static int mvebu_gpio_resume(struct platform_device *pdev)
+>  	 * unmasking one behind its back leaves an asserted level line that
+>  	 * nobody masks. Restore only bits the irqchip cache still has set.
+>  	 *
+> -	 * Snapshot the caches under the raw spinlock, but release it before
+> -	 * the regmap writes below: regmap_write() takes a sleepable lock on
+> -	 * PREEMPT_RT.
+> +	 * Hold gc->lock across the writes so the restore cannot race the
+> +	 * mask/unmask handlers, which update the cache and write the mask
+> +	 * registers under the same lock.
+>  	 */
 
-Hi David, two quick thoughts:
+Why was the gc-lock being sleepy on PREEMPT_RT issue in the previous
+patch but not here?
 
-1. Dose refusing to merge two CoW-shared folios might reduce merging
-efficiency in some workloads (e.g., QEMU)? I' wondering if we have another
-approach instead of blocking it, could we store the original folio's
-folio_anon_vma() (and linear_page_index) in rmap_item under the folio lock
-and drop the addr check in rmap_walk_ksm()? That would allow rmap_walk_ksm()
-to find the parent's VMA even without VM_MERGEABLE or after mremap().
-
-Or does exposing KSM folios to non-VM_MERGEABLE VMAs still break too many
-other mm assumptions?
-
-2. If blocking two CoW-shared merges is the only viable option, it's deserved to
-explicitly document this limitation in Documentation/admin-guide/mm/ksm.rst.
-
-> 
-> Shared folios can still be merged into an existing KSM folio, the shared
-> zeropage or an identical folio that is not shared. Only identical folios
-> that are all shared will no longer be merged, which should be fine for
-> the known use cases.
-> 
-> Note that other processes might only hold a swap entry for the folio,
-> and map it after swapping it in. As the previous commit only copies KSM
-> folios at swap-in into VMAs without VM_MERGEABLE, also refuse to convert
-> a folio that is in the swap cache, unless we can free the swap entry.
-> 
-> This has medium urgency, as an unprivileged process can trigger a
-> use-after-free if KSM is enabled.
-> 
-> Fixes: 80e148226028 ("ksm: share anon page without allocating")
-> Fixes: 5beb49305251 ("mm: change anon_vma linking to fix multi-process server scalability issue")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->  mm/ksm.c | 47 ++++++++++++++++++++++++++++++++++++++++++-----
->  1 file changed, 42 insertions(+), 5 deletions(-)
-> 
+Sebastian
