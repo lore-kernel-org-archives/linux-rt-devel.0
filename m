@@ -1,47 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389323;
-	b=ZbbPggld/FVrno02RMhx1w5/C8EVPNfzpQkUrXcZd4bOP9RDFdWHUVteE9mtT+FEl6k5
-	 G9bQZ2gpZYeb7CN5kNvsccyVBuyRw4aocc2sp0u53UXfWL/BWi01JxPZi2M1Eu2rtUxKD
-	 4miYLJ8+ik2RGMsrPqqkycQUBxWvo7whbIRLFqtZ00rSE2GXgcgSlLDw2oXZAQn07yBDm
-	 CrT+WQIlnWjKcrzGFvtsJdQtQdEWuaMMQw09ebpZLqIRTLT4dRxD3TTijR3duyuZboSWW
-	 OqKdoYDokFXXtVQvUSabv88Ve7J2GQrNYZ3ZgtEGtzfdJfGEoQvS4M8k17lMP5rA2nQ==
+	t=1796405218;
+	b=dkUBDpZUoUMa+2WH/ZP4hU6Akm5uOr2+zVMYhCghXnc3vL/68VqYcFVVXlEgV+y08x3d
+	 T39PIc519cpIyxtoWe9DqvtBwW4CiEnFkPGwbyKVdSpSupZYEQGOcUpLQxm8UiKIaW9lm
+	 9niRXmT5J2RabF8y+n2qp4kZqus+dVEoRGtsLG+8hjNJIRSC1ptOVaDkofS3kKUwNVFXB
+	 2GKrhPAo6sOLwGeOkvORsZv4+2s+MLo9G/3TTCIosCOR6SDK36827laYD0CSeYLRp3SR8
+	 JZBQ/mlvm7ZE5vRuxb+i2SyDN7ccLDBWkDqAK1BtahCgvQmK6jh5Xs18c4qwssC1bwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389323;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eqzOF040bBoDF388Yns7C2JKH2vToCCddYj2revtCrI=;
-	b=wruicRcyL5bMd+qoKxzqk3+mzbDzIjWA2WwW50bWZiQCXrcT1UIP/5c+U0ndqTTHSCD0
-	 7LYbW62KuDTqU/FvO97Hl8pk8CO7rubOK90nsW4QpSUMJXZWH0iTMCKaSeX1q58nank/1
-	 Spt1Ne15lH2D7zBcNQYD7P99vVwCV+9A+JKgw121ToLLB4VN9kDsRioffKwrTKBaFkhpt
-	 VVnMiCDZeoROXpo16B+H+laf5r59cqmQhmNGRK8fzPDYBkzkihYL+Gd6I9Vzez2Kl/E8s
-	 Mz4/a1NvhOoIrG8MANavYB2F7oCQCnBcBUSk8Uyma2TWf0dFStbJh8lkse+KaHKh+cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405218;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Ty5jLbtYal5Uz/h1pVnlkSEcTV/f2n1quS8FKsKaS2M=;
+	b=H5O+F9rItG1HJEQHBycN9ndGLJZodzhHgm1R4FHlNm0a0vcVnGcPtPDMrSS7zEdT8mYS
+	 ULwpPbe8XMXpGs6KIWvRq+egR0GUy18vuYHm1qjPnszQdGl27XmZg7cCVCHTrm/LKtCwp
+	 xc23Ckk5tSnDZSWTHmcHnYM6cl5ETpVDHvWNQ9bRdCY8HmbK0yFaHyNYORH1OlaYOKj/8
+	 q2SGslOM/DCelb80GcAkdWfeepqb6vURe9Zdcpu+I+7FiOTOo/TpnVClHvcSmy1NypbWN
+	 VapQ57s+NKxBwPOu0K9Q6+HCcgVVEEtwOOgrfXR0PD9gcDaDQoMMAAydwBOaNoqixEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2rKpGAr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b="DtP/wwLu";
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74D5F606A32F;
-	Fri,  4 Dec 2026 13:02:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A1B4606A322;
+	Fri,  4 Dec 2026 17:26:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A1B4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2rKpGAr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 710811F000CE;
-	Fri,  4 Dec 2026 13:01:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389323;
-	bh=eqzOF040bBoDF388Yns7C2JKH2vToCCddYj2revtCrI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=c2rKpGArp6DqO5awIxog6QkurcTlZYt6VNkvRcqZ+SiactRqW7pGGWGbTHBT8790R
-	 dILMOhQ77LdR+qJN/ezWNOsFeXDgWYMtrQUsvU5FiwYByc05f0e3qpQL2j1ygRJIhA
-	 Ys7fgA/5xrc1DU9Zpwuqqdthcxm3trfB/hjzkmlq/Y/Hk8vYH6liI5dshYldUFyW+V
-	 TvKjOIYj8KnmPQwLECGNoEq1Kpym/aujOvMz0AnK26vkTH4hnmEx8j/K22g7w7Ro3h
-	 Hyq0mY8ZsDiehwD/nTMPhI+iOK+2wdeHA3kwIiY2/jRVEJNh0ST2Zp36vU8m+9MEQz
-	 nY6kvJASP8U9A==
-Message-ID: <03bdc019-a952-43d9-94e3-1a31d746e765@kernel.org>
-Date: Fri, 4 Dec 2026 14:01:42 +0100
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DtP/wwLu
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=Ty5jLbtYal5Uz/h1pVnlkSEcTV/f2n1quS8FKsKaS2M=; b=DtP/wwLuERM+JjzsX9LLzUjSTM
+	Wzom+CUNVo5WD/D3gEySIufw/mC7oxQ46Xy0/Xj8dcR4SltXcsA8Nb2QEIf9KJL3H8LpC+oj182Nk
+	dHAkJjTt9gIiLJrpCoP4Q7nEZuACeTieuALOxc9szwPyzRa7EnSgx5Z73FBg/dq2DwradQl3XhefZ
+	8dNKKbBNuVmXrgaUWj6xtg0TxIYZID5QW5ZRp5gXXA7h8jyvDoB0yDHm+S3R9R7+IyaTmkUt6+MMJ
+	KY7BlEacfaRpLdDQxXOJoWPMq0IytIYnhIve8TWS84q7QKauN8Ai6ixMWNgphT5pCwQWGtSdxm1Wj
+	RRXQAQeQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZX3a-0000000Ed8b-2t2G;
+	Fri, 04 Dec 2026 17:26:50 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 8B1753006DD; Fri, 04 Dec 2026 18:26:48 +0100 (CET)
+Date: Fri, 4 Dec 2026 18:26:48 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: juri.lelli@redhat.com, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v14 01/39] sched/deadline: Hold a reference on the
+ deadline donor of a boosted task
+Message-ID: <20261204172648.GY2668804@noisy.programming.kicks-ass.net>
+References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
+ <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -51,164 +81,95 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 26/31] mm/ksm: copy KSM folios at swap-in without
- VM_MERGEABLE
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
- Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@hansenpartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>,
- stable@vger.kernel.org
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-26-9aad65727632@kernel.org>
- <axK5PqxT4KRUbpG8@gremlin>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <axK5PqxT4KRUbpG8@gremlin>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
 
-On 12/4/26 14:00, Lorenzo Stoakes (ARM) wrote:
-> On Fri, Dec 04, 2026 at 01:50:17PM +0100, David Hildenbrand (Arm) wrote:
->> From: Chris Mason <mason@kernel.org>
->>
->> So far we were under the assumption that only VM_MERGEABLE VMAs may
->> contain KSM folios, because we unmerge when clearing VM_MERGEABLE, and
->> KSM only merges within VM_MERGEABLE VMAs. Various infrastructure (e.g.,
->> rmap walks) relies on related properties: for example that a KSM folio
->> is always mapped at rmap_item->address, also in child processes.
->>
->> We ignored one scenario: when unmerging, break_ksm() skips swap entries.
->> If the KSM folio is still in the swap cache, swapping it in after
->> clearing VM_MERGEABLE will map the KSM folio in a VMA without
->> VM_MERGEABLE.
->>
->> Consequently, rmap walks can miss such folio mappings, resulting in
->> the KSM folio no longer being reclaimable or migratable.
->>
->> Worse, until ksmd notices that VM_MERGEABLE was cleared and drops the
->> rmap_item of the process, rmap walks still look for the KSM folio at the
->> old address. If the rmap_item belongs to the parent process instead,
->> that will never happen. If the process calls mremap() while the kernel
->> is migrating the KSM folio, mremap() moves the migration entry that
->> try_to_migrate() installed, and remove_migration_ptes() will not find it
->> at its new address. Once migration frees the source folio, the moved PTE
->> still holds a migration entry that refers to the freed, and possibly
->> already reused, folio: the next access through that PTE will hang, or
->> worse.
->>
->> Let's fix it by copying KSM folios during swap-in if the VMA lacks
->> VM_MERGEABLE, like we already do while KSM_RUN_UNMERGE is set.
->>
->> Note that mremap() in a VM_MERGEABLE VMA can similarly move a swap entry
->> of a KSM folio, as break_ksm() skips swap entries. But in that case,
->> rmap walks will find the KSM folio again once ksmd scanned the new
->> address, and we cannot end up with a stale migration entry, so we'll
->> leave that for another day.
->>
->> This has medium urgency, as an unprivileged process can trigger a
->> use-after-free if KSM is enabled.
->>
->> Fixes: 5ad6468801d2 ("ksm: let shared pages be swappable")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Chris Mason <mason@kernel.org>
->> [ david: code cleanups; clarify comment and description ]
->> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
->> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> 
-> Oops send the tag while you were respinning I think, so:
-> 
-> Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+On Thu, Dec 03, 2026 at 09:58:15AM -0500, Mathieu Desnoyers wrote:
 
-Thanks! :)
+> +#ifdef CONFIG_RT_MUTEXES
+> +/*
+> + * Make @pi_se the deadline donor of @dl_se. The caller holds a reference
+> + * on the task of @pi_se, unless @pi_se is @dl_se. Put the reference on
+> + * the old donor.
+> + */
+> +static inline void dl_replace_donor(struct sched_dl_entity *dl_se,
+> +				    struct sched_dl_entity *pi_se)
+> +{
+> +	struct sched_dl_entity *old = dl_se->pi_se;
+> +
+> +	WRITE_ONCE(dl_se->pi_se, pi_se);
+> +	if (old != dl_se)
+> +		put_task_struct(container_of(old, struct task_struct, dl));
+> +}
+> +
+> +/* Reads of the donor of a waiter before the lookup falls back. */
+> +#define DL_DONOR_TRIES	8
+> +
+> +/*
+> + * Make the deadline donor of the waiter @pi_task the donor of @dl_se. A
+> + * boosted entity holds a reference on the task of its donor. The donor
+> + * is the deadline task at the head of the chain. It can stop waiting
+> + * and exit before the chain walk reaches @dl_se: that walk can be
+> + * preempted.
+> + *
+> + * The donor of @pi_task is read without the locks of @pi_task. Another
+> + * CPU can change it meanwhile, and put the last reference on the old
+> + * donor. That CPU stores the new donor first: read it again then. The
+> + * old task_struct stays readable while the rq lock is held:
+> + * put_task_struct() frees it through call_rcu(), and the rq lock holds
+> + * off the grace period.
+> + *
+> + * Each failed tryget_task_struct() means that another CPU stored a newer
+> + * donor. This holds as long as every writer of pi_se holds a reference
+> + * on the new donor. A writer that breaks this rule could leave a dead
+> + * donor in pi_se, and every read would fail on it. So stop after
+> + * DL_DONOR_TRIES reads, rather than spin forever with interrupts off.
+> + * Warn, and fall back to @pi_task itself. It waits on a lock, so it
+> + * cannot exit. If it has no parameters of its own,
+> + * replenish_dl_entity() handles it as a donor that left the class.
+> + *
+> + * The caller holds the rq lock and the pi_lock of the task of @dl_se.
+> + */
+> +static inline void dl_set_donor(struct sched_dl_entity *dl_se,
+> +				struct task_struct *pi_task)
+> +{
+> +	struct sched_dl_entity *pi_se;
+> +	int tries;
+> +
+> +	for (tries = 0; tries < DL_DONOR_TRIES; tries++) {
+> +		pi_se = READ_ONCE(pi_task->dl.pi_se);
+> +		if (pi_se == dl_se->pi_se)
+> +			return;
+> +		if (pi_se == dl_se ||
+> +		    tryget_task_struct(container_of(pi_se, struct task_struct, dl)))
+> +			goto set;
+> +		/* Pairs with the ordering of refcount_dec_and_test(). */
+> +		smp_rmb();
+> +	}
+> +	WARN_ON_ONCE(1);
 
--- 
-Cheers,
+*groan*, so it feels like this WARN is something that could be
+constructed to trigger, which would be bad.
 
-David
+All this takes is for a high frequency pthread_cancel() or somesuch, no?
+Create a ton of high prio tasks, get them involved in a boost chain and
+cancel them.
+
+Or am I missing soemthing?
+
+> +	pi_se = &pi_task->dl;
+> +	if (pi_se == dl_se->pi_se)
+> +		return;
+> +	if (pi_se != dl_se)
+> +		get_task_struct(pi_task);
+> +set:
+> +	dl_replace_donor(dl_se, pi_se);
+> +}
+> +
+> +/* Make @dl_se its own donor. The caller holds the rq lock of its task. */
+> +static inline void dl_clear_donor(struct sched_dl_entity *dl_se)
+> +{
+> +	dl_replace_donor(dl_se, dl_se);
+> +}
+> +#endif
