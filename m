@@ -1,100 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.126
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796409112;
-	b=z6/f5r+CjKH3lecDWtsE9yQPnT/NMLAZ56oBXrd9WFQb1YIBO35zCu/B9Ze00XYzXda+
-	 z1xQesGipmClevKc6ZEVqiUtfDqrdQ5wMSMpw3eZ4O6coE529DtLTyapTgw7gwB6tK8d6
-	 6LC+XkwRJq/4EcMYY06m9mFnXr2ia+sXsD4mNtMP2IYVWe3KRXBRXmpo6lWEg31xu+oD2
-	 dvd8KA7JnXoZcV21o46lK3xcdW1kMrp08u2N6W5E9IIGMatD4A/jAvg+8fQPlkxv+M3oE
-	 iICqL31m2JO+XaBYWuKoO5ahfYKkebfjeDKcQoH2VS8y03Q8g5EXT/c7JoW6CmbpFpw==
+	t=1796409525;
+	b=jOjFHVjN0f6nEac0tfK+OVYVbLE8gARBiwaNT9QAUyh557QE3Z/6SbJnmpQtS1y4WQDE
+	 o1udo0AEBsOqqbnrtqxBpSDdSnPazwhDrVmNhwHmu3Xp1ps18L5jw0AMwdMBt9K7Ak9H8
+	 gWcOo5F5xGYSEu26W5fDuDlTOOcY6MxCCLMtLfgXr1x9T0P1yU3DTsN2nISqchEe2W69v
+	 1ZtnFuGTQg7G7h+cKX2WTxjHE0lqMWTLDW8MNckj40tQHMrutelQx6e0KbDq2U9HUsWKw
+	 2kprhTxTvkbYLJ2wEpSSRN+WdT2zAEe/JrovLZ5VOMhXPMAqV6Lg0WHOKg2q8Lon0uA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409112;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=MkHkwMdE/4X80Ywh0atF7IaCbxlgGL+km4OAxH8v/3o=;
-	b=tpdwSumgXd1g+15ZujaLP7GFZY6bv0/dXJdofb5r58CkJ4qvIYHE3PXNRBrXXZDw3+cH
-	 niSwGFWAUnNm1H8pJNOdiETh3WdPGtPcEweKPKNlPJVreaq+1xsu3e63X6BGJqQkDxuHo
-	 61XktpHkKTo2zhnS8Z5s371gFw20M9GV+XjX5btmisJJYj2cj15UvEKno/SrRWZUb19fF
-	 lpyX9vf40GY7C2Q0oGq1SAR1xwX57n1apa4HvZdXi8NH4jYOpQwVI18aSUlR0pWB1oUVr
-	 mkbHEDKW+MCuXWTKGfCqi13t00FZByr0FPA3FiJm6JYY/0PhqwOSklQeF9SaNCySO4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409525;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=JvMO/0NKKhRd5fHuFEcSrYiBVPqUlWJt+80u661oviU=;
+	b=K4w28oIV3XhmfZTXoYkNQFl05zQc1RMBAgLP96Ry9cfhUVnMvVmPzsUiy30xHX/qGPw6
+	 RjaQ87XB47j22tYDh5xZwzy3NE/UkDpevTMgdl9QWyoh1T5e4o0emSPo++s2nCf6X6fD+
+	 GKloYE7w0BDgFfZ+bnFs9qlx4dwxdbXOTVp1ilnLvwgo0VuNl36vuPqNVa83FtxpFLqRL
+	 9NWHxYvIxIVw+qtE/JF06uCKbfxVu2bVfBl5fEYOXr8jRDi3HYhp0TLm/Ym/YHN3kteRG
+	 VYqszyCvQjDAcXaEKvZIHgH0wXQqHfT9Kh//v7z0eSJfcgi98vrTYvIu93Kk4G17ctw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iexNmfmA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=jfSlX1gl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.126
+Received: from YT3PR01CU008.outbound.protection.outlook.com (mail-canadacentralazon11020126.outbound.protection.outlook.com [52.101.189.126])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47992606A32C
-	for <linux-rt-devel@lists.linux.dev>; Fri,  4 Dec 2026 18:31:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47992606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2501606A322
+	for <linux-rt-devel@lists.linux.dev>; Fri,  4 Dec 2026 18:38:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2501606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iexNmfmA
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55df91cf1e0so15631cf.0
-        for <linux-rt-devel@lists.linux.dev>; Fri, 04 Dec 2026 10:31:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796409111; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BGX676TGu6GqSKpsf7+WYWFugB5OdLLRChFRWLuHDKpdb77J3x+Uc/hl9Bl1uBRoFM
-         FdGXDBXhrOPXdzRS75rcdYRijDfUcvAfBpD6rIrb2U9vhvgxiZNFtXxM6zkmCqqihxuk
-         2c3yyuoWvdBRwkA+voKyJjSVUVN8GAa3mDOEE9nn3Gx7CJTfAIrRxe9YgPpU7QldlMmG
-         JSL7MW0sXzdXCkpx0ht5d8HU0OMoWpmvIUaNScyoHW3gFOIeZ6LtSZx4SWJiyxXb2pKr
-         lM5NDrk43hlvnPhSnaopPYkTnlxukti1iWV4UGDR8SrwIZQlapz3hXeFKak++LPuIk2h
-         r5aQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=MkHkwMdE/4X80Ywh0atF7IaCbxlgGL+km4OAxH8v/3o=;
-        fh=1dsLVovLN4flukci871oxcvr/8pE+KOK64SRDBZLIMw=;
-        b=VlXoASKFu7IbZ7c+b5v1qiK/Jge8pUIddtcSlCSFMGoH0Z3zTS+jN9nhR6BEvDntZQ
-         Gs91hmwDgyM9zJ1mpp0AtwBcFjiqjxneML1PjBGpIgAPDLBf8/tbLziPezXFodpouaQN
-         oOkTpfr4wZwV3ejkg5W+1odFBvxmDGQn5x9B1c/hTu0a738fAXua2Qv/vPczcVJiQ82V
-         hO4kUiOG2w7qHJ3j4WUk0cUk1qDWhWx7q38BwXxHcQ1vyNEHrMPiOgv9KwZA4VdQbLHq
-         HLRw+3tZ4cb17b2mqhaWNTh6VBcF0IkyZcSPxFfj99PpF84C9o9ytljViU6rMBf4Shnk
-         OVRA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796409111; x=1797013911; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=MkHkwMdE/4X80Ywh0atF7IaCbxlgGL+km4OAxH8v/3o=;
-        b=iexNmfmA2cQGpbd7KqX7XuFXaRnPf8ALKIyFGrt+On1utowdvgE1NrnVG0FXMtLx4u
-         hVVf/jy2ShuZFcxTgaIZyy7yV7+mmvRsPg1lYdSRF6MYbALZ0JIczs1JBUJZADIO+9mU
-         hUyiWF1mtyxlLx76ZN77SDJiorr4chmnFOs5oxn7bisvaMmIZUnWUSCGAeMK/TeVxcPL
-         +MsQ5hhzFWvhKvvZKY7vFB60atZSOYhxC0hWjYcop9VOiJRraRYW5uAZ5BmynhBwN1Zy
-         P3mdC/61TNgBBa5tF669INoYRaXjsFYTj+TyNx+0TVGbW7YTLc7WPLCjqFS5d3Lq7R5l
-         DzAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796409111; x=1797013911;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MkHkwMdE/4X80Ywh0atF7IaCbxlgGL+km4OAxH8v/3o=;
-        b=W7xLO/jgaspZKh6/5TDnUBzhznOJUyffBBGSqFhFXJuIHj8aXzGnOFxcrQRM+k1NKV
-         VXADHoaDdPJyoiO6XpEdBFwJRhb7tNyQ0DNkn8YaXsIws1aClDqDAp1GDKLuN/3UnG4t
-         mZYBlbKNfEgby9JIgoOcpw5L0lj9iflrd4ztmBRRO6jvsKDDAXzDUKBtEzl6fhUpNdNt
-         3267zn90569Wct5NkW185PWstRU6OcZOzVIsjXPHSqZDW1zqFXd+n83DJyyJlQTruIhz
-         UeOjaGAMUlBRoQ4BKn1r11LgVhnhIFQkOXPLtH6lsOLMtoMqq/3aNkxBBCBU/hn2J/Gj
-         sfeA==
-X-Forwarded-Encrypted: i=1; AL+hErGNw6bjC/nuKi46ip+7vX+lWGYmu7x9onLj9gTlg3QLE9OcegWTHTKZoAPhJ44yLtvf2fkHnt1v2DLSgKeDVw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+wUvpMTx/ie5V/7uNPD/pMIH8+hUqYRqD7KyBnMPF2hyqhkVRZ
-	m11L5Qqwe6Jz87LkKOzq4UZ/6tVveDtg+HSGQ5M/wrI2RlbJ1t6I6ostD0HMAcre6nyU7Tlxy63
-	s4uJZyBgfAIJ1Dy9rQMoV3owmPhrbuvbCdM/We6Ul
-X-Gm-Gg: AZFdTZfZdmWSrUi6fZxRDWN78WgdWl/oVZoaIzeRkKY59Z1jSm+sBkN/4O+LDDZYjES
-	xOfcDXaFwyhWeJq5t3CM/5F3DQVrMcAPPb1LDYU50/X4TyB/yROIXF6n09sroFVc1Cpm5v+wQfU
-	rYIbPBwTo4gii9VPDxIYG7jTAlLbgJ+4wpeH21xSkMZkOWWSSkZRNuqiBt7yJ6a2qrTIPweSnmz
-	3UPPFgc0pa585krcpIlbd05jzZtBjHyus5i62QaJ5/GbeuCjySlCJz+CSDqCrBCPbfdnX9SQ0Fz
-	4yefOjzpg3MGjtOtBG24IT1Z4X4G/7SJISVT9aRgaNkXJ+7w7ByAcw+ePZAoV/LoE57CAWkoIBq
-	bTA/Z+Moi1FI4GltHPPlgTJm8Yr/Pi10Voko4tBslmC0usotZYrczS6fZlDhv87vRsWNgAik=
-X-Received: by 2002:a05:622a:5149:b0:535:30a:76c7 with SMTP id
- d75a77b69052e-55e47d662demr527041cf.3.1796409110325; Fri, 04 Dec 2026
- 10:31:50 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=jfSlX1gl
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MDH5IoLQPT03r6axGVEf7VuWjbHfFW88uAr2lmYhy5q0oNXalq8cs7F2BoUmP9M7W+7fgi7JCGCdT7nGaZSF6TDdugAfYjuX0oaXUiUSk6/+Qks9ivl3N4kLJqEASmt9/cdAu3yPggzgg5S7l46x3dQidl2cljSvCeoqXapBpcFCOfmdP5OVH9//fgeQhxa1izhEjKzRC3P2XvfpkyISdNwowRoPTPOH8iYIbvEK4g7oTrLVuE76lm786DLQtypoGcQ4qbp0Pt9XWmfdoCCUBIKOQEw6H7YAYY6IZyGv4elToH2Zk1I1fPoNDe87EF7dEgYOZKtezC/Dk2OUd4fK8w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JvMO/0NKKhRd5fHuFEcSrYiBVPqUlWJt+80u661oviU=;
+ b=ULP7IOfcs3HkmkiPgNe2m6LyET6OBVEuHJKjajjBlCl2Lwp3ZGhZCOnNkX1pMVlDsvBWtCvImcegLveI12XIoWYF3JHkFlmuDr53L9oIM7mph6K3vsjkAjGrKYAL8i2k92tixvhvxjGmt99Tq9a1gsx0ANrkJuadbqrFjhLZWvsMHLJqoEpLezVtkXnuZmvtXn24Zvv8rqXCZsP6URpm5nlNXAhq5Kx9ZZqDmTfQmrt6gLf6Dczk6BWjrCkGhRfjii41JNvQ3c2+KUcZ5Hl5qIvnlotqOBVV4QwK3m38pZqoJ+rk3dHHc/v7AGuZ+3dWk68xwgFx7LwLH1anaszxcQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JvMO/0NKKhRd5fHuFEcSrYiBVPqUlWJt+80u661oviU=;
+ b=jfSlX1gl/Y3B6vMxvb85U2AQ56nXYkWhn87i/0v2yqkko7+f0fDFYBy1vj3FcF2RP2uB+IWUTq1N4SsLmUGCJ/Rk6yuNCI9QJguFqgYaEfrublcHUZvLmEn5ce6zW2J5g30SHpjpmW23UKgRW5xqbyZ3vDyOpAnD6OFJvCN1T3NID3XWn9ZLfup6mk9QWLA13qBVhFjCFatmYcLW9zT5FOJV5VdL7hMJ8T54Leh0FRlZI8BCOp9d9ESSE/oXwcHXp+OqB7/lL4mbxh2Io44pM2rmxbWaQ4C8AeLutiD4jHCbduOg8mfTOHCRBxEQN5WrSTpJ4LIXt7uKtYM6pOJHbQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YT2PPF19CAA2300.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b08::414) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 18:38:40 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 18:38:40 +0000
+Message-ID: <4ec655f5-d309-4db4-8544-f3600feff80a@efficios.com>
+Date: Fri, 4 Dec 2026 13:38:36 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v14 01/39] sched/deadline: Hold a reference on the
+ deadline donor of a boosted task
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: juri.lelli@redhat.com, mingo@redhat.com, vincent.guittot@linaro.org,
+ tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+ will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+ rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
+ tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org, longman@redhat.com,
+ ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
+ shuah@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ parri.andrea@gmail.com, m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+ weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+ cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
+ stable@vger.kernel.org
+References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
+ <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
+ <20261204172648.GY2668804@noisy.programming.kicks-ass.net>
+ <3de69426-43c6-4fd0-9f21-d87df7463e2e@efficios.com>
+Content-Language: en-US
+In-Reply-To: <3de69426-43c6-4fd0-9f21-d87df7463e2e@efficios.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT1PR01CA0083.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:2d::22) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -104,109 +113,144 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204015630.4095988-1-surenb@google.com> <20261204015630.4095988-3-surenb@google.com>
- <2khpoan5dnmkx4iqlefg6ggyzce5rmw4z4k2adonx33auucawn@utrcbxrp6xbf>
-In-Reply-To: <2khpoan5dnmkx4iqlefg6ggyzce5rmw4z4k2adonx33auucawn@utrcbxrp6xbf>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Fri, 4 Dec 2026 10:31:39 -0800
-X-Gm-Features: Aa3M54qCaapvv1Po1yradK-o7DE7rVR8-MpOnu3xqvYsJXfkwgIG0fZGB7vRAeg
-Message-ID: <CAJuCfpFJOcWv3xDeO6-Abt=Jc9pBvyibVWofoU2TPH5HNFUtZA@mail.gmail.com>
-Subject: Re: [PATCH 2/3] alloc_tag: do not leak module tag areas when removing
- them fails
-To: "Liam R. Howlett" <liam@infradead.org>
-Cc: akpm@linux-foundation.org, david@kernel.org, hao.ge@linux.dev, 
-	vbabka@kernel.org, hannes@cmpxchg.org, brendan.jackman@linux.dev, 
-	ziy@nvidia.com, bigeasy@linutronix.de, clrkwllms@kernel.org, 
-	rostedt@goodmis.org, pasha.tatashin@soleen.com, pyyjason@gmail.com, 
-	usamaarif642@gmail.com, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT2PPF19CAA2300:EE_
+X-MS-Office365-Filtering-Correlation-Id: d933ac9c-ecd2-43f3-4f9f-08df5235d0f3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|1800799024|366016|376014|7416014|23010399003|4143699003|261009223027099003|3023799007|22082099003|18002099003|56012099006|10067099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	9EHZ6gNdHf+vd/P665QH8y8GDrb9FOS40zLTZ3fLU+S06gMfgH+ZlN6Tm2QP2cTMGGGu1jbmDwd+AdImRSqFBmcQiuPnnShk4DvhxBmV17eSBajrzt5t/9PirrisKvrNOeliegZSQonnKrIH+fTJvE+gju8cX66NpSrmhTnY9fxQijsZt0RzYMzYVmbu4rCRXmdoYWHBSW0MUbVxFn93IuHQnMGTGqdhL2/knM//3xASKh7ecQl4WDtfDDdmKHrUunbuEHDcVKrMX706m70Je6+CqYZv8eyzTRd3hedktzPK3EwLk6paI9ZD5+u1CJrUgCyqBd8NLmYG1CGOs36fmKX6jZFI2q7cXaA/DmTTDdLMW+8TttgMgavQqSaOwE9birqt9KVpmuOkkwFN3Uup0hnigOS/2l1nBvE206emNM/9x/+k5Rx470fKjEKhNyIeDPPkPPe7P8Csj6yysXaJh9mAx37xooO2h6Ik/gKv+D9WcqJ7MmH8S6luBUCxUw0+vndQrPlf8TlEzABF9PPajuEMEqxxNXzaeWUwt7G/lF9WBwA+bEEHbFryhFUC9FWcFUgZoYG3ECpYKEJA19x9uq+H5wlCMsDCoUl2RFNtiYs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(366016)(376014)(7416014)(23010399003)(4143699003)(261009223027099003)(3023799007)(22082099003)(18002099003)(56012099006)(10067099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?T0dST1dMMkNTdW50UTFMUjBTR3FYOXZpeEpRT2RESklKSjUrdTFqRlptamFh?=
+ =?utf-8?B?YjRqc1gwdXgxZkh1WSt5UURyWXF4ZVVqaE45VTE2Vy84YUNTMUhNdk8wODZU?=
+ =?utf-8?B?THJ5ZWRjL1ZVT3lSZU1wMzhrY1ppL2pBMEdoN2lLSkFtT3BLRE9XZ05HWElI?=
+ =?utf-8?B?TFUzcFJjMXF2WWFsd2N0REFzOXQrS1h1MkZ4eC9DN0dqRmRBQnQveU1pMk5m?=
+ =?utf-8?B?SDViOUlqUXZBVkNHTWhuR3FQc0JRY3JoVFdlSnhiaGtKcG9rcGpvMk1UOExS?=
+ =?utf-8?B?aEJYOFlKN1VTMDlnZTJ3aktJZ0d1OHJ3SUFOYVNQdTBUOENmRjNreXAvajlM?=
+ =?utf-8?B?N3lta2s0SVZxY1UzOE9EUVBwU0tIYnpxclNMZHRTNFZIRHVwT1dHQWZ1TlNi?=
+ =?utf-8?B?Q1lmMCtPS09xVFBsNmliSlpidUI1SHhzNWY4cjVkaGthbkhoSXRySkxrMHQr?=
+ =?utf-8?B?aUZaTHY0cEJSb25JOFppUTBCL0E0eHF3UVJFQ3RKMDBsenE3YUpXTTA0akZz?=
+ =?utf-8?B?WUh2VEVvdHM2QXEzazYxdXpJSmpuY2FXdHdqNzNzVzMwUTNtRlZVcVVFZERS?=
+ =?utf-8?B?MWNhK29IRnBPaGs5eFgyRjBFU28wTnl2MGljYjNqdlBrUkZPY2ZHcmlCTnQ5?=
+ =?utf-8?B?WUVkT2gyVzN0MzVwSjRobG5PVjM1VVBGcWMrU1BUS1FVSnNsd2VZWEljTFBu?=
+ =?utf-8?B?V0w0bHJkNU5mdGYyazEySktHRHZWQ3JPMXNyOW56YVpkcklPUzBLSU1qZE1h?=
+ =?utf-8?B?d0pyRjFPVG83V1pxSVBDODU4WXBoeEFsK2VoTld3aWY0TFFKWkUwNXkwM2do?=
+ =?utf-8?B?ZXZGcm5lOGRVMXFsczdVejBqRmVRM2NjKzd1WUhjczJreWNtVjBIeFNtRkFj?=
+ =?utf-8?B?WHRVTEtqSFNSb2ZwTjgweFVpNTNsTUpyUVo2S2c3alR2clErVStLOUdNM2Rx?=
+ =?utf-8?B?STIraFZWMHBLditMeGkydURkazJjV05vY0w2TmNqY2MxZFNtQ2x0bDBBSzFn?=
+ =?utf-8?B?dVM5VSswN004MUhvS0JQMDVRN3VESDFkVkszc1BtZ0JZcnBNRWVURWNkZkZU?=
+ =?utf-8?B?UkY1ZUo0dmU1b1RlaFFzeU83KzM0WGg5Qi9BemlxblU2UUtpald1NTdpYUVq?=
+ =?utf-8?B?SzBFU2dCbzNsVjhzUzhPZTRycnhKUU5aR1VDK3diZERRejR0aVpmSHhUMGNm?=
+ =?utf-8?B?REIwaUJXTE5nOFF5RFliVm91Vm02cC85S2RmZm1XQlFNZlpjUHFYK2xmKzJy?=
+ =?utf-8?B?cnJoZ3llUWowMmQxZHdiMFFpazhLSXcyOEZqY0FlMVdKMFNGSW80MW1Ec0Fv?=
+ =?utf-8?B?VGpKaUNIOG8zdEs0eUlGNURJcllEUTVVOU1ZdUd6algzdWYvbWNUWEpuMEZl?=
+ =?utf-8?B?Q29KVUY3ZlZYeU94OUd0N0llbnRNTlFMdFF1M05mWGlYdFJjN3NyeTllbEJR?=
+ =?utf-8?B?eU5GQ1U1RGgxTnhWazlDVWhublZlRkpLcmJqY3MvNGU4Y2VRdG1pV1ZVNENk?=
+ =?utf-8?B?VkRvZEgxaUh0eVgvaWZweFBDMFFNeWhMZWcrMVJTenNTOXBtSXh2MUVsV2lk?=
+ =?utf-8?B?SnJLL2tENnl3WTJ5NVRBYnYzZDdRM0NDWnBNVnpoNmJXUGh2THJ4NXhJVVIz?=
+ =?utf-8?B?dDRVZ3MybFdnZmx6S2FVVFFNWUJhMlNxQzZuMTFYaGRZNkV1OW5LcS9udGp2?=
+ =?utf-8?B?YXhMcG0zVGxqLzZwcGY1N0ZJaS8wNERHTDZzeDVNbHB4bmtTcFBuSyt3aStS?=
+ =?utf-8?B?YnRNcWwydmlmNXZXWmJRMUVzVXlHbml5eFl4UStibm1tai81YXU4TGpuYlc0?=
+ =?utf-8?B?UWEzV0tMSHdRRWNUckFtWHRWb0c2LzJkeis4cVNCM0VyRStOL0lxc2RJVkFH?=
+ =?utf-8?B?SGVGWkloRUVPazY3aDlWRTVIaHdpbVNtVVRpdUdqVWZxTWhZQ0ZqRmE0cnlk?=
+ =?utf-8?B?enFVdHpyZVRIK285cklHL0JKQ3QvTWQ4ZE5tcFNzUUxFaEt4d2oxY2lUK2c2?=
+ =?utf-8?B?SnpXNWNhN01TaUpPY09aR1dHcDZGSklucHVLOFd4QitFYjJJYkp4T0NBMDlh?=
+ =?utf-8?B?aGxVZWowM0xUZE1MOUYzQ0t2TGMwb2Z2L1pBckQrMUxuaTd5L2dib0g5MnNW?=
+ =?utf-8?B?Mmw0SFlHUXA3OFNXcXVJOWN5WUF5b2pNcndTZ3NuWktOVlpaMElobXVLWGZp?=
+ =?utf-8?B?Z1Jzc2p1WHBZNmJWeklCdTZhY2R6dTdwTjRkR0xsYnB1ZElBbUpHSExXN21z?=
+ =?utf-8?B?T1FNaVRBME0xQTh0UnRTMk40Q3ZRQk11ZTdhZHNDdlJmMnNHcyt0UGtXZ3hq?=
+ =?utf-8?B?dzhkcUlLa2daVjg1MktBTzFkUDNqWnNLbmtSK2FoQlkxTnpQcDRZVjhUSEJP?=
+ =?utf-8?Q?Hxy82t/EoLIqDZtlhEdVO1CtdvybjyGEIBGklJIP3Njtk?=
+X-MS-Exchange-AntiSpam-MessageData-1: b9oZbhn8Oh1uTY5UjGNU80YQu6tLCUqeU+Y=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d933ac9c-ecd2-43f3-4f9f-08df5235d0f3
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 18:38:40.3349
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3BNYu4Q01pxZ/vKc6UyMpNaPU2abwayt32uQigQmhUW3Gb5AQZn3UkR6PukAIlnYcg686cxF5Qt4vYNXcc9kIVRt3g+8y56GbO4tiorTaKw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT2PPF19CAA2300
 
-On Thu, Dec 3, 2026 at 6:29=E2=80=AFPM Liam R. Howlett <liam@infradead.org>=
- wrote:
->
-> On 26/12/03 05:56PM, Suren Baghdasaryan wrote:
-> > release_module_tags() removes the area of a module, and the padding in
-> > front of it, from mod_area_mt with mas_store(&mas, NULL). Storing NULL =
-can
-> > merge the range with its neighbours and rebalance the tree, which needs
-> > new maple tree node allocations (with GFP_NOWAIT) and therefore can fai=
-l.
-> > If the allocation fails, the area stays in the tree and still points to
-> > the module that is going away. The maple state is left in the error sta=
-te,
-> > so mas_prev_range() returns NULL and the padding is not removed either.
-> > If the allocation fails when the padding is removed, the padding is
-> > leaked.
-> >
-> > Use mas_erase() to remove the entries. It retries the allocation with t=
-he
-> > tree lock dropped and cannot fail. Dropping the lock is fine because al=
-l
-> > the changes to mod_area_mt are serialized by codetag_lock. Marking the
-> > area with unloaded_mod replaces the entry in place using mas_store()
-> > which does not allocate and therefore can't fail.
-> >
-> > Fixes: 0db6f8d7820a ("alloc_tag: load module tags into separate contigu=
-ous memory")
-> > Closes: https://sashiko.dev/#/bug/linux-55c2bd22-02fc-49f6-9ee7-e431172=
-24340
-> > Signed-off-by: Suren Baghdasaryan <surenb@google.com>
->
-> This works.. but mas_erase() will drop the spinlock and reacquire it.
+On Fri, Dec 04, 2026 at 01:03:35PM -0500, Mathieu Desnoyers wrote:
+> The fallback itself is safe. The top waiter is blocked, so it cannot
+> exit. The boosted task then runs on the parameters of the top waiter.
+> They are not those of the head of the chain, but they come from a live
+> task.
 
-I think that's fine because mod_area_mt tree modifications are done
-under codetag_lock anyway.
+This was incomplete. In a chain, the top waiter is often a boosted
+SCHED_OTHER task, with no deadline parameters of its own. After the
+fallback, replenish_dl_entity() finds no parameters in the donor. It
+gives the owner a deadline of now and no runtime, at every tick. The
+owner then runs ahead of every deadline task on its CPU.
 
->
-> If you use mas_store_gfp(&mas, used ? &unloaded_mod : NULL, GFP_KERNEL);
-> then it will retry the allocation with GFP_KERNEL after a GFP_NOWAIT.
->
-> The mas_erase() will use __GFP_NOFAIL, so it should always work.
->
-> I'm happy with either way.
->
-> Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+The same state happens without the fallback. When the donor of a
+blocked, boosted task changes, the owners below it keep the old donor.
+The blocked task keeps prio -1, and its dl.deadline does not change
+while it sleeps. So rt_mutex_adjust_prio_chain() sees no change at
+step [3], and stops before the owners below it.
 
-Thanks!
+One CPU. O and M are SCHED_OTHER. A (10ms/100ms) and B (20ms/200ms)
+are SCHED_DEADLINE. L1 and L2 are PI futexes. A takes L1 with a
+timeout:
 
->
-> > ---
-> >  mm/alloc_tag.c | 14 ++++++++++++--
-> >  1 file changed, 12 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/mm/alloc_tag.c b/mm/alloc_tag.c
-> > index b4e55bbf57f6..7c12053445fe 100644
-> > --- a/mm/alloc_tag.c
-> > +++ b/mm/alloc_tag.c
-> > @@ -1087,10 +1087,20 @@ static void release_module_tags(struct module *=
-mod, bool used)
-> >               used =3D false;
-> >       }
-> >  release_area:
-> > -     mas_store(&mas, used ? &unloaded_mod : NULL);
-> > +     /*
-> > +      * Replacing the entry in place does not need new maple tree node=
-s and
-> > +      * cannot fail. Removing it might, and mas_store() allocates them=
- with
-> > +      * GFP_NOWAIT. A failure would leave the area reserved forever, w=
-ith a
-> > +      * stale module pointer in it. Use mas_erase(), which does not fa=
-il.
-> > +      */
-> > +     if (used)
-> > +             mas_store(&mas, &unloaded_mod);
-> > +     else
-> > +             mas_erase(&mas);
-> > +
-> >       val =3D mas_prev_range(&mas, 0);
-> >       if (val =3D=3D &prepend_mod)
-> > -             mas_store(&mas, NULL);
-> > +             mas_erase(&mas);
-> >  out:
-> >       mas_unlock(&mas);
-> >  }
-> > --
-> > 2.56.1.987.g2ec0ab4260-goog
-> >
+  O                M                 A                    B
+
+  locks L2
+  spins            locks L1
+                   blocks on L2
+                                     blocks on L1
+                                       M, O: donor A
+                                                          blocks on L1
+                                                            top waiter: A
+                                     times out on L1
+                                       M: donor B
+                                       O: still donor A
+                                     exits
+                                     0-lag time:
+                                       parameters cleared
+  replenish_dl_entity(O):
+    A's parameters are 0
+    deadline = now
+
+The "no parameters" branch comes from "sched/deadline: Do not
+replenish a boost from cleared parameters", in the first series. Its
+changelog expects the deboost to come "soon enough". Here no walk
+reaches O before it releases L2.
+
+I reproduced this on v14, in a VM with one CPU, with proxy execution
+on and off. A third deadline task runs a 3ms job every 50ms, with a
+50ms deadline. From A's 0-lag time until O releases L2, two jobs out
+of three miss their deadline. In the control run, A stays alive after
+its timeout, and no job misses its deadline. A debug printk confirmed
+the donors of M and O, and the refills of O.
+
+The walk stops at M upstream too: the series does not change
+rtmutex.c. Upstream, O would read the freed task_struct of A. This is
+from reading: I did not run upstream. This patch fixes that, but its
+changelog is wrong in three places:
+- "for a while": the owner keeps the exited donor until it releases
+  the lock.
+- "The boost is then only less accurate": not when the top waiter has
+  no parameters (see above).
+- "it needs a walk preempted at the right step": the scenario above
+  needs none.
+
+Neither v14 nor dropping the WARN, as planned in my previous mail,
+fixes this.
+
+Thanks,
+
+Mathieu
+
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
