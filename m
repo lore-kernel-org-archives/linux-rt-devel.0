@@ -1,77 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405218;
-	b=dkUBDpZUoUMa+2WH/ZP4hU6Akm5uOr2+zVMYhCghXnc3vL/68VqYcFVVXlEgV+y08x3d
-	 T39PIc519cpIyxtoWe9DqvtBwW4CiEnFkPGwbyKVdSpSupZYEQGOcUpLQxm8UiKIaW9lm
-	 9niRXmT5J2RabF8y+n2qp4kZqus+dVEoRGtsLG+8hjNJIRSC1ptOVaDkofS3kKUwNVFXB
-	 2GKrhPAo6sOLwGeOkvORsZv4+2s+MLo9G/3TTCIosCOR6SDK36827laYD0CSeYLRp3SR8
-	 JZBQ/mlvm7ZE5vRuxb+i2SyDN7ccLDBWkDqAK1BtahCgvQmK6jh5Xs18c4qwssC1bwQ==
+	t=1796406538;
+	b=yyPLGoa0iR/v7P3TGRz6OGptiWxvdiLk6yYRm2g9tvdkafA/HKe2rY7gU3AaDlbUeguP
+	 4c/ILCODrtq48OVzNxIf2rqQ5aBMJMHV97km8Bbw/RdOKPh+rczOutWGg2q+43Hhetzo9
+	 /kHhe0INt/elEmbAg6FLPN7Wi7m7bxiBym8jmjwqnh+kihKYA+5eI/fs1dKw4fkzwNmKO
+	 J19d+ScsiBeGaqaVdpl0GThOCT2k4s/09O0Oli7ziFKDu8AfWmMrfowIXJqVkoMLCZM5G
+	 2brKZClMxPsltWDdf//UUovDnKNr1b6l++QsQNeYGJ6GmeY9Jj+XuXa3dT+UrrNlDgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405218;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Ty5jLbtYal5Uz/h1pVnlkSEcTV/f2n1quS8FKsKaS2M=;
-	b=H5O+F9rItG1HJEQHBycN9ndGLJZodzhHgm1R4FHlNm0a0vcVnGcPtPDMrSS7zEdT8mYS
-	 ULwpPbe8XMXpGs6KIWvRq+egR0GUy18vuYHm1qjPnszQdGl27XmZg7cCVCHTrm/LKtCwp
-	 xc23Ckk5tSnDZSWTHmcHnYM6cl5ETpVDHvWNQ9bRdCY8HmbK0yFaHyNYORH1OlaYOKj/8
-	 q2SGslOM/DCelb80GcAkdWfeepqb6vURe9Zdcpu+I+7FiOTOo/TpnVClHvcSmy1NypbWN
-	 VapQ57s+NKxBwPOu0K9Q6+HCcgVVEEtwOOgrfXR0PD9gcDaDQoMMAAydwBOaNoqixEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406538;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VlnuAaLH8tDHyQ9nX8ver4u6QkNEUI0kLSFlbVvX5v8=;
+	b=nX/tpsfY662WbctLzlrHy4GAlDUV7lDj+h7at6G5/Ef1r3HTgNNb/dxNoUGkH/pSzCt7
+	 0VdO0Jnfa+ozP+PknFb9maDJ1r7AVx9ZDfdLfx4v4l211BF700Tw1ODIZpYcdmgmMjAT8
+	 27V/vPS2yCdfh6cQsg9rStR1dFz7+3IyPUXTeEnOklY0RrgoDCIMi5D55v7vEaWdjwEDT
+	 R5m9/Z4v2JGh2VFXMCvaKRDYxbzRAhnGVcneezN+aPVmpnBlQ9DetDjNEkJXQJnUSKexo
+	 Wlng5JKhCSVgMgLamxm/OVBqX4RflXIKunrrcgke/wUfl0t2bdD9XLYpdfBg4qytCuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b="DtP/wwLu";
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uEP7NQ37;
+	arc=none smtp.remote-ip=95.215.58.226
+Received: from mta1.migadu.com (out-226.mta1.migadu.com [95.215.58.226])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A1B4606A322;
-	Fri,  4 Dec 2026 17:26:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A1B4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C05D1606A32C
+	for <linux-rt-devel@lists.linux.dev>; Fri,  4 Dec 2026 17:48:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C05D1606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DtP/wwLu
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=Ty5jLbtYal5Uz/h1pVnlkSEcTV/f2n1quS8FKsKaS2M=; b=DtP/wwLuERM+JjzsX9LLzUjSTM
-	Wzom+CUNVo5WD/D3gEySIufw/mC7oxQ46Xy0/Xj8dcR4SltXcsA8Nb2QEIf9KJL3H8LpC+oj182Nk
-	dHAkJjTt9gIiLJrpCoP4Q7nEZuACeTieuALOxc9szwPyzRa7EnSgx5Z73FBg/dq2DwradQl3XhefZ
-	8dNKKbBNuVmXrgaUWj6xtg0TxIYZID5QW5ZRp5gXXA7h8jyvDoB0yDHm+S3R9R7+IyaTmkUt6+MMJ
-	KY7BlEacfaRpLdDQxXOJoWPMq0IytIYnhIve8TWS84q7QKauN8Ai6ixMWNgphT5pCwQWGtSdxm1Wj
-	RRXQAQeQ==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZX3a-0000000Ed8b-2t2G;
-	Fri, 04 Dec 2026 17:26:50 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 8B1753006DD; Fri, 04 Dec 2026 18:26:48 +0100 (CET)
-Date: Fri, 4 Dec 2026 18:26:48 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: juri.lelli@redhat.com, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
-	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-	vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v14 01/39] sched/deadline: Hold a reference on the
- deadline donor of a boosted task
-Message-ID: <20261204172648.GY2668804@noisy.programming.kicks-ass.net>
-References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
- <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uEP7NQ37
+X-Envelope-To: linux-rt-devel@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=mQKHSVVm0OB2VsTaejPEcQRNwCsusqKSvHG/RITvQFk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796406535; v=1; x=1797011335;
+ b=uEP7NQ374TPBweDIIc2hZB49/tL7skSQVTrhb2t7OUzpp2+YT3kBMPMRlCSKA5zChBVOdMNl
+ QUgKtM91MqNgFAwOCP3+3vk4hnyRhCr6kFjyypjSh34bdORByDT55R/NPq6JWVOInKGQBsdBetZ
+ bhHafZfMW/x7So81Z5Fy4GKA=
+X-Envelope-To: linux-rt-devel@lists.linux.dev
+Received: by mta10.migadu.com with ESMTPS id dc4080be9e74c69a;
+	Fri, 04 Dec 2026 17:48:55 +0000
+X-Mizu-Trace-ID: dc4080be9e74c69a
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Jan Kara <jack@suse.cz>
+Cc: Usama Arif <usama.arif@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	willy@infradead.org,
+	david@kernel.org,
+	axboe@kernel.dk,
+	Christoph Hellwig <hch@lst.de>,
+	hannes@cmpxchg.org,
+	jlayton@kernel.org,
+	brauner@kernel.org,
+	tz2294@columbia.edu,
+	ritesh.list@gmail.com,
+	chentaotao@didiglobal.com,
+	ziy@nvidia.com,
+	bigeasy@linutronix.de,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
+	apopple@nvidia.com,
+	byungchul@sk.com,
+	gourry@gourry.net,
+	joshua.hahnjy@gmail.com,
+	matthew.brost@intel.com,
+	ying.huang@linux.alibaba.com,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	kas@kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com
+Subject: Re: [PATCH 4/4] mm/fadvise: drop folios under writeback on POSIX_FADV_DONTNEED
+Date: Fri,  4 Dec 2026 09:48:47 -0800
+Message-ID: <20261204174848.955248-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <whn4cxqhnpqrmctzikfqjmjckt4elijgma3ulj7smxyd6ta5u6@pws3o7sb3bey>
+References: 
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -81,95 +97,187 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 09:58:15AM -0500, Mathieu Desnoyers wrote:
+On Thu, 3 Dec 2026 10:58:15 +0100 Jan Kara <jack@suse.cz> wrote:
 
-> +#ifdef CONFIG_RT_MUTEXES
-> +/*
-> + * Make @pi_se the deadline donor of @dl_se. The caller holds a reference
-> + * on the task of @pi_se, unless @pi_se is @dl_se. Put the reference on
-> + * the old donor.
-> + */
-> +static inline void dl_replace_donor(struct sched_dl_entity *dl_se,
-> +				    struct sched_dl_entity *pi_se)
-> +{
-> +	struct sched_dl_entity *old = dl_se->pi_se;
-> +
-> +	WRITE_ONCE(dl_se->pi_se, pi_se);
-> +	if (old != dl_se)
-> +		put_task_struct(container_of(old, struct task_struct, dl));
-> +}
-> +
-> +/* Reads of the donor of a waiter before the lookup falls back. */
-> +#define DL_DONOR_TRIES	8
-> +
-> +/*
-> + * Make the deadline donor of the waiter @pi_task the donor of @dl_se. A
-> + * boosted entity holds a reference on the task of its donor. The donor
-> + * is the deadline task at the head of the chain. It can stop waiting
-> + * and exit before the chain walk reaches @dl_se: that walk can be
-> + * preempted.
-> + *
-> + * The donor of @pi_task is read without the locks of @pi_task. Another
-> + * CPU can change it meanwhile, and put the last reference on the old
-> + * donor. That CPU stores the new donor first: read it again then. The
-> + * old task_struct stays readable while the rq lock is held:
-> + * put_task_struct() frees it through call_rcu(), and the rq lock holds
-> + * off the grace period.
-> + *
-> + * Each failed tryget_task_struct() means that another CPU stored a newer
-> + * donor. This holds as long as every writer of pi_se holds a reference
-> + * on the new donor. A writer that breaks this rule could leave a dead
-> + * donor in pi_se, and every read would fail on it. So stop after
-> + * DL_DONOR_TRIES reads, rather than spin forever with interrupts off.
-> + * Warn, and fall back to @pi_task itself. It waits on a lock, so it
-> + * cannot exit. If it has no parameters of its own,
-> + * replenish_dl_entity() handles it as a donor that left the class.
-> + *
-> + * The caller holds the rq lock and the pi_lock of the task of @dl_se.
-> + */
-> +static inline void dl_set_donor(struct sched_dl_entity *dl_se,
-> +				struct task_struct *pi_task)
-> +{
-> +	struct sched_dl_entity *pi_se;
-> +	int tries;
-> +
-> +	for (tries = 0; tries < DL_DONOR_TRIES; tries++) {
-> +		pi_se = READ_ONCE(pi_task->dl.pi_se);
-> +		if (pi_se == dl_se->pi_se)
-> +			return;
-> +		if (pi_se == dl_se ||
-> +		    tryget_task_struct(container_of(pi_se, struct task_struct, dl)))
-> +			goto set;
-> +		/* Pairs with the ordering of refcount_dec_and_test(). */
-> +		smp_rmb();
-> +	}
-> +	WARN_ON_ONCE(1);
+> On Wed 02-12-26 06:24:39, Usama Arif wrote:
+> > POSIX_FADV_DONTNEED starts writeback on dirty folios but skips folios
+> > under writeback when invalidating. With large folios one writeback bio
+> > can hold hundreds of megabytes, none of which leaves writeback until all
+> > of it completes, so on XFS DONTNEED right after writing a new 256 MiB
+> > file left all of it cached. Syncing first avoids this but blocks the
+> > caller, and RWF_DONTCACHE does not help writers using a shared mapping.
+> > 
+> > Mark the unmapped dirty folios in the range dropbehind before starting
+> > writeback, and the unmapped writeback folios after it, so that writeback
+> > completion drops them as it does for RWF_DONTCACHE writes. Marking the
+> > dirty ones before submission lets their writeback complete in task
+> > context, where they can be dropped. Folios that were already under
+> > writeback and complete in interrupt context stay cached.
+> > 
+> > Skip the folio extending past EOF, which an appender calling DONTNEED
+> > after each write would otherwise have to read back. Only do this for
+> > regular files on filesystems that support RWF_DONTCACHE: those are
+> > prepared to drop folios at writeback completion, and unlike block
+> > devices, regular files rarely dirty an unmapped folio without its lock,
+> 			^^^^^^^^
+> This doesn't put peace into my mind. So we "sometimes" corrupt the
+> WB_DONTCACHE_DIRTY counter. Not good and I'm not sure why you thought this
+> is good enough. See below for more details.
+> 
+> > which would race with the WB_DONTCACHE_DIRTY accounting.
+> > 
+> > On XFS and ext4, new files and overwrites, written with write() or
+> > through a shared mapping, were then dropped within a second, apart from
+> > the EOF folio; before, most stayed cached.
+> > 
+> > Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> 
+> ...
+> 
+> > +/*
+> > + * Folios under writeback cannot be invalidated. Mark the unmapped dirty and
+> > + * writeback ones dropbehind so that writeback completion drops them, as for
+> > + * RWF_DONTCACHE writes. Only filesystems that support those can do that.
+> > + */
+> > +static void fadvise_mark_dropbehind(struct address_space *mapping,
+> > +		pgoff_t start, pgoff_t end, xa_mark_t tag)
+> > +{
+> > +	loff_t isize = i_size_read(mapping->host);
+> > +	struct folio_batch fbatch;
+> > +	pgoff_t index = start;
+> > +	unsigned int i;
+> > +
+> > +	folio_batch_init(&fbatch);
+> > +	while (filemap_get_folios_tag(mapping, &index, end, tag, &fbatch)) {
+> > +		for (i = 0; i < folio_batch_count(&fbatch); i++) {
+> > +			struct folio *folio = fbatch.folios[i];
+> > +
+> > +			/* Don't mark the EOF folio, appenders write it again */
+> > +			if (folio->index < start ||
+> > +			    folio_next_index(folio) - 1 > end ||
+> > +			    folio_next_pos(folio) > isize)
+> > +				continue;
+> > +			if (folio_test_dropbehind(folio) ||
+> > +			    !folio_trylock(folio))
+> > +				continue;
+> > +			if (folio->mapping == mapping && !folio_mapped(folio) &&
+> > +			    (folio_test_dirty(folio) ||
+> > +			     folio_test_writeback(folio)))
+> > +				folio_mark_dropbehind(folio);
+> > +			folio_unlock(folio);
+> > +		}
+> > +		folio_batch_release(&fbatch);
+> > +		cond_resched();
+> > +	}
+> > +}
+> > +
+> >  int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+> >  {
+> >  	struct inode *inode;
+> > @@ -37,6 +75,7 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+> >  	pgoff_t start_index;
+> >  	pgoff_t end_index;
+> >  	unsigned long nrpages;
+> > +	bool dropbehind;
+> >  
+> >  	inode = file_inode(file);
+> >  	if (S_ISFIFO(inode->i_mode))
+> > @@ -111,8 +150,6 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+> >  		spin_unlock(&file->f_lock);
+> >  		break;
+> >  	case POSIX_FADV_DONTNEED:
+> > -		filemap_flush_range(mapping, offset, endbyte);
+> > -
+> >  		/*
+> >  		 * First and last FULL page! Partial pages are deliberately
+> >  		 * preserved on the expectation that it is better to preserve
+> > @@ -135,14 +172,27 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+> >  			 * file cache which is not what was asked.
+> >  			 */
+> >  			if (end_index == 0)
+> > -				break;
+> > -
+> > -			end_index--;
+> > +				start_index = 1;
+> > +			else
+> > +				end_index--;
+> >  		}
+> >  
+> > +		dropbehind = end_index >= start_index &&
+> > +			     S_ISREG(inode->i_mode) &&
+> > +			     (file->f_op->fop_flags & FOP_DONTCACHE);
+> > +		if (dropbehind)
+> > +			fadvise_mark_dropbehind(mapping, start_index, end_index,
+> > +						PAGECACHE_TAG_DIRTY);
+> 
+> Why do you mark dirty folios as dropbehind here? Isn't that unnecessarily
+> expensive? We could just filemap_flush_range(), then mark dropbehind folios
+> under writeback and then invalidate whatever is already clean and that
+> should be good enough, shouldn't it?
 
-*groan*, so it feels like this WARN is something that could be
-constructed to trigger, which would be bad.
+It was for overwrites: BIO_COMPLETE_IN_TASK is set from PG_dropbehind
+when the bio is built, so overwrites marked only after the flush
+complete in interrupt context and aren't dropped. It wasn't measurably
+slower (median DONTNEED 1.9 ms vs 1.8 ms without), but as dirty folios
+can't be marked safely as you said above, I will drop this in the next
+revision . New files, the case that hit us, are still dropped, as XFS
+and ext4 complete them from their workqueues.
 
-All this takes is for a high frequency pthread_cancel() or somesuch, no?
-Create a ton of high prio tasks, get them involved in a boost chain and
-cancel them.
 
-Or am I missing soemthing?
+> 
+> > +
+> > +		filemap_flush_range(mapping, offset, endbyte);
+> > +
+> >  		if (end_index >= start_index) {
+> >  			unsigned long nr_failed = 0;
+> >  
+> > +			if (dropbehind)
+> > +				fadvise_mark_dropbehind(mapping, start_index,
+> > +						end_index, PAGECACHE_TAG_WRITEBACK);
+> > +
+> 
+> ...
+> 
+> > +/*
+> > + * Mark a locked page cache folio dropbehind, and account it in
+> > + * WB_DONTCACHE_DIRTY if it is dirty.
+> > + */
+> > +void folio_mark_dropbehind(struct folio *folio)
+> > +{
+> > +	struct address_space *mapping = folio->mapping;
+> > +	struct inode *inode = mapping->host;
+> > +	struct wb_lock_cookie cookie = {};
+> > +	struct bdi_writeback *wb;
+> > +
+> > +	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
+> > +
+> > +	if (folio_test_dropbehind(folio))
+> > +		return;
+> > +
+> > +	wb = unlocked_inode_to_wb_begin(inode, &cookie);
+> > +	folio_set_dropbehind(folio);
+> > +	if (folio_test_dirty(folio) && mapping_can_writeback(mapping))
+> > +		wb_stat_mod(wb, WB_DONTCACHE_DIRTY, folio_nr_pages(folio));
+> > +	unlocked_inode_to_wb_end(inode, &cookie);
+> > +}
+> 
+> So as you glossed over in the changelog, this can race with
+> folio_account_dirtied() which isn't necessarily called under the folio
+> lock. Both places will see dirty & dropbehind set and increase
+> WB_DONTCACHE_DIRTY. You need to hold xa_lock for &mapping->i_pages to make
+> this safe, which luckily shouldn't be that hard to do...
+> 
 
-> +	pi_se = &pi_task->dl;
-> +	if (pi_se == dl_se->pi_se)
-> +		return;
-> +	if (pi_se != dl_se)
-> +		get_task_struct(pi_task);
-> +set:
-> +	dl_replace_donor(dl_se, pi_se);
-> +}
-> +
-> +/* Make @dl_se its own donor. The caller holds the rq lock of its task. */
-> +static inline void dl_clear_donor(struct sched_dl_entity *dl_se)
-> +{
-> +	dl_replace_donor(dl_se, dl_se);
-> +}
-> +#endif
+It looks like xa_lock alone isn't enough for a dirty folio, as
+filemap_dirty_folio(), block_dirty_folio() and mark_buffer_dirty()
+set PG_dirty before taking it. So the next revision will mark folio
+under xa_lock only if it is clean, and never touches the counter. The
+lookup clear in this revision patch 2 also has the same problem,
+so next revision applies the same rule there.
+> 								Honza
+> -- 
+> Jan Kara <jack@suse.com>
+> SUSE Labs, CR
+> 
