@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796349397;
-	b=Zx20K9uosXbhDZ1z/waV4k461795aMKbGl+1AepBqhfF6xjugk2q4rO9cFFcD9gNIeyC
-	 qQdyfMYDdkZrIb2g84wWHkz4dQx4YfKWghaJ8YToA6XIcVrlw3T0rwY1wBnhJN5Buw66b
-	 L9n8SVmLbwoDZWueG4sjdDvrpLdlmxkoD9L+tzWGhzIlgdYsGVTJA2HpGIWqSpJTJlTiG
-	 VKDEvpaeInre5ypICVSg5VwoGg4RDrTQ7Doe1fKSMbyfWvr1rXDj3sKvMM80lGveEwiVT
-	 4THGLgKiS4AOMo/9mGUhwvSfnIB7/1urfUBH6gGjd6xUkNbjTvcRq5j+x0ODuU667Rg==
+	t=1796349399;
+	b=uUGax4jCy+SJVfm0HlwY+md/FKnA3Zxu76EMXlQX2YFMlaOsTrZHvsyt4ZBOmUM/TTZg
+	 TIj8TVZJXBSE8IZ25JLxmQzQqoWcG27syfkazQVzgB5DvAj6MrhgE5qKjhDyO3AEvoBPK
+	 Zwi58ZrU24nIe92BohaDZNrWMqAqonM0isOqF35B5obaIIgZIl+HjdUDVqB00Auf9vPIV
+	 2DD5e6GKRUmw+cGPg4kTxT8Aq1Q6Z+jS14o7a/+5aY9UPvE4uhsQ4u7Z1HLAtxODYUlH2
+	 TdX80XJq109Q/tVMDgz97JtdWiie+9WIDTc6CZh7O7PwvIPQiKUe+5bXVfNT7FXbWPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796349397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796349399;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=If4EYUHE6q6kgCk7kEs+fZYQnQSKCzOIA+bSRLgKgcE=;
-	b=RUvwwgVZhcgyeObTFwQkiIFiYyJQWZ5rS1MG4TnfY/8/sK6WU331lBrFsNi3ziYoHDZh
-	 FATd5Ef+PbA1ERziHO/q9w/lzt7mGS0Yral420z9xBhFHrKQLMmZXnCn139AYbuDktcn7
-	 W64xwA/nWFuvKbgkLPuIUBnn80mQjeg8f1PUHuddgaquodvlOt+6C7IEaEWmMkKckyuid
-	 s6mU6U+rnqNlonzz4rtQyC/XkDbZMDf1ExxawBYOr9PJcIVJcczKT6s02MncM4v5hpC+v
-	 Tm5AxaVPR9pMmoAPGiDKCPHMxMTurszVMtQ6BVzmkAQlxzv3O3LWaAZu9VvDJqQGW/g==
+	bh=UEzxysLHUlnOk1XtNOc0ZHENXG047py1CawwP+iOaEU=;
+	b=UDxEeqPSl9HCHKSP9EYDqDSmyUxIyQmNplASXi1VcxtUMUxDlMWgc3ZnTGc/EgG28R9G
+	 t/4AUWH0kxFQzDaka7m+ltWuAK8tiqg1XqMQTtUJqCV2yz851o4K3WP/RYCPikrIkce+E
+	 9QifxgLqlUv/oWFpkzp90vDOBlLFGdhBmRpJbobmI2Wkx6kciVnCKzqlNZtLRE8Kv3ez+
+	 ewHnxSbpM6/CZr3rkYYm5jWzmWcECAiFcRo/6vU5Iq1N0Z++rmjWpgfEq8LXCb8QAbwuf
+	 9f9CknaU1GmzoN86s51iU2wYJfoD8OBa100FhdEAiZpOaLqhsY6UlnSy6DDT9/sSF4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--surenb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zhe9jjb9;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B+T6cyRR;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B1B606A32D
-	for <linux-rt-devel@lists.linux.dev>; Fri,  4 Dec 2026 01:56:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08B1B606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37CF7606A322
+	for <linux-rt-devel@lists.linux.dev>; Fri,  4 Dec 2026 01:56:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37CF7606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--surenb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zhe9jjb9
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b588e4bd7fso417724c88.0
-        for <linux-rt-devel@lists.linux.dev>; Thu, 03 Dec 2026 17:56:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B+T6cyRR
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386a65fca25so821691eec.0
+        for <linux-rt-devel@lists.linux.dev>; Thu, 03 Dec 2026 17:56:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796349396; x=1796954196; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796349398; x=1796954198; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=If4EYUHE6q6kgCk7kEs+fZYQnQSKCzOIA+bSRLgKgcE=;
-        b=Zhe9jjb9EWCjYX+7Atx/OiR2pWjQ4PbXuQhGQzB9pcuneJjkz4aM6gfXYK1GPjbaFf
-         pO6883IsqqaP4024iNZ6y3CLJzL0ylIq8Wb0fydOKYhD4hhLG417/8nvxR862asRant1
-         fhFobuOJHcgQoq5UOZNY3Pyorfw2jSoyMM6a2H+nguBBaeWN+EWq2hU7PS8N0sgH32Wk
-         UHnGRxOpQPa1OuWVi64dBRjA7DMglkZz1G6zy3zjPK7W36Q6QmWHULz/V2+8IpBViGjC
-         8kuHH0ZOaKqzAs6Ln1Krke6tzh5dZLIxvliwP6Mur3yKbc/BDJ0vtBNMliTgWEuQF8fy
-         P4tA==
+        bh=UEzxysLHUlnOk1XtNOc0ZHENXG047py1CawwP+iOaEU=;
+        b=B+T6cyRR5jyUIgHk41XcWBQQC1v4ZTXhv2uq0J856s6fhIT8QYu2eiYuO5WsuoZqQP
+         m1GubPV1/TUIBBOm9gOsQNvFiTqMK5rE0uySxaZMvZsaqAnVLCZZ+U9mvE2Cx+pLvLve
+         QKyF0/zod/tzMN4H/GvNFtt3tX41GOMpqmTQ82Tf3vNCHvBs4GfacyXpkK9yau71q5Dy
+         e6ICZ8Vk0ovna2xQrjRQBaEgTR2fuiJgnovNsVwar8pLRcg0UEZIELBwnCWXFw7BsmNw
+         lqFu89xADGtoLO9u38uD07GudqhqLbef+DliwB5mbWqehP/LfofCE7AHjVBwpemxBiow
+         4uhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796349396; x=1796954196;
+        d=1e100.net; s=20260707; t=1796349398; x=1796954198;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=If4EYUHE6q6kgCk7kEs+fZYQnQSKCzOIA+bSRLgKgcE=;
-        b=BjG5KBYD5qxTdS9tQ9DAcJtcGfGuLi58nsWjEmglBK/gzUmxpcRyLUq0l+6JwYo9pA
-         8AGGAPnC7m9fCRbT0SLJrEG1H570sF1g2bYJ1IbzKVARRKGbYP71v/50Jgjz+9s+b2Hz
-         tJUU45ORnqDd7W5jqft5uk2OR8S6lICkz8Tq+k87fTS8MoMVFDALG1oRurOlPfaeJjHe
-         oTYxfCZ5oeNXdsklT7jpEvmT72f4quCCMM7bICTnpIZ6v+B+fO5opoNw+UC5SW+gPiap
-         DgK9N2iSaNT++7R6mDnmkUw9HdG+PglXfeCaNqCdKa6ubVT2wZT1VrwRPXcuvA2w0DxW
-         ZvDw==
-X-Forwarded-Encrypted: i=1; AL+hErFL5/uijQbjUZf18lEIpqYi4bKN13p2D4H5N5vw6IEl3r3ZDELnzUqL4Pwep6N3PPgBxiCK1EDfvRbLxqNk1Q==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8vV40TuJRxaCKyXMI0TcVucO6T+CxAgDSweRPwZOyg1utVLORy
-	YSVVBKNQlH8ZRLYruaU5aIr9DyffhDRkyrbvsGvJxdSop2YfCgLKNnVr4ysE1xAuVPFhaepk33r
-	foksaRw==
-X-Received: from dlgo29-n2.prod.google.com ([2002:a05:7022:b1dd:20b0:195:d59a:94bc])
- (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:2610:b0:1b5:1005:682b
- with SMTP id a92af1059eb24-1b5d710671dmr584195c88.7.1796349395774; Thu, 03
- Dec 2026 17:56:35 -0800 (PST)
-Date: Thu,  3 Dec 2026 17:56:28 -0800
+        bh=UEzxysLHUlnOk1XtNOc0ZHENXG047py1CawwP+iOaEU=;
+        b=KdsiByIe+LNBrQ4w2LuqDn4aPvpd1ohtZJEMJMvC5K7MkrqLXC7NBxqhoVsudDQQ/i
+         bjMTKHppkeQi94FsflbTmKXPjYivh8V+htCGQV8iPWiM88MVfhJprY3PxqDR1kCGetdc
+         2Nn1gH8YHiGn4FbCMxcVuG27Gn70s9tZ5xKvHdRuMbEJTgWjWB5xv4PGLwInuqOPS720
+         WYEI7K3L92SgmOFnk2YYovHYaoI7Ocs0YL4nVwARNWAAFfZOwe+adOFs6zRbfsOzURKb
+         G1prnsXZwJdJFCTrikyx66uIz0acUii7vCvM03jvlNuUTxGm85NYr7/k5/HPAvvm+zGa
+         kRNw==
+X-Forwarded-Encrypted: i=1; AL+hErFnDYdT4EOvAG60HncpIakUGHFOz47k9PYyCEIzq55GkEDEmON5CxiqQC4MU3pYsz6oqdLQOjWUHzxsrTCjYw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8OmBPj1gY/p3BeAMRULxVTwsNSG8aTIJN5DEFGwJKT/yb0Atct
+	QAOgHl0NenvPP2ssvxDs5g/CsHr+VyqDaBe+jml0WEl/eF8vAs6iAfNqNoH7OB/oNSFm+nIGDs/
+	5f0/KPA==
+X-Received: from dycne3.prod.google.com ([2002:a05:7301:c83:b0:383:9b3f:7909])
+ (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:d196:b0:386:b526:251e
+ with SMTP id 5a478bee46e88-387520ee565mr593822eec.10.1796349397901; Thu, 03
+ Dec 2026 17:56:37 -0800 (PST)
+Date: Thu,  3 Dec 2026 17:56:29 -0800
 In-Reply-To: <20261204015630.4095988-1-surenb@google.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261204015630.4095988-1-surenb@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261204015630.4095988-2-surenb@google.com>
-Subject: [PATCH 1/3] alloc_tag: preserve the error when reserving a module tag
- area fails
+Message-ID: <20261204015630.4095988-3-surenb@google.com>
+Subject: [PATCH 2/3] alloc_tag: do not leak module tag areas when removing
+ them fails
 From: Suren Baghdasaryan <surenb@google.com>
 To: akpm@linux-foundation.org
 Cc: david@kernel.org, hao.ge@linux.dev, liam@infradead.org, vbabka@kernel.org, 
@@ -93,39 +93,56 @@ Cc: david@kernel.org, hao.ge@linux.dev, liam@infradead.org, vbabka@kernel.org,
 	surenb@google.com, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 
-When storing the module area fails after the padding in front of it was
-stored, reserve_module_tags() removes the padding with mas_erase() and
-only then reads the error from the maple state. mas_erase() walks the
-tree and overrides the error stored in mas.node, therefore the correct
-error code gets cleared and later treated as area reservation success.
-This leaves the same memory area available for allocation to subsequent
-modules, causing silent memory corruption of allocation tags.
+release_module_tags() removes the area of a module, and the padding in
+front of it, from mod_area_mt with mas_store(&mas, NULL). Storing NULL can
+merge the range with its neighbours and rebalance the tree, which needs
+new maple tree node allocations (with GFP_NOWAIT) and therefore can fail.
+If the allocation fails, the area stays in the tree and still points to
+the module that is going away. The maple state is left in the error state,
+so mas_prev_range() returns NULL and the padding is not removed either.
+If the allocation fails when the padding is removed, the padding is
+leaked.
 
-Store the error before removing the padding.
+Use mas_erase() to remove the entries. It retries the allocation with the
+tree lock dropped and cannot fail. Dropping the lock is fine because all
+the changes to mod_area_mt are serialized by codetag_lock. Marking the
+area with unloaded_mod replaces the entry in place using mas_store()
+which does not allocate and therefore can't fail.
 
 Fixes: 0db6f8d7820a ("alloc_tag: load module tags into separate contiguous memory")
-Closes: https://sashiko.dev/#/bug/linux-64e7eab3-9791-43b6-a55e-fc05f931983c
+Closes: https://sashiko.dev/#/bug/linux-55c2bd22-02fc-49f6-9ee7-e43117224340
 Signed-off-by: Suren Baghdasaryan <surenb@google.com>
 ---
- mm/alloc_tag.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ mm/alloc_tag.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
 diff --git a/mm/alloc_tag.c b/mm/alloc_tag.c
-index 18bec85b6220..b4e55bbf57f6 100644
+index b4e55bbf57f6..7c12053445fe 100644
 --- a/mm/alloc_tag.c
 +++ b/mm/alloc_tag.c
-@@ -1010,9 +1010,10 @@ static void *reserve_module_tags(struct module *mod, unsigned long size,
- 		mas.last = offset + size - 1;
- 		mas_store(&mas, mod);
- 		if (mas_is_err(&mas)) {
-+			/* mas_erase() resets the error in the maple state */
-+			ret = ERR_PTR(xa_err(mas.node));
- 			mas.index = pad_start;
- 			mas_erase(&mas);
--			ret = ERR_PTR(xa_err(mas.node));
- 		}
- 	} else {
- 		mas.last = offset + size - 1;
+@@ -1087,10 +1087,20 @@ static void release_module_tags(struct module *mod, bool used)
+ 		used = false;
+ 	}
+ release_area:
+-	mas_store(&mas, used ? &unloaded_mod : NULL);
++	/*
++	 * Replacing the entry in place does not need new maple tree nodes and
++	 * cannot fail. Removing it might, and mas_store() allocates them with
++	 * GFP_NOWAIT. A failure would leave the area reserved forever, with a
++	 * stale module pointer in it. Use mas_erase(), which does not fail.
++	 */
++	if (used)
++		mas_store(&mas, &unloaded_mod);
++	else
++		mas_erase(&mas);
++
+ 	val = mas_prev_range(&mas, 0);
+ 	if (val == &prepend_mod)
+-		mas_store(&mas, NULL);
++		mas_erase(&mas);
+ out:
+ 	mas_unlock(&mas);
+ }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
