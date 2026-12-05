@@ -1,101 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796460508;
-	b=LJLHjwIl4iOLt5StA/ikIsimz6opv+PPm5BFAaE2eyxZFCsDW4ZDPwJJCFI3FE0XvfLr
-	 xXxfg1RvXeTcYY4CnVOJPn8jE3CqkbQEG67WNJbJZeoFNQUqStNlJ0enp+SNadyQsuT+N
-	 oebh6qcHPQ8FqMVPLV2iWK4RA8DgUmSa8Bx06m620groBoeV6jCacSrgqrrpvWfbuAcRt
-	 pRlmws9R+e2QtmIS700wOWh79Pl/YTLmdWLW6qtllmfp08IdI51ox3qBCRIFo5zARJ41v
-	 YJY5D+IARMovaJ6Fy6u9PtaWm36pjV6qOinZc14wYUJ1c9Xlb3Rt1I33lbbLeIG8dqQ==
+	t=1796475595;
+	b=tvHfL2PBgHxDk/Ylb2wb4yP+gE1MrArAXG2gs996YGe+sTo4WGh5x3QeQE4ixIogYvsN
+	 U67MZv3hBjfXC6sRnW+3cSQAh34BLY/uyVtYu8x9YJCtALgv78xsxMeOoYT4KirWoFrYQ
+	 COsKYm/HKdoPC5okWDpKSzXpq6n68SBakNYTgRA5JYkdhuU1dCuP2Ti2XNSzlyfwRO4Ij
+	 uKzB20IoDulqd8lZjaU+Xv11z8ua402KiplrphzAyMNT+CTlUNGHWFMZcGbqcya531bLx
+	 QNNKjKR2PT+eLaXTA1DHEwn53rBjiFk/QVdpvWPw9kRY5813Ws+fTfkWPBdLdQlXHqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796460508;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IqAU0zPBmx4lTGPw3xl2k4CdQjDhlSgTHNzkUpQQp2c=;
-	b=qg7PtGKeKYx1hdtAwgyqTX+TpB9HFGN/fSaBCbMX1lOqb3I7n/gBkCst7Bo3uDKNBMqP
-	 rw3SLAUi/XD1pJ0RSb0XC1DPGU1tIvExQJ6/QTV6sAyHsZG58MM3HP3ruud+Pfl0mgv8A
-	 xlXv4patUgbf+rvIHxSIFY2Lvbx9R0f7oWabFBj2DPp8oG70KTyMMCh/2/6cY5d+A3ku/
-	 AQ5gFNfc1oYGQwcabzlvbrVAboysSnJ45e4YMKqZgoTzXtt4IRzWgZrkG5S9S13JpSjUi
-	 YFEivCDdKZDlHh6c44UAySo1ZQydRj4mYQ9+JYTsWC6qU6KUaw3VOMQE12wyzlIIyBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796475595;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ixSirrskRAoBqfYcCTm4t285j23mSZgo372i8ZPuPYA=;
+	b=m/mmh3MSBfwkOVQ2K3ueya7EG7zcrhKMpl1z/yhuIqwqbntN101toVX8Ko5shHNZfSo/
+	 N3OtFRvjWyVPLsQUf5j+vAL7JG/sOL3K1UYd7Srbbymt8P+vYkRfOkiGYhmsLnu2lkv9n
+	 WNRtx7gAk/YKSo96CgDeUYjXFgZ3rLS2yrFw1FOom8bVc7Ls0eBcwfK+gtWnCYL7zXARs
+	 jZJtEMPEnzkRF5ndD8luW0uZTG+6KqRlIlrqJjtS3fgpg06JhpSFyZu/Le46XxsNKFlYD
+	 +3iVn+4hf5sDbmHLGl0TxUs8abH5hKclWHlxF9rA6DGHZsWqGwFMngWZ52n/G6V9fRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sUFihMhU;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nsa3BvG7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8313E606A32F
-	for <linux-rt-devel@lists.linux.dev>; Sat,  5 Dec 2026 08:48:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8313E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A3C5606A322;
+	Sat,  5 Dec 2026 12:59:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sUFihMhU
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1008403f8f.1
-        for <linux-rt-devel@lists.linux.dev>; Sat, 05 Dec 2026 00:48:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796460507; x=1797065307; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IqAU0zPBmx4lTGPw3xl2k4CdQjDhlSgTHNzkUpQQp2c=;
-        b=sUFihMhU/lxaxgnVIqfv9gUrLKm7Utzb1FhOE+0QkZq2zxh7yTVajgTBCW7EmdGaae
-         CyPmriN5NJ7LZKqAup9VaevmV73WGAWRpJ9WGtTthpKwr9RT/E2V+BQl4NCjQjsCkiTT
-         yxTApl7cTrxtkW5Y8qmYoksHl7LcqVWVLo7KBcVuxJtFBJMf9+Jr5A2I+nFfQT1f4MWv
-         IC+VJPLQFN0tV/uPuYyncDs6GtX79LMn3Xenf6pVIOrx1xVAjH9fpJysUH8xdbY3Mg8v
-         ALzsfjPhKxzDAy7rQ3ZGHdmU79n0kn8Eb7deQpQ+vfDKMiqQUqo/bu7IRkcrzDBSVZd3
-         0Vrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796460507; x=1797065307;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IqAU0zPBmx4lTGPw3xl2k4CdQjDhlSgTHNzkUpQQp2c=;
-        b=KlCkqY5rDm7G5wcOO0SLWcryllTU/ZcgZID9RzixFdOzGnEKx4KY/KLxTJ9AnOAOwH
-         ygLKaH1jQEHDl0GPdNi94564/BoLwIuRTYIZ7zos8CgN7kV3XWCkMbBnrfY7XrI3OaxX
-         krecu5TWgwhszRM/GInvdzM2hvupNFLyw+msJOS5Y3vqB6rP++sN6jhztyryE7Ishqg9
-         bKBpRxJHPBRTlAzT5SS/IEehg03ZlXrlQExUTwSfE5SJd08ynLYCKoVmpjoLb9RjLLGq
-         GFf7ZVhl8BG/2N1lsrhLYoNE6AVUtAE+E/mw64HhM77vf5EmbraWcnQAC/j+2DTU3Uzl
-         py3w==
-X-Forwarded-Encrypted: i=1; AL+hErFAVIrFgRw4HH5/ka0NFL5HT5KM1lV5B5mj4g4cbjJjBzEEQsM/a4qH79UK7Uc6mqAz+Imrw/YEgT6QmclNoA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9oxzGTj1kQlOz3eJvQGqDtO6IsNk+i3QfVCRkReMdeqYby+2yZ
-	WA8QwZBQwflT9WnbAKuDXAPoXPa7+dlrzBmQXdzc+LiiClEiO0Otzz0x
-X-Gm-Gg: AZFdTZdIaweMVOIJ9D/7YUln1hCTw5MvOu6zC+dzTDj3ULyLS/KYf53YI4CdQEyz/51
-	tj36I+sA+HYtuY0cFFUsGx8gWge3OMvBxRW5G8ny2wX46opsEd+ULnFOinsJC58WlYspqsy3r6v
-	EUPaq9Hjh3EBgPOayp2lwYCdnLZHDTzP4eWRcODd6dkMzXKOp2kCE3m+RMbsJct849f8TA72Z9F
-	4HBdNsxcr+9/+SC7DGyM34JaidklwYJlzd4Q1cs+9o8q/tj5jkNKuJXhPMs1p/uBAXq8yasDBta
-	Wt01RQPyyrzorrRG+gIAA3dvCd6mtDYLXq4Qo6DZBXNQQeZWdECY5E/nEfzyRD0FdIQznE5NYal
-	eU3wmuFEPY4bZjc8pCiRxDdJambXFYmOO1IVt0THk3pAT+JA0kp4J6WmfE5aQfaSEa74fp3qA34
-	llq5E5UXi1dTFyKVl8z+BAXm/w4lbgyIk76g7VFooPJu/EATgL/tTWlOHqlDISl4UGwWBcL6mp+
-	D92yoLE5xpCq4AyY/tdvyxNFRSt/2c2PX5AIXoDh73Xm4ygva3HVbzOa3W4TvPPocNEz+SDxGYY
-	LKwz57R0YmSiP+wkRF9ow5+HS2iAZMo8oswQ6nfrC74xs272wwu2Gj+jowpro/tmOKOAD/rBpF3
-	V0dPH+NpJwlvbkJGcQAW/NmZa7WhVGvZc
-X-Received: by 2002:a05:600c:310b:b0:4bb:872a:f500 with SMTP id 5b1f17b1804b1-4bbeb6ed14amr80171545e9.3.1796460506748;
-        Sat, 05 Dec 2026 00:48:26 -0800 (PST)
-Received: from localhost.suse.org (apn-31-0-1-176.dynamic.gprs.plus.pl. [31.0.1.176])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25cd84sm109198295e9.3.2026.12.05.00.48.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 00:48:26 -0800 (PST)
-From: Sebastian Chlad <sebastianchlad@gmail.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Will Deacon <will@kernel.org>,
-	Boqun Feng <boqun@kernel.org>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	Waiman Long <longman@redhat.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Jiri Wiesner <jwiesner@suse.com>,
-	linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	Sebastian Chlad <sebastianchlad@gmail.com>
-Subject: [PATCH] rtmutex: Initialize waiter::ww_ctx in rt_mutex_init_waiter()
-Date: Sat,  5 Dec 2026 09:48:13 +0100
-Message-ID: <20261205084813.31396-1-sebastianchlad@gmail.com>
-X-Mailer: git-send-email 2.51.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nsa3BvG7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 201801F00936;
+	Sat,  5 Dec 2026 12:59:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796475594;
+	bh=ixSirrskRAoBqfYcCTm4t285j23mSZgo372i8ZPuPYA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Nsa3BvG7Fve0Jx/i7Whbi2wr9RobmJJCAPdga+ROcnef6WPldcmfDx3d3oNAXjIyd
+	 Pv5Lvnb1Dnv5C+6p7NIhJOeRuRTu0BMh8ATmZHUfwiAflVFdKXdhKQgnqESBTF1/9d
+	 jwKT1wnHigJrysjcp/4vg6EH8tivxX+U21bz491ALisrkvWfNqRRDZBSwhIV+ZW8Yl
+	 8GpE3zcGsfwl/J9WXQe0htBsV7mAU4nRoIEf4bUVTdjL6Mg1D2TuBGWn/i3ntnxBH/
+	 J2U7Far0Uedx7r6d/hebCZQoggYyeX1lPICv1zoCe4aglGBGhqJ+rUULEyuxpgVcU1
+	 3HEGyY0spgjuw==
+Message-ID: <sashiko-outbox-251536@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 23/31] mm/mempolicy: check access under
+ exec_update_lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Hugh
+ Dickins" <hughd@google.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Mike Rapoport" <rppt@kernel.org>, "Peter
+ Xu" <peterx@redhat.com>, "Michal Hocko" <mhocko@suse.com>, "Kiryl Shutsemau" <kas@kernel.org>, "Manfred
+ Spraul" <manfred@colorfullife.com>, "Davidlohr Bueso" <dave@stgolabs.net>, "Cyrill
+ Gorcunov" <gorcunov@gmail.com>, "Zi Yan" <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, "Nico
+ Pache" <nico.pache@linux.dev>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev
+ Jain" <dev.jain@arm.com>, "Barry Song" <baohua@kernel.org>, "Lance Yang" <lance.yang@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Rik van
+ Riel" <riel@surriel.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Harry Yoo" <harry@kernel.org>, "Jann
+ Horn" <jannh@google.com>, "Yang Shi" <shy828301@gmail.com>,
+ =?utf-8?b?WmFjaCBPJ0tlZWZl?= <zokeefe@google.com>, "Song Liu" <song@kernel.org>, "David
+ Stevens" <stevensd@chromium.org>, "Kefeng Wang" <wangkefeng.wang@huawei.com>, "Alex
+ Williamson" <alex@shazbot.org>, "Suren Baghdasaryan" <surenb@google.com>, "Dave
+ Jiang" <dave.jiang@intel.com>, "Matthew Wilcox" <willy@infradead.org>, "Miaohe
+ Lin" <linmiaohe@huawei.com>, "David Rientjes" <rientjes@google.com>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Jan Kara" <jack@suse.cz>, "Mel Gorman" <mgorman@suse.de>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "John Hubbard" <jhubbard@nvidia.com>, "Gerd
+ Hoffmann" <kraxel@redhat.com>, "Vivek Kasireddy" <vivek.kasireddy@intel.com>, "Dave
+ Airlie" <airlied@redhat.com>, "Matthew Brost" <matthew.brost@intel.com>, "Joshua
+ Hahn" <joshua.hahnjy@gmail.com>, "Byungchul Park" <byungchul@sk.com>, "Gregory
+ Price" <gourry@gourry.net>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Alistair
+ Popple" <apopple@nvidia.com>, "Hagen Paul Pfeifer" <hagen@jauu.net>, "James
+ Bottomley" <James.Bottomley@HansenPartnership.com>, "Felix Kuehling" <Felix.Kuehling@amd.com>, "Alex
+ Sierra" <alex.sierra@amd.com>, "Balbir Singh" <balbirs@nvidia.com>, "Kairui
+ Song" <kasong@tencent.com>, "Qi Zheng" <qi.zheng@linux.dev>, "Axel
+ Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei
+ Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Oscar
+ Salvador" <osalvador@suse.de>, "Muchun Song" <muchun.song@linux.dev>, "Dan
+ Williams" <djbw@kernel.org>, "Rakie Kim" <rakie.kim@sk.com>, "Hao Li" <hao.li@linux.dev>, "Christoph
+ Lameter" <cl@gentwo.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Sebastian
+ Andrzej Siewior" <bigeasy@linutronix.de>, "Clark Williams" <clrkwllms@kernel.org>, "Steven
+ Rostedt" <rostedt@goodmis.org>, "Alexei Starovoitov" <ast@kernel.org>, "Xu
+ Xin" <xu.xin@linux.dev>, "Chengming Zhou" <chengming.zhou@linux.dev>, "Shivank
+ Garg" <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev, "SJ
+ Park" <sj@kernel.org>, "Chris Mason" <mason@kernel.org>, "Oleg Nesterov" <oleg@redhat.com>, linux-kernel@vger.kernel.org
+In-Reply-To: <20261204-fixes_core_3-v2-23-9aad65727632@kernel.org>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-23-9aad65727632@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 12:59:51 +0000
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -104,61 +95,75 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-rt_mutex_init_waiter() does not initialize waiter::ww_ctx. Only
-__rt_mutex_slowlock_locked() sets it after initializing the waiter. The
-futex PI code uses on-stack waiters in futex_lock_pi() and
-futex_wait_requeue_pi(), which are set up by rt_mutex_init_waiter()
-alone, so their ww_ctx holds stale stack contents.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] mm: deadlock with Landlock TSYNC in kernel_migrate_pages()
+--
 
-On PREEMPT_RT, rt_mutex_adjust_prio_chain() relies on ww_ctx in two
-places:
+commit 9d12c1219637a5ef3eb648287c67efff3c7d9dff
+Author: Chris Mason <mason@kernel.org>
 
-  - [3] disables deadlock detection when the waiter the walked task is
-    blocked on has a ww_ctx,
-  - [6] converts a detected -EDEADLK into 0 when the original waiter has
-    a ww_ctx.
+mm/mempolicy: check access under exec_update_lock
 
-With a stale non-NULL ww_ctx the futex PI deadlock detection, which is
-enforced with RT_MUTEX_FULL_CHAINWALK, silently fails. The caller gets
-success instead of -EDEADLK and both tasks stay blocked forever.
+This commit acquires task->signal->exec_update_lock for reading in
+kernel_migrate_pages() across the access checks until get_task_mm()
+completes, and drops the RCU read lock right after get_task_struct().
 
-This was observed with the LTP ghostlock test (CVE-2026-43499) on a
-PREEMPT_RT kernel. It sets up a 2-task cycle and requeues the waiter
-with FUTEX_CMP_REQUEUE_PI onto a PI futex whose owner is blocked on a
-PI futex held by the waiter. The syscall returns 1 instead of -EDEADLK.
+> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+> index 9e4e8ecd7e69a..8c1fe94a08971 100644
+> --- a/mm/mempolicy.c
+> +++ b/mm/mempolicy.c
+> @@ -1981,6 +1981,12 @@ static int kernel_migrate_pages(pid_t pid, unsigne=
+d long maxnode,
+>  		goto out;
+>  	}
+>  	get_task_struct(task);
+> +	rcu_read_unlock();
+> +
+> +	/* Exclude execve() until we have grabbed the MM from this task. */
+> +	err =3D down_read_killable(&task->signal->exec_update_lock);
+> +	if (err)
+> +		goto out_put;
 
-In this case [3] clears detect_deadlock due to the stale ww_ctx and,
-as both tasks have the same priority, the walk terminates at the
-following equal priority check before it can reach the deadlock
-detection. [6] reads the same stale field and is affected in the same
-way.
+[Severity: High]
+Can taking task->signal->exec_update_lock unconditionally here deadlock with
+Landlock thread synchronization when migrating the calling process or a
+sibling thread?
 
-Initialize ww_ctx to NULL in rt_mutex_init_waiter(). The ww_mutex slow
-path keeps setting it after the initialization, so its behaviour does
-not change.
+When pid is 0 or refers to a sibling in the same thread group, task->signal
+is current->signal.  A sibling calling landlock_restrict_self() with
+LANDLOCK_RESTRICT_SELF_TSYNC holds exec_update_lock for writing while queui=
+ng
+TWA_SIGNAL task_work on every other thread and waiting for them to run it:
 
-Fixes: 6467822b8cc9 ("locking/rtmutex: Prevent spurious EDEADLK return caused by ww_mutexes")
-Fixes: a055fcc132d4 ("locking/rtmutex: Return success on deadlock for ww_mutex waiters")
-Signed-off-by: Sebastian Chlad <sebastianchlad@gmail.com>
----
- kernel/locking/rtmutex_common.h | 1 +
- 1 file changed, 1 insertion(+)
+CPU0                                  CPU1
+landlock_restrict_sibling_threads()
+  down_write_trylock(
+    &signal->exec_update_lock)
+                                      kernel_migrate_pages(0, ...)
+                                        down_read_killable(
+                                          &signal->exec_update_lock)
+  task_work_add(CPU1, ..., TWA_SIGNAL)
+  wait_for_completion_interruptible(
+    &shared_ctx.all_prepared)
+    <-- waits for CPU1's task_work
 
-diff --git a/kernel/locking/rtmutex_common.h b/kernel/locking/rtmutex_common.h
-index c38b7bdea7b3..1f56d40c3e66 100644
---- a/kernel/locking/rtmutex_common.h
-+++ b/kernel/locking/rtmutex_common.h
-@@ -218,6 +218,7 @@ static inline void rt_mutex_init_waiter(struct rt_mutex_waiter *waiter)
- 	RB_CLEAR_NODE(&waiter->tree.entry);
- 	waiter->wake_state = TASK_NORMAL;
- 	waiter->task = NULL;
-+	waiter->ww_ctx = NULL;
- }
- 
- static inline void rt_mutex_init_rtlock_waiter(struct rt_mutex_waiter *waiter)
--- 
-2.51.0
+TWA_SIGNAL only wakes TASK_INTERRUPTIBLE tasks in __set_notify_signal(), and
+signal_pending_state() does not treat TIF_NOTIFY_SIGNAL as pending for
+TASK_KILLABLE waits.  CPU1 stays blocked in down_read_killable() instead of
+returning to run its task_work, while CPU0 holds exec_update_lock waiting.
 
+An unprivileged multithreaded process can wedge both threads until killed.
+Any third sibling already in restrict_one_thread()'s uninterruptible
+wait_for_completion(&ctx->ready_to_commit) stays stuck in
+TASK_UNINTERRUPTIBLE, tripping hung-task warnings or hung_task_panic.
+
+Skipping exec_update_lock when same_thread_group(task, current) is true
+(similar to how find_mm_struct() fast-paths !pid for move_pages()) avoids
+this deadlock, since a sibling execve() reaps other threads in de_thread()
+before exec_mmap().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-fixes_core=
+_3-v2-0-9aad65727632@kernel.org?part=3D23
