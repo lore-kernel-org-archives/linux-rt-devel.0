@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796458864;
-	b=iwXsiJsmFaX2bTJAWReD8bPN2ifX78bm6D0ycbsEDaNiGGXBL90SJCeg6BcGMND/mOBo
-	 kYhcXLViKdQ9gamq2iyKUAb1ywYauElXHCfpw/or9d4bq+fECaHrUtyOSLHIUsz0dMFCD
-	 ZB1J28g5PKRjoAqcWDShJQmt1T88fGDhpyMAQosXvAQs7DoPwlPvL5ylgEil2CnTOyJpZ
-	 iNV9xPlZXCGdGPWGwvp9u/yKc7xUjGzKJYWM+yZb/TBix7NAqU72MAVDXGrRfS96wXuDA
-	 PZ2B0E1DZJtrzffGX5QER256DPDClodGSBCWtlIH0UcoGVSN4MhicSjWHLpdJ55Hq0Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458864;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796460508;
+	b=LJLHjwIl4iOLt5StA/ikIsimz6opv+PPm5BFAaE2eyxZFCsDW4ZDPwJJCFI3FE0XvfLr
+	 xXxfg1RvXeTcYY4CnVOJPn8jE3CqkbQEG67WNJbJZeoFNQUqStNlJ0enp+SNadyQsuT+N
+	 oebh6qcHPQ8FqMVPLV2iWK4RA8DgUmSa8Bx06m620groBoeV6jCacSrgqrrpvWfbuAcRt
+	 pRlmws9R+e2QtmIS700wOWh79Pl/YTLmdWLW6qtllmfp08IdI51ox3qBCRIFo5zARJ41v
+	 YJY5D+IARMovaJ6Fy6u9PtaWm36pjV6qOinZc14wYUJ1c9Xlb3Rt1I33lbbLeIG8dqQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796460508;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=tB43qPt2PNLCWZ8nQ/AEC74e3hw7X3opo5mK/OcGvr8=;
-	b=WkQtBVNBr6sK0Wv51aky0HjRTevW7fLUJXs2npRjSuLm4LhuI49GPniDzk1hIiSzfYvu
-	 txjSRaC6TDgoSkuuGkHhrIv8rRKLxh9BqVfv3OYfPAH6uzURYBONKnfHmlE4LGIn2C2cx
-	 YiG3oZIuhSCTPb609YpiuM7xIenj1tXn0nNA2+3oRrrjCZW9zGUy35ek3YFmmVdnb7Meq
-	 otq0BWR2CBILVtX1ZYlWJ3rZ5ki/BirRVGfSqWuBRiZj1BMnvJoSeBaR46FAlJDRxZyC5
-	 jpsEB9ebu+52om5k/hEM14Osprn4YsuFAOoyenkeGuVwBz+BBGn/2lozhtbdCjNgAAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IqAU0zPBmx4lTGPw3xl2k4CdQjDhlSgTHNzkUpQQp2c=;
+	b=qg7PtGKeKYx1hdtAwgyqTX+TpB9HFGN/fSaBCbMX1lOqb3I7n/gBkCst7Bo3uDKNBMqP
+	 rw3SLAUi/XD1pJ0RSb0XC1DPGU1tIvExQJ6/QTV6sAyHsZG58MM3HP3ruud+Pfl0mgv8A
+	 xlXv4patUgbf+rvIHxSIFY2Lvbx9R0f7oWabFBj2DPp8oG70KTyMMCh/2/6cY5d+A3ku/
+	 AQ5gFNfc1oYGQwcabzlvbrVAboysSnJ45e4YMKqZgoTzXtt4IRzWgZrkG5S9S13JpSjUi
+	 YFEivCDdKZDlHh6c44UAySo1ZQydRj4mYQ9+JYTsWC6qU6KUaw3VOMQE12wyzlIIyBA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0s9rgBT4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sUFihMhU;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82ED3606A680
-	for <linux-rt-devel@lists.linux.dev>; Sat,  5 Dec 2026 08:21:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82ED3606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8313E606A32F
+	for <linux-rt-devel@lists.linux.dev>; Sat,  5 Dec 2026 08:48:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8313E606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0s9rgBT4
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8a05b210703so900795b3a.0
-        for <linux-rt-devel@lists.linux.dev>; Sat, 05 Dec 2026 00:21:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796458864; cv=none;
-        d=google.com; s=arc-20260327;
-        b=m0G9lG0OWoN8hr72cj5bReFB7pqkhFwaVoClRD0e1OLWd/icocfL7YKbtJZA76Q04h
-         e4lkzApo272z5a4xHVp3r4pzph6iHBXEa5LxAyALfCVV6PrYZWQH5ewfJ2nzn/AM6oxo
-         pemNUU8UobLxwvMby7K+6XQPVs8/WSdeYiK493uvBwQeZdY4a/DFejzYwc+jrGmSRoBd
-         iTZhDSVxOqaiF0DWvjFLhfFccgknfgZO2Y33Z0Yk5zaLEscatXSawFrSOXiShS64u4S2
-         lJdM/J5sU3LyS5PDk6j/D/kX+hyAxtRo/i0GTWyNDxQZUX3ytGznLoZBr9tp9XEtceTJ
-         CT6g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=tB43qPt2PNLCWZ8nQ/AEC74e3hw7X3opo5mK/OcGvr8=;
-        fh=Q5/GkXfj5gM9rRE+jAb60XXaPvOJbOrEhTKizU5y+n8=;
-        b=qN7d1Qf3ubKee5+rNO98jj6gVhfonHeGiOrTVV7nPonEAW+pmBHbQGE21MPHKfig+r
-         6J4ONhrkEQJsFtylPeI76VZbr6Ad/tVrnGDp5HJ4Yv1Jtl8J/cJZ6Yx+XcZLdSJAyv1i
-         KrNepzKc7p8SWicinvj3dUTxoGVoNbd4DQlXEAAeV795Y+Fy+KjnLTap+OoCOJ0YUZK9
-         BxrStMR1idIJzT2Wd8mreN0HU9NLLGRyMwlR3NUfYVVPmbNQAHR4m6M3OBIsK72+cytT
-         D+5SJQxQvdNuoFmcURMYz6hj9tSBcuM64Bv8xmsXgPvQymU6m8+//m3muWH3+C43aDyR
-         Sibw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sUFihMhU
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1008403f8f.1
+        for <linux-rt-devel@lists.linux.dev>; Sat, 05 Dec 2026 00:48:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796458864; x=1797063664; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tB43qPt2PNLCWZ8nQ/AEC74e3hw7X3opo5mK/OcGvr8=;
-        b=0s9rgBT4n6aRYHZE6RWdRsaVw1vTcVp5OWU0CUt2doLw99++PHJ8NXp5GDvYAH7aVz
-         w5DgqVnynKkxcdwGB2Pnhe8Rq9o4prZ41gGTq1M02zIWKNUSBbwZSQJwN9w95r+HI7tm
-         GGeQJo5tL8xmMGxoGXME/Ecc5ntMdVyTuvucOjXDq5SmoGoRLacgC368eZ5qUiRnrlc4
-         Q5WPKWWuMJLRcf6HIFrlfm5mZRYSbRQSXD0Xdm8Y+jRiSarn9PslAuQkmDPc2MyBosAL
-         Z5pRYASmZ/S5xQLVff5PH/XenurMDiY9kmEVv62PB7Sv7alfrHONARvIQlISujwVKqbo
-         3W6w==
+        d=gmail.com; s=20260707; t=1796460507; x=1797065307; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IqAU0zPBmx4lTGPw3xl2k4CdQjDhlSgTHNzkUpQQp2c=;
+        b=sUFihMhU/lxaxgnVIqfv9gUrLKm7Utzb1FhOE+0QkZq2zxh7yTVajgTBCW7EmdGaae
+         CyPmriN5NJ7LZKqAup9VaevmV73WGAWRpJ9WGtTthpKwr9RT/E2V+BQl4NCjQjsCkiTT
+         yxTApl7cTrxtkW5Y8qmYoksHl7LcqVWVLo7KBcVuxJtFBJMf9+Jr5A2I+nFfQT1f4MWv
+         IC+VJPLQFN0tV/uPuYyncDs6GtX79LMn3Xenf6pVIOrx1xVAjH9fpJysUH8xdbY3Mg8v
+         ALzsfjPhKxzDAy7rQ3ZGHdmU79n0kn8Eb7deQpQ+vfDKMiqQUqo/bu7IRkcrzDBSVZd3
+         0Vrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796458864; x=1797063664;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tB43qPt2PNLCWZ8nQ/AEC74e3hw7X3opo5mK/OcGvr8=;
-        b=Yhj3x3L1WIocRrBuC87sb2lDkX1RW+efn3dTOW631Ac/WufdxqNO4auK95eoZvOgIQ
-         WBpnw3zF4plTTCjCoTUDkikkih6AOg0G9ZN9NHPs+MCjsILJ1TKXwFGgyXWbFdsAxUfT
-         0ZpBz6Z48nFMzKNId8VAdwyKa1tsIqbtKhv4fgOjGGWqmJXMDXoSZmhuh07gi2MvWrFM
-         CGavMjg8dpFslUVZLpdYjmwdX9mSu3WT8ecS/ChECh+Ax+8BWdnqeX1pS/8P/AJplVxy
-         eib4Qn4e5kra3ynTIFuNPJENgxpcBNTi71EzsoUp4w9+upps7zQTMfdVfxMZdIPrsFSJ
-         Ib+g==
-X-Forwarded-Encrypted: i=1; AL+hErGzu7+meVEVW/fGpEndmZ7+bT5CG32aRw4nxq6zIghUUa47xPiZusAHLCX7ox2ezcONakVIdLIQhYnLZwvgOg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEzKjOWvdkZPvL9Z8pD50J1+E2/rsUEfWjtp1R/ryAV0qfFJH3f
-	dFu7qFmO1h1lcNPx+tmFhvw4EbapVVT0dO2vwif77QViqlHHJMAUPYEzT6foHDwKQr/LIM2254T
-	l3RdU3dnXCjzxrObSMkTtFRbzwAKbLCw=
-X-Gm-Gg: AZFdTZfU3MbL1LX+jPvfikeQba/GrWEWRyAImVo1us/0dzVYKBnHgIRQCO4EzsR1ef1
-	2nvfLq0OryNhXCxnVGLlivW8Am3OEQuSMf7ingN6QY/JBGYgknJqulsTg5V0h8jxsS6JvX/+Myk
-	SuBC9fx62jetsgtWFqNI7VZ/xshM7ElIKZ/1AQ7PNGj5/04iVgt33aeIyqUXnDNhSMb61PsVnni
-	pPAxHzUi7iHx7V9zFycVse/SFn2pWMtPZq/rajYy9iuI6/FwWhhP9/9thrz71yB6d3BzZdnvzqC
-	YloBOsv0WtCED+lRXFXhaxYkuFZdVKj14sPlSBHqo/M/2oGm7vsDroqSojSvOLksQgWrkiqM2sr
-	Yh0oqGuEG4ZMO+MZoBgkTPt8bFZBTMxkg+KcO0Z04vh0f2/8NlBV4fnXjMtCPgstJUQ0=
-X-Received: by 2002:a17:90b:524a:b0:3b5:35eb:5e89 with SMTP id
- 98e67ed59e1d1-3b5e06481cbmr4192766a91.37.1796458863758; Sat, 05 Dec 2026
- 00:21:03 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796460507; x=1797065307;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IqAU0zPBmx4lTGPw3xl2k4CdQjDhlSgTHNzkUpQQp2c=;
+        b=KlCkqY5rDm7G5wcOO0SLWcryllTU/ZcgZID9RzixFdOzGnEKx4KY/KLxTJ9AnOAOwH
+         ygLKaH1jQEHDl0GPdNi94564/BoLwIuRTYIZ7zos8CgN7kV3XWCkMbBnrfY7XrI3OaxX
+         krecu5TWgwhszRM/GInvdzM2hvupNFLyw+msJOS5Y3vqB6rP++sN6jhztyryE7Ishqg9
+         bKBpRxJHPBRTlAzT5SS/IEehg03ZlXrlQExUTwSfE5SJd08ynLYCKoVmpjoLb9RjLLGq
+         GFf7ZVhl8BG/2N1lsrhLYoNE6AVUtAE+E/mw64HhM77vf5EmbraWcnQAC/j+2DTU3Uzl
+         py3w==
+X-Forwarded-Encrypted: i=1; AL+hErFAVIrFgRw4HH5/ka0NFL5HT5KM1lV5B5mj4g4cbjJjBzEEQsM/a4qH79UK7Uc6mqAz+Imrw/YEgT6QmclNoA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9oxzGTj1kQlOz3eJvQGqDtO6IsNk+i3QfVCRkReMdeqYby+2yZ
+	WA8QwZBQwflT9WnbAKuDXAPoXPa7+dlrzBmQXdzc+LiiClEiO0Otzz0x
+X-Gm-Gg: AZFdTZdIaweMVOIJ9D/7YUln1hCTw5MvOu6zC+dzTDj3ULyLS/KYf53YI4CdQEyz/51
+	tj36I+sA+HYtuY0cFFUsGx8gWge3OMvBxRW5G8ny2wX46opsEd+ULnFOinsJC58WlYspqsy3r6v
+	EUPaq9Hjh3EBgPOayp2lwYCdnLZHDTzP4eWRcODd6dkMzXKOp2kCE3m+RMbsJct849f8TA72Z9F
+	4HBdNsxcr+9/+SC7DGyM34JaidklwYJlzd4Q1cs+9o8q/tj5jkNKuJXhPMs1p/uBAXq8yasDBta
+	Wt01RQPyyrzorrRG+gIAA3dvCd6mtDYLXq4Qo6DZBXNQQeZWdECY5E/nEfzyRD0FdIQznE5NYal
+	eU3wmuFEPY4bZjc8pCiRxDdJambXFYmOO1IVt0THk3pAT+JA0kp4J6WmfE5aQfaSEa74fp3qA34
+	llq5E5UXi1dTFyKVl8z+BAXm/w4lbgyIk76g7VFooPJu/EATgL/tTWlOHqlDISl4UGwWBcL6mp+
+	D92yoLE5xpCq4AyY/tdvyxNFRSt/2c2PX5AIXoDh73Xm4ygva3HVbzOa3W4TvPPocNEz+SDxGYY
+	LKwz57R0YmSiP+wkRF9ow5+HS2iAZMo8oswQ6nfrC74xs272wwu2Gj+jowpro/tmOKOAD/rBpF3
+	V0dPH+NpJwlvbkJGcQAW/NmZa7WhVGvZc
+X-Received: by 2002:a05:600c:310b:b0:4bb:872a:f500 with SMTP id 5b1f17b1804b1-4bbeb6ed14amr80171545e9.3.1796460506748;
+        Sat, 05 Dec 2026 00:48:26 -0800 (PST)
+Received: from localhost.suse.org (apn-31-0-1-176.dynamic.gprs.plus.pl. [31.0.1.176])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25cd84sm109198295e9.3.2026.12.05.00.48.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 00:48:26 -0800 (PST)
+From: Sebastian Chlad <sebastianchlad@gmail.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Will Deacon <will@kernel.org>,
+	Boqun Feng <boqun@kernel.org>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+	Waiman Long <longman@redhat.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Jiri Wiesner <jwiesner@suse.com>,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	Sebastian Chlad <sebastianchlad@gmail.com>
+Subject: [PATCH] rtmutex: Initialize waiter::ww_ctx in rt_mutex_init_waiter()
+Date: Sat,  5 Dec 2026 09:48:13 +0100
+Message-ID: <20261205084813.31396-1-sebastianchlad@gmail.com>
+X-Mailer: git-send-email 2.51.0
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -103,53 +105,60 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com> <179645816504.3146.9790849691773053454@kernel.org>
-In-Reply-To: <179645816504.3146.9790849691773053454@kernel.org>
-From: Florent Carli <fcarli@gmail.com>
-Date: Sat, 5 Dec 2026 09:20:51 +0100
-X-Gm-Features: Aa3M54q9dRYHJ7WEzJcQD7BDfoeESQ3xL5FB94kV4XLZpXznskU3pSlKKsv4VvI
-Message-ID: <CAJuRqcDmAWpp9Xjy3RXh6oZJX5LqwOGwfwoJ5XO_o-TPt+U0ZA@mail.gmail.com>
-Subject: Re: [PATCH net] veth: disable preemption between the NAPI mark and
- its wake-up
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, bigeasy@linutronix.de, 
-	clrkwllms@kernel.org, rostedt@goodmis.org, ast@kernel.org, 
-	daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com, 
-	sdf@fomichev.me, netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
-	bpf@vger.kernel.org, toshiaki.makita1@gmail.com, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-> - [High] With non-threaded NAPI on PREEMPT_RT, the veth fix does not
->   remove the priority inversion the commit message describes.
+rt_mutex_init_waiter() does not initialize waiter::ww_ctx. Only
+__rt_mutex_slowlock_locked() sets it after initializing the waiter. The
+futex PI code uses on-stack waiters in futex_lock_pi() and
+futex_wait_requeue_pi(), which are set up by rt_mutex_init_waiter()
+alone, so their ww_ctx holds stale stack contents.
 
-Right. Without threaded NAPI, __napi_schedule() only queues the NAPI on
-the producer's CPU, and the poll runs when that producer reaches
-local_bh_enable(). A preemption anywhere in that BH section holds the
-packets of the other producers, before or after __napi_schedule(). The
-patch only helps with threaded NAPI, where __napi_schedule() wakes the
-NAPI thread. Sebastian made the same point.
+On PREEMPT_RT, rt_mutex_adjust_prio_chain() relies on ww_ctx in two
+places:
 
-> The veth_poll() hunk seems to have the same problem.
+  - [3] disables deadlock detection when the waiter the walked task is
+    blocked on has a ww_ctx,
+  - [6] converts a detected -EDEADLK into 0 when the original waiter has
+    a ww_ctx.
 
-Agreed. Without threaded NAPI, the re-scheduled NAPI is served by the
-task that runs the poll; with threaded NAPI, the thread re-schedules
-itself. I will drop that hunk.
+With a stale non-NULL ww_ctx the futex PI deadlock detection, which is
+enforced with RT_MUTEX_FULL_CHAINWALK, silently fails. The caller gets
+success instead of -EDEADLK and both tasks stay blocked forever.
 
-> Could the comment on veth_napi_schedule() and
-> the commit message be limited to that case? Or does the non-threaded
-> case need a different approach, such as covering the whole BH-disabled
-> section, or requiring threaded NAPI on PREEMPT_RT?
+This was observed with the LTP ghostlock test (CVE-2026-43499) on a
+PREEMPT_RT kernel. It sets up a 2-task cycle and requeues the waiter
+with FUTEX_CMP_REQUEUE_PI onto a PI futex whose owner is blocked on a
+PI futex held by the waiter. The syscall returns 1 instead of -EDEADLK.
 
-v2 will limit the comment and the commit message to threaded NAPI.
-Covering the whole H-disabled section would make the transmit path and
-the poll non-preemptible, which PREEMPT_RT is designed to avoid. On
-PREEMPT_RT, any NAPI that is not threaded runs in the softirq of the
-task that scheduled it, at that task's priority; threaded NAPI is the
-way out, as the backlog already does on PREEMPT_RT. Requiring it for
-veth would change behaviour and belongs in net-next, outside this fix.
+In this case [3] clears detect_deadlock due to the stale ww_ctx and,
+as both tasks have the same priority, the walk terminates at the
+following equal priority check before it can reach the deadlock
+detection. [6] reads the same stale field and is affected in the same
+way.
 
-Sebastian, unless you see a reason to hold it, I will send v2 with
-these changes on Monday.
+Initialize ww_ctx to NULL in rt_mutex_init_waiter(). The ww_mutex slow
+path keeps setting it after the initialization, so its behaviour does
+not change.
 
-pw-bot: cr
+Fixes: 6467822b8cc9 ("locking/rtmutex: Prevent spurious EDEADLK return caused by ww_mutexes")
+Fixes: a055fcc132d4 ("locking/rtmutex: Return success on deadlock for ww_mutex waiters")
+Signed-off-by: Sebastian Chlad <sebastianchlad@gmail.com>
+---
+ kernel/locking/rtmutex_common.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/kernel/locking/rtmutex_common.h b/kernel/locking/rtmutex_common.h
+index c38b7bdea7b3..1f56d40c3e66 100644
+--- a/kernel/locking/rtmutex_common.h
++++ b/kernel/locking/rtmutex_common.h
+@@ -218,6 +218,7 @@ static inline void rt_mutex_init_waiter(struct rt_mutex_waiter *waiter)
+ 	RB_CLEAR_NODE(&waiter->tree.entry);
+ 	waiter->wake_state = TASK_NORMAL;
+ 	waiter->task = NULL;
++	waiter->ww_ctx = NULL;
+ }
+ 
+ static inline void rt_mutex_init_rtlock_waiter(struct rt_mutex_waiter *waiter)
+-- 
+2.51.0
+
