@@ -1,132 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796440571;
-	b=HSd3mbJHUSmnPUlLYGFvozLhVsdfzPgp/pYxrO9RIHDBNrul0sbcwoJuziikkiFz903h
-	 VqmlvXpOMDePkdNlw2Y/uqaYj3xnl1ge5CzDEAP5jgIseoOOAufDN1IYYLYjjG6Wz7YKO
-	 UUIuv4k7b0QgRm+w7f3EiIlchtKcpJOwOBP0tO7ZTU9bvNpFlCaji10ESl75tANrEguVU
-	 X8kXomxzQLWXIQR6Er+R979dwPKRckAURdupEgBOCjb05CytsG+ggF4jqTUAqcklHDJDy
-	 RTrYwyn1kOlpUjD9v/UUgfsHWkxDmdOy0+WkiYF6u+LVP3REwxs+UxmJ09QIkQ+jScg==
+	t=1796441128;
+	b=3e0AApNgNP4+MYQxTPWueXYz4ofOQSYUCsoeYzogQMTL2J3S0udBkDXAM93Z+yXRDlqX
+	 wSrn0soM5csiCkP79WeZkix/w6nwRT4jBEE7C7luRf/eccTmvB1DPktjqImuT0BZvn8Gl
+	 I3G+cIqxuChkkWPwZTsRt5jRevdHoN3mTKaydVfc6/TY7/Bh1JM/AGSkzMsbWTk5l8ORP
+	 uhh5dw7kETrdjbBciDm24vQtOqBMordSLx3QRsnZUiH6HAEPOSMCopXfP3PVcaY1bhmNb
+	 uR7qKkGkT4DTaJdyNPXe91WrLuorn5HnFyQ5jRpU85My2JxxWDBTQqNOCSk3aH9TjDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796440571;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=jlNyttdwZ9CQ9DydSKZJoUNAenTA7mAQoTe3sfFFCPI=;
-	b=EgrY6KxpYpseOcQ8bovNTBp3A5tF2XcKYnd2+EVFfpaAWeRE7MMb7RMiYJoIfAT9TlAf
-	 iwPp8Qppa8hnZDwAASOhz/Q+BoGCMq+MQw3iXkBf1J8svMr8XyacUGWq/QKQh/m6OV/nK
-	 UHGJoWf2Ne/lwiBVnc/qQV+AZOoMHiMO+JBQ25OMg2V5u++OhEub1RsP77X/GkR+DzKGG
-	 cXFa/l9ul2s8zcelCQ95poUEIA6e92dFhKwOBnXtVYLAbKRPAWhJmyLYhg4JcJKhUckaN
-	 Dt+36L9nvRoNpL+ogLGw3fCKAzS+mAWNAPt6pW1d/7fu7inPsWldglvkDy1WKEtEA1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441128;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=8E2XZdOTOjwrlvFdH6sAwSo8NIHrC4D5eCTu4YNBu2E=;
+	b=LKFTixje9vTjXw3XZhYDnveeN5j63a/Abea65EsWjGsMNNWVwfYSK4mxIPd8uiv0S5nn
+	 jwQdaAvYeWv2iF/s7G5cTaj9mNnKn5XOWWnN7bxkSt+2vPE/JJFcNKaZWl3FuF7plD6re
+	 Vm6jLmibXu1bwuGgU4er3HlvyND4UJiU/5gsDtbctm4dT4aBEG01GZKcaKcHDQ/7Xv2yt
+	 /IxIEPa73W9N4LYesOkr3jJrb0qAtbl2igeKy0yy5kp5Lwb8oZtT3siuwqLx9He66TKob
+	 XSqk3oidq+RMLnDW1TKocHwNy29xcragfUBSRCh0UTi8uQDC0KpxXkFSNZ4QsA+PYbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=c1362pbg;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q/GN5hdN";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E5E606A322;
-	Sat,  5 Dec 2026 03:16:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E5E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2A26606A322;
+	Sat,  5 Dec 2026 03:25:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=c1362pbg
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=jlNyttdwZ9CQ9DydSKZJoUNAenTA7mAQoTe3sfFFCPI=; b=c1362p
-	bg8Wr3wQvUg0aLwvYk2ZcbhlIMTF6Zgo4tQVuMBl1vaBRkcBLUX/YkwC17Ygqr02AJkfmxvzgE2aH
-	/JadwGHVZfbkXVL4PuQJFm1uOkiJ38E+ZmGd+NgnqaQMnPM5n1XJ1ijTLBRq0gYQQgpbaoMa1/SrV
-	iuWRCcOi1n3XeEVeoEPbi4WaX/5rqCcYuBbxSEYzeUusZe8AOF0qHwcIy2BvB/YkAX01A5dzkfOGh
-	S4fqbI9cM0TMSfUBb5C5yQUAr2L91awtEf4qb/6oU+YQRC/wf6Q+0glvmmkL3Ti+Q3Ailu83fLJjs
-	jBSR7FqBugk1eX4P4yJr/sccz5kQ==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xZgEC-00000002f8e-2oPw;
-	Sat, 05 Dec 2026 03:14:24 +0000
-Message-ID: <d17cc18fdda59e8e2e661a16269c58051a7be61e.camel@surriel.com>
-Subject: Re: [PATCH v2 25/31] mm/ksm: look up the folio again in
- cmp_and_merge_page()
-From: Rik van Riel <riel@surriel.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
- <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
- Morton	 <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter
- Xu	 <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau	
- <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, Davidlohr
- Bueso	 <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan
- <ziy@nvidia.com>,  "Liam R. Howlett"	 <liam@infradead.org>, Nico Pache
- <nico.pache@linux.dev>, Ryan Roberts	 <ryan.roberts@arm.com>, Dev Jain
- <dev.jain@arm.com>, Barry Song	 <baohua@kernel.org>, Lance Yang
- <lance.yang@linux.dev>, Usama Arif	 <usama.arif@linux.dev>, Lorenzo Stoakes
- <ljs@kernel.org>, Vlastimil Babka	 <vbabka@kernel.org>, Harry Yoo
- <harry@kernel.org>, Jann Horn <jannh@google.com>,  Yang Shi
- <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu
- <song@kernel.org>,  David Stevens <stevensd@chromium.org>, Kefeng Wang
- <wangkefeng.wang@huawei.com>, Alex Williamson	 <alex@shazbot.org>, Suren
- Baghdasaryan <surenb@google.com>, Dave Jiang	 <dave.jiang@intel.com>,
- Matthew Wilcox <willy@infradead.org>, Miaohe Lin	 <linmiaohe@huawei.com>,
- David Rientjes <rientjes@google.com>, Shakeel Butt	
- <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman
- <mgorman@suse.de>,  Jason Gunthorpe	 <jgg@ziepe.ca>, John Hubbard
- <jhubbard@nvidia.com>, Gerd Hoffmann	 <kraxel@redhat.com>, Vivek Kasireddy
- <vivek.kasireddy@intel.com>, Dave Airlie	 <airlied@redhat.com>, Matthew
- Brost <matthew.brost@intel.com>, Joshua Hahn	 <joshua.hahnjy@gmail.com>,
- Byungchul Park <byungchul@sk.com>, Gregory Price	 <gourry@gourry.net>, Ying
- Huang <ying.huang@linux.alibaba.com>, Alistair Popple	
- <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley	
- <James.Bottomley@HansenPartnership.com>, Felix Kuehling
- <Felix.Kuehling@amd.com>,  Alex Sierra <alex.sierra@amd.com>, Balbir Singh
- <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,  Qi Zheng
- <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu
- Xie	 <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He	
- <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, Muchun Song	
- <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim	
- <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, Christoph Lameter
- <cl@gentwo.org>,  Roman Gushchin <roman.gushchin@linux.dev>, Sebastian
- Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams	
- <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Alexei
- Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, Chengming Zhou
- <chengming.zhou@linux.dev>,  Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason
-	 <mason@kernel.org>, stable@vger.kernel.org
-Date: Fri, 04 Dec 2026 22:14:24 -0500
-In-Reply-To: <20261204-fixes_core_3-v2-25-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-	 <20261204-fixes_core_3-v2-25-9aad65727632@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/GN5hdN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2287D1F00A07;
+	Sat,  5 Dec 2026 03:25:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796441128;
+	bh=8E2XZdOTOjwrlvFdH6sAwSo8NIHrC4D5eCTu4YNBu2E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Q/GN5hdNehbldUfBu3e9j0S3raQK4z8z05b+5GK54i5IAIO7RrwSNWp48I+fT2Hpj
+	 0b/ugwzDCycD2Faid4nRMpH3IInmoEIR+5547LmSuLcWCmn5aOk8q2WMEdEY4xK44O
+	 s/5wO1VJJYa+ShL217rq5OTG2qE3CT/EhWuUB35uC+3zxVCATGGypc8FIBPr21njjL
+	 xpwt8yPD0gix6e/Gk1N6XRjwOtfaphmIq2+d3HPxo6xMAAceO1hDAc/L0ySfnc/mqz
+	 fZnEj8+CaMJXIqXsIDDZ+P8P/534g+bz8RTaBt62IpgCd3Pu16Mbt5gLwMmlTc8OXc
+	 ozmJORCaxccYw==
+Message-ID: <sashiko-outbox-250979@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/5] gpio: mvebu: don't re-mask irqs unmasked during
+ early resume
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rosen Penev" <rosenp@gmail.com>
+Cc: linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261205031111.12306-4-rosenp@gmail.com>
+References: <20261205031111.12306-1-rosenp@gmail.com>
+ <20261205031111.12306-4-rosenp@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+Date: Sat, 05 Dec 2026 03:25:27 +0000
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -135,40 +60,52 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
 
-On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
->=20
-> try_to_merge_two_pages() gets a page (not a folio) passed and can end
-> up splitting a large folio in try_to_merge_one_page().
->=20
-> However, cmp_and_merge_page() does not look up the page's folio again
-> after possibly splitting it, but compares the stale folio against
-> tree_folio since commit a35d8872dae7 ("mm: remove
-> PageTransCompound()").
->=20
-> Consequently, we can end up locking a folio we hold no reference on
-> and
-> never unlocking it, but unlocking another folio that someone else
-> might
-> have locked instead.
->=20
-> Let's fix it by looking up the folio after calling
-> try_to_merge_two_pages().
->=20
-> This has medium urgency, as ksmd can leave a folio locked.
->=20
-> Fixes: a35d8872dae7 ("mm: remove PageTransCompound()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify comment and description ]
-> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Xu Xin (vivo) <xu.xin@linux.dev>
-> Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] gpio: mvebu: Fixes trailer cites 02af7eac17bc instead of
+  b5b7b487431b
+--
 
-Reviewed-by: Rik van Riel <riel@surriel.com>
+commit 274be6d5e8aaf9eb8607be44d3ba9ffbf49f09e2
+Author: Rosen Penev <rosenp@gmail.com>
+
+> gpio: mvebu: don't re-mask irqs unmasked during early resume
+>
+> mvebu_gpio_resume() writes back the mask registers saved at suspend
+> time, ANDed with the irqchip mask cache.  A line that was masked at
+> suspend time and unmasked before mvebu_gpio_resume() runs, for example
+> by enable_irq() in another driver's resume_noirq callback, is set in
+> both the cache and the hardware, but not in the saved value.  The
+> restore then masks it again behind genirq's back and its interrupts
+> are lost.
+>
+> Include the current register value when restoring: keep a line
+> unmasked if it was unmasked at suspend time or is unmasked now, and
+> only while the cache still has it unmasked.  After a power loss the
+> mask registers come back as zero, so this changes nothing there.
+>
+> Fixes: 02af7eac17bc ("gpio: mvebu: keep resume masks within the irqchip c=
+ache")
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+
+[Severity: Low]
+Should the Fixes trailer point to b5b7b487431b ("gpio: mvebu: add
+suspend/resume support") instead of 02af7eac17bc ("gpio: mvebu: keep resume
+masks within the irqchip cache")?
+
+mvebu_gpio_resume() has overwritten the mask registers with suspend-time sa=
+ved
+values since b5b7b487431b ("gpio: mvebu: add suspend/resume support"), which
+already re-masked lines unmasked during early resume.  Masking the saved va=
+lue
+with the irqchip cache did not change the outcome when the saved bit is 0.
+
+Citing the introducing commit helps stable trees with suspend/resume support
+track the fix:
+
+  Fixes: b5b7b487431b ("gpio: mvebu: add suspend/resume support")
+
 --=20
-All Rights Reversed.
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205031111.1230=
+6-1-rosenp@gmail.com?part=3D3
