@@ -1,65 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796451025;
-	b=Umq45M923YsjDyUl2poe9WlOuzeBjwM3cXjJkxX5nsnaDJWj7UJrjxntvhCi0OYRTWF8
-	 YNHu9t7cW8bv7oaYcZKEvraGhDiHW6OQqb9kRBbPNJ+/ccKprAzUtxviZ5KIMCc/AiPg9
-	 M8y0JQ34mJ9mNIAphRtsuwhFObiyBrfbahhKGEs9oYbcJqFajflc/9Vcswe4lf+hCvvec
-	 m+mpasGT8oNsQSbWNedLnEPCTK+7uSoIsisFNNf8jLPBtJTtyepUvWR5gXM5Q435Zsnyi
-	 e9DvXAc4wmJbwFMhNkH55E+YB8z/pKWzljz/mtmxX0vP1Bdr4xFNhFFAsiySXqTvuiQ==
+	t=1796452212;
+	b=eBR+dbtu5gMIQAJ0BAn2bVfsFxDYWFPsRQUztkj2uF5m/JYW+vk7PDvBuSdr6wL8nzCk
+	 /tKFzQaoBWupzvGzt34n1HIaAeEmgpk40AUBTG10bEggh3GIINV18yGoE6XzGjCPuFJW7
+	 e2k/EzQ3DsqCkMVUZQcRdXSBLM++hYgye1fVM5o88SbeDli9SMR/+wgMGBpHjwDlsavOS
+	 cgBLX2bKYWbzoKa6+dh0biqdDMc1OfH8fSUQchMCfM4ucfj+qMASuV5lim6SrC+DAmGKv
+	 YEWXv+t3CPuNtYgjtq6qeZqo8naTz8OM/UiXB3c5Tsr40s4RBtEEMUUR0/klTqxBzog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796451025;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=tA5VzWcGFIN033vJPXh2PLhabItBIndc0RY+nefzdpE=;
-	b=v3Z0Pacq0ZK/7KNfo8eYCPb3Rf1c7EEJEFVF3a2mVBP5NIv7sZsCctktD1/05ZKXHyFe
-	 +FeSauqy4isYe0FLDRxbCWCExBVHjm2MV8vCE67XBPttPoIy2Z6/nMbPJbfiEZIFX05cS
-	 YV4hAfiNS66jE4ieXLlmXViTo4kAgyfAwt4XwqVy2aG6V6O8yEDJQl5xr9ZfaMXIQbWQ1
-	 aJjWJ41jU/ypIkmcELYhqIQ9EuS4/ZE6CVDfOiEGN6Ted6Z6UNG5zphgsoGGul6p+ShQ+
-	 C9vDAgmgK1Iw2y2h8YxmeYiF/Vl1fBW9rzSvugrtE8kGcGtzCVRI+Uv6D9vm5P/PvCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796452212;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SOYkCZqSs4wzWNsibPvCsyJUGYjpo8QdjSGkbEP6H1U=;
+	b=Niy58Pn2mW+04/+bPgqUQyQ6i6Gwih3jq8fq9OuiGQFxwd9WgFMWRVEXESUZOY84m2/g
+	 EwBAZnlB0nbYgnvz5it9Le/KQtlYrru9Ba4D1yIOJZ98ytuwI5bcrO4U9/Ua75d0cLDwa
+	 Y5K/LcdDtX5ZsJdFEgP5oAN3tQuRRGoYiGAw/T8tN15oWA4BKX/rYQ9iwzzN50Ks0y7NT
+	 CoIUA1SVXQrThvhLUKdis3l5XKdwEYKEjNG7ZarufyO6xnyVrHbgqlZ6j3SCSVKTo+6MN
+	 celw4KKE1OrnUIBIsyBWdyYO7LdGtmpQYOklkxXt2UMFlOhH6lWxCew9dPoGccSr8Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1j8V7M5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UQxWks1J;
+	arc=none smtp.remote-ip=74.125.224.130
+Received: from mail-yx2-f2.google.com (mail-yx2-f2.google.com [74.125.224.130])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E24A5606A322;
-	Sat,  5 Dec 2026 06:10:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 083D8606A322
+	for <linux-rt-devel@lists.linux.dev>; Sat,  5 Dec 2026 06:30:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 083D8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1j8V7M5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DD521F0092B;
-	Sat,  5 Dec 2026 06:10:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796451024;
-	bh=tA5VzWcGFIN033vJPXh2PLhabItBIndc0RY+nefzdpE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=j1j8V7M5jnH08XkTgCzj9BFxOLAA4CvGAh88WS6Qkg61duwaX3vS1tbMqF6SX0uWF
-	 y+/2cJ4XrhLRca4jY1WuW5n01quVLTA+/eiePIMsVX+8E4d/MKagtNxv1heay/3QO0
-	 mjvXNC2/HYFinqsLMuMXe6MpWvchLUxeM7WYq1VeNY7xwMD6hjTetK410ex65HK9kc
-	 nAaphNy5dnFWjAiVE6n9nTkx90Xy0fAGNoEX9oXK8q+0VXWGifqIXWdbB5f0vRvero
-	 7qJuUGdOUlkQWZj3Ba3fOqRqetQsDMG+ES9LSyMntHVyrfBFjmkXaXQi0kfgPvjt3b
-	 HXqD8D454Auvg==
-Subject: Re: [PATCH net v3 1/2] net/x25: don't call lock_sock() from softirq
- in x25_kill_by_neigh()
-From: netdev-bot+sashiko@kernel.org
-To: ms@dev.tdt.de
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, linma@zju.edu.cn,
- duoming@zju.edu.cn, xiyuyang19@fudan.edu.cn, tanxin.ctf@gmail.com,
- bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
- linux-x25@vger.kernel.org, netdev@vger.kernel.org,
- ngocthang2710.1999@gmail.com, 847807867@qq.com, krystianmkaniewski@gmail.com,
- syzbot+300375dfd44665f063a6@syzkaller.appspotmail.com,
- syzbot+9faa82ae2e94c5c7d2ef@syzkaller.appspotmail.com,
- linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Date: Sat, 05 Dec 2026 06:10:23 +0000
-Message-ID: <179645102314.3146.15283327188436489540@kernel.org>
-In-Reply-To: <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
-References: <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UQxWks1J
+Received: by mail-yx2-f2.google.com with SMTP id 956f58d0204a3-67ec6215f4bso649159d50.0
+        for <linux-rt-devel@lists.linux.dev>; Fri, 04 Dec 2026 22:30:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796452211; x=1797057011; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SOYkCZqSs4wzWNsibPvCsyJUGYjpo8QdjSGkbEP6H1U=;
+        b=UQxWks1JI+GDLJBnK8c8U0efI3+cgh/430XQowqd26Ym1W+9EYFG/z7RZ8YPb2Wrni
+         C1YjDj5f81gR8DQ8jCNWclIQdblWKcQpcu9pGaYlHX1H1TMxlRqAORmPw33IAs3+xxu9
+         PJzZh62T/Dz5TwjnAzNMGiGK5mOLiulBYbIASLd8lDJOqCpVn08D1lnNUOEDi7GKsGU4
+         ZNJKF5HuqrhP4ayE/ulcEVLdLAmDHC/Ljy8XpuV6ldAs7ZkhIBdWnytorIA9nsbJWZcP
+         9i1WXG00h/6GsrFJ5V2LXKLhDq+ETPc7VziipnTTcx8QODoro8bXduAbUWs4dj20VAo+
+         X0Mg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796452211; x=1797057011;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SOYkCZqSs4wzWNsibPvCsyJUGYjpo8QdjSGkbEP6H1U=;
+        b=hZdkLgS6AjX+25HRnaOUeaOWmUTVcc8bceAN67FLvnB7KSq3M8QyA7F3s0+IFqgOkK
+         kfWv1SeBaWOpRQrx0TOHbhodzZKQyYfsFEiFYHw438zTJaJcvZ8aff2cjzAnzUZqULu/
+         9N0nu/98+s8ua3vaVDHI/5FjVDa0JfaC/EpfrI1dO1M3sFoVCJfZJ+hyztsCbb2wLK8B
+         ENOd++N3FnclL5krESUdskDYimBei6ay09fphWU1e+u8dqcOwKoplaZRFe5PoAkZbV+E
+         sDRSB+6hpX5kZYcEKcbi0tB9uFM1JicnlSze9oFf6jFZwdSwDV0RcLRorL9dZ/Pyg1TR
+         olxw==
+X-Forwarded-Encrypted: i=1; AL+hErGR/t1ewc4LaCbqKbn6BaSx010KAoPViNwVLxYVjtmGdx0Z/XEHNqsV0/fiYV6Ly8inlYothNZt5o+6xzfUUQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGjP97fSqUcpdDHBu6cXoHAfyIDArEiWI0BlilLpNFZtI7wCPCe
+	C/QdjHrwMwxpyRv3JPvgnYhTC6bFhPPMUO3I1KgUlFfsA871ED88/WQp
+X-Gm-Gg: AZFdTZd2qSbOA+EsDc3etfjvP/abNI5GC62dU5t6DekD98yr9MeAksMznTAjgZ7sK3i
+	HGI3CKl9rE1jrgEAfc6pBtCFIcJq9+TmtBBsWAFJMF09wZcyZoY6pMaYtjHm4R+57Q8D46OmG//
+	w0LvNFv8sLxfAC5nk4q40X4+8V0ZpZxUnxk88xbP7nItXoVG3PZ5Lq0TzzXcL7pMt9CUebalVdE
+	n0oY5PHgQPtGG75aRgYFCW8yRHv9DmHgljeNZW4XY5KeMJkiSoUqIW9pgMFYxh0SqYYuWk7hKZs
+	e0Nevt+JeLm3jul5A6/PEePhn71O2qin6aRBdp1AaLq1tX3AUOHI0BkA6Cen2uCjWTz9j9WrZv3
+	HngwsUrpSfVT70mrBA9pv0xxkMPv/rEJCxEKKqOz9dN17cVImpV9QBBwE0qqUNfTu/3IzXjjZ7h
+	rjnA5xgUxa5b+uhkQt5pSR21f6T5WZSvG0fmwtYj6V/GnheoRj3lLKMrMa+q9Yru0T1OWb9eG76
+	nAK6o2otvdJ7zk9lBboPTDJ4L5u9Gizlu4+8pM5UrmmtWzxJLnFjX/Unw+0+YXeUmC6Kvk6oqpt
+	r2QyeJ53qRD5Q+LeE47xWZFPI052sW3MRQ6BYzGiF/JQA6e5BFbipx7Jmg6ZS3WfrXMV3nkVNRi
+	yPX+gZizcVu+og+dXbzKgCSypCQZp
+X-Received: by 2002:a05:690c:3510:b0:8b5:5e99:b04f with SMTP id 00721157ae682-8b660d4b699mr17510257b3.37.1796452211007;
+        Fri, 04 Dec 2026 22:30:11 -0800 (PST)
+Received: from Xinshengs-MBP.attlocal.net ([2600:1702:7d20:7d20:9cee:247c:b219:2f5e])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6608668f9sm19557057b3.9.2026.12.04.22.30.10
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 22:30:10 -0800 (PST)
+From: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+To: linux-usb@vger.kernel.org
+Cc: nkapron@google.com,
+	gregkh@linuxfoundation.org,
+	daniel@zonque.org,
+	haojian.zhuang@gmail.com,
+	robert.jarzmik@free.fr,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH usb-next v2] usb: gadget: pxa27x_udc: fix locking in req_done() on PREEMPT_RT
+Date: Sat,  5 Dec 2026 01:30:00 -0500
+Message-ID: <20261205063000.75015-1-xinsheng.zhu.ny@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -69,196 +103,141 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+req_done() explicitly disables local interrupts around
+usb_gadget_giveback_request(). The completion callback may acquire
+spinlocks, which become sleeping locks on PREEMPT_RT and cannot be
+acquired with interrupts disabled.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 1
+Use spin_unlock() and spin_lock() around the giveback, following
+the locking pattern introduced in commit 8d63c83d8eb9
+("USB: gadget: dummy-hcd: Fix locking bug in RT-enabled kernels")
+and commit 09bf21bf5249 ("usbip: Fix locking bug in RT-enabled kernels").
+This keeps interrupts disabled during the giveback on non-RT kernels
+without explicitly disabling them on PREEMPT_RT.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+When pflags is NULL, acquire ep->lock before ep_del_request() to
+protect the request removal and status update. Release the lock
+and restore the interrupt state before returning.
 
-- [High] This is fixed later in the series, so the baseline decision is
-  false.
-- [Low] The commit message relies on an ordering: "clear the flag only
-  after x25_disconnect() has reset the LCI".
+Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
+Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+---
+Changes in v2:
+- Acquire ep->lock before ep_del_request().
+- Keep ep->lock held across request lookup and removal in
+  pxa_ep_dequeue().
+- Update the kernel-doc for pflags in req_done() and its wrappers.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch adds
-  a comment and commit-message claim that it is solved: "Process context…
+v1: https://lore.kernel.org/r/20261205031306.25065-1-xinsheng.zhu.ny@gmail.com
 
---
+ drivers/usb/gadget/udc/pxa27x_udc.c | 39 ++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 15 deletions(-)
 
-net/x25: don't call lock_sock() from softirq in x25_kill_by_neigh()
+diff --git a/drivers/usb/gadget/udc/pxa27x_udc.c b/drivers/usb/gadget/udc/pxa27x_udc.c
+index 9fd079cb65c6..2c4e46533999 100644
+--- a/drivers/usb/gadget/udc/pxa27x_udc.c
++++ b/drivers/usb/gadget/udc/pxa27x_udc.c
+@@ -650,17 +650,23 @@ static void ep_del_request(struct pxa_ep *ep, struct pxa27x_request *req)
+  * @ep: pxa physical endpoint
+  * @req: pxa request
+  * @status: usb request status sent to gadget API
+- * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
++ * @pflags: non-NULL if the caller holds ep->lock with spin_lock_irqsave(),
++ *          NULL otherwise
+  *
+- * Context: ep->lock held if flags not NULL, else ep->lock released
++ * Context: ep->lock held if @pflags is non-NULL, otherwise unlocked.
+  *
+- * Retire a pxa27x usb request. Endpoint must be locked.
++ * Retire a pxa27x usb request. Acquire the endpoint lock if needed
++ * and temporarily release it around the completion callback.
++ * Return with the original lock state restored.
+  */
+ static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int status,
+ 	unsigned long *pflags)
+ {
+ 	unsigned long	flags;
+ 
++	if (!pflags)
++		spin_lock_irqsave(&ep->lock, flags);
++
+ 	ep_del_request(ep, req);
+ 	if (likely(req->req.status == -EINPROGRESS))
+ 		req->req.status = status;
+@@ -672,20 +678,20 @@ static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int status,
+ 			&req->req, status,
+ 			req->req.actual, req->req.length);
+ 
+-	if (pflags)
+-		spin_unlock_irqrestore(&ep->lock, *pflags);
+-	local_irq_save(flags);
++	spin_unlock(&ep->lock);
+ 	usb_gadget_giveback_request(&req->udc_usb_ep->usb_ep, &req->req);
+-	local_irq_restore(flags);
+-	if (pflags)
+-		spin_lock_irqsave(&ep->lock, *pflags);
++	spin_lock(&ep->lock);
++
++	if (!pflags)
++		spin_unlock_irqrestore(&ep->lock, flags);
+ }
+ 
+ /**
+  * ep_end_out_req - Ends endpoint OUT request
+  * @ep: physical endpoint
+  * @req: pxa request
+- * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
++ * @pflags: non-NULL if the caller holds ep->lock with spin_lock_irqsave(),
++ *          NULL otherwise
+  *
+  * Context: ep->lock held or released (see req_done())
+  *
+@@ -702,7 +708,8 @@ static void ep_end_out_req(struct pxa_ep *ep, struct pxa27x_request *req,
+  * ep0_end_out_req - Ends control endpoint OUT request (ends data stage)
+  * @ep: physical endpoint
+  * @req: pxa request
+- * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
++ * @pflags: non-NULL if the caller holds ep->lock with spin_lock_irqsave(),
++ *          NULL otherwise
+  *
+  * Context: ep->lock held or released (see req_done())
+  *
+@@ -721,7 +728,8 @@ static void ep0_end_out_req(struct pxa_ep *ep, struct pxa27x_request *req,
+  * ep_end_in_req - Ends endpoint IN request
+  * @ep: physical endpoint
+  * @req: pxa request
+- * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
++ * @pflags: non-NULL if the caller holds ep->lock with spin_lock_irqsave(),
++ *          NULL otherwise
+  *
+  * Context: ep->lock held or released (see req_done())
+  *
+@@ -738,7 +746,8 @@ static void ep_end_in_req(struct pxa_ep *ep, struct pxa27x_request *req,
+  * ep0_end_in_req - Ends control endpoint IN request (ends data stage)
+  * @ep: physical endpoint
+  * @req: pxa request
+- * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
++ * @pflags: non-NULL if the caller holds ep->lock with spin_lock_irqsave(),
++ *          NULL otherwise
+  *
+  * Context: ep->lock held or released (see req_done())
+  *
+@@ -1180,9 +1189,9 @@ static int pxa_ep_dequeue(struct usb_ep *_ep, struct usb_request *_req)
+ 		break;
+ 	}
+ 
+-	spin_unlock_irqrestore(&ep->lock, flags);
+ 	if (!rc)
+-		req_done(ep, req, -ECONNRESET, NULL);
++		req_done(ep, req, -ECONNRESET, &flags);
++	spin_unlock_irqrestore(&ep->lock, flags);
+ 	return rc;
+ }
+ 
 
-x25_kill_by_neigh() no longer calls lock_sock() and takes the socket
-spinlock instead. Sockets that are not owned by user are disconnected right
-away. Owned sockets get X25_KILL_FLAG and are disconnected later by a new
-x25_release_cb(). While flagged, they are hidden from __x25_find_socket()
-and cannot transmit. NETDEV_DOWN also gets a new sleeping sweep,
-x25_kill_by_neigh_sync().
-
-> diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
-> index 802688d5ad568..43c606a6bfa5a 100644
-> --- a/net/x25/af_x25.c
-> +++ b/net/x25/af_x25.c
-> @@ -200,6 +200,32 @@ static void x25_remove_socket(struct sock *sk)
->  	write_unlock_bh(&x25_list_lock);
->  }
->  
-> +/*
-> + * Process context only: wait for owners that x25_kill_by_neigh() deferred,
-> + * so no socket still uses nb once the device goes away.
-> + */
-> +static void x25_kill_by_neigh_sync(struct x25_neigh *nb)
-> +{
-
-[ ... ]
-
-> @@ -222,6 +248,7 @@ static int x25_device_event(struct notifier_block *this, unsigned long event,
->  			nb = x25_get_neigh(dev);
->  			if (nb) {
->  				x25_link_terminated(nb);
-> +				x25_kill_by_neigh_sync(nb);
->  				x25_neigh_put(nb);
->  			}
->  			x25_route_device_down(dev);
-
-[Severity: High]
-This is a pre-existing issue, not one introduced by this patch. However,
-the new comment above x25_kill_by_neigh_sync() and the commit message
-both say "a sleeping sweep makes sure no socket still uses the neighbour
-on return". Does the sweep actually guarantee that?
-
-x25_route_device_down() removes the routes only after the sweep has
-finished. nb stays on x25_neigh_list until NETDEV_UNREGISTER.
-x25_connect() holds only lock_sock(sk), not RTNL:
-
-x25_connect()
-    rt = x25_get_route(&addr->sx25_addr);
-    ...
-    x25->neighbour = x25_get_neigh(rt->dev);
-
-Suppose x25_connect() gets rt before x25_route_device_down() runs, and
-sets x25->neighbour after the final pass of x25_kill_by_neigh_sync(). The
-socket then still holds nb after the sweep returns, and nothing
-disconnects it later.
-
-On NETDEV_UNREGISTER, x25_link_device_down() removes nb from the list and
-calls dev_put(dev). nb->dev holds no device reference of its own. The
-socket keeps nb until the t21 and t23 timers lead to x25_disconnect(),
-which takes about 380 seconds with the default timers.
-
-During that window, can a read of /proc/net/x25/socket access a freed
-net_device?
-
-x25_seq_socket_show()
-    if (!x25->neighbour || !x25->neighbour->dev)
-        devname = "???";
-    else
-        devname = x25->neighbour->dev->name;
-
-The old code had the same ordering: lock_sock() in x25_kill_by_neigh(),
-then x25_route_device_down(). Should the new comment and the commit
-message be changed so they only claim what the code guarantees?
-
-[ ... ]
-
-> @@ -492,10 +523,25 @@ static int x25_listen(struct socket *sock, int backlog)
->  	return rc;
->  }
->  
-> +/* Finish a link teardown that hit while the socket was owned by user. */
-> +static void x25_release_cb(struct sock *sk)
-> +{
-> +	struct x25_sock *x25 = x25_sk(sk);
-> +
-> +	if (!test_bit(X25_KILL_FLAG, &x25->flags))
-> +		return;
-> +
-> +	/* Stay hidden from __x25_find_socket() until the LCI is reset */
-> +	if (x25->neighbour)
-> +		x25_disconnect(sk, ENETUNREACH, 0, 0);
-
-[Severity: High]
-x25_release_cb() runs from every release_sock(). That includes the
-release_sock() calls that x25_sendmsg(), x25_output() and x25_recvmsg()
-make in the middle of the syscall so they can sleep for memory or data.
-
-If x25_kill_sock() flagged the socket while it was owned, can the
-disconnect run inside one of those windows? The caller would then
-continue with x25->neighbour set to NULL:
-
-x25_sendmsg()
-  release_sock(sk)
-    x25_release_cb()
-      x25_disconnect()      /* neighbour = NULL, lci = 0, state 0 */
-      clear_bit(X25_KILL_FLAG, &x25->flags)
-  sock_alloc_send_skb()
-  lock_sock(sk)
-  ...
-  if (x25->neighbour->extended)  /* NULL dereference */
-
-The fragment loop in x25_output() has the same problem. It reads
-x25->neighbour->extended after its own release_sock()/lock_sock() pair.
-
-In x25_recvmsg(), x25_check_rbuf_owned() is called after
-skb_recv_datagram() returns. X25_COND_OWN_RX_BUSY is still set in
-x25->condition, so the call reaches x25_write_internal(sk, X25_RR).
-x25_release_cb() has already cleared X25_KILL_FLAG, so the new early
-return does not fire. x25_write_internal() then dereferences
-x25->neighbour->extended.
-
-The next commit in the series, "net/x25: re-check x25->neighbour after
-re-acquiring the socket lock", appears to add the missing checks to
-x25_sendmsg(), x25_output() and x25_recvmsg(). Could those checks be
-folded into this patch, so that this commit does not open these windows
-on its own?
-
-> +	clear_bit(X25_KILL_FLAG, &x25->flags);
-
-[Severity: Low]
-The commit message says "clear the flag only after x25_disconnect() has
-reset the LCI", and the comment above relies on that order. Is the order
-guaranteed for the lockless reader in __x25_find_socket()?
-
-On the writer side, x25_disconnect() resets x25->lci with a plain store.
-It clears x25->neighbour under read_lock_bh(&x25_list_lock). The
-clear_bit() here then has no release ordering.
-
-On the reader side, __x25_find_socket() holds only the read side of
-x25_list_lock, which does not exclude x25_disconnect(). It does plain
-loads of lci and neighbour, followed by an unordered test_bit():
-
-    if (x25_sk(s)->lci == lci && x25_sk(s)->neighbour == nb &&
-        !test_bit(X25_KILL_FLAG, &x25_sk(s)->flags)) {
-
-On weakly ordered architectures such as arm64 or powerpc, can a lookup
-see the flag as cleared while still seeing the old lci and neighbour?
-If so, a frame for a new call that reused the LCI would match the old
-socket. That socket is in X25_STATE_0, so x25_process_rx_frame() would
-drop the frame.
-
-Would either of these close the gap?
-
-  - clear_bit_unlock() (or smp_mb__before_atomic()) here, paired with
-    test_bit_acquire() in __x25_find_socket()
-  - doing the LCI reset and the flag clear under
-    write_lock_bh(&x25_list_lock)
-
-> +}
-> +
->  static struct proto x25_proto = {
->  	.name	  = "X25",
->  	.owner	  = THIS_MODULE,
->  	.obj_size = sizeof(struct x25_sock),
-> +	.release_cb = x25_release_cb,
->  };
-
-[ ... ]
-
+base-commit: 9357829ac604c28510b71b154cb6630af81226ff
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-x25-kill-by-neigh-v3-0-7f05bdff15b1%40dev.tdt.de
+2.54.0 (Apple Git-157)
+
