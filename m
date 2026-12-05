@@ -1,99 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796440396;
-	b=fKaVEoUot7WHhM5wlBixl4LzVFVumBghY031hsFZLUhXG7Z5WBypsYOzNYhTuwQwWbXQ
-	 b+bw27my6TLJKy5SjOKFK8kGO/D1CX+NsmDJkaO2K0xdm/4zIFnjIk+Zh2tnQvG9Gmkhk
-	 /N4u3BNpr4WZp4WrrMW6EPfBHYSgsRToTW1R9L2C8h7X+6r6p7qgPvbQRBkyjvrGLw3+Y
-	 BsDjvvZoMRLEMNefpu4ivAkhYo+51PAISjVG0LIpI/2EJfQ/Ev1nNdeSENvfICPrlcqQB
-	 lpP/4TEYPUh2Ir/M1qb2fWn/+84OBLi5Gb1Q31cgPSOWm7sKFs8jGSUzP2vDg2XDBug==
+	t=1796440571;
+	b=HSd3mbJHUSmnPUlLYGFvozLhVsdfzPgp/pYxrO9RIHDBNrul0sbcwoJuziikkiFz903h
+	 VqmlvXpOMDePkdNlw2Y/uqaYj3xnl1ge5CzDEAP5jgIseoOOAufDN1IYYLYjjG6Wz7YKO
+	 UUIuv4k7b0QgRm+w7f3EiIlchtKcpJOwOBP0tO7ZTU9bvNpFlCaji10ESl75tANrEguVU
+	 X8kXomxzQLWXIQR6Er+R979dwPKRckAURdupEgBOCjb05CytsG+ggF4jqTUAqcklHDJDy
+	 RTrYwyn1kOlpUjD9v/UUgfsHWkxDmdOy0+WkiYF6u+LVP3REwxs+UxmJ09QIkQ+jScg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796440396;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=klSkzabcs0pn+YJoD2YV48LrIVb56/8fkER82bembRY=;
-	b=Pwe7PlgaM680DZqW9HsJdBZDtFYqHMo5ivDpsSwXVCMvy2tCPPaRGGYXpo/1FL1MBNf4
-	 ERuyPLBLz7PsSHLwaz73sd/jWG8yWHkzVBkBjlRyT2nPkVTVJ9AWblBEVFhQq5z3Z+igT
-	 bSr6lxZidoVMXMT/LXessJvcDnw1z49yvYXUXAaj1RoXCsSir3xQcdZhk0fD8FIXq8Eq+
-	 6AymvutU6dsm/cdbVWfZocqH97JwvujumasdvDm8oNFeCvp2ep3jJvd3GRT4x1puHXHII
-	 h9xFqCUfjCyVoaVFTzNn9CwyN4jEg58k+GV/GyNmkBvBDCFLnfbEHg5/L3b8Caub/zQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796440571;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=jlNyttdwZ9CQ9DydSKZJoUNAenTA7mAQoTe3sfFFCPI=;
+	b=EgrY6KxpYpseOcQ8bovNTBp3A5tF2XcKYnd2+EVFfpaAWeRE7MMb7RMiYJoIfAT9TlAf
+	 iwPp8Qppa8hnZDwAASOhz/Q+BoGCMq+MQw3iXkBf1J8svMr8XyacUGWq/QKQh/m6OV/nK
+	 UHGJoWf2Ne/lwiBVnc/qQV+AZOoMHiMO+JBQ25OMg2V5u++OhEub1RsP77X/GkR+DzKGG
+	 cXFa/l9ul2s8zcelCQ95poUEIA6e92dFhKwOBnXtVYLAbKRPAWhJmyLYhg4JcJKhUckaN
+	 Dt+36L9nvRoNpL+ogLGw3fCKAzS+mAWNAPt6pW1d/7fu7inPsWldglvkDy1WKEtEA1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fQg7GDeA;
-	arc=none smtp.remote-ip=74.125.224.131
-Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=c1362pbg;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD17606A32D
-	for <linux-rt-devel@lists.linux.dev>; Sat,  5 Dec 2026 03:13:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAD17606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E5E606A322;
+	Sat,  5 Dec 2026 03:16:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E5E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fQg7GDeA
-Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b4f02b34f5so3633727b3.1
-        for <linux-rt-devel@lists.linux.dev>; Fri, 04 Dec 2026 19:13:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796440395; x=1797045195; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=klSkzabcs0pn+YJoD2YV48LrIVb56/8fkER82bembRY=;
-        b=fQg7GDeAMnxahwN1LBpL9PhNujObwUV1bZXLR8hbV/QMkL1/JvYdHICK/sjxDobet3
-         ctFpMoRloK6qD1NhXkV0rjtAudKDgJYOk7AZQ/UHZyTzI+lhp+sZyv5udGMGqvpN6mZ6
-         mL6N5bnO5FIvdLGG1ilNVtZ0dm5V3G4cqlunk86MQe7Q8qJigAtY/yRDW3W9pDx1zBd7
-         uWMm5t8A+fzt+tlOEJmTJ3hPwcKsUzrEhZjWvgwobG7vYK0TfLBxxm73Nz06kaKP49RN
-         XJlIaDykTtWLkrENQw9PHNSJ1+lxiqC6F+5RQ3GaRELyBUyTSrQYrd+xDVzgVWnb4xRc
-         bKMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796440395; x=1797045195;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=klSkzabcs0pn+YJoD2YV48LrIVb56/8fkER82bembRY=;
-        b=b055aMpX77qcsr+u4oq4ucrFooNXIBVqNoy/2zzHxmd9It2yp2DvjN1P6Qs28z83T5
-         3E3Xu8tEOPq51H9PzZ2UiQLCuIcAhLGZ/aC0Oonm6H/QCow7lhaOItHBzfc/9pKiNNNR
-         LB8yqBESyyTW9ySASAdJz4sFvaWHgfLk/HXy88bdhN3lbtu0EZ/irer1+aNqvHrieKMc
-         ZDREMUZNirzbQT0+UpciyZ3Frbr+A7z93/rsiWNLxavtHKfnFOHJbd2pI9VJmGBUM6b5
-         KEyYQL7YFlCQcMg7Q1HJJmeJijTE/eXNoopWLAN1dEfQuKy7ACy/sr6lg7kPPjK6VdGI
-         nHvA==
-X-Forwarded-Encrypted: i=1; AL+hErHA1i4Ob94yu7tPxNAYcKZJ6YVHJcBONlz1Hk4m+oGBRgmcB8G0Qx0joGZDQVY96oRmpJ9/Bjj96hV6KVeVkQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFZUQkUSkIuiq220268itrtYfMAraal1IEeJvrdFS2hjShXb5cX
-	X4WSVaNCVgDZg5YNsjAxLNfEOKnRJx3H38lgIGreR1lJsiX8RTsiAjVK
-X-Gm-Gg: AZFdTZdqnn2XYHszz4V2VGIThcP47WFWwhKkjYqzrWOnaP9QfoaVxtBi35WReagVbKP
-	iPkp9yGeSwAtx7OJrYTzYKOMR8iVD9z+3LK/1PIdKhdNX4QM8ZPw5MvVGY/FEQ8iBDiYEL0bKuE
-	aTFszqCGRbz9CRrl4bZzSkNdLsS881TwcTJYAdpU3+JfuSkE0PB/YPIkwh+Ukx5N7koQxh4sVmJ
-	rT+lfhtxZLS4UrZLoLBEytez/eJDT+HI0Rsz9uX3ysrHRSWB8+8W/4AEfZY7EscvpnTEkysdY64
-	v+JfolEvrkvL0kW13YYE/j6irzMd9sHnrel7A+rOXK1Sun+ROVYqqZmE1DBeJp5mJAHN8bt2w01
-	2Jt7Q5DD1OIguIIYpuzsnm6hlZG+C5flESsKJDfddw3kpy489K++dFolo1I+eu2ZHaGk2fIUhNz
-	RFlN1W13hTuW1OY+6XlVpSiOnfSdo3Z/YxP0AK9acDUJWbW3lJhpSjiq0ypKHpFYeoLoPgszrEI
-	Gp0zvp3FNsO5Fp9PWv0TNXc8HLlUsIu+fjXhuUX7yMPiMU81AGT+aruZV+T956J9zAsWeKOBlCX
-	6UEKVP+cHL1hov7ZfB7Pj4sHBIaBeq3wM5Z1isLh1zOg9MVGFeL5jr4b28278nKhxVsCkp+HH/n
-	i0N0k3I927HJG64U/sB7RqG58c/87
-X-Received: by 2002:a05:690c:740a:b0:8b0:acc6:8e5c with SMTP id 00721157ae682-8b659dcd00dmr22577077b3.9.1796440394913;
-        Fri, 04 Dec 2026 19:13:14 -0800 (PST)
-Received: from Xinshengs-MBP.attlocal.net ([2600:1702:7d20:7d20:9cee:247c:b219:2f5e])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660e10f01sm17833757b3.41.2026.12.04.19.13.13
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 19:13:14 -0800 (PST)
-From: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
-To: linux-usb@vger.kernel.org
-Cc: nkapron@google.com,
-	gregkh@linuxfoundation.org,
-	daniel@zonque.org,
-	haojian.zhuang@gmail.com,
-	robert.jarzmik@free.fr,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rt-devel@lists.linux.dev
-Subject: [PATCH usb-next] usb: gadget: pxa27x_udc: fix locking in req_done() on PREEMPT_RT
-Date: Fri,  4 Dec 2026 22:13:06 -0500
-Message-ID: <20261205031306.25065-1-xinsheng.zhu.ny@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=c1362pbg
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=jlNyttdwZ9CQ9DydSKZJoUNAenTA7mAQoTe3sfFFCPI=; b=c1362p
+	bg8Wr3wQvUg0aLwvYk2ZcbhlIMTF6Zgo4tQVuMBl1vaBRkcBLUX/YkwC17Ygqr02AJkfmxvzgE2aH
+	/JadwGHVZfbkXVL4PuQJFm1uOkiJ38E+ZmGd+NgnqaQMnPM5n1XJ1ijTLBRq0gYQQgpbaoMa1/SrV
+	iuWRCcOi1n3XeEVeoEPbi4WaX/5rqCcYuBbxSEYzeUusZe8AOF0qHwcIy2BvB/YkAX01A5dzkfOGh
+	S4fqbI9cM0TMSfUBb5C5yQUAr2L91awtEf4qb/6oU+YQRC/wf6Q+0glvmmkL3Ti+Q3Ailu83fLJjs
+	jBSR7FqBugk1eX4P4yJr/sccz5kQ==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xZgEC-00000002f8e-2oPw;
+	Sat, 05 Dec 2026 03:14:24 +0000
+Message-ID: <d17cc18fdda59e8e2e661a16269c58051a7be61e.camel@surriel.com>
+Subject: Re: [PATCH v2 25/31] mm/ksm: look up the folio again in
+ cmp_and_merge_page()
+From: Rik van Riel <riel@surriel.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
+ <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
+ Morton	 <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter
+ Xu	 <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau	
+ <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, Davidlohr
+ Bueso	 <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan
+ <ziy@nvidia.com>,  "Liam R. Howlett"	 <liam@infradead.org>, Nico Pache
+ <nico.pache@linux.dev>, Ryan Roberts	 <ryan.roberts@arm.com>, Dev Jain
+ <dev.jain@arm.com>, Barry Song	 <baohua@kernel.org>, Lance Yang
+ <lance.yang@linux.dev>, Usama Arif	 <usama.arif@linux.dev>, Lorenzo Stoakes
+ <ljs@kernel.org>, Vlastimil Babka	 <vbabka@kernel.org>, Harry Yoo
+ <harry@kernel.org>, Jann Horn <jannh@google.com>,  Yang Shi
+ <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu
+ <song@kernel.org>,  David Stevens <stevensd@chromium.org>, Kefeng Wang
+ <wangkefeng.wang@huawei.com>, Alex Williamson	 <alex@shazbot.org>, Suren
+ Baghdasaryan <surenb@google.com>, Dave Jiang	 <dave.jiang@intel.com>,
+ Matthew Wilcox <willy@infradead.org>, Miaohe Lin	 <linmiaohe@huawei.com>,
+ David Rientjes <rientjes@google.com>, Shakeel Butt	
+ <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman
+ <mgorman@suse.de>,  Jason Gunthorpe	 <jgg@ziepe.ca>, John Hubbard
+ <jhubbard@nvidia.com>, Gerd Hoffmann	 <kraxel@redhat.com>, Vivek Kasireddy
+ <vivek.kasireddy@intel.com>, Dave Airlie	 <airlied@redhat.com>, Matthew
+ Brost <matthew.brost@intel.com>, Joshua Hahn	 <joshua.hahnjy@gmail.com>,
+ Byungchul Park <byungchul@sk.com>, Gregory Price	 <gourry@gourry.net>, Ying
+ Huang <ying.huang@linux.alibaba.com>, Alistair Popple	
+ <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley	
+ <James.Bottomley@HansenPartnership.com>, Felix Kuehling
+ <Felix.Kuehling@amd.com>,  Alex Sierra <alex.sierra@amd.com>, Balbir Singh
+ <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,  Qi Zheng
+ <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu
+ Xie	 <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He	
+ <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, Muchun Song	
+ <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim	
+ <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, Christoph Lameter
+ <cl@gentwo.org>,  Roman Gushchin <roman.gushchin@linux.dev>, Sebastian
+ Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams	
+ <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Alexei
+ Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, Chengming Zhou
+ <chengming.zhou@linux.dev>,  Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason
+	 <mason@kernel.org>, stable@vger.kernel.org
+Date: Fri, 04 Dec 2026 22:14:24 -0500
+In-Reply-To: <20261204-fixes_core_3-v2-25-9aad65727632@kernel.org>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+	 <20261204-fixes_core_3-v2-25-9aad65727632@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -103,61 +136,39 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-req_done() explicitly disables local interrupts around
-usb_gadget_giveback_request(). The completion callback may acquire
-spinlock_t locks, which become sleeping locks on PREEMPT_RT. Acquiring
-such locks with interrupts disabled can result in a sleeping function
-being called from an invalid context.
+On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+>=20
+> try_to_merge_two_pages() gets a page (not a folio) passed and can end
+> up splitting a large folio in try_to_merge_one_page().
+>=20
+> However, cmp_and_merge_page() does not look up the page's folio again
+> after possibly splitting it, but compares the stale folio against
+> tree_folio since commit a35d8872dae7 ("mm: remove
+> PageTransCompound()").
+>=20
+> Consequently, we can end up locking a folio we hold no reference on
+> and
+> never unlocking it, but unlocking another folio that someone else
+> might
+> have locked instead.
+>=20
+> Let's fix it by looking up the folio after calling
+> try_to_merge_two_pages().
+>=20
+> This has medium urgency, as ksmd can leave a folio locked.
+>=20
+> Fixes: a35d8872dae7 ("mm: remove PageTransCompound()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: simplify comment and description ]
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Xu Xin (vivo) <xu.xin@linux.dev>
+> Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Follow the locking pattern introduced by commit 8d63c83d8eb9
-("USB: gadget: dummy-hcd: Fix locking bug in RT-enabled kernels")
-by using spin_unlock() and spin_lock() around the giveback. This
-keeps interrupts disabled on non-RT kernels without explicitly
-disabling them on PREEMPT_RT.
-
-When pflags is NULL, establish the same interrupt state using
-spin_lock_irqsave() and spin_unlock_irqrestore(). Otherwise,
-reuse the caller's lock and saved interrupt state.
-
-This preserves the original locking contract of req_done() and
-leaves the endpoint queue locking unchanged.
-
-Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
-Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
----
- drivers/usb/gadget/udc/pxa27x_udc.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/usb/gadget/udc/pxa27x_udc.c b/drivers/usb/gadget/udc/pxa27x_udc.c
-index 9fd079cb65c6..774e50d00d09 100644
---- a/drivers/usb/gadget/udc/pxa27x_udc.c
-+++ b/drivers/usb/gadget/udc/pxa27x_udc.c
-@@ -672,13 +672,15 @@ static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int status,
- 			&req->req, status,
- 			req->req.actual, req->req.length);
- 
--	if (pflags)
--		spin_unlock_irqrestore(&ep->lock, *pflags);
--	local_irq_save(flags);
-+	if (!pflags)
-+		spin_lock_irqsave(&ep->lock, flags);
-+
-+	spin_unlock(&ep->lock);
- 	usb_gadget_giveback_request(&req->udc_usb_ep->usb_ep, &req->req);
--	local_irq_restore(flags);
--	if (pflags)
--		spin_lock_irqsave(&ep->lock, *pflags);
-+	spin_lock(&ep->lock);
-+
-+	if (!pflags)
-+		spin_unlock_irqrestore(&ep->lock, flags);
- }
- 
- /**
-
-base-commit: 9357829ac604c28510b71b154cb6630af81226ff
--- 
-2.54.0 (Apple Git-157)
-
+Reviewed-by: Rik van Riel <riel@surriel.com>
+--=20
+All Rights Reversed.
