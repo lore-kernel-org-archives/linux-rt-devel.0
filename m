@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452957;
-	b=Wd75IsQ7i558xzP0V/FaDzNGmG6fy4s+FwNZrgNrPDtX048fWyXi9NYvB1+wAb5OSvYb
-	 9Hk63GCnxuHJrgcAGm4LylQpij5IT9ExQ2M39IXbhlIbdL/1nhRc2hg19Q/JW1rrNDPfA
-	 upPAjZJ5dpSEc57eFWA0uLXUII193VM4tawa5m2K7YdLWhZyhszfXnBcN/OL2a8iJx75q
-	 1h7f1VpD6uNUsAUGbJcezV7aGPugRKaoACQimY8gdSFteg4wAe2WJ0iNVWt9YleUnbs8T
-	 +GENpIi8kMNsakhFFPrw8fSgT67/lw0Elf0am3eZgsV/vCUHcvITakx3GiY/7Xk6vZg==
+	t=1796458166;
+	b=jwP8rx+H9CKDq/mlKLlVSa4HqzMOeW6R076D8QovHxmTSVgqXEFDcDlDnK2H9UIpisEZ
+	 RunuNmA2xxqkJTKoWH/ojAtTQDjq4j04HanThx6OagfmIspCC9nD9dh0a0mMlJdgmvZSh
+	 y2UeeDhxXiZ8gm78m/FUWqBwNbVRT8sxDoUlwcfCJCcFO16Ag08mnGoYn874i3FZqy0K1
+	 zX9WREjoP1Z3bm0hgT1mlQO0KM6gTuaOv7WMQ+VR5ynD+FL3y4id4y0J5R2WVxdjO5gTw
+	 5vGBSbYSWJW/2HY/Yl4xVcBPEyWBRTDZbq4J8xTdOKKT7XwOBJPlyosI+zG7K9jx71A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452957;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=W7Gpb+lqa/RTGhNXvI7dVYeznpJ1FZ7sg8JzfUzG2tk=;
-	b=UrcceLxGoaZ2eY5Xq1BblB/hXkxAv0yG3oR49MQTt6eg180SmjtbJfGTDZLrXB30FThH
-	 z5AIJYe9NGbrdnQtgP+04oxomh2uQX+INMgOFtg/vkJN7m/kdL6lxZ9zgM/4zKjKW6uSK
-	 xNJfvZxBvg0WK6+ttv86CCDtpnu3/VJwGZdWTwb0YTGWbsVTQ3e4kLZBiUYBG561nFx6N
-	 OurtFWZ8yuCl1VGZY0obdkmpRAuTqM7Oi6gIAdeA4Kud6p3ZQPUtqLo8flu4Z0OqYTIdZ
-	 BqqpqDILlsIkbHF8LynP+fP1rNJtMFka4td8/MC48+PTs65G4RnKGCd3189GexP0iDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458166;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=YrLF2PdYC1LzZvhxxtK8aW2K75WBEceru/gwOlaI8LA=;
+	b=zmKsxlBm0p36qcX4ED193cpcGcFJWT60BT+Otb1OIiqyo8SCz9yQIhqC3Sb4CzZflF6t
+	 skSu0XUPvt3v7wnrZN9bPShpqUzwan6cwmnciHixiYZxJsQ3QaJk7KHjrOFdaRdRGqPIK
+	 AutrO9drKTy8UDFHEsB6dsZ1kt8F3nBfJ1EI3ddDHM0ou7ubFVexfbYmwjS+lkMkd3RKc
+	 4n6MnjzriMFIgeu0SG/kOTmgYjNYYUtAZBXiYutpug1N8HMKczYf+LZb2GcS71263LuXJ
+	 lldKgP/xjHmQ23XmVnbadLmunINDcED5LLFgs18cVl96JogytYzEwggKp/Ze2FuXRYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyqDH43z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMVXRpEd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9EF3606A32F;
-	Sat,  5 Dec 2026 06:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD74D606A332;
+	Sat,  5 Dec 2026 08:09:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyqDH43z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27BA31F0092B;
-	Sat,  5 Dec 2026 06:42:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMVXRpEd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DC591F0092B;
+	Sat,  5 Dec 2026 08:09:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796452957;
-	bh=W7Gpb+lqa/RTGhNXvI7dVYeznpJ1FZ7sg8JzfUzG2tk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HyqDH43zuHZXqLUPjcC734zoGygeiT09o1Khg1lkKuiM+0s46sXOnZ1StXvjV2+MO
-	 Jp2a7KAdvEUSTSoAO0hg8TV70qqt+Ity4BFcaa+YnSGdtCwagGCVcHggE7YrlzF/E9
-	 /T8YiBazdtMAqZZ3NL4n7aT39mbWNfzSpJbLVvzKR1DoWMKNlS8FbrCP2B3qpdrYzJ
-	 yT1KZbdCG3f0ZGB3Qjoc/FG9fIyUZoiz/JzAlxzp2Copx90Ud8EBLHbJMlm8S1DJln
-	 NfTnHqfSyRskp/r1O0ojPw+Iki3Fgo98Xy6Shub6OaB0cK9PruJ8Ig2TnCd2fGBEJo
-	 m0hVm0fzVTxUw==
-Message-ID: <sashiko-outbox-251139@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH usb-next v2] usb: gadget: pxa27x_udc: fix locking in
- req_done() on PREEMPT_RT
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xinsheng Zhu" <xinsheng.zhu.ny@gmail.com>, linux-usb@vger.kernel.org
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261205063000.75015-1-xinsheng.zhu.ny@gmail.com>
-References: <20261205063000.75015-1-xinsheng.zhu.ny@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 06:42:36 +0000
+	s=k20260515; t=1796458166;
+	bh=YrLF2PdYC1LzZvhxxtK8aW2K75WBEceru/gwOlaI8LA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=FMVXRpEdYUwVBAtCkyTrvbGpA24NpD4Ai/tXiGo2lxnLa+evYtRol6alm1qOpDnw5
+	 bwMKu1zoUoQVE8baFqe93EtCbW8p3M5BG6FLdzGZ81OIwSsSbdV6vNpGzOVURgJpFO
+	 lyunfhZ72OPgZEl+O6c4GcbbOUIm77IfQpQJGyqL6AZrqAS2spkkgr282KAl9JHGa+
+	 zMejtPFNot7yDpmj7AtixxcXZqFZBidBccdCJZnDYBetHkLsC5S1B6lUt3s5DIbaex
+	 rY4fcEhS+twpOIGlLE72uaNhSUPvbXG2mx/zEMEz0nBOaR8TANDNF8JXY0KSklEOk8
+	 w3io0ppz0xh8g==
+Subject: Re: [PATCH net] veth: disable preemption between the NAPI mark and
+ its wake-up
+From: netdev-bot+sashiko@kernel.org
+To: fcarli@gmail.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, bigeasy@linutronix.de,
+ clrkwllms@kernel.org, rostedt@goodmis.org, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ bpf@vger.kernel.org, toshiaki.makita1@gmail.com, stable@vger.kernel.org
+Date: Sat, 05 Dec 2026 08:09:25 +0000
+Message-ID: <179645816504.3146.9790849691773053454@kernel.org>
+In-Reply-To: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
+References: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -59,115 +65,137 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] usb: gadget: pxa27x_udc: unused pflags pointer kept as bool in
-  req_done()
-- [Low] usb: gadget: pxa27x_udc: commit message omits pxa_ep_dequeue()
-  lock change
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
+
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] With non-threaded NAPI on PREEMPT_RT, the veth fix does not
+  remove the priority inversion the commit message describes.
+
 --
 
-commit 5f58fa50b677bda0e909e4f97a6e3ac181b4d2f2
-Author: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+veth: disable preemption between the NAPI mark and its wake-up
 
-> usb: gadget: pxa27x_udc: fix locking in req_done() on PREEMPT_RT
->
-> req_done() explicitly disables local interrupts around
-> usb_gadget_giveback_request(). The completion callback may acquire
-> spinlocks, which become sleeping locks on PREEMPT_RT and cannot be
-> acquired with interrupts disabled.
->
-> Use spin_unlock() and spin_lock() around the giveback, following
-> the locking pattern introduced in commit 8d63c83d8eb9
-> ("USB: gadget: dummy-hcd: Fix locking bug in RT-enabled kernels")
-> and commit 09bf21bf5249 ("usbip: Fix locking bug in RT-enabled kernels").
-> This keeps interrupts disabled during the giveback on non-RT kernels
-> without explicitly disabling them on PREEMPT_RT.
->
-> When pflags is NULL, acquire ep->lock before ep_del_request() to
-> protect the request removal and status update. Release the lock
-> and restore the interrupt state before returning.
->
-> Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
-> Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+This patch adds a veth_napi_schedule() helper. The helper calls
+napi_schedule_prep() and __napi_schedule() with preemption disabled.
+__veth_xdp_flush() and the re-schedule at the end of veth_poll() now use
+it. The aim is to stop a preempted low priority producer on PREEMPT_RT
+from holding back the NAPI wake-up for every other producer of the same
+veth.
 
-[Severity: Low]
-Should the commit message also describe the locking change in
-pxa_ep_dequeue()?
-
-The diff keeps ep->lock held across the request lookup and the call to
-req_done(), closing a race where an interrupt could complete and free the
-request between lookup and removal.  That change is currently only noted
-under Changes in v2 below the tearline, which git am strips.
-
-> diff --git a/drivers/usb/gadget/udc/pxa27x_udc.c b/drivers/usb/gadget/udc=
-/pxa27x_udc.c
-> index 9fd079cb65c6b..2c4e46533999b 100644
-> --- a/drivers/usb/gadget/udc/pxa27x_udc.c
-> +++ b/drivers/usb/gadget/udc/pxa27x_udc.c
-> @@ -650,17 +650,23 @@ static void ep_del_request(struct pxa_ep *ep, struc=
-t pxa27x_request *req)
->   * @ep: pxa physical endpoint
->   * @req: pxa request
->   * @status: usb request status sent to gadget API
-> - * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
-> + * @pflags: non-NULL if the caller holds ep->lock with spin_lock_irqsave=
-(),
-> + *          NULL otherwise
->   *
-> - * Context: ep->lock held if flags not NULL, else ep->lock released
-> + * Context: ep->lock held if @pflags is non-NULL, otherwise unlocked.
->   *
-> - * Retire a pxa27x usb request. Endpoint must be locked.
-> + * Retire a pxa27x usb request. Acquire the endpoint lock if needed
-> + * and temporarily release it around the completion callback.
-> + * Return with the original lock state restored.
->   */
->  static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int =
-status,
->  	unsigned long *pflags)
->  {
->  	unsigned long	flags;
-> =20
-> +	if (!pflags)
-> +		spin_lock_irqsave(&ep->lock, flags);
-> +
->  	ep_del_request(ep, req);
->  	if (likely(req->req.status =3D=3D -EINPROGRESS))
->  		req->req.status =3D status;
-> @@ -672,20 +678,20 @@ static void req_done(struct pxa_ep *ep, struct pxa2=
-7x_request *req, int status,
->  			&req->req, status,
->  			req->req.actual, req->req.length);
-> =20
-> -	if (pflags)
-> -		spin_unlock_irqrestore(&ep->lock, *pflags);
-> -	local_irq_save(flags);
-> +	spin_unlock(&ep->lock);
->  	usb_gadget_giveback_request(&req->udc_usb_ep->usb_ep, &req->req);
-> -	local_irq_restore(flags);
-> -	if (pflags)
-> -		spin_lock_irqsave(&ep->lock, *pflags);
-> +	spin_lock(&ep->lock);
-> +
-> +	if (!pflags)
-> +		spin_unlock_irqrestore(&ep->lock, flags);
+> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+> index faa837acea7b7..a67a608e9ed1a 100644
+> --- a/drivers/net/veth.c
+> +++ b/drivers/net/veth.c
+> @@ -299,15 +299,26 @@ static void veth_ptr_free(void *ptr)
+>  		kfree_skb(ptr);
 >  }
+>  
+> -static void __veth_xdp_flush(struct veth_rq *rq)
+> +/* Mark the NAPI scheduled and wake it up. Once it is marked, the other
+> + * producers leave the wake-up to this caller. On PREEMPT_RT the callers
+> + * are preemptible: do not let a preemption hold the wake-up back.
+> + */
+> +static void veth_napi_schedule(struct veth_rq *rq)
+>  {
+> -	/* Write ptr_ring before reading rx_notify_masked */
+> -	smp_mb();
+> -	if (!READ_ONCE(rq->rx_notify_masked) &&
+> -	    napi_schedule_prep(&rq->xdp_napi)) {
+> +	preempt_disable();
+> +	if (napi_schedule_prep(&rq->xdp_napi)) {
+>  		WRITE_ONCE(rq->rx_notify_masked, true);
+>  		__napi_schedule(&rq->xdp_napi);
+>  	}
+> +	preempt_enable();
+> +}
 
-[Severity: Low]
-Can pflags be replaced now that req_done() never dereferences it?
+[Severity: High]
 
-After switching to spin_unlock() and spin_lock() around the giveback,
-pflags is only used as a boolean in req_done() and its wrappers, forcing
-locked callers to pass &flags as a dummy sentinel.  The conditional
-locking also triggers lock-context imbalance warnings in static analyzers.
+Does this close the window when the peer NAPI is not threaded? That is
+the default for veth, which registers its NAPI with plain
+netif_napi_add().
 
-In addition, ep0_end_out_req() and ep0_end_in_req() still take pflags
-even though every call site passes NULL.  Splitting req_done() into a
-locked helper and an unlocked wrapper (and dropping the parameter from
-those two helpers) would make the locking contract explicit.
+In that mode __napi_schedule() does not wake a task.
+____napi_schedule() only queues the NAPI on the local CPU and raises the
+softirq:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205063000.7501=
-5-1-xinsheng.zhu.ny@gmail.com?part=3D1
+net/core/dev.c:____napi_schedule() {
+    ...
+	list_add_tail(&napi->poll_list, &sd->poll_list);
+	WRITE_ONCE(napi->list_owner, smp_processor_id());
+	if (!sd->in_net_rx_action)
+		raise_softirq_irqoff(NET_RX_SOFTIRQ);
+}
+
+On PREEMPT_RT, in_interrupt() is true while the current task has BH
+disabled, because softirq_count() there comes from
+current->softirq_disable_cnt. So raise_softirq_irqoff() skips
+wakeup_softirqd():
+
+kernel/softirq.c:raise_softirq_irqoff() {
+    ...
+	if (!in_interrupt() && should_wake_ksoftirqd())
+		wakeup_softirqd();
+}
+
+The pending NET_RX softirq then runs only when the same producer
+reaches its own local_bh_enable().
+
+Take a nice 19 sender on CPU3 and a high priority sender on CPU1:
+
+CPU3 (nice 19)
+veth_xmit()
+  __veth_xdp_flush()
+    veth_napi_schedule()
+      napi_schedule_prep()     /* sets NAPI_STATE_SCHED */
+      rx_notify_masked = true
+      __napi_schedule()        /* only queued on CPU3 poll_list */
+      preempt_enable()
+  <preempted by a SCHED_FIFO task before local_bh_enable()>
+
+CPU1 (SCHED_FIFO)
+veth_xmit()
+  __veth_xdp_flush()
+    READ_ONCE(rq->rx_notify_masked) == true, return
+
+Wouldn't CPU1's packets then stay in xdp_ring until the nice 19 task
+runs again? That is the same stall the commit message describes.
+
+The veth_poll() hunk seems to have the same problem. The commit message
+says:
+
+  "and the re-schedule at the end of veth_poll(), which without threaded
+  NAPI runs in whatever task processes the softirq and has the same
+  window on PREEMPT_RT."
+
+In non-threaded mode, veth_poll() runs inside that task's
+net_rx_action(). It already owns NAPI_STATE_SCHED for the whole poll,
+and the poll can be preempted. The re-scheduled NAPI goes back on the
+same CPU's poll_list with in_net_rx_action set. So it is only served
+when that task resumes, whether it was preempted before or after
+__napi_schedule().
+
+In threaded mode, veth_poll() runs in the NAPI thread and re-schedules
+itself. There doesn't seem to be a cross-task inversion there for
+preempt_disable() to fix.
+
+As far as I can tell, this only fixes the threaded NAPI producer case
+that the reproducer used. Could the comment on veth_napi_schedule() and
+the commit message be limited to that case? Or does the non-threaded
+case need a different approach, such as covering the whole BH-disabled
+section, or requiring threaded NAPI on PREEMPT_RT?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-veth-napi-rt-v1-1-02b900f75067%40gmail.com
