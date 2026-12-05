@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796505309;
-	b=PU2u0wRwJJ129nWP5E8OgcYEzjDlMKzMy0UQEUBRa90qvwund6mh/2ZC7BLxZBfjuPfR
-	 zlHCTeXbRTtwX+nJBKHdqD5jELL8IpXN9T6U6l7QP601zZvBA7+t1BAzPwBGRnXnHCZRy
-	 BM9Xgln9S7Sn7bZI8vTp9v7IwLYTkaO+ACf6LoFdVTf7kyE/y7a8/IqSmg6YFL6pM5pM0
-	 pghyAuK+Mfv3XniwXGxrbho5qLxk1qkE75LwN8Gpix5K+q209CbjzboWbMosnVPIdg8Rz
-	 X5qpqz8TC00OI4n1zhxtB87GSxxtxd4vbFk77cv6SKk/WOlfXbKVcSI5d4E4ZrcLXSw==
+	t=1796505337;
+	b=AygynfiWUtSjub79vwvfdlSgEIwYzlmwAMcG8lJEc4hOHtcFusN+Gwaq+ilHNYk/B4pH
+	 Xe6Egdbr4t2YbRbMygarPdYxcl/ZnBoWkAJUcU2GfzerCP/8EvH+P1FynsFLuP6zGfQcP
+	 njQRDIRQm6V+Wz+H+lB81TRadPFiRuihYTxvTQaiaoXiLEcs0WJKlWvKvgQ7RDyiL34Kq
+	 /ruXCeXsNX+O5C/TpAcPQnWN88FVKmBdaqoe6xC6WUbarDgNnlXrvtZIL0F/sr/3/7MmD
+	 N7UIfIU3M5PmswBrEote+QV6IuyrUK+6M5yxnGi3uzvgpFHMno8EcpBrl1IZvE8E/1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796505309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796505337;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=sH9zqtq+x0HfWMulYZ+DPTQL5Ek83aWhNWNwOsiCQ0w=;
-	b=pgwvaP3b8P23ReTDzG9aK9Nc+kp/f+n9PvNz5+zbdWbewjpsii/SqHwYuo4nh1eS51dx
-	 j2MYLRy+35n44hz3mBmxGHFqBte4TI2iHadeZSsqZHCz892O4O0cNCbGnZzs5C8qKnwVQ
-	 Gno+ysagvVIGrX65/HqD9pDmEsWb8oXag7sm7VoNQO3n98tjdgXb84QswKKpqr0KJx+O1
-	 RFn+88KuyeW8uENJZTDo5zFwAZObX0m0ri38SpimRJ4o1xAzFfDyPNKbZ8yc8t2xMJ8Wf
-	 6wEETYXWTDQTeMV5NLNPc7TTJOzpiNos72aOMrKnN+2LDab1i65FmWiF7QlFs0BwTlg==
+	bh=bYZIRF7hs9GUcp6neTdo1kcCx2hAOVo1yqWsdBMidVc=;
+	b=Y0A653sK4DMuNxTM2owHi8eeFfyrjz9suvl2HNBuNAcLXPZovG+D40b0ZU3k1NlHmOD4
+	 JHM3+74EcQmY0V7uUMsUZ2cnImbpU9r78i2F2IbbY9cHoj/gWGU2V+C/kn2NHjHasYI4I
+	 vx3Dm+UvsHHr6BF5qkcuQf27Dv9B/frYhluxkvpRbS651tqRYH0xMUT2yM14g0IVmI/Pw
+	 pZ0f7Myx1SZA52VLdnGS2S1raAKQNKFlq2KWv7KMTrrwLwTf122ueZGXJ5v8B5njd49n8
+	 r5/66lHqXh364YGsy44fW3/Qi6HGOajtRQfP9/lg9ZxaESBJuHMHMto5Y4GrkTgeKMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzrbA6M3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCIzXgoG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCD1606A322
-	for <linux-rt-devel@lists.linux.dev>; Sat,  5 Dec 2026 21:15:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38B47606A322
+	for <linux-rt-devel@lists.linux.dev>; Sat,  5 Dec 2026 21:15:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzrbA6M3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E76E81F00A10
-	for <linux-rt-devel@lists.linux.dev>; Sat,  5 Dec 2026 21:15:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCIzXgoG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 165BB1F00A1B
+	for <linux-rt-devel@lists.linux.dev>; Sat,  5 Dec 2026 21:15:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796505308;
-	bh=sH9zqtq+x0HfWMulYZ+DPTQL5Ek83aWhNWNwOsiCQ0w=;
+	s=k20260515; t=1796505337;
+	bh=bYZIRF7hs9GUcp6neTdo1kcCx2hAOVo1yqWsdBMidVc=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=kzrbA6M3KAmiWPE0/nuEQVKZuGBrTRzt/bZOF2WvpJmz8ABYgHEUBOR1/E+C7so2d
-	 fFKmfPNkhT81aRdMknZ0kEiLa+c3ITODP2KWXAbV2BKS66o4wFLvGUX9JRY8D0Im2Y
-	 n7YgpVIrKhWJzJS6JPyvHS8Apy/fDV8h9cmukO+KXe37IfcfEYorRN4se9b/Gav+gV
-	 roVlQFpdxf3domFfQl8OrHK5tfYYJYfQlWXgIDabQRoiwwDpzhQPCxhxFtZ1Y2qiqH
-	 /4/eKAEiI9G/Cp1ddj5XkCoaxoRgyieh8V2Ak49nJ2/i9nTbcIDgUiX10UTQS3b+xV
-	 eIr9G1lLuB+Dw==
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3afeb9b1549so18340841fa.3
-        for <linux-rt-devel@lists.linux.dev>; Sat, 05 Dec 2026 13:15:08 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEGafp4XzJ1kFj3OV9m6jCr8PV7nCV7J0ExF9BBnpvQl2fd4vee4IDA1uu7/pNB2PjClzyuBiFuPepwefDiQQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uExJEl6PUHRIaRDpz2BX78+at6gzgWjfQCS5035QYbL4Aw+J4Gc
-	EcbTYmxO0rCc/aSR1xYpEcy9HBeHZZ+QkhSsWoCIDptnrmB4EdrCpmkyq1hs7kZ2fM9UC3B+y6c
-	qxhXrKiz46Wxr3Qq19W3UDmxqNIrFjEE=
-X-Received: by 2002:a05:6512:3e03:b0:5bf:b708:efc1 with SMTP id
- 2adb3069b0e04-5c3861f7680mr1572094e87.35.1796505307767; Sat, 05 Dec 2026
- 13:15:07 -0800 (PST)
+	b=OCIzXgoGzt6ZiBXu+7iPZjqvWBWjcra1o0w9U99sCcH0ljR1litfFmHyGCU+2RQbP
+	 wsPDT+6d1YNJgIZCZfWZeg1vb9YUV1rWWf5yQJ+UO9d20kTrN7VFLu8Uh5SYAoBSYx
+	 z0B3U62NwoM6cnDPUPgBLcqvuwJtEM9iTyIjm4kuivcZSx2BvFXBECQHcw3nsgGwjC
+	 ODtiQGl3n+gxrNolp8fC7iSIQYIVcyzkbT8IZfj0tyUbbMA03bfGy+Rjefe7sm13ZM
+	 uyZ7ZlmAXFNUvVt9BDy5ATyDoqOIeGE31XNFxH2ulh1njXygmtMxKrEaDoid6LBklv
+	 DrBInKPRA6mHg==
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c14f7768acso1323870e87.3
+        for <linux-rt-devel@lists.linux.dev>; Sat, 05 Dec 2026 13:15:37 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFQbzbv8v/AjIfRvb6mV4Mp0ncyuBbE8KNphb1wteXK57o2zmmAuK4ke2/cjbMUJ1C6NUdMgVqD06pzbrI50w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFXSEF7h4xPVYqvw7C0XhGuOSKcekXnaXkiR0F5WsUzvzy1THxl
+	adX/b0dkjTYABaySsY/YF8KFG1jUB7kq+U2BPEBz8FmzW3LkpLSVu2u89MnHRtrf8+drK2jWK3a
+	M1LhEitz9P0PLaf8LABs+u0zmlPsaaD0=
+X-Received: by 2002:a05:6512:b9c:b0:5c3:23d0:6651 with SMTP id
+ 2adb3069b0e04-5c38616de49mr1395324e87.19.1796505335844; Sat, 05 Dec 2026
+ 13:15:35 -0800 (PST)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -59,14 +59,15 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205031111.12306-1-rosenp@gmail.com> <20261205031111.12306-3-rosenp@gmail.com>
-In-Reply-To: <20261205031111.12306-3-rosenp@gmail.com>
+References: <20261205031111.12306-1-rosenp@gmail.com> <20261205031111.12306-4-rosenp@gmail.com>
+In-Reply-To: <20261205031111.12306-4-rosenp@gmail.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Sat, 5 Dec 2026 22:14:55 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkvM5ER3D1_93MGmojZPiL=GLWkVavJCXX+Q3qdjGEL3g@mail.gmail.com>
-X-Gm-Features: Aa3M54r6ifyjjT5AnvJJ-wGqNCEcRTmcnOz85BAmdkpTp9UnRvaCvNvDtD2zC3E
-Message-ID: <CAD++jLkvM5ER3D1_93MGmojZPiL=GLWkVavJCXX+Q3qdjGEL3g@mail.gmail.com>
-Subject: Re: [PATCH v2 2/5] gpio: mvebu: restore suspend-time irq masks under gc->lock
+Date: Sat, 5 Dec 2026 22:15:23 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnTLepdxiikrLpZ3+a3Vvz6Xdug0+r8doVFsyXYkHFweg@mail.gmail.com>
+X-Gm-Features: Aa3M54oePYeYu5a4KdPvjNc1WOjgJb5rPe8IF1DebiTdGPT7NtZXtupqHH6GLOc
+Message-ID: <CAD++jLnTLepdxiikrLpZ3+a3Vvz6Xdug0+r8doVFsyXYkHFweg@mail.gmail.com>
+Subject: Re: [PATCH v2 3/5] gpio: mvebu: don't re-mask irqs unmasked during
+ early resume
 To: Rosen Penev <rosenp@gmail.com>
 Cc: Bartosz Golaszewski <brgl@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
 	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
@@ -80,25 +81,18 @@ Content-Transfer-Encoding: quoted-printable
 On Sat, Dec 5, 2026 at 4:11=E2=80=AFAM Rosen Penev <rosenp@gmail.com> wrote=
 :
 
-> mvebu_gpio_resume() snapshots the irqchip's mask_cache_priv under
-> gc->lock, drops the lock, and only then writes the saved edge/level
-> masks ANDed with that snapshot back to hardware.  A mask or unmask
-> handler running in that window updates the cache and the register, and
-> the restore then overwrites the register with the stale value.  A line
-> masked in the window ends up unmasked behind genirq's back, so an
-> asserted level line has nobody to ack it and the chained handler
-> storms; a line unmasked in the window stays masked in hardware and
-> loses its interrupts.
+> mvebu_gpio_resume() writes back the mask registers saved at suspend
+> time, ANDed with the irqchip mask cache.  A line that was masked at
+> suspend time and unmasked before mvebu_gpio_resume() runs, for example
+> by enable_irq() in another driver's resume_noirq callback, is set in
+> both the cache and the hardware, but not in the saved value.  The
+> restore then masks it again behind genirq's back and its interrupts
+> are lost.
 >
-> Hold gc->lock for the whole restore, as the mask/unmask handlers
-> already do for their cache update and register write, so the two
-> cannot interleave.  Move the per-variant register writes into
-> mvebu_gpio_restore_irq_masks() to keep the locked section readable,
-> and replace the BUG() on an unknown SoC variant with WARN_ON_ONCE().
->
-> Controllers without an irq domain no longer have their mask registers
-> written on resume.  Nothing unmasks lines on such a controller, so the
-> registers it saved at suspend time are not ones the driver set.
+> Include the current register value when restoring: keep a line
+> unmasked if it was unmasked at suspend time or is unmasked now, and
+> only while the cache still has it unmasked.  After a power loss the
+> mask registers come back as zero, so this changes nothing there.
 >
 > Fixes: 02af7eac17bc ("gpio: mvebu: keep resume masks within the irqchip c=
 ache")
