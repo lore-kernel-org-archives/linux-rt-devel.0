@@ -1,99 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796512972;
-	b=AvuDWFF44OSMo0ETrRgzREJCVPbdFDlb7YptTA8Tme6dZNoChivIPaWUz92oZH43sRN/
-	 LDv39j9s2bsFi4AT7ClHF0Gn/b/HLPRivMgwYcAPZmZSXz66Iwb4bWbT7Lb4cPWgjIII0
-	 ZxrqC2tS1iMHeDyGqEsxjZ47QRFoi1iyXiz8dMVDbodBWABOioRD+fvFuqG7ziE1XEIOA
-	 qxBtUmMEfWlLlMkA8RypFzgUjk5smf4sTEUBRuNT/OnxN3uHD4fH8pl6FryrCV/pQHjJK
-	 qWoRjjorTe2fcZruUwWKoBAcu4r7pYwsqeaf5wQQwJ3pqVFjxC/QIcG4PfT0OPZTIiw==
+	t=1796549029;
+	b=UxjnxbtXY4O3ZWkTUmYe1GbhTwi+XGAloEFz0exUXakpVQSnMIAfYclGF2ySQoBFNt1z
+	 CDmEDpKw0qC4Zkn5w7Ckhd2WJ7JXWTBImrfL53MVJi9/ZKOxMFc+fOaP3cvoblDrrZ4eW
+	 qfMFjpUmPdKlPJxCZz82yLSCzwfLrqVAUbZDRRCOswr9JY1VFrVvAXOYoyTAYJZdjJFvr
+	 OCYPkLNYhcJPrPd8vt8gYPAdPAPPkcWXZwRZKJcIPebcQn8sn2XmBENu7CumSak0AG41a
+	 17SbJmwd5KSPf9Od6tvHmIRPs+tF0DJaZcHUcqG5Z29ikWcKOEY7dvzPSu769FOn8sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796512972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796549029;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8HdHt5f3dwudRYRQ6VqkklGnm+n+lMzGNdyW8kQc71o=;
-	b=XxLMGJe127ovC1VFEDEqCBEGbqoAUH1d4+Z/qu7gQ5c0namv8GkE6i6+/1eTz6tOXoET
-	 SWG4+dmD+wtufghVJ7i50bzSKqc6aCnPtejFbMw25kVGAfu4mBsd26Wmw+LXAV7Xpsy9S
-	 GlpS2cjaNhmJq62Cx+Z3vFBVGTI2XGT4+fBesOAbJ+1VQmjq872g177oe47z9ZVKEEPZw
-	 hJ76DOf4YeCsoOdNeD3R2IDfaypMs/iNw1/lQ8vKiBUZR9edPEsRwV3uie/myiDSN5W+Y
-	 8x9pGC5ACS+IxenYXPS68ufIeLIz32BaiWcLxEzflDUDKwX8YfDWEw/1Y9EIsobRyBQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=q0zlHM8uTs4DlzEmG3c5PizBI4mww0puRugCkBHvIBQ=;
+	b=Vavk5HHy7r1zkJ+IghSk8oKOcTSK3Sgx7vm23LRLAmJIQ1dnM3AgQuf0eEyswQARrn7E
+	 QLosUCy0vdCRc+5vOQt+1lPOrcWxvu7uEpECf3RUitVee3JYR6oMP4v/1DN0avMjf5wX9
+	 TuBQuHnSXTN49ujUuImtkOxG1g4e6npdt3xLEqXjJcfPqaIvrrZI318Yea0jBnEcKYqiF
+	 BTDvvKvX3535ZcooeIwVNByCrCJr6KZQhzzJzV+pzKbTWVymSTM+xMmnVaYIPsUIC4Ic5
+	 r4vMFnwvkx+sE3/XMcNTBxoDxMUuVJDpSOucrUgmGfQIdn0thWbUs8EeUY7id5h2efQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lznh2P9d;
-	arc=none smtp.remote-ip=74.125.224.132
-Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="m4B38L/1";
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F0E606A322
-	for <linux-rt-devel@lists.linux.dev>; Sat,  5 Dec 2026 23:22:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86F0E606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC5ED606A337
+	for <linux-rt-devel@lists.linux.dev>; Sun,  6 Dec 2026 09:23:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC5ED606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lznh2P9d
-Received: by mail-yx2-f4.google.com with SMTP id 956f58d0204a3-67dadb25d08so871240d50.0
-        for <linux-rt-devel@lists.linux.dev>; Sat, 05 Dec 2026 15:22:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m4B38L/1
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1283796a91.0
+        for <linux-rt-devel@lists.linux.dev>; Sun, 06 Dec 2026 01:23:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796512970; x=1797117770; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8HdHt5f3dwudRYRQ6VqkklGnm+n+lMzGNdyW8kQc71o=;
-        b=Lznh2P9dCDe2PqaynITQcr9anaG21wFiTpT0ZTb/eE7eZu3SAeEQqLetDbc2r9XaTE
-         vFwB3tOMkEDiD2mcTX8GloT65lb6SoX5he/NML0qT1KCyZvm2qmXilmsiy6Hg9CBl61Y
-         kP9Cdj30gWv2geTneLNIXmII4mSv0BPnc5om5HstfVdhr9fZorb3okG+Jl7rC4SJ3Kj7
-         jt2HyGrw3Tuwbe3XquMTfvH7PgEtaHnhzxebIDEWdol51xAQzczdk+U4O0L9bv6Cjni4
-         JeKQtRR2tPBNMSjBJ7TQj2ULZKLHDQa6OiTVXCOmHjR6eNz2v1jLMGFn6VC28bq/fYFG
-         xi2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796512970; x=1797117770;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796549028; x=1797153828; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8HdHt5f3dwudRYRQ6VqkklGnm+n+lMzGNdyW8kQc71o=;
-        b=1E2qNr5xJtxqh2jO5uJy53JLK2NYeU0u/I+Wt9tyPFwduz/9weijIBwwFvFEiFKDY/
-         +t/4sDuJKRDW+yN6qu9AZQPC3B4ZO/M+tqdlHG7JRRozuY5NVHJfYr5LtmIExAm267Hy
-         fBE+FxF0cOr1HSKXTb9/hzaQ//2pdBPgrEZXxAIh2Tohc1BzDnlA2ylNgUAEeiMIVfER
-         lyayyRdUQS6+rE/Lg/VeqGXPfj3EckTVpZx2ZU2O/mEb5K57kNyRcKK/l3WlidOW6Q8J
-         DQQvnb0/xRWb8yXmvvFKfVdw55rBBo13eNzn1n8PDRSInOP8IDRstYxHQ8NqxV0wsqFT
-         UXVg==
-X-Forwarded-Encrypted: i=1; AL+hErG4PeIJ99Q7XcLYy4s+xa6s2RrRWTA24dFDqWGxd4wOttsx9P8JQnn4ljp+xhFMU34v/mjRy2hyJvauaYjWuQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFXqPtMFqzZD91KyRFwuo74DxSmBfXRiDa0NjiLxx9tru4e2sz1
-	p93a9IdCg1kaNpQjxiyjY4wJ3rU1H9vvZuspnDBz4JEbdHvRAgfM9Pdd
-X-Gm-Gg: AZFdTZdrhUmzQKGXKqMndpnU9maU8UiH2/H+ce7V7NvLav6iujNn5OACm27mL/SCC9P
-	xbsW6Q4BjM0jmsIc/GF3Az3pWzcrEH+2l+V604MFNtdL+6zMxGl5kV3NAEYPINFNKtRnAGKc6PI
-	wgQ+Gct2EtYihTFEaVm3V/32RdDcuAWMMNtENji0r8MG7Hi3UxdX+b2YY/gSur7wZYc5VH/yDDW
-	Dc0Sd1rtNAWgf6BAPa7kmyajeQvwc3jSauB5K401c8HNSTAGSwZafLDUo3P+YUNDqpeTkZMvFZA
-	9biX0VS7vV9u+NfBQpYDIkMvhOtzck4NKCySy2wZ3YdjMcxayfbb20zFCreJb5tUB2d32OXnZaH
-	Ou7tGLrNHr9qZfL5pyJipkoi9JxwHEg3x0FNLzqgap6xB8HoeF4uMIPCvh9pbqGbsebUFEcUn9u
-	TZctInKaeEVEE9Arp9G1TJ7gSaB3FQAM9sOSFvDAlVJMs71D2tjElHcBJDoc9umMLKQ/k0w0TrL
-	owHhKzKLpGZ5TYgCq7LQF0YttmUspYG7zBkaLc3vfx9z7XrXn3UFGdJ3mMGviafnpeGrxuqJFAB
-	i/xcyB/+z1nMH7nzg7vdtg33laFJyBUlA2JfyWniMOwTdxu4x9FSVtkN/Wfat/VBiNC/gQtlPaV
-	KmNX3Dfw=
-X-Received: by 2002:a05:690c:60c6:b0:8b3:38f3:8644 with SMTP id 00721157ae682-8b659da7a0emr22870407b3.11.1796512970476;
-        Sat, 05 Dec 2026 15:22:50 -0800 (PST)
-Received: from Xinshengs-MBP.attlocal.net ([2600:1702:7d20:7d20:9cee:247c:b219:2f5e])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0c08875bsm2681699d50.5.2026.12.05.15.22.49
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 05 Dec 2026 15:22:49 -0800 (PST)
-From: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
-To: linux-usb@vger.kernel.org
-Cc: nkapron@google.com,
-	gregkh@linuxfoundation.org,
-	daniel@zonque.org,
-	haojian.zhuang@gmail.com,
-	robert.jarzmik@free.fr,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	linux-arm-kernel@lists.infradead.org,
+        bh=q0zlHM8uTs4DlzEmG3c5PizBI4mww0puRugCkBHvIBQ=;
+        b=m4B38L/1H8mEmtnintHR9wmFmWXk+DtzIoXYvRoY6c1M0wwDjI3dqGb2ObxSqaI89w
+         Sv0lajjpuAaHZJhMlSOfOG69l2eu52LkXY47MDNvjQ5dy4L7XRRLopFJ51Wme+pN1iQR
+         +h1TSQoDY5e2/yuLLWdMrYjzHDfp4lcUEheJJjN68FHkoTkFKSMUeGlgPCDzbyUkE9yy
+         3PXwti9XoAgjiCiYpu5QDy/F7tfx9oAkobOGHOHlS2/SLDF9OGsxi0WqtDTyjC5DaVTg
+         tDltufGdWJ+hBWIg6YP9XgPeGWUt4qD82zMeIOLziOlp35sWMYq1BsTh7A25bAQAVPQZ
+         JlWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796549028; x=1797153828;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=q0zlHM8uTs4DlzEmG3c5PizBI4mww0puRugCkBHvIBQ=;
+        b=BLtfKa98ML7jqgEXBi9cVd6iKFzmfIAvgn2dynjc4sjbpjykSJ8yOhmJOGYuAX/ZDQ
+         UqDAVGX572jCweKJa7drxuBfokr8tuHGz8lZYROE/2OBR8gtbsalxv2mbsrugVuiTJa2
+         wp1jN2wlnenCe9pDwlOz17oe7MbYnVn1pbM/ySOIVlXpbqsRvIp3WtZTZVHt8DfyIq0l
+         Daq/M2g6RUGmS17h9rCNyHDAdIdYqU2A+zal4mjYI7oYQwpNwqSXPfGR51taWZb+mbaA
+         ESVrD7xTL+1XBmTbnn1ZT/k67biuK6pZb/wy8/suqihBPlbydhrENR80OhhMU4DZMsE+
+         l7ZA==
+X-Forwarded-Encrypted: i=1; AL+hErFHq+CxmKr01Wxzt/UKCTDVXLlCnV3RqGpRjnaa4u6iunv/4o25cC8BqpJP8KUZbiifZx19BUSxmAfgxd2lkw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHS05d/qIC8iNFFsC+iXJaWvLAJM22ioG4BBWsfAZNyoNvNnzPt
+	2WtirMDZd1MG0UUOagh4Lniwe/TNcTIYI/HQpRDV/WJGSWMdGl0MfMbA
+X-Gm-Gg: AZFdTZfXozQ34pjsdpEPFAbNmeCPxWyFjoaUGiSmVfxKTiiXzHTwNRrM0LJidO69gfH
+	gPh3bWK7IvZHl1Ugo0DbaIp1vefqOP2xN1g9bqiWqDWNAJnRkq2Nla7Hl00YeivpLzPuLkJgDDP
+	8Ufm5KtQk0ISVB5YbCjhi6QvFHPyvo9iCvENDQXrKlndmp5nwuwu6A4N9BEj1McX5V72uRtPjIj
+	iJEaPdBB63c9A4mzSQldHXffCwexBgqWTWHyefxu98LD36cyDzj5bwZnjCbF3TYISDg2J/alNSv
+	I4eexyJBGJimU2Lps/ezZJ/PvQp3R+i1SLvrM5QJCkAc6+Qjk3MqhPvezJtm+4YuGGMK6BsoMrm
+	3IFnGlp0A6T6cj7QBryGOoOflJsAhjyLxWcWhzpiWO74o5+RDDJfQcwfbtBvn3oGnh6MBxaSYcx
+	zLLn5cbm0WGcfdjlryjaZ/O5+1jCjFbkhVSxxSizAx7+An8ZlfPgWp3DKpQUH7ppPwpt6DVJVmv
+	wwfkQrAxCmwEBv6Un6763KGikEK3J3L+5yjiA7rL0hNhqumJ6Y0YM8kWynsoamlw3bQw1lFBwN4
+	pR7R4kwB85WCaV579K/57niemOUzlunEW0RsQGXqP5dsnI9P9vBVfGjxQwLcApwP9bpPpCCnkKc
+	6FADVAoow09Wm6KyTMdx/vDyd5/NQZzJteM+EEdP/p/E3ZqlRUu3ALX6AKg40Li76+HiFPkDKw1
+	7B8w==
+X-Received: by 2002:a17:90b:53c3:b0:3b0:9a1b:b709 with SMTP id 98e67ed59e1d1-3b5e06de08bmr6729898a91.54.1796549028272;
+        Sun, 06 Dec 2026 01:23:48 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6166c7c72sm4475512a91.3.2026.12.06.01.23.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 01:23:47 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	Rosen Penev <rosenp@gmail.com>,
+	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Rob Herring <robh@kernel.org>,
+	Thierry Reding <thierry.reding@gmail.com>,
+	Ralph Sennhauser <ralph.sennhauser@gmail.com>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	linux-gpio@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev
-Subject: [PATCH usb-next v4] usb: gadget: pxa27x_udc: fix request completion locking on PREEMPT_RT
-Date: Sat,  5 Dec 2026 18:22:47 -0500
-Message-ID: <20261205232247.38270-1-xinsheng.zhu.ny@gmail.com>
-X-Mailer: git-send-email 2.54.0
+Subject: [PATCH v3 1/5] gpio: mvebu: use a raw-locked regmap on Armada 7K/8K too
+Date: Sun,  6 Dec 2026 01:23:37 -0800
+Message-ID: <20261206092341.951083-2-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261206092341.951083-1-rosenp@gmail.com>
+References: <20261206092341.951083-1-rosenp@gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -105,262 +114,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-req_done() explicitly disables local interrupts around
-usb_gadget_giveback_request(). The completion callback may acquire
-spinlocks, which become sleeping locks on PREEMPT_RT and cannot be
-acquired with interrupts disabled.
+Commit 42269cdb3d3b ("gpio: mvebu: fix sleeping-while-atomic in
+mvebu_gpio_level_irq_mask()") made the driver's MMIO regmaps use raw
+spinlocks, because the irq_chip mask/unmask callbacks write the mask
+registers while holding the generic chip's raw gc->lock.  That only
+covers the regmaps the driver creates itself.  On Armada 7K/8K
+("marvell,armada-8k-gpio") the GPIO block sits inside a system
+controller and the driver uses the parent's syscon regmap, which syscon
+creates with an ordinary spinlock.  On PREEMPT_RT that lock sleeps, so
+masking or unmasking a GPIO interrupt there still sleeps in atomic
+context.
 
-Use spin_unlock() and spin_lock() around the giveback, following
-the locking pattern introduced in commit 8d63c83d8eb9
-("USB: gadget: dummy-hcd: Fix locking bug in RT-enabled kernels")
-and commit 09bf21bf5249 ("usbip: Fix locking bug in RT-enabled kernels").
-This keeps interrupts disabled during the giveback on non-RT kernels
-without explicitly disabling them on PREEMPT_RT.
+The syscon regmap's lock cannot be changed from here, and nothing else
+accesses the GPIO bank's registers at its offset, so the shared lock is
+not protecting anything this driver needs.  Map the parent's register
+range again and create a regmap of our own with the raw-locked
+mvebu_gpio_regmap_config, as the non-syscon path already does.  The
+mapping is not requested, as syscon does not request it either.
 
-Require ep->lock to be held when calling req_done(),
-ep_end_in_req() and ep_end_out_req(). Acquire the lock in the
-previously unlocked EP0 completion paths to protect both request
-removal and endpoint statistics updates.
-
-pxa_ep_dequeue() drops ep->lock after finding the request but
-before removing it from the queue. A concurrent completion may
-retire and free the request in this window. Keep ep->lock held
-across the request lookup and removal.
-
-Remove the now unnecessary pflags parameter from the completion
-helpers, update their kernel-doc and add lockdep_assert_held()
-to req_done() to check its locking contract.
-
-Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
-Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+Fixes: b6730b20837e ("gpio: mvebu: Add support for the Armada 7K/8K SoCs")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 ---
-Changes in v4:
-- Require ep->lock to be held on entry to req_done(),
-  ep_end_in_req() and ep_end_out_req().
-- Move lock acquisition to the previously unlocked EP0 completion
-  paths to also protect endpoint statistics updates.
-- Remove the locked parameter from the completion helpers.
-- Add lockdep_assert_held() to req_done().
-- Update the corresponding kernel-doc and call sites.
+ drivers/gpio/gpio-mvebu.c | 26 ++++++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
-v3: https://lore.kernel.org/r/20261205214738.93588-1-xinsheng.zhu.ny@gmail.com
-
- drivers/usb/gadget/udc/pxa27x_udc.c | 84 ++++++++++++++---------------
- 1 file changed, 42 insertions(+), 42 deletions(-)
-
-diff --git a/drivers/usb/gadget/udc/pxa27x_udc.c b/drivers/usb/gadget/udc/pxa27x_udc.c
-index 9fd079cb65c6..32285d66393e 100644
---- a/drivers/usb/gadget/udc/pxa27x_udc.c
-+++ b/drivers/usb/gadget/udc/pxa27x_udc.c
-@@ -650,16 +650,15 @@ static void ep_del_request(struct pxa_ep *ep, struct pxa27x_request *req)
-  * @ep: pxa physical endpoint
-  * @req: pxa request
-  * @status: usb request status sent to gadget API
-- * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
-  *
-- * Context: ep->lock held if flags not NULL, else ep->lock released
-+ * Context: ep->lock held with spin_lock_irqsave().
-  *
-- * Retire a pxa27x usb request. Endpoint must be locked.
-+ * Retire a pxa27x usb request. Temporarily release the endpoint
-+ * lock around the completion callback and return with it held.
-  */
--static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int status,
--	unsigned long *pflags)
-+static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int status)
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index 6c2bcc5d749c..ab350c8686e3 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -42,8 +42,8 @@
+ #include <linux/irq.h>
+ #include <linux/irqchip/chained_irq.h>
+ #include <linux/irqdomain.h>
+-#include <linux/mfd/syscon.h>
+ #include <linux/of.h>
++#include <linux/of_address.h>
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+@@ -1163,7 +1163,29 @@ static int mvebu_gpio_probe_raw(struct platform_device *pdev,
+ static int mvebu_gpio_probe_syscon(struct platform_device *pdev,
+ 				   struct mvebu_gpio_chip *mvchip)
  {
--	unsigned long	flags;
-+	lockdep_assert_held(&ep->lock);
- 
- 	ep_del_request(ep, req);
- 	if (likely(req->req.status == -EINPROGRESS))
-@@ -672,48 +671,46 @@ static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int status,
- 			&req->req, status,
- 			req->req.actual, req->req.length);
- 
--	if (pflags)
--		spin_unlock_irqrestore(&ep->lock, *pflags);
--	local_irq_save(flags);
-+	spin_unlock(&ep->lock);
- 	usb_gadget_giveback_request(&req->udc_usb_ep->usb_ep, &req->req);
--	local_irq_restore(flags);
--	if (pflags)
--		spin_lock_irqsave(&ep->lock, *pflags);
-+	spin_lock(&ep->lock);
- }
- 
- /**
-  * ep_end_out_req - Ends endpoint OUT request
-  * @ep: physical endpoint
-  * @req: pxa request
-- * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
-  *
-- * Context: ep->lock held or released (see req_done())
-+ * Context: ep->lock held with spin_lock_irqsave().
-  *
-  * Ends endpoint OUT request (completes usb request).
-  */
--static void ep_end_out_req(struct pxa_ep *ep, struct pxa27x_request *req,
--	unsigned long *pflags)
-+static void ep_end_out_req(struct pxa_ep *ep, struct pxa27x_request *req)
- {
- 	inc_ep_stats_reqs(ep, !USB_DIR_IN);
--	req_done(ep, req, 0, pflags);
-+	req_done(ep, req, 0);
- }
- 
- /**
-  * ep0_end_out_req - Ends control endpoint OUT request (ends data stage)
-  * @ep: physical endpoint
-  * @req: pxa request
-- * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
-  *
-- * Context: ep->lock held or released (see req_done())
-+ * Context: ep->lock not held.
-  *
-  * Ends control endpoint OUT request (completes usb request), and puts
-  * control endpoint into idle state
-  */
--static void ep0_end_out_req(struct pxa_ep *ep, struct pxa27x_request *req,
--	unsigned long *pflags)
-+static void ep0_end_out_req(struct pxa_ep *ep, struct pxa27x_request *req)
- {
-+	unsigned long flags;
+-	mvchip->regs = syscon_node_to_regmap(pdev->dev.parent->of_node);
++	struct device_node *np = pdev->dev.parent->of_node;
++	void __iomem *base;
++	struct resource res;
++	int ret;
 +
- 	set_ep0state(ep->dev, OUT_STATUS_STAGE);
--	ep_end_out_req(ep, req, pflags);
++	/*
++	 * The GPIO registers live inside the parent system controller, but
++	 * don't use its syscon regmap: that one is created with a normal
++	 * spinlock, which sleeps on PREEMPT_RT, and the irq_chip callbacks
++	 * write the mask registers under the raw gc->lock. This driver is
++	 * the only user of the registers at its offset, so map the parent's
++	 * range again and access it through a raw-locked regmap of our own.
++	 */
++	ret = of_address_to_resource(np, 0, &res);
++	if (ret)
++		return ret;
 +
-+	spin_lock_irqsave(&ep->lock, flags);
-+	ep_end_out_req(ep, req);
-+	spin_unlock_irqrestore(&ep->lock, flags);
++	base = devm_ioremap(&pdev->dev, res.start, resource_size(&res));
++	if (!base)
++		return -ENOMEM;
 +
- 	ep0_idle(ep->dev);
- }
++	mvchip->regs = devm_regmap_init_mmio(&pdev->dev, base,
++					     &mvebu_gpio_regmap_config);
+ 	if (IS_ERR(mvchip->regs))
+ 		return PTR_ERR(mvchip->regs);
  
-@@ -721,35 +718,36 @@ static void ep0_end_out_req(struct pxa_ep *ep, struct pxa27x_request *req,
-  * ep_end_in_req - Ends endpoint IN request
-  * @ep: physical endpoint
-  * @req: pxa request
-- * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
-  *
-- * Context: ep->lock held or released (see req_done())
-+ * Context: ep->lock held with spin_lock_irqsave().
-  *
-  * Ends endpoint IN request (completes usb request).
-  */
--static void ep_end_in_req(struct pxa_ep *ep, struct pxa27x_request *req,
--	unsigned long *pflags)
-+static void ep_end_in_req(struct pxa_ep *ep, struct pxa27x_request *req)
- {
- 	inc_ep_stats_reqs(ep, USB_DIR_IN);
--	req_done(ep, req, 0, pflags);
-+	req_done(ep, req, 0);
- }
- 
- /**
-  * ep0_end_in_req - Ends control endpoint IN request (ends data stage)
-  * @ep: physical endpoint
-  * @req: pxa request
-- * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
-  *
-- * Context: ep->lock held or released (see req_done())
-+ * Context: ep->lock not held.
-  *
-  * Ends control endpoint IN request (completes usb request), and puts
-  * control endpoint into status state
-  */
--static void ep0_end_in_req(struct pxa_ep *ep, struct pxa27x_request *req,
--	unsigned long *pflags)
-+static void ep0_end_in_req(struct pxa_ep *ep, struct pxa27x_request *req)
- {
-+	unsigned long flags;
-+
- 	set_ep0state(ep->dev, IN_STATUS_STAGE);
--	ep_end_in_req(ep, req, pflags);
-+
-+	spin_lock_irqsave(&ep->lock, flags);
-+	ep_end_in_req(ep, req);
-+	spin_unlock_irqrestore(&ep->lock, flags);
- }
- 
- /**
-@@ -770,7 +768,7 @@ static void nuke(struct pxa_ep *ep, int status)
- 	spin_lock_irqsave(&ep->lock, flags);
- 	while (!list_empty(&ep->queue)) {
- 		req = list_entry(ep->queue.next, struct pxa27x_request, queue);
--		req_done(ep, req, status, &flags);
-+		req_done(ep, req, status);
- 	}
- 	spin_unlock_irqrestore(&ep->lock, flags);
- }
-@@ -1108,7 +1106,9 @@ static int pxa_ep_queue(struct usb_ep *_ep, struct usb_request *_req,
- 		switch (dev->ep0state) {
- 		case WAIT_ACK_SET_CONF_INTERF:
- 			if (length == 0) {
--				ep_end_in_req(ep, req, NULL);
-+				spin_lock_irqsave(&ep->lock, flags);
-+				ep_end_in_req(ep, req);
-+				spin_unlock_irqrestore(&ep->lock, flags);
- 			} else {
- 				ep_err(ep, "got a request of %d bytes while"
- 					"in state WAIT_ACK_SET_CONF_INTERF\n",
-@@ -1121,12 +1121,12 @@ static int pxa_ep_queue(struct usb_ep *_ep, struct usb_request *_req,
- 		case IN_DATA_STAGE:
- 			if (!ep_is_full(ep))
- 				if (write_ep0_fifo(ep, req))
--					ep0_end_in_req(ep, req, NULL);
-+					ep0_end_in_req(ep, req);
- 			break;
- 		case OUT_DATA_STAGE:
- 			if ((length == 0) || !epout_has_pkt(ep))
- 				if (read_ep0_fifo(ep, req))
--					ep0_end_out_req(ep, req, NULL);
-+					ep0_end_out_req(ep, req);
- 			break;
- 		default:
- 			ep_err(ep, "odd state %s to send me a request\n",
-@@ -1180,9 +1180,9 @@ static int pxa_ep_dequeue(struct usb_ep *_ep, struct usb_request *_req)
- 		break;
- 	}
- 
--	spin_unlock_irqrestore(&ep->lock, flags);
- 	if (!rc)
--		req_done(ep, req, -ECONNRESET, NULL);
-+		req_done(ep, req, -ECONNRESET);
-+	spin_unlock_irqrestore(&ep->lock, flags);
- 	return rc;
- }
- 
-@@ -1993,13 +1993,13 @@ static void handle_ep0(struct pxa_udc *udc, int fifo_irq, int opc_irq)
- 		if (req && !ep_is_full(ep))
- 			completed = write_ep0_fifo(ep, req);
- 		if (completed)
--			ep0_end_in_req(ep, req, NULL);
-+			ep0_end_in_req(ep, req);
- 		break;
- 	case OUT_DATA_STAGE:			/* SET_DESCRIPTOR */
- 		if (epout_has_pkt(ep) && req)
- 			completed = read_ep0_fifo(ep, req);
- 		if (completed)
--			ep0_end_out_req(ep, req, NULL);
-+			ep0_end_out_req(ep, req);
- 		break;
- 	case STALL:
- 		ep_write_UDCCSR(ep, UDCCSR0_FST);
-@@ -2074,9 +2074,9 @@ static void handle_ep(struct pxa_ep *ep)
- 
- 		if (completed) {
- 			if (is_in)
--				ep_end_in_req(ep, req, &flags);
-+				ep_end_in_req(ep, req);
- 			else
--				ep_end_out_req(ep, req, &flags);
-+				ep_end_out_req(ep, req);
- 		}
- 	} while (completed);
- 
-
-base-commit: 9357829ac604c28510b71b154cb6630af81226ff
 -- 
-2.54.0 (Apple Git-157)
+2.56.1
 
