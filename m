@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646041;
-	b=cDhP6G7K0pFuT8qPTH2JeUTeTFifLDSdT2mGfO0HhflwO+3avqTzX0PEB1Jy3zgisAPK
-	 nMKDWuXF2/b85kU4FQs1EObY2q8yO9x+9pe5T1aWTD/KCZuU9CKTwKHPqxeVQalpSog39
-	 VM4o1v+nhI6ZGAEvHr5ibgreOhMaElO7UUzWnjMeGswUXSJrcR2YK96xXA6Gjk7ubna7x
-	 1Ub/7mVm3q7/Jb6RNry+3MSvJRiF2afbDyOu24qYyVEyYvJV/SyaSuaGqGv2Ihx6FLXS3
-	 J+N6DXwqz8ROc+JixoMgyRpaw1hSs0iBRrSYeQWUdjxcQDuonspeiAPnj/yo17qDqDw==
+	t=1796646127;
+	b=bSS1UnawL7tJv5qQqMMnqGRhCxTsO30KQJJGyYhUJNj0OAweLSEVoEHmSEn70GPHSFD2
+	 +yYIT5MyOPbKrZY4Yx5pMs9Z+0LWcT9phLtY4L5KJKR6/BNOpPJR7mfyedvoFxeQpDaVb
+	 O0QE4Xy3mJN5SpkWCdZRhxgkfwCCYSsthztX7jdglCrJX6JjK10GgV+FRUpsLOmJeI+EV
+	 RvROulOy7ovumwFnUkbOkUttCJh+b4vEuKy69XKFJKug7N8zCt4t51opxjMwIpmua8VlB
+	 J2FzSs6tRvrUaAjSbxY/h0IZIioVvXvmSjDwSAAy3ZI0DCxPt3vVN6fUIikQXUPiI9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646127;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4tf5w6UvxqWRi9hYWx74MoaegL684FFlKWBlM22vnnY=;
-	b=augXJpZ/CNysatLuVwi9Jnk4tzgd5JXH89dlxJ6czQEgXRkCIV+L4+koH9w/9U3e6cI7
-	 nDnKC8hBveFukM5Ol+dSO96ZcOFBflSA2UBNUpSPG+ebt9ogjQrkceYb2tP8RndrrpbCN
-	 uZL5PLxbwOn6P6Z14mwPLyeTquIyksF3MtsJRJ/y4Q2QOsyfPpWug9ZV8XT/lzqntb0u0
-	 ib4XlCw/i8qXCV2XyYt2fY9RE2io4z4ml21LN0wWHJSccawuUv6WZnS75MjVZ7SGDx3Wo
-	 SJ3O8Rh5z9TqRb46qfSGndRHKxlLbqG8RSpODMxQLTeN3FVJv0JfMWE4pjFUWj7ia3A==
+	bh=vfrd/InV3xkZfv7rDPCGUKYrHXTy/4M3foo/RQr4qeQ=;
+	b=41kIM5C2qOtuAGP8Vb04tzyoX3wyc10qRSJjUvg9f+j4ZBGmGPGIiWts2IcF7sKRoleE
+	 /sTOCKrt8VHMgAsFLYS9vwxWgOIPBbaaJ0xl1CyrlUBoRg6nlhFcjvadkm/3TrkOfapWj
+	 3EQ6qTfVJsbHHTtFWCdLqpw8+TUr7loyjqwYc9T2WzDtibyb+bZPWPBLC7nf3qYSX/NiB
+	 yUESPEk0CP1ckTcjEPc/wT3/tzKeUoUwwBgPa6wnak+onkl0ZsN5MB/NMA+VFn/8ir35E
+	 PUtycEZBigt+VcnYFXcELV8JEz+tWr49UNwfFVWC+rgpSiGSUZUPe8IT1yZeEdIxOlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MCoB2+wS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ySUjqOC7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C9C606A31D;
-	Mon,  7 Dec 2026 12:20:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F3EF606A332;
+	Mon,  7 Dec 2026 12:22:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MCoB2+wS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B6F71F00936;
-	Mon,  7 Dec 2026 12:20:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ySUjqOC7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B6861F00A12;
+	Mon,  7 Dec 2026 12:22:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796646041;
-	bh=4tf5w6UvxqWRi9hYWx74MoaegL684FFlKWBlM22vnnY=;
+	s=korg; t=1796646126;
+	bh=vfrd/InV3xkZfv7rDPCGUKYrHXTy/4M3foo/RQr4qeQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MCoB2+wSva79ngrPC4QIwfRRIDYtuP21T9d7tAn9t28NOGJty8qZ8OBS65Oy2LaOS
-	 wmnxUNakhI98iY7bHGH8VbxC5F3BmSnhmmlJPsNKHKF3X8k50APfQMyF2hk3r7fOuU
-	 OWyoaFl94320h5c3/iI8kquVqd8NBMEfqO0HsIDE=
-Date: Mon, 7 Dec 2026 21:20:39 +0900
+	b=ySUjqOC7wf+PZRZVbwGGWO/Se6m+1WRA9P1wacEItrOpifxXjjS8rgU6rAPUvwCdS
+	 FJI/nhgxolGHCH0/UbPl8Df6TPlvKtTzRgg7D124hzEmjHkGLesuDOPdlf9hKRLvu9
+	 E0H0dERPRI9ra9n4ju+dJcP5FVEzrnExG4hmReF4=
+Date: Mon, 7 Dec 2026 21:22:04 +0900
 From: Greg KH <gregkh@linuxfoundation.org>
 To: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
 Cc: linux-usb@vger.kernel.org, nkapron@google.com, daniel@zonque.org,
@@ -46,7 +46,7 @@ Cc: linux-usb@vger.kernel.org, nkapron@google.com, daniel@zonque.org,
 	linux-rt-devel@lists.linux.dev
 Subject: Re: [PATCH usb-next v4] usb: gadget: pxa27x_udc: fix request
  completion locking on PREEMPT_RT
-Message-ID: <2026120724-unworldly-frugally-36c1@gregkh>
+Message-ID: <2026120724-appliance-resident-91e6@gregkh>
 References: <20261205232247.38270-1-xinsheng.zhu.ny@gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
@@ -87,90 +87,11 @@ On Sat, Dec 05, 2026 at 06:22:47PM -0500, Xinsheng Zhu wrote:
 > Remove the now unnecessary pflags parameter from the completion
 > helpers, update their kernel-doc and add lockdep_assert_held()
 > to req_done() to check its locking contract.
-
-How was this tested, on real hardware?
-
+> 
 > Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
 > Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
-> ---
-> Changes in v4:
-> - Require ep->lock to be held on entry to req_done(),
->   ep_end_in_req() and ep_end_out_req().
-> - Move lock acquisition to the previously unlocked EP0 completion
->   paths to also protect endpoint statistics updates.
-> - Remove the locked parameter from the completion helpers.
-> - Add lockdep_assert_held() to req_done().
-> - Update the corresponding kernel-doc and call sites.
-> 
-> v3: https://lore.kernel.org/r/20261205214738.93588-1-xinsheng.zhu.ny@gmail.com
-> 
->  drivers/usb/gadget/udc/pxa27x_udc.c | 84 ++++++++++++++---------------
->  1 file changed, 42 insertions(+), 42 deletions(-)
-> 
-> diff --git a/drivers/usb/gadget/udc/pxa27x_udc.c b/drivers/usb/gadget/udc/pxa27x_udc.c
-> index 9fd079cb65c6..32285d66393e 100644
-> --- a/drivers/usb/gadget/udc/pxa27x_udc.c
-> +++ b/drivers/usb/gadget/udc/pxa27x_udc.c
-> @@ -650,16 +650,15 @@ static void ep_del_request(struct pxa_ep *ep, struct pxa27x_request *req)
->   * @ep: pxa physical endpoint
->   * @req: pxa request
->   * @status: usb request status sent to gadget API
-> - * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
->   *
-> - * Context: ep->lock held if flags not NULL, else ep->lock released
-> + * Context: ep->lock held with spin_lock_irqsave().
->   *
-> - * Retire a pxa27x usb request. Endpoint must be locked.
-> + * Retire a pxa27x usb request. Temporarily release the endpoint
-> + * lock around the completion callback and return with it held.
->   */
-> -static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int status,
-> -	unsigned long *pflags)
-> +static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int status)
 
-No __must_hold()?
+What about this patch:
+	https://lore.kernel.org/r/20261204185128.1688263-1-praneethb2002@gmail.com
 
->  {
-> -	unsigned long	flags;
-> +	lockdep_assert_held(&ep->lock);
-
-Why?  Shouldn't __must_hold() catch this?
-
->  
->  	ep_del_request(ep, req);
->  	if (likely(req->req.status == -EINPROGRESS))
-> @@ -672,48 +671,46 @@ static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int status,
->  			&req->req, status,
->  			req->req.actual, req->req.length);
->  
-> -	if (pflags)
-> -		spin_unlock_irqrestore(&ep->lock, *pflags);
-> -	local_irq_save(flags);
-> +	spin_unlock(&ep->lock);
-
-So you have a function that releases and then grabs the lock?  That's an
-anti-pattern, I'm amazed that a LLM generated that :(
-
-And no irq issues?
-
->  	usb_gadget_giveback_request(&req->udc_usb_ep->usb_ep, &req->req);
-> -	local_irq_restore(flags);
-> -	if (pflags)
-> -		spin_lock_irqsave(&ep->lock, *pflags);
-> +	spin_lock(&ep->lock);
->  }
->  
->  /**
->   * ep_end_out_req - Ends endpoint OUT request
->   * @ep: physical endpoint
->   * @req: pxa request
-> - * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
->   *
-> - * Context: ep->lock held or released (see req_done())
-> + * Context: ep->lock held with spin_lock_irqsave().
-
-Again, __must_hold().  Seems LLMs don't know about that either :(
-
-thanks,
-
-greg k-h
+?
