@@ -1,65 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681332;
-	b=c54VuHSAFrHcELRrHEt/VbB4LFVjMbGB54dva3svFtOohkL7R7edwQTqKBKlFcNWsg32
-	 t/+E38g9KtdMqr1/aD84H8AfBVgB6NZLRJ+afmOX5EBCgYGSO31yfTtmzoKJTBnnZyisE
-	 lQOwGYqPU31+FtMQ3zQ6cKStPGu1ON1n/5dMmNZE1LBhmLgTyj9za5+SBc2PyiSOPs5jV
-	 UtqtiOlVpbRr8ibs/An2P7UsjBoqbmIkydEdXhlmYVunPyfL76jXlJGjGDgFI13PBxQqT
-	 ApS5Wp3kI9OehWicu7noBRkLZqqyyJKy1sCSKhrVBD04aBd/qt3bKMEBxUiFbY3UdYw==
+	t=1796681872;
+	b=YTlRHkGzDTamBh+6wNwtvN+nTXLh3LNXtURPdDLSKJBSbMdrDgyxO0LfAvExwrKZ1LmH
+	 UVZ9oI58VD7Pqz1rz+3QSuW/iIR8IF2R+HjAh+gWA95+3Jtj6Z08m+R/dEw4TJWbVFAub
+	 vroam/0SANF1SQcEpOlVyx2kOrf7A6KWzTi2BJqmp5+iHnF7DAP1KVu354vYYn0btJwy0
+	 S3BKtKmo0q4SW2b2pPuJ9WY30JIRtjZnyCCIaThWUsXrfat+X3eVAFlFAERYfx1dk7qZu
+	 EnO4v4M8wlG539UDNjFqm2SOxU32j/sDn+rmXCDuqgeyOn1YveOR+raAX/mENxhlN9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681332;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=chg2pQdbIICD0N0KmE7R9sZ0cP1m1koH/5ekPOI+cbQ=;
-	b=q62X9HVOeyUDZbuXkB6PCg3fiexPVdtL8e/FMfYop5k3XmATvNky0qL0QiurujK+wXjS
-	 0qaOFANuwiL+rfLXViWxGX/LUM5sECn4fr1+Dz/YoG1nC0YKO3ttkCZf2mDqMxqRSDyvG
-	 jMlJNHdJTQYQEqa0oFAZmgOiSl6EABMF8qpUOGKIKoa3lqHYtY9qBFka+IDFY5uymWmD4
-	 HXRKQsrdPs++4fJFdTgAhS3igAAXQBFEtrYW/6x4flic+9WqpiEp6at1Wqky/Yn0DjCis
-	 ZQHFGEIcNSV3jhc5JjFDYBeK8Nk/f33112W91n0N/VwWwXek7+cRkOvJXdupRXTwTIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681872;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eE4Z0FrfL3vTlzAkszagWKViMzDUIVER2tSg3yLRHBw=;
+	b=jk93vPuwIHasoN34xTkKQe8ERRl8YXAy2Xh1HT3/xTlYxQ25BgNQBQhN7jOUbnq3z4ez
+	 sMNnYoU6LcgVCnSQ2b++yo/4L3evIZ2ISinIcdbXa3ngL60foyMw+U+0O16/XF78x+1AZ
+	 JrV1ExNXwSjSvkv2VbJs9Ye3FM78YEs54Na4Z7n5ioAKmhoCoQCC+CNNqZPwqxm8EH4eU
+	 o8+iBElcoIkDifuFmusP9zahBA0yTqf/gm+e/e9SHr5JYL7xTn/gScMpzV868J2eu3nF6
+	 SRxWWv6O7p2DtNCLJX8c2s407OiJsO49Oxip+fed6qGAyVGhb4bXtrGN4JgYfZgbPWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=fgH5j2GL;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="EN/ck56+";
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB2FA606A6A7;
-	Mon,  7 Dec 2026 22:08:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB2FA606A6A7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCE28606A31D
+	for <linux-rt-devel@lists.linux.dev>; Mon,  7 Dec 2026 22:17:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCE28606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=fgH5j2GL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796681325;
-	bh=chg2pQdbIICD0N0KmE7R9sZ0cP1m1koH/5ekPOI+cbQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=fgH5j2GLvVE8skoYleBgb8K55TBCS4ZQlD/7BpdUvQOHg9BUcd5xoZNHIgbG6/qWl
-	 L8VhPnbpi3hAveh4pliLaAH9qvXz3649cwD0YYa2SpoNV4sZXlQi05cfCnp+Cpur4e
-	 f2kT7VmxELiCxsLZDLXzPhdod2AcGSN4u38SQhdoC6DOh4mK3LxME30RvDoSc/DHs7
-	 MdKn3JK8zU0S78KeSRePR47fIw3+nXkhbfdK1cuWa4sE5iS75MbKPuYqv96u458PAa
-	 1g1YyIHy9z6p9g0f0UO4wS7dJnouJ8z/Y8FH5eLLvm1/ns1YDQOMqtt8qAyWQlGqz7
-	 YSvjhaiWnUPLQ==
-Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jjx7x5cLpzbYR;
-	Mon, 07 Dec 2026 17:08:45 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-rt-devel@lists.linux.dev,
-	tj@kernel.org,
-	hannes@cmpxchg.org,
-	mkoutny@suse.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v14 33/39] selftests/sched: Test parameter changes in deadline_bw_test
-Date: Mon,  7 Dec 2026 17:08:36 -0500
-Message-ID: <20261207220841.513911-13-mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-248315@kernel.org>
-References: <cover.1796296313.git.mathieu.desnoyers@efficios.com> <79fec47f037759dc9473351f7f718bb6f570a6a0.1796296313.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-248315@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EN/ck56+
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b41f4ca1bfso3737502a91.1
+        for <linux-rt-devel@lists.linux.dev>; Mon, 07 Dec 2026 14:17:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796681871; x=1797286671; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=eE4Z0FrfL3vTlzAkszagWKViMzDUIVER2tSg3yLRHBw=;
+        b=EN/ck56+M6Gk14MOKxkIFhQBrc8iWkC2h3a5LkJBibw94r+yvO2oNOlLvE9TIoDpLq
+         LDAS1y1v3OVUYFdLgzg5WbjdG+JQvZJgUI8gFAouxcjw04DtFEbVlY74PwgRqkvHsgWV
+         9x6gzuK1dJgPgYAE3vJokUSzJNkiFRvy1Rhx/i2DwKcRpeHGZMqEus/7g4kXPQFlILE2
+         Iz9k7fJbtMNwn4sFVBxCbG5lkNJBF2cpYZfBbHSSCLgEfP7XYa1JGMJdqKqn7VJ3OwQd
+         hY7s895pUj6oadpw6/jsP/aYyvwjA/PHv7uEzAnaXymdKMR67xDvtD613mINeSV1Zm//
+         vcOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796681871; x=1797286671;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eE4Z0FrfL3vTlzAkszagWKViMzDUIVER2tSg3yLRHBw=;
+        b=rzYNmrkw7JpESRKhLD6DpqIUzAxqihmS1cCRi3TAK6RYfBG6hlNGVjasyRKpnQZl2O
+         8kzPgXzv7gQWVg/A0JBq70oHpWTAC4Y0RgUhKYLscIh31jsVPQSgVTKjncqSBlHboPa0
+         CPOx6D00GCFZnTzoQfCdbs5/sUHhneDDwQYU2auAiczO0erfDqjNqP8xdSTPkjbAfDFF
+         xOVyisPRF4eL3gUoV1bCasetpeu2R7BEVPC/V/vxON7B+zdKk5ZnYQPZOQ2chE7475lG
+         aHBLlMsXMIUGxsBJiODZTynQPzvwnfbs09Ht+2b/HtvcJMzNaJW89FNEN7UBnsZdFnzm
+         Zo6g==
+X-Forwarded-Encrypted: i=1; AL+hErE32pf7N5cCcLqYzRVWFYNxiMfsjJAM/Vz13dwRt9uHL24egz8AEDZDmOCU51UYyp1bkPCJpLGO9FBNKBDu0A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHJzgN8JYd+Lm7M8Ff+av3KCeJqVNCdy+BJMPvY3QAvIZ2xVL5h
+	ZmfrgonqGlqJ/WUo551bXVs+KF26PL58Zi1gN+C+8pxDn5+i8RN39BN2JOlv6VlpfoeChsCYDe6
+	CPBDFYw==
+X-Received: from pjwt1.prod.google.com ([2002:a17:90a:d141:b0:3b0:944b:61fe])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:248e:b0:3b7:e5d2:6378
+ with SMTP id 98e67ed59e1d1-3b7e5d264fcmr3845023a91.29.1796681870979; Mon, 07
+ Dec 2026 14:17:50 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:11:32 -0800
+In-Reply-To: <20261105020104.2507083-1-dwmw2@infradead.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -68,62 +79,49 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261105020104.2507083-1-dwmw2@infradead.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <179668083789.57053.17425982831334596424.b4-ty@b4>
+Subject: Re: [PATCH v2 00/20] KVM: Use atomic SRCU for gfn-to-pfn cache,
+ reinstate guest mode for x86 nesting
+From: Sean Christopherson <seanjc@google.com>
+To: Sean Christopherson <seanjc@google.com>, kvm@vger.kernel.org, 
+	David Woodhouse <dwmw2@infradead.org>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	rcu@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+	Paolo Bonzini <pbonzini@redhat.com>, Paul Durrant <paul@xen.org>, 
+	Vitaly Kuznetsov <vkuznets@redhat.com>, Fred Griffoul <fgriffo@amazon.co.uk>, 
+	"Paul E . McKenney" <paulmck@kernel.org>, Kunwu Chan <kunwu.chan@linux.dev>, 
+	Kunwu Chan <kunwu.chan@gmail.com>, 
+	syzbot+208f7f3e5f59c11aeb90@syzkaller.appspotmail.com, 
+	David Woodhouse <dwmw@amazon.co.uk>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-> Should err be checked before slept > 15 * NSEC_PER_MSEC here?
+On Thu, 05 Nov 2026 02:00:42 +0000, David Woodhouse wrote:
+> From: David Woodhouse <dwmw@amazon.co.uk>
+>=20
+> Based on v7.4-rc1 (kvm/next doesn't have the atomic SRCU flavour yet),
+> this series:
+>=20
+>  =E2=80=A2 Converts the GPC to use atomic SRCU, ditching the rwlock which=
+ was a
+>    scaling and latency problem, and which PREEMPT_RT hated because it
+>    turned the rwlock into a sleeping lock=C2=B9.
+>=20
+> [...]
 
-Yes. v15 will check err first.
+Applied the selftest fix to kvm-x86 selftests (it was actively problematic =
+for
+my test environment, I just never mustered up the will to debug).  I'm hopi=
+ng
+to get to the atomic SRCU stuff next week.  If all of the AI datacenters go
+offline, I'll definitely get to it next week. :-D
 
-> What happens if probe(NULL) fails and returns -1 here?
+[07/20] KVM: selftests: Actually deactivate the HVA-based shared_info cache=
+ in xen_shinfo_test
+        https://github.com/kvm-x86/linux/commit/91ae78e7232a
 
-The case would go on with a wrong value. In v15, it will be a failure.
-
-> Can wake_after_deadline_shrunk() operate on a stale TID when set_deadline()
-> fails in shrink_t()?
-
-Yes. In v15, each thread will clear its TID when it is refused, and
-the case will check it.
-
-> Should constrained_after_job() return KSFT_SKIP instead of KSFT_FAIL when
-> cmix_a() or cmix_b() gets -EBUSY?
-
-No. Bandwidth that an earlier case leaked also gives -EBUSY. A skip
-would hide that leak. So on a system with limits below the defaults,
-the case fails. v15 will keep the failure, with a comment.
-params_swap_overload() will fail on -EBUSY too: it skipped before.
-
-> Should reenter_pi_blocked_in_gap() skip on ENOSYS and wake the main thread
-> immediately if FUTEX_LOCK_PI fails?
-
-Yes. In v15, the case will first check that priority inheritance
-mutexes work, as the PI cases do. It will skip if they do not.
-
-> Can the 2ms grace window in rr_t() expire while T is still running as
-> SCHED_OTHER, causing a false failure in reenter_runnable_in_gap()?
-
-Yes. In v15, rr_t() will record a run only while T is a deadline
-task.
-
-> What if the main process stalls past start + SW_SETTLE + SW_WINDOW before
-> any loop iteration sets t0?
-
-The case would measure from 0. In v15, it will skip if t0 is still 0.
-
-> Does skipping these post-case waits when debugfs is unavailable still leave
-> random_mix() failing after params_swap_overload()?
-
-Yes. In v15, without the totals of sched/debug, run_p_cases() will
-sleep 2 s after params_swap_overload(). A and B end as tasks of 1 ms
-every 100 ms, with a debt of at most one tick. At HZ=100, they repay it
-in about 1 s.
-
-> Can these pre- and post-case sched/debug reads be combined into a single
-> pass and guarded by ok?
-
-Yes. In v15, sched/debug will be read only for a case that runs. The
-four waits will be one wait of at most 10 s.
-
-Thanks,
-
-Mathieu
+--
+https://github.com/kvm-x86/linux/tree/next
