@@ -1,104 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796624803;
-	b=JrT3IemzzJ/Tpjq0onPXCayRtTmRxt0feGTmg9Y4pGNrPfMvNkBkf17F2jiD2VOkliD1
-	 djRYeYacIA+e3cyT9fxZKFzxP6dPVxVUhlbZ52jGY2KrS96I/Q6MgsODYZ35Z/8WA7V08
-	 lOz6EaLdFCaU+GgoaHfyIjta5VqBp01snmNNYWZO9v1llHsB9NGFLdVoq9Qt5DYily0+7
-	 jyLekz8FHfJxkGmnsZ1zsirmTomY1zbOmcZw45/gjqaneWuSFzBz3rutZPw1X2An0cxlu
-	 j6vODF3q00KJSbQHew6vkcd5sI4WkQHrkRGunaeZW1UDxSnmApJRUh8xCHpMVSnwUJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796624803;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796626497;
+	b=ilscRiGdjLIYqLiM+fclEpWD33gwTKmjVia6X5tTrRL4/OS/rMU38PlsgCChUDyDKK6T
+	 LZHb8AmMmfEal2W4l0obvkj9akVuFX9sQWB9nXgLuZEWYY7XZEGVlgdQ9UPMobSkvEmJv
+	 pj6fRcGJEJN9w9SeAVf2dA7JdpGfSCbMpi2RzwjSOUBS24vcMJqKS/aZ0frKU0nse13kQ
+	 oY/+v+2VH+U+sTybp/nyFCQjtupw8h6K7xp6CK5wayCX5ae4REPTP0z6jfFMBeJZcC59+
+	 t6jUJ7dKSWuUopc58Aw3BPLnXrK1NJa01AiS3kxQ7G8Rl2B6ESHYYovaGEgYaDRXaqg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626497;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=fOtYtakMAtAjl3Arv4BiyuBKTzsm509/TrSqB65TFuk=;
-	b=Q0WhaUWN2QbDNlkyQ5Zf+otIeCal7y27lyn9A/Rf+Ke9H6eFkHAOn16sBZgB/19qsw2x
-	 AnpGPEu4pDMlP3mfu7ICG4Md0xK0C0aAziIJ0WxcrCdTOjVjtfe3veauYToHS1zAi5hGA
-	 PusgQL9WUqdootNBf5wysiihtUNeSGm43D2WRBhsrKHxQVX/TcQ8yKyWCRskSL0iWrYU5
-	 47cn4PYOBM8eEjSDBxidGJA9JaitFiD+aLRxz6xFnkeJe7CigC83OvwFnI0fSioDRHf+F
-	 t+ENrttlwY6JKVPizOVZKdCu8LGE/aI7fmp8DXD+gCLRcz/bai65RQY0Y8YCkhf7poQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BCU+X/Aq4QTtZczn4HGIDEM/6WvBghJk1a+10U7+ilM=;
+	b=CkFZNeTtjF85qjMv6uNnsZRmYGYb7lIEIniJG+AHxe7qnwM3qH3cV11p+f1llBJTrdH9
+	 j50ZghMBEV4uoaUxi5npij0H9xVSRwW8r2QQlg/jJbkrvpdB3bPkPT8AaVEnwuPKUxEwm
+	 g26JOKiuz1yayitQ88HWudTV4F1TK+9rhkeMGzCP+Mc1XyJs9XGHoMlFX/J9WdIfZrrbI
+	 1WUM7MDOptNlEqHXvnNUuxMgaoB2YH+8OHKqmgaTfp818dvhwKAId414fgNtCjtFpD6/q
+	 pSRn/Y/9xLGWniy+eznV8qjPF2X6Jfh3Q0ghfNNhnSJXRqnwNbreXhmT5AhCobuldgA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xjvKx+1C;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d6nv+yG8;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB48B606A31F
-	for <linux-rt-devel@lists.linux.dev>; Mon,  7 Dec 2026 06:26:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB48B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE2F606A322
+	for <linux-rt-devel@lists.linux.dev>; Mon,  7 Dec 2026 06:54:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBE2F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xjvKx+1C
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so25915385e9.2
-        for <linux-rt-devel@lists.linux.dev>; Sun, 06 Dec 2026 22:26:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796624801; cv=none;
-        d=google.com; s=arc-20260327;
-        b=B6NdRxPGGKIveTfOORZXm8qy+eaCVgqY4d/MwDP7Le/w9GXzoIPRNkpGgHxlknafUo
-         PwZFMfrJ11XeChbqAk86VyyyqR+pAlfeSIc3QfcVYL+yltzCviU3EW7gDvWbXfXfmNB0
-         07htPzcZ6h35ChC3bHMQxZYNkZ+Cf8UCur2KbdpJINnsb1P0ucaF86cQLIDxcAthWMdI
-         qA4ceUBkdpz51XgEsTLVnl0EWb+2rqOHgngOZgt2L0DRZV77pn/bKrnPBVLyHhZ5+AAn
-         E5Ou5UdX4DeEb3s4vCb2DKsAc0ssvhmYFXp5yMQn4UIvnZE1gsuJvz4ViKmPp0PeLT6O
-         UT8Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=fOtYtakMAtAjl3Arv4BiyuBKTzsm509/TrSqB65TFuk=;
-        fh=Aip9Le/f+qC30yJmi0GSnobyH0JfdwfVQBH/nlmS0jg=;
-        b=LaxZsqXvui8YHfMQdg97mMdcqye9wysUP2x4FWNk10wG7W9h2FYUC0Iwyqq2HkA9CU
-         OPTQaD6wdd6bJoWjXrafUP+TtGGjAs5JxdcJ5NvgYclkvlgcYpR0dzA6igAB/IhgI5kC
-         HvCZREqc65vUGN3qpBvV/mXYSDAgNAhakfsQ9I6NL7z/koqK1ji6Dpd7dUiadAEZWXIG
-         X83O0gigWESrreQFv//UVdNwct7vqIi7utFrc8eqoA/zYmfMMipvbocqd9IKegBwKi6T
-         Mmp6LvhohwNMzylWZ3xBegYtpdUjsIU8QgCcK+k2RArolNgW5snvMs5AQB2UJU0j52tL
-         96fA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d6nv+yG8
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8d1aec63541so1241301b3a.3
+        for <linux-rt-devel@lists.linux.dev>; Sun, 06 Dec 2026 22:54:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796624801; x=1797229601; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fOtYtakMAtAjl3Arv4BiyuBKTzsm509/TrSqB65TFuk=;
-        b=xjvKx+1CZBQhlCKAfEuz5Vl6I3wMcGsU/2uKG5ZwXE2upp5OPWj20aZBKPI8iz+kyV
-         gZRjG4z2Eprarv4+m42HICdh9b3TXMxuyGCNQzK5VSsLLeSIBmCtYzqxw2FZmmQLYgrH
-         0HNML6p6JPgmV+bkkF2fwE3CEE6rl1vh1f66RRTxImTIyNZJkINeAmQtUO/oliRwN2F6
-         RGJsV5QD4+eQScNXu8w6oT643/U6FTtyVL1PWPaq3puUHenU0XwcP49ScijibvtfYEob
-         ja9ZKyiU209xEiCpAU68tz0MkcwQQaqtnZNjIpia6kBETnHN/C0LXPMMP8/wjQMcBKnR
-         2jvw==
+        d=gmail.com; s=20260707; t=1796626496; x=1797231296; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BCU+X/Aq4QTtZczn4HGIDEM/6WvBghJk1a+10U7+ilM=;
+        b=d6nv+yG8ZC/alAi2yWTbc0X61q5CplvwwR0SU4VKsQg/ZxeNq4KZPxksBhT1QZqCGp
+         r7rqViSN7TGANjEpOpCH03JW2lJ2XDeo49DWYqrQRREJhNjMV7SUpvMyWrWvKmAnX3eV
+         8bvLUzeHnsKYjDIS8HB6qa1iZsoOC3daN7wn/DQnK0dNnlrUpURBlI4gqs/S7rTfgmqT
+         UiyfWUY0AysfI5cCOT22/uANPf5sSdqRQk4jm83tUO4jQ4KqzllXoWNq26k0uS5INRcA
+         G79roFKLOdwWS7vBfLtSW1uWN7ZBCIxPDVKChh927x/bGvZUH0UolMRci9AxF/9EkRuT
+         lVGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796624801; x=1797229601;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=fOtYtakMAtAjl3Arv4BiyuBKTzsm509/TrSqB65TFuk=;
-        b=QDZkY2pFxoQUGYWGiSzKMGGPRRL3HVUazpYemEJNtj5pbaXnwOQCM5vC7IgvC6500Q
-         DKsiWnSYICZ67Zwsbcl/EbO6kuHPPPFCFZOlyJJBuYlUVCbiDEkzYds9NfdujuI8TToS
-         R5yuT2UL2Duk5H0B2fwVCU6Ca8Vg8Sv7YGPIe/V/Qv7qlXBEivVJHd51j2A2cdAH5F/p
-         E9oBD7F6J/12d4DwKqmcNkMF51qC6W41auKCc5qYhJ2C9DXy4z1emrsx3W6gLnCs0MpK
-         sPOrS3C6AmM40hXFqkkQ0MObyX0N52QwcAo91i6u+iMeuykaTs5HqAerppdiMjoKyuap
-         WJEg==
-X-Forwarded-Encrypted: i=1; AL+hErGuBqD/Zuw+1Ou1ZiM8TbGHU/g+VNzi8zxo65vM/xpttD8SvXRpYxxHdvdst2lRe6FFdlnGzA3O/Fa+T7IK9g==@lists.linux.dev
-X-Gm-Message-State: APuU4Z83O/eKHatnqVawGxGVw5xm6R6xRZmGFLeIqB9+kVXSxKmPkps/
-	muE9eB6QAd4BL6nZ60cSgvTmn8uBEM/3cPofq0QX1x9X9G28pidwNNExsdCGD8WXPxufIQkO45y
-	r+aIEcB58y3MB/dhpH6V9P72rechJQhA=
-X-Gm-Gg: AZFdTZf/rP1ae1S7vr7Dl5W3RUf2WTbKaDIoMZps9+iwm8k0RLbk/PMHD3pcgiMo61T
-	52aBF4Ew8xCDxWsqY1nKlJytSNjVktSWTC66MEWfaza/nOgsIOICJTrNEMXRn7wuTp6rVjBugpI
-	bEhAfrYo1KzqbG5+LlOU4bSVAa0zj3VIgtw0aVdnbTZVua/kDiUFEj1M72WNvXaKqNh62QJm7r8
-	qst+TUGkbwxIsjSk3XxjAZqyZilVyWtI1JtJa3BQAhs7Ge3yatQs0/wBi+5QvYMm0d27YbjCGNh
-	52X6It2du+f5S2Mk6BwtZMXWnC8bdXjKSlz7ZDYWd1pKrueahhCOy5SMWnWpLizv+dOf/2VejKU
-	N4xToCw5bvERTxQWOQ1H/N+gmMzO4FIDLgl3minkQXh8vFd7/erRM/GBSJ36EbNIuS+bynoZWAt
-	Z3BNhC4uun2A75
-X-Received: by 2002:a05:600c:1993:b0:4a9:2a92:231f with SMTP id
- 5b1f17b1804b1-4bbeb8795e6mr164742965e9.7.1796624801162; Sun, 06 Dec 2026
- 22:26:41 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sun, 6 Dec 2026 22:26:40 -0800
-In-Reply-To: <20261205084813.31396-1-sebastianchlad@gmail.com>
-References: <20261205084813.31396-1-sebastianchlad@gmail.com>
+        d=1e100.net; s=20260707; t=1796626496; x=1797231296;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BCU+X/Aq4QTtZczn4HGIDEM/6WvBghJk1a+10U7+ilM=;
+        b=FM4Jd4AmEkoGxMwDbOw4DmJm8OPMCuSihDVuzOu2auMf1dt3KYWA9CtC2fEL/VD5Ps
+         g1G9AsgEh2m18ASAaFtbGWHHOKlhZuJSZ3ZqemMZyDns4iy1PW3CJ1DR8ut07A+bw6C8
+         I8vm0OhbkMI0HMh/2JUZu+bx3WXcMJUAo1RVRj78pcbRWWtN6KujuGvILg0jQnz3PysN
+         Bzml3osLyGzolbD3WWlZak2wzw6Q5zksexRN7YDv9+/2MVRggu4fbPHPAVuHmw3wlISZ
+         kM8GFMmaWrGzSNITXkp7OZh5095UssD1S1k1QbOYbdyOVgBfGVM2V9DAnUFLmsxeLVlb
+         2/sw==
+X-Forwarded-Encrypted: i=1; AL+hErG//v6RFNPoAD4+WaEixeWI0zmji5I/AhXzxbc8mAPDYPdFY5Kc+CLVL189BSSp16/QhAL629V+DUfnBKHf3Q==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+Ow2Ujyom9EYYX+vWS2ItWem0rV3ig8UcAu6eMRtoxnq1zx2/o
+	+GoN97uKpojXgS0fHPFvbyn/27UjaDPGr89brLpha1sMRt+2wLi1JaYu
+X-Gm-Gg: AZFdTZeZCiN55uX4qonu261+z2uYLhNsQTd/ftP2wEFAO0zPCOBhXtUCBn5lW/slqpH
+	f/PvuEJcxM9rlKYxshNmDP8mpBgXfysdqKCmQ5yhgQPO8FVihmrH16i7z/v0JIZsqc4F2isaYSb
+	3AlSeFXGw16jfFMZvsJKHx3VH79/LaFr2Hji9OciVlC5ozqxu5DKPbMTxm2fo5/M87YqTwrDoUM
+	IcHQn4D8YEm7X8svmqFJ3h8cl/yDTRV9LBvjS7zmTEHdtmRwM9Ix83LIoVIQ/D7KDF/jzRG9Hki
+	jguYq9/eU1D+xUDPOamGJXEC95JUasTQDdARkQ6hV+x5GMgVp4U91wTSBrnWnMB2l2Ima35/I1R
+	B/kHum5DyFnQ+FkXa+IfxuvNxRoYLTV43Cs1x0Mz1t/QyE7UE7FPAfTEch/LjpW9E3KTc/akwf5
+	6mLB+zd+OmQ6ZzcGTd0Nb3zqMnb94EGHvHCEAZh7B0leJ0h/TBvUSFT02nBbF8cxqfBTI153ozx
+	orv9gd2Gbc9099PQcPj03x+OxMaGUSU9jXoIAYi2qqLhCKJdBHtJdVBPvNljqd8/jRUAcwc9oFp
+	dBAbKaYXYM0L+DF1C51oNN7hc2+Lth4uduzrrnUw4dXrEvVJudhJUI98A4Vb8A==
+X-Received: by 2002:a05:6a00:e0d:b0:8dc:b7d9:5f30 with SMTP id d2e1a72fcca58-8de2da15f0bmr8288957b3a.36.1796626496149;
+        Sun, 06 Dec 2026 22:54:56 -0800 (PST)
+Received: from shan-YTG-XXX.. ([64.118.131.33])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e227c88afdsm801824b3a.32.2026.12.06.22.54.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 22:54:55 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: lee@kernel.org
+Cc: linux-arm-msm@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	quic_adharmap@quicinc.com,
+	shanshanzhang711@gmail.com,
+	baijiaju1990@gmail.com
+Subject: [PATCH] mfd: qcom-pm8xxx: use raw spinlock for SSBI regmap
+Date: Mon,  7 Dec 2026 14:54:39 +0800
+Message-ID: <20261207065439.18991-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -108,80 +102,179 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: Sebastian Chlad <sebastianchlad@gmail.com>
-Date: Sun, 6 Dec 2026 22:26:40 -0800
-X-Gm-Features: Aa3M54ooWPyrJ9fki8-vxclxNZcysqwfj5WbOzlMUv1Vi6ROYG3VMIC2kx1MCMA
-Message-ID: <CAJCsO8fEhhuboswkZrxHdvAxkSOKp+gB_N8RGR7dC6utkiW-_Q@mail.gmail.com>
-Subject: [PATCH] rtmutex: Initialize waiter::ww_ctx in rt_mutex_init_waiter()
-To: bigeasy@linutronix.de, peterz@infradead.org, mingo@redhat.com, 
-	will@kernel.org, boqun@kernel.org
-Cc: tglx@kernel.org, longman@redhat.com, clrkwllms@kernel.org, 
-	rostedt@goodmis.org, jwiesner@suse.com, linux-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Ah, sorry, I just noticed that Mathieu Desnoyers has already submitted
-a fix for this issue:
+The PM8xxx PMIC interrupt controller is a regmap whose .reg_read and
+.reg_write callbacks go through the Qualcomm SSBI bus.  The regmap is
+created with .fast_io = true and without .use_raw_spinlock, so it is
+protected by a spinlock_t; the SSBI bus serialises ssbi_read() and
+ssbi_write() with another spinlock_t; and pm8xxx_config_irq() takes a
+third spinlock_t, chip->pm_irq_lock.
 
-https://lists.openwall.net/linux-kernel/2026/11/08/741
+On PREEMPT_RT all three spinlock_t instances are rtmutex-backed
+sleeping locks, but they are taken from atomic context:
 
-It looks like my patch duplicates his work, so please disregard mine.
+- handle_level_irq() calls the irq_chip ->irq_mask_ack callback with
+  the raw desc->lock held, and from hardirq context.  This leads to
+  pm8xxx_irq_mask_ack() -> pm8xxx_config_irq() -> pm_irq_lock, the
+  regmap lock and ssbi->lock.
+- __setup_irq() calls ->irq_set_type with the raw desc->lock held,
+  which leads to pm8xxx_irq_set_type() -> pm8xxx_config_irq() and
+  the same three locks.
+- ->irq_unmask is called with desc->lock held as well.
 
-Sorry for the noise!
+Taking a sleeping lock there triggers "BUG: Invalid wait context" /
+"sleeping function called from invalid context" on PREEMPT_RT.
 
-On Sat,  5 Dec 2026 09:48:13 +0100, Sebastian Chlad
-<sebastianchlad@gmail.com> wrote:
-> rt_mutex_init_waiter() does not initialize waiter::ww_ctx. Only
-> __rt_mutex_slowlock_locked() sets it after initializing the waiter. The
-> futex PI code uses on-stack waiters in futex_lock_pi() and
-> futex_wait_requeue_pi(), which are set up by rt_mutex_init_waiter()
-> alone, so their ww_ctx holds stale stack contents.
->
-> On PREEMPT_RT, rt_mutex_adjust_prio_chain() relies on ww_ctx in two
-> places:
->
-> - [3] disables deadlock detection when the waiter the walked task is
-> blocked on has a ww_ctx,
-> - [6] converts a detected -EDEADLK into 0 when the original waiter has
-> a ww_ctx.
->
-> With a stale non-NULL ww_ctx the futex PI deadlock detection, which is
-> enforced with RT_MUTEX_FULL_CHAINWALK, silently fails. The caller gets
-> success instead of -EDEADLK and both tasks stay blocked forever.
->
-> This was observed with the LTP ghostlock test (CVE-2026-43499) on a
-> PREEMPT_RT kernel. It sets up a 2-task cycle and requeues the waiter
-> with FUTEX_CMP_REQUEUE_PI onto a PI futex whose owner is blocked on a
-> PI futex held by the waiter. The syscall returns 1 instead of -EDEADLK.
->
-> In this case [3] clears detect_deadlock due to the stale ww_ctx and,
-> as both tasks have the same priority, the walk terminates at the
-> following equal priority check before it can reach the deadlock
-> detection. [6] reads the same stale field and is affected in the same
-> way.
->
-> Initialize ww_ctx to NULL in rt_mutex_init_waiter(). The ww_mutex slow
-> path keeps setting it after the initialization, so its behaviour does
-> not change.
->
-> Fixes: 6467822b8cc9 ("locking/rtmutex: Prevent spurious EDEADLK return caused by ww_mutexes")
-> Fixes: a055fcc132d4 ("locking/rtmutex: Return success on deadlock for ww_mutex waiters")
-> Signed-off-by: Sebastian Chlad <sebastianchlad@gmail.com>
-> ---
-> kernel/locking/rtmutex_common.h | 1 +
-> 1 file changed, 1 insertion(+)
->
-> diff --git a/kernel/locking/rtmutex_common.h b/kernel/locking/rtmutex_common.h
-> index c38b7bdea7b3..1f56d40c3e66 100644
-> --- a/kernel/locking/rtmutex_common.h
-> +++ b/kernel/locking/rtmutex_common.h
-> @@ -218,6 +218,7 @@ static inline void rt_mutex_init_waiter(struct rt_mutex_waiter *waiter)
-> RB_CLEAR_NODE(&waiter->tree.entry);
-> waiter->wake_state = TASK_NORMAL;
-> waiter->task = NULL;
-> + waiter->ww_ctx = NULL;
-> }
->
-> static inline void rt_mutex_init_rtlock_waiter(struct rt_mutex_waiter *waiter)
-> --
-> 2.51.0
+Convert pm_irq_lock and ssbi->lock to raw_spinlock_t and switch the
+regmap to use_raw_spinlock, so the whole chain uses non-sleeping locks.
+pm8xxx_read_block_irq() also needs raw_spin_lock_irqsave(): on
+PREEMPT_RT the PMIC IRQ handler is force-threaded, so this code runs
+from the IRQ thread while the same lock is acquired from the hardirq
+flow handler, and a plain raw_spin_lock() could deadlock against it.
+
+The critical sections only perform MMIO accesses and short udelay()
+polling, which is valid with interrupts disabled under a raw spinlock.
+
+Fixes: c013f0a56c56 ("mfd: Add pm8xxx irq support")
+Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+---
+ drivers/mfd/qcom-pm8xxx.c | 18 ++++++++++--------
+ drivers/mfd/ssbi.c        | 12 ++++++------
+ 2 files changed, 16 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/mfd/qcom-pm8xxx.c b/drivers/mfd/qcom-pm8xxx.c
+index 0c3634f46cf3..2b09f790dbb7 100644
+--- a/drivers/mfd/qcom-pm8xxx.c
++++ b/drivers/mfd/qcom-pm8xxx.c
+@@ -70,7 +70,7 @@ struct pm_irq_data {
+ 
+ struct pm_irq_chip {
+ 	struct regmap		*regmap;
+-	spinlock_t		pm_irq_lock;
++	raw_spinlock_t		pm_irq_lock;
+ 	struct irq_domain	*irqdomain;
+ 	unsigned int		num_blocks;
+ 	unsigned int		num_masters;
+@@ -83,8 +83,9 @@ static int pm8xxx_read_block_irq(struct pm_irq_chip *chip, unsigned int bp,
+ 				 unsigned int *ip)
+ {
+ 	int	rc;
++	unsigned long flags;
+ 
+-	spin_lock(&chip->pm_irq_lock);
++	raw_spin_lock_irqsave(&chip->pm_irq_lock, flags);
+ 	rc = regmap_write(chip->regmap, SSBI_REG_ADDR_IRQ_BLK_SEL, bp);
+ 	if (rc) {
+ 		pr_err("Failed Selecting Block %d rc=%d\n", bp, rc);
+@@ -95,7 +96,7 @@ static int pm8xxx_read_block_irq(struct pm_irq_chip *chip, unsigned int bp,
+ 	if (rc)
+ 		pr_err("Failed Reading Status rc=%d\n", rc);
+ bail:
+-	spin_unlock(&chip->pm_irq_lock);
++	raw_spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
+ 	return rc;
+ }
+ 
+@@ -105,7 +106,7 @@ pm8xxx_config_irq(struct pm_irq_chip *chip, unsigned int bp, unsigned int cp)
+ 	int	rc;
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&chip->pm_irq_lock, flags);
++	raw_spin_lock_irqsave(&chip->pm_irq_lock, flags);
+ 	rc = regmap_write(chip->regmap, SSBI_REG_ADDR_IRQ_BLK_SEL, bp);
+ 	if (rc) {
+ 		pr_err("Failed Selecting Block %d rc=%d\n", bp, rc);
+@@ -117,7 +118,7 @@ pm8xxx_config_irq(struct pm_irq_chip *chip, unsigned int bp, unsigned int cp)
+ 	if (rc)
+ 		pr_err("Failed Configuring IRQ rc=%d\n", rc);
+ bail:
+-	spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
++	raw_spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
+ 	return rc;
+ }
+ 
+@@ -333,7 +334,7 @@ static int pm8xxx_irq_get_irqchip_state(struct irq_data *d,
+ 	block = pmirq / 8;
+ 	irq_bit = pmirq % 8;
+ 
+-	spin_lock_irqsave(&chip->pm_irq_lock, flags);
++	raw_spin_lock_irqsave(&chip->pm_irq_lock, flags);
+ 	rc = regmap_write(chip->regmap, SSBI_REG_ADDR_IRQ_BLK_SEL, block);
+ 	if (rc) {
+ 		pr_err("Failed Selecting Block %d rc=%d\n", block, rc);
+@@ -348,7 +349,7 @@ static int pm8xxx_irq_get_irqchip_state(struct irq_data *d,
+ 
+ 	*state = !!(bits & BIT(irq_bit));
+ bail:
+-	spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
++	raw_spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
+ 
+ 	return rc;
+ }
+@@ -482,6 +483,7 @@ static const struct regmap_config ssbi_regmap_config = {
+ 	.val_bits = 8,
+ 	.max_register = 0x3ff,
+ 	.fast_io = true,
++	.use_raw_spinlock = true,
+ 	.reg_read = ssbi_reg_read,
+ 	.reg_write = ssbi_reg_write
+ };
+@@ -555,7 +557,7 @@ static int pm8xxx_probe(struct platform_device *pdev)
+ 	chip->num_blocks = DIV_ROUND_UP(data->num_irqs, 8);
+ 	chip->num_masters = DIV_ROUND_UP(chip->num_blocks, 8);
+ 	chip->pm_irq_data = data;
+-	spin_lock_init(&chip->pm_irq_lock);
++	raw_spin_lock_init(&chip->pm_irq_lock);
+ 
+ 	chip->irqdomain = irq_domain_create_linear(dev_fwnode(&pdev->dev), data->num_irqs,
+ 						   &pm8xxx_irq_domain_ops, chip);
+diff --git a/drivers/mfd/ssbi.c b/drivers/mfd/ssbi.c
+index 551a18fcaa85..313251b2693e 100644
+--- a/drivers/mfd/ssbi.c
++++ b/drivers/mfd/ssbi.c
+@@ -65,7 +65,7 @@ enum ssbi_controller_type {
+ 
+ struct ssbi {
+ 	void __iomem		*base;
+-	spinlock_t		lock;
++	raw_spinlock_t		lock;
+ 	enum ssbi_controller_type controller_type;
+ 	int (*read)(struct ssbi *, u16 addr, u8 *buf, int len);
+ 	int (*write)(struct ssbi *, u16 addr, const u8 *buf, int len);
+@@ -236,9 +236,9 @@ int ssbi_read(struct device *dev, u16 addr, u8 *buf, int len)
+ 	unsigned long flags;
+ 	int ret;
+ 
+-	spin_lock_irqsave(&ssbi->lock, flags);
++	raw_spin_lock_irqsave(&ssbi->lock, flags);
+ 	ret = ssbi->read(ssbi, addr, buf, len);
+-	spin_unlock_irqrestore(&ssbi->lock, flags);
++	raw_spin_unlock_irqrestore(&ssbi->lock, flags);
+ 
+ 	return ret;
+ }
+@@ -250,9 +250,9 @@ int ssbi_write(struct device *dev, u16 addr, const u8 *buf, int len)
+ 	unsigned long flags;
+ 	int ret;
+ 
+-	spin_lock_irqsave(&ssbi->lock, flags);
++	raw_spin_lock_irqsave(&ssbi->lock, flags);
+ 	ret = ssbi->write(ssbi, addr, buf, len);
+-	spin_unlock_irqrestore(&ssbi->lock, flags);
++	raw_spin_unlock_irqrestore(&ssbi->lock, flags);
+ 
+ 	return ret;
+ }
+@@ -299,7 +299,7 @@ static int ssbi_probe(struct platform_device *pdev)
+ 		ssbi->write = ssbi_write_bytes;
+ 	}
+ 
+-	spin_lock_init(&ssbi->lock);
++	raw_spin_lock_init(&ssbi->lock);
+ 
+ 	return devm_of_platform_populate(&pdev->dev);
+ }
+-- 
+2.43.0
+
