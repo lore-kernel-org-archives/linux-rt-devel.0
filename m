@@ -1,117 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670262;
-	b=4mFaw0Cb6qGcLFSVGC0sDjPRN/guAO47/ePSfyC4lrsDXPyPbe76M6D7b4V4YU9xxnEs
-	 3GHUpgiLA5yaS8ZX8bhX169nrJN0R1s7LYDN4EqJdYCDgBtZtx2jhiDbofGKsOJYfnRtY
-	 HUqo7+tkDinJGSzmd/cK9Jx5DCGz/q1f/gX3xEKfQSvFSaQcN8hNm7Dt+Zf3YYqpYo2b7
-	 uOrman9Xg0eAo440CyChESASnipNlwCGWdnfUGREbEFQprmExMW2GDpHvSweOUY9FCWeJ
-	 +grBs5qQY6l5D5vn1SncM6/LEwY4LXQ8s/VFSiEU1DzgNxnL1UxVGj5edvY89fIsI/A==
+	t=1796673541;
+	b=alI4yubuGkFLMGBA57IhZ7S9uWsNGvllhOeCETyl6v9YLD5fA3Samwu5rDoqx/DV7VzV
+	 SmojrZtX8cDnYySHidSYkfYkNO0er+AyGlbL8yqCc7sooNGAXOiTl9z66s5mrz3LfAEdc
+	 3ltMD9aMnf1dTi8ynkdRSa24iSwM+NFU1R1swDD0ZqbQBmhV/HaSjCbpxpTAuEKx6idCZ
+	 lGlcnwdNanGZY38OhbEnWAedVEnkg08UBQICzNVBHhFfEKYJsw506O1icPFUrhRVeRuvS
+	 7ObEtLC5nzMjXRgIDkdXf+BjIlWh+KjcAdsLrrdLfJYwHOcSJAPwcy2eCwOu6MxWTew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670262;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=95Vs2wdZF9pxj2U0biuBvhFGlj9HD6wXyBTWEp6/KZM=;
-	b=17IOrSMMlfmSCPWmDlu1wOBEORwE0tO3JEC3XnbkctPNjRvSQoVg350+nfJF7KVVZdGw
-	 +Ujgzne5PD8MW0NVmOjjEpUSIxG1ZCV9NJZ/YigllgMugubhmaWUnfPrcHfET/AnAwjI9
-	 +osB5AWdwK6CmATB8Tmcf30OgRw0AsJpQF3MwJavE9O4SXcCrtJBP5j14bP7PHzWTgCcS
-	 1w0hX/pBXJUEJMLrwK2fe5IKrUo7+P6881eM5IQrQDRCGibtDeJt65TbduTYXA9w+DKIe
-	 R0o+Fnd1qg/xy7W16W9gb/jppSmceu8YsimEOuGnjrLAaG4gk9dZA0YEzc74HONKyRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673541;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=LvolpUc+68opddgobXf2RaUx3qlpN+TZFmkq9AP+QLE=;
+	b=deDvJlbQZMBJAK7YgEhmgjIrk9It4J6hxpdPlu1jAnf/8sd17iLyPRm6UauKnHXuzbxC
+	 dNW9/wUQzIgyFFk0xCewhuG/ezTP8nBhLhpRZ/oBSrJ8qEOVxxCKU6yVmgMHrnQ2GCSs9
+	 TpBrRL0THWp3YjN5+zA1wAihwJ/wEfhWwsR+LzpCSqy0UVHbj7y2ajtN7kNO/gHTGvo3D
+	 ugxT+tHpIDem3C4lZ3rLrg7DqJY6BUZDN3piCsdJJAjlaCCn96ZZdrVnJKjDbicUs0C9b
+	 b5BkBgvNC76vT+ED457vt9ImjYps+xzIz9r6cfTZRsHGnbDYGpWfQ57eap1zr3U+5Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7g29AwW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ab9Ga9LX;
+	arc=none smtp.remote-ip=91.218.175.104
+Received: from mta0.migadu.com (out-104.mta0.migadu.com [91.218.175.104])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B4E606A333;
-	Mon,  7 Dec 2026 19:04:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD75C606A33F
+	for <linux-rt-devel@lists.linux.dev>; Mon,  7 Dec 2026 19:59:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD75C606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7g29AwW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1459F1F00A12;
-	Mon,  7 Dec 2026 19:04:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670262;
-	bh=95Vs2wdZF9pxj2U0biuBvhFGlj9HD6wXyBTWEp6/KZM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=K7g29AwW6ARJhS3TbuwcYLcE8S1AxtobH35qJ5Tl9Bz3WjnCJ5U2YCAmNhLYbBRxR
-	 hFJw2evZOpQPTkW5d3b4ul7aE8RTJox2BvNL/JySktD4mr5QJFZ5PDAWzIIrBt9eRO
-	 M8nXA9CFRc7x2/KBQzFbPyQ3nEoOWxGSFLAYoS5IQFec0qbZapAcX4qWDkViYgv4FX
-	 ye+YK+DWjL3nw3CSude1svw+GxBfU7l4N0KFGHmP+fyrncxV5LpxUm4lPGrLV2doUc
-	 ajRFi8VUlNVMyJUEHgg/J+MkcLOYr7CsZnS/kh15mc81KwZcSH4YI2I4JbGC9qMZZ1
-	 iHH012AfqvUlw==
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 8CE2A198003A;
-	Mon,  7 Dec 2026 14:04:03 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Mon, 07 Dec 2026 14:04:16 -0500
-X-ME-Sender: <xms:IwMXa68dIfWzTWYwS79hhuFajmhzQf66szXGzE9pQU0y2O_GcpwH8A>
-    <xme:IwMXa36wYWlFt9QKRhVIkVutZSprs3dZZH_PyS_O-Y615k_S3AEoFGvWjsv5sWLP3
-    ad-vt6SwTkqOmBUwv4mcJXAmDFRoCj9tWrKXue3ZEw7A-TslgaBCx49Hg>
-X-ME-Received: <xmr:IwMXa1c6lxdqpKoo2qlN3nnZ3XS0Ldw2b74R1nrIdg66A3B54HCPVERXn4U>
-X-ME-Proxy-Cause: dmFkZTGWxdE4i9tMb+P8XBmZNaJ4tOMEQS+2nesLwQJu4h8vNXJ7gzBLXiIlOzSicGuQpo
-    RXTutrII8fVPLsb8wUR5c4E1j4xHMrnyngJZpnbzdEAqrxb/TyR0uBAySPjp4uGFw4sGvg
-    EtV5lABx561Ot3k7MErRd8KCAyyJEri1/Pr09fIycywSvNO0CAgkBq87VmNi8SeO0W0K3u
-    gFvD93HlMKnRb5eDEHYDF2/FI9xBc2G6quw3JodcjRWnsbsdcu7fnbrk8pZ/7BK02txtH8
-    S56p6PQkdVzKgFdUsIeVpljji+MtaJ608yyyIGViM0B2Nt5xqiv5veS12d+WW0NPlNu4AP
-    noZvTsJ8HI3fZxV9r0vUx7XQQzgSI3hbMvh6nNAbQZqH/uQJnxXyqL6IqF0HRK/ZE+YQ9T
-    XuUxQlkR6nIecjHqGBYa/H2Zh9lTyIAbsBfd/JEuqihPKqp4MWiK1EGr+vVvqeVAuEF7dm
-    cs/Fq0uOChlUwX6OoJOgdPXPBcb99OmN2XjBP1pO13DGxg1VZ+qewKTgsmTBoNE2vSDmnv
-    2JtJBh3TYm60Pk8VZBoOydXTGSz7TDx7Kfq+8O7ZaqlmOj7O6WcGZjQ1hETquP0Z1Gr1l5
-    Aoj01jdSvHmBidiNvJ7GzATVm6uiCj7kBJh0eYCrW5L0pwZHAwLNmJYj8FTg
-X-ME-Proxy: <xmx:IwMXa9gQwe4RoqZYertKaas1qyhkcTLitTEE60gp6ilWtMuw0WJ2gg>
-    <xmx:IwMXa1Y48H9wuehWtoK8zwx8MpTeGTWZKlTK6JueG6g8PTtGQga1Mw>
-    <xmx:IwMXa2OWLzNE1ETVaItf8ac7NyRgqnVUbIosbl2-EyPZn-NvsVGCfg>
-    <xmx:IwMXa2sbdf-TfoTLid2Oz2Xgxu5R78atQSn1aAGrdM8kDJL37xIBGw>
-    <xmx:IwMXaxyiJRoSl7Og2nWfL0MTi3de2MwLLv5mqziIC4e0ae3JX2XiB7ws>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 14:03:57 -0500 (EST)
-Date: Mon, 7 Dec 2026 11:03:56 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
-	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH v2 02/31] mm/shmem: don't skip parts of a split swap
- entry when punching holes
-Message-ID: <axcC7sP43nn3DXgN@shutemov.name>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-2-9aad65727632@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ab9Ga9LX
+X-Envelope-To: linux-rt-devel@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=NnENGE0KvxIE7+n4YywQmNiZsPNrH4aJ5cP85lfHKKw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796673538; v=1; x=1797278338;
+ b=ab9Ga9LXx8kAU9J+5B1UtymWklseBgJiK5VnxmbFJsPDO1EClC0qgc8psTSPlyLTnBj852h/
+ lXCiwU8Bl0380xBe82vFx9m9NN4uqZOB0qqGV00YSgvOixCgbmK3tPmengHBovsXiLtPbQewO2z
+ s3ePFXeVY3B62JZkgcmHySHI=
+X-Envelope-To: linux-rt-devel@lists.linux.dev
+Received: by mta11.migadu.com with ESMTPS id 4e9c6e8421f82ab4;
+	Mon, 07 Dec 2026 19:58:58 +0000
+X-Mizu-Trace-ID: 4e9c6e8421f82ab4
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	willy@infradead.org,
+	jack@suse.cz,
+	david@kernel.org,
+	axboe@kernel.dk,
+	Christoph Hellwig <hch@lst.de>,
+	hannes@cmpxchg.org,
+	jlayton@kernel.org,
+	brauner@kernel.org,
+	tz2294@columbia.edu,
+	ritesh.list@gmail.com,
+	chentaotao@didiglobal.com,
+	ziy@nvidia.com,
+	bigeasy@linutronix.de,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
+	apopple@nvidia.com,
+	byungchul@sk.com,
+	gourry@gourry.net,
+	joshua.hahnjy@gmail.com,
+	matthew.brost@intel.com,
+	ying.huang@linux.alibaba.com,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	kas@kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com
+Cc: Usama Arif <usama.arif@linux.dev>
+Subject: [PATCH v2 0/3] mm: drop folios under writeback on POSIX_FADV_DONTNEED
+Date: Mon,  7 Dec 2026 11:58:04 -0800
+Message-ID: <20261207195856.2262491-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -121,56 +94,92 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-fixes_core_3-v2-2-9aad65727632@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 01:49:53PM +0100, David Hildenbrand (Arm) wrote:
-> The final loop in shmem_undo_range() looks up a batch of entries and
-> calls shmem_free_swap() for each swap entry. Concurrently swapping in a
-> folio that is smaller than the swap entry splits the entry. The first
-> piece keeps the value of the original entry, so shmem_free_swap() only
-> frees that piece and reports success. The loop then continues with the
-> next entry of the batch, skipping the remaining pieces:
-> 
->     hole punch                        read()
->     ==========                        ======
->     find_get_entries()
->       index 192: swap, order 6
->       index 256: swap, order 6
->                                       shmem_swapin_folio(), index 200
->                                         shmem_split_large_entry()
->     shmem_free_swap(), index 192
->       order 0 by now: frees 1 page
->     shmem_free_swap(), index 256
->       /* 193 to 255 are left behind */
-> 
-> While truncate scans again until nothing is left, a hole punch only
-> makes a single pass and does not revisit these entries.
-> 
-> Consequently, punching a hole into a shmem/tmpfs file with large swap
-> entries can leave old data behind if it races with a read of that range:
-> fallocate() succeeds, but later reads return the old data instead of
-> zeroes, and the swap space stays in use.
-> 
-> Let's fix it by letting shmem_free_swap() return the number of pages the
-> swap entry covered, and looking up the remaining entries again starting
-> at the first index that was not freed.
-> 
-> As the first loop in shmem_undo_range() already frees all swap entries
-> within the range, these additional lookups are rare.
-> 
-> This has low urgency, as the race is hard to hit.
-> 
-> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+POSIX_FADV_DONTNEED starts writeback on the dirty folios in the range
+without waiting for it, then invalidates what it can and skips folios
+under writeback. With small folios most bios complete while DONTNEED is
+still invalidating. With large folios on XFS a single bio can carry
+hundreds of megabytes, none of which leaves writeback until all of it
+completes, so DONTNEED right after writing a new 256 MiB file leaves all
+of it cached.
 
-Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+This is affecting production workloads after a kernel upgrade that
+started using large folios on XFS: an application that writes files
+through a shared mapping, unmaps them and calls DONTNEED without syncing
+now fills its memory limit with page cache that DONTNEED used to drop.
+
+Patch 3 sets PG_dropbehind on the unmapped folios still under writeback
+after the flush, so that writeback completion drops them as it does for
+RWF_DONTCACHE writes. It marks only clean folios, under the i_pages
+lock, so fadvise never touches WB_DONTCACHE_DIRTY. Only regular files on
+filesystems that support RWF_DONTCACHE are marked, and not the folio
+extending past EOF, which an appender calling DONTNEED after each write
+would have to read back.
+
+Patches 1-2 fix dropbehind bugs that patch 3 makes easier to hit, and
+are for stable:
+
+1. Lookups and filemap_end_dropbehind() clear PG_dropbehind on folios
+   that are dirty or being dirtied, racing with dirtiers that set
+   PG_dirty before accounting the folio, so WB_DONTCACHE_DIRTY drifts.
+   They now clear it only on clean folios, under the i_pages lock.
+2. folio_end_dropbehind() can invalidate with interrupts disabled in a
+   forced-threaded handler, as RWF_DONTCACHE overwrites did with
+   threadirqs on XFS in v6.15, and on ext4 from v6.17 until
+   commit 7d7c9c83c822 ("ext4: complete dropbehind writeback in task
+   context"). Folios marked by patch 3 would hit it again.
+
+The migration fix from v1 is in mm/core.git migrate-7.5.misc as
+commit 4ef0e9565d41 ("mm/migrate: preserve PG_dropbehind across folio
+migration"). Patch 3 should go in after it: without it, migrating a
+dirty dropbehind folio leaks WB_DONTCACHE_DIRTY, and patch 3 makes that
+more likely.
+
+Alternatives considered:
+- fdatasync() before DONTNEED works, but blocks the caller and needs
+  every application changed.
+- Restoring the PG_reclaim that DONTNEED set on these folios until
+  commit 5c211ba29deb ("mm: add and use find_lock_entries") only moves
+  them to the tail of the inactive list, still cached and charged.
+- Marking the dirty folios too, before the flush, as v1 did, lets
+  overwrites complete in task context and be dropped, but a dirty folio
+  can't be marked without racing with its accounting.
+
+Limitations:
+- Folios whose writeback completes in interrupt context, such as
+  overwrites of allocated blocks, stay cached until they are next read
+  or reclaimed.
+
+Changes since v1: https://lore.kernel.org/all/20261202142513.2951661-1-usama.arif@linux.dev/
+- Dropped v1 1/4, the migration fix, which David applied.
+- Patch 1 (was 2/4): clear PG_dropbehind only on clean folios, under the
+  i_pages lock, in filemap_end_dropbehind() too, as Jan Kara's race on
+  v1 4/4 applies here as well, and move the lookup's part into a helper
+  (Christoph Hellwig). Lookups no longer touch the counter, which also
+  removes the 32-bit negation Sashiko reported, and a dirty dropbehind
+  folio now stays marked when looked up. Dropped Jan's and Jeff's
+  Reviewed-by as the patch has changed enough and I think should be
+  reviewed again.
+- Patch 2 (was 3/4): Fixes: fb7d3bc41493 instead of ae21c0c0ac56, as
+  XFS overwrites hit this before ext4 supported RWF_DONTCACHE (Sashiko).
+  Reworded the commit message, added Reviewed-by tags.
+- Patch 3 (was 4/4): don't mark dirty folios before the flush, and mark
+  the writeback ones only if clean, under the i_pages lock (Jan Kara).
+  Reworded the XFS sentence (Christoph Hellwig). Dropped Jeff's
+  Reviewed-by, as the patch changed significantly.
+- Rebased on current mm-new.
+ 
+Usama Arif (3):
+  mm/filemap: clear PG_dropbehind only on clean folios
+  mm/filemap: don't drop dropbehind folios with interrupts disabled
+  mm/fadvise: drop folios under writeback on POSIX_FADV_DONTNEED
+
+ mm/fadvise.c  | 42 ++++++++++++++++++++++++++++++
+ mm/filemap.c  | 72 ++++++++++++++++++++++++++++++++++++++-------------
+ mm/internal.h |  2 ++
+ 3 files changed, 98 insertions(+), 18 deletions(-)
 
 -- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+2.53.1-Meta
+
