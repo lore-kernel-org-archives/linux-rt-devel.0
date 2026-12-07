@@ -1,71 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633331;
-	b=r/UBAYTq4LzZGeyTUL2/4d5g+Z/eCZsu75XdvPg4rHmLOTqbZlp6b/RksSWNvv767CdS
-	 AZ0ww2i2DT5QlmiRkKXmNfo68IiKQzY3Rcyj8OW+ER27wWnH3AvwhWIxmGPQjK3kqmoLc
-	 7NkKUke4byqorQmexnik6ibmgZRhs5bq6LLW6wdGLZ0I/LnDiv1WwfWvCOmG+OZnm1udL
-	 06WT/N8al80By5EIcx+vc+HEyLPvnXkrHIscTmWqyfkIw3MEURsYaDzvgQUUMEZbi1PZw
-	 HhdZyKR6FkGqs4k+un7SEYc+nAJ3xvM7ojWDJ1MY2JkCX3Jp8vPbe3Kd7EV8Do59dGg==
+	t=1796633332;
+	b=mf9km0HSCvCzKaw/38PyMhTgSqzyvOvMSmF+UjpYrzj9Z4aVdc3OTqs7iUncA2Yj1LO7
+	 nXkCFr+ITE7gPzyb7DjDLeJbCYB1DMWHHtrQLbpgx/Z935Eqmd2eiXA8e5FXFufjb8RxK
+	 4eEcxzXkK/FYcGJhhHR/LITUOQvhksi5IxumRZmPL8cOb941DoOUPoERlHdJq691mh2i8
+	 ge6ciS3ogP72DCwe6Iz9RiCW7WWy2B4itU9n6Pk0GOrvc0KRnzFrXJtkBjoAnxoJAp9EU
+	 yIIbHPxfCfQIKQNwV1/ncUKXUEXGqONujQJZG7PUsGzJ02iJUAAltZLUGs82t2XHrWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633331;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633332;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Spam-Status:
+	 Received:From:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Spam-Status:
 	 X-Spam-Checker-Version:X-purgate:X-purgate-type:X-purgate-ID;
-	bh=rFot2jDfU8wEg0oyVy5pgkR0sQy2QoUJSdmAtbiwmHY=;
-	b=EulpNURfKS9B7exxdPXWavQeV75s6AdI5q4bDUG9uEtvLl71ZlGRaiaG9voT1nW3ZIM9
-	 PWQ5HrsegSJz7n3zCaA1PUyM4OoHT1CwlMM+qSoCcjbj5tsq3HfRlok+6PiX+nP6piLnd
-	 QcViRrWHchhU1tu8vx2bK4IeeZgx52VMLzLCNqH2tQ6bgv/dj666RTEOW6bh6hNb2OAD+
-	 ziCTo2xwbGcmDAUgghd17lyqdqy5osvHH8KN17HSt6CpzpBV+dppHgSL2DbVBDfS8Nrt6
-	 RVQpGvD48Jc43KNOMrSWXS36iDghbPoUh1KT6ek+B+j6jumUxObkHoog4BtQWqCOm8A==
+	bh=i4J+m+H4i2sb444NGvpwV3iQ4fJN4JibMiKWeVN+vuU=;
+	b=GA8rdVQ96Axi0lVynnazPFg/437jxSbINhxsK+ifI/vOJTod8RIsRz0q/jmIrtZSv2RO
+	 xtOzIvGmH8S6OWYArV/YG3/4gS1EjRkRShHbKcqdIzUF2KyeNZ09pgv+MpYSpNSvLMtrJ
+	 k5kSOXj97aA+jlOlcsOPmd/k2LcO0RzcjSH9+MsF6zcr/S9JeUnJsmq7xBDnG8Lwrn8F5
+	 GQCTtgN1RSbZM7vFHNFQqG/ORBUyq6QkbnUwbt/xqSYv9dZfSy7+0fhgBVn9eilwXnxb5
+	 gNNWNiVla77+ty/hDVArfoSDinTPwJLW43c1ZMZbphfut97fznYqTdhl3dsGKRQA/bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=dev.tdt.de;
 	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=bMyeV7xW;
+	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=h54jMS6w;
 	arc=none smtp.remote-ip=194.37.255.70
 Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFE54606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFE7A606A31F;
 	Mon,  7 Dec 2026 08:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFE54606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFE7A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=bMyeV7xW
+	dkim=pass (2048-bit key) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=h54jMS6w
 Received: from [194.37.255.9] (helo=mxout.expurgate.net)
 	by relay.expurgate.net with smtp (Exim 4.92)
 	(envelope-from <prvs=6815da45b7=ms@dev.tdt.de>)
-	id 1xaUOs-0000fy-Qr; Mon, 07 Dec 2026 09:48:46 +0100
+	id 1xaUOs-0000eu-8f; Mon, 07 Dec 2026 09:48:46 +0100
 Received: from [195.243.126.94] (helo=securemail.tdt.de)
 	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
 	(Exim 4.92)
 	(envelope-from <ms@dev.tdt.de>)
-	id 1xaUOr-000TeT-VX; Mon, 07 Dec 2026 09:48:46 +0100
+	id 1xaUOr-0000dE-Dw; Mon, 07 Dec 2026 09:48:45 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1796633325;
-	bh=rFot2jDfU8wEg0oyVy5pgkR0sQy2QoUJSdmAtbiwmHY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=bMyeV7xWzUqQ0LZtmz5fHBbZFDlwJYBpxP9unV+AjaQNwdupz1XmFTU1Ag3BoW0i0
-	 8f5WI2N4tz7OAz4+ePhwA1RT/6MkhT5OuMAAe9Nr6yTQdkCgO5oxUtaMe9j9alX6YD
-	 OJAsCetp944KwJkCbTihdaet0QGZEAYer6FgLMLMsvejq9kW1sGqetLwcO4XC+3QsA
-	 v5k+iG+c5djJ+HVHB0x18psrl1Grmb2TEGZejgBDZNllXdRwVZbhMTSK68cP8tBR8l
-	 rJUrho2AhJjMafvOQon1/zjOzL+uq2BSJajKLRhDnC/Z1EOKrc0ChTPTUwbw2Cb0vR
-	 McL0u8j1/pYdg==
+	s=z1-selector1; t=1796633324;
+	bh=i4J+m+H4i2sb444NGvpwV3iQ4fJN4JibMiKWeVN+vuU=;
+	h=From:Subject:Date:To:Cc:From;
+	b=h54jMS6w2h2oOTL3J1QgL3Lj4BBSx+DPm27BRCDLM4zok1vLDO4VbETN2Ix0uxFfo
+	 CARVjSxUEHF5ARlmYh3PheS5cTel347cZLcoitVsuRk3gl+cWPLsdelRWIKUegrXOQ
+	 NTa/+JvaJVrRVD3VfpHUaXuoZ/eT1AI6s0TIU0Q74D4Hdfj0Wdhq4dyJyi7NMy7CO5
+	 NK50dcvBHAkz5Medhe3xX2BOy1TRQo4Ec6HZkdV5/jq/6ol16X+STm4tz+5nu/1UtA
+	 l+ufrEnHX/ahhkr1okC+aqrRwF0g3c0oMuijzuQQ3nFaoVDuy2js26q/Pj8RqwRNNg
+	 VA6HXAJelhpAQ==
 Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id 3587124004F;
-	Mon,  7 Dec 2026 09:48:45 +0100 (CET)
+	by securemail.tdt.de (Postfix) with ESMTP id AD0B8240041;
+	Mon,  7 Dec 2026 09:48:44 +0100 (CET)
 Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id 24D8B240045;
-	Mon,  7 Dec 2026 09:48:45 +0100 (CET)
+	by securemail.tdt.de (Postfix) with ESMTP id 95CEA240036;
+	Mon,  7 Dec 2026 09:48:44 +0100 (CET)
 Received: from [127.0.1.1] (unknown [10.2.3.19])
-	by mail.dev.tdt.de (Postfix) with ESMTPSA id C216E2B513;
+	by mail.dev.tdt.de (Postfix) with ESMTPSA id 4E1B62B513;
 	Mon,  7 Dec 2026 09:48:44 +0100 (CET)
 From: Martin Schiller <ms@dev.tdt.de>
-Date: Mon, 7 Dec 2026 09:48:39 +0100 (CET)
-Subject: [PATCH net v4 2/2] net/x25: don't call lock_sock() from softirq in
+Subject: [PATCH net v4 0/2] net/x25: don't call lock_sock() from softirq in
  x25_kill_by_neigh()
+Date: Mon, 7 Dec 2026 09:48:37 +0100 (CET)
+Message-ID: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -77,9 +78,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261207-x25-kill-by-neigh-v4-2-88eea241a0cb@dev.tdt.de>
-References: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
-In-Reply-To: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
+X-B4-Tracking: v=1; b=H4sIAOVyFmsC/23NTQrDIBAF4KsE1zXo5EfSVe9Ruqg6JtJgiookh
+ Ny9IoVSyPLNY763k4DeYiDXaicekw12cTm0l4qo6elGpFbnTIBBzzm0dIWOvuw8U7lRh3acKEj
+ BTK/5MPSc5L+3R2PXYt6Jw0ge+TjZEBe/lZ0EpfqS4oRMQBlVQmmlBsMbYDeNqY461hoLl5ofA
+ YyfEU0mhGGd1MbwTvI/4jiOD9V14sr7AAAA
+X-Change-ID: 20261124-x25-kill-by-neigh-2b70f6d19961
 To: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
@@ -99,401 +102,137 @@ Cc: linux-x25@vger.kernel.org, netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
 	Martin Schiller <ms@dev.tdt.de>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796633324; l=13383;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796633324; l=6326;
  i=ms@dev.tdt.de; s=20260220; h=from:subject:message-id;
- bh=5QEEuCO0p5GTkzFtZx5s+2gAa2LcQ1/zb/eDUSpymBk=;
- b=QpjfJCS44mxS/L5B8z3EV/YxTtXKzbDnAbAD3FtOu9dTBguPCflU48C+dUfCstsviPAS3fl2Y
- uYwgbhtWRxAAn2yJCCIlMiPm0jBxrY1ZLXrhZ92mF5T+wrEg6/GaP4x
+ bh=GFRtDbRC6cdYmiLeurZCn12ay6ELzqcPYI8vbq+WjVM=;
+ b=d6MQ4b1aAID9oiNc677sshcTvyB4qaX8BWBds9oLoEYKe0F2Enh61kEMZHY1CV4UEGsMIfR5R
+ 8dUZ3+W+fCNDmF4FPIX3A4Rmwae7yAUVDj7W1lukV2Fn4UWh5ep46qe
 X-Developer-Key: i=ms@dev.tdt.de; a=ed25519;
  pk=MAojd7D5IafMnqCYSFC7hY/u/jppX58CLIEhsEsSOYE=
 X-purgate: clean
 X-purgate-type: clean
-X-purgate-ID: 151534::1796633326-81227326-E0ED677E/0/0
+X-purgate-ID: 151534::1796633326-72FFB326-27A39921/0/0
 
-From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+x25_kill_by_neigh() takes lock_sock() on all sockets of a neighbour,
+but it also runs in softirq context when the link layer reports a
+disconnect or the peer restarts the link. syzbot hits this on mainline,
+net, net-next and the LTS trees. A plain "ip link set lapb0 down" with a
+connected peer is enough: LAPB sends a DISC, and the peer clears its
+calls from softirq.
 
-x25_kill_by_neigh() is reached from the receive path when the link layer
-goes away or the peer restarts:
+Patch 1 fixes a pre-existing NULL pointer dereference in x25_sendmsg(),
+x25_output() and x25_recvmsg() after they retake the socket lock. The
+AI review of v1 [2] pointed out the first two, Krystian Kaniewski found
+the x25_recvmsg() case and reproduced all three at runtime [7]. Since
+v4 it comes first, because patch 2 adds another way into the same
+windows. The AI review of v2 also notes [8] that a reconnect on the
+same socket while x25_output() waits would pass the new check; that is
+a separate, pre-existing issue that this series does not address.
 
-  net_rx_action()
-    lapbeth_napi_poll()
-      x25_lapb_receive_frame()
-        x25_link_terminated() / x25_link_control()
-          x25_kill_by_neigh()
-            lock_sock()
+Patch 2 is based on Nguyen Ngoc Thang's fix [1]. Sockets that are not
+owned are cleared right away under the socket spinlock, owned sockets
+are flagged and cleared from a new release_cb, and NETDEV_DOWN still
+waits for owners. A flagged socket no longer matches incoming frames and
+no longer transmits, so a new call on its LCI after a restart reaches
+the listener, and child sockets do not inherit the flag. The flag is
+cleared under x25_list_lock once the socket's LCI has been reset, and
+transmissions in process context and the backlog processing take the
+socket spinlock, so that an owner cannot send frames of the old call
+after the restart has been confirmed.
 
-lock_sock() may sleep, which is not allowed in softirq context:
+The AI review of v3 [9] notes that the NETDEV_DOWN sweep does not cover
+a socket that x25_connect() attaches to the neighbour just before
+x25_route_device_down() removes the route. That is pre-existing as
+well: x25_link_device_down() drops the neighbour's device reference on
+NETDEV_UNREGISTER, even if sockets still hold the neighbour. I'll fix
+that separately; v4 only changes the comment and the commit message so
+that they claim no more than the sweep does.
 
-  BUG: sleeping function called from invalid context at net/core/sock.c:3832
-  in_atomic(): 0, irqs_disabled(): 0, non_block: 0, pid: 29, name: ktimers/1
-  RCU nest depth: 2, expected: 0
-  ...
-   lock_sock_nested+0x56/0x130 net/core/sock.c:3832
-   x25_kill_by_neigh+0x134/0x2a0 net/x25/af_x25.c:1778
-   x25_lapb_receive_frame+0x1b0/0xfb0 net/x25/x25_dev.c:138
+Deferring the whole cleanup to a workqueue [3][4] also avoids the
+splat, but the restart is then confirmed while the old calls are still
+bound to their LCIs. [5] had the same design as v1. Both have been
+withdrawn in favour of this series. [4] and [5] are still pending in
+patchwork, which is why netdev/contest failed for v2 and v3; they can be
+dropped.
 
-Without PREEMPT_RT, lockdep reports an inconsistent lock state on
-sk_lock-AF_X25 instead. syzbot found this, and it is easy to trigger:
-"ip link set lapb0 down" on a lapbether device with a connected peer
-makes LAPB send a DISC, and the peer clears its calls from softirq.
+Tested in QEMU (single CPU) with lockdep and DEBUG_ATOMIC_SLEEP, using
+two lapbether devices on a veth pair. A sender stalled in x25_sendmsg()
+via userfaultfd keeps the calling socket owned during the link event:
 
-Take the socket spinlock instead, the same way the x25 timers and receive
-path already do. If the socket is not owned by user, disconnect it right
-away. If it is, mark it with X25_KILL_FLAG and let a new release_cb do
-the disconnect when the owner releases the socket. This keeps the
-serialization against x25_sendmsg()/x25_recvmsg()/x25_connect() that
-commit 7781607938c8 ("net/x25: Fix null-ptr-deref caused by
-x25_disconnect") added lock_sock() for. Sockets that already have the
-flag set are skipped, so the rescan loop always terminates.
+                                       unpatched  v1    v4    wq [4]
+  1  link loss, calls idle             splat      ok    ok    ok
+  2  link loss, caller owned           -          FAIL  ok    FAIL
+  3  restart, caller owned, then a
+     CALL REQUEST on the caller's LCI  -          FAIL  ok    FAIL
+  4  ip link set lapb0 down            splat      ok    ok    ok
 
-NETDEV_DOWN runs in process context, so keep waiting for socket owners
-there, as lock_sock() did before: before the notifier returns, a
-sleeping sweep disconnects the sockets whose disconnect
-x25_kill_by_neigh() had to defer.
+In test 2, the old call brings the link back up (SABM) before it is
+cleared. In test 3, the new call does not reach the listener, and the
+old call sends a DATA packet on the reused LCI.
 
-x25_release_cb() also runs from the release_sock() calls in
-x25_sendmsg(), x25_output() and x25_recvmsg() that wait for memory or
-data. The previous patch makes them check x25->neighbour once they
-have retaken the socket lock.
+Tests 2 and 3 were not run unpatched, as that kernel would sleep in
+softirq. With v4, lockdep reports nothing in these tests, including the
+new uses of the socket spinlock and x25_list_lock. Krystian tested v2
+with the syzbot reproducers of both reports, also with the PREEMPT_RT
+config of the second one [7], and Shuai Liu tested and reviewed v2;
+their tags are kept for patch 1 only, whose code has not changed since
+v2. The races fixed in v3 and v4 are not covered by a test.
 
-Until its owner releases it, a flagged socket still holds the LCI of a
-call that no longer exists, while x25_link_control() may already have
-confirmed the restart. The LCI can then be reused, by the peer or
-locally through x25_new_lci(). Skip flagged sockets in
-__x25_find_socket(), so that frames for a reused LCI no longer end up in
-the old socket. Clear the flag only after x25_disconnect() has reset the
-LCI, and under x25_list_lock, so that no lookup sees the flag cleared
-together with the old LCI and neighbour.
+Changes in v4:
+- put the re-check fix first, so that the deferred disconnect does not
+  open windows that only a later patch closes [9]
+- clear X25_KILL_FLAG under x25_list_lock [9]
+- describe what the NETDEV_DOWN sweep does without claiming more [9]
+- Link to v3: https://lore.kernel.org/all/20261201-x25-kill-by-neigh-v3-0-7f05bdff15b1@dev.tdt.de/
 
-Keep flagged sockets from transmitting in x25_kick() and
-x25_write_internal(). As the flag is set under the socket spinlock, take
-it around transmissions in process context and around the backlog
-processing too; otherwise a transmission that was already under way
-could still send frames of the old call after the restart has been
-confirmed. With that, the deferred x25_disconnect() only changes local
-state, and the old call is gone on the wire before the restart is
-answered, as it was before.
+Changes in v3:
+- clear X25_KILL_FLAG only after x25_disconnect() has reset the LCI [6]
+- take the socket spinlock around transmissions in process context and
+  around the backlog processing [6]
+- update the comments of __x25_find_socket() and x25_new_lci()
+- re-check fix: describe the runtime reproduction, add Tested-by and
+  Reviewed-by
+- Link to v2: https://lore.kernel.org/all/20261127-x25-kill-by-neigh-v2-0-c7cdcc9f1320@dev.tdt.de/
 
-x25_connect() accepts a listening socket, so a listener can carry the
-flag. Clear it in x25_make_new(), which copies the listener's flags.
+Changes in v2:
+- skip flagged sockets in __x25_find_socket()
+- no transmission from flagged sockets in x25_kick() and
+  x25_write_internal()
+- clear the flag in x25_make_new()
+- add the current syzbot report
+- new re-check fix
 
-Fixes: 7781607938c8 ("net/x25: Fix null-ptr-deref caused by x25_disconnect")
-Reported-by: syzbot+9faa82ae2e94c5c7d2ef@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9faa82ae2e94c5c7d2ef
-Reported-by: syzbot+300375dfd44665f063a6@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=300375dfd44665f063a6
-Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
-[ms: hide flagged sockets and keep them silent, add the current report]
-Signed-off-by: Martin Schiller <ms@dev.tdt.de>
+The changes on top of v1, the re-check fix and the tests were prepared
+with the help of an AI assistant (Claude, Anthropic).
+
+[1] https://lore.kernel.org/all/20261001150118.128470-1-ngocthang2710.1999@gmail.com/
+[2] https://lore.kernel.org/all/179121364205.434549.10310203820251738113@kernel.org/
+[3] https://lore.kernel.org/all/tencent_F7C2DC0FA42B5866E5C39A9E70D3C52C2609@qq.com/
+[4] https://lore.kernel.org/all/tencent_8BA4FF587EE5579AB67149C5062618DC7109@qq.com/
+[5] https://lore.kernel.org/all/00f667e3-a158-4fb5-84a3-9ecda4718ce8@mail.kernel.org/
+[6] https://lore.kernel.org/all/179585053119.3135.1065383095936227619@kernel.org/
+[7] https://lore.kernel.org/all/5ad2c46b-4ed9-4689-950f-93753fa1586e@gmail.com/
+[8] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127-x25-kill-by-neigh-v2-0-c7cdcc9f1320%40dev.tdt.de
+[9] https://lore.kernel.org/all/179645102314.3146.15283327188436489540@kernel.org/
+
 ---
+Martin Schiller (1):
+      net/x25: re-check x25->neighbour after re-acquiring the socket lock
+
+Nguyen Ngoc Thang (1):
+      net/x25: don't call lock_sock() from softirq in x25_kill_by_neigh()
+
  include/net/x25.h  |   1 +
- net/x25/af_x25.c   | 122 +++++++++++++++++++++++++++++++++++++++++++++++------
+ net/x25/af_x25.c   | 130 +++++++++++++++++++++++++++++++++++++++++++++++------
  net/x25/x25_in.c   |   7 ++-
- net/x25/x25_out.c  |   3 +-
+ net/x25/x25_out.c  |   9 +++-
  net/x25/x25_subr.c |   4 ++
- 5 files changed, 122 insertions(+), 15 deletions(-)
+ 5 files changed, 136 insertions(+), 15 deletions(-)
+---
+base-commit: 229a3df3965f65d673a40b89433518812091eee5
+change-id: 20261124-x25-kill-by-neigh-2b70f6d19961
 
-diff --git a/include/net/x25.h b/include/net/x25.h
-index 414f3fd99345455dd30f0cc827736fbce61fd99a..ed8ba01fa3cb396f80344a23f4de8d23d5e4a010 100644
---- a/include/net/x25.h
-+++ b/include/net/x25.h
-@@ -118,6 +118,7 @@ enum {
- #define X25_Q_BIT_FLAG		0
- #define X25_INTERRUPT_FLAG	1
- #define X25_ACCPT_APPRV_FLAG	2
-+#define X25_KILL_FLAG		3
- 
- /**
-  *	struct x25_route - x25 routing entry
-diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
-index 98febf1aa3898711b28d9c624520314a89bfc7cc..bc00d68812244990b274b1a86b1c05bf23205daa 100644
---- a/net/x25/af_x25.c
-+++ b/net/x25/af_x25.c
-@@ -200,6 +200,33 @@ static void x25_remove_socket(struct sock *sk)
- 	write_unlock_bh(&x25_list_lock);
- }
- 
-+/*
-+ * Process context only: like lock_sock() in x25_kill_by_neigh() did before,
-+ * wait for the owners of the sockets it had to defer, and disconnect those
-+ * sockets before NETDEV_DOWN returns.
-+ */
-+static void x25_kill_by_neigh_sync(struct x25_neigh *nb)
-+{
-+	struct sock *s;
-+
-+again:
-+	write_lock_bh(&x25_list_lock);
-+
-+	sk_for_each(s, &x25_list) {
-+		if (x25_sk(s)->neighbour == nb) {
-+			sock_hold(s);
-+			write_unlock_bh(&x25_list_lock);
-+			lock_sock(s);
-+			if (x25_sk(s)->neighbour == nb)
-+				x25_disconnect(s, ENETUNREACH, 0, 0);
-+			release_sock(s);
-+			sock_put(s);
-+			goto again;
-+		}
-+	}
-+	write_unlock_bh(&x25_list_lock);
-+}
-+
- /*
-  *	Handle device status changes.
-  */
-@@ -222,6 +249,7 @@ static int x25_device_event(struct notifier_block *this, unsigned long event,
- 			nb = x25_get_neigh(dev);
- 			if (nb) {
- 				x25_link_terminated(nb);
-+				x25_kill_by_neigh_sync(nb);
- 				x25_neigh_put(nb);
- 			}
- 			x25_route_device_down(dev);
-@@ -305,13 +333,16 @@ static struct sock *x25_find_listener(struct x25_address *addr,
- 
- /*
-  *	Find a connected X.25 socket given my LCI and neighbour.
-+ *	Sockets flagged by x25_kill_by_neigh() are skipped: their call no
-+ *	longer exists, and the LCI may already belong to a new one.
-  */
- static struct sock *__x25_find_socket(unsigned int lci, struct x25_neigh *nb)
- {
- 	struct sock *s;
- 
- 	sk_for_each(s, &x25_list)
--		if (x25_sk(s)->lci == lci && x25_sk(s)->neighbour == nb) {
-+		if (x25_sk(s)->lci == lci && x25_sk(s)->neighbour == nb &&
-+		    !test_bit(X25_KILL_FLAG, &x25_sk(s)->flags)) {
- 			sock_hold(s);
- 			goto found;
- 		}
-@@ -331,7 +362,8 @@ struct sock *x25_find_socket(unsigned int lci, struct x25_neigh *nb)
- }
- 
- /*
-- *	Find a unique LCI for a given device.
-+ *	Find a unique LCI for a given device. The LCI of a socket flagged
-+ *	by x25_kill_by_neigh() counts as free, its call has already ended.
-  */
- static unsigned int x25_new_lci(struct x25_neigh *nb)
- {
-@@ -492,10 +524,31 @@ static int x25_listen(struct socket *sock, int backlog)
- 	return rc;
- }
- 
-+/* Finish a link teardown that hit while the socket was owned by user. */
-+static void x25_release_cb(struct sock *sk)
-+{
-+	struct x25_sock *x25 = x25_sk(sk);
-+
-+	if (!test_bit(X25_KILL_FLAG, &x25->flags))
-+		return;
-+
-+	if (x25->neighbour)
-+		x25_disconnect(sk, ENETUNREACH, 0, 0);
-+
-+	/* Stay hidden from __x25_find_socket() until the LCI is reset. Lookups
-+	 * hold x25_list_lock for reading, so none of them can see the flag
-+	 * cleared together with the old LCI and neighbour.
-+	 */
-+	write_lock_bh(&x25_list_lock);
-+	clear_bit(X25_KILL_FLAG, &x25->flags);
-+	write_unlock_bh(&x25_list_lock);
-+}
-+
- static struct proto x25_proto = {
- 	.name	  = "X25",
- 	.owner	  = THIS_MODULE,
- 	.obj_size = sizeof(struct x25_sock),
-+	.release_cb = x25_release_cb,
- };
- 
- static struct sock *x25_alloc_socket(struct net *net, int kern)
-@@ -611,11 +664,39 @@ static struct sock *x25_make_new(struct sock *osk)
- 	x25->cudmatchlength = ox25->cudmatchlength;
- 
- 	clear_bit(X25_INTERRUPT_FLAG, &x25->flags);
-+	clear_bit(X25_KILL_FLAG, &x25->flags);
- 	x25_init_timers(sk);
- out:
- 	return sk;
- }
- 
-+/*
-+ * x25_kill_sock() flags a socket that is owned by user while holding the
-+ * socket spinlock. Transmissions in process context take it as well, so
-+ * that a flagged socket sends nothing more, not even from a transmission
-+ * that was already under way when the flag was set.
-+ */
-+static void x25_write_internal_owned(struct sock *sk, int frametype)
-+{
-+	spin_lock_bh(&sk->sk_lock.slock);
-+	x25_write_internal(sk, frametype);
-+	spin_unlock_bh(&sk->sk_lock.slock);
-+}
-+
-+static void x25_kick_owned(struct sock *sk)
-+{
-+	spin_lock_bh(&sk->sk_lock.slock);
-+	x25_kick(sk);
-+	spin_unlock_bh(&sk->sk_lock.slock);
-+}
-+
-+static void x25_check_rbuf_owned(struct sock *sk)
-+{
-+	spin_lock_bh(&sk->sk_lock.slock);
-+	x25_check_rbuf(sk);
-+	spin_unlock_bh(&sk->sk_lock.slock);
-+}
-+
- static int x25_release(struct socket *sock)
- {
- 	struct sock *sk = sock->sk;
-@@ -640,7 +721,7 @@ static int x25_release(struct socket *sock)
- 		case X25_STATE_3:
- 		case X25_STATE_4:
- 			x25_clear_queues(sk);
--			x25_write_internal(sk, X25_CLEAR_REQUEST);
-+			x25_write_internal_owned(sk, X25_CLEAR_REQUEST);
- 			x25_start_t23timer(sk);
- 			x25->state = X25_STATE_2;
- 			sk->sk_state	= TCP_CLOSE;
-@@ -651,7 +732,7 @@ static int x25_release(struct socket *sock)
- 			break;
- 
- 		case X25_STATE_5:
--			x25_write_internal(sk, X25_CLEAR_REQUEST);
-+			x25_write_internal_owned(sk, X25_CLEAR_REQUEST);
- 			x25_disconnect(sk, 0, 0, 0);
- 			__x25_destroy_socket(sk);
- 			goto out;
-@@ -805,7 +886,7 @@ static int x25_connect(struct socket *sock, struct sockaddr_unsized *uaddr,
- 
- 	x25->state = X25_STATE_1;
- 
--	x25_write_internal(sk, X25_CALL_REQUEST);
-+	x25_write_internal_owned(sk, X25_CALL_REQUEST);
- 
- 	x25_start_heartbeat(sk);
- 	x25_start_t21timer(sk);
-@@ -1263,7 +1344,7 @@ static int x25_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- 			len++;
- 	}
- 
--	x25_kick(sk);
-+	x25_kick_owned(sk);
- 	rc = len;
- out:
- 	release_sock(sk);
-@@ -1367,7 +1448,7 @@ static int x25_recvmsg(struct socket *sock, struct msghdr *msg, size_t size,
- 
- 	/* The call may have been cleared while the socket was unlocked */
- 	if (x25->neighbour)
--		x25_check_rbuf(sk);
-+		x25_check_rbuf_owned(sk);
- 	rc = copied;
- out_free_dgram:
- 	skb_free_datagram(sk, skb);
-@@ -1606,7 +1687,7 @@ static int x25_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
- 		/* must call accptapprv above */
- 		if (test_bit(X25_ACCPT_APPRV_FLAG, &x25->flags))
- 			goto out_sendcallaccpt_release;
--		x25_write_internal(sk, X25_CALL_ACCEPTED);
-+		x25_write_internal_owned(sk, X25_CALL_ACCEPTED);
- 		x25->state = X25_STATE_3;
- 		rc = 0;
- out_sendcallaccpt_release:
-@@ -1770,6 +1851,23 @@ static struct notifier_block x25_dev_notifier = {
- 	.notifier_call = x25_device_event,
- };
- 
-+/* May run in softirq, so lock_sock() is not an option. */
-+static void x25_kill_sock(struct sock *sk, struct x25_neigh *nb)
-+{
-+	struct x25_sock *x25 = x25_sk(sk);
-+
-+	local_bh_disable();
-+	bh_lock_sock(sk);
-+	if (x25->neighbour == nb) {
-+		if (sock_owned_by_user(sk))
-+			set_bit(X25_KILL_FLAG, &x25->flags);
-+		else
-+			x25_disconnect(sk, ENETUNREACH, 0, 0);
-+	}
-+	bh_unlock_sock(sk);
-+	local_bh_enable();
-+}
-+
- void x25_kill_by_neigh(struct x25_neigh *nb)
- {
- 	struct sock *s;
-@@ -1778,13 +1876,11 @@ void x25_kill_by_neigh(struct x25_neigh *nb)
- 	write_lock_bh(&x25_list_lock);
- 
- 	sk_for_each(s, &x25_list) {
--		if (x25_sk(s)->neighbour == nb) {
-+		if (x25_sk(s)->neighbour == nb &&
-+		    !test_bit(X25_KILL_FLAG, &x25_sk(s)->flags)) {
- 			sock_hold(s);
- 			write_unlock_bh(&x25_list_lock);
--			lock_sock(s);
--			if (x25_sk(s)->neighbour == nb)
--				x25_disconnect(s, ENETUNREACH, 0, 0);
--			release_sock(s);
-+			x25_kill_sock(s, nb);
- 			sock_put(s);
- 			goto again;
- 		}
-diff --git a/net/x25/x25_in.c b/net/x25/x25_in.c
-index e47ebd8acd21bff8d8fa1f5f48163145e9ac00f2..297acfdbfb05da00894651bb7ee27d8753ef3339 100644
---- a/net/x25/x25_in.c
-+++ b/net/x25/x25_in.c
-@@ -450,7 +450,12 @@ int x25_process_rx_frame(struct sock *sk, struct sk_buff *skb)
- 
- int x25_backlog_rcv(struct sock *sk, struct sk_buff *skb)
- {
--	int queued = x25_process_rx_frame(sk, skb);
-+	int queued;
-+
-+	/* Serialize against x25_kill_sock() like the softirq receive path */
-+	spin_lock_bh(&sk->sk_lock.slock);
-+	queued = x25_process_rx_frame(sk, skb);
-+	spin_unlock_bh(&sk->sk_lock.slock);
- 
- 	if (!queued)
- 		kfree_skb(skb);
-diff --git a/net/x25/x25_out.c b/net/x25/x25_out.c
-index d237e1bf28f00526868e3bce2e39397773518442..89858a3fdf428b3eae5f9c8ba54fee82f73fd0d9 100644
---- a/net/x25/x25_out.c
-+++ b/net/x25/x25_out.c
-@@ -146,7 +146,8 @@ void x25_kick(struct sock *sk)
- 	int modulus;
- 	struct x25_sock *x25 = x25_sk(sk);
- 
--	if (x25->state != X25_STATE_3)
-+	if (x25->state != X25_STATE_3 ||
-+	    test_bit(X25_KILL_FLAG, &x25->flags))
- 		return;
- 
- 	/*
-diff --git a/net/x25/x25_subr.c b/net/x25/x25_subr.c
-index 159708d9ad20cb2e6db24ead67daf1e9d6258f64..dba3b8eb10b0f21402592fe5775e1670f68ed4ee 100644
---- a/net/x25/x25_subr.c
-+++ b/net/x25/x25_subr.c
-@@ -120,6 +120,10 @@ void x25_write_internal(struct sock *sk, int frametype)
- 	 */
- 	int len = X25_MAX_L2_LEN + X25_EXT_MIN_LEN;
- 
-+	/* The call has already been cleared by a link failure or restart */
-+	if (test_bit(X25_KILL_FLAG, &x25->flags))
-+		return;
-+
- 	/*
- 	 *	Adjust frame size.
- 	 */
-
+Best regards,
 -- 
-2.47.3
+Martin Schiller <ms@dev.tdt.de>
 
