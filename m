@@ -1,117 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679760;
-	b=jJhogCxwleK46OnZoDfeLQ45T9TXOifgLDfiauNB8WLdhrsRhXRqa1fc9XRGMzz6BZVR
-	 MTTiJCelhaLVEulMWnsd4IMaDSz9WAuOP9Da+sLpHVIZD8GLyFbOfHZimT3CL6C8S9tY4
-	 wGJcLqEmZu56wimRfByJbZTu6W/3Xb2mBteABe6AEBfn1dYwTuP6plQmnKTA1FfdYK2Ai
-	 w7DkFT0sKa20zmpIz3leILbaeNp3ECMTEDt3ZAayuomxZ1dRhfTEeJ6xczh6I7i9SAZ1t
-	 2gFMv2P6vXygM/z4Tp1hiRrCpzd7YC9FGStvewoZxJ+VmgtkKhyZ3uySFr1CvuWnB3w==
+	t=1796681330;
+	b=fVaWHtnRpug6xjL+q3opjTRGu/wlV6gPJVun5tMkFhCdwBCIeb/Eo8PNbgwT4rfSro+f
+	 ZybTUrX+GeC7HgtCEZAEkQEAb4wsZZ0JRQhCGtYvzFogmPa3hpv5cun+8Y5a7/BUFqCUe
+	 +KQKiJ9H/0fPV8B+rspL7M872MCztdTI0ynkIXF/PoatD14qQVaF+lznCGzBPqNzHfYZd
+	 6GVO/wbL0CgckH3/DKF+AasohvKltQ1wRZ9VsGko1MdrVBzKlbIWSe9RSAgmjveUg416P
+	 7QMdA1xURqJ3ITrNw77eSQmhVTzAioCnnsJ7o+bjKHfIzx7uRI7LSgnirULbMfMOjmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679760;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=VjuNHtiSIb6Zl6vU212kF9UZCHpKj0NY7D55A5jUpCk=;
-	b=2Var/BiVluGgtpYssVapHUkWE3yts2onPRqCPcBGz909uXOhbKCYWfhI8SgcuO7atbEX
-	 mkFtBfoszRlX/JJow/waQ+z3a5qKEGMJEQXZfKjNAzcvcLwFN6NMRCid38W5QD0TQJO7t
-	 8GMtXW91pvhqwiJ8ToeCHGd6Jc3WdWUYH6SbmRDEKmJYv3GP2Ht+cOK0CeeFSKfFk9bBo
-	 hKHQtSUvDlZQxDmZuwB+eSaG7lFAm3yr9wdyD3mrawnQ9jCSZmjCtA84zAk5fWAD2/nh+
-	 uu58Asm046esUbKYLWTL6BjM9Yv9iVII8AqckABYawsFyG4XMspoghxmuqJwAgWcdsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681330;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hW7l6YIdLVG6DgH18m+pHaxpWbIwE1UyiwVQEhBmzzA=;
+	b=CLEli0VK+n2RJF3NRWCuafZ2ExJbT1OudjMzTTmc/gecgHItLKjP8RbhSBXHUavqmo6W
+	 s57WDZZguWUQls2mDSLTURK+4YjlvfIgVmaR1GnCvTIrdgRYVHvUqHr3HLn60YmTT6uOV
+	 zjyNi2lLEtgc9WuhAwZvpER7OuEl/OTsCFKBW6UmWac/61B29MWpDYyayQOkIAGD0oUF3
+	 kwG1qltNzxt0J+9FutAuPW5WA8159yACskjCfjZnJlgDo3cb5qZMuT5Q5uyg44BnNhsvi
+	 /bRjT8PoMD0Y/hSWRAztIrGpjDFEHkiAEutsNmjb3lpbQoqufebmTlFFTgJfogVe28g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5vyPOF3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=LsXWwPSR;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA290606A68F
-	for <linux-rt-devel@lists.linux.dev>; Mon,  7 Dec 2026 21:42:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C06A606A32D;
+	Mon,  7 Dec 2026 22:08:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C06A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5vyPOF3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B44F41F00A06;
-	Mon,  7 Dec 2026 21:42:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679759;
-	bh=VjuNHtiSIb6Zl6vU212kF9UZCHpKj0NY7D55A5jUpCk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=W5vyPOF3cYnpJKQoXz8J0wC+RmBd26NfFOgv8ulOWO4+69ESUS232cTI+ZDWAKMPo
-	 OZn5bovNxA/OIdo6lxJsjndqOQPojCWQI4jSlFeK+9R89YQLRJZEjrgsE6VMrm4c19
-	 FG7TJCVVDFJrkI9JFKosjdj0eg2ZcdvXRDvBpJ44uJ85CASX6lw1MnHo6GC+vmeRNM
-	 d03MHQB8qML8JM1ErlIzoU2DDK5lF1kYtXL+lAW62HG5NFVZ16osf1J51TkYvnc/xW
-	 oiHap37rTnKI/nuXRjdGJ1r2zZPZvXp31yH9hrd5UxoXRD9vq7UBZ3RJyTWAdRQ6M0
-	 hAXfpst/92rpg==
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 5E5BD198003A;
-	Mon,  7 Dec 2026 16:42:20 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Mon, 07 Dec 2026 16:42:33 -0500
-X-ME-Sender: <xms:OygXax78f8-_3L02xXOIoP4VbSo1II3vqmOlou8eY2imz6bNZVEFOw>
-    <xme:OygXa8UZVnnsLP6JvED8nhlLTUesJkR1D_Z6063R68kerLE78iRiI49ZPqFtxWvVK
-    xPakq0AJyxmFRCXy_hEyt3BGBBu4WXTwD3kekVn76Ei04h6Q-4Kp6h1kg>
-X-ME-Received: <xmr:OygXa3L_LQ3XECJCg2_hsSFMadBD98tulH4sENvHSmKiD99WovDncRIpAQw>
-X-ME-Proxy-Cause: dmFkZTFFJuJ/xzq8ckK14PQCwlh+tEQ5LEJnc7M5xQyoxjZfsy0lQ3RYhCWLoaXSZup3Al
-    +K54130tfAWkkRK9Hw9YCdanRW4k3D7ut6B+ap1glT0yrdvZNyeNrSRiBPqcOu1AHTX2xx
-    8iNTXVPTRfBj3N8+QMj6u3ThjmhXdnt/g5vyXBgInHSxVi2H1eDLfvkBq1dDTaI2zeaQwE
-    IO3DmQUXxMINd9E/x1pfg0j8tpBLS0MNxS7pYFRC2vp8iTIM8A9RZvHOIZHp8ybJNWHsWo
-    KXt8HGRrKsvuFkgtfnJZRi1Rd2waBtMDl+wgc7QS4c7A91kNV9DlNUueGo5FZMIaeONuKx
-    hI5gm/6iTemskVQElWQZoQcKXDuLmD+qVscJz+VlaziXEQ5Lnz0kvHJRzNuU2XB8++B3mj
-    pQNjiAkykaOXWEHh/B9n9rMI6zFsWwhP+5YtMbqku8TMPiEyvPpQTvxlZB1Q372ty56SDM
-    fvbJmPMFnmaasYRB1M2G8KjlDcySuF14HipfvY47oq/kG64Ve/BVB4Z7RyNS+bL0gkqN3G
-    7LgNs4Zw4XGEfrU3oSjO4KVGDjQoYLeNwjrprGNde+4E5I/L7Qqtxgo7A7yKDyS39Lwh2W
-    GOtQRPQ44VGhyrYXXd/skOlNi0orwnFYOz3OvW0VcMtH5N6q1phg/www5fmA
-X-ME-Proxy: <xmx:OygXa1RY59uGvW2yaEpWqGjAAfcSVxVZosZGVlNjw3NjYMYO3RRhHQ>
-    <xmx:OygXaxoeTq0TYRP70vdeAyZg3TLMXoDuUJ43izmIDUnu32D0v-_b9w>
-    <xmx:OygXa5cPtVlRwA2Mo1Oxr6K6Z8XOTGGK8IaWMncClTnYXsaCkHBLrA>
-    <xmx:OygXaxy7C_-ecqsctZMwxH-DF8p0ztrF7peRT9qDtzgMXj-_htDKeg>
-    <xmx:OygXayp5jbDjTpCVx24hkPPQO1i7XLu01BfRV7gYkiH2XI8pTNuOEO_n>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 16:42:14 -0500 (EST)
-Date: Mon, 7 Dec 2026 13:42:14 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
-	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>, Christian Brauner <brauner@kernel.org>
-Subject: Re: [PATCH v2 06/31] mm/shmem: seal the size of SysV and shared anon
- files
-Message-ID: <axcoJb8YlQQ6ysYQ@shutemov.name>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-6-9aad65727632@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=LsXWwPSR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1796681323;
+	bh=hW7l6YIdLVG6DgH18m+pHaxpWbIwE1UyiwVQEhBmzzA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=LsXWwPSROjABrArH9US6/uNXOIg0YM/96knQutBwb01MwQKQbwLRV6kqWRGPZYj6z
+	 PG/hMXNRmv0JWaRxNaRl6W6b8wS6wrOVpcPm9FLihFlgpZdbckV/KoBmjhcI2q2R6y
+	 5a3PVaSF+n9ZyHpdZPuoZwv7E0jCmBEWnSUvezijHa5Qk52nHNfGXLaK+nt7xxi9MF
+	 kgT4OgXJhrTaC+OShKlbnqKIvmlu9NqrSN/m6FV7WM77SxRC1VVodvw9cSXQ+q28FS
+	 VWglnCvO+8kHm+CDdHq28QSRnR5hYcbUt7mjKqOFR0ekFaAH/f6qGqraUW5QpJcEEQ
+	 pfKHDtEVbkjNQ==
+Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jjx7v3rNbzbYJ;
+	Mon, 07 Dec 2026 17:08:43 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-rt-devel@lists.linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v14 01/39] sched/deadline: Hold a reference on the deadline donor of a boosted task
+Date: Mon,  7 Dec 2026 17:08:24 -0500
+Message-ID: <20261207220841.513911-1-mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-248140@kernel.org>
+References: <cover.1796296313.git.mathieu.desnoyers@efficios.com> <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-248140@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -121,55 +69,34 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-fixes_core_3-v2-6-9aad65727632@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 01:49:57PM +0100, David Hildenbrand (Arm) wrote:
-> A process can resize the underlying shmem file of a SysV shm segment or of
-> a shared anonymous mapping through /proc/<pid>/map_files.
-> 
-> We account these files by their size when creating them and unaccount
-> them by their size when destroying them, so resizing them can underflow
-> vm_committed_as and the RLIMIT_MEMLOCK count of SHM_LOCK, and add pages
-> that are charged to neither.
-> 
-> Consequently, an underflowed vm_committed_as lets the whole system commit
-> memory beyond the limit of vm.overcommit_memory=2, and the RLIMIT_MEMLOCK
-> underflow triggers a WARN_ON_ONCE().
-> 
-> Since commit 77142517990f ("shmem: update memory reservation on truncate")
-> we adjust the commit charge on truncation, but not when writing or
-> fallocating beyond EOF, and we never adjust the RLIMIT_MEMLOCK count.
-> 
-> Let's fix it by sealing these files against growing and shrinking when
-> creating them instead, similar to what is being done for SysV segments on
-> hugetlbfs [1].
-> 
-> Truncating such files and writing or fallocating to them beyond EOF will
-> now fail with EPERM, and F_GET_SEALS will now report these two seals.
-> As udmabuf requires F_SEAL_SHRINK, it will now accept these files, which
-> shouldn't matter, as obtaining an fd for them requires
-> CAP_CHECKPOINT_RESTORE.
-> 
-> It's highly unlikely that any user would rely on this: e.g., CRIU only
-> maps and reads these files through /proc/<pid>/map_files, and only
-> resizes memfds. A search didn't reveal any other relevant cases.
-> 
-> This has low urgency, as it requires CAP_CHECKPOINT_RESTORE.
-> 
-> [1] https://lore.kernel.org/all/20261125-hugetlb_fixes_2-v1-17-db27fd2f71a8@kernel.org/
-> 
-> Fixes: 640708a2cff7 ("procfs: introduce the /proc/<pid>/map_files/ directory")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-> Acked-by: Christian Brauner <brauner@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Can calling put_task_struct() here recursively acquire rq->__lock?
 
-Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Only with Tiny RCU, and only where call_rcu() does not defer. Under the
+rq lock, interrupts are off. With CONFIG_RCU_DEFER, call_rcu() then
+defers the callback, and does not reach resched_cpu(). Without it, as
+on the stable trees, Tiny call_rcu() calls resched_cpu(0) when the
+current task is the idle task. resched_cpu() takes the rq lock again.
 
--- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+So it needs all of these:
+- Tiny RCU (one CPU, no preemption) without CONFIG_RCU_DEFER;
+- an interrupt while the CPU is idle;
+- an exited donor whose last reference is dropped in that interrupt.
+
+With one CPU, a spinlock never spins, even with lock debugging. So the
+kernel does not hang: the outcome is a report from lockdep or from
+CONFIG_DEBUG_SPINLOCK.
+
+The last condition gets rarer in v15. v15 adds the patch "rtmutex:
+Pass a deadline donor change down the chain". With it, a change of
+donor reaches the owners down the chain. An owner then keeps an exited
+donor only when a chain walk stops at max_lock_depth before it reaches
+that owner.
+
+In v15, the callers will put the old donor after they release the rq
+lock.
+
+Thanks,
+
+Mathieu
