@@ -1,100 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.74
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796666811;
-	b=3vrxe/hjvcy3mXi5JOPpmMR1OUovjRJWlsXGgeDdy1EtPdA/LWqpDf4CtHm+zzN6iPbG
-	 KcsTjyS9A7ce3fWVsQdiQUcPRZ9U0q5l541hilhORkph67B+MBa8HM4ciuLdFZm3/nOhj
-	 UlmFsyBrJve01O0Pamqswu5esI/2DBbSi3QADl6isE03vVA/M8vSi3Pxyi7abAR0Uez7C
-	 aNVfluur2+J8G/G/WNuGEtgeaQw70FbEZWG+vydsgbKQnf4rzLc1e0fernorgfq2bvOD3
-	 bZlotr65sLbd8uqb46leU8foTI5dIgeHqP+zB0XhjAg1b1unwtLO8qlAqb2ppbZU7PA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666811;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=asraHBwCMEenSgCkq5iklwzPyt3do934lIF+6tIMuwM=;
-	b=1OHBWtI6Tj5vEQjVNM88ybVxgArpzb7Qot4BDXh0+A6gwHzyEqIqSHALm02BOQP38X9W
-	 miJbVeqAXNWlJwsRSbvdPD6HkNd7fVyaTa8p8HQuliYAOzQ4DyGOl6v3kLVxporhamjQw
-	 WBluoUyIocZ20V32UAOv6WgLl4GratWVkue09Po2hYp2uAHZrl5s3O1B+Rvb7yFSXxZTS
-	 BuSpbtyD+BflSLWmoWos8iYAV22trJW3bur81WAzt+mgyBGW3IKewYr12um7B4j0JKeJp
-	 Xds9KbbDY4dpPBOoYvJuys4Pz3S6VsYUzpYn7IXYuYE1FTGPkUhV//uQk4zvtPqNqRA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BjGRtDvs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.74
-Received: from mail-oa2-f10.google.com (mail-oa2-f10.google.com [74.125.231.74])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796669809;
+	b=FoPuOBW7j0SoYXyYId8gmuRejPIoh9Ogf7OGNdhObYhqdMGAPjPw1Q/Tb1amWz5GMb6z
+	 ul3uyukB6t71RqNXfkp/o/pq/9LsMe2QYlTJg4tZjA5L3vO1/h8YE/VyhOg5iz7IHxtac
+	 kWQrMQyvdavKABFAZupy/+W4dh0eI3oFZxvcrFjNpQbCUEWtunfFPpBn8Kv3wJm9kM4Xv
+	 cG53Eq0+XAz+onAF07Tewaj2PChgSpRirz1xD+gHyGAV9Fg3aB1XLHZjr7d5Te6QtpPvg
+	 ND9+raRVUD2tfXkYnErVvwgNKG5wwMTHwhzjwXkFguosmI7/80wkwbdfPXzUsj5MBrg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669809;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=+xQ2hnTOS20jjz7LsFC0Qo5u5eetkmLyrI2FpiBQCno=;
+	b=F4/KKCKUkB0pdkoDRRQcXgkWjdAWHO1bJHiVDclQSNi/X1xxsXF81YZantDKLIcDHn0S
+	 azjnv2cP6a/hmn66Iq2vEhVBoYQQhyelBWxT9Oxui/StLENEYRox8r0eKEoMJJ1dODM7v
+	 ejzefqKqvPapHTNmYoyHViLFu1JMaVPv45QuCjSO3WZVhlKDMcW3l7TfELxMG/3uFsqTW
+	 +FKEINhr8Zg3a7NasQLZn62c597Z98vNpy3sQDMB8JdwQ2+o/kO9uAfkBar7xwBpQDOfE
+	 4PNSz3Z2QjMs1jhwypocDkV7Olm1rGnDPh+UxvPQHQPmXtHU5UHi2HcWx+l9ELhE4NA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSGHUAqT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678E7606A695
-	for <linux-rt-devel@lists.linux.dev>; Mon,  7 Dec 2026 18:06:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 678E7606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23D71606A33E;
+	Mon,  7 Dec 2026 18:56:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BjGRtDvs
-Received: by mail-oa2-f10.google.com with SMTP id 586e51a60fabf-4e9e541212eso238110fac.0
-        for <linux-rt-devel@lists.linux.dev>; Mon, 07 Dec 2026 10:06:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796666810; cv=none;
-        d=google.com; s=arc-20260327;
-        b=V95m7e7WXSl4pQoVwbzxk+e0wX/Ti3+GWFXqI2xw3m8LEwZxiq8gJR9esZPhyKfh3s
-         GnjHbqL81Mrm16PooyqTylWA2QaO8r4NrwsTrZ3TylGqOYpODkYpDByK0yeW4sZGOuzu
-         Ve/xM53gRoh6/r70S75uWf4XwfMWt89EwK92szgHFF+jeyiresJWXC1Rh8OvpBwZ5f6Q
-         JI16lrA8qhKnZbXdBobbQ4wB7WoyLWket51+r34T8CdwgbxhME1gs205NkUaul1LSXh9
-         wKlsHxB5HgAiLKFuuKkZivFEWM8Tz2RWkL6/GNN1NJM+g5+1xH/ooJhafMPK/CXMeO52
-         u2xA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=asraHBwCMEenSgCkq5iklwzPyt3do934lIF+6tIMuwM=;
-        fh=MkFQJEcmFuiNqJRSQjTzIpj6OgStARtCROhBIPG3HEU=;
-        b=M9WHkiDPNbZKsTIJbJRyOwvpAFAAxvjoUmLMdH5RFL7wqviVI4riGlR7Uze4oEbamb
-         zxX6jr9YGcH8f7ibWRdLOdbZeESIchIEG5YpDr06kFtL9pbDwAKwU6P2AOntXSB26Gj0
-         I2G+qhJWyrFr4urwDMZTVcqUWyKkA8Fp5+p9z7xvSCclGGrgXstdvQZaB6TjWuQpmWp6
-         kFlIF+mh+k0eSgQWnA1smMV/Iv3WLHQX4Zili0H2XbpElq9M+JPjv4UlcDZBq5cABpea
-         SZyxXkkBmWRuUixJX25X2pN2Sz+wftmBmpMkB9ltnMNhI+5UkHlHHoM0z8/TnOoYre3a
-         Qv0Q==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796666810; x=1797271610; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=asraHBwCMEenSgCkq5iklwzPyt3do934lIF+6tIMuwM=;
-        b=BjGRtDvso85J6PbRucgBrDcG/6ufdYoKoqFNMrZTbWIybXqoBpDWwfXTyUCQr02pda
-         19AzopZY8q/AZH5WIY+A58oyYfGxtJeof91Sv+C9EFqaBsBeHhA+Xk+MtzDqDd0EFWdW
-         l/FxOtpMXZGb1YvZ+H69umGBY5Q50azoCvXb3ECi1JXzRm3b51n8Es4qtsi/GQdPF45M
-         mvJkm81s4tLuw+eJ6WrdpOMT6Pg+X1af08mH7gi3aOnAoTSSwQwYx+T/T7SUUFTghgiq
-         16c3IrZM7X8uOtHMuUr9M8dVr/E/tkUIPQ6MAgYlqZJrGbwkHaL/hML87iMzjCL+3zjn
-         qfhQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796666810; x=1797271610;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=asraHBwCMEenSgCkq5iklwzPyt3do934lIF+6tIMuwM=;
-        b=bgGWknFyBqj6fdAEjp0wPCmEy1s5Gl5BgJ7lqlYhpfGoBMjeKLb+YqcaO+3B7UK2r8
-         NUyi371/uw2qVUugl9EJWxJeyi0zSIvIZ6jY7Ew4j1FZ/zQdrKyxUG+mF8iC8XmnJLO6
-         GfvfB7pFaMHFkyES5ulLyzRrY8H53GBDo9nOdsPR+nzYWxr0SY2SqGC+RBX1nQ5gh4Nx
-         Het4gsG8Kp2TvfaTXE4cCRyONco5YQXbn8XPKMtoED7yAAjk67U///LVusqcOTKKrwWV
-         Mz7LHH4jJ0yqZBxsZO4Qbq3gntDMH2/kpadkwSWewmn9iWlmWAKPy/NjBh+XrBYGQLR1
-         IiTA==
-X-Forwarded-Encrypted: i=1; AL+hErEtJ1t8uzSB50rM1uLVRLKhduv94lNdW72MYOjRPwdRUBtpLW80niMTVANjgjov7p08cM6pWjKM3Bn/hj80Kw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9sMicKc/Zx/QrptAoHJ0mX3nIeLVmtgRziB+q4S5PBmZlTK8Ti
-	ao2/7iFZVviAae6diGf+bGP07W1NKsZcHU0IMrtWaRT7BHc0MrHx+usXhqJzTQ1XowJc51C+Cu6
-	wt0gWWJBcyFZa1U3aJAD8kf7HqTPjdMA=
-X-Gm-Gg: AZFdTZfjCMAcENeuPw36C3Lh3Zqcq0LoJij1QgKjkKDC8ULNqU6AzKo6dzuSLLuqYpD
-	sHOGi1vDqW6G66WdinM8R6GWdq0Ban/GSr66h8WovIclVwD0U1b5mxUBM/jpmhaLxpn9Fb7gFJg
-	huFBA2fwNCDOX5bZdGBMI7J7WaNSDOvQYTWhOxR/oGwNoee34MzJY5q7L6J8GYiqXr2pfZmEIKL
-	OF0QyhRn8kiL/U5WVUKkH40mzhglcivephTQvyPYZcqGG63U4Ja3Hh0PsiYw9rKnQtGlCI2O3+A
-	n5HdgtdJbWxX2MOzu+jVSMGji0hdrrIDNoCcnCp3kvk2qJIrIQPMWm2jQjp9Ca/m1WRf6Wbmuwt
-	+veIqoxm8s9ngtDbDRJPVs91in/gyYw7UNTAy
-X-Received: by 2002:a05:6808:2396:b0:4b9:e88f:89dd with SMTP id
- 5614622812f47-57f207d6c9bmr9665499b6e.43.1796666810170; Mon, 07 Dec 2026
- 10:06:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSGHUAqT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B62CE1F00A04;
+	Mon,  7 Dec 2026 18:56:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796669808;
+	bh=+xQ2hnTOS20jjz7LsFC0Qo5u5eetkmLyrI2FpiBQCno=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QSGHUAqTX9pbu/sS+3OD+b4MgvOhorMaiXJ+wk0XlvI2/nzPBvyCYMYtdeYL3l9Nw
+	 x5+sZ8AACuElnwWS6JnqxjgdpyhiLuXpeBqtE3keWXeQl7aS5f1unyantjvwsFRt9q
+	 OXCWq9HK/Yl5t1JvNPn8J71abam6d9w8XpaUTfW9LaGFUqa6I23oELGuGRcz+niIPj
+	 My0OvlyWdOXEJC5cqL1fY2N8I7P+35fuy8mVeL25QRI0+YreH+uOzT85opDGWAgDPP
+	 8xtSTkXYxE2f4gs1lt2dadpHRyh3dUFuro/LR15HKSSoFnlU5X0DkKzxKY76+wZMDL
+	 v3Ak1NJl80Tmg==
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfauth.ams.internal (Postfix) with ESMTP id AB7A7198004A;
+	Mon,  7 Dec 2026 13:56:29 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Mon, 07 Dec 2026 13:56:42 -0500
+X-ME-Sender: <xms:XQEXa6eYbcpVGTKSkxazbYLBJRzHZyQM1IIJQGGESf04hrUw3rknBA>
+    <xme:XQEXa8YGKUlZSYLPTjcf7pUdsCBE5prYoPJ5_RxZL9QjtMuDd0YXWmybW6YKGyH2V
+    ixt__FoBTwZvoJEa6rxHlKTJ4vMKVK9MB6iX47wkY5-joVCoRWURm-P>
+X-ME-Received: <xmr:XQEXa37ILo5gEkplesH6Vxqqej1Pnh6vWgjuau3hWysjVCA9_oWP6xsam8w>
+X-ME-Proxy-Cause: dmFkZTEmXPji9bUAbvtBgS/f39vYbXiViBbmYpunq79/ISoUOHzsvyK0++rMSMs0edI/sY
+    3SDGdBFEyNIUUfJkZjl9Ie0X1mYud2ljeaqSQkg2g+YZUeU78g6hGRP3YHRK+h+OdFTBZh
+    tOgDjrqd3BTsIsG0nRQAPAY2YXw+2gu7Vi9dgmg6HDUV/s2xuJM4UawGAZ+NCbiQ5CNWCA
+    7HRFD9PSQKWYgGS7xT7wJfAZNXd5YZBn4POMbnxpSNQwjp585LcwCO+9qwbS0W8ySmfAss
+    WELrVXJ+3HEdXzyMwGU4s7PT/bI1P8B3Ml9iveIYd9P6W1TH0j3xupxWpxxVdWBKcMjiAX
+    G5b60hPeKzX3IjVyahN+ADkgIx08DfXkmesWJGtvMGeV5M81Sum2vHmfbqZlUn9XstCfq+
+    Y9Bfj631BF8WFU8ba+Wyx1W6otrVcJmA7Hm3fp0hUHtw70VDKiNEwDnFmkCQSQrwSv/mYL
+    dBXxCTAr0e2ydlVIziDyWYRnZMc1BA8iiwrYBcgnOpUoGSDWT5Gc9v1G2TS0hlTAcFKhFG
+    sHl6XsPw9iG9tACAXyyOtb0A0yoevUhtBDmLkyYmKKTPGtXMy20VjrMLG73Iuj5C50ugS3
+    /fCFKU5ZqWoL4/gP9bhVvKkqmokm2k1WOK/l7KwvVMgJ2drOoM3KFxTfTsGw
+X-ME-Proxy: <xmx:XQEXa7-fquVnrthUAs495edeJGOkxIynIy5NEVUd038FHTfm8UM5Pg>
+    <xmx:XQEXaz0cLn9xi3Ck4Dlq_JZ3PBS8mecU2FaUAX_ZuweGu6gnbc_bDQ>
+    <xmx:XQEXa7RpKB4z0JWlWpe92H-6mjQNr6YWZI-4bwMrr18aDuV2S5gqAQ>
+    <xmx:XQEXa-cNu0vymSPRqGQ4jrEo16URJhFNRa7GfSxh-HnZVtmw3ib96g>
+    <xmx:XQEXa22wx6uAoJrem56k0cukUDeR6AAPSdWOI4LzLouFn3jQg8KN4FgM>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 13:56:25 -0500 (EST)
+Date: Mon, 7 Dec 2026 10:56:24 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH v2 01/31] mm/shmem: count only the swapped pages in the
+ requested range
+Message-ID: <axcBFKnzC3CBc6cZ@shutemov.name>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-1-9aad65727632@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -104,81 +120,36 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205232247.38270-1-xinsheng.zhu.ny@gmail.com>
- <2026120724-appliance-resident-91e6@gregkh> <20261207135109.fd2E52qu@linutronix.de>
-In-Reply-To: <20261207135109.fd2E52qu@linutronix.de>
-From: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
-Date: Mon, 7 Dec 2026 13:06:39 -0500
-X-Gm-Features: Aa3M54pXUuMvbw9QbyvmPEeyi8FUdozKnOeteY0y4ntHjP5VTRaokxsRInbAQGA
-Message-ID: <CAFGKm+wSt--xmGSVKTOq1WrRCmMLXXF9VASc8yxxS9gAn1X37A@mail.gmail.com>
-Subject: Re: [PATCH usb-next v4] usb: gadget: pxa27x_udc: fix request
- completion locking on PREEMPT_RT
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Greg KH <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, nkapron@google.com, daniel@zonque.org, 
-	haojian.zhuang@gmail.com, robert.jarzmik@free.fr, clrkwllms@kernel.org, 
-	rostedt@goodmis.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rt-devel@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-fixes_core_3-v2-1-9aad65727632@kernel.org>
 
-Hi Greg and Sebastian,
+On Fri, Dec 04, 2026 at 01:49:52PM +0100, David Hildenbrand (Arm) wrote:
+> shmem_partial_swap_usage() counts whole swap entries even when only part
+> of an entry falls within the requested range. Further, when a walk
+> starts inside a large entry, xas_pause() can resume beyond its end and
+> skip subsequent entries.
+> 
+> Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
+> smaps_rollup, especially for private writable mappings where the
+> function can be called once per empty PTE, but we can also undercount
+> it.
+> 
+> Let's fix it by clamping each entry to the remaining range and advancing
+> "start" to avoid counting pages twice, and by using xas_set() to resume
+> at the first uncounted index after cond_resched_rcu().
+> 
+> This has low urgency, as it only affects the "Swap" statistics in
+> /proc/<pid>/smaps and smaps_rollup. No need to CC stable.
+> 
+> Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to support large folio swap")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Reviewed-by: Zi Yan <ziy@nvidia.com>
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Thanks for the review.
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
-1. I found this locking issue on specifically PREEMPT_RT while
-manually inspecting drivers for locking patterns similar to those
-mainlined fixed by commits 8d63c83d8eb9 ("USB: gadget: dummy-hcd: Fix
-locking bug in RT-enabled kernels") and 09bf21bf5249 ("usbip: Fix
-locking bug in RT-enabled kernels"). The existing local_irq_save() and
-local_irq_restore() around the completion callback in pxa27x_udc
-caught my attention because of the similar context.
-
-2. Regarding __must_hold(), I can add it to req_done(). Since
-ep_end_in_req() and ep_end_out_req() now have the same locking
-requirement, I think both should be annotated as well. Does that sound
-reasonable?
-
-3. The original req_done() already drops and reacquires ep->lock
-around the giveback. As Sebastian pointed out, this is necessary
-because the completion callback may queue another request on the same
-endpoint.
-
-4. The change is to use spin_unlock()/spin_lock() without explicitly
-manipulating the IRQ state. This keeps interrupts disabled during the
-callback on non-RT kernels, while avoiding explicit IRQ disabling on
-PREEMPT_RT, where spinlock_t is implemented as a sleeping lock. This
-follows the same approach as the two commits mentioned above.
-
-5. Regarding the patch
-https://lore.kernel.org/r/20261204185128.1688263-1-praneethb2002@gmail.com,
-it would conflict with my current version patch, since
-ep0_end_in_req() and ep0_end_out_req() now acquire ep->lock
-internally. I prefer to preserve the existing locking scope for EP0
-operations. However, if you prefer its approach, I can adapt my patch
-accordingly and adjust the locking of the EP0 completion helpers.
-
-What do you think?
-
-Thanks,
-Xinsheng
-
-
-On Mon, Dec 7, 2026 at 8:51=E2=80=AFAM Sebastian Andrzej Siewior
-<bigeasy@linutronix.de> wrote:
->
-> On 2026-12-07 21:22:04 [+0900], Greg KH wrote:
-> > > Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queue=
-ing")
-> > > Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
-> >
-> > What about this patch:
-> >       https://lore.kernel.org/r/20261204185128.1688263-1-praneethb2002@=
-gmail.com
-> >
-> > ?
->
-> So it seems that the error case pxa_ep_queue() removes the request
-> without any locking. I would suggest to add this _here_ since we get rid
-> of that local_irq_save().
->
-> Sebastian
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
