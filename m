@@ -1,99 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796639488;
-	b=AyWI51GKOOxmay8kFZ0LYEfgXztwA6dbhQXQqdZTEkiO2cIV0T7+XQxOjs3hLT/K+krp
-	 yw+TuTcsNqc29007oyjNZv0jtA6FyIaOpw4o/D0DjPgLrhRXgnR2UrsCp6Orz9gdvAsSt
-	 H9ZuZqTD9Lq4t0KJyKTaxydDebebgZ+Eotnc0WlCZVREjkizoCHv7xbT04YepQOsyYWZm
-	 2SyAryt7Wbs/tMeeqD85udwQlDlreuk+uqtJY1h/0T0YwEJCyew/i5qfQYkg29wcZlJsv
-	 5GWHnSBxOAPNKoUkhLej+XbH0nQX67QZwrxs38bPCBdvPLIJp9JElTieZ0T5+/ruGSQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639488;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=/Aapv/2kxgmopiUXzE3F/3mwV4pLGtoIFtnDfisrK0Y=;
-	b=iJp+ebukCrG0tvHMx2TLxV5azYoxmqH/h1N0t/DmrmzZlnRf6gCe8l4INdSLZSIL2VM6
-	 zVv9jq2qkt1tPjN/A7hVdovl6xJnFy5rjgWRWBOvH8SuufhPoSnw3XEGEqc59xXo/Bo74
-	 FAMPUddqA5Qoj9Tq7oZsgXG+IhSpXdfiwjG7hXkZ3BNHcboDRFTqEK0GfVzUpN7VisT7f
-	 IQGXHkKNVQUOvgUYI9IGNiQFjEFzv4/Vaptk4V3y5/GemnZWv7MA7/JGOj1xI7pIwY1U2
-	 DLI1JZFpfRD4w/GbOFlQYFtMx1XghPAqyiyRRE/orYVmFyG4r2Qcrd6Ncv1zTazmjxA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v+hbOYG8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796643896;
+	b=G5xB6gEppEP7SUMUyQbvK3mXSN1pYMbeXgg/B4BLVgeiWnNDi28JyRYs/p3PgjU2jim/
+	 Vo8IDMtzb2Tj27Rw1zymNDfeSsKkyKEBkerUZcV3qj1K9B1fulQRfIw977VVwPF1CBNwc
+	 qEOHhS3tJpktx23PKPlscZHg53sRsCl2fmEtJFn9hi/Wn4G/1Ozol5MhruBnn72+DDVFu
+	 ZYONgb+LrNjoZpO41jFPY4S3Ok+7TrcXG7jyRMHOhxz3ZzFXiMH76HWH8O1jI6JN3tZfz
+	 EHwOwEV8rLJQbumT+9L6M74hQBHbH/ZHpejfpnmkuL7n4tJwiUc/J5/4mAI9A2ogbdg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643896;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=hgOWPD1F4S6ar7VoA2f9ybPUzkoH9PB3oCgjHjAEFqM=;
+	b=41yAKYOVlJzFyW/jZqP7jLpgI6NvjOw4GysToPJ0O8xeWWVxBusBsZ55paIBHTot74o3
+	 6w2Pw77g6ypliuAPbWtOh/Kz5ahqNMLZPe5OROByd2pgnYSLIj4/rDrJbORC7CSZE8PHT
+	 69ZXTqrNy8/XQbDH7l1K/5U7QwhjRch6mJRxg+DD0tRhr5k50lLSo83PjmKqobwJcAMmZ
+	 Zge8wHwNwtHyE7m2WjFcPhqlpH3x/LVr1xf2oH+oE8zAHIbivzMySJDpI0ElF4GUZCWrd
+	 6DkSCCls9ezp7bKwsKdXOcFaPQ9kFBifSAgx0JEkDhg9VURqw6mk0HPRPvc+P/b6Jew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1m0chtvg;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=bo7bDowy;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25BCB606A31D
-	for <linux-rt-devel@lists.linux.dev>; Mon,  7 Dec 2026 10:31:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25BCB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBDC3606A31F
+	for <linux-rt-devel@lists.linux.dev>; Mon,  7 Dec 2026 11:44:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBDC3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v+hbOYG8
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b567ae3c66so1391306a91.0
-        for <linux-rt-devel@lists.linux.dev>; Mon, 07 Dec 2026 02:31:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796639487; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hiVTzLSYwGOqZg3rwqLNSOf+Zalg6/WysQTFqwnkR3NZN67ta8KGKaPF4qiS2XVIbh
-         3GUgkjlrrMrSBFrFaBwNhSEZ/bceBg+03LbLhd0sYBcnSwWMYOn14BDvCLIanEIFgrJ0
-         40vBm6wxUNmo3vEoeBsK54Uejb3Ja+kLbTGoe2rAT5zZjFPrfFFO1NJujjLMsQVtP7tE
-         W4VksuaF6DOI8ppwU9Jas+IQWY3SMzby3mGxtqHIHUDyiYjCR+jIkWA2YBQ6+UJEENhy
-         kzw3moaGNp/VifQLfzNFYe6AD2FnEVLyTMbArwtEUhNyhQGg6fS6Ub2QJIXCQjB/aqV4
-         cyaw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=/Aapv/2kxgmopiUXzE3F/3mwV4pLGtoIFtnDfisrK0Y=;
-        fh=wvuZpP6m2L7PRmJvRbkoZAODv6ReozFdJWKffQHST1s=;
-        b=d6nZNm0MeT6yDe5HqRuLYEkKD8WH8bSb06IBLCJmOqon2hKhuRPfkR4WDt/uV2y4rH
-         LayEoe3AadXXGyewkLkPbIJkd7nNyADHCyxL+6njJeBbd49gpKHoFYYTgNB6Kver8wCq
-         hclbYnKVjDkuKr7V9BHPP5UNQiddU9lhxyxIsrmNit3dwd7Y66SsYcyMuJ7sKj7wH4G0
-         9m+kafTO6NU2Kp/iaaQlxExnynMpwkQALUBO5xVZpny4zOTA+FkX5PQd0GrK8c1B8StL
-         uMexXPbOv4oahQsXfwJXPDbQKhDO7Zppn87Pjeig/eeUDkaqtW1OFlrlYyGjlJ0K/D5i
-         iusQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796639487; x=1797244287; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/Aapv/2kxgmopiUXzE3F/3mwV4pLGtoIFtnDfisrK0Y=;
-        b=v+hbOYG8BiEw/m01WRQzgt2onF3bqSNNMyR7+Z6+xlVxtqSVsyP0BguOOAQuCx7isE
-         AYq9aZdpwxE4JnKCuIoAmjd1lXJ78IgrMcG695GwLjZVG8430BVE8YijEUQsESMitIge
-         hw6ANPfMBmyauqnARFzXXjS/+twoSSVtNfKQy4DzwTUpyoqQ+5jm4/vkjW22T1LcBJ5N
-         wyYznF2AoU1HYIrenv/HC9Q9KBFGjlye3D+54gupClFT9VSCfCJD0FDFEqA/6GsUKz3V
-         9z2+tcNgZC8J7pRvPt60u00CFXMTjsXz7bYzK0HOyp2NFFtfdJkkP01Pl1eG5nLkfwZM
-         0Q5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796639487; x=1797244287;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/Aapv/2kxgmopiUXzE3F/3mwV4pLGtoIFtnDfisrK0Y=;
-        b=UvPEaBe4o94qWChDAid0CnhgMNGyGQWf6O1K6hM2LczN/XS5LtS8ir+IbvChjb4fO6
-         Dzu6F38m5Gus7U6m/2SzqfIigWzAXP5PB9U3cScG+psKbyad5pUWlW0BflzUULYyIxrh
-         zkoLsuFvhrDy+AOXGci3EfUNh6dnUOUzGR9IB0sprYhkD2Z+ailVA0GlotQn5fHWz2Nz
-         eGzSYj1u2vG/aJu+TF1jrEofwEDP+AhXWpPwvbo3xyi63xyZpAXKbcb94KIQJ1GMnEmo
-         Dsbu1m4pleiJht9X3BEalx+9vAV8DB6/9iiUTWjpexM/10cXksEJJl6GuTQSDmPciyJi
-         Ui2w==
-X-Forwarded-Encrypted: i=1; AL+hErEwjHXUxg/Chj/lQYU5bTcFhZCEQC2FMsSCkfwRMhjw5HG8EBBSY2qosZrIIbQ42+U1E+wvFHsLgBB03C4VCA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uED8nhsKaO4VEt0fMMRDUH32IM5DRl1zC1enEg/lHet8G9VamGs
-	ehgnwbjKtoy+/FTJhcLbSydsfglos7cjyq5VRr7GslYtAiixU834FId/YkB/kZkiRookyflOncP
-	hJr8fQmNaRVZXAE1f4pmwlLtOmNUwwhk=
-X-Gm-Gg: AZFdTZdLEWyjXMisiNiP8kZmBvKyJWy3qH+rfXVl0RXDlnUf/n+34Vb314IvT4Biunr
-	TcoUxrcuTs+MRBzzFGUetyvcDcennd3XCNnncCtm66Xkq/2PtRydbhI79JLvsX6ZmzSXswLcb4d
-	xzyJ4+iiFJ2MZ0aIx2Qc8wIlEc2DZGIrL1Z1WhKRwyEueDk650ysfbc+QyBUCeMpFC7DyAjwYEj
-	q1AgkIF6dF0zNQ/75uqjbbReP2q6sNxVmtM7WTvM3wotAsMQ9q15Ubi7H6jh8tI9Y6ogPq5qYAY
-	7xyht7n6KhqUw/eYm4RmoK06ZKK77DfMNEVU/lbGCoreRKi5vOoqIdnjSRNV7VPkFwI6z9bqR34
-	09jkACTgC9QWrrYEOitSComB7xc/sK0O8QYfl+92FWY7OQowQn/74IFINl/e2PmSy+00=
-X-Received: by 2002:a17:90b:5808:b0:3a7:9e3d:b3 with SMTP id
- 98e67ed59e1d1-3b5e06c5e5bmr9117421a91.66.1796639487240; Mon, 07 Dec 2026
- 02:31:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1m0chtvg;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=bo7bDowy
+Date: Mon, 7 Dec 2026 12:44:51 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796643893;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hgOWPD1F4S6ar7VoA2f9ybPUzkoH9PB3oCgjHjAEFqM=;
+	b=1m0chtvgCM0cFrKApxgkoUn09/pqV3rVIm9QHsDl9Vwgw/QI60AuooluBRUfOH4tGPySYR
+	aERheRQtLkGwEIgpWga1ILTkHj9BR6A892scqRoRn4pzwHuwNbFsVcQOUs9lo2kroLj9Td
+	FftTsKuGyEmz71jIUZICw82xCvk7T0PFhjwlQ/RL9zbVMeZjYEhMmzPiPIViA+QbcqhY5A
+	hg18Dei4j1SMFR8scshGXERZ3m+FaLmGxHDnevKMeVqTZaiDWdAgwd/LLWwKIGoBz/LKu8
+	UFgHUJtTKDWTbyV/cN0pDT0P5Cg182g1HG2F7oFpHM+RtiWIdR3imyRNI0QJMg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796643893;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hgOWPD1F4S6ar7VoA2f9ybPUzkoH9PB3oCgjHjAEFqM=;
+	b=bo7bDowy7zIZWgBD4F9UgNfkC0L/tdawutPTbH38io50wpLsAHCf7w7pA348JYzVE8jE4l
+	S4BvvBzcFdxL5EBQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+Cc: linux-usb@vger.kernel.org, nkapron@google.com,
+	gregkh@linuxfoundation.org, daniel@zonque.org,
+	haojian.zhuang@gmail.com, robert.jarzmik@free.fr,
+	clrkwllms@kernel.org, rostedt@goodmis.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH usb-next v4] usb: gadget: pxa27x_udc: fix request
+ completion locking on PREEMPT_RT
+Message-ID: <20261207114451.qL-sLis6@linutronix.de>
+References: <20261205232247.38270-1-xinsheng.zhu.ny@gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -103,88 +76,42 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
- <20261204092007.CKM9zFQP@linutronix.de> <CAJuRqcAyCDyxi3ijhPvpJQth85BnEzD7PWRcnOtV5FRcxp3L1A@mail.gmail.com>
- <20261207093623.1JEfL_Wn@linutronix.de>
-In-Reply-To: <20261207093623.1JEfL_Wn@linutronix.de>
-From: Florent Carli <fcarli@gmail.com>
-Date: Mon, 7 Dec 2026 11:31:15 +0100
-X-Gm-Features: Aa3M54qtXYLm6rr6Xcn4FFQp20qA649E5sXEG3tBBE3GzDc3nMW-GFzh__74AHY
-Message-ID: <CAJuRqcBR=HpZ+ExWe485JFzuXMU=XzY2raPZEO6hS-HC8J9aDQ@mail.gmail.com>
-Subject: Re: [PATCH net] veth: disable preemption between the NAPI mark and
- its wake-up
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
-	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
-	bpf@vger.kernel.org, Toshiaki Makita <toshiaki.makita1@gmail.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261205232247.38270-1-xinsheng.zhu.ny@gmail.com>
 
-> While this reduces the window, you can still have "low prio
-> sender" sends a lot of data and "high prio sender" gets at the back of
-> the queue.
+On 2026-12-05 18:22:47 [-0500], Xinsheng Zhu wrote:
+> req_done() explicitly disables local interrupts around
+> usb_gadget_giveback_request(). The completion callback may acquire
+> spinlocks, which become sleeping locks on PREEMPT_RT and cannot be
+> acquired with interrupts disabled.
+> 
+> Use spin_unlock() and spin_lock() around the giveback, following
+> the locking pattern introduced in commit 8d63c83d8eb9
+> ("USB: gadget: dummy-hcd: Fix locking bug in RT-enabled kernels")
+> and commit 09bf21bf5249 ("usbip: Fix locking bug in RT-enabled kernels").
+> This keeps interrupts disabled during the giveback on non-RT kernels
+> without explicitly disabling them on PREEMPT_RT.
+> 
+> Require ep->lock to be held when calling req_done(),
+> ep_end_in_req() and ep_end_out_req(). Acquire the lock in the
+> previously unlocked EP0 completion paths to protect both request
+> removal and endpoint statistics updates.
+> 
+> pxa_ep_dequeue() drops ep->lock after finding the request but
+> before removing it from the queue. A concurrent completion may
+> retire and free the request in this window. Keep ep->lock held
+> across the request lookup and removal.
+> 
+> Remove the now unnecessary pflags parameter from the completion
+> helpers, update their kernel-doc and add lockdep_assert_held()
+> to req_done() to check its locking contract.
 
-Yes, but that wait is bounded: the ring has 256 entries and the NAPI
-thread drains it at its own RT priority, in about 100 us for a full
-ring in the reproducer. When the sender that owns the wake-up is
-preempted, the wait lasts as long as the preemption.
+Looks reasonable. Was this tested on real hardware?
 
-> veth is not real hardware. Why not have two interfaces, one for low and
-> one for high priority.
-[...]
-> This part I don't follow.
+> Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
+> Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
 
-I agree that the two should be separated, and two interfaces help. They
-leave a case open, which I explained badly. I also got one thing wrong
-in my previous mail: on PREEMPT_RT, the backlog runs in the
-backlog_napi threads only for packets queued from another CPU. For a
-packet queued locally, ____napi_schedule() goes to use_local_napi, and
-the task that runs NET_RX on that CPU handles it.
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-With two interfaces, one of them for RT traffic only:
-
-1. An ordinary task B, which only sends on the other interface, is in
-   process_backlog(). The RT sender A preempts it, on the same CPU.
-2. A sends. Its packet first crosses a veth without NAPI, so it goes
-   to the backlog of this CPU. B already owns that backlog
-   (NAPI_STATE_SCHED), so A only queues the packet.
-3. A sleeps. B continues, finds A's packet in the backlog, forwards it
-   and calls veth_xmit() on the RT interface.
-4. B is preempted again, between napi_schedule_prep() and
-   __napi_schedule(). The RT packets that other CPUs send to the RT
-   interface now wait for B.
-
-I checked steps 1 to 3 in a PREEMPT_RT guest of the net tree, with A
-(SCHED_FIFO) sending 1000 packets/s and B (nice 19) sending constantly
-on the other interface. Of the 20000 transmits on the RT interface,
-6226 were done by B.
-
-The patch does not help A's own packet, which waits for B in step 3.
-It helps all the other RT senders, whose packets no longer wait for B
-in step 4.
-
-> Conceptually it looks wrong if the two classes (RT and non-RT) of
-> traffic can affect each other. On the other hand it just affects veth
-> and is not a class-problem for all drivers. So if this closes the small
-> hole, why not.
-
-Thanks. I will send v2 with preempt_disable_nested() and the commit
-message limited to threaded NAPI.
-
-> If it is contained with the nested version then it wouldn't even affect
-> !RT traffic. It might yell if there is a preemptible path, I think
-> ndo_start_xmit could be preeptible. I'm not entirely sure.
-
-I went through the callers and found no preemptible path. netdevices.rst
-documents ndo_start_xmit as called with BH disabled (interrupts
-disabled for netconsole), and veth already relies on it: without NAPI,
-veth_xmit() calls __netif_rx(), which has a lockdep assert for it.
-
-I also ran v2 on !RT with PROVE_LOCKING through dev_queue_xmit() with
-and without a qdisc, dev_direct_xmit(), pktgen, a tc redirect, generic
-and native XDP redirect, and XDP_TX: no splat.
-
-Florent
+Sebastian
