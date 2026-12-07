@@ -1,69 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796656156;
-	b=GhSp6zhrErlPIdYd0/iKKT2tDa5sZ44hGb9cmxNH+P6Fq+9+U9UvcUA/Vxyul019Bcp0
-	 typJ/Ei3WwEbg46LSjXo3GK3ZK5LDwLBjyzKX7SCQVN2sRSx6nryASzdvy6/FfNuRq1zD
-	 XhZpO7iXrx4ecjpIeaNafMJKw4KJdbI83pfLfIJRuwBcmZlXU6maBnbY6qH25YaBdlYEj
-	 TCUif7xerGmEbcKcbrOl9wMxcE7jPUYZKFyGHJM+VTOW4cUPT7cWz4qCRoPDIU3YoPRWv
-	 dqOpABs0ETlLVzcGSpt9WGUl35vAdimjbaOdJya3qOZyds5srBlVCuMv4+8lNp9SATw==
+	t=1796658505;
+	b=mbHU26Dbe1C1ffCqYNKtYOixl/NyTbNc7SjJVzJx2xVFWArGPZi/MpnZJ8Cl2hVwEbjp
+	 PP6pQHse8N66SZTNBtmcHED8Q1x/ImMBVPPrp1BMQ4pGlmZA+YeQNZnLjIQWM0HIWXxYa
+	 RbyBay587oO7D/ZsR0fC3tHmR3RjTrp91UFmKJjBJ3HsUeZG0j1F1H/4ks8uTIS7/gAPN
+	 fIl+/GlfDyLmGjhtiAwo6KpXf0zcIdIDeAPxFXsqlmVuP23102H2Rt8Z/i3H1TvP2GeCI
+	 GZvfsouBYDGxuU0D5kR0kv+PhZsVIMsEkbAuMro19xO2Izay4Yq1sKT4ltSyNMNAShw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658505;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=a59+FhUmKELuezoehO1SWRRY3I0dd+zNIqlyHMYK3pI=;
-	b=amjuBH1T0hQdvjL8vpK44jSIEyrxUvdQVAOOop+gpbddkL5ealDt0aG/8soXp70mP+tW
-	 YvNc1OTgmREI0n+4HqXKVAJ/+U237rJcVjE3YucX8oRArpuSJb3lmRJN6AT1kdRGsrSZ5
-	 IDGGknAjx/0rYhSgw3upM1iyghuExVgBFl4DnvLcYhAcmP3Wu3RuhjOxM4SB9AAUYE3js
-	 rU7zZQEf1FBs+yP48nVkgteIzj6bcDRV5l5zpqeHGJLhBqg1nxq+Vkt2NXCfonc2NWmoE
-	 jOeD0R8RIyaPeyJlOBMr8HcYz18JUBZdTf8nj2T66pegIHLoSWdCF8XDZrN+NvNA7Hg==
+	bh=o1JfKZP+vkYD2mDM689auNU4X73duKGeQI1I0iq2bCQ=;
+	b=vWUQ96pdLfprw6xMycVuhnIqBe6VCZZH4AxyOXAwB+QhpPRgoNlXWyFpFN2II0pjRNI/
+	 aPuSCKZla42bZ+C4yjg+2pns3r0k0LoLtYvYOm/cI9QcBY1IcE1QQBNJLiGihY77kmuiv
+	 iX7H1WhinNqtqV3NEY9YW0Ci4wgF8COjqT5TzdY1y7RcIaI5425vrNWAfcmY/TM5GMrrY
+	 7kVlrnqic/8b1LlPHUelvP9buen+1NxpuBriv3rGRoeId9o4pMbUnGN4BbLT9mi4zCfuj
+	 tzKmBdznJcfEUli0yjY8hnIO2vgkXNYX03OIM7WrPcgbE0pGuLh+7As4FKP5j7X1SWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=WR5uUE7a;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OWV8iXQY;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="qslo7+u/";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=53+TBvp9;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E678606A6BE
-	for <linux-rt-devel@lists.linux.dev>; Mon,  7 Dec 2026 15:09:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E678606A6BE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5A2606A31F
+	for <linux-rt-devel@lists.linux.dev>; Mon,  7 Dec 2026 15:48:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E5A2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=WR5uUE7a;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OWV8iXQY
-Date: Mon, 7 Dec 2026 16:09:11 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=qslo7+u/;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=53+TBvp9
+Date: Mon, 7 Dec 2026 16:48:20 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796656152;
+	s=2020; t=1796658502;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=a59+FhUmKELuezoehO1SWRRY3I0dd+zNIqlyHMYK3pI=;
-	b=WR5uUE7aOLCL2Qs39yluQA83wBaK6BBnVa+gv+FF3peTpTtD63cEey2BgSEPK6E7ANHPqA
-	5wsQTivIVrAGY40kil1iFG0vi/ODepKOQ8rR+1LUM/tSvdWktYS9wg1je5hAvppXZNc/HI
-	T5kP5l4V8iEIRXqUcD5s86+HWTUmVg5xYDUwowA/tHnb4iRitxbrGpqB2UTE1GNrT6d7pz
-	Xod4CE7IqnNKAJhyGmDa4thtnLL9m49N9uRWgn/EjuJt5Koo9bcqKzF/SpihG8txuA+6rr
-	HW36/X/JOYlq6LyUbOZjSWRc37BJA6AucC7tgS0Gok/yI/g0JSmIgXsE+saR2g==
+	bh=o1JfKZP+vkYD2mDM689auNU4X73duKGeQI1I0iq2bCQ=;
+	b=qslo7+u/MOLNmZGlV0Ur8AZA16LcAxrXBGQVny7LkhwioBZvU85P6oHH+hro9FyGhURBdB
+	4XniW38k1/OMTe0m+J1FZW18x0QuZ9I0IbHfNzucYNx0PEsUw+orSvy3j6ykRl8Qyskjhp
+	sUV3pnEvC2RLyC7r9k2P5xBJ/Ph8g+BxUWlo/P24ERJOL6/3MoJIFkashpBUEYYLH/SKiB
+	BC1xjeqr8vueJLDMdzHCJ75zrdaN1MlGtbNbGo8RkkCOabm4pX0W4m5i9Ad77hEjdFMoNR
+	3FPISb5pNVvkGbHXL7Ole2L0b8rVoDFD7QkfdLbLBVw2daVNLbo9eD9UqEhSxQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796656152;
+	s=2020e; t=1796658502;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=a59+FhUmKELuezoehO1SWRRY3I0dd+zNIqlyHMYK3pI=;
-	b=OWV8iXQYRgkTGzUZg6lqPUFTWIMf0BHvCBGtao+wYmaSDoQcWkVm9BPqK7zXt17iSC+N5l
-	yKdlnYwvstqZMoBA==
+	bh=o1JfKZP+vkYD2mDM689auNU4X73duKGeQI1I0iq2bCQ=;
+	b=53+TBvp91dsbVUe9PtfYAULjJP10/to1Im1l9nBCNo1hc4EQSBhSaCJ/ozfhxrWMYHW9BT
+	+iN9x06A1TtubfCA==
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Zixin Wang <w1355457260@gmail.com>, frederic@kernel.org
-Cc: linux-doc@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	darwi@linutronix.de, john.ogness@linutronix.de,
-	clrkwllms@kernel.org, rostedt@goodmis.org, corbet@lwn.net,
-	wagi@monom.org, atomlin@atomlin.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8] Documentation: real-time: Add runtime tuning guide
-Message-ID: <20261207150911.A7BiMx-P@linutronix.de>
-References: <20261201092418.804018-1-w1355457260@gmail.com>
+To: Florent Carli <fcarli@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org,
+	Toshiaki Makita <toshiaki.makita1@gmail.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] veth: disable preemption between the NAPI mark and
+ its wake-up
+Message-ID: <20261207154820.nKzjBDHm@linutronix.de>
+References: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
+ <20261204092007.CKM9zFQP@linutronix.de>
+ <CAJuRqcAyCDyxi3ijhPvpJQth85BnEzD7PWRcnOtV5FRcxp3L1A@mail.gmail.com>
+ <20261207093623.1JEfL_Wn@linutronix.de>
+ <CAJuRqcBR=HpZ+ExWe485JFzuXMU=XzY2raPZEO6hS-HC8J9aDQ@mail.gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -75,27 +90,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261201092418.804018-1-w1355457260@gmail.com>
+In-Reply-To: <CAJuRqcBR=HpZ+ExWe485JFzuXMU=XzY2raPZEO6hS-HC8J9aDQ@mail.gmail.com>
 
-This looks okay to me.
-
-Frederick, any comment from your side?
-
-On 2026-12-01 09:24:18 [+0000], Zixin Wang wrote:
-> Runtime tuning options such as C-state limits, EFI runtime services,
-> CPU isolation, RCU callback offloading, and interrupt affinity are not
-> kernel configuration options.  Move them out of the configuration guide
-> into a separate real-time runtime tuning guide, so the configuration
-> guide stays focused on Kconfig options.
+On 2026-12-07 11:31:15 [+0100], Florent Carli wrote:
+> > veth is not real hardware. Why not have two interfaces, one for low and
+> > one for high priority.
+> [...]
+> > This part I don't follow.
 > 
-> Keep the existing configuration section anchors in place and link to the
-> new guide from the relevant configuration options.  This preserves the
-> documentation links generated by kconfig-checker.
-> 
-> Link: https://bugzilla.kernel.org/show_bug.cgi?id=220633
-> Link: https://github.com/elisa-tech/wg-aerospace/issues/222
-> Signed-off-by: Zixin Wang <w1355457260@gmail.com>
+> I agree that the two should be separated, and two interfaces help. They
+> leave a case open, which I explained badly. I also got one thing wrong
+> in my previous mail: on PREEMPT_RT, the backlog runs in the
+> backlog_napi threads only for packets queued from another CPU. For a
+> packet queued locally, ____napi_schedule() goes to use_local_napi, and
+> the task that runs NET_RX on that CPU handles it.
 
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+This is enqueued on a remote CPU due to RPS?
+
+> With two interfaces, one of them for RT traffic only:
+> 
+> 1. An ordinary task B, which only sends on the other interface, is in
+>    process_backlog(). The RT sender A preempts it, on the same CPU.
+> 2. A sends. Its packet first crosses a veth without NAPI, so it goes
+>    to the backlog of this CPU. B already owns that backlog
+>    (NAPI_STATE_SCHED), so A only queues the packet.
+> 3. A sleeps. B continues, finds A's packet in the backlog, forwards it
+>    and calls veth_xmit() on the RT interface.
+> 4. B is preempted again, between napi_schedule_prep() and
+>    __napi_schedule(). The RT packets that other CPUs send to the RT
+>    interface now wait for B.
+
+The part that both use the same backlog device is probably subject to
+delays.
+
+> > If it is contained with the nested version then it wouldn't even affect
+> > !RT traffic. It might yell if there is a preemptible path, I think
+> > ndo_start_xmit could be preeptible. I'm not entirely sure.
+> 
+> I went through the callers and found no preemptible path. netdevices.rst
+> documents ndo_start_xmit as called with BH disabled (interrupts
+> disabled for netconsole), and veth already relies on it: without NAPI,
+> veth_xmit() calls __netif_rx(), which has a lockdep assert for it.
+
+Correct. I probably mixed it up with something else.
+
+> Florent
 
 Sebastian
