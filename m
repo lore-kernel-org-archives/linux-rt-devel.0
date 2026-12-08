@@ -1,62 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739085;
-	b=U8zDmrobms9Y2KEfOkyMpBiZbQjM9DV5YXHvJDHLjsfgXZPZc6GY7q6TqXY035jF7b6I
-	 KqUqWmDh0v5EnI348wfMMxYgzmF3tFUoEy7IHZKptENX43LFVFLbk6hZ0D8s8v0xJvTQw
-	 +P8t57PiukKHEUUi3bl6jpkt9iD6nNYJNyZFhzojkjjjROEoejdncvlPaNY044eVNFMEM
-	 w6f6Xjkkgck3AJxCsfjPJbIWlf7szjWpK2ooqtk9gkjRbaLmxLqaLeDPif+vz2DRTzPm2
-	 DnGvpXWDsvXDcvYpGNAl5VGrLAY+QB0GzKMlZ/aIEFBr0eVtxeKeRlliGflnjHcysrw==
+	t=1796742856;
+	b=csOhdhg7MfkQEf23PL3qxKDAhMIKfNTK+HEBL+Net7O97y/50XSm5pFQz8BvnAy0jYr+
+	 xD6jV3yGUy1mAljvMmwni2ta6d1rVCPTcn3vrI6WSzZG0wf8vX+tBfYdR+1+4/ac8T5Ut
+	 NPIGc9IIuHQTR5WkeakQKM0/Ob+lO0SNvvNbnjla2a/pXhtMCP3cCsMM/QCwwwTiOkYwL
+	 gQFv1jlYTl9+kAU7f4Ps2GOH1eRP9QkWs1DRISNqJP4lIVPdA701ZB2+WcYlK2dkTQxTy
+	 nGnEVfzC2EFGyTBsO31z7Bf+fSVsJO1ECLvfx1cw0Fn7Dx8cbVmV1TnkXc/m12TjMCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739085;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qs4CArbUy2c1x98sLPxb1QmeEJW3TM0sJ7mY5x7mv8w=;
-	b=ptnyd7hhl8pryV7jSbmPAarFLj8cgK9dqGte+AdHRBpQkAy9SCPirahuYfOBW5HOymXj
-	 Q4qh1J1OjMbmVjzRF9e/1v4aLHU5M6BQviuUr5OF3CmW6/MBcr9PZm0rbeaY/jq/twaC5
-	 P3JwJPAQBW4G/BvTMuSe1YOIkrOndN53S05nV4zc+k4T14zYAZ69CteJcjaFUtQ/TXBDN
-	 y6fHHsTVuTC5Nvhno2Q01lzyPpBsutGS11eeV2nQyL5+3rJLO57mbvYLvoz8fsDxfRc0P
-	 50htxSX+cV1scy+fi3cqmOPO5EaAnHN3oxYWDo6Tb2EDC/fNc6/7gG0q0JuFrS4/cpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742856;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kkVz8FwmOXTazN7QUDQKzOvutYeoz4kxPRwqXC+Z7SE=;
+	b=NZpF2WEkkzZEbVuY1uc9nvexe657Xz14pzsJ8yZrNqtU+ga9PyR42BLqmF2JDOcF+m7h
+	 O2in2joQMD2XHpimmL9lgGvJrMijVYh0jfKVz09WqCnd0s2fDmJKRc0t8gSmkR87e16Io
+	 PlFBbPUAkTFIQfkYVFbRQcOw/zl5o1vgh/Lj/enAgl3v6Pg3dtX3mUjFxmstdbb3X3+s9
+	 1k1wioy8mZOTS4ZfdDn8wrtcj2uQc4PcGI405y5OIU7hJZItgyH7IhMb3e8DoX09SyVUF
+	 boLv1i5vZZ30Edj/aAgfWkrmo2r5QNSr+J2gMDTCkSwsN/SE9Np7KfqSMnsqJWnZ8JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDOHvgeO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T4aYcYBt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54893606A688;
-	Tue,  8 Dec 2026 14:11:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8066606A339;
+	Tue,  8 Dec 2026 15:14:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDOHvgeO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3B7A1F0092B;
-	Tue,  8 Dec 2026 14:11:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T4aYcYBt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41AE11F00A04;
+	Tue,  8 Dec 2026 15:13:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796739084;
-	bh=qs4CArbUy2c1x98sLPxb1QmeEJW3TM0sJ7mY5x7mv8w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RDOHvgeOlO8COGE+bR5mRmTbep3YTZ3YZsNjkZ5c69bgX9bKKIsQ2CWu0yo/KqE3L
-	 8gBrvtKLwshn7In6ObQ9AdTP2VqHO1iDOEs3T2tKTm9b+TtVjaNgGB5OokJqwqge13
-	 uUWhr9fM7zGOY1imgTnx+rTJ02Z1Vmqeyz+ZJyJRsbTI706+3ijLW9m9QdxQo5E53/
-	 S3/sRNYd5xyqZaJIeP+lq5I5a77uCYpKQL/YJaUwdfWg5jhJKoYdJpRMrrXBq7nnlY
-	 QhYOGotCMspWY5G0SFGH+mxvcJENE93anoTMdulJsbiTlhAtm9CzFPa3iBQTNJAhBj
-	 imuujA7TtdfRw==
-Date: Tue, 8 Dec 2026 14:11:19 +0000
-From: Lee Jones <lee@kernel.org>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: Markus Elfring <Markus.Elfring@web.de>,
-	ShanShanZhang <shanshanzhang711@gmail.com>, mfd@lists.linux.dev,
-	linux-rt-devel@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Abhijeet Dharmapurikar <quic_adharmap@quicinc.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Jia-Ju Bai <baijiaju1990@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: Re: mfd: qcom-pm8xxx: use raw spinlock for SSBI regmap
-Message-ID: <20261208141119.GX12361@kernel.org>
-References: <20261207065439.18991-1-shanshanzhang711@gmail.com>
- <a9a99a20-1a30-48fb-870b-308dc87d4183@web.de>
- <20261208090406.214377-1-shanshanzhang711@gmail.com>
- <d7f436eb-6764-4e59-b082-2d38da91cf6f@web.de>
- <20261208112626.dXrmhoSe@linutronix.de>
+	s=k20260515; t=1796742856;
+	bh=kkVz8FwmOXTazN7QUDQKzOvutYeoz4kxPRwqXC+Z7SE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=T4aYcYBtEZwRPF/lXhZi/CkEYzoLEDCbNYoXPo8aDgaMHPUlhSXGj3fN9THMljJwT
+	 4KpMO9ypsSoOHAtF1wDpwL/3msgTuSFchu7ZrnYKk4CbC5lBHOc/oBZ8NTuAksH6p0
+	 2a937/0Y6hNNFwI35YomTCWBuzTq0jiFrhIO09vYgwgsUyXwtQm/R7UF/rPLRkvyos
+	 2X/OFmDhcmLrB2ZxzvZ32hsv/O3UXwDFD6U/YFzTq/P0bSUD6SlWEThsjJTHd+31N/
+	 +Igr8RIrOlcZomWhVsFJoervBqT5BMpI9E7zMxKLRJVEzOdiO+KFDOhmJNOjZG5IMq
+	 jN9EFH5tl3+9A==
+Message-ID: <b1f33295-5840-43f2-8d61-e1f96ce8a683@kernel.org>
+Date: Tue, 8 Dec 2026 16:13:53 +0100
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -66,27 +51,160 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208112626.dXrmhoSe@linutronix.de>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 07/31] mm/khugepaged: check the VMA before walking page
+ tables when collapsing
+To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@hansenpartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ SJ Park <sj@kernel.org>, stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>, "Jose A. Perez de Azpillaga"
+ <azpijr@gmail.com>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-7-9aad65727632@kernel.org>
+ <axc-HI80tfXMs1uH@shutemov.name>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <axc-HI80tfXMs1uH@shutemov.name>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, 08 Dec 2026, Sebastian Andrzej Siewior wrote:
-
-> On 2026-12-08 12:05:32 [+0100], Markus Elfring wrote:
-> > > I would use it in a separate cleanup patch that converts the whole
-> > > file to the guard() API.  This patch is a PREEMPT_RT bug fix and I
-> > > want to keep it to the lock-type conversion only, so I have not
-> > > applied guard() here.  I'm happy to send a follow-up cleanup if you
-> > > think it is worth it.
-> > The desire is evolving also for wider applications of scope-based resource management,
-> > isn't it?
+On 12/8/26 00:18, Kiryl Shutsemau (Meta) wrote:
+> On Fri, Dec 04, 2026 at 01:49:58PM +0100, David Hildenbrand (Arm) wrote:
+>> MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
+>> through find_pmd_or_thp_or_none() before verifying that the VMA is still
+>> as expected.
+>>
+>> Calling find_pmd_or_thp_or_none() on a mapping with PUDs
+>> (hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
+>> a pointer to a PMD table.
+>>
+>> Consequently, we can end up interpreting the memory mapped by a PUD leaf
+>> as a PMD table.
+>>
+>> Let's fix it by performing the thp_vma_allowable_order() check before
+>> the page table walk.
+>>
+>> Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
+>> by rejecting any pgd/p4d/pud leaves.
+>>
+>> This has high urgency, as unprivileged users can trigger it, although
+>> getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
+>> in most setups.
 > 
-> I can't even parse this.
+> The patch looks okay, but high urgency gives me a pause. Maybe I miss
+> something?
 > 
-> _IF_ the maintainers of the driver/subsystem think it is worth it it
-> could be done in this patch since all locks are touched anyway.
+> As far as I can see, the bogus walk ends with a single read:
+> 
+>   try_collapse_pte_mapped_thp()
+>     find_pmd_or_thp_or_none()
+>       mm_find_pmd()
+>         pmd_offset()            /* __va() of the PUD leaf + pmd_index() */
+>       check_pmd_state()
+>         pmdp_get_lockless()     /* the only access */
+>     thp_vma_allowable_order()   /* rejects hugetlb/DAX/PFNMAP */
+> 
+> For hugetlb and DAX the leaf points to memory in the direct mapping, so
+> it reads 8 bytes of user data. At worst MADV_COLLAPSE returns 0 instead
+> of -EINVAL, if the data looks like a huge PMD.
+> 
+> PFNMAP looks worse: vfio-pci can map a BAR with PUDs, and __va() of an
+> MMIO address is not in the direct mapping, so I would expect an oops.
+> But that needs access to a VFIO device.
+> 
+> Am I missing a path where it goes beyond the read?
 
-Please take the review comments above with a pinch of salt.
+Yeah, I think you're right. I default to "High" on anything that looks like a UAF.
+I'll change it to medium.
 
 -- 
-Lee Jones
+Cheers,
+
+David
