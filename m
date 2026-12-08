@@ -1,102 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720657;
-	b=Z5Uh8iEBdW77AwLAdQXr+xkzJk6X/7En3tSsewdgSR7SC3j2+M6J7u3JcEcioTgqD8Jz
-	 /3iXryvwyyBVjKlyfEjx2MM/Eg06a8P6NOy/J82ErMn0fpiUouFF8AS7kwuO5jER4shf/
-	 BijDb28R900k1CPR5uP3tW780lO+IENcqmTFx88vGc69+V3VYVJEMeyQMRsKTxaaq1Kfa
-	 NB4DabO/Rdc1HiEqrwR9sHhK86TDPSkmvY1Mw7Sbot/pCt3OD+h7O7Vex5leCMQAJHK5r
-	 5JD65kPcxiQtSRU/T2oApPARhYAAOZ4scqN3gFoR9q+L6RBQoyZrwvbGjw+1tmT4NHA==
+	t=1796725068;
+	b=1VVX15JQ4NmaPzn0Oc9CokOwxi0yRpoxn/zQHQtSyp6gfGSZdPTYPYbfp+qmLk+9kJS+
+	 rTdB3EuCwM+OWbynDG2dM1BeHZ5llA8UEnIFqwGf7MOnSJrDNw774m8tVFw1TB6Tp9GgH
+	 da2VF9TBW3Yz8/UZFmcF0zPbuB3YXXgugesytDnmuwQToW4qkFZu05lX7Y99ecuVw73pK
+	 uPtXmxauuv3eqdWmRTouSpRBaRjTaodYt+ORqLn8Udl1F+uuzoohdVp9uHRK9T9WZmZu5
+	 mmTZy8Bqsk185ts+k4WJpk0sofZietACmvRGPVld8g+BXWrfDtWuVRAvLTCo8hk8fgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720657;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Kq/6zTwKOIVsjTyooTExK2FaGREpMxmCFNkAmUmnrrA=;
-	b=LZoOVLrvlFPh0lwtOQ9NeKENrZpCf+ecfYKr1BUuRXM+vwTf5v5502ugBVNrNwj2jFtZ
-	 HWH9gcVLNdrtJBVAk+/Gv/mdk8/1weAjQuHItTXMdUOpkZ10VcXcSxddykOp0Q+GkxmVZ
-	 TiNLHXGsa1n+I0WRKai9L9Dq4ViTzRlQx1TiI9s9jXD3muMgB80idr3rI3jJUnqwiT3Rq
-	 bwi6FAQnLmWSfCAtlQ5ik+Dw8w8JVm6xolQtcuNPuM5Y3Gk3Mbtv5JAPMdomuMwVa8StP
-	 PNuqaGzC4Zi+DEyzn2NOvesCEoEG4ERcb0cmSIfe1RXDkrWTVTPZlME/EM6/2RTpwQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725068;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=UNVZcCB4NnQnCa03LtcKog5MeP88fWpknLldhVFA/Ik=;
+	b=b1Z3HYhuGRJBvT0TOgya9wZC9QxU4EusNslJ/0RN3OSWSu8QjSHXsgS2J2WnTqR+O5mW
+	 nD7X1/61akt8tazoxWkaz3vlVrKgkxejyhA3mCgEV2vkq4UaMAMZXeRQebsPrbe0MX3pf
+	 ynNeBJYDOVV3KGMPtQlOBBIKW7hoIQi4/eXnhcFFxHrWJlRgii7B3csprnS7Hee9Eiy9t
+	 feZ7szyEfhXTCDunSgHRiqVpyhO/Nj7QyFfsM32i7vO87WH9CxZkvwtVaQF5iXKHVAMVa
+	 kaF/TZCxMQw+9xMRbisvje65WPsnueoCP2G37t8tcTm5gXWHWbGF15yPacW2ghYLDiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ughQdqVO;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Rgy+YefQ;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=RjlhDvDn;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE81606A33E
-	for <linux-rt-devel@lists.linux.dev>; Tue,  8 Dec 2026 09:04:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AE81606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B11606A32D
+	for <linux-rt-devel@lists.linux.dev>; Tue,  8 Dec 2026 10:17:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80B11606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ughQdqVO
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3866a784546so982597eec.0
-        for <linux-rt-devel@lists.linux.dev>; Tue, 08 Dec 2026 01:04:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796720656; x=1797325456; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Kq/6zTwKOIVsjTyooTExK2FaGREpMxmCFNkAmUmnrrA=;
-        b=ughQdqVOkzH/szvyEyoiKZSjjh+YlWfSum/JgoS5s/00K016V9kWBS9xFGAMsKapcV
-         h30MQgpoAMNwuztOu6nt4WfAKSXO0pZVUbsn5TgS6z10/+UZqrW+kB4SKRVPcX4OjmNs
-         Y3i/ccb48HuUuUZr9kR6N8+lvcF50K1OrQspXPLquleHXuad+v6fIfYT5UOCB8XnLyu7
-         O5uoCW7bbVuWiAqH91ZwyMAPl025zv36FEMhvDPGNLEIJvigk5axPXs+n3YPNVbOQMcv
-         7SFek3SC3gnoo8iW5bhHCUoGUyMpZOHPKEgXI52AL+Gz697p4sw2nvlWZVHMBuXlMZaN
-         MBsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796720656; x=1797325456;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Kq/6zTwKOIVsjTyooTExK2FaGREpMxmCFNkAmUmnrrA=;
-        b=UuxzKBI2f9p38P7YKka5YwXqtVyzqY9LH66RrsaC0RvRS1NTpxo7UEeSotlBSvh7gW
-         Xdz2+7MFKiCKUvvkP032pSoQnd+oidR0oPSSt6Y9T3djIgalX6L/8aoEDbTbKF+b+hrc
-         jOeSBX27gxVmMxmI31qm85naF/j9esgqldAuEFer/kD3WxG23QQlM2LILT3UjisS7+NC
-         g86nAa//8eTMuivfR1RFc4QJaUDbpgz4/tySlSww/feytYDoklxdwJkTaKQeVHRfYoKH
-         +w3+WpeTPluWVg5umUSlJ2i7l77ELQ6jPtJciHoFjbRnqUlNj2IJnrGQoG4UwwsR17m1
-         homA==
-X-Forwarded-Encrypted: i=1; AL+hErEjYAfJcR1ZMfQEEIrGxxNrDCXZDfwcDj66lISnGvY25RzVNBSg0oMikbwNGK8I2ZMjOOEBU5yyPUrQAD70uA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE+xSG4vJe9V9NmCHh/8OG0COA7lh5D+6p0v4wGYBUIpb4/Tbdj
-	NPX5Frc9FExxlFkpHMdDiCg6x4D/vuEPxF+2DT6m0th7Y2mACs6AW5dp
-X-Gm-Gg: AZFdTZckbR8xwRaL9VOP5QmY0Iasdkzhly0VboFN/NRjO0rGj/axv6WbKxiLduP8S8Q
-	g+eOwrbPbY2ftRvXWDR9TCQaGv9bhhh3QXsXp9qbRt+T6rBIpzx8IdNJ3ScUJep5Z8s9l0lzyog
-	tW4N3Hkh+KyHRLpX7q9qOa48ViVRRafTbsnEF92S31WpJn0x/lhhTN639c+d8NYPZe6PXv5YyMV
-	X+xw2nPlXL2B5ihFyT+ZYLi0ehGhuQ2p3Pl/78Om7JacCW3PNahAZ0X6RsOflFrV3OTRnNJQwOK
-	pGrewYVzSX5JhPg50CKKyCWluYG26GWyofpHv5LF+PGWEllwqEOrSo/J9dkYE/Y2C8e5zpdBy7J
-	NKhWrIdSndzAHa//SHgAtQvyCvGWsQGVK/JDnURzoI/lGGWeLVtSuML1aLLDJZ6fC4jh+ANqFNz
-	dXAAVA6cVtwo0CMgGn+0jEAO/4sZbrJ70JN8k9vQQbb0q5WMjoIVFhzF0pTrtpjp2E7HzHEwWra
-	7GZ7Tnlg3bN3epo/i8gKlhStoXzv5UFI550w2ghpK3dObHQeXzCxb2f2tzh3bH/cu7PGxb3hTek
-	9UvSehTPeQvclwSRfeR+GN3WkA/b0j5bxJBdwTHZCzhQxybdc8ES6SgmBTihtA==
-X-Received: by 2002:a05:7301:9f06:b0:387:3dd4:e79 with SMTP id 5a478bee46e88-3875212fef3mr18437333eec.26.1796720656279;
-        Tue, 08 Dec 2026 01:04:16 -0800 (PST)
-Received: from shan-YTG-XXX.. ([23.151.104.234])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm55513075eec.14.2026.12.08.01.04.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 01:04:15 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Markus Elfring <Markus.Elfring@web.de>
-Cc: ShanShanZhang <shanshanzhang711@gmail.com>,
-	mfd@lists.linux.dev,
-	linux-rt-devel@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org,
-	Lee Jones <lee@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Abhijeet Dharmapurikar <quic_adharmap@quicinc.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Jia-Ju Bai <baijiaju1990@gmail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: Re: [PATCH] mfd: qcom-pm8xxx: use raw spinlock for SSBI regmap
-Date: Tue,  8 Dec 2026 17:04:06 +0800
-Message-ID: <20261208090406.214377-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <a9a99a20-1a30-48fb-870b-308dc87d4183@web.de>
-References: <20261207065439.18991-1-shanshanzhang711@gmail.com> <a9a99a20-1a30-48fb-870b-308dc87d4183@web.de>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Rgy+YefQ;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=RjlhDvDn
+Date: Tue, 8 Dec 2026 11:17:43 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796725065;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UNVZcCB4NnQnCa03LtcKog5MeP88fWpknLldhVFA/Ik=;
+	b=Rgy+YefQwpfDsdjnYaqXNuyF0Bv2pCVnQLcfmUqhu7AzV0lyoL2DiH4V37pC//bUvF9AiD
+	Y4HdcQNLWbOyFymmWNaVoIiE7Eicim5zf20Xop2WJiLfX9omTQ2CA0iN1HLINVZorDXqIv
+	JwiROOiUd3G00jU4OH60hvWBG1abh6JLyUt3tfi2fPzE3EC0CBFo6Kkjxq+kg8m0t+9+c1
+	IuMegR5Id8UVB/eOKv507TmQeLvC+LD7H+LWPmtJq7ZQdaAlN/hwOt3Yz9qLl0hjfsmYWy
+	rxiJCV58E1wrjGzljw3zDOezwvlfdQ/o1mh/NyhI+HOxQUhfj9gMYOGfFoeDYg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796725065;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UNVZcCB4NnQnCa03LtcKog5MeP88fWpknLldhVFA/Ik=;
+	b=RjlhDvDnMrVkemw6b3Ks7SiiF7V7+8tw4BV9T4bydGYEmZ08UpyuXS2WGvyrdO3VnjL6YI
+	3YxEB2zBzDIjR9CA==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: =?utf-8?B?6JGj6L6J?= <donghui@xiaomi.com>
+Cc: Matthew Wilcox <willy@infradead.org>,
+	"linux-rt-devel@lists.linux.dev" <linux-rt-devel@lists.linux.dev>,
+	"linux-fsdevel@vger.kernel.org" <linux-fsdevel@vger.kernel.org>,
+	"linux-mm@kvack.org" <linux-mm@kvack.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	=?utf-8?B?55Sw5a2d5paM?= <tianxiaobin@xiaomi.com>,
+	=?utf-8?B?5p2O6bmP56iL?= <xiaoyaoli@xiaomi.com>,
+	=?utf-8?B?5a6B5bem5paM?= <ningzuobin@xiaomi.com>,
+	=?utf-8?B?5a6B5Y2a?= <ningbo1@xiaomi.com>
+Subject: Re: [RFC] PREEMPT_RT: livelock between lockless page cache lookup
+ and the folio freeze->removal window
+Message-ID: <20261208101743.Wu0lGvK9@linutronix.de>
+References: <5e2579d3df16445ca38456ee5093cd12@xiaomi.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -106,18 +81,135 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <5e2579d3df16445ca38456ee5093cd12@xiaomi.com>
 
-On 2026-12-07 10:10:13 [+0100], Markus Elfring wrote:
-> Under which circumstances would you become interested to apply a statement
-> like "guard(raw_spinlock_irqsave)(&ssbi->lock);"?
-> https://elixir.bootlin.com/linux/v7.4-rc2/source/include/linux/spinlock.h#L594-L597
+On 2026-12-07 12:00:29 [+0000], =E8=91=A3=E8=BE=89 wrote:
+> Hello,
+Hi,
 
-I would use it in a separate cleanup patch that converts the whole
-file to the guard() API.  This patch is a PREEMPT_RT bug fix and I
-want to keep it to the lock-type conversion only, so I have not
-applied guard() here.  I'm happy to send a follow-up cleanup if you
-think it is worth it.
+that patch has broken formatting. It can't be applied or tested as-is.
+So the bots can't test it.
 
-Regards,
-ShanShanZhang
+> From: Hui Dong <donghui@xiaomi.com>
+> Subject: [RFC PATCH v2] mm/filemap: wait for the xarray lock instead of
+>  spinning on a frozen folio on PREEMPT_RT
+>=20
+=E2=80=A6
+> Reclaim and migration freeze a folio's refcount while it is still in
+> i_pages, under the xarray lock, until it is deleted or replaced.  Without
+> PREEMPT_RT that window runs with interrupts disabled, so the lockless
+> lookups that fail folio_try_get() on the frozen folio retry only a few
+> times.
+
+I *think* I asked about this and the answer back then was that it can't
+happen and those are not retried endlessly. However I can't find it
+anymore and I wanted to documented this behaviour.
+So I am not sure if this changed or there was a misunderstanding.
+
+=E2=80=A6
+> --- a/mm/filemap.c
+> +++ b/mm/filemap.c
+> @@ -1820,6 +1820,51 @@ EXPORT_SYMBOL(page_cache_prev_miss);
+>   * folio_put().
+>   */
+>=20
+> +/*
+> + * PREEMPT_RT: whoever freezes a page cache folio (step A above) holds t=
+he
+> + * xarray lock until the folio is deleted or replaced and unfrozen.  Wit=
+hout
+> + * PREEMPT_RT that lock disables interrupts, so the lookup loops below t=
+hat
+> + * retry on a frozen folio end quickly.  With PREEMPT_RT the holder can =
+be
+> + * preempted by the very task that then retries here, and a retry loop t=
+hat
+> + * never sleeps is invisible to priority inheritance: the holder may nev=
+er
+> + * run again.
+> + *
+> + * So on PREEMPT_RT, when folio_try_get() fails, sync with the xarray lo=
+ck
+> + * before retrying: the reader sleeps, priority inheritance boosts the
+> + * holder, and once the lock is acquired the retry sees the final state =
+of
+> + * the slot.  The sync is rare, so the loops tell lockdep about it up fr=
+ont
+> + * with filemap_might_sync_xa_lock().
+> + */
+> +static inline void filemap_might_sync_xa_lock(struct xa_state *xas)
+> +{
+> +if (IS_ENABLED(CONFIG_PROVE_LOCKING) && IS_ENABLED(CONFIG_PREEMPT_RT) &&
+> +    preemptible())
+> +might_lock(&xas->xa->xa_lock);
+
+Please do this unconditionally. might_lock() is lockdep and this helps to
+detect a deadlock on non-PREEMPT_RT builds. The code flow does not
+change here.
+I would also rename it from _sync_ to _lock_.
+
+> +}
+> +
+> +/*
+> + * Called with the RCU read lock held and without a reference on the ent=
+ry
+> + * @xas points to; returns the same way.  The RCU read lock is dropped w=
+hile
+> + * waiting, so @xas is reset: the node it caches may be freed meanwhile.=
+  The
+> + * caller's own state stays valid: RCU only protects the walk, and folios
+> + * collected so far hold their own references.
+> + */
+> +static noinline void __filemap_sync_xa_lock(struct xa_state *xas)
+> +{
+> +xas_reset(xas);
+> +rcu_read_unlock();
+> +xas_lock_irq(xas);
+> +xas_unlock_irq(xas);
+> +rcu_read_lock();
+
+Please reduce this to lock+unlock and limit it to
+IS_ENABLED(CONFIG_PREEMPT_RT) only.
+There is no need for the reset and also to clocse the RCU section. You
+want the boost and this happens from tickling the lock.
+
+> +}
+> +
+> +/* See above.  Callers that cannot sleep keep retrying, as they did befo=
+re. */
+> +static inline void filemap_sync_xa_lock(struct xa_state *xas)
+> +{
+> +if (IS_ENABLED(CONFIG_PREEMPT_RT) && preemptible())
+> +__filemap_sync_xa_lock(xas);
+
+This should get away if the above is followed.
+We have a similar pattern in seqcount for instance. We check there for
+preemptible() but only because the code is also for mutex_t and there
+the same synchronisation is required as with PREEMPT_RT for spinlock_t.
+This here however is limited to spinlock_t and therefore to missing sync
+on PREEMPT_RT only. And here it can't be invoked at all in
+!preemptible() context.
+
+> +}
+> +
+>  /*
+>   * filemap_get_entry - Get a page cache entry.
+>   * @mapping: the address_space to search
+> @@ -1838,6 +1883,7 @@ void *filemap_get_entry(struct address_space *mappi=
+ng, pgoff_t index)
+>  struct folio *folio;
+>=20
+>  rcu_read_lock();
+> +filemap_might_sync_xa_lock(&xas);
+
+I would put this before RCU statement.
+
+>  repeat:
+>  xas_reset(&xas);
+>  folio =3D xas_load(&xas);
+=E2=80=A6
+
+Sebastian
