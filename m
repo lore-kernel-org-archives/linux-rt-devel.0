@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759963;
-	b=OzUjWDbSvKlPuLo5xlUriDRTpjxsdvSS4tT7uN6pXVuQwtQXYCcH8XJ/a+XMhomPx05i
-	 4cZh/9Q/nffJtjHnv8JRs+7hadHDnkP6kPdgVp+uExqahxIhT97y1/UcU5LA73Zf3gbCw
-	 m2hWB3iz75GVooib+trUhPPaJXKyL9281gtypW8Lhj2dsd+ho5LvShYxstQ8ZlYQUUQGK
-	 AgkeSGFCYoTotx1mOLV0bYCFClxs+qcimFzQRAFG+OadXu1Bf9uNNxKXUXr5vrbo2++pR
-	 oyyQQEsgJuruCKgEPBPWkwPnslTzllH12e/HAGkC5GEBc2+SrK7q1YeQV5NsnnyNVkg==
+	t=1796759965;
+	b=KMG6NWhzyClKgyIFTR2BVX7X1liRnU2m0Hvn1IbPV+R4TU0G1CI5genZOfjfRD70HLPV
+	 wvaQgXlriX6ILCwdEqdUh87ozF3L3mqIDBCDy9Hgr6pVq9OECDvN36uastWZ95LMucBNy
+	 E+ESHhPiQYjrXRZM62/A51x5x+LS2k63YDJnr2nsI6ZiTVAERHiUuv0uKIaUYZdEahGOW
+	 NYz5gfnRWjwEh/b94mJlO7d6SoKZ7RxD+SaT5ZF088PrEMNBu1hG+RCHWhukJPt4PKg0X
+	 QtTpmJh1+z7SgZVwNI3eudCw3WhSszyGcWYaEqbPCLXqEG4VtwvF8V2HclgrPMiBYGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759965;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1N6kP9Auo//7fF9j2dMg0xVjjFTeAEz8IqmORsTQoJM=;
-	b=hUx9fV+VzDEshgdD6Z2u1OtLRFCjieOzNpuq3wiZAsELPshP6dRkN9Sv61+lGPPfAwGo
-	 82PIWnc74oUCM007XFmhThacvlz71O1MKpm060A6TeJVbeAKoUn1EM5hOnBPdEh3W5n0L
-	 SszO1znqBBSbNFGjvAU0ElcaJbmeXyVfrY9sdM/YpLuxNjO66GUkaZwlgD7aOyjMX3dKR
-	 yuWxLhmsbLyVi8aXaJmWirGh8QrE2VMeMVW66HVCVc4THOSiNpV6zjnatoTwU3sTQlIRD
-	 1nuEYQdLi8u7amVHndE+WzmsmGFAtWFhER1fhuSMGhyRRqgTXHjCuJ6dNpOw1GySjCw==
+	bh=mNqRB4MmDtQ1Cvzp7mSNF3Y0Va8nNO/1yBFftKxC28Y=;
+	b=afchOzlMzm+od0n9/2NUHLrkAD0ZEVIDYs+GFyozrXO2YsOXrn16ruJIm/ZIwa3KVVM0
+	 TE14ULZMP3gWromwfHQOZiSkR6fAXzLJHQgFPrd8nkjexs3CAocN6zEqcM3AXjSt0Fjxl
+	 /sxvyEUC/tXTW/NmjrYkB2aDE/l5QoZNZY/dOpTW9DnZ1v+4JywMhkX6iJgwjgCKPyECD
+	 0xzHuUMBbgAYif79QFNUiVMpX8ZCCt1AjdOEXWy+MGzMwgCmd/bClY5HMaN+7D3yscRR3
+	 9otEZnZ5Nt5WHS2S+BBipTwBYQ1jbK8tM6CxX5Wg4araQSow7tFQpTPzrWaZ6ir1JqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1zOxYux;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xk+hEsbE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6559F606A31D;
-	Tue,  8 Dec 2026 19:59:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44590606A33F;
+	Tue,  8 Dec 2026 19:59:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1zOxYux
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2D751F0092B;
-	Tue,  8 Dec 2026 19:59:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xk+hEsbE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC3FF1F0092B;
+	Tue,  8 Dec 2026 19:59:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796759963;
-	bh=1N6kP9Auo//7fF9j2dMg0xVjjFTeAEz8IqmORsTQoJM=;
+	s=k20260515; t=1796759965;
+	bh=mNqRB4MmDtQ1Cvzp7mSNF3Y0Va8nNO/1yBFftKxC28Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H1zOxYux8DgW7Q+PmE6/vnmmSXeyTdZINcblgt68Lx5vzri91nTytQSpLsGRJl4qj
-	 EHoz6nECj1KfzNELBvPBJd52IQtLnvdub9Qlgq7dPCacATu1u9c2OIsIiIEYySjxSi
-	 +99TE9A8owFkGM1ctnlZ9LnyLuhXu1IMeb2u3oghZASFXZFSyMvx8QMK85J2xzKhEa
-	 tGvM4OQxjl6bpJz8Gcs3jvrMD82SHblFJjZO7lzqP+Bsj7n4WvyBO0NAYswvzOjeka
-	 xEC5rY+FtNXWTWzrRVd93gWRwTdSXhMbgbdaBTxnw0bLvV7HWMlah/Lp1WYlSGDk4u
-	 f6MCEG7vhSOvA==
-Message-ID: <sashiko-outbox-257370@kernel.org>
+	b=Xk+hEsbEokzOtGRtj0lD3sfjLRqcNgphOv2cFUlksZjW+RH6QQhv6UW1Se9OILVjC
+	 kbFAEav8OQG9j9Tzg2/l5o5SagnwqdRclW/5BIBmh7dTM+jA1fm9uv3kRDH/RtOspX
+	 w0QcmA6YVDwiWXXl/KwoVU2ahBil8zmbY2zmMJ/w8SMZnvBNrD1B+jtxECACNFUqVW
+	 V8KhRK7lB+DFj/LrDs5+fY4aWw1xWj9CzRuKUmxM9zqa1IrtE/EbbtUQmeecSbacKc
+	 RdHdSPmb/68BWq7m5rw8u8KreX/c1WKHg/Xm21cRS3jEqQkBGFCMj7QMRJpJTeK9TN
+	 RFHM3IakNIoeA==
+Message-ID: <sashiko-outbox-257372@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] mm/filemap: clear PG_dropbehind only on clean
- folios
+Subject: Re: [PATCH v2 3/3] mm/fadvise: drop folios under writeback on
+ POSIX_FADV_DONTNEED
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Usama Arif" <usama.arif@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, willy@infradead.org, jack@suse.cz, david@kernel.org, axboe@kernel.dk, "Christoph
  Hellwig" <hch@lst.de>, hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org, tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com, ziy@nvidia.com, bigeasy@linutronix.de, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, apopple@nvidia.com, byungchul@sk.com, gourry@gourry.net, joshua.hahnjy@gmail.com, matthew.brost@intel.com, ying.huang@linux.alibaba.com, clrkwllms@kernel.org, rostedt@goodmis.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com
 Cc: linux-kernel@vger.kernel.org
-In-Reply-To: <20261207195856.2262491-2-usama.arif@linux.dev>
+In-Reply-To: <20261207195856.2262491-4-usama.arif@linux.dev>
 References: <20261207195856.2262491-1-usama.arif@linux.dev>
- <20261207195856.2262491-2-usama.arif@linux.dev>
+ <20261207195856.2262491-4-usama.arif@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -62,168 +62,147 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 19:59:21 +0000
+Date: Tue, 08 Dec 2026 19:59:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] mm: filemap_lookup_clear_dropbehind() locks in NMI and atomic
-  contexts
-- [Medium] mm: filemap_clear_dropbehind() still allows
-  WB_DONTCACHE_DIRTY underflow
-- [Medium] mm: redundant i_pages lock cycle in filemap_end_dropbehind()
+- [High] mm/fadvise: dropbehind invalidation can evict unmapped
+  DMA-pinned folios
+- [Medium] mm/fadvise: stranded PG_dropbehind demotes later mmap
+  overwrite bios
+- [Medium] mm: 32-bit index wraparound busy-loop in
+  fadvise_mark_dropbehind()
+- [Low] mm/fadvise: signed shift overflow in folio_next_pos() EOF check
 --
 
-commit f269092a5e23487d875e819594d1fe5523a792ce
+commit e817ec20bfed3410084e19d2c892f7c1f5f4ee92
 Author: Usama Arif <usama.arif@linux.dev>
 
-mm/filemap: clear PG_dropbehind only on clean folios
+mm/fadvise: drop folios under writeback on POSIX_FADV_DONTNEED
 
-This commit changes PG_dropbehind clearing on filemap lookups and dropbehind
-completion to only clear the flag on clean, locked folios under the
-mapping->i_pages lock, and removes the direct WB_DONTCACHE_DIRTY decrement
-from __filemap_get_folio_mpol().
+This commit marks clean, unmapped regular-file folios under writeback as
+PG_dropbehind during POSIX_FADV_DONTNEED on FOP_DONTCACHE filesystems so
+that writeback completion drops them from the page cache.
 
-> diff --git a/mm/filemap.c b/mm/filemap.c
-> index b529d7511cbd1..2e8ad06bb271f 100644
-> --- a/mm/filemap.c
-> +++ b/mm/filemap.c
-> @@ -1635,6 +1635,42 @@ int folio_wait_private_2_killable(struct folio *fo=
-lio)
->  }
->  EXPORT_SYMBOL(folio_wait_private_2_killable);
+> diff --git a/mm/fadvise.c b/mm/fadvise.c
+> index b63fe21416ff2..3cc85731233d1 100644
+> --- a/mm/fadvise.c
+> +++ b/mm/fadvise.c
+
+[ ... ]
+
+> @@ -28,6 +29,42 @@
+>   * deactivate the pages and clear PG_Referenced.
+>   */
 > =20
 > +/*
-> + * PG_dropbehind may only change on a locked folio that is clean under t=
-he
-> + * i_pages lock. Dirtiers set PG_dirty before taking that lock to count =
-the
-> + * folio in WB_DONTCACHE_DIRTY, so a dirty folio may not be counted yet.
+> + * Folios under writeback cannot be invalidated. Mark the unmapped ones
+> + * dropbehind so that writeback completion drops them, as for RWF_DONTCA=
+CHE.
 > + */
-> +static bool filemap_clear_dropbehind(struct address_space *mapping,
-> +				     struct folio *folio)
+> +static void fadvise_mark_dropbehind(struct address_space *mapping,
+> +				    pgoff_t start, pgoff_t end)
 > +{
-> +	unsigned long flags;
-> +	bool cleared =3D false;
+> +	loff_t isize =3D i_size_read(mapping->host);
+> +	struct folio_batch fbatch;
+> +	pgoff_t index =3D start;
+> +	unsigned int i;
 > +
-> +	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
-> +
-> +	xa_lock_irqsave(&mapping->i_pages, flags);
-> +	if (!folio_test_dirty(folio))
-> +		cleared =3D folio_test_clear_dropbehind(folio);
-> +	xa_unlock_irqrestore(&mapping->i_pages, flags);
-> +	return cleared;
-> +}
+> +	folio_batch_init(&fbatch);
+> +	while (filemap_get_folios_tag(mapping, &index, end,
+> +				      PAGECACHE_TAG_WRITEBACK, &fbatch)) {
+> +		for (i =3D 0; i < folio_batch_count(&fbatch); i++) {
+> +			struct folio *folio =3D fbatch.folios[i];
 
 [Severity: Medium]
-Can WB_DONTCACHE_DIRTY still drift negative here?
+Can this loop busy-spin on 32-bit kernels until writeback completes?
 
-folio_clear_dirty_for_io() (and __folio_cancel_dirty()) clears PG_dirty and
-decrements WB_DONTCACHE_DIRTY via unlocked_inode_to_wb_begin() without taki=
-ng
-mapping->i_pages lock in the common !I_WB_SWITCH case.  On ext4 with
-data=3Djournal, a lockless dirtier such as __jbd2_journal_temp_unlink_buffe=
-r()
--> mark_buffer_dirty() can set PG_dirty on a folio with PG_dropbehind and
-PAGECACHE_TAG_DIRTY set, then pause before taking mapping->i_pages lock:
+On 32-bit kernels with CONFIG_TRANSPARENT_HUGEPAGE and a large-block-size
+XFS or ext4 mount, a multi-page folio near MAX_LFS_FILESIZE can span
+ULONG_MAX.  With end =3D=3D (pgoff_t)-1, filemap_get_folios_tag() returns it
+and clamps index to (pgoff_t)-1 (or wraps to 0 if fbatch fills on it).
 
-CPU0                     CPU1                      CPU2
-mark_buffer_dirty()
-  folio_test_set_dirty()
-                         folio_clear_dirty_for_io()
-                           folio_test_clear_dirty()
-                           WB_DONTCACHE_DIRTY -=3D nr
-                                                   filemap_clear_dropbehind=
-()
-                                                     xa_lock(&i_pages)
-                                                     !folio_test_dirty()
-                                                     clear PG_dropbehind
-                                                     xa_unlock(&i_pages)
-  __folio_mark_dirty()
-    xa_lock(&i_pages)
-    folio_account_dirtied()
-      !PG_dropbehind  <-- skips +=3D nr
+On the next iteration, xas_find_marked() resolves the sibling entry at
+(pgoff_t)-1 back to the folio head, which still has
+PAGECACHE_TAG_WRITEBACK set.  Since this loop never clears that tag, it
+spins until writeback finishes.
 
-NR_FILE_DIRTY and WB_RECLAIMABLE rebalance to 0, while WB_DONTCACHE_DIRTY is
-left permanently underflowed by -folio_nr_pages(folio).  Because
-wb_check_start_dontcache() reads it via percpu_counter_sum_positive(), the
-negative deficit clamps to 0 and suppresses expedited RWF_DONTCACHE writeba=
-ck
-until enough new dirty pages accumulate to cover it.
+For that folio, folio_next_pos() also wraps to 0 on 32-bit, bypassing the
+EOF guard below.  Stopping once index wraps or the last folio covers end
+would avoid the spin.
 
-> +/* A lookup without FGP_DONTCACHE keeps a clean folio cached */
-> +static void filemap_lookup_clear_dropbehind(struct address_space *mappin=
-g,
-> +					    struct folio *folio, fgf_t fgp_flags)
-> +{
-> +	bool locked =3D fgp_flags & FGP_LOCK;
 > +
-> +	if ((fgp_flags & FGP_DONTCACHE) || !folio_test_dropbehind(folio) ||
-> +	    folio_test_dirty(folio))
-> +		return;
-> +	if (!locked && !folio_trylock(folio))
-> +		return;
-> +	filemap_clear_dropbehind(mapping, folio);
-> +	if (!locked)
-> +		folio_unlock(folio);
-> +}
+> +			/* Don't mark the EOF folio, appenders write it again */
+> +			if (folio->index < start ||
+> +			    folio_next_index(folio) - 1 > end ||
+> +			    folio_next_pos(folio) > isize)
+> +				continue;
+
+[Severity: Low]
+Does folio_next_pos(folio) overflow signed loff_t for a folio at the end
+of a 64-bit file?
+
+On 64-bit XFS and NFS (s_maxbytes =3D=3D LLONG_MAX), a folio in the final
+page before 2^63 has folio_next_index(folio) =3D=3D 1UL << (63 - PAGE_SHIFT=
+).
+folio_next_pos() shifts that left into signed loff_t, triggering a UBSAN
+shift overflow and wrapping to LLONG_MIN.
+
+LLONG_MIN > isize then evaluates false, bypassing the EOF guard and
+marking the EOF folio PG_dropbehind.  Comparing
+(u64)folio_next_index(folio) << PAGE_SHIFT > (u64)isize avoids the signed
+overflow.
+
+> +			if (folio_test_dropbehind(folio) ||
+> +			    !folio_trylock(folio))
+> +				continue;
+> +			if (folio->mapping =3D=3D mapping && !folio_mapped(folio) &&
+> +			    folio_test_writeback(folio))
+> +				filemap_mark_dropbehind(mapping, folio);
 
 [Severity: High]
-Is it safe to acquire folio_trylock(), mapping->i_pages lock, and call
-folio_unlock() on unlocked lookups?
+Can setting PG_dropbehind here evict an unmapped DMA-pinned folio and
+silently lose DMA writes?
 
-filemap_get_folio() (which passes fgp_flags =3D=3D 0) is called from perf N=
-MI,
-hardirq, and IRQ-disabled BPF contexts via stack_map_get_build_id_offset() =
-->
-build_id_parse_nofault() -> freader_get_folio() -> filemap_get_folio().
-Before this patch, an unlocked lookup on a clean PG_dropbehind folio did on=
-ly
-a lockless RCU lookup and an atomic bit clear.
+A folio pinned with FOLL_PIN | FOLL_WRITE (such as an io_uring registered
+buffer on a MAP_SHARED file) can be munmap()ed while pinned and under
+writeback.  Unlike mapping_evict_folio(), this path does not check
+folio_maybe_dma_pinned() or folio_ref_count().
 
-In NMI context, taking mapping->i_pages.xa_lock or the folio_wait_table
-bucket lock in folio_unlock() -> folio_wake_bit() self-deadlocks if the NMI
-interrupted a holder of either lock.  In IRQ-disabled tracing contexts
-holding rq_lock, a wakeup from folio_unlock() self-deadlocks on rq_lock, and
-on CONFIG_PREEMPT_RT both spinlocks can sleep in atomic context.
+When writeback completes in task context, filemap_end_dropbehind() calls
+folio_unmap_invalidate(), which ignores pincount, drops private metadata,
+and removes the folio from the page cache.
 
-> @@ -1643,9 +1679,11 @@ static void filemap_end_dropbehind(struct folio *f=
-olio)
+When DMA finishes, unpin_user_pages_dirty_lock() -> folio_mark_dirty()
+then sees folio_mapping(folio) =3D=3D NULL, falls through to
+noop_dirty_folio(), and silently loses the DMA-written data.
+
+[ ... ]
+
+> @@ -143,6 +180,11 @@ int generic_fadvise(struct file *file, loff_t offset=
+, loff_t len, int advice)
+>  		if (end_index >=3D start_index) {
+>  			unsigned long nr_failed =3D 0;
 > =20
->  	if (folio_test_writeback(folio) || folio_test_dirty(folio))
->  		return;
-> -	if (!folio_test_clear_dropbehind(folio))
-> +	if (!mapping) {
-> +		folio_clear_dropbehind(folio);
->  		return;
-> -	if (mapping && !folio_mapped(folio))
-> +	}
-> +	if (filemap_clear_dropbehind(mapping, folio) && !folio_mapped(folio))
->  		folio_unmap_invalidate(mapping, folio, 0);
->  }
+> +			if (S_ISREG(inode->i_mode) &&
+> +			    (file->f_op->fop_flags & FOP_DONTCACHE))
+> +				fadvise_mark_dropbehind(mapping, start_index,
+> +							end_index);
 
 [Severity: Medium]
-Does calling filemap_clear_dropbehind() before folio_unmap_invalidate()
-introduce an avoidable second mapping->i_pages lock cycle?
+Does calling fadvise_mark_dropbehind() after filemap_flush_range() leave
+PG_dropbehind stranded on cached folios after overwrite writeback?
 
-On the hot RWF_DONTCACHE read and writeback completion paths,
-filemap_clear_dropbehind() acquires and releases mapping->i_pages lock with
-IRQ save/restore immediately before folio_unmap_invalidate() takes the same
-lock and rechecks folio_test_dirty(folio), doubling i_pages lock acquisitio=
-ns
-during dropbehind invalidation.  filemap_end_dropbehind() also does not che=
-ck
-folio_test_dropbehind(folio) under folio_lock, so it still takes i_pages lo=
-ck
-even when a concurrent lookup already cleared the flag.
+For overwrites of allocated blocks on XFS and ext4, filemap_flush_range()
+submits bios before PG_dropbehind is set, so BIO_COMPLETE_IN_TASK is not
+set and completion runs in interrupt context.  folio_end_dropbehind()
+then skips both invalidation and clearing PG_dropbehind.
 
-Because folio_unmap_invalidate() already verifies !folio_test_dirty(folio)
-and detaches folio->mapping under mapping->i_pages lock, this path could
-check folio_test_dropbehind(folio) first, invalidate unmapped folios
-directly, and clear PG_dropbehind without a second i_pages lock cycle when
-invalidation succeeds, falling back to filemap_clear_dropbehind() only if t=
-he
-folio is mapped or invalidation fails.
+When a later MAP_SHARED fault maps that folio via filemap_map_pages(),
+PG_dropbehind is never cleared.  Subsequent normal mapped writes are
+misaccounted in WB_DONTCACHE_DIRTY, demoted to BIO_COMPLETE_IN_TASK
+workqueue completion, and dropped on completion if unmapped.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207195856.2262=
-491-1-usama.arif@linux.dev?part=3D1
+491-1-usama.arif@linux.dev?part=3D3
