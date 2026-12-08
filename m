@@ -1,77 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796725068;
-	b=1VVX15JQ4NmaPzn0Oc9CokOwxi0yRpoxn/zQHQtSyp6gfGSZdPTYPYbfp+qmLk+9kJS+
-	 rTdB3EuCwM+OWbynDG2dM1BeHZ5llA8UEnIFqwGf7MOnSJrDNw774m8tVFw1TB6Tp9GgH
-	 da2VF9TBW3Yz8/UZFmcF0zPbuB3YXXgugesytDnmuwQToW4qkFZu05lX7Y99ecuVw73pK
-	 uPtXmxauuv3eqdWmRTouSpRBaRjTaodYt+ORqLn8Udl1F+uuzoohdVp9uHRK9T9WZmZu5
-	 mmTZy8Bqsk185ts+k4WJpk0sofZietACmvRGPVld8g+BXWrfDtWuVRAvLTCo8hk8fgw==
+	t=1796725219;
+	b=5bLmVk4NkD8KhmWwZdN9zcPnqRZdUO8owd7kSXgpkyOYPwAX0bIde8gLwFGQVD8f1KjD
+	 +5FvRCozNNbia/zAG5sBmZsbFP5fRdnpAfwWF/cD2zQI2JE6I8y82akkDan9fW9MFen0/
+	 z7YBf/TnKJ2O1czWIV+tE4ViMRgFQZMtR4dNP1vpm7bazwfTOOEkwZe2Sx9K/wMYyNM8c
+	 PA42SIbEwA85G3xPH17rOYucWiHfLQVjc7u1ACICcgjFOJGiCIWJ6uXKhW01K7pze9+cr
+	 F0Pb+opbAkYpoJhYfgvyc1z/60YUKNTGckw8WnvI47EtFmImF1Sgzi2nWPaCIEoXnEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725219;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=UNVZcCB4NnQnCa03LtcKog5MeP88fWpknLldhVFA/Ik=;
-	b=b1Z3HYhuGRJBvT0TOgya9wZC9QxU4EusNslJ/0RN3OSWSu8QjSHXsgS2J2WnTqR+O5mW
-	 nD7X1/61akt8tazoxWkaz3vlVrKgkxejyhA3mCgEV2vkq4UaMAMZXeRQebsPrbe0MX3pf
-	 ynNeBJYDOVV3KGMPtQlOBBIKW7hoIQi4/eXnhcFFxHrWJlRgii7B3csprnS7Hee9Eiy9t
-	 feZ7szyEfhXTCDunSgHRiqVpyhO/Nj7QyFfsM32i7vO87WH9CxZkvwtVaQF5iXKHVAMVa
-	 kaF/TZCxMQw+9xMRbisvje65WPsnueoCP2G37t8tcTm5gXWHWbGF15yPacW2ghYLDiw==
+	 In-Reply-To;
+	bh=5xR+SuLBitGUDYpS4q2GenKOQhf4RqqMy3y/2WzZ4tE=;
+	b=Jevi7JWkdUYlqbz0bq/QZ23mHE5vPnWKNyR5ljS7j7T8/05WK9/K0tiJTGk2BG4qfvk0
+	 Ing1tgxIQsKm2H4w1o7kB4oL8rAzqtbiI5ClLPD3wXYLOF8m0aNs/5vt6/rgV8pHwqbRO
+	 TAOPqzGAF+Y4ynWxHJiCA/wCX6DSzvbs+w/rC5PlY8SSrT0OBGAVHSvazNgEltAZ5ZrJE
+	 JWLoEZhLTKLczeMVKIo0dZziojWQ3UXtQ4+PjL9yAahnjZOGJEeKgNd6VGTh9NnpmcVLk
+	 g9B/yXNwWLDmYQ2q5TiyW7wlZQemxrCkRMwai1969kcXnFM0DoPTP1KxDiEnWqetGhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Rgy+YefQ;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=RjlhDvDn;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=flW3BUga;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=TMwFpY7d;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B11606A32D
-	for <linux-rt-devel@lists.linux.dev>; Tue,  8 Dec 2026 10:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80B11606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B60DE606A33B;
+	Tue,  8 Dec 2026 10:20:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B60DE606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Rgy+YefQ;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=RjlhDvDn
-Date: Tue, 8 Dec 2026 11:17:43 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=flW3BUga;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=TMwFpY7d
+Date: Tue, 8 Dec 2026 11:20:15 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796725065;
+	s=2020; t=1796725217;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=UNVZcCB4NnQnCa03LtcKog5MeP88fWpknLldhVFA/Ik=;
-	b=Rgy+YefQwpfDsdjnYaqXNuyF0Bv2pCVnQLcfmUqhu7AzV0lyoL2DiH4V37pC//bUvF9AiD
-	Y4HdcQNLWbOyFymmWNaVoIiE7Eicim5zf20Xop2WJiLfX9omTQ2CA0iN1HLINVZorDXqIv
-	JwiROOiUd3G00jU4OH60hvWBG1abh6JLyUt3tfi2fPzE3EC0CBFo6Kkjxq+kg8m0t+9+c1
-	IuMegR5Id8UVB/eOKv507TmQeLvC+LD7H+LWPmtJq7ZQdaAlN/hwOt3Yz9qLl0hjfsmYWy
-	rxiJCV58E1wrjGzljw3zDOezwvlfdQ/o1mh/NyhI+HOxQUhfj9gMYOGfFoeDYg==
+	bh=5xR+SuLBitGUDYpS4q2GenKOQhf4RqqMy3y/2WzZ4tE=;
+	b=flW3BUgafZ08T3QpcIXbXbopt4sJoF7B6Y4/Io3YrryZyyC5ZTCOqI8VpvcUf+rGb4BPcm
+	o5ZivsDTd6IUhdALk+W1oJfJMc5kDgKNgkrndAyiCCS2UauJx8TP1uTdmkiy2drfbwTp/T
+	HtQ96I9T0nOFI3TUqThzA3JlUHox+Akil5kdOpxwnB+RgJovdYMj3/r49cCoMN48uXMZa9
+	k+i2nacTxLm/fWtzkItmEnJkU6yMdoOOBZMMcNYTTYgxiLsUza4wycMgc/vPcLViFwshFV
+	vGoM/7IBJYwUY1SspPY86TA0ax526k2VhFR65e5QsByHdbYKSuSARf7fR3NPOg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796725065;
+	s=2020e; t=1796725217;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=UNVZcCB4NnQnCa03LtcKog5MeP88fWpknLldhVFA/Ik=;
-	b=RjlhDvDnMrVkemw6b3Ks7SiiF7V7+8tw4BV9T4bydGYEmZ08UpyuXS2WGvyrdO3VnjL6YI
-	3YxEB2zBzDIjR9CA==
+	bh=5xR+SuLBitGUDYpS4q2GenKOQhf4RqqMy3y/2WzZ4tE=;
+	b=TMwFpY7dgCJIgC+1zy9OsefpCeSJVIHU7MId/OpIVG7fNSzN5u6ZPqdb1TT/oXuPXUz4/X
+	eTs/cXhKgn1CraBg==
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: =?utf-8?B?6JGj6L6J?= <donghui@xiaomi.com>
-Cc: Matthew Wilcox <willy@infradead.org>,
-	"linux-rt-devel@lists.linux.dev" <linux-rt-devel@lists.linux.dev>,
-	"linux-fsdevel@vger.kernel.org" <linux-fsdevel@vger.kernel.org>,
-	"linux-mm@kvack.org" <linux-mm@kvack.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	=?utf-8?B?55Sw5a2d5paM?= <tianxiaobin@xiaomi.com>,
-	=?utf-8?B?5p2O6bmP56iL?= <xiaoyaoli@xiaomi.com>,
-	=?utf-8?B?5a6B5bem5paM?= <ningzuobin@xiaomi.com>,
-	=?utf-8?B?5a6B5Y2a?= <ningbo1@xiaomi.com>
-Subject: Re: [RFC] PREEMPT_RT: livelock between lockless page cache lookup
- and the folio freeze->removal window
-Message-ID: <20261208101743.Wu0lGvK9@linutronix.de>
-References: <5e2579d3df16445ca38456ee5093cd12@xiaomi.com>
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, linux-arm-msm@vger.kernel.org,
+	mfd@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Abhijeet Dharmapurikar <quic_adharmap@quicinc.com>,
+	Samuel Ortiz <sameo@linux.intel.com>, baijiaju1990@gmail.com
+Subject: Re: [PATCH] mfd: qcom-pm8xxx: use raw spinlock for SSBI regmap
+Message-ID: <20261208102015.E4T7qHIX@linutronix.de>
+References: <20261207065439.18991-1-shanshanzhang711@gmail.com>
+ <20261207094544.Ax0LCyGs@linutronix.de>
+ <20261208090350.214321-1-shanshanzhang711@gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -83,133 +80,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <5e2579d3df16445ca38456ee5093cd12@xiaomi.com>
+In-Reply-To: <20261208090350.214321-1-shanshanzhang711@gmail.com>
 
-On 2026-12-07 12:00:29 [+0000], =E8=91=A3=E8=BE=89 wrote:
-> Hello,
-Hi,
+On 2026-12-08 17:03:50 [+0800], ShanShanZhang wrote:
+> Regarding __setup_irq(): the patch does not modify it.  It is the
+> caller of the ->irq_set_type callback during request_irq():
+> 
+>   request_irq()
+>     -> __setup_irq()                    (raw desc->lock held)
+>        -> __irq_set_trigger()
+>           -> pm8xxx_irq_set_type()
+>              -> pm8xxx_config_irq()
+>                 -> pm_irq_lock / regmap / ssbi->lock
+> 
+> That is the second atomic entry point into the same three locks, so
+> the commit message mentions it as a call chain; the fix is the lock
+> conversion in the driver, not a change to __setup_irq() itself.
 
-that patch has broken formatting. It can't be applied or tested as-is.
-So the bots can't test it.
+Ach, okay.
 
-> From: Hui Dong <donghui@xiaomi.com>
-> Subject: [RFC PATCH v2] mm/filemap: wait for the xarray lock instead of
->  spinning on a frozen folio on PREEMPT_RT
->=20
-=E2=80=A6
-> Reclaim and migration freeze a folio's refcount while it is still in
-> i_pages, under the xarray lock, until it is deleted or replaced.  Without
-> PREEMPT_RT that window runs with interrupts disabled, so the lockless
-> lookups that fail folio_try_get() on the frozen folio retry only a few
-> times.
-
-I *think* I asked about this and the answer back then was that it can't
-happen and those are not retried endlessly. However I can't find it
-anymore and I wanted to documented this behaviour.
-So I am not sure if this changed or there was a misunderstanding.
-
-=E2=80=A6
-> --- a/mm/filemap.c
-> +++ b/mm/filemap.c
-> @@ -1820,6 +1820,51 @@ EXPORT_SYMBOL(page_cache_prev_miss);
->   * folio_put().
->   */
->=20
-> +/*
-> + * PREEMPT_RT: whoever freezes a page cache folio (step A above) holds t=
-he
-> + * xarray lock until the folio is deleted or replaced and unfrozen.  Wit=
-hout
-> + * PREEMPT_RT that lock disables interrupts, so the lookup loops below t=
-hat
-> + * retry on a frozen folio end quickly.  With PREEMPT_RT the holder can =
-be
-> + * preempted by the very task that then retries here, and a retry loop t=
-hat
-> + * never sleeps is invisible to priority inheritance: the holder may nev=
-er
-> + * run again.
-> + *
-> + * So on PREEMPT_RT, when folio_try_get() fails, sync with the xarray lo=
-ck
-> + * before retrying: the reader sleeps, priority inheritance boosts the
-> + * holder, and once the lock is acquired the retry sees the final state =
-of
-> + * the slot.  The sync is rare, so the loops tell lockdep about it up fr=
-ont
-> + * with filemap_might_sync_xa_lock().
-> + */
-> +static inline void filemap_might_sync_xa_lock(struct xa_state *xas)
-> +{
-> +if (IS_ENABLED(CONFIG_PROVE_LOCKING) && IS_ENABLED(CONFIG_PREEMPT_RT) &&
-> +    preemptible())
-> +might_lock(&xas->xa->xa_lock);
-
-Please do this unconditionally. might_lock() is lockdep and this helps to
-detect a deadlock on non-PREEMPT_RT builds. The code flow does not
-change here.
-I would also rename it from _sync_ to _lock_.
-
-> +}
-> +
-> +/*
-> + * Called with the RCU read lock held and without a reference on the ent=
-ry
-> + * @xas points to; returns the same way.  The RCU read lock is dropped w=
-hile
-> + * waiting, so @xas is reset: the node it caches may be freed meanwhile.=
-  The
-> + * caller's own state stays valid: RCU only protects the walk, and folios
-> + * collected so far hold their own references.
-> + */
-> +static noinline void __filemap_sync_xa_lock(struct xa_state *xas)
-> +{
-> +xas_reset(xas);
-> +rcu_read_unlock();
-> +xas_lock_irq(xas);
-> +xas_unlock_irq(xas);
-> +rcu_read_lock();
-
-Please reduce this to lock+unlock and limit it to
-IS_ENABLED(CONFIG_PREEMPT_RT) only.
-There is no need for the reset and also to clocse the RCU section. You
-want the boost and this happens from tickling the lock.
-
-> +}
-> +
-> +/* See above.  Callers that cannot sleep keep retrying, as they did befo=
-re. */
-> +static inline void filemap_sync_xa_lock(struct xa_state *xas)
-> +{
-> +if (IS_ENABLED(CONFIG_PREEMPT_RT) && preemptible())
-> +__filemap_sync_xa_lock(xas);
-
-This should get away if the above is followed.
-We have a similar pattern in seqcount for instance. We check there for
-preemptible() but only because the code is also for mutex_t and there
-the same synchronisation is required as with PREEMPT_RT for spinlock_t.
-This here however is limited to spinlock_t and therefore to missing sync
-on PREEMPT_RT only. And here it can't be invoked at all in
-!preemptible() context.
-
-> +}
-> +
->  /*
->   * filemap_get_entry - Get a page cache entry.
->   * @mapping: the address_space to search
-> @@ -1838,6 +1883,7 @@ void *filemap_get_entry(struct address_space *mappi=
-ng, pgoff_t index)
->  struct folio *folio;
->=20
->  rcu_read_lock();
-> +filemap_might_sync_xa_lock(&xas);
-
-I would put this before RCU statement.
-
->  repeat:
->  xas_reset(&xas);
->  folio =3D xas_load(&xas);
-=E2=80=A6
+> Thanks,
+> ShanShanZhang
 
 Sebastian
