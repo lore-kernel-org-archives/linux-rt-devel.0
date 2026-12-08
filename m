@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719744;
-	b=wqTeKZJjzxdtI0s8KNkUbRr7BDGHHNyPaHXwYCuWm4NyiDpH584RT0PWl62W7Dz9YmUm
-	 dEZRvgBqOb+KtE42ddJEp8uXbGUG3mnbRGQCEZWIHKYC+EmQhrII4dqkSIJRdU3LWNB2J
-	 1PL7fvTsEpHFArWSTZSioFDXBVkBmNXBkABq2J2n27R+CuAJiy1O8W3oC3r75tLzUPnN+
-	 guOZZsASc8sX1nWrZ51mD5NMIWv+9uFyR5m0a2ijQiHvbH/nYZ+16xepmWTUWRit0LStu
-	 Mn8OrT6Al9jw+wg4ZKUu57fJfwyxSX7VydTHyvbkwtjqTszI/jfcq0idJhUjyLr7ywQ==
+	t=1796720550;
+	b=WwD/H0FTfwYKmXK+IJAf0F/94WMJCwGV87FQx0WYJP8lMwWEIOSal6ljXMoRy5161xwM
+	 pac0H+kVWNb0OvZCwH6Ocj3f/0YnQPEmB+WF5DswfAU8I0JVh76NmParmSLcGOZHHGqdU
+	 RiWvjk1fcvT58mccXaK67bJsD2X7Rks7PmMqCmKz+y3k9EThHHd6PNy7Bj6lelwEanhwd
+	 gf52lSxDzKQw9Mt3olkdr6/o9WOE4YZ4twm8dhwz1mFGt6KcDJD0Q/szIETseT3/w4TVl
+	 2ZLG1W8vv8PZhCcjPNlXX/t5u+HbpoU9KUHAOcGlOuJAWeEwcc7YN8BbwmFS/ajOkdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719744;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xHPGjsIFJOfCsfFVeWQGz1lY9elqpk9qMcJgoDarGys=;
-	b=gBO5t6Bf0DDhsMd9oM/CGQTQxdUVFJVPnALQdz+4+GqW4s/+crwE7/8TGqB4d5W9bwab
-	 +4ifOuGpggmDTuqkRazT83XiOX99hR4WFir9LTO5R1AiV83sDSe+/rxIlA9Xn07EqshSg
-	 0MlGlryh/I6O4ImVer37+8gb8dsU9JpFOjrcUs8erpmGnJKx75f4vUN6qhi77GLvY++1D
-	 lIviybcyQIa+fotmaeyx9Z2z1oKz8fF4zBuq6UmbfUEBTJMGRzzt6AI1ZxbM4iWKitjz1
-	 2+PoqMQoLbD0wXo/0Ma59n1bMILMetY6Skd5qDmEbia8zcHyKRkiJnqvNvF1Fr0HeoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720550;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
+	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Checker-Version:
+	 X-purgate-type:X-purgate-ID:X-purgate;
+	bh=6iaCEe5gK6i2ks0TrVqMFTGmYsKmmkBhBrySIPO6pDg=;
+	b=CEZCBI3qwaUX9hVDdxTVdS0wCIdCZ5z2xS0+1S4HG3Qdf10b7bJEu8SQjWuPr4cbzKZO
+	 gFGb39D8nRVrkwf/17YSb47Zel52pAE7vF/9qJ2JKoNekGFmv3qf/NnaLJYcG69iNHCXV
+	 b0pelOX3ZZW9Sv3jB/YZsSZofeFywpx2p0ShrnKje1Chbn3Zbjxr1P9bVQC0D1npQAbGE
+	 AaQuRH80yicg00jpN1tFkIISV2yr2adbWHZyTs3gbmKsW3/4NNKenKGCu8pFx7a9As1kU
+	 Ua9xTGRvZ5ydXIjsmk1w3F2O8EesLSJeRfRhgrLIOMmF36zxwuHYc/uzARJKBBRu99w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2q9R7tv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=dev.tdt.de;
+	spf=pass smtp.mailfrom=dev.tdt.de;
+	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=tf103Syk;
+	arc=none smtp.remote-ip=194.37.255.70
+Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3754606A31D;
-	Tue,  8 Dec 2026 08:49:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818FB606A31D;
+	Tue,  8 Dec 2026 09:02:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 818FB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2q9R7tv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DB041F0092B;
-	Tue,  8 Dec 2026 08:49:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796719744;
-	bh=xHPGjsIFJOfCsfFVeWQGz1lY9elqpk9qMcJgoDarGys=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E2q9R7tvSWqhijq0GR3wFs44+QZjLi11V9s2kImZJDO7Nwumbweh4hbn8RfvfFrQR
-	 sqJITNlGcbgnf6xu7NXJ0RbMXWNOUXvQw8EiqnHV4kd9FWynDvzgI2PtSRPGDxb9BN
-	 kn5nK86ZvQloKpjg/yFvhFJXhR6Jflw9EfW1H6S/jNp5Fk/CTMPDQkzrpnh587NW10
-	 fp81r+hn7c3V/i8Xya/bmgmuOVx62sB9aChgmgA+Td1EP2bMvclGC1x+SAj6qfpdOd
-	 2/xSxhqIvIA0gLFX+rylQCwFNxQLVPxVtoThBipXkO8d6p/seNSC96AFrZQqBxknfT
-	 whePEkeqng0SQ==
-Message-ID: <sashiko-outbox-256015@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v4 2/2] net/x25: don't call lock_sock() from softirq
- in x25_kill_by_neigh()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Martin Schiller" <ms@dev.tdt.de>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261207-x25-kill-by-neigh-v4-2-88eea241a0cb@dev.tdt.de>
-References: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
- <20261207-x25-kill-by-neigh-v4-2-88eea241a0cb@dev.tdt.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=tf103Syk
+Received: from [194.37.255.9] (helo=mxout.expurgate.net)
+	by relay.expurgate.net with smtp (Exim 4.92)
+	(envelope-from <prvs=6816364c5c=ms@dev.tdt.de>)
+	id 1xar5Z-006Rra-7m; Tue, 08 Dec 2026 10:02:21 +0100
+Received: from [195.243.126.94] (helo=securemail.tdt.de)
+	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.92)
+	(envelope-from <ms@dev.tdt.de>)
+	id 1xar5Y-006Rqr-1u; Tue, 08 Dec 2026 10:02:20 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
+	s=z1-selector1; t=1796720539;
+	bh=6iaCEe5gK6i2ks0TrVqMFTGmYsKmmkBhBrySIPO6pDg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=tf103Syk1CuuIxzX07KzveZj37heCbWXtcBSo/eqJrLWTj1Z6g1wSgcWSDjzAL+Zn
+	 +oItEXDkYT/mZXqSn92pFhbo3eD/1odYcpX4VGDb9aY2vovuccxvvmoo1nUOBDViUm
+	 +SqF3SjINbMQvf3Gy90vKaGVl42wbVoxaWIo/71JUGPK/y9cE7N8GnTyjzuds1XQmu
+	 Ws1nYfeU2KPNV9hedeqIXR8z9Bu1/1zzXqp1n9mDoLydEJR8gpU3aQfg4fMwO0Md5l
+	 7TdQGIHtQzpQirLSFDpyF7+xTBTJL+WK1vLrKwk78PJacAea0XvAyHj/uvH4tV3Xf5
+	 YDUtFKXb/Hjqg==
+Received: from securemail.tdt.de (localhost [127.0.0.1])
+	by securemail.tdt.de (Postfix) with ESMTP id 65719240040;
+	Tue,  8 Dec 2026 10:02:19 +0100 (CET)
+Received: from mail.dev.tdt.de (unknown [10.2.4.42])
+	by securemail.tdt.de (Postfix) with ESMTP id 5ECDE240036;
+	Tue,  8 Dec 2026 10:02:19 +0100 (CET)
+Received: from mail.dev.tdt.de (localhost [IPv6:::1])
+	by mail.dev.tdt.de (Postfix) with ESMTP id 380712B0BB;
+	Tue,  8 Dec 2026 10:02:19 +0100 (CET)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -61,91 +71,52 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 08:49:03 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Date: Tue, 8 Dec 2026 10:02:19 +0100 (CET)
+From: Martin Schiller <ms@dev.tdt.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org, linux-x25@vger.kernel.org
+Subject: Re: [PATCH net v4 2/2] net/x25: don't call lock_sock() from softirq
+ in x25_kill_by_neigh()
+Organization: TDT AG
+In-Reply-To: <sashiko-outbox-256015@kernel.org>
+References: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
+ <20261207-x25-kill-by-neigh-v4-2-88eea241a0cb@dev.tdt.de>
+ <sashiko-outbox-256015@kernel.org>
+Message-ID: <9ac1b8a8023912c8d53feceb4802072d@dev.tdt.de>
+X-Sender: ms@dev.tdt.de
+User-Agent: Roundcube Webmail/1.3.17
+X-purgate-type: clean
+X-purgate-ID: 151534::1796720540-8D7F407A-459E5C9F/0/0
+X-purgate: clean
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] net/x25: hold sk_lock.slock across x25_kick() and
-  x25_backlog_rcv()
---
+On Tue, 08 Dec 2026 09:49:03 +0100, sashiko-bot@kernel.org wrote:
+> Can holding sk->sk_lock.slock across x25_kick(), x25_check_rbuf(), and
+> x25_backlog_rcv() stall softirq RX on the device queue?
 
-commit a96f84ce5d1484afb6699707a18fa0b53e93fcab
-Author: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Not beyond what RX already does. For a socket that is not owned,
+x25_receive_data() runs x25_process_rx_frame() under bh_lock_sock(),
+and x25_process_rx_frame() ends with x25_kick(). So for every frame
+such a socket receives, decoding, reassembly, wakeups and the window
+loop of x25_kick() already run under the socket spinlock.
+x25_backlog_rcv() now holds it for one backlogged frame at a time,
+x25_kick_owned() for one pass of the same window loop, and
+x25_check_rbuf_owned() for a few comparisons unless it has to send an
+RR. RX therefore waits no longer than it does while another CPU
+handles a frame for that socket. On PREEMPT_RT, the waiter sleeps with
+priority inheritance instead of spinning.
 
-net/x25: don't call lock_sock() from softirq in x25_kill_by_neigh()
+> Since x25_kill_sock() only sets X25_KILL_FLAG when sock_owned_by_user(sk)
+> is true, could this serialize only actual wire transmission around
+> x25_transmit_link() (or use a separate lock) instead of holding
+> sk->sk_lock.slock across the entire kick and backlog paths?
 
-This commit avoids calling lock_sock() from softirq in x25_kill_by_neigh()
-by taking the socket spinlock instead and deferring disconnection of
-user-owned sockets to a new x25_release_cb() via X25_KILL_FLAG.  To keep
-flagged sockets from transmitting after a link restart, it also wraps
-process-context transmissions and backlog processing in sk->sk_lock.slock.
-
-> diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
-> index 98febf1aa3898..bc00d68812244 100644
-> --- a/net/x25/af_x25.c
-> +++ b/net/x25/af_x25.c
-
-[ ... ]
-
-> +static void x25_kick_owned(struct sock *sk)
-> +{
-> +	spin_lock_bh(&sk->sk_lock.slock);
-> +	x25_kick(sk);
-> +	spin_unlock_bh(&sk->sk_lock.slock);
-> +}
-> +
-> +static void x25_check_rbuf_owned(struct sock *sk)
-> +{
-> +	spin_lock_bh(&sk->sk_lock.slock);
-> +	x25_check_rbuf(sk);
-> +	spin_unlock_bh(&sk->sk_lock.slock);
-> +}
-
-[ ... ]
-
-> diff --git a/net/x25/x25_in.c b/net/x25/x25_in.c
-> index e47ebd8acd21b..297acfdbfb05d 100644
-> --- a/net/x25/x25_in.c
-> +++ b/net/x25/x25_in.c
-> @@ -450,7 +450,12 @@ int x25_process_rx_frame(struct sock *sk, struct sk_=
-buff *skb)
-> =20
->  int x25_backlog_rcv(struct sock *sk, struct sk_buff *skb)
->  {
-> -	int queued =3D x25_process_rx_frame(sk, skb);
-> +	int queued;
-> +
-> +	/* Serialize against x25_kill_sock() like the softirq receive path */
-> +	spin_lock_bh(&sk->sk_lock.slock);
-> +	queued =3D x25_process_rx_frame(sk, skb);
-> +	spin_unlock_bh(&sk->sk_lock.slock);
-> =20
->  	if (!queued)
->  		kfree_skb(skb);
-
-[Severity: Medium]
-Can holding sk->sk_lock.slock across x25_kick(), x25_check_rbuf(), and
-x25_backlog_rcv() stall softirq RX on the device queue?
-
-__release_sock() drops sk->sk_lock.slock before draining the backlog so
-x25_receive_data() can enqueue onto sk_backlog without spinning.
-Re-acquiring sk->sk_lock.slock in x25_backlog_rcv() defeats this and
-holds it across RX decoding, fragment reassembly, wakeups, and x25_kick().
-
-On the send and receive paths, x25_kick_owned() holds sk->sk_lock.slock
-across the full x25_kick() window loop (up to 127 frames of skb_clone()
-and dev_queue_xmit() through LAPB locks), while x25_check_rbuf_owned()
-takes it on every x25_recvmsg() even when X25_COND_OWN_RX_BUSY is clear.
-
-While process context holds sk->sk_lock.slock, concurrent softirq RX in
-x25_receive_data() busy-spins on bh_lock_sock(sk), stalling RX for all
-X.25 virtual circuits sharing that device queue.
-
-Since x25_kill_sock() only sets X25_KILL_FLAG when sock_owned_by_user(sk)
-is true, could this serialize only actual wire transmission around
-x25_transmit_link() (or use a separate lock) instead of holding
-sk->sk_lock.slock across the entire kick and backlog paths?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-x25-kill-b=
-y-neigh-v4-0-88eea241a0cb@dev.tdt.de?part=3D2
+x25_send_iframe() and x25_write_internal() also run from the receive
+path and the timers, which already hold the socket spinlock. Locking
+only around the transmission itself would therefore need either a
+separate lock, taken for every frame, also in softirq and in
+x25_kill_sock(), or process-context variants of x25_kick() and of the
+receive state machines. Both are larger changes for hold times that
+are already bounded as above, so I'd keep the socket spinlock.
