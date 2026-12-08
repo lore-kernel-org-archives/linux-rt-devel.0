@@ -1,69 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729070;
-	b=qy+vrtNeNzKuxheXFnhtk8m5DKWnS0Pr+u68vFmbBEFbir5K9N82/OTRY9Zj/Z2HqyZF
-	 BRHzzHQPu0N+wsYUJE/CxjAJylBiUnofZueDG3zxOtU3yEviU5yox1AyIuOEW1/MaWvGS
-	 +Hj8wzlX7k9tt0a3QsDKF6JYZsHSa996fXoxkajfM4EuBEl+mveRhO0B0amtGoir50E12
-	 r+ixx01wBwRvPqXdEoKko8+6iYBeTkflrYULOlJ/Ets57E9XDxRVRkCdIvgXvRzQFEfQO
-	 u35uQlEQqT4WCxLI1SNHyPkAycTuk3eS1j/UJfk4tUsIGqo6eXAEhGXanzfyRlJaLZA==
+	t=1796729190;
+	b=EYFkyMvCA8o7TJ6Em9p34Rf/Fekqgf7vUyCJET8RP5K0sRpu69GkvLMeFwj2mN14FQAx
+	 8+EyrTCp4DuK4FZBKtTDttCutjYiuCSdNu4hQUSV41lFHkWW6zMWM55bDKtSreUpF+rb2
+	 ytBI1le90LRDJUDK2l6lN9qjSDSmdE8MF6t9UPGgj50gSLFYaV0wAWliFCFZxuBS8EXrA
+	 t0/e/rTldI2usnNwBH3xDQKGiejph1nS037pztOKBisKYTczY87IVah+jG9AiG+nQ2xdG
+	 h2FieR8IYYjwlPbQUOV0gwFUt+YHpFkWGJpphJIBH25BoPn6KvA65H2WytMshcDzIIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729070;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729190;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=7GmXHSVTp9TN1TRE8A1P4qw4ohz9HAKXU2RDp6Ka6gU=;
-	b=BQr+BHYnWnR3XcMybXeDliltkEy6mUS4HIbErc6gS0ASwWq7OquKJjsEKWpUFNeB7MLO
-	 T1nm0rm1dCNRJqsnQzvFVUx1L9r9hP6VUksKk2qM4GaKAyFdpfPLMBqY385bZZ+W5fKaJ
-	 85r/YQbcjvs1T9klWeYnlo9oVa32pO85VjP1d6gDq6W4Adyzfz+9l5o3HM5Hk/tuH97/z
-	 UXHXgKY8+c4cojv6kmmZBUwpzAa/gaxDXec7bDOT79vTYuafglD+LR5tAlsOUagXeXYVa
-	 6v7vCtS0N/b79m4ipSBwUl/os0Y73jkpVOXFq92A2FQyTjPmBBPVQlGQemB4VOiXr2g==
+	 In-Reply-To;
+	bh=khbIaCwGDMDYOetLDUF7PSTSYAqSfd7ZRYDBo5PFyy8=;
+	b=TWM0oh+Pq9bXmhSxkGgundpD4XqX1RnyzKjxHw2r3R8wwQ3aL79Eawi+42KpKy8Tqrts
+	 N1vmKeAwcvr9ZMWATRu4AipY1EymF7DeR6VJvZmQJxGKQdNkczz60OXfvLdx8pi1/SHnN
+	 STAC7gBVAxKUZAFdyu252ciKkyNWdoMjt9QQF65gdZhXogpbFKVidmvd0n3coXtpy0NFe
+	 WJOyCV5VUmu5YIc9si5q8W4RVrQBryt6QL/OmAsMbaMsu7E+CF/FqrYelBG9I6UNPi6k2
+	 GGxRchkAn1JffVfZfj5FOyBCE/Cb/OIvll+G0bM6XHFykJsfrQsi4Jz7gcsE4IAf4kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=olvvcx0i;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+DLh+Dg2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=CONBvew2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=8DonMkG6;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87BAB606A31D;
-	Tue,  8 Dec 2026 11:24:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87BAB606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA9C606A32D;
+	Tue,  8 Dec 2026 11:26:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAA9C606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=olvvcx0i;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+DLh+Dg2
-Date: Tue, 8 Dec 2026 12:24:20 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=CONBvew2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=8DonMkG6
+Date: Tue, 8 Dec 2026 12:26:26 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796729062;
+	s=2020; t=1796729188;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=7GmXHSVTp9TN1TRE8A1P4qw4ohz9HAKXU2RDp6Ka6gU=;
-	b=olvvcx0iJC1aqIBtuatF2zKJNDsQOZ7POPs0yw4A3XSVgzkkAr92lq/NV73Cpl1q+4UKwl
-	t8XCKkR7BOjOU9vMIwNZfc36jKBCjklf7UADe3vQTw4dPlrkSe0PlNCB3duTLmR5qNQddK
-	C/8ZOlrk/Yy17ldseyn6MFf+jGZdT4jM77b1m6zbW2t6ITb+8RIjICEc/6FuT+vnUniGor
-	n78/rdh4n8qO9hYU6McWHpvGQEtwk9XXaIf0eZM+Of5VIjkMeeN4WRYeHTBeFXQgeWuhVs
-	DyLbqsHKjKh06PySmsqQ6Df3Ic0oVZ9PvGpXDWd57swz+uZPGCrAKjFCnVYNCQ==
+	bh=khbIaCwGDMDYOetLDUF7PSTSYAqSfd7ZRYDBo5PFyy8=;
+	b=CONBvew2YGtnfC+LBj/4T4ENMy4oaPLWgb2g+HyPtsYmsomGVbiKZCed9ImWd+fQHbxmv+
+	xHLB7sSge8AedspKvM749pe5q9vsKbQpKmgAvowCZKuirBznWKoT1PkgA6XvDjfJmSNA66
+	y4VVyLd+gAcFCMkOxlIqeXf16e6uE8IV8xN5Wa/A3V9GmACFhwk5BzaREIf8SIe4AGipdE
+	XVLfoiqWeFQbfg3/urbqzwdqP1K3+8d5rd5wx3LthP5KZIsuhdZdwtrL7z+8MKY3LZ6aBk
+	Qox4BPtH3QZ5GIomavTUWih4Sn0SEFpUKGwz5AY7PX88H72IYbsMqUkDRyR4+w==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796729062;
+	s=2020e; t=1796729188;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=7GmXHSVTp9TN1TRE8A1P4qw4ohz9HAKXU2RDp6Ka6gU=;
-	b=+DLh+Dg2+yyIFNVNa5OvIZgPYfhTmB+JIFKiv6mKPtTEYp1zSkFfXAfZKiGCKmMawPuTio
-	Iw+3DO79cKHbMGDg==
+	bh=khbIaCwGDMDYOetLDUF7PSTSYAqSfd7ZRYDBo5PFyy8=;
+	b=8DonMkG6LgZ1IgjgfuUYO5hqWuTz8M0JsmARb2ZqZP0mDtePTdpusoh9bf66N8sZNMiwiY
+	nCSg1wNQkNqy+oDw==
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: kernelci@lists.linux.dev
-Cc: kernelci-results@groups.io, linux-rt-devel@lists.linux.dev
-Subject: Re: [STATUS] stable-rt/v5.15-rt-next -
- bd7f1ebcb59fae8fdc6e8b966c645c2ab0aaded6
-Message-ID: <20261208112420.Jg-uAaAU@linutronix.de>
-References: <179669705250.774863.9125163998941440313@52d83ede7c60>
+To: Markus Elfring <Markus.Elfring@web.de>
+Cc: ShanShanZhang <shanshanzhang711@gmail.com>, mfd@lists.linux.dev,
+	linux-rt-devel@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Abhijeet Dharmapurikar <quic_adharmap@quicinc.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Jia-Ju Bai <baijiaju1990@gmail.com>, Lee Jones <lee@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: Re: mfd: qcom-pm8xxx: use raw spinlock for SSBI regmap
+Message-ID: <20261208112626.dXrmhoSe@linutronix.de>
+References: <20261207065439.18991-1-shanshanzhang711@gmail.com>
+ <a9a99a20-1a30-48fb-870b-308dc87d4183@web.de>
+ <20261208090406.214377-1-shanshanzhang711@gmail.com>
+ <d7f436eb-6764-4e59-b082-2d38da91cf6f@web.de>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -75,52 +81,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <179669705250.774863.9125163998941440313@52d83ede7c60>
+In-Reply-To: <d7f436eb-6764-4e59-b082-2d38da91cf6f@web.de>
 
-On 2026-12-08 02:30:52 [-0000], KernelCI bot wrote:
-> Hello,
->=20
-> Status summary for stable-rt/v5.15-rt-next
->=20
-> Dashboard:
-> https://d.kernelci.org/c/stable-rt/v5.15-rt-next/bd7f1ebcb59fae8fdc6e8b96=
-6c645c2ab0aaded6/
->=20
-> giturl: https://git.kernel.org/pub/scm/linux/kernel/git/rt/linux-stable-r=
-t.git
-> branch: v5.15-rt-next
-> commit hash: bd7f1ebcb59fae8fdc6e8b966c645c2ab0aaded6
-> origin: maestro
-> test start time: 2026-12-07 14:09:37.063000+00:00
->=20
-> Builds:	   25 =E2=9C=85    0 =E2=9D=8C    0 =E2=9A=A0=EF=B8=8F
-> Boots: 	   26 =E2=9C=85    0 =E2=9D=8C    0 =E2=9A=A0=EF=B8=8F
-> Tests: 	 2488 =E2=9C=85  123 =E2=9D=8C  134 =E2=9A=A0=EF=B8=8F
->=20
-> ### POSSIBLE REGRESSIONS
->    =20
-> Hardware: rk3399-rock-pi-4b
->   > Config: defconfig+preempt_rt
->     - Architecture/compiler: arm64/gcc-14
->       - rt-tests.rt-migrate-test
->       last run: https://d.kernelci.org/test/maestro:6b16dec41849c4b872c12=
-919
->       history:  > =E2=9C=85  > =E2=9D=8C =20
->            =20
->       - rt-tests.rt-migrate-test.rt-migrate-test
->       last run: https://d.kernelci.org/test/maestro:6b16e1c41849c4b872c14=
-9e1
->       history:  > =E2=9C=85  > =E2=9D=8C =20
+On 2026-12-08 12:05:32 [+0100], Markus Elfring wrote:
+> > I would use it in a separate cleanup patch that converts the whole
+> > file to the guard() API.  This patch is a PREEMPT_RT bug fix and I
+> > want to keep it to the lock-type conversion only, so I have not
+> > applied guard() here.  I'm happy to send a follow-up cleanup if you
+> > think it is worth it.
+> The desire is evolving also for wider applications of scope-based resource management,
+> isn't it?
 
-So it claims that it worked in the past but looking at the config
-	https://files.kernelci.org/kbuild-gcc-14-arm64-preempt_rt-6b16c4fc1849c4b8=
-72bfed24/.config
+I can't even parse this.
 
-There is no PREEMPT_RT enabled. The cyclictest values are also high.
-Looking at the build process and everything, it appears that this old
-kernel (v5.15) needs to disable KVM in order to enable PREEMPT_RT on
-ARM64. This should be also true for ARM. This has been "fixed" at some
-later point=E2=80=A6 But the older kernel have this restriction.
+_IF_ the maintainers of the driver/subsystem think it is worth it it
+could be done in this patch since all locks are touched anyway.
+
+> Regards,
+> Markus
 
 Sebastian
