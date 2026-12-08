@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796729759;
-	b=xn36UW4LqytK1+irF89m9K1XET1WC1mBkBGOqEXLNNFc/zzLbq/GAmXKYQn3Moc0rg3O
-	 5CkP5eUshpdN2E5JxmXGtO/tbR5oSuL5pW/quuNtrxR7J24pgD0tcbaZTU3ZsMKniHmSC
-	 sBLyEsWGawTlKL/O6+S/G9Qp6ziyyKmg5Eztn/mTbfNJMd9npnLrkgKAwo/yd640+HcWO
-	 e6Vpajcmatm/Dw0n4Ob3inyi3MmPKxlrOqTgi2Ves2tAFbK+n1gYeXAn8TI7FUthc44pX
-	 SOmNvxV9RVgSCIx+TxOLV0INcLPmV/l1fUoxEWsdQWn9f/AICqTTV+/DYLduKKNgnEw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729759;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NCvmZcLa5ma7rBLCVXFRsHO0HqIV1Zwt4pLOvP1t23k=;
-	b=R3ZGFmL43+D4no1k9sej8C5MWS4+07gv/AiUnw+CAeZAoZEV7mFsLMElbATVg/6Qx5DV
-	 xOWMwa/dtBE5uyvGh3FpVGnCJYIK0gVjn4Mjd/yuB6J4YOyVxKxtFnLAzWsDWENUml1oJ
-	 PW2OCVahJ6SQZIGXCuFSenpeC5nktXDnnMtyBWg1oCHMIibGVNL2QEmWMmvrzTO8s04on
-	 PX1Yv96H7HCpIE4R5/MQRwfgKMeOs841aJcYggk+nnilHvHjv/6BPfE8CnwsEBsj2LAmq
-	 TSLMF+K2ghlP4thoi8uFsrtZ3N+9ARvudEnY0VdIBxtNdtJQaGz+TNdq56vnPYUxxCQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vq5lQHue;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796732051;
+	b=j60zoHEHKZTXnrzQWhK2bLxa8Y/tZzG0So6k88FmN5yrNg8kyqoszSHfeIsod7Re2vj6
+	 fHdmkhlBDG9mDzcudiLcnHgl8Y1DCWu9Pjzv5Ld7WS1QpvNtJDZJA7cOk2bSZoGEkn30N
+	 qCqNC/ZITHJU5YWFE/zco990/ZKJ2MzoPdR/rNlfkfmt5JDN2UY/MSK/bPXrZ4Q7J3fl0
+	 yAPn+tK5YBun26c5cdeyJRjGx2TkopyQFxIrpLHeft+FnjfmunYfOxiykYN4wWVghqPpX
+	 heyyQNmto9smZWnIiWJM1hxs4Zfg0Kh+mH5d6Z6F1XeQ37A+LY/mxCOx/sCgYHjSAQw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732051;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Xuz+bh0qoHLyKW+VHDISibJPpd9shnZGefvjdsaFdYw=;
+	b=qq1AzvEPBBFicB6T8DQVqq1Zt5uBsf51JpXAbqmJoulM/iadQYqw52ibjwZxVeEv4it1
+	 00IgbOgvMWF6i4oNoEDku8S6nD7usLv9rV34MbCIf7dcg8POo1+1I6x2DnfmdT2xD5lmG
+	 wKoIl6w9BwQOhrVLTK17PP6YS4x62OWxDckM4u++wa+aTT9xovWV9xT13vzhfcsY/xOV2
+	 0058KCBiRHyzxiypIut705uEKsPdBVpldYPdrkZIRqXll89CNYGKF6oeeZLo3Q8RFpHlt
+	 KVCL6NVPSOPMqfARGZUD81kXQAvldc9oMWFROAtmxSBoifwQRpzPtb6ZYcjKTjmgt6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=miKBoWO5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7A5606A681
-	for <linux-rt-devel@lists.linux.dev>; Tue,  8 Dec 2026 11:35:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE7A5606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 722AE606A31D;
+	Tue,  8 Dec 2026 12:14:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vq5lQHue
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55c48582654so41655701cf.0
-        for <linux-rt-devel@lists.linux.dev>; Tue, 08 Dec 2026 03:35:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796729758; cv=none;
-        d=google.com; s=arc-20260327;
-        b=e0wGX8W51HZqWqeZKsJuXsSFBe0YcV3dYUiR7agDyhsJNRFMPRRe/V1TycJsnsLoNX
-         SIFmCgchx25Ew2AgaPsyPPz4BbMjbRCVDFkOeZWqcVud9RTqBxuOH2GR22CCJpRvRxtG
-         H+Vx8Wj5uRHUwCMt7l/j++TKwKSLf0e31ITMCNGHbbcpVGcEEk0ZpzmA5cx7FP9Bq3om
-         DkVkfJ2TdrIOaDPzIu8gbWN4yxEtR1JmzUoZ3283+mxh4NAD00OaPLmECTEhunB3bqgt
-         ZqqKADH4HGL9LuzCVefeyBfycytf5mE99sz2NngpQmlXrrZz9cVyrhFsq7SQgPizguNb
-         y47w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NCvmZcLa5ma7rBLCVXFRsHO0HqIV1Zwt4pLOvP1t23k=;
-        fh=W37tkhiEzl3+gle2qh4oBa+k/6dg0CmIG7C9VTCSIl4=;
-        b=TQFv3kKsxdfV4xkqII1tuBTBH+P8Zjf41UvFFFGYKd83p4bp1jpB6mSfFnGrJvv7Vg
-         fY6DaehaE+suuZ/aOKbVYG9LpyrXOsvDSk0FJ2HnjtAL1YfeqAQoTlm8JcH6oU6M+eGd
-         1x8cV/gTOFsEV3zkqPTz/HwojqZoGzYtjQnr8/SoDzRv0aiqmqmbMZ8dvwmvgX9aGUqL
-         +1Gnl3mDX09rQWeo5hpHsqJ5AR0ha88u8h4XII4UubRnuFfrF0C5bZfqEKm1chNTP6MS
-         KTWmHzxuIZ6cbMNYbz+3Zj3rYTqo4fScsW6PS1xlylgtBeDQgcWFlpmgCRJCa/pEZxJ2
-         tvLA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796729758; x=1797334558; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NCvmZcLa5ma7rBLCVXFRsHO0HqIV1Zwt4pLOvP1t23k=;
-        b=vq5lQHueJAsnzC1CPf/lkdtengJmTbzqhBI7daY3d0J38LPYoLXS5vh5kTnLTYrEo7
-         v+X11QG+tmPE9AsOdUHfIz0VvvXrj6yjAc4zmkWemC/bypALMD/6DYGAwvCytnvWuYaD
-         Q2/gZ7k1iIpjb1EvVM0XC4APKFqtXGrA8MRebOawJG0ijQUOnY+HVV9lfmD/Cxk5GIrS
-         JqBewJiO9HwLaPFamA7+6/OC75+6dRYFAcp0ZBWYsNg7RjZ0itdwxaxfJtB8+VbSWTLO
-         GXpYC/XW7z9X5F+P46iTaCgPbxQURy/5bCLGXK+IEtt3aNZau4IcBIIp0i7vVItVjeUY
-         Emlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796729758; x=1797334558;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NCvmZcLa5ma7rBLCVXFRsHO0HqIV1Zwt4pLOvP1t23k=;
-        b=OmDpwRl7Rb1UX6L0xbRPwvdI/Wgy8zCVhQngPl/fpRjwcCG4y/xD2oazDdmsSIrHiw
-         Y99kv6fvuBj6HG//PCFoVxIXuK/xjSmYK0j7PtRqW21TwdF7wra2buTAkmwDmso/kGdW
-         AUywULmvCrf8UuvQAtFXIXJoh8uK7qTxEQuEXNHP9+lqpWhgwyI8vo/bbOwUKCGPRsn+
-         cw3ewkdb7r4B7lly+VVdygNNuuwU/i58QdKjSTy6te7jTX7e8m9LOvDL52OrQczd7JQJ
-         4Iw3y/bIZ+47ig9WNI6qqQtQB06jzzIQLLnqCeM2Ji5fLuWncty2NDIPcb/RnTvFq/nC
-         bfww==
-X-Forwarded-Encrypted: i=1; AL+hErFEFI1I+hDjCp6PhUB0Hme4n5TyvFuPJkFpgP6z0VnHphnmRabrxmHRSVMblo1a7lvpLsOLtKcBGq6YTv7SZg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+++M6OwGQ5xZdaUHPL0fEMuVTtMbxIxC1sxehHEUceiOq9PmJU
-	7Si1o3gkvFOIqgNIp1O8fE3d5pH3pmVQdI+6MqwHCH5YgsDb3FKdOLxNHwf7E69U9pjvJnqfXTO
-	wQ+lPxeqeHnxRC8LWmV+ZQw2crQiDcMpLHnqlatb1
-X-Gm-Gg: AZFdTZdQ42iR9PNdGy0UM8IIZElpsl2oVx9ODX6eEFWs5jUrfoKNabLE5iC26cAqJc2
-	aaUSq6ZdBODHATSNEpFnoZIsSDNSAxs4fq0oWA0/tNWBYbk4+lhE9c2qZSuP4HSVHKM5Kk8E9r1
-	l3rDV2qcd3dNWc+ubhMsauu/mWgo3YUdeS4Kcjo4CQNnx3vD9QMCzrthfYQSDJtqU91kQq3xpnK
-	kuEwOguzCBwEbRri4qu05lj7m+BOKYoiT5nGijbLTg/vzQNNv6krsqIUDSRtEI4aHDigoISW3oY
-	pt714hEXashCdlQvZXWzZSP/hM8paJC5necYvt9DvAg8AlQJksacQXqA/w8d/V4Eph7jp0G5fsq
-	Q3KSCauu0BWG5RyNKQ5FZQrTxt3VE8jU2U8gcnlU/PeMLZbKjOTrZQmI0HBk0VMpuS+KiYJ9LqE
-	eYdGv7eRESQvgx5QSCSw8ZN7oVCkmtkLbwTJ63znFIwicWSvlUeyAcvCXygc6Tw/dUdSMly59q/
-	mjA5FR3Tdi4jqLqarZYHoF8TpxduOnw8fCwD24TWseAcxOBDpUo
-X-Received: by 2002:ac8:5e51:0:b0:55d:2caf:ae7c with SMTP id
- d75a77b69052e-55e389743a8mr204977141cf.19.1796729757647; Tue, 08 Dec 2026
- 03:35:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=miKBoWO5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8D511F00936;
+	Tue,  8 Dec 2026 12:14:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796732051;
+	bh=Xuz+bh0qoHLyKW+VHDISibJPpd9shnZGefvjdsaFdYw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=miKBoWO5bK/Ed30xHhQUyv9yEvrjPQTtSiv7QGmJRi3YBZ/iv1/g9qiPEYIpa3QYX
+	 +FONn4tHPbeGVMZDU7AT9YThbCJl8Bgbz4YODFo04GnW2IRC1KGfPxr6xQjaxQJLXT
+	 O21pNgd5MlFm6f3HjE9cyAcqsTrTIKZY0mowYx8PYjTzhw3UMShi7Zmr65E1lHzgtz
+	 AU0zw4o3eu3Wn9tS34PvyXqUn44Ab2sPmMv/ynj9ChyN+G3aFHbZb0PblZUks+yfh0
+	 ogyiXBeV1FQYGnNfWA7AghPzIJGVNBO5tAb0/NCJxnr3ygwx8rhKhJR4BRGQXCJe1F
+	 dsgrGhmYUyx0g==
+Message-ID: <sashiko-outbox-256423@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA reset
+ timeout after safety error
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261207-safety_fix-v1-1-ff8edc23f44c@oss.qualcomm.com>
+References: <20261207-safety_fix-v1-0-ff8edc23f44c@oss.qualcomm.com>
+ <20261207-safety_fix-v1-1-ff8edc23f44c@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -106,73 +61,112 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <179669705250.774863.9125163998941440313@52d83ede7c60> <20261208112420.Jg-uAaAU@linutronix.de>
-In-Reply-To: <20261208112420.Jg-uAaAU@linutronix.de>
-From: Ben Copeland <ben.copeland@linaro.org>
-Date: Tue, 8 Dec 2026 11:35:46 +0000
-X-Gm-Features: Aa3M54rELP62hw6UgHXeXb6P2VBeUmKuPEUqY2QEsWBjIthIXpY4iWgyhWHq5sA
-Message-ID: <CAL0q8a6QGnipSDdJ3RmO+UuKS4PTrBUwm_gfarGdQn7cjFUXMQ@mail.gmail.com>
-Subject: Re: [STATUS] stable-rt/v5.15-rt-next - bd7f1ebcb59fae8fdc6e8b966c645c2ab0aaded6
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: kernelci@lists.linux.dev, kernelci-results@groups.io, 
-	linux-rt-devel@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 12:14:10 +0000
 
-On Tue, 8 Dec 2026 at 11:24, Sebastian Andrzej Siewior
-<bigeasy@linutronix.de> wrote:
->
-> On 2026-12-08 02:30:52 [-0000], KernelCI bot wrote:
-> > Hello,
-> >
-> > Status summary for stable-rt/v5.15-rt-next
-> >
-> > Dashboard:
-> > https://d.kernelci.org/c/stable-rt/v5.15-rt-next/bd7f1ebcb59fae8fdc6e8b=
-966c645c2ab0aaded6/
-> >
-> > giturl: https://git.kernel.org/pub/scm/linux/kernel/git/rt/linux-stable=
--rt.git
-> > branch: v5.15-rt-next
-> > commit hash: bd7f1ebcb59fae8fdc6e8b966c645c2ab0aaded6
-> > origin: maestro
-> > test start time: 2026-12-07 14:09:37.063000+00:00
-> >
-> > Builds:          25 =E2=9C=85    0 =E2=9D=8C    0 =E2=9A=A0=EF=B8=8F
-> > Boots:           26 =E2=9C=85    0 =E2=9D=8C    0 =E2=9A=A0=EF=B8=8F
-> > Tests:         2488 =E2=9C=85  123 =E2=9D=8C  134 =E2=9A=A0=EF=B8=8F
-> >
-> > ### POSSIBLE REGRESSIONS
-> >
-> > Hardware: rk3399-rock-pi-4b
-> >   > Config: defconfig+preempt_rt
-> >     - Architecture/compiler: arm64/gcc-14
-> >       - rt-tests.rt-migrate-test
-> >       last run: https://d.kernelci.org/test/maestro:6b16dec41849c4b872c=
-12919
-> >       history:  > =E2=9C=85  > =E2=9D=8C
-> >
-> >       - rt-tests.rt-migrate-test.rt-migrate-test
-> >       last run: https://d.kernelci.org/test/maestro:6b16e1c41849c4b872c=
-149e1
-> >       history:  > =E2=9C=85  > =E2=9D=8C
->
-> So it claims that it worked in the past but looking at the config
->         https://files.kernelci.org/kbuild-gcc-14-arm64-preempt_rt-6b16c4f=
-c1849c4b872bfed24/.config
->
-> There is no PREEMPT_RT enabled. The cyclictest values are also high.
-> Looking at the build process and everything, it appears that this old
-> kernel (v5.15) needs to disable KVM in order to enable PREEMPT_RT on
-> ARM64. This should be also true for ARM. This has been "fixed" at some
-> later point=E2=80=A6 But the older kernel have this restriction.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Low] net: stmmac: qcom-ethqos: Fixes tag cites wrong commit
+  5c2215167d12
+- [Low] net: stmmac: qcom-ethqos: commit message cites wrong loopback
+  clear path
+- [Low] net: stmmac: qcom-ethqos: redundant core_type check in
+  qcom_ethqos_probe()
+- [Low] net: stmmac: qcom-ethqos: use stmmac_do_callback() in
+  qcom_ethqos_dma_reset()
+--
 
-Thanks, Sebastian; yes, you are right good spot. I will put a PR up
-now to disable KVM for these targets; it will be in our next
-production release.
+commit 41f78021eb0a32b97cfebfe0f7e09c485a4969d9
+Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
-Ben
+> net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety error
+>
+> After a functional safety error (TXUES), stmmac_reset_subtask() performs
+> dev_close()/dev_open(). During dev_close(), serdes_powerdown() shuts down
+> the SerDes. When dev_open() calls stmmac_reset() shortly after
+> serdes_powerup(), the external PHY has not yet recovered its CDR lock,
+> so the GMAC4 RX clock domain has no clock and the DMA soft reset hangs.
+>
+> Register a fix_soc_reset hook that enables SGMII TX-to-RX loopback
+> before each DMA reset, providing an internal clock reference independent
+> of the external PHY. The loopback is cleared by ethqos_fix_mac_speed()
+> on subsequent link-up.
 
->
-> Sebastian
->
+[Severity: Low]
+Is this description of how loopback is cleared still accurate?
+
+ethqos_fix_mac_speed() no longer exists, and neither
+ethqos_fix_mac_speed_rgmii() nor ethqos_fix_mac_speed_sgmii() touches SGMII
+loopback.  Since 834c72ca306c ("net: stmmac: qcom-ethqos: move loopback
+disable to .mac_finish()"), loopback is cleared in ethqos_mac_finish_serdes=
+()
+via plat_dat->mac_finish rather than on link-up.
+
+> Fixes: 5c2215167d12 ("net: stmmac: Add driver support for common safety I=
+RQ")
+> Co-developed-by: Jianrong Wu <jianrong.wu@oss.qualcomm.com>
+> Signed-off-by: Jianrong Wu <jianrong.wu@oss.qualcomm.com>
+> Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+
+[Severity: Low]
+Does the Fixes tag cite the right commit?  5c2215167d12 ("net: stmmac: Add
+driver support for common safety IRQ") only added common safety IRQ handling
+without touching dwmac-qcom-ethqos.c, and qcom_ethqos_set_sgmii_loopback()
+did not exist there, which would break automated stable backports.
+
+Should this cite 3c466d6537b9 ("net: stmmac: qcom-ethqos: enable SGMII
+loopback during DMA reset on sa8775p-ride-r3") instead?
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
+ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index d24509a4b4d7f..e1c8451d5371d 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> @@ -632,6 +632,25 @@ static void ethqos_fix_mac_speed_sgmii(void *bsp_pri=
+v,
+>  	ethqos_pcs_set_inband(ethqos, interface =3D=3D PHY_INTERFACE_MODE_SGMII=
+);
+>  }
+> =20
+> +/* QCOM GMAC4 DMA soft reset requires an internal clock reference (SGMII
+> + * TX-to-RX loopback) when the external PHY clock is unavailable (e.g. a=
+fter
+> + * a safety error brings the link down). Without this loopback, the DMA
+> + * reset bit never auto-clears and the reset times out.
+> + */
+> +static int qcom_ethqos_dma_reset(struct stmmac_priv *priv)
+> +{
+> +	struct plat_stmmacenet_data *plat =3D priv->plat;
+> +	struct qcom_ethqos *ethqos =3D plat->bsp_priv;
+> +
+> +	qcom_ethqos_set_sgmii_loopback(ethqos, true);
+> +	ethqos_set_func_clk_en(ethqos);
+> +
+> +	if (priv->hw->dma->reset)
+> +		return priv->hw->dma->reset(priv->ioaddr);
+> +
+> +	return -EINVAL;
+> +}
+
+[Severity: Low]
+Can this use stmmac_do_callback(priv, dma, reset, priv->ioaddr) instead of
+dereferencing priv->hw->dma->reset directly?  That matches stmmac_reset() in
+hwif.c and also checks priv->hw->dma for NULL.
+
+[ ... ]
+
+> @@ -951,6 +970,8 @@ static int qcom_ethqos_probe(struct platform_device *=
+pdev)
+>  		plat_dat->serdes_powerup =3D qcom_ethqos_serdes_powerup;
+>  		plat_dat->serdes_powerdown  =3D qcom_ethqos_serdes_powerdown;
+>  	}
+> +	if (plat_dat->core_type =3D=3D DWMAC_CORE_GMAC4)
+> +		plat_dat->fix_soc_reset =3D qcom_ethqos_dma_reset;
+
+[Severity: Low]
+Is this core_type check needed?  qcom_ethqos_probe() unconditionally sets
+plat_dat->core_type =3D DWMAC_CORE_GMAC4 earlier in the same function, so
+plat_dat->fix_soc_reset can be assigned unconditionally.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-safety_fix=
+-v1-0-ff8edc23f44c@oss.qualcomm.com?part=3D1
