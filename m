@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738288;
-	b=znWz7Rx/yQVGUoemDGUkiL3xrDZvaew36Q2lDFhP9Ctr4I7uFLcw3Pr6G+iX+6nN7JlA
-	 Nh3L0aIS1X72Pc7ulStli7qPigyymoa94aSRsufw7c8tCkt2mlUWAjC2dIQ4HMuatNoGK
-	 7tLnQ2rVvd10bYzdoDLWn6x2x/S5hPfeibZjUORyQpC3Sq8ak48X8Sd+DIMTXf8mayjFV
-	 XG0YqRmLxlTtzdFTzG29Aq3YrpMkMNktcHHHL4Y67U+JNcXw3SW48m7u7RwjZae9hgXvl
-	 7IVr6LlSJCP3NaUsK0o9LVrmsCEOMcF8tHkHOUUeCjlEapqozgMh7koadZyJWV/Bskw==
+	t=1796739085;
+	b=U8zDmrobms9Y2KEfOkyMpBiZbQjM9DV5YXHvJDHLjsfgXZPZc6GY7q6TqXY035jF7b6I
+	 KqUqWmDh0v5EnI348wfMMxYgzmF3tFUoEy7IHZKptENX43LFVFLbk6hZ0D8s8v0xJvTQw
+	 +P8t57PiukKHEUUi3bl6jpkt9iD6nNYJNyZFhzojkjjjROEoejdncvlPaNY044eVNFMEM
+	 w6f6Xjkkgck3AJxCsfjPJbIWlf7szjWpK2ooqtk9gkjRbaLmxLqaLeDPif+vz2DRTzPm2
+	 DnGvpXWDsvXDcvYpGNAl5VGrLAY+QB0GzKMlZ/aIEFBr0eVtxeKeRlliGflnjHcysrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738288;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+EOmxOdLUkfoeWIer6A23VNKjk9KIfuM6vr655cW8m8=;
-	b=tyqooMMfX5cymXbJcIG6rd9lC9meMcUGQrKUDhfQQUGX4bUSrY5AYabsOeMMQUyx98Hw
-	 AlkgHIGVjKFng3swXvuFV3vAcZhVLV97QvQnllo3VJDXcHi81H20aanx7MvnpqwCrkIA+
-	 PY3uQai4YyNeSc4BOl1OQ9wkGiEAm2AIwZWW/rBTO2UeLc+HXKHSZ5JeR44bzzltEMnCm
-	 cADMdb40HDNxkH2G73M8tw9adenvhnQ9Hd9K5PTFV0QuQ/2sqheLygFwlRCVBDfYovJ7S
-	 xpmfmDIQLr6gh67crdNW9wKWoLNSErOy6IaQ1To9HQVDq9pcr1QNIgaS2K+DU/VhS8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739085;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qs4CArbUy2c1x98sLPxb1QmeEJW3TM0sJ7mY5x7mv8w=;
+	b=ptnyd7hhl8pryV7jSbmPAarFLj8cgK9dqGte+AdHRBpQkAy9SCPirahuYfOBW5HOymXj
+	 Q4qh1J1OjMbmVjzRF9e/1v4aLHU5M6BQviuUr5OF3CmW6/MBcr9PZm0rbeaY/jq/twaC5
+	 P3JwJPAQBW4G/BvTMuSe1YOIkrOndN53S05nV4zc+k4T14zYAZ69CteJcjaFUtQ/TXBDN
+	 y6fHHsTVuTC5Nvhno2Q01lzyPpBsutGS11eeV2nQyL5+3rJLO57mbvYLvoz8fsDxfRc0P
+	 50htxSX+cV1scy+fi3cqmOPO5EaAnHN3oxYWDo6Tb2EDC/fNc6/7gG0q0JuFrS4/cpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=G10Uv22O;
-	arc=none smtp.remote-ip=95.215.58.37
-Received: from mta1.migadu.com (out-37.mta1.migadu.com [95.215.58.37])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDOHvgeO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75966606A32F
-	for <linux-rt-devel@lists.linux.dev>; Tue,  8 Dec 2026 13:58:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75966606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54893606A688;
+	Tue,  8 Dec 2026 14:11:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=G10Uv22O
-X-Envelope-To: linux-rt-devel@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=UQble36XNi2lP2VcUFfibtQyWUr/BHXtIgPzDdm9H2Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796738285; v=1; x=1797343085;
- b=G10Uv22OdOsrjNgTsG460ywD5jlX/PFKfjUMMxpzASJip5a2m6gGcVwFv5CzfF0y0/uf8ck/
- lMew/S5c8kyK1SYe1IDZtXj36IAdqpOsfWCQUzTAMS8b+CsfNqMPFgs1fK/DVmogf8Z4WZgtuoz
- G39K6mnEcVFJESUMITNC/WYI=
-X-Envelope-To: linux-rt-devel@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 015fc34c4ed00886;
-	Tue, 08 Dec 2026 13:58:05 +0000
-X-Mizu-Trace-ID: 015fc34c4ed00886
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9e7a0735-3ffb-4b5c-ab07-8f1030458f19@linux.dev>
-Date: Tue, 8 Dec 2026 13:58:04 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDOHvgeO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3B7A1F0092B;
+	Tue,  8 Dec 2026 14:11:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796739084;
+	bh=qs4CArbUy2c1x98sLPxb1QmeEJW3TM0sJ7mY5x7mv8w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RDOHvgeOlO8COGE+bR5mRmTbep3YTZ3YZsNjkZ5c69bgX9bKKIsQ2CWu0yo/KqE3L
+	 8gBrvtKLwshn7In6ObQ9AdTP2VqHO1iDOEs3T2tKTm9b+TtVjaNgGB5OokJqwqge13
+	 uUWhr9fM7zGOY1imgTnx+rTJ02Z1Vmqeyz+ZJyJRsbTI706+3ijLW9m9QdxQo5E53/
+	 S3/sRNYd5xyqZaJIeP+lq5I5a77uCYpKQL/YJaUwdfWg5jhJKoYdJpRMrrXBq7nnlY
+	 QhYOGotCMspWY5G0SFGH+mxvcJENE93anoTMdulJsbiTlhAtm9CzFPa3iBQTNJAhBj
+	 imuujA7TtdfRw==
+Date: Tue, 8 Dec 2026 14:11:19 +0000
+From: Lee Jones <lee@kernel.org>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: Markus Elfring <Markus.Elfring@web.de>,
+	ShanShanZhang <shanshanzhang711@gmail.com>, mfd@lists.linux.dev,
+	linux-rt-devel@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Abhijeet Dharmapurikar <quic_adharmap@quicinc.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Jia-Ju Bai <baijiaju1990@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: Re: mfd: qcom-pm8xxx: use raw spinlock for SSBI regmap
+Message-ID: <20261208141119.GX12361@kernel.org>
+References: <20261207065439.18991-1-shanshanzhang711@gmail.com>
+ <a9a99a20-1a30-48fb-870b-308dc87d4183@web.de>
+ <20261208090406.214377-1-shanshanzhang711@gmail.com>
+ <d7f436eb-6764-4e59-b082-2d38da91cf6f@web.de>
+ <20261208112626.dXrmhoSe@linutronix.de>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -58,98 +66,27 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] mm/filemap: clear PG_dropbehind only on clean
- folios
-To: Matthew Wilcox <willy@infradead.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, jack@suse.cz,
- david@kernel.org, axboe@kernel.dk, Christoph Hellwig <hch@lst.de>,
- hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org,
- tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com,
- ziy@nvidia.com, bigeasy@linutronix.de, liam@infradead.org,
- vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, apopple@nvidia.com,
- byungchul@sk.com, gourry@gourry.net, joshua.hahnjy@gmail.com,
- matthew.brost@intel.com, ying.huang@linux.alibaba.com, clrkwllms@kernel.org,
- rostedt@goodmis.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com, stable@vger.kernel.org
-References: <20261207195856.2262491-1-usama.arif@linux.dev>
- <20261207195856.2262491-2-usama.arif@linux.dev>
- <axcXMjumrwrtxKOv@casper.infradead.org>
-Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <axcXMjumrwrtxKOv@casper.infradead.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208112626.dXrmhoSe@linutronix.de>
 
+On Tue, 08 Dec 2026, Sebastian Andrzej Siewior wrote:
 
-
-On 07/12/2026 12:29, Matthew Wilcox wrote:
-> On Mon, Dec 07, 2026 at 11:58:05AM -0800, Usama Arif wrote:
->> +/*
->> + * PG_dropbehind may only change on a locked folio that is clean under the
->> + * i_pages lock. Dirtiers set PG_dirty before taking that lock to count the
->> + * folio in WB_DONTCACHE_DIRTY, so a dirty folio may not be counted yet.
+> On 2026-12-08 12:05:32 [+0100], Markus Elfring wrote:
+> > > I would use it in a separate cleanup patch that converts the whole
+> > > file to the guard() API.  This patch is a PREEMPT_RT bug fix and I
+> > > want to keep it to the lock-type conversion only, so I have not
+> > > applied guard() here.  I'm happy to send a follow-up cleanup if you
+> > > think it is worth it.
+> > The desire is evolving also for wider applications of scope-based resource management,
+> > isn't it?
 > 
-> Don't leak so much of the underlying implementation into comments.  It's
-> cnfusing bcause there's no mentin of PG_dropbehind in the function.
-> Say instead:
+> I can't even parse this.
 > 
->  * The dropbehind flag may only change on a locked folio that is clean
->  * under the i_pages lock.  The dirty flag is set before taking that lock
->  * to count the folio in WB_DONTCACHE_DIRTY, so a dirty folio may not be
->  * counted yet.
-> 
-> Except this is miserably bad writing.  Instead:
-> 
->  * Both the i_pages lock and the folio lock must be held to change the
->  * dropbehind flag.
-> 
-> I'm confused why you mention WB_DONTCACHE_DIRTY here.  Maybe because you
-> used to adjust it in a previous version of this patch, but does it still
-> make sense to mention it now that this function doesn't adjust it?
-> 
+> _IF_ the maintainers of the driver/subsystem think it is worth it it
+> could be done in this patch since all locks are touched anyway.
 
+Please take the review comments above with a pinch of salt.
 
-Yes, v1 still decremented it when a lookup cleared the flag on a dirty
-folio, as the code before this patch does. I kept it to explain why the
-folio has to be clean, but the changelog covers that, so I'll drop it.
-
-I'll use your sentence (Thanks!), but keep the part about the folio being clean.
-A folio is counted when it is dirtied and uncounted when it is cleaned,
-both only if the flag is set, so the flag must not change while the
-folio is dirty:
-
- * Both the i_pages lock and the folio lock must be held to change the
- * dropbehind flag, and the folio must be clean.
-
-
->> +static bool filemap_clear_dropbehind(struct address_space *mapping,
->> +				     struct folio *folio)
->> +{
->> +	unsigned long flags;
->> +	bool cleared = false;
->> +
->> +	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
->> +
->> +	xa_lock_irqsave(&mapping->i_pages, flags);
->> +	if (!folio_test_dirty(folio))
->> +		cleared = folio_test_clear_dropbehind(folio);
->> +	xa_unlock_irqrestore(&mapping->i_pages, flags);
->> +	return cleared;
->> +}
-> 
-> The function itself is fine.
-> 
->> +/* A lookup without FGP_DONTCACHE keeps a clean folio cached */
->> +static void filemap_lookup_clear_dropbehind(struct address_space *mapping,
->> +					    struct folio *folio, fgf_t fgp_flags)
-> 
-> Indenting to match the opening paren is a mistake.  It forces a
-> reindentation when function names or return types change which obscures
-> the mening of the change.  Just use two tabs.
-
-Will do, here and in patch 3.
-
-Thanks for the review!
-Usama
+-- 
+Lee Jones
