@@ -1,71 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802987;
-	b=ozXlHTL1cNPZONEIch+bpHHrj7PWIsRr7wg5LDsTJV86goZNx+DC353+VJREx2mZ4UUa
-	 CUqQlkjQUV2lGPXgL8Lyp7+pyAEaRTvy1OLo8SOXe1GuNZTwargWm6tMyBrdASQ+TFgDI
-	 /Ea4cLzBj/8enIvaXtw2+2zZ2mQSFE5geCICIHP9aRXsKzx3Pe1E8LorIP60Dx0ZvMHO0
-	 DH8uN5EC7rYoZufHlGfGwAarQD4Jf6pa9y9C+ywzH4bA+hOi+izLQ4mMYCt8h3ed22DaN
-	 XKBqtIE/Md9DAfNbHTXEoC+GqBK3xnhOlcMSnN+yobOBY86dA17PJwPO06QcLpQP/YQ==
+	t=1796803429;
+	b=mSJGiA9V+h55YNT5pzYAlN3VMn1OiJ8nHnCTCHxzSaC7YUtvwnSlU5zJohaX9qfmC1q7
+	 10ApBBgMj09xKc2/B+M6THuYVptxpzqKsR1E4+YdyRfuZOjd6pPsiXQcW3nRWyXffvWIx
+	 Tu/DjJ/hKeWv+klhzDwnj0GuruYu1jjhW30UkWXsJUZ2fQDJddIB2xgCxiypqs04uWa/U
+	 nbjPpoNduZTIjQa9cfK/fj7Ab8KYsNVGHP6sHltdPKeA0m5qOphEoTMNtFkqQ7nr0JBS7
+	 CFgCbwxp+3S8LyBvgS23KFWfAGXa6osf+jBuSS3vyd/bmQY/i6IjG/bpT4eLhaBpO9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803429;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=9TPu0d2+QrtfMZ6EW+l0Y90V70VxO8LHBYB4a0eBkdI=;
-	b=kZddC77EkGgURZK7NgqhDAE5yUJLrH/yBKJrkyqfwdwTvPBuwINkpZc21bfC5ihTYxy7
-	 V+wmbV2wRSDNQYt74bCslryNp2T1Da0a5vIGgiwfK9+hKtR4pbFJxNuXUoHW9sk84JfQc
-	 X7mk51nX11xqZqkpnYd0amddR+QPoxXIgBcLuiXl/7pLA4Zkg2ydMniOQyW83Imyy062f
-	 Ivj9xaeEj29xdwa24JrS9LMnhgyAEUce/yEPI8npQjQj61xdBtIDy8sqVt7x/MkrLRt4K
-	 y9zRumhurTBpPQV047PnatKuPMGoB5hneapjudW0SQ6ze4P/5wQhwxCL+lqcPKkIFlA==
+	bh=xHS55SAR2hGVkdXjFAmdUswxkQCCdmKS1bGNeDj8byQ=;
+	b=Xaf25e15FsG3F8LbvY2SL+pKUdkAQLgifU1FhnnKq+h57+s2qNBg0sSKAQ4LXILQxY/e
+	 r86mSQyFHyCaaDoy7OxYk8ephULA3PGFsi5VkncNrBkJm02rTve4oII5a3EzEyneAfTAP
+	 Agqx8vsY3HyApfpSrJTInh3VbH0rvlWjpwZNID3q3WwVuIFWY9Uyl4g/QtztS32vdxWft
+	 pBhvne4HE/R9ajiP6ARepx2VoFU0qBdsP79mdl9gOR1md+rvPKRRrc2RscBOtIUiGIYZj
+	 n1UU1VLesolT5p0DPZgQtpISobL/DX8JYEmnguIH8B7cAV6pE30C9bdSnuyIrMe4Cug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="zVIJXub/";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=kiRbbkbu;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=nWQZ0IqD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=k2jPahfx;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13388606A31D
-	for <linux-rt-devel@lists.linux.dev>; Wed,  9 Dec 2026 07:56:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13388606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8260606A31D;
+	Wed,  9 Dec 2026 08:03:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8260606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zVIJXub/;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=kiRbbkbu
-Date: Wed, 9 Dec 2026 08:56:24 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=nWQZ0IqD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=k2jPahfx
+Date: Wed, 9 Dec 2026 09:03:43 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796802985;
+	s=2020; t=1796803425;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9TPu0d2+QrtfMZ6EW+l0Y90V70VxO8LHBYB4a0eBkdI=;
-	b=zVIJXub/DBhpACLMJMrWmTqBTKYbm5E09qsWq5j/qw+xJ1DUO/ujv8cEdeeRXCIv8p5Wlc
-	LRnIIALvqJejJS4naBX531btyLBArg6aCj/s1OpPHR+wVPnQpbH9u4aVnM0ND9rScuc5+y
-	YvhOYEfHbhTM4NwBRaCVbKOL//lIOSkKSDh0J9N368KzfexulRvsjL5nkjTWHoURw0FJsA
-	QtWu70dnVNCItslzNRlOwB9C4FVXNUhfhYY8axq8dV/uwh6uNtucJ5x8vyzO4nru41S0+B
-	iSBjxjOvXjoBS6z7Wb2aP1/r0mRfGGQX0lgeEhK3u7ViS9V82YSVC6JbAphxnA==
+	bh=xHS55SAR2hGVkdXjFAmdUswxkQCCdmKS1bGNeDj8byQ=;
+	b=nWQZ0IqDXuxyv4Uau/nE4TNM8URqyl0RSljiIGkY0hAQZ8qJtjXVtirfT+e3DzpFAgbMxE
+	nyFZaXzhh4+ZEPecQqIhvmtUBmAXXeeHPodKV3w0jNRnBHa0pIC6EkthdSuwV+9Ok/2c43
+	zE8Egih1SSddgBkLrc17XXZPcvViVmvixUZcViL6umKuhyOrKvNsOxVmMhica3w+q9TkwT
+	fVRiPwSYiZ6MrE7ynNVfVyWNw+1l+yrwkg+uaZUEvW9ibJu2YCd50FTrJOKEFCfh/tcZhz
+	g9rBMAKZ+fdJ4EOniQr7KLY3uzSCD5l1/YobnB/1zwejpIIbBuhQAs0nyHPXaw==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796802985;
+	s=2020e; t=1796803425;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9TPu0d2+QrtfMZ6EW+l0Y90V70VxO8LHBYB4a0eBkdI=;
-	b=kiRbbkbuksDqKeVr4PA6oF4hNvfWypaIyOS1AEbJmBv9Ks338yutEEfh8i1KKhHUm3FdCr
-	2wJTx99F/Ja4cXBw==
+	bh=xHS55SAR2hGVkdXjFAmdUswxkQCCdmKS1bGNeDj8byQ=;
+	b=k2jPahfxnml3feWrbKliz8/4ma1kf4tfvanZTvrhIxbpKLlr5V+bEZnzJJByTC/aPTdJR8
+	7uvCS66wMtRnx1Bg==
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Yiyang Chen <cyyzero16@gmail.com>
-Cc: Clark Williams <clrkwllms@kernel.org>,
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Liu Ying <victor.liu@nxp.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Clark Williams <clrkwllms@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
-	Thomas Gleixner <tglx@kernel.org>, Xin Zhao <jackzxcui1989@163.com>,
-	linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] softirq: Limit the BH count warning to RT BH lock
- users
-Message-ID: <20261209075624.8aCiWfjl@linutronix.de>
-References: <4103eb7e6caea1afad16e5523ded3f2a30c40ee8.1795455101.git.cyyzero16@gmail.com>
- <CAD_b051YJ-sMxNm+mCbD0j8==3ph=WHqwNzS5a3SujA528cnEA@mail.gmail.com>
+	Dmitry Baryshkov <lumag@kernel.org>,
+	dri-devel@lists.freedesktop.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] drm/imx/dc: use raw spinlock for interrupt regmap
+Message-ID: <20261209080343.7BM-0n1P@linutronix.de>
+References: <20261209025046.221514-1-shanshanzhang711@gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -77,16 +85,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CAD_b051YJ-sMxNm+mCbD0j8==3ph=WHqwNzS5a3SujA528cnEA@mail.gmail.com>
+In-Reply-To: <20261209025046.221514-1-shanshanzhang711@gmail.com>
 
-On 2026-12-09 02:03:52 [+0800], Yiyang Chen wrote:
-> Hi Sebastian,
+On 2026-12-09 10:50:46 [+0800], ShanShanZhang wrote:
+> dc_ic_irq_handler() is installed as a chained interrupt handler with
+> irq_set_chained_handler_and_data(). Chained handlers run in hardirq
+> context. It reads interrupt status and enable registers through a
+> fast_io regmap.
 > 
-> Friendly ping on this v2 patch. Please let me know if anything else is needed :)
+> Regmap implements fast_io with spinlock_t by default. On PREEMPT_RT,
+> spinlock_t is sleeping, so regmap_read() can sleep in this atomic
+> context.
+> 
+> Set .use_raw_spinlock so regmap uses a raw spinlock. The protected
+> accesses are MMIO register reads and are atomic-safe. Behavior is
+> unchanged without PREEMPT_RT.
+> 
+> Fixes: 37571feb6c08 ("drm/imx: Add i.MX8qxp Display Controller interrupt controller")
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
 
-Thanks.
-
-> Thanks,
-> Yiyang
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
 Sebastian
