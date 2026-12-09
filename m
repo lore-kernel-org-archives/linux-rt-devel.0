@@ -1,54 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.224
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808902;
-	b=gZ8TcuoFAPZatKkauVMwW2tQ6aQ0etRp5vdaeB6bVjv/Ba5CNH4RpE7bdIjx529vxepH
-	 mBNvqvnzrTuJxMj0kbJA4FmbByhVxoVfa+2uOup889fl56GOro2xRVEuY5fLJCkx0NtY5
-	 ILDR2DHZPMnve/hyNrAF1rU3nynTfZcAj/Smw9fLMQ7B+SeUvpsZ8yQehS/xYaHfQrTpa
-	 qVsUY9gEDaEmy1OXS9dVd51g941jBPy/8bG+ib4DivJ7AMfGY43yUyFQesohtDQr8AX4a
-	 Ssn/Cq5BhA2FX0CaJa9hIjWD5grrk2G3x8/LkfsaJwCu8gVrF4SHxEwks53EtqLU9Hg==
+	t=1796813523;
+	b=NHkcNi2NC+LJYGWPsIHUUPSpQEL13H8Cj2V9k5VmmwM5+yQSRS43jHimpdZ0uudUsSUx
+	 GsQx//5BmiEQOHuxMIKXLjtEgdtBRuQP1IuRQgnunxtq2po+KJ8MY41Ky7zAohp23ZQ8c
+	 FUldb8cWLS5WHiTF9IIvexd5cOB4E8wBevBaUZT9IjRvoeoySgkruE4jz0WwugIqKnsq0
+	 JJ2AtxaIjf9paCXmCe0/OXFYxYisLXldzjWI8kRzbp3ftwZj+PdMCBq62wzxVUPwPtmNd
+	 OvfhJ8K5w9DaNv1zf7aIXUB925zzOM9aoJKZaxSNyUcwo+vsYNihcvNkxbiT8ApjcHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808902;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=llRnJZSKinaMLOoaV12cVzRjTitW3gjJED5u07/WRSw=;
-	b=LRqzD+CVUMCbgfJWJcw4Pi/aGqAtMFEzT3idQi4YQWtY6vfSinMlF7aH/x0/7Y1l6Bzq
-	 9VNkyK3Nf2mfhDOIisM3PCtJxhfpF4CQtAUY86OMKHt0AGhbxoFkuFugwz0bh+CUYGixh
-	 sO1rVUhxZvqM+UYpROopTJJWuIcBxfeqY/eaVXGiZ/ynNwm2MUc3BSYVNwW/hTkuJhDzc
-	 Yhjq8mDPg/jg3d8/h4B3aTk4wQMeWY6/0iCYN4RbD7EaST435OhoznLmJITr1ifeW/592
-	 Z4Z691WEUC/KCYYdMDhvaJjM4WWro2DG36ubryAHF5Kwvz76z2b5e3mixnlPq93BQkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796813523;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=cQ8MlMMtFxsRURfGU4y6Qa9XG+6W9p6dDIKztrjyriU=;
+	b=D/6KCd7VgeCSYlJ0P2txTk29+Trb+ExSRNj3taENyBEW0d2Df/PmPMB0szs9MnNZFZTy
+	 /5vxbz0CyqlCMzh9UJlS9sqsh1N8imaHYOsRXLbYJB44IW3a6ZhA0x2t4vXOtTeL+tzKU
+	 hrSqJv6Rj7fNKDOXjFrr+KnfsxdrasFD6ekM+MQrpenYycatHQ0eTsDcdgi7WWR67WFkA
+	 XZ2TE3MM6RZIhDRpKvk43DAdfr03iLL1X/bZgAmmbClpR3//wT0WK6m8bLpWyfk1KWJ77
+	 JlPenRKeVdyXrseBgAhEMjj7mfgx91wvcuaPH0RQaqIPpOZZPplWQ5U3wK1NHdPUq9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="EhMN2Gm/";
-	arc=none smtp.remote-ip=95.215.58.224
-Received: from mta1.migadu.com (out-224.mta1.migadu.com [95.215.58.224])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Qte/kMCo";
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23AAC606A330
-	for <linux-rt-devel@lists.linux.dev>; Wed,  9 Dec 2026 09:35:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23AAC606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26EEC606A32D
+	for <linux-rt-devel@lists.linux.dev>; Wed,  9 Dec 2026 10:52:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26EEC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EhMN2Gm/
-X-Envelope-To: linux-rt-devel@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=NorZTWe/a+D0sywlQVIg/Lo6sDgAHVcVzc/u/UGEeWU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796808899; v=1; x=1797413699;
- b=EhMN2Gm/Ey7ng1Y6nFnG7THQjchsH5PIY9bxOob+5dFJFXOJrKBbTeOoUoh7vlx/wjuoKNfo
- Rs8F9hRrn4N2LCFxXAL8xh0l4X7Z5FN/mubrSEIWMfBthjwg1u8llGIsnjMJ5ug3iRQsfg2t+hG
- xH3j2MI7HwSDrSXuqgp9o03Y=
-X-Envelope-To: linux-rt-devel@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 5a33c9d26806846a;
-	Wed, 09 Dec 2026 09:34:59 +0000
-X-Mizu-Trace-ID: 5a33c9d26806846a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <a387a40c-c453-4ccf-92a3-d00865e5209c@linux.dev>
-Date: Wed, 9 Dec 2026 17:34:53 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qte/kMCo
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f0634667aaso10428345ad.0
+        for <linux-rt-devel@lists.linux.dev>; Wed, 09 Dec 2026 02:52:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796813522; x=1797418322; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cQ8MlMMtFxsRURfGU4y6Qa9XG+6W9p6dDIKztrjyriU=;
+        b=Qte/kMCo36aTtxXrE8S+VoKhIii561Rtrq907fAwyg0/3UBm3nD2q71kVbsaN0XeGj
+         ZlSfFbhDrXCmsHSrlY+E6i30jhcsFLH3+Ddsk8wkVcOBNxHmULx6g6RAPgSW9cuy9Xz8
+         YHU9Jq6QY+XNSklWIEUCVK2ULOKww+WCi97Y+4TIaQTaixW6bOnCOqu719DzCSbyzOym
+         tfFJwc4vu9a8eQmtxV62Sf9Z/hMTxGCEcvJsfnC6Li6xbqlJntcVQ97HqWHujSiKMfYj
+         5aQdklxBPbPBm6crSpQK1dgJiDlMIXk8d33SpRRGVC+xFN2JhcrzExM5quw5myZsSvSY
+         nIvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796813522; x=1797418322;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cQ8MlMMtFxsRURfGU4y6Qa9XG+6W9p6dDIKztrjyriU=;
+        b=q8OP07DPZ6EvKjyVovFYggbosnnU7iZ5md5r7vsjYLFbkkwkCXb6eHhGbfZuf1tvVZ
+         KFyFHf/tSL0p+1uWI6KgfkMPH1zzfJ5NVteWWW6O10mB43LXv4dIZt68k+yEXZMd9msx
+         ARGOd2kJBjIjaYh8D43iNyGsb9fj8CilCbM/6heaZoRS7Pp3u0BPs9LAnGTm+y5odSWZ
+         2C5VB7stpHxBswQLzS0Z7DICB86dZLNtRt/Fn5+7HZS/GutIUCG/NRzlI0gYKpqMYE/F
+         3hV+EXXUsvwhA5Mu/NnFF4BLwY6yUtDuAID4Rzun7j59eNg172Ify95PZOPvjMKR1N8N
+         Po/w==
+X-Forwarded-Encrypted: i=1; AL+hErFs8fZ3zDi2IgJUnDQOsOSoRBkSgawWY5aRd9sIoZb8ulI6o87WhmFCbL77G2Vh76Tb2QSc8ZLL+2j+ENG1Hg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHZGwxLejlf5Dcbhi1LJJ1sNQYVsK2pViUkTH/vX2FWa1H/auoe
+	7PyKxU0L7aLpTpmiHS6fRZo8jRqdz4kBrqcXoazNXRXpQxlQa7/FQlZy
+X-Gm-Gg: AZFdTZd7K+9YR835Beej0HL6whnDB+G5GpL3jA3m1L7A5O95TseuYCoEtuwLaMHR5ci
+	ZFtsXJUF5vf3UwC98T7ES9wKJ4Bcz0K56wFHXfN407M+fMw8XdJ3mXYvSHLnFr+sMBDm+awmT1k
+	xBwUslhhzn1AAJv+a83KJQ6bqDOuYsr5NsnHzDApu4/e9xgIEKbyhwp0KBIJsTsJwtOmBw4n+kZ
+	KOV7Kw8xsssIdSWohlcUMPzH2d9SaOK9n8BSRCdvk9KDzTjVxmxxrYdrS9BnZs1GJ3pIuw14ztw
+	F16VbkijWC0b6hdeCKlq+XTrshQOwh9LWWcDzAWrBOfj37xaMXtbBz2/55xqV3I+JW6FSm7Pd6b
+	4iM498FsbZbqbtPhh+9SVIUW5s+XzyQI57M6iuFdQUAw1y3ZzoKUWfNgFe4FSLFb5Vb6Py8w3Rh
+	AAoByXX5IXZjmfMHrAE+s9jmz0PzJXegch17HveSsgqTUGz7x0J4jWZy8N8+XcNNXWx2G6r5Wcj
+	To0kuJQbABGWLG7HjN2uF6aEvpU9A1Ogh1u7KxsmPjEd3S1NSlDK2vqKmyqqc8PVJ2TKKP7yU4i
+	VqvlmBh6iWGaoJ1tLh5z/lHZLISI1HjRX88k8lGg
+X-Received: by 2002:a17:903:fae:b0:2f1:185d:b2b3 with SMTP id d9443c01a7336-2f3fe7d3456mr44559545ad.15.1796813522448;
+        Wed, 09 Dec 2026 02:52:02 -0800 (PST)
+Received: from shan-YTG-XXX.. ([209.33.160.121])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3de237sm13835435ad.50.2026.12.09.02.51.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 02:52:02 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: Ulf Hansson <ulfh@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Xin Yin <yinxin_1989@aliyun.com>,
+	linux-mmc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] mmc: meson-mx-sdhc: use raw spinlock for the regmap
+Date: Wed,  9 Dec 2026 18:51:52 +0800
+Message-ID: <20261209105152.260987-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261209081634.ZQ9pFasM@linutronix.de>
+References: <20261209034654.237594-1-shanshanzhang711@gmail.com> <20261209081634.ZQ9pFasM@linutronix.de>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -58,77 +108,28 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/3] alloc_tag: do not leak module tag areas when
- removing them fails
-To: Suren Baghdasaryan <surenb@google.com>, akpm@linux-foundation.org
-Cc: david@kernel.org, liam@infradead.org, vbabka@kernel.org,
- hannes@cmpxchg.org, brendan.jackman@linux.dev, ziy@nvidia.com,
- bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
- pasha.tatashin@soleen.com, pyyjason@gmail.com, usamaarif642@gmail.com,
- linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, stable@vger.kernel.org
-References: <20261209020219.509452-1-surenb@google.com>
- <20261209020219.509452-3-surenb@google.com>
-Content-Language: en-US
-From: Hao Ge <hao.ge@linux.dev>
-In-Reply-To: <20261209020219.509452-3-surenb@google.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Hi Sebastian,
 
+Thanks for the review.
 
-On 2026/12/9 10:02, Suren Baghdasaryan wrote:
-> release_module_tags() removes the area of a module, and the padding in
-> front of it, from mod_area_mt with mas_store(&mas, NULL). Storing NULL can
-> merge the range with its neighbours and rebalance the tree, which needs
-> new maple tree node allocations (with GFP_NOWAIT) and therefore can fail.
-> If the allocation fails, the area stays in the tree and still points to
-> the module that is going away. The maple state is left in the error state,
-> so mas_prev_range() returns NULL and the padding is not removed either.
-> If the allocation fails when the padding is removed, the padding is
-> leaked.
-> 
-> Use mas_erase() to remove the entries. It retries the allocation with the
-> tree lock dropped and cannot fail. Dropping the lock is fine because all
-> the changes to mod_area_mt are serialized by codetag_lock. Marking the
-> area with unloaded_mod replaces the entry in place using mas_store()
-> which does not allocate and therefore can't fail.
-> 
-> Fixes: 0db6f8d7820a ("alloc_tag: load module tags into separate contiguous memory")
-> Closes: https://sashiko.dev/#/bug/linux-55c2bd22-02fc-49f6-9ee7-e43117224340
-> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
-> Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+On Wed, Dec 09, 2026 at 09:16:34AM +0100, Sebastian Andrzej Siewior wrote:
+> However, this has been like this since day 1. I don't understand why
+> this is split into two handlers. Couldn't this be just one?
 
-Reviewed-by: Hao Ge <hao.ge@linux.dev>
+The primary handler only reads ICTL/ISTA to identify the interrupt and
+wake the thread. The threaded handler then does the slow completion
+work: meson_mx_sdhc_wait_cmd_ready() polls with a sleep interval,
+meson_mx_sdhc_reset() uses usleep_range(), and the driver also unmaps
+DMA before calling mmc_request_done().
 
-> ---
->  mm/alloc_tag.c | 14 ++++++++++++--
->  1 file changed, 12 insertions(+), 2 deletions(-)
-> 
-> diff --git a/mm/alloc_tag.c b/mm/alloc_tag.c
-> index b4e55bbf57f6..7c12053445fe 100644
-> --- a/mm/alloc_tag.c
-> +++ b/mm/alloc_tag.c
-> @@ -1087,10 +1087,20 @@ static void release_module_tags(struct module *mod, bool used)
->  		used = false;
->  	}
->  release_area:
-> -	mas_store(&mas, used ? &unloaded_mod : NULL);
-> +	/*
-> +	 * Replacing the entry in place does not need new maple tree nodes and
-> +	 * cannot fail. Removing it might, and mas_store() allocates them with
-> +	 * GFP_NOWAIT. A failure would leave the area reserved forever, with a
-> +	 * stale module pointer in it. Use mas_erase(), which does not fail.
-> +	 */
-> +	if (used)
-> +		mas_store(&mas, &unloaded_mod);
-> +	else
-> +		mas_erase(&mas);
-> +
->  	val = mas_prev_range(&mas, 0);
->  	if (val == &prepend_mod)
-> -		mas_store(&mas, NULL);
-> +		mas_erase(&mas);
->  out:
->  	mas_unlock(&mas);
->  }
+The IRQ is not requested with IRQF_SHARED, so I agree that the
+ICTL/ISTA decoding could move into the threaded handler and the primary
+handler could be NULL. I kept this patch as the minimal PREEMPT_RT fix
+to avoid changing the interrupt completion model. I can post a separate
+followup for that if you prefer.
+
+Best regards,
+ShanShanZhang
