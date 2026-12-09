@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796835410;
-	b=AcR7XEnuaXtp4wTR/eFLaWlv9ID0ueNyLEOei5CX0ztHrFbBhQXCNPTasBrkNrieQg8f
-	 dS2DioiTewr9aJggdr10DVBRE2Z6P2zq5owoseaFpXm/06wnFD3LSwpCFMyMUGA94oDlB
-	 Kf+Cq3ddqa02SM3FdpS/VIyoAymNephnakoSUkzWNVNbaA7MNHmtjkVAzHieXCsS4E26P
-	 vAJePdkKEcM3NtPEWQXBHEWR+UqT9CnuE9r7PXBZjWE8IOgPKICEUNUloTOdPH1J5Pmdb
-	 TBspoZAOqAxN4AknB0vAC+MowSPNcVGugCSShCedrl5TXTtcSnpAFwueDgFxaeEE/pg==
+	b=rKq6Z4wCNqKhT1NHrRag8twr1+amayykYGYZIKPURlk1a1E8GWKYElrnK/riXeyb6coF
+	 1zB4GPS8FmIrnoI7KV+KFJHE9CGJA5Rt2thE5cA0tFdOhp8TUGwvq1iNUExeYFWLRksrw
+	 AkhqwkFz7GHblrpBUwpxLTqIm8XG0IOp32iYXee5HMJOedUpzqIegQPEdyND9a6DN7ug2
+	 QZGBBG4rd4Qe8fVqE3W1B4yN/U8fo/kuVLDfnLyuklOtcEL20DsBnj1LYiWrdoz6OqDKM
+	 sVskIbFjMjBIAqbWRSnGezf5IU4JZp9TC5XAWQQyDIYOTlgBpzj9yzE9m29qsf1zi7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796835410;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=LYqvhTh0R+EamZVxSVPLe7DDOsudoww/GX1G+Kom0RQ=;
-	b=aEOrP5UnllvDmEHBlQ5iFeL2LNbbUMgNLEebxqviHUkR7mdaC2Bqlr8g+qZ1P28daJXq
-	 aQWoz2IgfVIzaPhmxBwfXKmiNB4mZg19/PFEw+LtnAe/nsJXUns7GAMGjxoNBGdbluMhv
-	 /pKOuzv+TUdE32R9+N01658dz+0e5obcqrsGcWWcEUc4OHGyN2EVF/r5Wz+v9qFT8D7ni
-	 DvF8gs5Lh99k/HYpZhgIORDsAnGbsz9/g3npUF3S1sBsE8796PO8/pSrRPa6CmFAKyoyo
-	 yzDpy+A9kBMVJEnMbwQwbBD4XhPzqWmaoikUj5RUk5Eu8mqW+zmv1hyDWPBXoqPw5IQ==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yGsuRs3XGEeS9Dr2pJoA4xdbB5IC9NHbW60bbt7wclc=;
+	b=dozxl3fuLJ7GOAsgs5XgY7EQjGyFiWARnSFSauyixSxkol+9MQHRDCNONu1JqXuWuilz
+	 kSjYtdzZTF2lja1UVofHKOTeEdK7IoIKaMQBk5ukpruz0n4sfOMpVbryANmFwNvNcV3Ub
+	 MbiLryIbQ6OEC6jolpsju8e81I7gBBWjU3pYDAuauaeikOk7zv6tbQ2hsHlZ4+dWoP8x1
+	 8/EQajvrRalr0grgYTlUBW1s27LrlmSw4cLwg0jjZwfXzErAMVPK5/lSZDXh6Md7DsgoO
+	 7VjqzFmFO4g2wfFTpfa9R4K6YOc7iDGd3q/saQTWyZC8lawMDgc8jO+yIR8zGop9Atg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=nn0ewrmS;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=kCnCdghv;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77781606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7769B606A32D
 	for <linux-rt-devel@lists.linux.dev>; Wed,  9 Dec 2026 16:56:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77781606A338
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7769B606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=nn0ewrmS
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=kCnCdghv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1796835401;
-	bh=LYqvhTh0R+EamZVxSVPLe7DDOsudoww/GX1G+Kom0RQ=;
-	h=From:To:Cc:Subject:Date:From;
-	b=nn0ewrmSm4nWfGzzF30jsZVd2u6LSA3s1yOzsmnQBb23LvivuXam3+QZP2H0tbIO9
-	 lJUQtEVS+Lat9pGktuWqskJpUpMRk62TLjpJsEfJ6wZH8Rt3CzutvbZoOU6RQs8bDJ
-	 HumSnCH/1/iYOEAz1kTTTYE48X5DhRtxktsFGbZZ4ciRb5vGNREN87DFgYsJTxNcPH
-	 Qr1tCnYMuYXee8748YX6BZdN+m4RCojxHXkCyNnscPRK42jvfiYmkqeAXw9PjADvzR
-	 ts1EHiJ2nzPiepreRkcccFbvd5190oRKgIFfmOprdPGX3NiBtMbrqMZPdz24a1iC72
-	 UARViqVG/SMaQ==
+	bh=yGsuRs3XGEeS9Dr2pJoA4xdbB5IC9NHbW60bbt7wclc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=kCnCdghvwf28LGOMaV2/Z+WP5AaZ1WHSU3jA7c37i8wzZ0PEKRAljSyl+oV31Fy40
+	 e/Ki8Gyd3i37toS4b/JIC6TalHEpkmcRRZdIcQc+Y82m6+3Jkr3vqS5muzyq0bOts8
+	 0itSp5p8BCILCLh7Px1MHWMGXcADAQrxxYFO4d5UL/xMzbnp8oy8orpXY4SQ2DgRTU
+	 3SAX0A9Xl3DGqW9YCkIFTQMoXKEPCzazI1OorejXHDHBOzuqdVxh85930i2npZ5UXp
+	 OkAOiTNLSVuHtb/57RqR5vsLq2lhvxTxohAmmGR2zN0iuXIYD0y8l8A+L2ueXQfuo7
+	 NABycprThmvSg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jl26x4mnVzcqD;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jl26x5ntvzcqF;
 	Wed, 09 Dec 2026 11:56:41 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: peterz@infradead.org,
@@ -63,11 +64,14 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	juri.lelli@redhat.com,
 	linux-kernel@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH v3 0/8] locking/rtmutex: priority inheritance fixes and tests
-Date: Wed,  9 Dec 2026 11:56:29 -0500
-Message-ID: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
+	linux-kselftest@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 1/8] locking/rtmutex: Stop spinning on the owner when the waiter is woken
+Date: Wed,  9 Dec 2026 11:56:30 -0500
+Message-ID: <20261209165638.570115-2-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
+References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -79,118 +83,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Peter, Thomas,
+rtmutex_spin_on_owner() does not abort spinning if the task state
+returns to TASK_RUNNING. This can happen if the task receives a signal
+or timeout. It will continue to spin on the lock as long as the owner is
+on the CPU and so delaying the processing of the signal or timeout
+condition.
 
-This series fixes four rt_mutex bugs, and adds tests that catch them.
-It also fixes a timing assumption in two futex selftests. The bugs came
-out of the work on "sched/deadline: bandwidth accounting fixes and
-selftests". That series no longer depends on this one. A later deadline
-series, on priority inheritance, has a test case that needs patch 4.
+This affects PI futex users in general and ww_mutexes users on
+PREEMPT_RT.
 
-The fixes
-=========
+Stop spinning when the task state changes to TASK_RUNNING. Return true
+to let the caller check condition again instead going to the scheduler.
+Skip this in rtlock_slowlock_locked() which can not be interrupted and
+always needs to acquire the lock.
 
- 1  Stop spinning on a running owner once the waiter is woken.
-    Timeouts, signals and ww_mutex wounds are then no longer delayed.
- 2  Initialize the ww_mutex context of a waiter, so that PREEMPT_RT
-    reports PI futex deadlocks again.
- 3  Clone a waiter's sort keys as it enters pi_waiters, so that the
-    owner inherits the right priority.
- 4  Continue the chain walk at an owner whose top waiter changed, so
-    that the next owner gets the new priority.
+Fixes: 992caf7f1724 ("locking/rtmutex: Add adaptive spinwait mechanism")
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: stable@vger.kernel.org
+---
+ kernel/locking/rtmutex.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-The tests
-=========
-
-These patches add or fix tests:
-- Patch 5 adds futex_lock_pi_inherit to the futex selftests. It checks
-  the priority an owner runs at, and the EDEADLK of FUTEX_LOCK_PI. It
-  also checks how late a timeout or a signal ends a wait behind a
-  running owner.
-- Patch 6 adds an ABBA with both owners running to test-ww_mutex.
-- Patch 7 makes the futex_wait and futex_waitv selftests wait for their
-  waiter to block. They slept 10ms and called futex_wake() once, and
-  failed now and then in loaded guests.
-- Patch 8 adds the case of patch 4 to futex_lock_pi_inherit.
-
-On v7.4-rc1, each fix has a case which fails without it. Each commit
-message names the case and the configuration it needs. With the series,
-these cases pass, with and without PREEMPT_RT. So do the locking API
-selftests, locktorture's rtmutex_lock, and the futex selftests except
-futex_requeue_pi. Two tests fail, on v7.4-rc1 as well:
-- Without PREEMPT_RT, futex_requeue_pi times out.
-- The stress part of the ww_mutex selftest fails with -35 (-EDEADLK).
-  Sebastian traced it to the timeout added by
-  commit cfa92b6d5207 ("locking/ww_mutex/test: Make sure we bail out
-  instead of livelock").
-
-An LLM coding assistant wrote these patches, their messages and the
-tests, under my direction and review.
-
-Changes since v2
-================
-
-- Patch 1, from Sebastian's review: the spin returns true when the
-  waiter is woken. The caller then checks why, with no call to the
-  scheduler. Only rt_mutex_slowlock_block() asks for the check: the
-  lock handoff alone makes an rtlock waiter running. The message is now
-  Sebastian's text, as he wrote it in his review. Steven, the code
-  changed after your Reviewed-by, so I dropped it.
-- Patch 2, from Sebastian's review: the message now starts where
-  ww_ctx is left unset. It shows how FUTEX_LOCK_PI reaches the chain
-  walk. The code is the same.
-- Patch 4 is new. It moved here from v12 of the deadline series [1], as
-  Juri suggested: it fixes an RT priority bug too. Compared with v12, it
-  removes one check instead of two. The walk still stops at an owner
-  with no pi waiters left, because remove_waiter() starts its own walk
-  there.
-- Patch 5, from Sebastian's review: start() is now start_pi_thread().
-  abs_timeout() normalizes the nanoseconds with a loop. A comment says
-  why the thread stacks are small. The test comments also say which
-  thread does each step.
-- Patches 3 and 6: wording. The test comment of patch 6 shows the ABBA
-  as a diagram.
-- Patches 7 and 8 are new.
-- Sebastian's Reviewed-by on patches 1, 2, 3 and 5. His Tested-by on
-  patch 6.
-
-The v2 cover letter lists the changes since v1.
-
-Based on v7.4-rc1, 6628e7d4c6b2. It also applies as is to tip
-locking/urgent (ba420d5fc5d3), locking/core (366f9b2ba4bc) and master
-(55db4eee52f2).
-
-[1] https://lore.kernel.org/all/482c6c8e24d0aec9e9e875b14087fb465034fd6b.1795771148.git.mathieu.desnoyers@efficios.com/
-v2: https://lore.kernel.org/all/20261108141347.1525532-1-mathieu.desnoyers@efficios.com/
-v1: https://lore.kernel.org/lkml/20261106235931.1478800-1-mathieu.desnoyers@efficios.com
-
-Mathieu Desnoyers (8):
-  locking/rtmutex: Stop spinning on the owner when the waiter is woken
-  locking/rtmutex: Initialize the ww_mutex context of a waiter
-  locking/rtmutex: Clone the sort keys in rt_mutex_enqueue_pi()
-  locking/rtmutex: Do not stop the chain walk at an owner whose top
-    waiter changed
-  selftests/futex: Test priority inheritance on PI futexes
-  locking/ww_mutex/test: Time an ABBA with both owners running
-  selftests/futex: Wait for the waiter to block in futex_wait and
-    futex_waitv
-  selftests/futex: Test a chain walk past a moved top waiter
-
- kernel/locking/rtmutex.c                      |  42 +-
- kernel/locking/rtmutex_common.h               |   1 +
- kernel/locking/test-ww_mutex.c                | 250 ++++++
- .../selftests/futex/functional/.gitignore     |   1 +
- .../selftests/futex/functional/Makefile       |   3 +-
- .../futex/functional/futex_lock_pi_inherit.c  | 826 ++++++++++++++++++
- .../selftests/futex/functional/futex_wait.c   |  22 +-
- .../selftests/futex/functional/futex_waitv.c  |  21 +-
- .../testing/selftests/futex/functional/run.sh |   3 +
- .../selftests/futex/include/futextest.h       |  21 +
- 10 files changed, 1145 insertions(+), 45 deletions(-)
- create mode 100644 tools/testing/selftests/futex/functional/futex_lock_pi_inherit.c
-
-
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 5a9534c715b8..0ea27f442d03 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -1494,7 +1494,8 @@ static __always_inline void __rt_mutex_unlock(struct rt_mutex_base *lock)
+ #ifdef CONFIG_SMP
+ static bool rtmutex_spin_on_owner(struct rt_mutex_base *lock,
+ 				  struct rt_mutex_waiter *waiter,
+-				  struct task_struct *owner)
++				  struct task_struct *owner,
++				  bool check_wakeup)
+ {
+ 	bool res = true;
+ 
+@@ -1510,6 +1511,11 @@ static bool rtmutex_spin_on_owner(struct rt_mutex_base *lock,
+ 		 * the rcu_read_lock() ensures the memory stays valid.
+ 		 */
+ 		barrier();
++		/* If became running, trylock again or abort (signal/
++		 * timeout)
++		 */
++		if (check_wakeup && task_is_running(current))
++			break;
+ 		/*
+ 		 * Stop spinning when:
+ 		 *  - the lock owner has been scheduled out
+@@ -1531,7 +1537,8 @@ static bool rtmutex_spin_on_owner(struct rt_mutex_base *lock,
+ #else
+ static bool rtmutex_spin_on_owner(struct rt_mutex_base *lock,
+ 				  struct rt_mutex_waiter *waiter,
+-				  struct task_struct *owner)
++				  struct task_struct *owner,
++				  bool check_wakeup)
+ {
+ 	return false;
+ }
+@@ -1665,7 +1672,7 @@ static int __sched rt_mutex_slowlock_block(struct rt_mutex_base *lock,
+ 			owner = NULL;
+ 		raw_spin_unlock_irq_wake(&lock->wait_lock, wake_q);
+ 
+-		if (!owner || !rtmutex_spin_on_owner(lock, waiter, owner)) {
++		if (!owner || !rtmutex_spin_on_owner(lock, waiter, owner, true)) {
+ 			lockevent_inc(rtmutex_slow_sleep);
+ 			rt_mutex_schedule();
+ 		}
+@@ -1890,7 +1897,7 @@ static void __sched rtlock_slowlock_locked(struct rt_mutex_base *lock,
+ 			owner = NULL;
+ 		raw_spin_unlock_irq_wake(&lock->wait_lock, wake_q);
+ 
+-		if (!owner || !rtmutex_spin_on_owner(lock, &waiter, owner)) {
++		if (!owner || !rtmutex_spin_on_owner(lock, &waiter, owner, false)) {
+ 			lockevent_inc(rtlock_slow_sleep);
+ 			schedule_rtlock();
+ 		}
 -- 
 2.47.3
 
