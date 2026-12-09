@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759965;
-	b=KMG6NWhzyClKgyIFTR2BVX7X1liRnU2m0Hvn1IbPV+R4TU0G1CI5genZOfjfRD70HLPV
-	 wvaQgXlriX6ILCwdEqdUh87ozF3L3mqIDBCDy9Hgr6pVq9OECDvN36uastWZ95LMucBNy
-	 E+ESHhPiQYjrXRZM62/A51x5x+LS2k63YDJnr2nsI6ZiTVAERHiUuv0uKIaUYZdEahGOW
-	 NYz5gfnRWjwEh/b94mJlO7d6SoKZ7RxD+SaT5ZF088PrEMNBu1hG+RCHWhukJPt4PKg0X
-	 QtTpmJh1+z7SgZVwNI3eudCw3WhSszyGcWYaEqbPCLXqEG4VtwvF8V2HclgrPMiBYGw==
+	t=1796781746;
+	b=MJNe4ONZCnp0r/CeRPsd2z8PAIOv07YWOgvBcSTpgXNNmaaGZhcTfODX3DFI3GxiYzHU
+	 RlIMlpXsRFDoE0Dna6mndBprDOnVFMojnxt08eEeoMrEnyMoiNQL1WeHRS5sOu8gpgdcl
+	 aNlY+dLLJ4++FwYFFIgN8P05hCCe3ftzOiWxi5FixhxmR8m9Xop2F2SsmwT0Du7ooeaU8
+	 o1OTBl1ZgpYVXeyCWyaAWY/Pj1MzjiYsB+wKAIIL7+2Ac+MBAxpAoNz2QJ57o1fQE+DOu
+	 o8TwRW9cpXoDIkjir49HyeYBE+8RAhbmpskBBakyG+f/NrDMgUj95v6k2v8JtKcowLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759965;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mNqRB4MmDtQ1Cvzp7mSNF3Y0Va8nNO/1yBFftKxC28Y=;
-	b=afchOzlMzm+od0n9/2NUHLrkAD0ZEVIDYs+GFyozrXO2YsOXrn16ruJIm/ZIwa3KVVM0
-	 TE14ULZMP3gWromwfHQOZiSkR6fAXzLJHQgFPrd8nkjexs3CAocN6zEqcM3AXjSt0Fjxl
-	 /sxvyEUC/tXTW/NmjrYkB2aDE/l5QoZNZY/dOpTW9DnZ1v+4JywMhkX6iJgwjgCKPyECD
-	 0xzHuUMBbgAYif79QFNUiVMpX8ZCCt1AjdOEXWy+MGzMwgCmd/bClY5HMaN+7D3yscRR3
-	 9otEZnZ5Nt5WHS2S+BBipTwBYQ1jbK8tM6CxX5Wg4araQSow7tFQpTPzrWaZ6ir1JqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796781746;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=mX6gmMQ9lq3xnflWOzsyepkysNwX4VXKJuyShjJ5E1s=;
+	b=gyTQZtsBG6+vw1jt1c5+VsbRcd1IhSEFZrWqXpRncRdesZefIwINXxD3b/WSF5vyU5/h
+	 1mjMJr/YIVYNBkzVIYZWkMJZRnkvMQk31tuEOXhkVmCEBRx8BHmgiPfLKyxPAf1TK4KOo
+	 IVsGRD0v44bNGraLWPrt3tBLH2DioD7UEqvEFTIzeoADAc3lD7YkLYUEfw5zNkAjyays/
+	 mQ3mJqV43j/e1oIC1FuZvxnyG+Gwc0lxXn0Qi5WjJPup16J/VrNY/RQwp6vxfnost7gWG
+	 cm2raID+R0DrVPkKfXswqHGhCmWZcNHQCcFwds4H/nxVstQ3vkkSNjd8hEl9+lFURLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xk+hEsbE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--surenb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MMu50xoW;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44590606A33F;
-	Tue,  8 Dec 2026 19:59:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B33C606A31D
+	for <linux-rt-devel@lists.linux.dev>; Wed,  9 Dec 2026 02:02:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B33C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--surenb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xk+hEsbE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC3FF1F0092B;
-	Tue,  8 Dec 2026 19:59:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796759965;
-	bh=mNqRB4MmDtQ1Cvzp7mSNF3Y0Va8nNO/1yBFftKxC28Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Xk+hEsbEokzOtGRtj0lD3sfjLRqcNgphOv2cFUlksZjW+RH6QQhv6UW1Se9OILVjC
-	 kbFAEav8OQG9j9Tzg2/l5o5SagnwqdRclW/5BIBmh7dTM+jA1fm9uv3kRDH/RtOspX
-	 w0QcmA6YVDwiWXXl/KwoVU2ahBil8zmbY2zmMJ/w8SMZnvBNrD1B+jtxECACNFUqVW
-	 V8KhRK7lB+DFj/LrDs5+fY4aWw1xWj9CzRuKUmxM9zqa1IrtE/EbbtUQmeecSbacKc
-	 RdHdSPmb/68BWq7m5rw8u8KreX/c1WKHg/Xm21cRS3jEqQkBGFCMj7QMRJpJTeK9TN
-	 RFHM3IakNIoeA==
-Message-ID: <sashiko-outbox-257372@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] mm/fadvise: drop folios under writeback on
- POSIX_FADV_DONTNEED
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Usama Arif" <usama.arif@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, willy@infradead.org, jack@suse.cz, david@kernel.org, axboe@kernel.dk, "Christoph
- Hellwig" <hch@lst.de>, hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org, tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com, ziy@nvidia.com, bigeasy@linutronix.de, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, apopple@nvidia.com, byungchul@sk.com, gourry@gourry.net, joshua.hahnjy@gmail.com, matthew.brost@intel.com, ying.huang@linux.alibaba.com, clrkwllms@kernel.org, rostedt@goodmis.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com
-Cc: linux-kernel@vger.kernel.org
-In-Reply-To: <20261207195856.2262491-4-usama.arif@linux.dev>
-References: <20261207195856.2262491-1-usama.arif@linux.dev>
- <20261207195856.2262491-4-usama.arif@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MMu50xoW
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386a65fca25so882019eec.0
+        for <linux-rt-devel@lists.linux.dev>; Tue, 08 Dec 2026 18:02:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796781745; x=1797386545; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mX6gmMQ9lq3xnflWOzsyepkysNwX4VXKJuyShjJ5E1s=;
+        b=MMu50xoWxDCpleiGb18H+7AB9TdDy2dv3Bf2zW7YhWHizqyymiJeT+H8NLd9I7HXzc
+         NwB56iazBjV2V6qLleUW9Sd+/2q8HzxwFEVMvnvih0qDx8u1kV7z9b2d2wCgbO/2+z6w
+         2KrhXeK+K4IsMgW2XhLBM4jR4XWcWhe7CXe6V4vhQMRJOHevOaD4WnxHD+zMfmB9XXDn
+         wFXyM19cw8J9w7r1QGW8xguGGh8s8glHcppWf9IcKDMBWH0/8nAjj7WxQQXAzE+rrw4Z
+         ydP/+/vWI0vXTTeSZIqzzfLkehKPWP1P4DSFg6L4rwR3B7CDkpy2+KZFhG8miVioa55n
+         FqzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796781745; x=1797386545;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mX6gmMQ9lq3xnflWOzsyepkysNwX4VXKJuyShjJ5E1s=;
+        b=C0Y3jpR34mjClwwhuz2LlPgn1UeWquYIXhD6S38gotX0mbeyxIlIPGizqTc34ViREY
+         vJX2INDH1/P3ZAAWJqW3/dJ51HjaAkoPNOGJdFNvMq5eauHkpYXYoaXZvXjFQOW+XKnN
+         VTHmSoRyp0yw3AJWAQdOgdcxClN24rebXbqocRH9BFjqCgloLxQyKlxtLt3fdk08WmfR
+         F0uN904T9EoGLF6cESPJiM1DUKl4qZ3Y30GNIHn7ORHAzphGHk5M/NlqBGqFJumBztKv
+         nyrQpsUREfls4puTWI0Mm5EzdvkW9XN2EhrW8F0lAN9iaNfzc4z7/X2Skb30JSJj6EC8
+         IltQ==
+X-Forwarded-Encrypted: i=1; AL+hErHHA2KHLsnk435plXMPRJYavo5xx9Qpk2t6oKXdDUiyBWuBU7CeX1Se+2K3PQzzwdLAwOgT4FX9KUjsRUQZgQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEaIxPpjZkUWv7PuxRlKCfzkKOfF8U8lzgVavDlhxKhxPCiSOiP
+	mevtrBV5ZVJP9iQcptlY06ioCj1ucwDp0QhUFIdOLmB+eKxEPQjdCXLfWPQKY2nCciVMPIB90NH
+	bBAI1/A==
+X-Received: from dybqf8.prod.google.com ([2002:a05:7301:6488:b0:384:71f1:1227])
+ (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:b905:b0:384:3123:a0cb
+ with SMTP id 5a478bee46e88-389bc3af106mr1747898eec.27.1796781744807; Tue, 08
+ Dec 2026 18:02:24 -0800 (PST)
+Date: Tue,  8 Dec 2026 18:02:16 -0800
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -61,148 +75,50 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 19:59:23 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209020219.509452-1-surenb@google.com>
+Subject: [PATCH v2 0/3] alloc_tag: fixes for module tag area handling and the
+ show_mem() report
+From: Suren Baghdasaryan <surenb@google.com>
+To: akpm@linux-foundation.org
+Cc: david@kernel.org, hao.ge@linux.dev, liam@infradead.org, vbabka@kernel.org, 
+	hannes@cmpxchg.org, brendan.jackman@linux.dev, ziy@nvidia.com, 
+	bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org, 
+	pasha.tatashin@soleen.com, pyyjason@gmail.com, usamaarif642@gmail.com, 
+	surenb@google.com, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] mm/fadvise: dropbehind invalidation can evict unmapped
-  DMA-pinned folios
-- [Medium] mm/fadvise: stranded PG_dropbehind demotes later mmap
-  overwrite bios
-- [Medium] mm: 32-bit index wraparound busy-loop in
-  fadvise_mark_dropbehind()
-- [Low] mm/fadvise: signed shift overflow in folio_next_pos() EOF check
---
+This series fixes three issues in memory allocation profiling which were
+reported by Sashiko.
 
-commit e817ec20bfed3410084e19d2c892f7c1f5f4ee92
-Author: Usama Arif <usama.arif@linux.dev>
+Patches 1 and 2 fix the error handling while operating on the maple tree
+which tracks the areas reserved for module allocation tags. Patch 3 fixes
+the locking used by the "Memory allocations" report in __show_mem(), which
+can be called from any context, including hardirq or NMI as well as on
+PREEMPT_RT.
 
-mm/fadvise: drop folios under writeback on POSIX_FADV_DONTNEED
+The series is based on mm-unstable.
 
-This commit marks clean, unmapped regular-file folios under writeback as
-PG_dropbehind during POSIX_FADV_DONTNEED on FOP_DONTCACHE filesystems so
-that writeback completion drops them from the page cache.
+Changes since v1 [1]:
+- Added Reviewed-by, per Liam R. Howlett and Hao Ge
+- Replaced atomic_set() with atomic_set_release(), per Liam R. Howlett
+- CC'ed stable@vger.kernel.org
 
-> diff --git a/mm/fadvise.c b/mm/fadvise.c
-> index b63fe21416ff2..3cc85731233d1 100644
-> --- a/mm/fadvise.c
-> +++ b/mm/fadvise.c
+[1] https://lore.kernel.org/all/20261204015630.4095988-1-surenb@google.com/
 
-[ ... ]
+Suren Baghdasaryan (3):
+  alloc_tag: preserve the error when reserving a module tag area fails
+  alloc_tag: do not leak module tag areas when removing them fails
+  mm/show_mem: avoid unsafe locking when reporting allocation profiling
 
-> @@ -28,6 +29,42 @@
->   * deactivate the pages and clear PG_Referenced.
->   */
-> =20
-> +/*
-> + * Folios under writeback cannot be invalidated. Mark the unmapped ones
-> + * dropbehind so that writeback completion drops them, as for RWF_DONTCA=
-CHE.
-> + */
-> +static void fadvise_mark_dropbehind(struct address_space *mapping,
-> +				    pgoff_t start, pgoff_t end)
-> +{
-> +	loff_t isize =3D i_size_read(mapping->host);
-> +	struct folio_batch fbatch;
-> +	pgoff_t index =3D start;
-> +	unsigned int i;
-> +
-> +	folio_batch_init(&fbatch);
-> +	while (filemap_get_folios_tag(mapping, &index, end,
-> +				      PAGECACHE_TAG_WRITEBACK, &fbatch)) {
-> +		for (i =3D 0; i < folio_batch_count(&fbatch); i++) {
-> +			struct folio *folio =3D fbatch.folios[i];
+ mm/alloc_tag.c | 47 +++++++++++++++++++++++++++++++++++++++++++----
+ mm/show_mem.c  | 11 ++++++++---
+ 2 files changed, 51 insertions(+), 7 deletions(-)
 
-[Severity: Medium]
-Can this loop busy-spin on 32-bit kernels until writeback completes?
 
-On 32-bit kernels with CONFIG_TRANSPARENT_HUGEPAGE and a large-block-size
-XFS or ext4 mount, a multi-page folio near MAX_LFS_FILESIZE can span
-ULONG_MAX.  With end =3D=3D (pgoff_t)-1, filemap_get_folios_tag() returns it
-and clamps index to (pgoff_t)-1 (or wraps to 0 if fbatch fills on it).
+base-commit: 6e088131615932d9434d443b97ec29084b5e96c5
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-On the next iteration, xas_find_marked() resolves the sibling entry at
-(pgoff_t)-1 back to the folio head, which still has
-PAGECACHE_TAG_WRITEBACK set.  Since this loop never clears that tag, it
-spins until writeback finishes.
-
-For that folio, folio_next_pos() also wraps to 0 on 32-bit, bypassing the
-EOF guard below.  Stopping once index wraps or the last folio covers end
-would avoid the spin.
-
-> +
-> +			/* Don't mark the EOF folio, appenders write it again */
-> +			if (folio->index < start ||
-> +			    folio_next_index(folio) - 1 > end ||
-> +			    folio_next_pos(folio) > isize)
-> +				continue;
-
-[Severity: Low]
-Does folio_next_pos(folio) overflow signed loff_t for a folio at the end
-of a 64-bit file?
-
-On 64-bit XFS and NFS (s_maxbytes =3D=3D LLONG_MAX), a folio in the final
-page before 2^63 has folio_next_index(folio) =3D=3D 1UL << (63 - PAGE_SHIFT=
-).
-folio_next_pos() shifts that left into signed loff_t, triggering a UBSAN
-shift overflow and wrapping to LLONG_MIN.
-
-LLONG_MIN > isize then evaluates false, bypassing the EOF guard and
-marking the EOF folio PG_dropbehind.  Comparing
-(u64)folio_next_index(folio) << PAGE_SHIFT > (u64)isize avoids the signed
-overflow.
-
-> +			if (folio_test_dropbehind(folio) ||
-> +			    !folio_trylock(folio))
-> +				continue;
-> +			if (folio->mapping =3D=3D mapping && !folio_mapped(folio) &&
-> +			    folio_test_writeback(folio))
-> +				filemap_mark_dropbehind(mapping, folio);
-
-[Severity: High]
-Can setting PG_dropbehind here evict an unmapped DMA-pinned folio and
-silently lose DMA writes?
-
-A folio pinned with FOLL_PIN | FOLL_WRITE (such as an io_uring registered
-buffer on a MAP_SHARED file) can be munmap()ed while pinned and under
-writeback.  Unlike mapping_evict_folio(), this path does not check
-folio_maybe_dma_pinned() or folio_ref_count().
-
-When writeback completes in task context, filemap_end_dropbehind() calls
-folio_unmap_invalidate(), which ignores pincount, drops private metadata,
-and removes the folio from the page cache.
-
-When DMA finishes, unpin_user_pages_dirty_lock() -> folio_mark_dirty()
-then sees folio_mapping(folio) =3D=3D NULL, falls through to
-noop_dirty_folio(), and silently loses the DMA-written data.
-
-[ ... ]
-
-> @@ -143,6 +180,11 @@ int generic_fadvise(struct file *file, loff_t offset=
-, loff_t len, int advice)
->  		if (end_index >=3D start_index) {
->  			unsigned long nr_failed =3D 0;
-> =20
-> +			if (S_ISREG(inode->i_mode) &&
-> +			    (file->f_op->fop_flags & FOP_DONTCACHE))
-> +				fadvise_mark_dropbehind(mapping, start_index,
-> +							end_index);
-
-[Severity: Medium]
-Does calling fadvise_mark_dropbehind() after filemap_flush_range() leave
-PG_dropbehind stranded on cached folios after overwrite writeback?
-
-For overwrites of allocated blocks on XFS and ext4, filemap_flush_range()
-submits bios before PG_dropbehind is set, so BIO_COMPLETE_IN_TASK is not
-set and completion runs in interrupt context.  folio_end_dropbehind()
-then skips both invalidation and clearing PG_dropbehind.
-
-When a later MAP_SHARED fault maps that folio via filemap_map_pages(),
-PG_dropbehind is never cleared.  Subsequent normal mapped writes are
-misaccounted in WB_DONTCACHE_DIRTY, demoted to BIO_COMPLETE_IN_TASK
-workqueue completion, and dropped on completion if unmapped.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207195856.2262=
-491-1-usama.arif@linux.dev?part=3D3
