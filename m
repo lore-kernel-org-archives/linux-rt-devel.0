@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821530;
-	b=X/hsfqZko9UuuvRKqwOmtmbq2XJUm4Ls797I99nnZm1dp3WU6Bfav8tmHNEO2oGdDWMY
-	 b60fWoUQCvsKnulWfb0rj8wLiwfhJ5lNpPxVUskGrRnB9tckH+nMn2/ucv5phMuOle414
-	 gcgrOqaAnVHweIgrnF9MX8bozgmZMG0kedv3ZSLRGFYrby446P9rH/FymJ/H1Xog3GEtP
-	 B15pLiGncFizMQcFbS14zobjJsLemSEa+NRZqOJkCpOX2CvMWGAtvi96+560EXP/4Zl72
-	 zmUMdbm3hPQEpGCFRggiealVCeG2A6o/9o15Af3yvEO8czMoI6OIIsDczVSfCKZZl0g==
+	t=1796822132;
+	b=P4jccTGAF1NbBU5j+X6WiWQXGzwuIc/qHEm0Nb4gysVdep2N9QAiRQTjZlrbkZpFp902
+	 ymrRIZhK7qDvV9ZeiMMwDpsjQA20DWf/B60c0l/uR1Iq8ELqjeo0y3BT2+au/jL8QXcVz
+	 j9KEYg4Brun5ZBxmb62YxtSynV8V/7tarrAIkhczSdCLCYN3qX8OOs578OngKljo+wG5p
+	 Kfldf5SdeFVpwsTElNsurxdids+0lcRpci4hJdcZ/1yZOnwYuI6ctZrUqFPIlozwtr6oX
+	 IlunUFgFvoR7gic+nABL5iiUWPeb1NDkiX7gTG6eFC9kb744KGhp0yDD2fFYhwlY7Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822132;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=D523MUDovTJiDR/hNJvslvwupk4jvd31j9KSNw/Ryzw=;
-	b=ov+EpbjAT3hzIq4H0c2n01mzXyITGXkKkixLpPgpd/llNAkPMLCdkjylfr7TRGjqtwLJ
-	 02jGdHtDqTWt8GkWsNDrn+0YvwuQ2TiY+9Y+nukBs5qQ+TMhHqQMDyHkT/jc6pbwZfK+V
-	 Z8iXwZh6+Mad3tW9EKdDA/yNP9a4x89+L/qbOyf06+aN9KPODqdqcvG2/UR+bJSHm3aMe
-	 7gIFmoFAZR9mxDs7SiUjcBb+F3lMvni0Lw+tWkqx6JNXzacoYCTka8ozbut/wnq5EeKDg
-	 BLclc/cDxUVp9DCeK4xhRJ/FidcdhCv8d/aih8FqXx4cKBMxim2dDy+3P3Lz9Cl1WsA==
+	bh=w1BBLhm4hJzx0BvFamqdY3vTPxQCgQqi5FTeqMt/sqU=;
+	b=RR7Yzi4u9fzrnb7mMvW/wfdXpEzt46gkDOpUILm9tvVyUxVtZrDEdm9BOaiFWBvtTBFZ
+	 M3R7HGTyFhVg4atIDXRE0/dD8MkOte4HcKyNuD4T8PjiIlTxdfwgR/c88ibIS2vN8TcZu
+	 juI/iIeILgd2x2anTRxtx+gHOW3CJWC3VBacSVIBkynSL8piGPRV4zHnaQYDwPrIQRqJm
+	 xtXA92MqELg2k3DYoWaqDYKzg1OR4uwS76m5s297yKC0Vm5+17atKiGXLIvRr3H4jy2kc
+	 a/A3UL7dv//P0tUGhfeUbiRq7Lis7yRJWB9DJscN0D3v+NRBJtuUDF7HICWjanitZ+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TObSi8ZE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bh7QMv/5";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82679606A31D;
-	Wed,  9 Dec 2026 13:05:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B91A606A31D;
+	Wed,  9 Dec 2026 13:15:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TObSi8ZE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EA8B1F0092B;
-	Wed,  9 Dec 2026 13:05:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bh7QMv/5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89F0D1F00A06;
+	Wed,  9 Dec 2026 13:15:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796821530;
-	bh=D523MUDovTJiDR/hNJvslvwupk4jvd31j9KSNw/Ryzw=;
+	s=k20260515; t=1796822131;
+	bh=w1BBLhm4hJzx0BvFamqdY3vTPxQCgQqi5FTeqMt/sqU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TObSi8ZE/cso0nQSKzxFPk9bAWXrEYffWe9BgKnx3tOE7dD5qi5Qh1Dczn5bGq5N8
-	 uO+TsngA1hWGKYV6vjiKjblp8VSoj7MWW+queto8ZHy1DYFDf1+xW/bA1FWtRQoF5r
-	 FmhFG7GvVU9RewHB/qb4V7LNx+y6ZhwavawyQs0uKlqAiLJlAUeqpVgMHhNl982kcI
-	 r+Cbf41y+U4gLN7FCglM4Ko5GR2m4mQ7p13zIAUAYw4foI5zuMLIci/pUdoenVuZnv
-	 AXs3ifxxxNWaoVjFx7sqk6M7L7lPPXaC79zy/xOFzjihOrobqPtKsf8Xs+r8teWvt6
-	 iAl0hMpRz9vpw==
-Message-ID: <sashiko-outbox-258771@kernel.org>
+	b=bh7QMv/5WI0hqi11xk7h7jmYukLB7ZDtUSrDXXDcfOvxWNPP+ZfoLbApSGOndXW0z
+	 WhWrR8578+LnDxIDrP6kBjyJu7ZxmemfkM7iSwqq+MzEalKvZirYJe3bgu/luyVdTo
+	 3UhHT8MHUNbCngVfCA9XOkziYVBh9nsh5Xkx4eaMxN5AeF8jPgp1LGH8CAoFKdqKek
+	 mSMY6iIOAh9glUZj7SzgFcsWfxpTGgwUu7QlQ5dhy35Ip+HNkbFVTy+h5/FFxQ08MT
+	 rY5I1F2muwHnsWwxq8/sm8gnHZVb9msQttcR8jaIJSqm6QCWCPMhDuNDNBmjMiTl7X
+	 3fTI6YWJnmXrQ==
+Message-ID: <sashiko-outbox-258787@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mfd: airoha: add EN7581 GPIO system controller driver
+Subject: Re: [PATCH v2] irqchip: ingenic-tcu: use direct MMIO access in IRQ
+ path
 Reply-To: sashiko-reviews@lists.linux.dev
 To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: mfd@lists.linux.dev, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261209124817.322096-1-shanshanzhang711@gmail.com>
-References: <20261209124817.322096-1-shanshanzhang711@gmail.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261209125743.328465-1-shanshanzhang711@gmail.com>
+References: <ec5c23f864f975feb85b65a7f074c14ec9d17fd9.camel@crapouillou.net>
+ <20261209125743.328465-1-shanshanzhang711@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -59,170 +61,90 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 13:05:29 +0000
+Date: Wed, 09 Dec 2026 13:15:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] mfd: airoha: PINCTRL_AIROHA_AN7581 does not select
-  MFD_AIROHA_EN7581
-- [Medium] mfd: airoha: missing PROBE_FORCE_SYNCHRONOUS allows async
-  probe race
-- [Low] mfd: airoha: commit subject does not capitalize description
-  after prefix
-- [Low] mfd: airoha: commit, Kconfig, and comment falsely claim MDIO
-  child
-- [Low] mfd: airoha: syscon regmap driver in drivers/mfd/ registers no
-  children
-- [Low] mfd: airoha: commit subject description is not capitalized
+- [Low] irqchip: ingenic-tcu: duplicate irq_gc_mask_disable_reg()
+  callback
+- [Low] irqchip: ingenic-tcu: obsolete select MFD_SYSCON in Kconfig
+- [Low] irqchip: ingenic-tcu: inaccurate lock claim in commit message
 --
 
-commit 355344d2b8a84683ce4ccdcc2614de157d289367
+commit af6e69ad294f5850581cdd78f7fa0c14dfc770ef
 Author: ShanShanZhang <shanshanzhang711@gmail.com>
 
-mfd: airoha: add EN7581 GPIO system controller driver
+irqchip: ingenic-tcu: use direct MMIO access in IRQ path
 
-This commit adds a platform driver for the Airoha EN7581 GPIO system
-controller to register an MMIO regmap using a raw spinlock before child
-drivers probe.
+This commit maps the Ingenic TCU registers directly with of_iomap() and
+switches the IRQ cascade handler and generic irq_chip callbacks from
+syscon regmap accessors to generic-chip MMIO accessors.
 
-> mfd: airoha: add EN7581 GPIO system controller driver
+Link: https://lore.kernel.org/all/20261209120316.301331-1-shanshanzhang711@=
+gmail.com/
+
+> The TCU IRQ cascade handler runs under the parent IRQ descriptor lock,
+> and the generic irq_chip callbacks run under the generic chip raw
+> spinlock.
 
 [Severity: Low]
-MFD commit subjects capitalize the description after the subsystem prefix,
-so this should be "mfd: airoha: Add EN7581 GPIO system controller driver".
+Does ingenic_tcu_intc_cascade() actually run under the parent IRQ
+descriptor lock?
 
-> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-> index 87ed55c155f03..3db1e379d85d7 100644
-> --- a/drivers/mfd/Kconfig
-> +++ b/drivers/mfd/Kconfig
-> @@ -11,6 +11,18 @@ config MFD_CORE
->  	select IRQ_DOMAIN
->  	default n
+It is installed as the parent flow handler via
+irq_set_chained_handler_and_data(), which generic_handle_irq_desc()
+calls directly without taking desc->lock.  Sleeping locks are still
+invalid under PREEMPT_RT because it runs in hardirq context.
+
+> diff --git a/drivers/irqchip/irq-ingenic-tcu.c b/drivers/irqchip/irq-inge=
+nic-tcu.c
+> index eebfdf107bd92..e9ab234486de2 100644
+> --- a/drivers/irqchip/irq-ingenic-tcu.c
+> +++ b/drivers/irqchip/irq-ingenic-tcu.c
+> @@ -9,12 +9,10 @@
+>  #include <linux/irqchip.h>
+>  #include <linux/irqchip/chained_irq.h>
+>  #include <linux/mfd/ingenic-tcu.h>
+> -#include <linux/mfd/syscon.h>
+> +#include <linux/of_address.h>
+>  #include <linux/of_irq.h>
+> -#include <linux/regmap.h>
+
+[Severity: Low]
+Can select MFD_SYSCON be dropped from config INGENIC_TCU_IRQ in
+drivers/irqchip/Kconfig now that this driver no longer uses syscon or
+regmap?
+
+MFD_SYSCON is defined inside if HAS_IOMEM, while INGENIC_TCU_IRQ depends
+on MIPS || COMPILE_TEST without HAS_IOMEM, so keeping the unused select
+triggers a Kconfig unmet direct dependency warning on NO_IOMEM
+COMPILE_TEST builds.  Other Ingenic TCU drivers select it independently.
+
+[ ... ]
+
+> @@ -62,11 +58,10 @@ static void ingenic_tcu_gc_mask_disable_reg(struct ir=
+q_data *d)
+>  {
+>  	struct irq_chip_generic *gc =3D irq_data_get_irq_chip_data(d);
+>  	struct irq_chip_type *ct =3D irq_data_get_chip_type(d);
+> -	struct regmap *map =3D gc->private;
+>  	u32 mask =3D d->mask;
 > =20
-> +config MFD_AIROHA_EN7581
-> +	bool "Airoha EN7581 GPIO system controller"
-> +	depends on OF && (ARCH_AIROHA || COMPILE_TEST)
-> +	select MFD_SYSCON
-> +	select REGMAP_MMIO
-> +	default ARCH_AIROHA
-
-[Severity: Medium]
-Can PINCTRL_AIROHA_AN7581 be enabled without MFD_AIROHA_EN7581?
-
-PINCTRL_AIROHA_AN7581 neither selects nor depends on MFD_AIROHA_EN7581,
-which is user-visible.  If MFD_AIROHA_EN7581 is disabled,
-airoha_pinctrl_probe() calls device_node_to_regmap(dev->parent->of_node),
-which silently creates a generic syscon regmap with a sleeping spinlock_t
-on PREEMPT_RT and re-exposes the atomic-context locking bug in the GPIO
-IRQ callbacks.
-
-Also, ARCH_AIROHA is defined on 32-bit ARM for EN7523 as well as ARM64,
-so default ARCH_AIROHA builds this EN7581-only driver into 32-bit EN7523
-kernels.
-
-[ ... ]
-
-> diff --git a/drivers/mfd/airoha-en7581-gpio-sysctl.c b/drivers/mfd/airoha=
--en7581-gpio-sysctl.c
-> new file mode 100644
-> index 0000000000000..ce457e49ac5d3
-> --- /dev/null
-> +++ b/drivers/mfd/airoha-en7581-gpio-sysctl.c
-
-[ ... ]
-
-> +	/*
-> +	 * The pinctrl, PWM and MDIO children all fetch the parent regmap.
-> +	 * Registering it here makes the lock type independent of child probe
-> +	 * order and lets the GPIO interrupt callbacks run on PREEMPT_RT.
-> +	 */
+>  	guard(raw_spinlock)(&gc->lock);
+> -	regmap_write(map, ct->regs.disable, mask);
+> +	irq_reg_writel(gc, mask, ct->regs.disable);
+>  	*ct->mask_cache &=3D ~mask;
+>  }
 
 [Severity: Low]
-Is MDIO actually a child of airoha,en7581-gpio-sysctl?
+Can ingenic_tcu_gc_mask_disable_reg() be dropped in favor of the core
+irq_gc_mask_disable_reg() helper?
 
-Documentation/devicetree/bindings/mfd/airoha,en7581-gpio-sysctl.yaml only
-allows pinctrl and pwm children (with additionalProperties: false), and
-en7581.dtsi has no MDIO node under it.  The Airoha MDIO controllers
-(airoha,an7583-mdio) live under the AN7583 SCU at offsets 0xc8 and 0xcc,
-outside this controller's 0xc0 register window.
-
-The commit message and Kconfig help text make the same claim.
-
-> +	return of_syscon_register_regmap(pdev->dev.of_node, regmap);
-> +}
-
-[Severity: Low]
-Does this driver belong in drivers/mfd/ when it registers no child
-devices?
-
-MFD drivers are expected to register children across subsystems via
-mfd_add_devices() or of_platform_populate(), whereas this probe only
-publishes a syscon regmap and relies on simple-mfd in DT; other
-of_syscon_register_regmap() callers live in drivers/soc/ or drivers/clk/.
-
-In addition, pinctrl-airoha.c is shared across EN7581, AN7583, AN7563,
-EN7523, and EcoNet EN7528, so an EN7581-only provider leaves the other
-four SoCs unfixed.  Since pinctrl-airoha.c and pwm-airoha.c access
-disjoint register offsets, handling this in pinctrl-airoha.c (or a
-drivers/soc/ provider) may fit better.
-
-[ ... ]
-
-> +static struct platform_driver airoha_en7581_gpio_sysctl_driver =3D {
-> +	.probe =3D airoha_en7581_gpio_sysctl_probe,
-> +	.driver =3D {
-> +		.name =3D "airoha-en7581-gpio-sysctl",
-> +		.of_match_table =3D airoha_en7581_gpio_sysctl_of_match,
-> +		.suppress_bind_attrs =3D true,
-> +	},
-> +};
-> +
-> +static int __init airoha_en7581_gpio_sysctl_init(void)
-> +{
-> +	return platform_driver_register(&airoha_en7581_gpio_sysctl_driver);
-> +}
-> +subsys_initcall(airoha_en7581_gpio_sysctl_init);
-> +
-> +/*
-> + * Register before OF platform device creation so the parent is probed b=
-efore
-> + * the DT-populated children.
-> + */
-
-[Severity: Medium]
-Can async probing let a child driver create the generic syscon regmap
-before airoha_en7581_gpio_sysctl_probe() runs?
-
-When booted with driver_async_probe=3D* (or
-driver_async_probe=3Dairoha-en7581-gpio-sysctl), this driver uses
-PROBE_DEFAULT_STRATEGY, so __driver_attach() schedules its probe
-asynchronously.  do_initcalls() does not wait for async probes between
-initcall levels, and fw_devlink creates no supplier link for simple-mfd
-children without phandles:
-
-init thread                       kworker
-subsys_initcall
-  platform_driver_register()
-    async_schedule_dev(...)
-device_initcall
-  airoha_pinctrl_probe()
-    device_node_to_regmap()
-      of_syscon_register()        <-- creates generic spinlock_t map
-                                  airoha_en7581_gpio_sysctl_probe()
-                                    of_syscon_register_regmap()
-                                      returns -EEXIST
-
-If a child acquires syscon_list_lock first, of_syscon_register() installs
-a generic spinlock_t regmap and airoha_en7581_gpio_sysctl_probe() fails
-with -EEXIST, leaving GPIO IRQ callbacks taking a sleeping lock under raw
-desc->lock on PREEMPT_RT.  Setting .probe_type =3D PROBE_FORCE_SYNCHRONOUS
-prevents this race.
-
-Also, the comment below subsys_initcall() is inaccurate:
-of_platform_default_populate_init() runs at arch_initcall_sync, before
-subsys_initcall, so registration happens before child drivers register at
-device_initcall rather than before OF platform device creation.
+After switching to irq_reg_writel(), this callback is identical to
+irq_gc_mask_disable_reg() in kernel/irq/generic-chip.c, and
+INGENIC_TCU_IRQ already selects GENERIC_IRQ_CHIP.  Assigning
+ct->chip.irq_mask =3D irq_gc_mask_disable_reg avoids duplicating it.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209124817.3220=
-96-1-shanshanzhang711@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209125743.3284=
+65-1-shanshanzhang711@gmail.com?part=3D1
