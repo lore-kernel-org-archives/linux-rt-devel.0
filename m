@@ -1,57 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784192;
-	b=V00jPgDnnjaOqn3CwcWz3KhYWXR40Tq7BCLhDjl7liqz8x1Zm8V5xhETPwQZfQ3QJ3K6
-	 XX7FQOXnQjHANSHIdgRM7K8hChtKtp2zLqvIPC21w5rDNk0YMUJ3WXeJ6P4h+ka7Bwz0D
-	 LhH3gFVrMp8qHYJ1iuW2XN8p/W2DeoeEMyUgB8XKTXHWJvIGBRI4vyiDYNQPz4AQjhjp2
-	 BEutA5fmJ08CqrQMz+0Q0BBTYKDykfbdX3nJlTecY7tIOdXSVyf66TDNQhAF/KFpjXMyj
-	 lH90OPAwoVM/5GxrRJPzO6eNneiKKcTVjg1VZDMoXtJrYaOTyERBfnfk/7g7w53KrBQ==
+	t=1796784659;
+	b=HVkhL3KXnvepgXg80q8NntGF1xn32hZQj69PjqSk8uB2XkaznRv+zeMsAGktOq7qJYcK
+	 nivRPYWNLv9iEBhOI0QKqCY4NdsLR/b95R71b8EyL36JZASncp1div3tQJVp1A8SLw2SF
+	 Q3297qdgZViCf3S/Q2C30gARJTacpL05q+Z4OzZhpvpr3Cnh0UF9qY5imzE6OUAXon308
+	 qWk5PfTlzywDfrz4nrw3HDviYnRWSfZHBBG9NWO4oT2Dxv7CKzT1UL2JrinW7FVYuclEk
+	 tLLRMhaK410txyX3eEMUxDE3KSVzND8q/OV4AMTH5CUzE8dw2Xs+WNB075cABGAZ49A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784192;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=I96j+YMcHu2JM7hKAnEg/++nu/rYbbbhYGJx12tXYRc=;
-	b=E4eZ0A9UbOrap60btsz9HfVK2O2g0TmNPtgqXLaAqaIuwutS1C/sb7tXsP6S5hjzx5Gu
-	 qT/AbYz37XfJHrjXTluMJuz42OV5frK9eeBlkUMDPbCDxBJj3oguyveiVDb8f5n3Lojnq
-	 qrlzEu47QN57HMxonJ4xQR1Onu++T2PVFFwQamWy/CwvNgB6+2RfSzt1EJdA6Ipb88FrK
-	 S4o/hotVgc0C7pFg7l3Oq8k4bOt1wN7hzfdBqcM98y4o6AS33w8bHyB6oy3lHZ106DtGZ
-	 1ROo5WI7vkhl+fe4eM+hgmkuVusKQH3CyEAJLzPYk0ahc30a3BwG+xRWbOVMRdoOCuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784659;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Lp8S/7AAEn//zr9/EXv4nd1NBE8uVjCmH4mRTMZN9wY=;
+	b=BQS8J8c5O5Afv3WDTcucPkB+W3G56bL1O0OxJjZecX1ss0y+Yk2OJjDHw9Qd5Gy6kIDG
+	 GQMIoN9ifAbX4Bn9G//1CVHuzXfRAl18msjiY8oaextD4asDEIGW6q29P8e+Tl3uL8Ddp
+	 WidxkO906kOcLdZdN0+fjHTzAv1oTJJHKs2x8emcUQaCgZ6iLwpnkMKHpCa9B5/sw+W7j
+	 2p2oQY0Uf3nxCUCbKPnw2UM324KFTj29mvopSzM26jJRStAgZMdwcgy2NE7wL83u0fa9U
+	 Uh4k24cjQh1t7o5ag0DPrHb0YL2Ze234gSzJkPOtB5gYfLEXi2ccxyAC3xHHDS/Wwww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMOOWPYq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hoEqcvO3;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71939606A31D;
-	Wed,  9 Dec 2026 02:43:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FBD0606A336
+	for <linux-rt-devel@lists.linux.dev>; Wed,  9 Dec 2026 02:50:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FBD0606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMOOWPYq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09A931F0092B;
-	Wed,  9 Dec 2026 02:43:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796784192;
-	bh=I96j+YMcHu2JM7hKAnEg/++nu/rYbbbhYGJx12tXYRc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FMOOWPYq09PYUc7CyEuIadxzgGR+TCB/N8kbMgfx3YlqMsEQth+/OdLt+GLH2qtit
-	 8ImvEoQ/xt/0cdof6mUEGzfziiix/Qui+uj1dxnm95W70gDu/WhxebhYdkHgEV0YD1
-	 hLWBo36Vccdw7lOheiwpvaGWs4rRRIuwfXVViFV9dBw2RId+NbyuRlHQIQAvdPwStf
-	 qeJ6owPif5djV75sydj44haxWYTrLWQUOMKWJQ2QJ4Kh0v/Zkn6YIxZMmyAFEe2O8d
-	 iJHESsF4cWjIUSemKGD5rXXkFZdseG/Ooy08oFVgNyoNUtSad+RUEZ9ZDCAEl6XY2z
-	 sRbAmCk6ee81w==
-Message-ID: <sashiko-outbox-257902@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] mm/show_mem: avoid unsafe locking when reporting
- allocation profiling
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Suren Baghdasaryan" <surenb@google.com>, akpm@linux-foundation.org
-Cc: david@kernel.org, hao.ge@linux.dev, liam@infradead.org, vbabka@kernel.org, hannes@cmpxchg.org, brendan.jackman@linux.dev, ziy@nvidia.com, bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org, pasha.tatashin@soleen.com, pyyjason@gmail.com, usamaarif642@gmail.com, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261209020219.509452-4-surenb@google.com>
-References: <20261209020219.509452-1-surenb@google.com>
- <20261209020219.509452-4-surenb@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hoEqcvO3
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b542b4d7bcso234900a91.0
+        for <linux-rt-devel@lists.linux.dev>; Tue, 08 Dec 2026 18:50:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796784659; x=1797389459; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lp8S/7AAEn//zr9/EXv4nd1NBE8uVjCmH4mRTMZN9wY=;
+        b=hoEqcvO3gjgc8tZe45ABLoXmVyw2qIZtvV5Z6MB38MDzbBhCd8hdqR9QT5AEb7Znt9
+         /ixIJzpUiYgwWGdVkKBIaU2gad0OlNdwBrAA5V/VJubjs5rXcRMUyzYNQR49r/5sxTaa
+         cMTS7o0FWSLfCu3XTYImDn/rRuzKYS0G8/VPDuoTMWTTjcDKjZ3lAiPgjBz1akYYJshd
+         2/JIDWuHOdUH0mAs2Bu9ToMtbQ7lakWPhSsSQyFQKaTWEKJQIEuk3juBDAlR5ZWBWPfb
+         ggS6likqKTq/aj0MwYp0Wq7c+E3n7hHuaDMf3CyNTI43ljnVzhyhXgIsc+syfegbGDZp
+         ElBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796784659; x=1797389459;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lp8S/7AAEn//zr9/EXv4nd1NBE8uVjCmH4mRTMZN9wY=;
+        b=VgPtm4RrlGQqVqa6YyZMBtvm+Y/KClEzbr93atW3L8lps/Paamm7FVhASLVIHidXcJ
+         Ec33n0veQOkuL7JYYec7iY844kLn0Vjd5fw87g/UlOZQB5Qfs2TmTP5I97z0aTLs0qki
+         N+qMx+yeuJ3GqvS/LYhMKmcxLnIJVSCQbm3/T1SsNXWrZFr0x/rFeRwLSg9WwfRXe4s6
+         fvr2bNWVvFzPmwD6lU+DVeQT3LgnuD0uhgilAzVwNQ/42PGDSZaFihbLRvoIh8cpropN
+         FsHo+j4WQ6U+M+6iVo/KEBbhRmKVxNzslRXPOpfcbzyuFr+oCetdM/n5SePCP/rzAmTX
+         9dvA==
+X-Forwarded-Encrypted: i=1; AL+hErGMITzUiJba1P3AFKxvOjOAR8rX9GBC9kjFvwIzNU4HVHXk6rSEKAei1eNX23J9ApfO9V5HmfHqanFCWebdhg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHFZZkT/q9/BHDfP7Ny3E4sj4FAIH/oZe/rCKg9W0xv3DTwvfNN
+	boVaDxCz3b1dklHiUVQGDLk4riqVR2j2OEyncck0cQqy1i4Bgqz98AkF
+X-Gm-Gg: AZFdTZdfTf51wkLZwCGLUT7+HVKG37DSMNaaQo/d6Hu/06n6sh2Glhs0H5CZfiSEv0Q
+	88IZM5P3pKeWj+Lz4z7JSzUYfFdea0JvqsqLcLEtKMRmUkyzReeC/8s/H87K+43cIIg9Bw23iDm
+	h1M5pN/TSJbV8Sk4GLspk8VrpTJ2aCjCpbyr+UZqPjtcOb7kkOpcc+kEyHwNwqhKgecKIgpJuLF
+	TET4fNjwCA9df0QheljCrtefS37wgAd9qHmssql+rIQoTzFNQbOAPzzd7MfzhJAnxsE2+/uwodT
+	/V7thn51XWYOldHQe7s4dOl5PFGPdTUznzV22LP7WY4LI40OCRxfDbNBfF3sJ5KxOEaarXpt/dV
+	/MsU2tLllbSlc7ozGV3zxTflySZM1DkP1ijvIXv9D5/czrtz3jolSwxuGfpQUItynpKBJbXMwfF
+	q6Y5vMWpW2KIzzjNgkVAL7xEGNZmPFXxYlXi/BXur2mRtaoKpgKpbN4SFFBMsnh26XwUsoQBzdx
+	PjSiNT/8NdgvDaG1wv64/DfSySe9Z0w//KOdrTfbEGGltKudpFwicXPpxC53oEkMDlZOqZuJUV+
+	MsznD14b6c1hc/hSLRiMaM95dGA3ksUvWFDCxo5i
+X-Received: by 2002:a17:90b:5383:b0:3b5:3606:510d with SMTP id 98e67ed59e1d1-3b86f0ef678mr1770353a91.4.1796784658815;
+        Tue, 08 Dec 2026 18:50:58 -0800 (PST)
+Received: from shan-YTG-XXX.. ([209.33.160.121])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b870ade415sm1541566a91.14.2026.12.08.18.50.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 18:50:58 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Liu Ying <victor.liu@nxp.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	dri-devel@lists.freedesktop.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH] drm/imx/dc: use raw spinlock for interrupt regmap
+Date: Wed,  9 Dec 2026 10:50:46 +0800
+Message-ID: <20261209025046.221514-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -61,90 +109,39 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 02:43:10 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm/show_mem: atomic_cmpxchg() drops RCU guard protecting
-  module strings
---
+dc_ic_irq_handler() is installed as a chained interrupt handler with
+irq_set_chained_handler_and_data(). Chained handlers run in hardirq
+context. It reads interrupt status and enable registers through a
+fast_io regmap.
 
-commit 9f7a82c5b0cf4ca92c1acd3974b75c755f0e60e3
-Author: Suren Baghdasaryan <surenb@google.com>
+Regmap implements fast_io with spinlock_t by default. On PREEMPT_RT,
+spinlock_t is sleeping, so regmap_read() can sleep in this atomic
+context.
 
-mm/show_mem: avoid unsafe locking when reporting allocation profiling
+Set .use_raw_spinlock so regmap uses a raw spinlock. The protected
+accesses are MMIO register reads and are atomic-safe. Behavior is
+unchanged without PREEMPT_RT.
 
-This commit replaces mem_alloc_profiling_spinlock in __show_mem() with an
-atomic flag and skips trylocking alloc_tag_cttype->mod_lock in contexts
-where unlocking the rwsem is unsafe.
+Fixes: 37571feb6c08 ("drm/imx: Add i.MX8qxp Display Controller interrupt controller")
+Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+---
+ drivers/gpu/drm/imx/dc/dc-ic.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-> diff --git a/mm/show_mem.c b/mm/show_mem.c
-> index b938cbcd774a1..503c94faa0c00 100644
-> --- a/mm/show_mem.c
-> +++ b/mm/show_mem.c
-> @@ -433,9 +433,14 @@ void __show_mem(unsigned int filter, const nodemask_=
-t *nodemask,
->  	printk("%ld pages hwpoisoned\n", atomic_long_read(&num_poisoned_pages));
->  #endif
->  #ifdef CONFIG_MEM_ALLOC_PROFILING
-> -	static DEFINE_SPINLOCK(mem_alloc_profiling_spinlock);
-> +	/*
-> +	 * Prevents concurrent reports from interleaving. Use an atomic instead
-> +	 * of a lock to keep it valid in any context, including hardirq, NMI,
-> +	 * and on PREEMPT_RT.
-> +	 */
-> +	static atomic_t mem_alloc_profiling_busy;
-> =20
-> -	if (spin_trylock(&mem_alloc_profiling_spinlock)) {
-> +	if (!atomic_cmpxchg(&mem_alloc_profiling_busy, 0, 1)) {
->  		struct codetag_bytes tags[10];
->  		size_t i, nr;
-> =20
-> @@ -462,7 +467,7 @@ void __show_mem(unsigned int filter, const nodemask_t=
- *nodemask,
->  						  ct->lineno, ct->function);
->  			}
->  		}
-> -		spin_unlock(&mem_alloc_profiling_spinlock);
-> +		atomic_set_release(&mem_alloc_profiling_busy, 0);
->  	}
->  #endif
->  }
+diff --git a/drivers/gpu/drm/imx/dc/dc-ic.c b/drivers/gpu/drm/imx/dc/dc-ic.c
+index 64f058a466e4..5357eed4cf3d 100644
+--- a/drivers/gpu/drm/imx/dc/dc-ic.c
++++ b/drivers/gpu/drm/imx/dc/dc-ic.c
+@@ -79,6 +79,7 @@ static const struct regmap_config dc_ic_regmap_config = {
+ 	.reg_stride = 4,
+ 	.val_bits = 32,
+ 	.fast_io = true,
++	.use_raw_spinlock = true,
+ 	.wr_table = &dc_ic_regmap_write_table,
+ 	.rd_table = &dc_ic_regmap_read_table,
+ 	.volatile_table = &dc_ic_regmap_volatile_table,
+-- 
+2.43.0
 
-[Severity: Medium]
-Can replacing spin_trylock() with atomic_cmpxchg() here cause a
-use-after-free of module codetag strings (ct->modname, ct->filename,
-ct->function)?
-
-Previously, spin_trylock() held an RCU read-side critical section across
-alloc_tag_top_users() and the pr_notice() loop (disabling preemption on
-non-RT and calling rcu_read_lock() on PREEMPT_RT), blocking free_module()'s
-synchronize_rcu() until printing finished.
-
-With atomic_cmpxchg(), a preemptible __show_mem() caller such as OOM
-dump_header() has no RCU read-side protection once alloc_tag_top_users()
-drops alloc_tag_cttype->mod_lock:
-
-CPU0 (OOM dump_header)            CPU1 (delete_module)
-__show_mem()
-  atomic_cmpxchg(..., 0, 1)
-  alloc_tag_top_users()
-    codetag_trylock_module_list()
-    ... collect module ct ...
-    codetag_unlock_module_list()
-                                  free_module(mod)
-                                    codetag_unload_module(mod)
-                                    synchronize_rcu()
-                                    free_mod_mem(mod)
-  pr_notice(..., ct->filename,
-            ct->modname,
-            ct->function)         <-- use-after-free
-
-Because those pointers reference string literals in the module's
-MOD_RODATA section, free_mod_mem() unmaps them even if the module had
-leaked allocations, causing a kernel paging fault when pr_notice() reads
-them.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209020219.5094=
-52-1-surenb@google.com?part=3D3
