@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796835410;
-	b=nudI9SHUzsfhi6J4H5lP3tiShVwzpJ4FHgMg+WGtCmT7E2pWno/lK8IBm+NV51sfkbw3
-	 OH9+VJOJvSNvFZUNUqxTzLYTl2fJTiHmDiyQuYf74sKRp4XYGzNjzExMEHIGbbHG+7ejh
-	 r9PIUH78m7qJ53/bXb43gWM9C6GbaU0QX/YOck4IjVYKX/604tK/pYZghesTzQBj+F5Je
-	 bDsU87fuuwsIXIRWt+hxOCDWlaR/iZ8EhTIesfkSPfxU/kgW/e7oEQ2nC41XOTf2h39KU
-	 fwJKENXsv3EBQl4uSZsBYqMaVoNXp15HMwCPmJqUzRermcWN2DzhUc/g5xJTNFMmafQ==
+	b=AcR7XEnuaXtp4wTR/eFLaWlv9ID0ueNyLEOei5CX0ztHrFbBhQXCNPTasBrkNrieQg8f
+	 dS2DioiTewr9aJggdr10DVBRE2Z6P2zq5owoseaFpXm/06wnFD3LSwpCFMyMUGA94oDlB
+	 Kf+Cq3ddqa02SM3FdpS/VIyoAymNephnakoSUkzWNVNbaA7MNHmtjkVAzHieXCsS4E26P
+	 vAJePdkKEcM3NtPEWQXBHEWR+UqT9CnuE9r7PXBZjWE8IOgPKICEUNUloTOdPH1J5Pmdb
+	 TBspoZAOqAxN4AknB0vAC+MowSPNcVGugCSShCedrl5TXTtcSnpAFwueDgFxaeEE/pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796835410;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Z78Zipan/eJKjNd7H3QInV7pDqnQF42NwTiGo/O3ojc=;
-	b=yV9XEvJYhJ167Ebja7RReqLF3W9yQRGWaFFoiMEd44J1A3YOMgIJD0+40ssaAUbTehGG
-	 M6PPPSuyVAnDhD3YxpodbfF8cqrTAsFqTHWN+uQDgd6ufdxmeHkjygpB2vYLaiuWbW9iP
-	 73fCUB6ibkSeuFIUcFoKfx66T1mG9bIkQjnF9fXgLvqd3kcCiFBCHfHA9jaq7+tdNJKRA
-	 vnZFAdHAOoRhmjMfuSqloSVeoF1YjZQI8KtAd81H6dESGLGmzb/eFTs1oR7/Wo9slD/QP
-	 H6wl2lF0gpAvWnwOui8YbpkiEgfTm3n69z1MQkyHKI6k/OX/f2DYXlZzGL0TX8Qwwhg==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=LYqvhTh0R+EamZVxSVPLe7DDOsudoww/GX1G+Kom0RQ=;
+	b=aEOrP5UnllvDmEHBlQ5iFeL2LNbbUMgNLEebxqviHUkR7mdaC2Bqlr8g+qZ1P28daJXq
+	 aQWoz2IgfVIzaPhmxBwfXKmiNB4mZg19/PFEw+LtnAe/nsJXUns7GAMGjxoNBGdbluMhv
+	 /pKOuzv+TUdE32R9+N01658dz+0e5obcqrsGcWWcEUc4OHGyN2EVF/r5Wz+v9qFT8D7ni
+	 DvF8gs5Lh99k/HYpZhgIORDsAnGbsz9/g3npUF3S1sBsE8796PO8/pSrRPa6CmFAKyoyo
+	 yzDpy+A9kBMVJEnMbwQwbBD4XhPzqWmaoikUj5RUk5Eu8mqW+zmv1hyDWPBXoqPw5IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="pFUjCDq/";
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=nn0ewrmS;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 775CF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77781606A338
 	for <linux-rt-devel@lists.linux.dev>; Wed,  9 Dec 2026 16:56:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 775CF606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77781606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pFUjCDq/
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=nn0ewrmS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796835402;
-	bh=Z78Zipan/eJKjNd7H3QInV7pDqnQF42NwTiGo/O3ojc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=pFUjCDq/rHSTK4KgYapUCyQjh1Ltht9D9CLgKrRd7Kkb44xpFmrcQMhayb/YuZfGy
-	 cmW1bUeuwUqAQ+65HLVn7Qipwl9537cn+Y5dGY0EalOdVeG/l/oUOFdLet0BaK+cs7
-	 ed/ISxNRa/fJNIigY/fmaZhe6creWKsnioZbA0loCtPfP4IadRhonLBPEgHFGHsDG7
-	 UOkBZIi3+sS7kZTr18Si26nZiTrJrW/xGW8H9L76/E14j9cdi+AjG3WJB/NNKfWogh
-	 NFcA3kBd0slQgztElJV22KyTypwmaELAFT9EHRUsrUuK5fkBjiy62u5iV6hW962K2g
-	 SolhbDobTlnig==
+	s=smtpout1; t=1796835401;
+	bh=LYqvhTh0R+EamZVxSVPLe7DDOsudoww/GX1G+Kom0RQ=;
+	h=From:To:Cc:Subject:Date:From;
+	b=nn0ewrmSm4nWfGzzF30jsZVd2u6LSA3s1yOzsmnQBb23LvivuXam3+QZP2H0tbIO9
+	 lJUQtEVS+Lat9pGktuWqskJpUpMRk62TLjpJsEfJ6wZH8Rt3CzutvbZoOU6RQs8bDJ
+	 HumSnCH/1/iYOEAz1kTTTYE48X5DhRtxktsFGbZZ4ciRb5vGNREN87DFgYsJTxNcPH
+	 Qr1tCnYMuYXee8748YX6BZdN+m4RCojxHXkCyNnscPRK42jvfiYmkqeAXw9PjADvzR
+	 ts1EHiJ2nzPiepreRkcccFbvd5190oRKgIFfmOprdPGX3NiBtMbrqMZPdz24a1iC72
+	 UARViqVG/SMaQ==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jl26y1mytzcmc;
-	Wed, 09 Dec 2026 11:56:42 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jl26x4mnVzcqD;
+	Wed, 09 Dec 2026 11:56:41 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: peterz@infradead.org,
 	tglx@kernel.org,
@@ -64,14 +63,11 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	juri.lelli@redhat.com,
 	linux-kernel@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 4/8] locking/rtmutex: Do not stop the chain walk at an owner whose top waiter changed
-Date: Wed,  9 Dec 2026 11:56:33 -0500
-Message-ID: <20261209165638.570115-5-mathieu.desnoyers@efficios.com>
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v3 0/8] locking/rtmutex: priority inheritance fixes and tests
+Date: Wed,  9 Dec 2026 11:56:29 -0500
+Message-ID: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
-References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -83,77 +79,118 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rt_mutex_adjust_prio_chain() stops the walk at an owner when the top
-waiter of the lock just walked is not the top pi waiter of that owner.
-It assumes that this lock does not set the owner's priority, so there
-is nothing to pass on. But the step at that lock can lower the owner's
-top pi waiter below a waiter on another lock. The owner's priority
-then drops, and the walk does not pass it on.
+Hi Peter, Thomas,
 
-For example, O and M are SCHED_OTHER tasks. W is a SCHED_FIFO 50 task,
-and Z a SCHED_FIFO 20 one. At the start:
-- O holds L2.
-- M holds L1 and L1', and waits on L2.
-- W waits on L1', and Z waits on L1. M and O run at 50.
+This series fixes four rt_mutex bugs, and adds tests that catch them.
+It also fixes a timing assumption in two futex selftests. The bugs came
+out of the work on "sched/deadline: bandwidth accounting fixes and
+selftests". That series no longer depends on this one. A later deadline
+series, on priority inheritance, has a test case that needs patch 4.
 
-Then another task switches W to SCHED_OTHER. The walk from W gives M
-the priority of Z, 20, and stops at M. O keeps running at 50 until it
-releases L2. It runs ahead of real-time tasks of priority 21 to 49
-meanwhile.
+The fixes
+=========
 
-Fix this by removing that check. The next check still stops the walk
-when the waiter of the owner on the next lock already has the owner's
-priority. Then there is nothing to pass on.
+ 1  Stop spinning on a running owner once the waiter is woken.
+    Timeouts, signals and ww_mutex wounds are then no longer delayed.
+ 2  Initialize the ww_mutex context of a waiter, so that PREEMPT_RT
+    reports PI futex deadlocks again.
+ 3  Clone a waiter's sort keys as it enters pi_waiters, so that the
+    owner inherits the right priority.
+ 4  Continue the chain walk at an owner whose top waiter changed, so
+    that the next owner gets the new priority.
 
-With deadlock detection on, the check only stopped the requeueing for
-the rest of the walk. The walk now requeues there too.
+The tests
+=========
 
-The case top_waiter_moves of futex_lock_pi_inherit fails without this
-patch and passes with it, with and without PREEMPT_RT.
+These patches add or fix tests:
+- Patch 5 adds futex_lock_pi_inherit to the futex selftests. It checks
+  the priority an owner runs at, and the EDEADLK of FUTEX_LOCK_PI. It
+  also checks how late a timeout or a signal ends a wait behind a
+  running owner.
+- Patch 6 adds an ABBA with both owners running to test-ww_mutex.
+- Patch 7 makes the futex_wait and futex_waitv selftests wait for their
+  waiter to block. They slept 10ms and called futex_wake() once, and
+  failed now and then in loaded guests.
+- Patch 8 adds the case of patch 4 to futex_lock_pi_inherit.
 
-The Sashiko AI review of a series on SCHED_DEADLINE found this bug.
+On v7.4-rc1, each fix has a case which fails without it. Each commit
+message names the case and the configuration it needs. With the series,
+these cases pass, with and without PREEMPT_RT. So do the locking API
+selftests, locktorture's rtmutex_lock, and the futex selftests except
+futex_requeue_pi. Two tests fail, on v7.4-rc1 as well:
+- Without PREEMPT_RT, futex_requeue_pi times out.
+- The stress part of the ww_mutex selftest fails with -35 (-EDEADLK).
+  Sebastian traced it to the timeout added by
+  commit cfa92b6d5207 ("locking/ww_mutex/test: Make sure we bail out
+  instead of livelock").
 
-Fixes: 23f78d4a03c5 ("[PATCH] pi-futex: rt mutex core")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
----
- kernel/locking/rtmutex.c | 22 ++++++----------------
- 1 file changed, 6 insertions(+), 16 deletions(-)
+An LLM coding assistant wrote these patches, their messages and the
+tests, under my direction and review.
 
-diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
-index 11dfa67352d5..1e87d177b502 100644
---- a/kernel/locking/rtmutex.c
-+++ b/kernel/locking/rtmutex.c
-@@ -806,23 +806,13 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
- 	 * Drop out, when the task has no waiters. Note,
- 	 * top_waiter can be NULL, when we are in the deboosting
- 	 * mode!
-+	 *
-+	 * Go on when top_waiter is not the top pi waiter of @task. The
-+	 * requeue [11] at the previous lock can have lowered the priority of
-+	 * @task.
- 	 */
--	if (top_waiter) {
--		if (!task_has_pi_waiters(task))
--			goto out_unlock_pi;
--		/*
--		 * If deadlock detection is off, we stop here if we
--		 * are not the top pi waiter of the task. If deadlock
--		 * detection is enabled we continue, but stop the
--		 * requeueing in the chain walk.
--		 */
--		if (top_waiter != task_top_pi_waiter(task)) {
--			if (!detect_deadlock)
--				goto out_unlock_pi;
--			else
--				requeue = false;
--		}
--	}
-+	if (top_waiter && !task_has_pi_waiters(task))
-+		goto out_unlock_pi;
- 
- 	/*
- 	 * If the waiter priority is the same as the task priority
+Changes since v2
+================
+
+- Patch 1, from Sebastian's review: the spin returns true when the
+  waiter is woken. The caller then checks why, with no call to the
+  scheduler. Only rt_mutex_slowlock_block() asks for the check: the
+  lock handoff alone makes an rtlock waiter running. The message is now
+  Sebastian's text, as he wrote it in his review. Steven, the code
+  changed after your Reviewed-by, so I dropped it.
+- Patch 2, from Sebastian's review: the message now starts where
+  ww_ctx is left unset. It shows how FUTEX_LOCK_PI reaches the chain
+  walk. The code is the same.
+- Patch 4 is new. It moved here from v12 of the deadline series [1], as
+  Juri suggested: it fixes an RT priority bug too. Compared with v12, it
+  removes one check instead of two. The walk still stops at an owner
+  with no pi waiters left, because remove_waiter() starts its own walk
+  there.
+- Patch 5, from Sebastian's review: start() is now start_pi_thread().
+  abs_timeout() normalizes the nanoseconds with a loop. A comment says
+  why the thread stacks are small. The test comments also say which
+  thread does each step.
+- Patches 3 and 6: wording. The test comment of patch 6 shows the ABBA
+  as a diagram.
+- Patches 7 and 8 are new.
+- Sebastian's Reviewed-by on patches 1, 2, 3 and 5. His Tested-by on
+  patch 6.
+
+The v2 cover letter lists the changes since v1.
+
+Based on v7.4-rc1, 6628e7d4c6b2. It also applies as is to tip
+locking/urgent (ba420d5fc5d3), locking/core (366f9b2ba4bc) and master
+(55db4eee52f2).
+
+[1] https://lore.kernel.org/all/482c6c8e24d0aec9e9e875b14087fb465034fd6b.1795771148.git.mathieu.desnoyers@efficios.com/
+v2: https://lore.kernel.org/all/20261108141347.1525532-1-mathieu.desnoyers@efficios.com/
+v1: https://lore.kernel.org/lkml/20261106235931.1478800-1-mathieu.desnoyers@efficios.com
+
+Mathieu Desnoyers (8):
+  locking/rtmutex: Stop spinning on the owner when the waiter is woken
+  locking/rtmutex: Initialize the ww_mutex context of a waiter
+  locking/rtmutex: Clone the sort keys in rt_mutex_enqueue_pi()
+  locking/rtmutex: Do not stop the chain walk at an owner whose top
+    waiter changed
+  selftests/futex: Test priority inheritance on PI futexes
+  locking/ww_mutex/test: Time an ABBA with both owners running
+  selftests/futex: Wait for the waiter to block in futex_wait and
+    futex_waitv
+  selftests/futex: Test a chain walk past a moved top waiter
+
+ kernel/locking/rtmutex.c                      |  42 +-
+ kernel/locking/rtmutex_common.h               |   1 +
+ kernel/locking/test-ww_mutex.c                | 250 ++++++
+ .../selftests/futex/functional/.gitignore     |   1 +
+ .../selftests/futex/functional/Makefile       |   3 +-
+ .../futex/functional/futex_lock_pi_inherit.c  | 826 ++++++++++++++++++
+ .../selftests/futex/functional/futex_wait.c   |  22 +-
+ .../selftests/futex/functional/futex_waitv.c  |  21 +-
+ .../testing/selftests/futex/functional/run.sh |   3 +
+ .../selftests/futex/include/futextest.h       |  21 +
+ 10 files changed, 1145 insertions(+), 45 deletions(-)
+ create mode 100644 tools/testing/selftests/futex/functional/futex_lock_pi_inherit.c
+
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
 -- 
 2.47.3
 
