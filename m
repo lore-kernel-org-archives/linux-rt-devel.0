@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796838027;
-	b=R5s2HzlbE2hVM59mjuT6gEJIcr1W5FWGBTMjpPtLphAuZOsHft5otvPePJKbtKODtAZL
-	 JQTNzU2Ffb/0k+aoZ8TtaXM6oZC2q8ZABiNn6/uTa0e7MX/wjmLFr39QDGTdI8kmkJS5l
-	 Ctk8sIBAJWXHk6hsZWFsFbmhPnJ8SYCbA0W1YXNxJxDlG87c1Y+GHSTTSdDIE6pXk7jvN
-	 8vXHjXrf+MiDfXFVZ+gr7i75PutRs966780dsQFznBO/Jddmb3A3J+f/2/e1Nwy95Zgag
-	 L1+ttvMoiw0GAzsIx6ByP7v61WZ5PdzyL/UFovZRUcbV3F2POaVJUWQRyUE1QKNz8Ag==
+	t=1796839024;
+	b=JE/DgszmIUgH+CEYK1Gc8codKzxP/lOlpvkckArfiooGisxtTQjz6mRZmFSJyDlV1gRF
+	 finO1Hn8rSwJPHYE1EiFaglV0BQKa+PEdsVEfDJPTTrwYUZ9v1d6QZje2aT2zEOELUPfr
+	 RGBf4D/S94J4P4yW8fyxTQJnqek1KjzFFmzRWzOPhFDrM7rWZBJUUglC+satVR8BZY3wg
+	 EfhIseLK5VeYy1dGuMb43UY26dSe3MZ4LdJ76Ra/Ugtq2uT3XURo20EqCT7Fg+k+CSFPx
+	 /wcjQQPhKB4Om8rLmfXVvWnNObTzNPuDlxE/3WVfac4+gjhfKYRl/kYlT8LnvwVWEoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796839024;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tHuPYJGfjYOwg9H6XOu1C047ktAyC46FBQxb+mPAQdM=;
-	b=b/RIKU6MgrRIE+DHBRbPnSyjnxAwRpKMWZ6xNVCH3gvYqQQbYW1HoU5iQ3z6vby+dkVM
-	 j/uCUlJHNeiDvA9Ea50VaPQW2BArA3j3GPM3ag+PuslDIm1QXi1Bdx7JtQgAgwUNdYaKG
-	 JmbDdrWOJyyAm4iK63eQpXKvNQ8b5ssDANeLgNrXtihu8glsaNHCgkhZ9toWAJM7Q5AN9
-	 RtCCWodm+5cLAYz3znzLnK3GGpGYPqF+KNjeG1O+P+cdq7mR7F2TpbOB+Kbiig5fR8OsA
-	 L+6wIwM6YzRnohxWGWv0m/hzaLT627gEHDY0+S8a3Bhnlb5Qs33BJ6agEAEKTODMdaA==
+	bh=/fZACueW+xnu74OhVtYYECqkApDplScEviKSTw8INPY=;
+	b=n/bV8av7z7HwWmp9Mc1rPZRsBk06c++g1EjV/vTN2s7rk1WVa4RGoWKdl51QNETlwYxk
+	 VLRrpHWp8qP8dEJkeJS6bHPrHghgTpf/00+t/QdmHYrbbbr/yyIBEq5AUExM9kQjRr8u+
+	 FpMLtf9XDTcDBkYmWgYbTUNlEsbWQx4Y8vOQHuPAc4Nho+waTUFrJUPjAnXFxDmZIi1kF
+	 tk0AIpWY/pzBwQnp81t6OvBdlNsL+4g3vtzLABFHFkJHGTuL/7XaHPRjqod45HNZ1OCca
+	 Gd3YBEq8ymjKiwbJaYjrZtH9PlqDUTrO79JFUdd3+Lrgi8PZVWMHEpzGXQPhsPle+SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loW0sEjU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PiZpxT5B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93FE0606A686;
-	Wed,  9 Dec 2026 17:40:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5242C606A31A;
+	Wed,  9 Dec 2026 17:57:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loW0sEjU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FC4D1F0092B;
-	Wed,  9 Dec 2026 17:40:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PiZpxT5B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF3471F0092B;
+	Wed,  9 Dec 2026 17:57:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796838027;
-	bh=tHuPYJGfjYOwg9H6XOu1C047ktAyC46FBQxb+mPAQdM=;
+	s=k20260515; t=1796839023;
+	bh=/fZACueW+xnu74OhVtYYECqkApDplScEviKSTw8INPY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=loW0sEjUF6HFPZiyjaSOd3ltcS8Tt0QI1X+lmqAaEwIGpFHyCuyU6PwTteALys9Co
-	 0jEH3H3ZqceQm7Q1INXr/GrdaaWFa3E0QEs5KFMQ/4X+/La5YE6RNFExQnSIkFCLtt
-	 5dVXchwrh7kyliNilu1Oz0YqTif9U9sKzWx+UBY9vemn+/4HnBpN6aeAiK1M3q2jgc
-	 qHGXs8wAfo+ntXanSx37dGAl4WViAtNrqhwXlKFmhC7iVHQffSa1f6BeyeZgm96TDO
-	 NMCzD70w1qX8xZyuHWOQVOOZdkYxAJf1qfo7eEOwY269CMfYQO9rlbLwfnfU+Wv6hr
-	 r9IqNKeN7kg9A==
-Message-ID: <sashiko-outbox-259305@kernel.org>
+	b=PiZpxT5BAHg6sa1F/nNPQuheyU2RtU8Fmx5Ku4syjCs9YWdkFv9JqwXuiUvR/mAAN
+	 Jm11cBYOAyOONSr1xRFoQoZzTE22FcXy7q0AiBo7EwcF+6fPNR4mJOodK/WQqECnw8
+	 ZHcM0SQjEPBJADRCQqIR1WRC7hdpMbalya1eV99pmgelL5n9/hvN122Oq7Q/FSmJdO
+	 uk43mGlar9qUD9AVSxoa1l8WMHqxqIUUZtkHbClIE69b0Ij09HxD/QyKiyzviFQ8Dt
+	 b1iAHU7kntGVCvhPBaB4FhB7ITvEPJUFWdKsubLpnFCM2dIBmKxillKNOdqNm6009y
+	 x9UNXJdwG5VBg==
+Message-ID: <sashiko-outbox-259319@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/8] selftests/futex: Test priority inheritance on PI
- futexes
+Subject: Re: [PATCH v3 7/8] selftests/futex: Wait for the waiter to block in
+ futex_wait and futex_waitv
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261209165638.570115-6-mathieu.desnoyers@efficios.com>
+In-Reply-To: <20261209165638.570115-8-mathieu.desnoyers@efficios.com>
 References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
- <20261209165638.570115-6-mathieu.desnoyers@efficios.com>
+ <20261209165638.570115-8-mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,193 +61,107 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 17:40:26 +0000
+Date: Wed, 09 Dec 2026 17:57:03 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] selftests/futex: 64-bit atomic handled_ns breaks 32-bit link
-  and signal safety
-- [Low] selftests/futex: hardcoded PRIO_OTHER fails under non-zero nice
-  value
-- [Low] selftests/futex: signal race underflows latency in
-  signal_owner_running()
-- [Low] selftests/futex: fail instead of skip on ENOSYS without
-  CONFIG_FUTEX_PI
-- [Low] selftests/futex: unchecked 64 KiB stack size in
-  start_pi_thread()
-- [Low] selftests/futex: trailing newline in SKIP() breaks TAP in
-  max_lock_depth()
-- [Low] selftests/futex: fixed cpu_set_t in pick_cpus() fails on
-  >1024-CPU systems
+- [Low] selftests/futex: missing Fixes trailers for wait and waitv race
+  fixes
+- [Low] selftests/futex: futex_wake_blocked() counts sleeps instead of
+  monotonic time
 --
 
-commit 2c8778a35c7b519737a2a66fa659d661c1ecc138
+commit 823acd4bab38e5e6e7a771fc4310e229ac6973c8
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-selftests/futex: Test priority inheritance on PI futexes
-
-This commit adds the futex_lock_pi_inherit selftest to check priority
-inheritance across single owners and lock chains, deadlock and lock depth
-detection, and timeout or signal wakeup latency behind a spinning owner.
-
-> diff --git a/tools/testing/selftests/futex/functional/futex_lock_pi_inher=
-it.c b/tools/testing/selftests/futex/functional/futex_lock_pi_inherit.c
-> new file mode 100644
-> index 0000000000000..a604674af4422
-> --- /dev/null
-> +++ b/tools/testing/selftests/futex/functional/futex_lock_pi_inherit.c
-
-[ ... ]
-
-> +#define PRIO_OTHER	20
-> +#define PRIO_FIFO(n)	(-1 - (n))
-
-[Severity: Low]
-Will hardcoding PRIO_OTHER to 20 cause false failures when the test runs
-under a non-zero nice value?
-
-sched_setscheduler() in can_fifo() preserves the existing nice value when
-switching back to SCHED_OTHER, and child threads inherit it.  Since /proc
-reports 20 + nice, unboosted owners fail the PRIO_OTHER checks in the four
-priority tests.
-
-Calling setpriority(PRIO_PROCESS, 0, 0) in can_fifo() or reading the
-baseline priority dynamically would avoid this.
-
-[ ... ]
-
-> +	/* max_lock_depth starts over a thousand threads: keep stacks small. */
-> +	pthread_attr_init(&attr);
-> +	pthread_attr_setstacksize(&attr, 64 * 1024);
-> +	err =3D pthread_create(&t->thread, &attr, pi_thread_fn, t);
+> selftests/futex: Wait for the waiter to block in futex_wait and futex_wai=
+tv
+>
+> The futex_wait and futex_waitv tests start a waiter thread, sleep 10ms,
+> and call futex_wake() once. They expect it to wake one task.
+>
+> But nothing tells the waker that the waiter is blocked. If the thread
+> takes more than 10ms to start and to block, futex_wake() finds no task
+> and returns 0, and the case fails. In futex_wait the waiter also gives
+> up after 30ms. So a waker that sleeps longer than that finds no task
+> either.
+>
+> In testing, three cases failed now and then: private_futex, anon_page
+> and private_waitv. This was on PREEMPT_RT QEMU guests of 8 vCPUs with
+> locktorture running, on v7.4-rc1 with and without the rtmutex fixes. A
+> probe measured both delays there. A new thread took more than 10ms to
+> start in 0.5% of the tries. usleep(10ms) slept more than 30ms in 2% of
+> them. Run as SCHED_IDLE tasks on a CPU shared with four busy loops,
+> futex_waitv failed in 5 runs of 15.
+>
+> Fix this by calling futex_wake() every millisecond until it wakes a
+> task, for up to 5 seconds. Add futex_wake_blocked() for that. Give the
+> waiter a timeout of 10 seconds, so that it outlasts the waker. A waiter
+> that never blocks still fails the case, after 5 seconds.
+>
+> Also join the waiter thread in the two futex_waitv cases. They returned
+> while it could still run. The harness then ends the test process, and
+> the check which the waiter makes could be lost.
+>
+> With this patch, futex_waitv passed 15 runs of 15 in the SCHED_IDLE
+> setup.
+>
+> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
 [Severity: Low]
-Can pthread_attr_setstacksize() silently fail with EINVAL here on systems
-where PTHREAD_STACK_MIN exceeds 64 KiB (such as 64K-page arm64 or ppc64le)?
+This fixes concrete test races in futex_wait and futex_waitv.  Should
+this include:
 
-When it fails, attr keeps the default 8 MiB stack size, so max_lock_depth
-allocates over 8 GiB of stacks for 1026 threads and can hit ENOMEM under
-constrained virtual memory limits.  Clamping the requested size to at least
-sysconf(_SC_THREAD_STACK_MIN) would keep stacks small on those targets.
+  Fixes: c3d128581f64 ("selftests: futex: Add futex wait test")
+  Fixes: 5e59c1d1c78c ("selftests: futex: Add sys_futex_waitv() test")
 
 [ ... ]
 
-> +	release_word =3D 0;
-> +	pi_thread_init(&a, &l1, NULL, &l2, 0, 2 * NSEC_PER_SEC);
-> +	ASSERT_EQ(futex_lock_pi(&l2, NULL, 0, FUTEX_PRIVATE_FLAG), 0);
-> +	ASSERT_TRUE(start_pi_thread(&a));
-
-[Severity: Low]
-Should this test, and the other seven tests besides max_lock_depth, skip
-when futex_lock_pi() fails with ENOSYS?
-
-On kernels built without CONFIG_FUTEX_PI, futex_lock_pi() returns -ENOSYS,
-so these tests fail their assertions instead of skipping with a reason
-string as kselftest expects for missing kernel config prerequisites.
-
-[ ... ]
-
-> +	fd =3D open("/proc/sys/kernel/max_lock_depth", O_RDONLY);
-> +	len =3D fd < 0 ? -1 : read(fd, buf, sizeof(buf) - 1);
-> +	if (fd >=3D 0)
-> +		close(fd);
-> +	if (len > 0)
-> +		depth =3D atoi(buf);
-> +	if (depth <=3D 0 || depth > MAX_DEPTH)
-> +		SKIP(return, "max_lock_depth %s not in 1 to %d", buf, MAX_DEPTH);
-
-[Severity: Low]
-Does the trailing newline read from /proc/sys/kernel/max_lock_depth break
-TAP output in SKIP()?
-
-kselftest_harness prints the skip reason inline on a single TAP line, so
-an unstripped newline in buf splits the result onto an unprefixed second
-line whenever max_lock_depth is outside 1 to MAX_DEPTH.  Stripping the
-trailing newline from buf (or printing depth with %d) keeps TAP valid.
-
-[ ... ]
-
-> +static bool pick_cpus(int *cpu, int n)
+> diff --git a/tools/testing/selftests/futex/include/futextest.h b/tools/te=
+sting/selftests/futex/include/futextest.h
+> index df33f31d69940..25a8d591c5b9b 100644
+> --- a/tools/testing/selftests/futex/include/futextest.h
+> +++ b/tools/testing/selftests/futex/include/futextest.h
+> @@ -118,6 +118,27 @@ futex_wake(futex_t *uaddr, int nr_wake, int opflags)
+>  	return futex(uaddr, FUTEX_WAKE, nr_wake, NULL, NULL, 0, opflags);
+>  }
+> =20
+> +/**
+> + * futex_wake_blocked() - wake one task once it is blocked on uaddr
+> + * @timeout_ms:	how long to wait for a task to block, in milliseconds
+> + *
+> + * A thread that was just started may not be blocked on uaddr yet. Call
+> + * futex_wake() every millisecond until it wakes a task, or until
+> + * @timeout_ms have passed. Return what the last futex_wake() returned.
+> + */
+> +static inline int
+> +futex_wake_blocked(futex_t *uaddr, int opflags, int timeout_ms)
 > +{
-> +	cpu_set_t set;
-> +	int c, i =3D 0;
+> +	int res;
 > +
-> +	if (sched_getaffinity(0, sizeof(set), &set))
-> +		return false;
-> +	for (c =3D 0; c < CPU_SETSIZE && i < n; c++)
-> +		if (CPU_ISSET(c, &set))
-> +			cpu[i++] =3D c;
-> +	return i =3D=3D n;
+> +	for (;;) {
+> +		res =3D futex_wake(uaddr, 1, opflags);
+> +		if (res || timeout_ms-- <=3D 0)
+> +			return res;
+> +		usleep(1000);
+> +	}
 > +}
 
 [Severity: Low]
-Will passing a fixed cpu_set_t to sched_getaffinity() cause pick_cpus() to
-fail with EINVAL on systems with nr_cpu_ids > 1024?
+Can counting usleep(1000) iterations here overshoot the 5-second timeout
+and exceed both WAIT_TIMEOUT_S and the harness timeout?
 
-sys_sched_getaffinity() returns -EINVAL whenever the mask is smaller than
-nr_cpu_ids bits, so timeout_owner_running and signal_owner_running skip
-claiming too few CPUs.  pin() has the same 1024-CPU limit; allocating the
-masks with CPU_ALLOC() would handle larger systems.
+Under scheduling contention or coarse HZ ticks, each usleep(1000) can
+sleep well over 1 ms, and multiplying that across 5000 iterations breaks
+the invariant that WAIT_TIMEOUT_S (10 s) outlasts WAKE_TIMEOUT_MS.  If
+each sleep averages more than 6 ms, the loop exceeds
+TEST_TIMEOUT_DEFAULT (30 s) in kselftest_harness.h and __wait_for_test()
+kills the test with SIGKILL before EXPECT_EQ diagnostics or cleanup run.
 
-[ ... ]
-
-> +static _Atomic uint64_t handled_ns;
-> +static atomic_int waiter_tid, waiter_ret;
-> +
-> +static void running_handler(int sig)
-> +{
-> +	atomic_store(&handled_ns, now_ns());
-> +}
-
-[Severity: Medium]
-Will using a 64-bit _Atomic uint64_t for handled_ns break linking on
-32-bit targets without lock-free 8-byte atomics, and violate async-signal
-safety inside running_handler()?
-
-The futex Makefile does not link -latomic, so 32-bit targets like RV32 or
-MIPS32 will fail to link with undefined references to __atomic_store_8 and
-__atomic_load_8.  Even with -latomic, non-lock-free 64-bit atomics use
-internal locks and are not async-signal-safe in a signal handler.
-
-Storing the timestamp in a plain static uint64_t published with a 32-bit
-atomic_int flag (like chain_buf and chain_read in chain_handler()) avoids
-both issues.
-
-[ ... ]
-
-> +		atomic_store(&handled_ns, 0);
-> +		t =3D now_ns();
-> +		EXPECT_EQ(pthread_kill(w, SIGUSR1), 0);
-> +		end =3D t + 2 * NSEC_PER_SEC;
-> +		while (!atomic_load(&handled_ns) && now_ns() < end)
-> +			usleep(50);
-> +		total +=3D (atomic_load(&handled_ns) ? atomic_load(&handled_ns) : end)=
- - t;
-
-[Severity: Low]
-Can a delayed SIGUSR1 from a timed-out iteration race with clearing
-handled_ns and underflow the unsigned subtraction in total?
-
-If an iteration hits the 2s timeout, its SIGUSR1 remains pending on w:
-
-main (CPU2)                       waiter w (CPU1)
-  /* iter i times out, SIGUSR1 still pending */
-  atomic_store(&handled_ns, 0)
-                                  running_handler()  /* iter i signal */
-                                    atomic_store(&handled_ns, now_ns())
-  t =3D now_ns()
-  pthread_kill(w, SIGUSR1)
-  total +=3D handled_ns - t  <-- unsigned underflow
-
-The stale timestamp is smaller than t, so handled_ns - t wraps modulo 2^64
-and corrupts the average latency while leaving the new SIGUSR1 pending for
-the next iteration.  Also, the total +=3D expression loads handled_ns twice
-instead of once into a local variable.
-
-Breaking out of the loop on a 2s timeout (which already exceeds the 5ms
-average threshold) or sampling t before clearing handled_ns avoids the
-race and underflow.
+Conversely, because usleep(1000) does not handle EINTR, signals can burn
+through iterations early.  Checking a CLOCK_MONOTONIC deadline with
+clock_gettime() would enforce the intended wall-clock timeout.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209165638.5701=
-15-1-mathieu.desnoyers@efficios.com?part=3D5
+15-1-mathieu.desnoyers@efficios.com?part=3D7
