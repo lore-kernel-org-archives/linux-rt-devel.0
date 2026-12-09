@@ -1,100 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796788027;
-	b=z18o/e8+Y1GKSHzPvbiBERKR0i7SQAtR65T4sXQGDwUIzAYjMNQZn/DpsY9hYZalZJjg
-	 nl9W1ijROZehLwJeokzpQslyZaiCwW9XE891skw4Q0nar54o03Rz2LqdpIDgGEkwoUDIw
-	 FI5X05WO7QxgRLAas1IdRs1ct3xbi5aciAnTbGNUO7wqp9Qxnu+5aeSFLS/QvHZf2CAiY
-	 QIySqpWp0AMSSbrfusLrrLEBg6IUFOQADxH+4RXbL0+5pxhtaOZSPzICUA9hr7iEGPMe4
-	 IKYEdjCY3j4ZOGpodhfOgV0jQdbkWWjsetLMLHTsdP0DKhNBvUXGMHzvN06i6x1IT4Q==
+	t=1796802971;
+	b=kwPdsAu1wyazC8VeFUmCE0WqxhkBbhRTnGVMBMiUQFpUF6YTNUESkxxCdhID/0KDQdyl
+	 2fDNODSzi0YDfFt3oCqJDz2ZbmrEiucNPfKCvINuYkBQQL60h9xp0VhQ9YQGjckMEqCnZ
+	 n5pH1tBvokauWH0bvvat9jheUm8tnm3qnuKnyAtq4zJTAzaljcA1d1HfCwW8q8NCewoLR
+	 68rc5VeoRyG3zR3ZALZamRFSkrI+68/Iz/kfeFO05qUbZOl0SRGEPprsZGfF+eV9YLOcn
+	 FiFEKzNE01+IAnKxiYNxQn8svUQAP0CLUaiUHnObcJ+xoLiqx8+i8rGHIFIaF8JXiWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796788027;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oaKb4wVARVcdcqUrAoso27Tl2fhtuC3ugYnblQp5cEc=;
-	b=pf4He/oUPSDxmHfVwpIWN8YHTR8Rzh1U/mEPvm6LrokoO9xnOxpmDVFBMgLqPEJ21oAy
-	 r/O/k1fZT6M6324CmkiqL5IbJRSSfVFpJkPW8O0Bh4KDFr65UKJLVdeLeo6rPmEM9O917
-	 DyumHConZqf8mU7t+AYxL5dwcsJ6IEaWuGECnXCiHdrN8J/sTkuzVhfk7+/NsN9Ni6Hyn
-	 FDxYo5SwVVKokpF09CRIbBdHwi9LQHhxoP+1JGLX9mat1vYUHctzbfQnMpJZGVwATg7SU
-	 DaB6BqDaiMTJXWe/5zaOclnpjlg1Igxo2cM8L+eLuPoT2mBNrUe0BVCUmFlceGDpsOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802971;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=kwBHUqUsLyGx7Qr0UgLY5BvFqmY7hS810PM8RK8ytGA=;
+	b=imBQsXmG/II7IN1CyuSymm8coaH9SNZHIF0+u2KTfJp0/ULaDopdpfihmFHy3znNFSpK
+	 fZkG1ghtckwKcHDC2DnkUDeo7tCt5aiqvAj7eOr7UO1XPHJimmZcE+G5dlePpHs0IbrBk
+	 yUjPWeKmOTw2yhh7q157LkMRbGgc8KmT8nOhKrNMYTbUPdRUQEXB8Y7RcOVrWYYk6HSmt
+	 Rr5EjcRYgjs0VW6mHFRhPtwtTy9OIiQydCffeblNxYfxqodYLBSsJxuzCgM0qXUO5Af0E
+	 F8ZadpSe/erCISYMV0t+wdGdoUmnpqKa6SdHAjmqXbDywSPQyS6NkgoyiMdFpmfh1Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mmgtSF17;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=djRgp+Bb;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+jnoVDKK;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D377606A320
-	for <linux-rt-devel@lists.linux.dev>; Wed,  9 Dec 2026 03:47:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D377606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACAD606A32D
+	for <linux-rt-devel@lists.linux.dev>; Wed,  9 Dec 2026 07:56:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AACAD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mmgtSF17
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so239458a91.1
-        for <linux-rt-devel@lists.linux.dev>; Tue, 08 Dec 2026 19:47:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796788027; x=1797392827; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oaKb4wVARVcdcqUrAoso27Tl2fhtuC3ugYnblQp5cEc=;
-        b=mmgtSF17Sh2+KOKR05FGkEcng90K/v4SbEo52tqHDEI59XhRtcNk5ANlEBtilbLfXz
-         BU9ZKqLUrmF5e3qsJGTOBw+4hgzJRKreAPYO+WGlhCrSF60dfhcW7G3pbC9FsJrZ35OX
-         gzeuYrvpH7FknFdF2uzY+ivskq3H9IqBZ/94M7h5wrixc1NzUI/MyCmyLmYtcM3qYop2
-         CECAtR/NBBzyA5OUbvjtHstd1ZBQbO5KHomO0xSS6bHo2FqV3z90sN/B+po4nZKGZDHK
-         iXjZf7Rhc6WLI0WrLeyx66M+/hioCIaea8d7AKuZWj6jITDqZ1qlW0vIKIGb17ka3oDe
-         b3IQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796788027; x=1797392827;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oaKb4wVARVcdcqUrAoso27Tl2fhtuC3ugYnblQp5cEc=;
-        b=CleGg2b5xs10CN4dhWxw98xphY4WHaZK3SVNFDSmb69jRC5FMpFhkhjOO+LTLFclNr
-         QONNLQu6gKrgFAIjGhfXhXXKPJaqkEiO9Yn3yp/Df2p3w43k8Al2DSLxwPFiTL5mwcCM
-         wS2rqDOilEt+iSsa7beIdQ2y8B1qcVHCJ632wzEWaGJCm9BrResgYeVIWCPzWWCaRo3y
-         r47W/Ot8Rcus/9pXitbCoTg0rGxQpc9sH+hRoxvkVNQ0gsKtsTlT/hkBk9tKwJc59p8G
-         VlDtR7+tI2He2c2US+Y0SmsbE5O5lXvfS6578E4i15wbYuwojWMjfY3Q4QFGu0qz0gI/
-         Am2w==
-X-Forwarded-Encrypted: i=1; AL+hErENSs0IhQuRDDGXWBMCbDPUWfbHy4SodZoAE6HGQWuFvbsYaDl69v6gbFNiL0N/ivADDxwxLasNohQ2J4eVvA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFMzZYVe00wiicReu7zii54f5bpIwZH1JVDTv0its0kiOpwpX2i
-	r/BURaN+Wn4gUbAFrdz/faRSve3hu/ePx/WDhpYul+pOyoAnAmLHuvpn
-X-Gm-Gg: AZFdTZdFp3sZ75t4La+fjSXPy+xoJzR83u3XdVZpwEOFdVAe8dYvg4pMhwf0nhgMRfQ
-	NGljcgD9b7WCkLgiU5EOdoSTCVPFYtmIUSe60iXUW0uRAPPwXE9oyg0NuPKDipm8a0+hOA+LkH6
-	5cQyEs/22N7h5YvapqFSNJBOSMHFi3OCmeoZf2Ylk02I7SjwiGi+dGnGCqMYZYrmB9ue+wtoq/K
-	+XH7eCGNGVNeq44CIClEvkOrYkUVmeY5VPo6BgelRbz3Ce38cHtbqLfKKcdQYKrSmx+/ZAVnMxC
-	6QgJaxYy3xyxJ2uny0ZknDX6asS7GgYSNd6M5ZFDENjIcW28tn5t4+Q+aOARqfdxEJYa0zm8ksN
-	xUjQQ7fpF5QYygtMCI7MWRQAqn4SkfTDXa+wvUStCjfdcFruAV2FKVmW6OfT5GDQyiAGXnerGLz
-	Dj8UUTmsYUrt0vCDfKRIah0zrqwsUrayKieolj2M9LLhZhQavpZ+PZVmYKE9y1umIfVwVAUu3PB
-	W3Cghp3ZkFC6NhvqsiclL4EMrOSVXexNW2wf+VYFU+Qicj1GlcTOldG1FSzlJTyZV6AFYL1sBYI
-	yPXASoia/bGT6aCGNzFmq7/3Kg==
-X-Received: by 2002:a17:90b:1345:b0:3ac:adce:60ad with SMTP id 98e67ed59e1d1-3b86f59470bmr1565223a91.22.1796788026759;
-        Tue, 08 Dec 2026 19:47:06 -0800 (PST)
-Received: from shan-YTG-XXX.. ([2a14:4900:2208:6a2::642])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8845fa8cfsm84835a91.8.2026.12.08.19.46.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 19:47:06 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=djRgp+Bb;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+jnoVDKK
+Date: Wed, 9 Dec 2026 08:56:07 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796802968;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kwBHUqUsLyGx7Qr0UgLY5BvFqmY7hS810PM8RK8ytGA=;
+	b=djRgp+BbWTJAW5JhDARhK3sHw2Lj5/pCjFdhnTGmBGsUN/tFHtNKQMjdF5CxVW0coB9RWD
+	xoR4cBgbu9mgmmzkNMRpUexpbnMuZWY29kfk4KEk54B+NHXVreRIZbGmTQ6pm0wKq3ZJqk
+	A9n+X/5OChROF76/U970ZnCzNdOfAuxF0CqQrP5aIupQLm86ZYzGiYYhndstnqMlQeH6p0
+	3LqjW9CFPMNaE+be8VtL14KquQR7Amuf8w+6UKwk2r+1HTxyXqD0eLabEoc44nZ5joV96B
+	tofNTM+VyIlhxfwUhPxAr0Zm9M9kBLK2rVHMQaTGX9fYamD28zBnP1/O9+xq9A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796802968;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kwBHUqUsLyGx7Qr0UgLY5BvFqmY7hS810PM8RK8ytGA=;
+	b=+jnoVDKKCpRwI6TykIvvthJnhKenZ7A+JQvf6tX+6aE6+f2GwEchmJrlKVUigZFFYR322P
+	AP2Y8F2IrIAh19CQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Yiyang Chen <cyyzero16@gmail.com>
+Cc: Clark Williams <clrkwllms@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
-	Xin Yin <yinxin_1989@aliyun.com>,
-	linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-rt-devel@lists.linux.dev
-Subject: [PATCH] mmc: meson-mx-sdhc: use raw spinlock for the regmap
-Date: Wed,  9 Dec 2026 11:46:54 +0800
-Message-ID: <20261209034654.237594-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Thomas Gleixner <tglx@kernel.org>, Xin Zhao <jackzxcui1989@163.com>,
+	linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] softirq: Limit the BH count warning to RT BH lock
+ users
+Message-ID: <20261209075607.3AP4SjYf@linutronix.de>
+References: <4103eb7e6caea1afad16e5523ded3f2a30c40ee8.1795455101.git.cyyzero16@gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -104,36 +76,26 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <4103eb7e6caea1afad16e5523ded3f2a30c40ee8.1795455101.git.cyyzero16@gmail.com>
 
-meson_mx_sdhc_irq() is registered as the primary handler with
-IRQF_ONESHOT. Handlers of such irqactions are not force-threaded on
-PREEMPT_RT, so it runs in hardirq context.
+On 2026-11-24 01:42:11 [+0800], Yiyang Chen wrote:
+> __local_bh_disable_ip() warns if a non-preemptible task first disables
+> BHs while the per-CPU BH count is nonzero. Without the RT BH lock,
+> this check can turn off lock debugging on a valid call sequence.
+=E2=80=A6
+> Guard the warning with CONFIG_PREEMPT_RT_NEEDS_BH_LOCK for as long as
+> the lock is optional. If the lock is removed, as discussed earlier,
+> the check can go away with it.
+>=20
+> Fixes: 3253cb49cbad ("softirq: Allow to drop the softirq-BKL lock on PREE=
+MPT_RT")
+> Link: https://lore.kernel.org/lkml/20260310115534.3477871-1-jackzxcui1989=
+@163.com
+> Signed-off-by: Yiyang Chen <cyyzero16@gmail.com>
 
-The handler reads ICTL and ISTA through an MMIO regmap. MMIO regmaps
-use a spinlock_t by default, which can sleep under PREEMPT_RT.
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-Set use_raw_spinlock so these atomic-context reads use a raw spinlock.
-There is no functional change without PREEMPT_RT.
-
-Fixes: e4bf1b0970ef ("mmc: host: meson-mx-sdhc: new driver for the Amlogic Meson SDHC host")
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
- drivers/mmc/host/meson-mx-sdhc-mmc.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/mmc/host/meson-mx-sdhc-mmc.c b/drivers/mmc/host/meson-mx-sdhc-mmc.c
-index fb49ea71289e..059a5f2b2949 100644
---- a/drivers/mmc/host/meson-mx-sdhc-mmc.c
-+++ b/drivers/mmc/host/meson-mx-sdhc-mmc.c
-@@ -62,6 +62,7 @@ static const struct regmap_config meson_mx_sdhc_regmap_config = {
- 	.reg_bits = 8,
- 	.val_bits = 32,
- 	.reg_stride = 4,
-+	.use_raw_spinlock = true,
- 	.max_register = MESON_SDHC_CLK2,
- };
- 
--- 
-2.43.0
-
+Sebastian
