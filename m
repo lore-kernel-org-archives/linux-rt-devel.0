@@ -1,50 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.226.244.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903044;
-	b=wSeDD6/UVQNjmKP3rEvUSZAc/P2QcEdUXE4rpdkbIFSc9HQZMTOTCw9rfZgbGyB6mHMs
-	 jBb3v2cQzHx6MQep7VmJx3pQ+z8DVyrQgGNvbLYenXHEu2pHgaW+2TQJfGcc5g1VqMqYB
-	 0KtX3uzHllYs4A1hwcMyDlidKcIUJBlPhITdRvtbz84vh3iGfUG/wrV/DiaJgISHK535R
-	 cAL+3FCT83GOrVPdw7v4ycKod69DGdWH1REru4lJz+Pj70oO9S4IbUgDaQT+SGB4BBKe2
-	 t+43XMDPvgcYoNdtomMIVt85spb1/hHWzkMC8XULqmWmqhMjZsosGAcBlp+MpzKZmaA==
+	t=1796906753;
+	b=3CmHbR5zV6Ilg26RDdcOT/Iw//ZjC3DH68vt1aWjbN7187rhQu8LfTgFKl+F2yuoy8DA
+	 F0WeKKWtiMki4cQAoYFI7VHo8xWtk3ZVp4Z1+vgTWgnu5pCqX/cWcB3tdqlXcbNB3MFux
+	 r4ILYE+o1bN+zioUmdkEnDZvZqqTAmXtQZzsTz/skPPQ2uAz9eGsyjyQpKnvaFL5uCYtX
+	 nwtssygDPzl2mtnitt8grJTvpqrC1Lxczi/9q7y+RYsEpO47kktiPubynJBsLWNX67LCs
+	 0No7FdJZ0ksE9Jbm7qVG+ytnPb4ES4qewXG7Q4W5tHOWZGLUvRb+V+SHNvquXQA5BNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903044;
-	h=DMARC-Filter:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=0T0mEPjbLd/xd9XFRpCpvpTvql9buPLxAhnaOJR1T50=;
-	b=YYkvrxOZcxzNRgo4T65dZ1B1j+3Id2irM4uq+oB7gNMvzd3lIdfHYDQ0Ux7qG94IHb+j
-	 ecCciyzrnnizIhW1nHykZk+SOXq/uKtAZJzLkZHsIjhEtoc9wf9Gu2yASMBkCJv8RUXbw
-	 CTz2Q+I+f2Vlbk+j5zcKUpXxnZtptP6OCcZ1XjgxYH/qnDPN2H5vy5nvG0qa011v399Oj
-	 eP4UETd366XAxR7/2tsu+PK/YCnSlqf/W1eDpZM7TG9AGGwKZ6ell6yKjFHWpN+mfkcwt
-	 SE8KysHFkl2ce9tgUz3po1WqutRsP5FFVJq+zCh/NkG6YMINmjqOnCznJBSBYF+9ARg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906753;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=A9lHz+7iwZJhQLEy4om+k5/PVC4vJoAKfzuLfMqCIos=;
+	b=1bWi2rqrxv94S3WbYnSIxGVBPQqhSBeuaUHKkOyjPJm34Eq1dw8ip6YO8tOeuemfSun8
+	 WYBBV7U0uX1OZrRqF8206LjGw8huBGBMrR65TyJ0TmVAhn3OvFNtNTz3Xa9R8OwlrgBrJ
+	 4wUW85jT35MqAjShuYh8pyq5LcvgwVwwY6GHlzMKW4DdphywCipGekw2vcgdoXo2XI6cs
+	 yCOeFGPbkKdpr02+xWFjddznMWDnGe1AupDxl/AHzVAZ+eye11xwsDeIZ/asUwBVgy0cU
+	 Sca5Jr9hTcEVsnAc30hhM6AQUxAXrC8szRPvIuPKVzguXngURAgA68C79Umvt/bHzvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xiaomi.com;
-	spf=pass smtp.mailfrom=xiaomi.com;
-	arc=none smtp.remote-ip=207.226.244.123
-Received: from outboundhk.mxmail.xiaomi.com (outboundhk.mxmail.xiaomi.com [207.226.244.123])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 30738606A323
-	for <linux-rt-devel@lists.linux.dev>; Thu, 10 Dec 2026 11:44:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30738606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=xiaomi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaomi.com
-X-CSE-ConnectionGUID: RyHyH7+QR7mEggjMLofEIA==
-X-CSE-MsgGUID: leNERDmtTB2YR/dTKDN9+w==
-X-IronPort-AV: E=Sophos;i="6.29,89,1794844800"; 
-   d="scan'208";a="198570634"
-From: Hui Dong <donghui@xiaomi.com>
-To: Matthew Wilcox <willy@infradead.org>, Sebastian Andrzej Siewior
-	<bigeasy@linutronix.de>, <linux-rt-devel@lists.linux.dev>,
-	<linux-fsdevel@vger.kernel.org>
-CC: <linux-mm@kvack.org>, Andrew Morton <akpm@linux-foundation.org>,
-	<tianxiaobin@xiaomi.com>, <xiaoyaoli@xiaomi.com>, <ningzuobin@xiaomi.com>,
-	<ningbo1@xiaomi.com>
-Subject: [RFC PATCH v3] mm/filemap: wait for the xarray lock instead of spinning on a frozen folio on PREEMPT_RT
-Date: Thu, 10 Dec 2026 19:43:52 +0800
-Message-ID: <20261210114352.2936-1-donghui@xiaomi.com>
-X-Mailer: git-send-email 2.53.0.windows.2
-In-Reply-To: <20261208101743.Wu0lGvK9@linutronix.de>
-References: <20261208101743.Wu0lGvK9@linutronix.de>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSAVCrbx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81200606A31A;
+	Thu, 10 Dec 2026 12:45:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSAVCrbx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFBF91F00936;
+	Thu, 10 Dec 2026 12:45:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796906753;
+	bh=A9lHz+7iwZJhQLEy4om+k5/PVC4vJoAKfzuLfMqCIos=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TSAVCrbxmlC9fNZwnfEF/9WaRjhIukwlAE1SCEGoL9NleqBXk7I6UbAP7Rw7Nu1ly
+	 VU3KLUugDNqIdajcEVyhy4S1VOq68QrU2ht3pS/Hfc9KAnRyL6fK1sdj/c8G+Vx/jQ
+	 TZTNxmSG7Z7AgM3Metfw+rcksauvUSBMKOiF+cPh3WeZtmrYwHqtITQrZBuerrmHaV
+	 z1Uqypljxl0v+Q0IuIiO0DwaEmJQjnyi4tyBosDHzXk28mjDINxIsUu3saA11ihzuL
+	 D+SwfZoe3svm8wAJMYe23+9td++DB/1yj0xaUweG46ajiVMaZHSESyU65Au2T9oXa9
+	 C73lCdcRiudAg==
+Message-ID: <sashiko-outbox-261077@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v2 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA
+ reset timeout after safety error
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261209-safety_fix-v2-1-4412819ed6ef@oss.qualcomm.com>
+References: <20261209-safety_fix-v2-0-4412819ed6ef@oss.qualcomm.com>
+ <20261209-safety_fix-v2-1-4412819ed6ef@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -54,192 +61,97 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: BJ-MBX06.mioffice.cn (10.237.8.126) To YZ-MBX13.mioffice.cn
- (10.237.88.133)
+Date: Thu, 10 Dec 2026 12:45:52 +0000
 
-Reclaim and migration freeze a folio's refcount while it is still in
-i_pages, under the xarray lock, until it is deleted or replaced.  Without
-PREEMPT_RT that window runs with interrupts disabled, so the lockless
-lookups that fail folio_try_get() on the frozen folio retry only a few
-times.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] net: stmmac: qcom-ethqos: commit message misstates loopback
+  clear timing
+- [Low] stmmac: qcom-ethqos misuses fix_soc_reset and internal
+  stmmac_do_callback()
+--
 
-On PREEMPT_RT, xa_lock_irq() is an rt_mutex that disables neither
-interrupts nor preemption, so the window is preemptible.  A SCHED_FIFO
-reader can preempt the SCHED_NORMAL holder (reclaim, kswapd) mid-window and
-retry on the frozen folio: it never sleeps, so it never joins the rt_mutex
-wait list and priority inheritance cannot see it.  A SCHED_FIFO task on
-another CPU blocking on the same xarray lock boosts the holder to the
-waiter's FIFO priority; the holder and the spinning reader are then
-equal-priority FIFO tasks on the same CPU, and SCHED_FIFO does not
-round-robin equal priorities, so the holder never runs again.  The reader
-also keeps its RCU read side open, which stalls grace periods.
+commit 29c5589d286d9ce3e4e070846a01e99257de8cb5
+Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
-Make a failed folio_try_get() sync with the xarray lock before retrying: the
-reader blocks on the rt_mutex, priority inheritance boosts the holder, and
-the retry sees the final state of the slot.  This is the same fallback
-mnt_get_write_access() uses for mount_lock.  The lock is taken only on
-PREEMPT_RT, where blocking replaces spinning, and non-RT kernels compile it
-out.  Each lookup annotates the lock up front with might_lock() so lockdep
-can catch a lock-order inversion against anything the caller already holds.
+net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety error
 
-These four loops are the only ones in mm/filemap.c that go back to the same
-index after a failed folio_try_get(): filemap_get_entry(), find_get_entry(),
-filemap_get_folios_contig() and filemap_get_read_batch().
-next_uptodate_folio() steps to the next entry instead, so it needs no
-change, and ksm_get_folio() has no mapping to wait on.
+This commit registers a fix_soc_reset callback in dwmac-qcom-ethqos that
+enables SGMII TX-to-RX loopback and the functional clock before invoking the
+DMA reset callback.
 
-Tested with a deterministic in-kernel reproducer that forces the race: a
-SCHED_FIFO reader is woken inside the freeze -> removal window and looks up
-the frozen folio through each of the four loops, while a second SCHED_FIFO
-task blocks on the xarray lock and boosts the holder.  Without the patch the
-reader spins forever in every loop; with it, every window hit took the wait
-path (87k-396k hits per loop), the longest wait was 100 us, and no reader
-spun.  A 7.4 hour run under continuous reclaim completed with no stall and
-no warning, and a PROVE_LOCKING kernel that took the wait path several
-hundred thousand times reported no lock-order problem.
+> Register a fix_soc_reset hook that enables SGMII TX-to-RX loopback
+> before each DMA reset, providing an internal clock reference independent
+> of the external PHY. The loopback is cleared by ethqos_mac_finish_serdes()
+> via the mac_finish callback on subsequent link-up.
 
-Signed-off-by: Hui Dong <donghui@xiaomi.com>
----
-Changes since v2:
-- might_lock() is now unconditional and moved ahead of rcu_read_lock(),
-  so it also catches lock-order inversions on non-PREEMPT_RT builds.
-- The helper is reduced to a bare xas_lock_irq()/xas_unlock_irq() pair and
-  renamed filemap_lock_xa_lock(); the xas_reset()/RCU-section dance and
-  the preemptible() wrapper are gone.
-- Everything is now compiled only under IS_ENABLED(CONFIG_PREEMPT_RT), and
-  non-RT kernels compile it out.
-- Commit message rewritten to spell out that the preemptor is a SCHED_FIFO
-  task and that the task boosting kswapd is a FIFO task on a different CPU.
+[Severity: Low]
+As reported by Mohd Ayaan Anwar on v1 [1], is the commit message accurate
+about when SGMII loopback is cleared?
 
-One thing left as-is per your call, just noting it for the record:
-filemap_get_folios() and filemap_get_folios_contig() are exported, so an
-out-of-tree caller could in principle reach these loops from an atomic
-context and now sleep on the xarray lock where it previously just retried.
+phylink invokes mac_finish() from phylink_major_config() during
+phylink_start() while the link is still down, not on link-up. On the
+dev_open() recovery path, __stmmac_open() calls phylink_start() right after
+stmmac_hw_setup(), clearing loopback before the link comes up.
 
-__folio_freeze_split_file() already takes xas_lock_irq() before
-folio_ref_freeze() and keeps the folio frozen until the page cache entries
-are updated, so it needs no change.
----
- mm/filemap.c | 42 ++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 38 insertions(+), 4 deletions(-)
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
+ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index d24509a4b4d7f..dbd3b53b31c88 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> @@ -632,6 +632,22 @@ static void ethqos_fix_mac_speed_sgmii(void *bsp_pri=
+v,
+>  	ethqos_pcs_set_inband(ethqos, interface =3D=3D PHY_INTERFACE_MODE_SGMII=
+);
+>  }
+> =20
+> +/* QCOM GMAC4 DMA soft reset requires an internal clock reference (SGMII
+> + * TX-to-RX loopback) when the external PHY clock is unavailable (e.g. a=
+fter
+> + * a safety error brings the link down). Without this loopback, the DMA
+> + * reset bit never auto-clears and the reset times out.
+> + */
+> +static int qcom_ethqos_dma_reset(struct stmmac_priv *priv)
+> +{
+> +	struct plat_stmmacenet_data *plat =3D priv->plat;
+> +	struct qcom_ethqos *ethqos =3D plat->bsp_priv;
+> +
+> +	qcom_ethqos_set_sgmii_loopback(ethqos, true);
+> +	ethqos_set_func_clk_en(ethqos);
+> +
+> +	return stmmac_do_callback(priv, dma, reset, priv->ioaddr);
+> +}
+> +
+>  static int qcom_ethqos_serdes_powerup(struct net_device *ndev, void *pri=
+v)
+>  {
+>  	struct qcom_ethqos *ethqos =3D priv;
+> @@ -951,6 +967,7 @@ static int qcom_ethqos_probe(struct platform_device *=
+pdev)
+>  		plat_dat->serdes_powerup =3D qcom_ethqos_serdes_powerup;
+>  		plat_dat->serdes_powerdown  =3D qcom_ethqos_serdes_powerdown;
+>  	}
+> +	plat_dat->fix_soc_reset =3D qcom_ethqos_dma_reset;
+> =20
+>  	/* Enable TSO on queue0 and enable TBS on rest of the queues */
+>  	for (i =3D 1; i < plat_dat->tx_queues_to_use; i++)
 
-diff --git a/mm/filemap.c b/mm/filemap.c
-index 5895c9a7b..9d15f8dec 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -1913,6 +1913,28 @@ EXPORT_SYMBOL(page_cache_prev_miss);
-  * folio_put().
-  */
- 
-+/*
-+ * PREEMPT_RT: whoever freezes a page cache folio (step A above) holds the
-+ * xarray lock until the folio is deleted or replaced and unfrozen.  Without
-+ * PREEMPT_RT that lock disables interrupts, so the lookup loops below that
-+ * retry on a frozen folio end quickly.  With PREEMPT_RT the holder can be
-+ * preempted by the very task that then retries here, and a retry loop that
-+ * never sleeps is invisible to priority inheritance: the holder may never
-+ * run again.
-+ *
-+ * So on PREEMPT_RT, when folio_try_get() fails, lock the xarray once before
-+ * retrying: the reader blocks on the rt_mutex, priority inheritance boosts
-+ * the holder, and the retry sees the final state of the slot.  The lock is
-+ * rare, so the loops tell lockdep up front with might_lock().
-+ */
-+static inline void filemap_lock_xa_lock(struct xa_state *xas)
-+{
-+	if (IS_ENABLED(CONFIG_PREEMPT_RT)) {
-+		xas_lock_irq(xas);
-+		xas_unlock_irq(xas);
-+	}
-+}
-+
- /*
-  * filemap_get_entry - Get a page cache entry.
-  * @mapping: the address_space to search
-@@ -1930,6 +1952,7 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
- 	XA_STATE(xas, &mapping->i_pages, index);
- 	struct folio *folio;
- 
-+	might_lock(&xas.xa->xa_lock);
- 	rcu_read_lock();
- repeat:
- 	xas_reset(&xas);
-@@ -1943,8 +1966,10 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
- 	if (!folio || xa_is_value(folio))
- 		goto out;
- 
--	if (!folio_try_get(folio))
-+	if (!folio_try_get(folio)) {
-+		filemap_lock_xa_lock(&xas);
- 		goto repeat;
-+	}
- 
- 	if (unlikely(folio != xas_reload(&xas))) {
- 		folio_put(folio);
-@@ -2109,6 +2134,7 @@ static inline struct folio *find_get_entry(struct xa_state *xas, pgoff_t max,
- {
- 	struct folio *folio;
- 
-+	might_lock(&xas->xa->xa_lock);
- retry:
- 	if (mark == XA_PRESENT)
- 		folio = xas_find(xas, max);
-@@ -2125,8 +2151,10 @@ static inline struct folio *find_get_entry(struct xa_state *xas, pgoff_t max,
- 	if (!folio || xa_is_value(folio))
- 		return folio;
- 
--	if (!folio_try_get(folio))
-+	if (!folio_try_get(folio)) {
-+		filemap_lock_xa_lock(xas);
- 		goto reset;
-+	}
- 
- 	if (unlikely(folio != xas_reload(xas))) {
- 		folio_put(folio);
-@@ -2308,6 +2336,7 @@ unsigned filemap_get_folios_contig(struct address_space *mapping,
- 	if (*start > end)
- 		return 0;
- 
-+	might_lock(&xas.xa->xa_lock);
- 	rcu_read_lock();
- 	for (folio = xas_load(&xas); folio; folio = xas_next(&xas)) {
- 		if (xas_retry(&xas, folio))
-@@ -2323,8 +2352,10 @@ unsigned filemap_get_folios_contig(struct address_space *mapping,
- 		if (xa_is_sibling(folio))
- 			break;
- 
--		if (!folio_try_get(folio))
-+		if (!folio_try_get(folio)) {
-+			filemap_lock_xa_lock(&xas);
- 			goto retry;
-+		}
- 
- 		if (unlikely(folio != xas_reload(&xas)))
- 			goto put_folio;
-@@ -2504,6 +2535,7 @@ static void filemap_get_read_batch(struct address_space *mapping,
- 	if (index > max)
- 		return;
- 
-+	might_lock(&xas.xa->xa_lock);
- 	rcu_read_lock();
- 	for (folio = xas_load(&xas); folio; folio = xas_next(&xas)) {
- 		if (xas_retry(&xas, folio))
-@@ -2512,8 +2544,10 @@ static void filemap_get_read_batch(struct address_space *mapping,
- 			break;
- 		if (xa_is_sibling(folio))
- 			break;
--		if (!folio_try_get(folio))
-+		if (!folio_try_get(folio)) {
-+			filemap_lock_xa_lock(&xas);
- 			goto retry;
-+		}
- 
- 		if (unlikely(folio != xas_reload(&xas)))
- 			goto put_folio;
+[Severity: Low]
+As reported by Mohd Ayaan Anwar on v1 [1], should a glue driver override
+fix_soc_reset and call the internal stmmac_do_callback() macro here?
 
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
--- 
-2.25.1
+Existing fix_soc_reset users (imx_dwmac_mx93_reset() and
+loongson_dwmac_fix_reset()) replace the DMA reset sequence itself, whereas
+qcom_ethqos_dma_reset() only runs wrapper helpers before delegating back to
+stmmac_do_callback(priv, dma, reset, priv->ioaddr).
 
+Moving loopback setup to qcom_ethqos_serdes_powerup() as suggested on v1
+would still miss paths like stmmac_change_mtu(), which calls __stmmac_open()
+without serdes_powerup(), so coordinating a clean pre-reset hook with the
+stmmac maintainers may be preferable to reusing fix_soc_reset.
+
+[1] https://lore.kernel.org/r/axcb+QdZaybgs5BP@oss.qualcomm.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-safety_fix=
+-v2-0-4412819ed6ef@oss.qualcomm.com?part=3D1
