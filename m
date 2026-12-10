@@ -1,72 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.226.244.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902696;
-	b=EOSNqJYwf0crpQ9ExpguLYn45MmlcFzI99J/11GXGVEBl8CpzR9D0xFGWqDxH1CavneZ
-	 KlEpQqdE1uz2ne+IBeeOq3I58cmzVAhpoFHGSEFUQdGhgiiA3Rj07j8LViYypBL6aIwTa
-	 doh3JAfqpW3POqMvho6kW3f5av3WKjVg91EK63hocMveq8lCLXzOBizIN2tb/799Surgt
-	 uISSPBHfQ44+QHR1GFQS7ZJiWAftyFRAvOeiiHXQUSlX9VE7cn+2+UU2P5WStkNBaN2nS
-	 GW8NpRr5gMuY+YmHSK4CFrq2gHOxZvN+zFhMaq8/GVgijm0iO1IK/56JfCmTWLSatUg==
+	t=1796903044;
+	b=wSeDD6/UVQNjmKP3rEvUSZAc/P2QcEdUXE4rpdkbIFSc9HQZMTOTCw9rfZgbGyB6mHMs
+	 jBb3v2cQzHx6MQep7VmJx3pQ+z8DVyrQgGNvbLYenXHEu2pHgaW+2TQJfGcc5g1VqMqYB
+	 0KtX3uzHllYs4A1hwcMyDlidKcIUJBlPhITdRvtbz84vh3iGfUG/wrV/DiaJgISHK535R
+	 cAL+3FCT83GOrVPdw7v4ycKod69DGdWH1REru4lJz+Pj70oO9S4IbUgDaQT+SGB4BBKe2
+	 t+43XMDPvgcYoNdtomMIVt85spb1/hHWzkMC8XULqmWmqhMjZsosGAcBlp+MpzKZmaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902696;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=bMdcfNwr3ouOU9HTD2Tsyo7pjjHtAPrrF0T1rM0DaAg=;
-	b=qkXH1HTiWwJx/axbPnwBMW3iSFjaLYKeghXD3cADp5O/aH+9yhoJ6rBlPP8bvA4Gw3zf
-	 /mTC+Up5UPgr0pAwGDhlgZzWX348/JYcq2NLbtu20SLShZ2DhBLFCyk+UwxU8oNJys0R4
-	 QsuV3RTPv3bi7W1GmE477ZoTORcbXLLm6e+ZTT5UCPjpy+FoEg2PBuE+3hx423F3d5Xy5
-	 8rW85BwuxR9N9bWvgdnPH9zVxpQe4RPEV0EQqPAHfYXTpwjeAO859i2agHluD+yoOjYXv
-	 c7KIzuqQlm9NOLSC2jpEygST6Gu1ClL+viI1L8xv2OFU4BNHqGZoad6QtOVsDvG7M2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903044;
+	h=DMARC-Filter:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:From:
+	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=0T0mEPjbLd/xd9XFRpCpvpTvql9buPLxAhnaOJR1T50=;
+	b=YYkvrxOZcxzNRgo4T65dZ1B1j+3Id2irM4uq+oB7gNMvzd3lIdfHYDQ0Ux7qG94IHb+j
+	 ecCciyzrnnizIhW1nHykZk+SOXq/uKtAZJzLkZHsIjhEtoc9wf9Gu2yASMBkCJv8RUXbw
+	 CTz2Q+I+f2Vlbk+j5zcKUpXxnZtptP6OCcZ1XjgxYH/qnDPN2H5vy5nvG0qa011v399Oj
+	 eP4UETd366XAxR7/2tsu+PK/YCnSlqf/W1eDpZM7TG9AGGwKZ6ell6yKjFHWpN+mfkcwt
+	 SE8KysHFkl2ce9tgUz3po1WqutRsP5FFVJq+zCh/NkG6YMINmjqOnCznJBSBYF+9ARg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pEsBYRuO;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=wqzg+jhX;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89285606A323;
-	Thu, 10 Dec 2026 11:38:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89285606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pEsBYRuO;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=wqzg+jhX
-Date: Thu, 10 Dec 2026 12:38:12 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796902693;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bMdcfNwr3ouOU9HTD2Tsyo7pjjHtAPrrF0T1rM0DaAg=;
-	b=pEsBYRuORRarOJy+4+sh22loeDuSTvi2/O0blekem2hqmtpsLoUcOY1hCG2zxBzpDrTaY/
-	BHJpZuPOjl3vmugsmcYR/GeQIr/I0E+2v+UqGL+I7XrcoAC0V5CcRlNJElfZrHJ458bWAR
-	iYh7IldiHN0T0ddzgilSL9bhUHEu4tFLZMfXMEWxAGX5gLZU7amhrDjvBiFK2v6N4AVi0Q
-	YqVgkKZQJHupa8Rnm+5EMiPfSMaGJRIlRHruwaDurz7ij8UXACsf1mB0DA4v84TFRiNQBQ
-	n8NncGGWUagLAFP9N28K4tGPPdE3Foh2HhOYsrZeVkRoE58JFeHUOyVLnr4NWQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796902693;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bMdcfNwr3ouOU9HTD2Tsyo7pjjHtAPrrF0T1rM0DaAg=;
-	b=wqzg+jhXyG8o0yWW72N1XynN/mcJrguC114dwYL9ieVlkK1FSQrprsXZLIrzYUvYM6dStL
-	LQiSjHfX/4cayrDg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: a0282524688@gmail.com
-Cc: Lee Jones <lee@kernel.org>, Ming Yu <tmyu0@nuvoton.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>, mfd@lists.linux.dev,
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v11 05/13] mfd: nct6694: Drop the unused IRQ enable mask
-Message-ID: <20261210113812.3dRtn6aE@linutronix.de>
-References: <20261210091813.2572606-1-a0282524688@gmail.com>
- <20261210091813.2572606-6-a0282524688@gmail.com>
+	dmarc=pass header.from=xiaomi.com;
+	spf=pass smtp.mailfrom=xiaomi.com;
+	arc=none smtp.remote-ip=207.226.244.123
+Received: from outboundhk.mxmail.xiaomi.com (outboundhk.mxmail.xiaomi.com [207.226.244.123])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 30738606A323
+	for <linux-rt-devel@lists.linux.dev>; Thu, 10 Dec 2026 11:44:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30738606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=xiaomi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaomi.com
+X-CSE-ConnectionGUID: RyHyH7+QR7mEggjMLofEIA==
+X-CSE-MsgGUID: leNERDmtTB2YR/dTKDN9+w==
+X-IronPort-AV: E=Sophos;i="6.29,89,1794844800"; 
+   d="scan'208";a="198570634"
+From: Hui Dong <donghui@xiaomi.com>
+To: Matthew Wilcox <willy@infradead.org>, Sebastian Andrzej Siewior
+	<bigeasy@linutronix.de>, <linux-rt-devel@lists.linux.dev>,
+	<linux-fsdevel@vger.kernel.org>
+CC: <linux-mm@kvack.org>, Andrew Morton <akpm@linux-foundation.org>,
+	<tianxiaobin@xiaomi.com>, <xiaoyaoli@xiaomi.com>, <ningzuobin@xiaomi.com>,
+	<ningbo1@xiaomi.com>
+Subject: [RFC PATCH v3] mm/filemap: wait for the xarray lock instead of spinning on a frozen folio on PREEMPT_RT
+Date: Thu, 10 Dec 2026 19:43:52 +0800
+Message-ID: <20261210114352.2936-1-donghui@xiaomi.com>
+X-Mailer: git-send-email 2.53.0.windows.2
+In-Reply-To: <20261208101743.Wu0lGvK9@linutronix.de>
+References: <20261208101743.Wu0lGvK9@linutronix.de>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -76,23 +54,192 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261210091813.2572606-6-a0282524688@gmail.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BJ-MBX06.mioffice.cn (10.237.8.126) To YZ-MBX13.mioffice.cn
+ (10.237.88.133)
 
-On 2026-12-10 17:18:05 [+0800], a0282524688@gmail.com wrote:
-> From: Ming Yu <a0282524688@gmail.com>
->=20
-> The .irq_enable and .irq_disable callbacks only update the irq_enable
-> bitmask under irq_lock, which is a spinlock_t. Nothing ever reads that
-> bitmask, so the callbacks do not mask anything. They also take irq_lock
-=E2=80=A6
->=20
-> Fixes: 51dad33ede63 ("mfd: Add core driver for Nuvoton NCT6694")
-> Suggested-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-> Signed-off-by: Ming Yu <a0282524688@gmail.com>
+Reclaim and migration freeze a folio's refcount while it is still in
+i_pages, under the xarray lock, until it is deleted or replaced.  Without
+PREEMPT_RT that window runs with interrupts disabled, so the lockless
+lookups that fail folio_try_get() on the frozen folio retry only a few
+times.
 
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+On PREEMPT_RT, xa_lock_irq() is an rt_mutex that disables neither
+interrupts nor preemption, so the window is preemptible.  A SCHED_FIFO
+reader can preempt the SCHED_NORMAL holder (reclaim, kswapd) mid-window and
+retry on the frozen folio: it never sleeps, so it never joins the rt_mutex
+wait list and priority inheritance cannot see it.  A SCHED_FIFO task on
+another CPU blocking on the same xarray lock boosts the holder to the
+waiter's FIFO priority; the holder and the spinning reader are then
+equal-priority FIFO tasks on the same CPU, and SCHED_FIFO does not
+round-robin equal priorities, so the holder never runs again.  The reader
+also keeps its RCU read side open, which stalls grace periods.
 
-Sebastian
+Make a failed folio_try_get() sync with the xarray lock before retrying: the
+reader blocks on the rt_mutex, priority inheritance boosts the holder, and
+the retry sees the final state of the slot.  This is the same fallback
+mnt_get_write_access() uses for mount_lock.  The lock is taken only on
+PREEMPT_RT, where blocking replaces spinning, and non-RT kernels compile it
+out.  Each lookup annotates the lock up front with might_lock() so lockdep
+can catch a lock-order inversion against anything the caller already holds.
+
+These four loops are the only ones in mm/filemap.c that go back to the same
+index after a failed folio_try_get(): filemap_get_entry(), find_get_entry(),
+filemap_get_folios_contig() and filemap_get_read_batch().
+next_uptodate_folio() steps to the next entry instead, so it needs no
+change, and ksm_get_folio() has no mapping to wait on.
+
+Tested with a deterministic in-kernel reproducer that forces the race: a
+SCHED_FIFO reader is woken inside the freeze -> removal window and looks up
+the frozen folio through each of the four loops, while a second SCHED_FIFO
+task blocks on the xarray lock and boosts the holder.  Without the patch the
+reader spins forever in every loop; with it, every window hit took the wait
+path (87k-396k hits per loop), the longest wait was 100 us, and no reader
+spun.  A 7.4 hour run under continuous reclaim completed with no stall and
+no warning, and a PROVE_LOCKING kernel that took the wait path several
+hundred thousand times reported no lock-order problem.
+
+Signed-off-by: Hui Dong <donghui@xiaomi.com>
+---
+Changes since v2:
+- might_lock() is now unconditional and moved ahead of rcu_read_lock(),
+  so it also catches lock-order inversions on non-PREEMPT_RT builds.
+- The helper is reduced to a bare xas_lock_irq()/xas_unlock_irq() pair and
+  renamed filemap_lock_xa_lock(); the xas_reset()/RCU-section dance and
+  the preemptible() wrapper are gone.
+- Everything is now compiled only under IS_ENABLED(CONFIG_PREEMPT_RT), and
+  non-RT kernels compile it out.
+- Commit message rewritten to spell out that the preemptor is a SCHED_FIFO
+  task and that the task boosting kswapd is a FIFO task on a different CPU.
+
+One thing left as-is per your call, just noting it for the record:
+filemap_get_folios() and filemap_get_folios_contig() are exported, so an
+out-of-tree caller could in principle reach these loops from an atomic
+context and now sleep on the xarray lock where it previously just retried.
+
+__folio_freeze_split_file() already takes xas_lock_irq() before
+folio_ref_freeze() and keeps the folio frozen until the page cache entries
+are updated, so it needs no change.
+---
+ mm/filemap.c | 42 ++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 38 insertions(+), 4 deletions(-)
+
+diff --git a/mm/filemap.c b/mm/filemap.c
+index 5895c9a7b..9d15f8dec 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -1913,6 +1913,28 @@ EXPORT_SYMBOL(page_cache_prev_miss);
+  * folio_put().
+  */
+ 
++/*
++ * PREEMPT_RT: whoever freezes a page cache folio (step A above) holds the
++ * xarray lock until the folio is deleted or replaced and unfrozen.  Without
++ * PREEMPT_RT that lock disables interrupts, so the lookup loops below that
++ * retry on a frozen folio end quickly.  With PREEMPT_RT the holder can be
++ * preempted by the very task that then retries here, and a retry loop that
++ * never sleeps is invisible to priority inheritance: the holder may never
++ * run again.
++ *
++ * So on PREEMPT_RT, when folio_try_get() fails, lock the xarray once before
++ * retrying: the reader blocks on the rt_mutex, priority inheritance boosts
++ * the holder, and the retry sees the final state of the slot.  The lock is
++ * rare, so the loops tell lockdep up front with might_lock().
++ */
++static inline void filemap_lock_xa_lock(struct xa_state *xas)
++{
++	if (IS_ENABLED(CONFIG_PREEMPT_RT)) {
++		xas_lock_irq(xas);
++		xas_unlock_irq(xas);
++	}
++}
++
+ /*
+  * filemap_get_entry - Get a page cache entry.
+  * @mapping: the address_space to search
+@@ -1930,6 +1952,7 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
+ 	XA_STATE(xas, &mapping->i_pages, index);
+ 	struct folio *folio;
+ 
++	might_lock(&xas.xa->xa_lock);
+ 	rcu_read_lock();
+ repeat:
+ 	xas_reset(&xas);
+@@ -1943,8 +1966,10 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
+ 	if (!folio || xa_is_value(folio))
+ 		goto out;
+ 
+-	if (!folio_try_get(folio))
++	if (!folio_try_get(folio)) {
++		filemap_lock_xa_lock(&xas);
+ 		goto repeat;
++	}
+ 
+ 	if (unlikely(folio != xas_reload(&xas))) {
+ 		folio_put(folio);
+@@ -2109,6 +2134,7 @@ static inline struct folio *find_get_entry(struct xa_state *xas, pgoff_t max,
+ {
+ 	struct folio *folio;
+ 
++	might_lock(&xas->xa->xa_lock);
+ retry:
+ 	if (mark == XA_PRESENT)
+ 		folio = xas_find(xas, max);
+@@ -2125,8 +2151,10 @@ static inline struct folio *find_get_entry(struct xa_state *xas, pgoff_t max,
+ 	if (!folio || xa_is_value(folio))
+ 		return folio;
+ 
+-	if (!folio_try_get(folio))
++	if (!folio_try_get(folio)) {
++		filemap_lock_xa_lock(xas);
+ 		goto reset;
++	}
+ 
+ 	if (unlikely(folio != xas_reload(xas))) {
+ 		folio_put(folio);
+@@ -2308,6 +2336,7 @@ unsigned filemap_get_folios_contig(struct address_space *mapping,
+ 	if (*start > end)
+ 		return 0;
+ 
++	might_lock(&xas.xa->xa_lock);
+ 	rcu_read_lock();
+ 	for (folio = xas_load(&xas); folio; folio = xas_next(&xas)) {
+ 		if (xas_retry(&xas, folio))
+@@ -2323,8 +2352,10 @@ unsigned filemap_get_folios_contig(struct address_space *mapping,
+ 		if (xa_is_sibling(folio))
+ 			break;
+ 
+-		if (!folio_try_get(folio))
++		if (!folio_try_get(folio)) {
++			filemap_lock_xa_lock(&xas);
+ 			goto retry;
++		}
+ 
+ 		if (unlikely(folio != xas_reload(&xas)))
+ 			goto put_folio;
+@@ -2504,6 +2535,7 @@ static void filemap_get_read_batch(struct address_space *mapping,
+ 	if (index > max)
+ 		return;
+ 
++	might_lock(&xas.xa->xa_lock);
+ 	rcu_read_lock();
+ 	for (folio = xas_load(&xas); folio; folio = xas_next(&xas)) {
+ 		if (xas_retry(&xas, folio))
+@@ -2512,8 +2544,10 @@ static void filemap_get_read_batch(struct address_space *mapping,
+ 			break;
+ 		if (xa_is_sibling(folio))
+ 			break;
+-		if (!folio_try_get(folio))
++		if (!folio_try_get(folio)) {
++			filemap_lock_xa_lock(&xas);
+ 			goto retry;
++		}
+ 
+ 		if (unlikely(folio != xas_reload(&xas)))
+ 			goto put_folio;
+
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+-- 
+2.25.1
+
