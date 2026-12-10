@@ -1,59 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897934;
-	b=LKOed+qL7NB2GQLlkVcrR1m/mOnmn30S1Zgt1OQ75v90DTi7U0cUDGNrs4eOxnZlPAFK
-	 JwzsKVA5rTZ2us+SM6RSWOWgxcQrpwXHaWIkS3csU7l0VXoAwot8kuQs2SQ9cAUJREyMu
-	 srNm/wT8ipJNFA650p2esQ4AHnXcAlcEa+VNG07yh/MzSVMvxViP4g+R9EP4dNyG6uMMk
-	 qSHobpVP//4R5PP6NMfhTATa2tpXYCN2QpeHrH81M/7fISwKDRKZTQAHq9vp05Q/nb4QG
-	 5pBduU5V2R+HBvFJKU6apR2FUUeRvEeprmBcaUUkYxL1aWUbF1M5m9OJJaNMMTDt+CQ==
+	t=1796902696;
+	b=EOSNqJYwf0crpQ9ExpguLYn45MmlcFzI99J/11GXGVEBl8CpzR9D0xFGWqDxH1CavneZ
+	 KlEpQqdE1uz2ne+IBeeOq3I58cmzVAhpoFHGSEFUQdGhgiiA3Rj07j8LViYypBL6aIwTa
+	 doh3JAfqpW3POqMvho6kW3f5av3WKjVg91EK63hocMveq8lCLXzOBizIN2tb/799Surgt
+	 uISSPBHfQ44+QHR1GFQS7ZJiWAftyFRAvOeiiHXQUSlX9VE7cn+2+UU2P5WStkNBaN2nS
+	 GW8NpRr5gMuY+YmHSK4CFrq2gHOxZvN+zFhMaq8/GVgijm0iO1IK/56JfCmTWLSatUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897934;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=tLlyGtghFnmMXisoDFYfB/JCxL0PQE3N8zMCt0B0NEs=;
-	b=H7F/DcwRh5X+ORnNuHevKFZVeVtndWg7/fYKJFZMaMPFvG85Z2gpKLQuekStJvseFcZI
-	 wVFgXuZFgf3+/uAzMnMd0DAVXKyzX5u4gq8rS7gsIx53GTZOJawiWRmXvPBUtRHtr6yNq
-	 LsEAiG4EZvXU4VivHYKdEU+js8zW0rjEqYZDcHESMg8Usl9gbCsrUbeV7/ewm+jXJSArI
-	 T8rkWQ+oNNg6Z7/Jyw9V/TLtF9gYEYCMAhWuHl8NQiVjCv5JS5Y9amSz4G8iomroQ/uUv
-	 q0TnIytI5SEqPWVxgVJJ+sYiV/PwIISBBJ3qG1spZsiav/5ReMwkG9v5m2taE4uNRSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902696;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=bMdcfNwr3ouOU9HTD2Tsyo7pjjHtAPrrF0T1rM0DaAg=;
+	b=qkXH1HTiWwJx/axbPnwBMW3iSFjaLYKeghXD3cADp5O/aH+9yhoJ6rBlPP8bvA4Gw3zf
+	 /mTC+Up5UPgr0pAwGDhlgZzWX348/JYcq2NLbtu20SLShZ2DhBLFCyk+UwxU8oNJys0R4
+	 QsuV3RTPv3bi7W1GmE477ZoTORcbXLLm6e+ZTT5UCPjpy+FoEg2PBuE+3hx423F3d5Xy5
+	 8rW85BwuxR9N9bWvgdnPH9zVxpQe4RPEV0EQqPAHfYXTpwjeAO859i2agHluD+yoOjYXv
+	 c7KIzuqQlm9NOLSC2jpEygST6Gu1ClL+viI1L8xv2OFU4BNHqGZoad6QtOVsDvG7M2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crapouillou.net;
-	spf=pass smtp.mailfrom=crapouillou.net;
-	dkim=pass header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=K+3zWdrK;
-	arc=none smtp.remote-ip=185.119.170.32
-Received: from aposti.net (aposti.net [185.119.170.32])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pEsBYRuO;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=wqzg+jhX;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D3B606A681
-	for <linux-rt-devel@lists.linux.dev>; Thu, 10 Dec 2026 10:18:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3D3B606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89285606A323;
+	Thu, 10 Dec 2026 11:38:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89285606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=K+3zWdrK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crapouillou.net;
-	s=mail; t=1796897931;
-	bh=L20aM3UhMVZCB1JYjN0I+tDZvXuTmLO1Clonil4FaQM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=K+3zWdrKN3DIOFJj2K5kvgKuXzgw7+GPnRA1orccvuKBMFBN8YJ0YFcgx2uvrYrA1
-	 iCckvlUhesv+kzDaeCpaGYWGLDFWFzItPnPK5gyrs2Ek/gPMnAN+9Z3mNzULTvvevD
-	 D9jksyXCLuV/NI/wMpNqa36alW2Ij8Uv8yVeo9R8=
-Message-ID: <853da49c61a3f3ffed0c4de611d8a657afe1ba9a.camel@crapouillou.net>
-Subject: Re: [PATCH] pinctrl: ingenic: Use raw spinlock for regmap
-From: Paul Cercueil <paul@crapouillou.net>
-To: ShanShanZhang <shanshanzhang711@gmail.com>, Linus Walleij
-	 <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	linux-mips@vger.kernel.org, linux-gpio@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams
-	 <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
-Date: Thu, 10 Dec 2026 11:18:48 +0100
-In-Reply-To: <20261210100914.417267-1-shanshanzhang711@gmail.com>
-References: <20261210100914.417267-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pEsBYRuO;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=wqzg+jhX
+Date: Thu, 10 Dec 2026 12:38:12 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796902693;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bMdcfNwr3ouOU9HTD2Tsyo7pjjHtAPrrF0T1rM0DaAg=;
+	b=pEsBYRuORRarOJy+4+sh22loeDuSTvi2/O0blekem2hqmtpsLoUcOY1hCG2zxBzpDrTaY/
+	BHJpZuPOjl3vmugsmcYR/GeQIr/I0E+2v+UqGL+I7XrcoAC0V5CcRlNJElfZrHJ458bWAR
+	iYh7IldiHN0T0ddzgilSL9bhUHEu4tFLZMfXMEWxAGX5gLZU7amhrDjvBiFK2v6N4AVi0Q
+	YqVgkKZQJHupa8Rnm+5EMiPfSMaGJRIlRHruwaDurz7ij8UXACsf1mB0DA4v84TFRiNQBQ
+	n8NncGGWUagLAFP9N28K4tGPPdE3Foh2HhOYsrZeVkRoE58JFeHUOyVLnr4NWQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796902693;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bMdcfNwr3ouOU9HTD2Tsyo7pjjHtAPrrF0T1rM0DaAg=;
+	b=wqzg+jhXyG8o0yWW72N1XynN/mcJrguC114dwYL9ieVlkK1FSQrprsXZLIrzYUvYM6dStL
+	LQiSjHfX/4cayrDg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: a0282524688@gmail.com
+Cc: Lee Jones <lee@kernel.org>, Ming Yu <tmyu0@nuvoton.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>, mfd@lists.linux.dev,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v11 05/13] mfd: nct6694: Drop the unused IRQ enable mask
+Message-ID: <20261210113812.3dRtn6aE@linutronix.de>
+References: <20261210091813.2572606-1-a0282524688@gmail.com>
+ <20261210091813.2572606-6-a0282524688@gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -63,53 +76,23 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261210091813.2572606-6-a0282524688@gmail.com>
 
-Hi,
-
-Le jeudi 10 d=C3=A9cembre 2026 =C3=A0 18:09 +0800, ShanShanZhang a =C3=A9cr=
-it=C2=A0:
-> The Ingenic GPIO irqchip callbacks run in atomic context: irq_mask(),
-> irq_unmask(), irq_enable(), irq_disable(), irq_ack() and irq_set_type()
-> are invoked by genirq with the raw interrupt descriptor lock held, and
-> the chained parent handler enters the same raw context before calling
-> the GPIO domain.
+On 2026-12-10 17:18:05 [+0800], a0282524688@gmail.com wrote:
+> From: Ming Yu <a0282524688@gmail.com>
 >=20
-> These callbacks reach the MMIO regmap through ingenic_gpio_set_bit()
-> and ingenic_gpio_read_reg().=C2=A0 On PREEMPT_RT, the default regmap
-> spinlock_t is sleeping, so regmap_write(), regmap_update_bits() and
-> regmap_read() can sleep in this raw atomic context.
+> The .irq_enable and .irq_disable callbacks only update the irq_enable
+> bitmask under irq_lock, which is a spinlock_t. Nothing ever reads that
+> bitmask, so the callbacks do not mask anything. They also take irq_lock
+=E2=80=A6
 >=20
-> Because the MMIO bus uses fast I/O, setting .use_raw_spinlock makes
-> regmap use a raw spinlock.=C2=A0 The protected sections only perform shor=
-t
-> MMIO accesses; behavior on non-RT builds is unchanged.
->=20
-> Fixes: e72394e2ea19 ("pinctrl: ingenic: Merge GPIO functionality")
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+> Fixes: 51dad33ede63 ("mfd: Add core driver for Nuvoton NCT6694")
+> Suggested-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+> Signed-off-by: Ming Yu <a0282524688@gmail.com>
 
-That's an old commit, you'll have to Cc: stable@vger.kernel.org.
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-Reviewed-by: Paul Cercueil <paul@crapouillou.net>
-
-Cheers,
--Paul
-
-> ---
-> =C2=A0drivers/pinctrl/pinctrl-ingenic.c | 1 +
-> =C2=A01 file changed, 1 insertion(+)
->=20
-> diff --git a/drivers/pinctrl/pinctrl-ingenic.c b/drivers/pinctrl/pinctrl-
-> ingenic.c
-> index f4ad9bda92f2..37adf3e126fa 100644
-> --- a/drivers/pinctrl/pinctrl-ingenic.c
-> +++ b/drivers/pinctrl/pinctrl-ingenic.c
-> @@ -4394,6 +4394,7 @@ static const struct regmap_config
-> ingenic_pinctrl_regmap_config =3D {
-> =C2=A0	.reg_bits =3D 32,
-> =C2=A0	.val_bits =3D 32,
-> =C2=A0	.reg_stride =3D 4,
-> +	.use_raw_spinlock =3D true,
-> =C2=A0};
-> =C2=A0
-> =C2=A0static const struct of_device_id ingenic_gpio_of_matches[] __initco=
-nst =3D {
+Sebastian
