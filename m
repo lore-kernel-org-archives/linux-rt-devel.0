@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797008634;
-	b=QLYEvFkOF/bOFHwcQe/DJwz/raUaQVS5m5SNpFc9sOFa2TgwYS455Fsw8P7w7C/7MSDF
-	 ehfsTWuS/Shdl2M539DxNSiJVLMImatnchfxsULd7YmO7cACN4zkWya+84deNlEJDpkU3
-	 XH1Fp4qo192IIaLfFtdbXCc27IXeN0cIyRVnEK+2dlVFQf4P5nhZYcRrh0CjrkHXX1Mlm
-	 MkfMEiF4b8oO5YylFY89R8+BMBzTiYIxz6FfP9YIviD3kJC85VeQTUYNHqdR/TfhIN+C5
-	 PIpVT4i1Q8pjEKbh2P6L8eBTs2/tMqlsaGJun4FArIbxE5R83IWGrOi40Q4MQIplLzw==
+	b=tWNyGlfPvUGRB1h+3mSLZ4OASG5EKhjhEllNFgUxRlb7pspCpcyyR2+rofeHdjDCrniB
+	 tNXXb32NoiibcJGilCztBXvPQMVtxwSr2nLUuwnFNN1ZzV6HDs5yB6vYk9XhBvKvIv6PV
+	 t3zMwnsTvJcc59WFkiR0lA942ghg1MaDaFqlom1DF1+XbbzkzvlfW2nxdOHGkvV5e6uo0
+	 SHdJMqkuz41MM3SQ97FS+1ADu5VFFjHjY7Rw+hwkI7WT+ybJZ2jM1sGWMvHaAw3oqDJ1E
+	 xxHYrrKKmF+k5WltH+B/IJP/Qom5qD3BV1/hVuXy7lLMJHx3ksf32RPwdF0xATeQjqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797008634;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=L5VQOi3e+I3R51QXSMG/b0jCqDRoR4C7ZSswHgCxqEY=;
-	b=GkcuA3lkLVskfQ5HA0YTRmXgGl0w2Vufbjl5LkA+dpqJFx/gqfg8Yas7ojCK0WGcK7cM
-	 bcyDOD+x8uYHgiIEa//GGiT6iioJCSYXRQ5fIa3FNQU+6qCq1fGUQFRotDGwBLZ3GRmkQ
-	 FON+MrqUEbpxLbc1CwSpATaV3CPAZo9cczwn47bsoSkM6trAWmFlg5Nhdd/KwczL1Pl18
-	 FG2k9VW7YuxmEJDJQtNvLo7CMv86I/yYsP5PiV4SKDN+Eh/NvrSUfkYSM26dzEphZifIL
-	 zNXFvvgGKZVwJjOnCu/w/EQ0/tOxaJBFX5jx+JxOoUP5fnoqunxhS48YYKdwqvB+Qdg==
+	bh=TGGWQcPDgMiVLDu6hd+Mwj3ZN0T9TtYjrOKAp6MSS8s=;
+	b=TTWfzzjv9Tn3RD1STHDnVqoEQiqsHZVAOkHLJymg4mtM1HM5NcdTCDr14PftoB8AHHBV
+	 pdt65AtKXghRznA4bv7tngVi7v7H5VeOYabWi20vpoviLW058USLGK7hXi55FNYV9PM2x
+	 mtDuD1sjNYQ0Uwjz4lRrcOU8WQYRKX8Lp+Ruw/YyHCkjtdHlML8HqU0uRZ4G85tJLkobY
+	 F+0Zuk+wVgkWYJB38vItay3OtuUNDxNos689lTFU22VJCwT5Q0NXmT9leX56z7sgTyMkB
+	 m4xaY3Frvn+2U+z2A2bdrwrxKy2quAZIJjqMjxAXgmYMQCjfyLRO40ssiEtpiCiUFPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=RLF0o7SD;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=JFZIMga4;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8905F606D489
-	for <linux-rt-devel@lists.linux.dev>; Fri, 11 Dec 2026 17:03:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8905F606D489
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47670606E803
+	for <linux-rt-devel@lists.linux.dev>; Fri, 11 Dec 2026 17:03:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47670606E803
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=RLF0o7SD
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=JFZIMga4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797008624;
-	bh=L5VQOi3e+I3R51QXSMG/b0jCqDRoR4C7ZSswHgCxqEY=;
+	bh=TGGWQcPDgMiVLDu6hd+Mwj3ZN0T9TtYjrOKAp6MSS8s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=RLF0o7SDUyDNn1JPgCbATEkJk9OtmxIM9Lyia1u212tS/4PYbP8AuU3Sx3APSTc9O
-	 DsAjeyNzcBEjl838yCy0M3SR+rEj+2kqlIY1A2MFgmE68ghAdEfZRPnJYosnuH72ZA
-	 YatQ3AmhZgR5S5GaHqtmC6pmZ6wCuBqw1OC7Gakbl8CTlrBPx1p48ED2UYwkoUadR0
-	 cw7VlXrC8HJceT7HxZceYvrGo+2Mqykkfd4KKusb43WFi04+CP1ubqW7OvaEW9CS9h
-	 oeAzmnm2GGrDIEtJJswXWkMXlrQjSLKSlwgjosKIs6EQpHHR2O3SBzqUYyz3eE9YSW
-	 eJ7zVpXZErqlA==
+	b=JFZIMga4KAkUghwEaEL0pOUMeYNpmxx4dRrfsz4HiVWD/7W4y5mdKKk8kipcgNw1v
+	 MI0sjWUuj4Uw8AS3+4inAhTtnIN0wRKZp0wGfzBRklZYKQoqRmyBuH21owALvCGdvL
+	 UI0FQpuQOk3ul+vaOEUcz0s1VpIqxW/eQaLqeSG0BEFMPBE1Xhb0X8tzw9nbLX8A0s
+	 1ZZI0XVvqbvVha5F898tDhAqg9wT24WjSW4qTKCUS8/xf8wdBkWeJfz+gU4I7G9HH3
+	 qM01sIFB4OZVZXjoCqrY5HBJb8c1ITcl6TcoBT48srw/ExPNS3zhu5/FCaoiTmpJwQ
+	 3V8zIc/tLz6tQ==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB814fzzf60;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB85LbQzfLQ;
 	Fri, 11 Dec 2026 12:03:44 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v15 41/58] sched/deadline: Cancel the replenishment timer with the parameters
-Date: Fri, 11 Dec 2026 12:03:16 -0500
-Message-ID: <1671a9f359f3bae964299d8a110c57662b561005.1797008330.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v15 44/58] sched/deadline: Record the start of the period
+Date: Fri, 11 Dec 2026 12:03:19 -0500
+Message-ID: <e8376621e7c9c728d3116324dcdf5a08fd70bf24.1797008330.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
@@ -101,63 +101,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A task that leaves SCHED_DEADLINE has its parameters cleared at its
-0-lag time. Its replenishment timer can still be armed then. If the
-task comes back and throttles before that timer fires, start_dl_timer()
-does not restart it, since it is queued. The replenishment would then
-come at the period of the reservation the task left. Too early, it would
-give the task runtime it has not earned. Too late, it would delay the
-task by up to a period.
+The later patch "sched/deadline: Keep the debt of a task across a
+change of parameters" applies new parameters to the period in
+progress at sched_setattr(). It needs the start of that period to
+find the debt of the task. The debt is the runtime the task used
+beyond what its old bandwidth gave it since that start.
 
-Commit a649f237db18 ("sched,dl: Fix sched class hopping CBS hole") armed
-the replenishment timer when a task leaves the class. The timer then
-reset the task if it was still out. Commit 209a0cbda7a0
-("sched/deadline: Improve the tracking of active utilization") moved
-that reset to the inactive timer, at the 0-lag time. Nothing cancels
-the replenishment timer there.
+Nothing records that start. It could be derived from the deadline,
+as dl_next_period() derives the next period: deadline - dl_deadline
++ dl_period. The result is wrong in two cases:
+- sched_setattr() changed dl_deadline after the deadline was set.
+- A PI deboost left a deadline that came from the donor.
 
-The timer of a throttled task fires at its next period, which can come
-after the 0-lag time. A task that yielded is throttled with runtime
-left. Its 0-lag time comes before its next period. Before this series,
-the 0-lag time of a constrained-deadline task that overran by little
-also came before its next period. "sched/deadline: Count the 0-lag time
-from the next period", earlier in this series, moves it after the next
-period.
+The later patch also makes dl_next_period() count from the start.
 
-Fix this by cancelling the timer where the parameters are cleared.
-This includes task_non_contending(). It clears them at once for a task
-that leaves the class after its 0-lag time.
+Add the field period_start. Set it wherever a period starts. Clear it
+with the deadline. dl_release_params() keeps the deadline of a
+constrained task, so that the task waits for its next period if it
+comes back to the class. Keep period_start there too: dl_next_period()
+needs it for that wait, once the later patch changes it. Nothing reads
+period_start yet: no functional change.
 
-The Sashiko AI review of this series found this. It has no reproducer.
-
-Fixes: 209a0cbda7a0 ("sched/deadline: Improve the tracking of active utilization")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
-Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 2 ++
- 1 file changed, 2 insertions(+)
+ include/linux/sched.h   |  1 +
+ kernel/sched/deadline.c | 17 ++++++++++++++---
+ 2 files changed, 15 insertions(+), 3 deletions(-)
 
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 5d01df6c93b0..8d42b125a5ba 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -661,6 +661,7 @@ struct sched_dl_entity {
+ 	 */
+ 	s64				runtime;	/* Remaining runtime for this instance	*/
+ 	u64				deadline;	/* Absolute deadline for this instance	*/
++	u64				period_start;	/* Absolute start of this instance	*/
+ 	unsigned int			flags;		/* Specifying the scheduler behaviour	*/
+ 
+ 	/*
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index c0c018aff67a..c213c31c3698 100644
+index b4c876290ca5..0a34a552b8ce 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -815,6 +815,7 @@ static void task_non_contending(struct sched_dl_entity *dl_se, bool dl_task)
- 				if (dl_task && READ_ONCE(p->__state) == TASK_DEAD)
- 					sub_rq_bw(dl_se, &rq->dl);
- 				dl_task_release_bw(p);
-+				cancel_replenish_timer(dl_se);
- 				dl_release_params(dl_se);
- 			}
- 		}
-@@ -2677,6 +2678,7 @@ static enum hrtimer_restart inactive_task_timer(struct hrtimer *timer)
- 		}
+@@ -1161,7 +1161,8 @@ static inline void replenish_dl_new_period(struct sched_dl_entity *dl_se,
+ 					    struct rq *rq)
+ {
+ 	/* for non-boosted task, pi_of(dl_se) == dl_se */
+-	dl_se->deadline = rq_clock(rq) + pi_of(dl_se)->dl_deadline;
++	dl_se->period_start = rq_clock(rq);
++	dl_se->deadline = dl_se->period_start + pi_of(dl_se)->dl_deadline;
+ 	dl_se->runtime = pi_of(dl_se)->dl_runtime;
  
- 		dl_task_release_bw(p);
-+		cancel_replenish_timer(dl_se);
- 		dl_release_params(dl_se);
+ 	/*
+@@ -1260,6 +1261,7 @@ static void replenish_dl_entity(struct sched_dl_entity *dl_se)
+ 		WARN_ON_ONCE(!is_dl_boosted(dl_se));
+ 		if (!dl_se->dl_deadline) {
+ 			dl_se->deadline = rq_clock(rq);
++			dl_se->period_start = dl_se->deadline;
+ 			dl_se->runtime = 0;
+ 		}
+ 		if (dl_se->runtime < 0 || dl_se->dl_yielded)
+@@ -1281,7 +1283,8 @@ static void replenish_dl_entity(struct sched_dl_entity *dl_se)
+ 	 */
+ 	if (dl_se->dl_deadline == 0 ||
+ 	    (dl_se->dl_defer_armed && dl_entity_overflow(dl_se, rq_clock(rq)))) {
+-		dl_se->deadline = rq_clock(rq) + deadline;
++		dl_se->period_start = rq_clock(rq);
++		dl_se->deadline = dl_se->period_start + deadline;
+ 		dl_se->runtime = runtime;
+ 	}
  
- 		goto unlock;
+@@ -1296,6 +1299,7 @@ static void replenish_dl_entity(struct sched_dl_entity *dl_se)
+ 	 */
+ 	while (dl_se->runtime <= 0) {
+ 		dl_se->deadline += period;
++		dl_se->period_start += period;
+ 		dl_se->runtime += runtime;
+ 	}
+ 
+@@ -2445,6 +2449,7 @@ int dl_server_apply_params(struct sched_dl_entity *dl_se, u64 runtime, u64 perio
+ 
+ 	dl_se->runtime = 0;
+ 	dl_se->deadline = 0;
++	dl_se->period_start = 0;
+ 
+ 	dl_se->dl_bw = to_ratio(dl_se->dl_period, dl_se->dl_runtime);
+ 	dl_se->dl_density = to_ratio(dl_se->dl_deadline, dl_se->dl_runtime);
+@@ -4734,6 +4739,7 @@ static void switched_from_dl(struct rq *rq, struct task_struct *p)
+ 	 */
+ 	if (boosted) {
+ 		p->dl.deadline = 0;
++		p->dl.period_start = 0;
+ 		p->dl.runtime = 0;
+ 	}
+ 
+@@ -5262,6 +5268,7 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se)
+ 	dl_se->dl_density		= 0;
+ 
+ 	dl_se->deadline			= 0;
++	dl_se->period_start		= 0;
+ 	dl_se->runtime			= 0;
+ 
+ 	dl_se->dl_throttled		= 0;
+@@ -5289,6 +5296,7 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se)
+  */
+ static void dl_release_params(struct sched_dl_entity *dl_se)
+ {
++	u64 period_start = dl_se->period_start;
+ 	u64 deadline = dl_se->deadline;
+ 	bool constrained = !dl_is_implicit(dl_se);
+ 
+@@ -5301,8 +5309,11 @@ static void dl_release_params(struct sched_dl_entity *dl_se)
+ 		return;
+ 
+ 	__dl_clear_params(dl_se);
+-	if (constrained)
++	if (constrained) {
++		/* Keep the start of the period with its deadline. */
++		dl_se->period_start = period_start;
+ 		dl_se->deadline = deadline;
++	}
+ }
+ 
+ void init_dl_entity(struct sched_dl_entity *dl_se)
 -- 
 2.47.3
 
