@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011666;
-	b=g5UMX3P0sSnDnL9aRIGHAvijWhqTS+Vh77kA13N4AawYpEkr3Y1HLN42wPalJCh4bh/b
-	 3nAXCpQCWMK5rFPzybmxIXPa6ezr87x3vxXfDjnOwtgV0zE63qJBmA2wUaMZ1h/JiP7D9
-	 xVmMQkX+CWrZk8wnrI7MUxLjidpeW1oEMXDj746/dLKmMSKx4RbSIaqm/0WlEp9ya2E6k
-	 BW3TG9dv/p9gr19Ci1iiwN7lMmVn5nNkUsY6kSA7t+JX9JhC1vq9AufQXs+LvJEK06p3r
-	 WvBPvXo381/5rxY/lmVunV5wkH/Ol3Vo7SrDBcaTTaaVViba0fzS5fs8aBRYeHkwmLg==
+	t=1797011912;
+	b=3QXqDTptl/XaADE6LDmZM2yFHze8FAf1hjBlsA1tZvejAvgOh9bxflPgapwS/HVUlTwJ
+	 GhyChdML9C1Ey9cqgrSpD9TZAFOLOmVbNAjoUDCGjJYeL+x5caUJ5jYvJXz+5jg4OyI5p
+	 8CDF8T/8ahCFdF7UTVJdf1/QHh5J91hrAfXo50DmSOfO+th+LPMFlK0IZjh2KKrX+UkzF
+	 18exZqq3aVG9sgD4Cg2Wi8ATc1TW/Zm87rfXYsjMTh7DXkHqKOmIdz/XGv9XetBDAZBfJ
+	 CCooM0ARDCHmee7I1ypnklJa3vJHW7n1c/wiUg16cjSW9kFPp9VZKOfzpTgZOr1gMPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011912;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=W5aT03YVQIIdvM8Z5NmX9Sb1X4Yea4/QD6vE3QRG0TA=;
-	b=A7zt2ICru/VkD8mKreincNon1ybS7btdzhU1rS3rdIXRaCTspJbhyLVxfxTZ/Rbza9LU
-	 IbqAVqqTsH9fgfAqX7LuqY4ZPffNP2PQZgtbysBaE2PWad+YUz/CHsFIdJZXjqlH3z49F
-	 WWSt9LpnfDRU0je9fuFORKZaNPM5IzCBugpvn5Qytb/qjdCJgKaqk18MVJWU8+KEsCozF
-	 3lt1so35mwUGdr4EagzvDCLTCyXPYjKi64aJQCORjNB3a2hDo4zTS3RGA5cdWTyZKfkJS
-	 S30wZy7c/A+HSiie9tb1iAYTkFwYpjJF339dsl93zDh80ex+BhyCfFghl13tEYqh31w==
+	bh=/uCDT+2b0+M6uPkfrSVEwswu6ZftECGkitWGyzb4YTk=;
+	b=0VbZ8wQ+34C1ygeEuvp0wweVUHJeve4ZGYPRYo8DG1Fb31DAPFGRcZnQE5bC23RlcVIC
+	 jOv3BYmlXJ/8oo1f3vT41Ubtxadyo13cKpa2cqlorh5VYbXrEznx9dQeaeRm3jmTg0CAb
+	 rXnjOMgAt1U/Vf9AmTG+BspeWcjBbTN9eeIzHYHf9bh2XQsAkrzQTggKv3y1e4VxvbdAV
+	 10VxpWXw6cnsL5gHHmlV7lJef5AvNJ+g2W1jn8ZXsZ7Tzf6qDxlrsh8uW7Mc6uMQSGC+M
+	 Fkz/Yp+MPJHcibW7p6f4q84cQQxsbVsn1lfRKgsuQSY0lXQLw/pbyz+/fTnrEdFI6qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZs0iBk4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khSMEvYq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC593606A31A;
-	Fri, 11 Dec 2026 17:54:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 057E1606A31A;
+	Fri, 11 Dec 2026 17:58:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZs0iBk4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31A4E1F01563;
-	Fri, 11 Dec 2026 17:54:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khSMEvYq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898201F01563;
+	Fri, 11 Dec 2026 17:58:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011666;
-	bh=W5aT03YVQIIdvM8Z5NmX9Sb1X4Yea4/QD6vE3QRG0TA=;
+	s=k20260515; t=1797011911;
+	bh=/uCDT+2b0+M6uPkfrSVEwswu6ZftECGkitWGyzb4YTk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BZs0iBk4i1HSAbcE0JI+iheqfqryXwYeXKU5zMMFxtwhk+gLu22aC3O8ALcOTBi03
-	 QhISVD+zQoDHpFkeF90pFBVlU4JAr8Pf3vR3zHbSSAihCmDVvEN2hIMi0uCpaoQTUJ
-	 UtjC+Tm7hhOkhDRxI0FBvD9wiU5AonFgVC6iQXQ6OswkVCtzr6+PQkzOqj/oGabCII
-	 4KNppBLcC4iqimUi7gUdWqNZ2Wd5bcRIA3DpgJRB389oOzegGqiPCFjY90SSwnYYw6
-	 roJx9CP4IfyTBCW7DmfX+qt3V1C1bgbco1D1SVk4lyjPtGJOfuMe3gDWa1R0yFvnOc
-	 wtinssy0WrPuw==
-Message-ID: <sashiko-outbox-264185@kernel.org>
+	b=khSMEvYq9+8oG1IbWoW2/8sIqsxQ13T6VoRdDMaf2swD7i8Tq3OhNjCOJP3x1rSLu
+	 e+88vkaIG2a/sqw2iB0oduats6Id63qoSC8UPHk3m2a/Rn7TLC3DjauAR5FvTbgmk/
+	 SZmYIJXxIbx4JQG6GecVDawiCGwZ7uRDqh+0cH6YESEQVhAgNfq9oNwcBT2dByUWWR
+	 Rv97wKxfIWjqqfdUD/Ss9i2XiV5NMDzxYOArUHtjfo8kBpZVQWyamn+vt00Mfnxzaj
+	 q9TUuaF4AyeVb68XW4kQMYulK2FhwusMtTThx9LGbJepkkgmapus8YZds4WB0QF60P
+	 7Ug+pLP2Ycdcg==
+Message-ID: <sashiko-outbox-264188@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 36/58] sched/deadline: Add
- dl_task_keeps_root_domain()
+Subject: Re: [PATCH v15 35/58] sched/deadline: Refuse an offline that moves
+ a task to another root domain
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <b6069acb61593bfe22793fe558ca8f977f78f7a3.1797008330.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <3e61301cfa26057da51655e417bf455bc09f4bb0.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
- <b6069acb61593bfe22793fe558ca8f977f78f7a3.1797008330.git.mathieu.desnoyers@efficios.com>
+ <3e61301cfa26057da51655e417bf455bc09f4bb0.1797008330.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,102 +61,174 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:54:25 +0000
+Date: Fri, 11 Dec 2026 17:58:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] sched/deadline: dl_task_keeps_root_domain() omits
-  cpu_active_mask check
-- [Low] sched/deadline: TASK_DEAD check before pi_lock in
-  dl_task_keeps_root_domain()
+- [Medium] sched/deadline: unlocked sched_dl_entity bitfield read in
+  dl_task_in_cpuset()
+- [Medium] sched/deadline: unnecessary full task and cgroup walks on CPU
+  offline
+- [Medium] sched/deadline: cgroup tree walk under raw pi_lock in
+  dl_task_leaves_span()
+- [Low] cgroup/cpuset: data race on top_cpuset.cpus_allowed with
+  cpuset_bind()
 --
 
-commit 8e9af53d5cedcfccd8bf8420b26dcba0f35821b8
+commit 193c7fc150bae6bb70682b9330684626c85dc1b3
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-sched/deadline: Add dl_task_keeps_root_domain()
+sched/deadline: Refuse an offline that moves a task to another root domain
 
-This commit adds dl_task_keeps_root_domain() and dl_tasks_hold_bw() so
-cpuset changes can check whether a new CPU mask or domain rebuild would
-take a deadline task out of the root domain counting its bandwidth.
+This commit adds checks to dl_bw_deactivate() to reject a CPU offline with
+-EBUSY when it would move a SCHED_DEADLINE task into another root domain,
+either because the CPU is the task's last CPU in its current root domain or
+because offlining it invalidates a cpuset partition.
 
 > diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index 6493a6b52ed70..7659666848aa6 100644
+> index 3c6f26532a521..6493a6b52ed70 100644
 > --- a/kernel/sched/deadline.c
 > +++ b/kernel/sched/deadline.c
-> @@ -5522,6 +5522,75 @@ int dl_bw_deactivate(int cpu)
+> @@ -5432,9 +5432,94 @@ static int dl_bw_manage(enum dl_bw_request req, in=
+t cpu, u64 dl_bw)
+[ ... ]
+> +static bool dl_task_leaves_span(struct task_struct *p, int cpu,
+> +				const struct cpumask *span)
+> +{
+> +	struct cpumask *msk;
+> +
+> +	guard(raw_spinlock_irqsave)(&p->pi_lock);
+> +	if (READ_ONCE(p->__state) =3D=3D TASK_DEAD || dl_task_bw_span(p) !=3D s=
+pan)
+> +		return false;
+> +	msk =3D this_cpu_cpumask_var_ptr(local_cpu_mask_dl);
+> +	/* Use cpus_mask: cpus_ptr has one CPU under migrate_disable(). */
+> +	cpumask_and(msk, &p->cpus_mask, cpu_active_mask);
+> +	cpumask_clear_cpu(cpu, msk);
+> +	/* With no CPU left, ask which CPUs the cpuset gives @p. */
+> +	if (cpumask_empty(msk) && !cpuset_cpus_allowed_without(p, cpu, msk)) {
+
+[Severity: Medium]
+Is it safe to hold p->pi_lock with interrupts disabled across
+cpuset_cpus_allowed_without()?
+
+When a valid cgroup v2 partition loses its last active CPU,
+cpuset_cpus_allowed_without() calls partition_child_lost() and then
+partition_populated_offline(), running an unbounded
+cpuset_for_each_descendant_pre() walk twice, followed by
+effective_cpus_below().
+
+Holding raw_spinlock_irqsave(&p->pi_lock) across these walks keeps hardware
+interrupts disabled (even on PREEMPT_RT) and stalls concurrent wakeups or PI
+boosting on p, repeating for every matching deadline task in the partition
+when the fallback CPUs stay inside span.  Since cpu_hotplug_lock and
+rcu_read_lock() already protect the cpuset hierarchy, p->pi_lock could be
+dropped around the cgroup walk and only held for p->cpus_mask,
+dl_task_bw_span(p), and tsk->user_cpus_ptr.
+
+[Severity: Low]
+Can cpuset_cpus_allowed_without() race with cpuset_bind() on
+top_cpuset.cpus_allowed?
+
+CPU0                              CPU1
+_cpu_down()
+  cpus_write_lock()
+  ...
+  dl_task_leaves_span()
+    cpuset_cpus_allowed_without()
+                                  rebind_subsystems()
+                                    cpuset_bind()
+                                      mutex_lock(&cpuset_mutex)
+                                      spin_lock_irq(&callback_lock)
+                                      cpumask_copy(top_cpuset.cpus_allowed,
+                                                   ...)
+      cpumask_subset(
+        top_cpuset.cpus_allowed,
+        possible)  <-- data race
+
+On arm64 systems with asymmetric 32-bit EL0 and CONFIG_CPUSETS_V1, offlining
+the last active 32-bit CPU while a 32-bit SCHED_DEADLINE task is in
+top_cpuset reads top_cpuset.cpus_allowed without cpuset_mutex or
+callback_lock, while a concurrent cgroup v1 cpuset mount or unmount updates
+it in cpuset_bind() without cpus_read_lock().
+
+This causes a KCSAN data race even though the offline decision itself is
+unaffected.  Taking cpus_read_lock() in cpuset_bind() would serialize it wi=
+th
+CPU offline.
 
 [ ... ]
 
-> +bool dl_task_keeps_root_domain(struct task_struct *p,
-> +			       const struct cpumask *new_mask,
-> +			       const struct cpumask *pending,
-> +			       const struct cpumask *leaving)
+> +static bool dl_cpu_last_of_task(int cpu)
 > +{
-> +	const struct cpumask *span, *user =3D cpu_possible_mask;
+> +	const struct cpumask *span;
+> +	struct task_struct *g, *p;
 > +
-> +	if (!dl_bandwidth_enabled() || !task_has_dl_policy(p))
-> +		return true;
-> +	/* A dead task does not run again, so its mask does not matter. */
-> +	if (READ_ONCE(p->__state) =3D=3D TASK_DEAD)
-> +		return true;
-> +	/* pi_lock also protects p->user_cpus_ptr. */
-> +	guard(raw_spinlock_irqsave)(&p->pi_lock);
-> +	guard(rcu)();
-> +	span =3D dl_task_bw_span(p);
-
-[Severity: Low]
-Can checking TASK_DEAD before taking p->pi_lock race with an exiting
-deadline task clearing its parameters?
-
-do_task_dead() sets TASK_DEAD under p->pi_lock, then __schedule() runs
-dequeue_task_dl() -> task_non_contending() -> __dl_clear_params() under
-rq->__lock without p->pi_lock:
-
-CPU0                                CPU1
-dl_task_keeps_root_domain(p)
-  READ_ONCE(p->__state) !=3D TASK_DEAD
-                                    do_task_dead()
-                                      set_special_state(TASK_DEAD)
-                                      __schedule()
-                                        lock(rq->__lock)
-                                        ... -> task_non_contending()
-                                          __dl_clear_params()
-                                            dl_se->flags =3D 0
-                                            WRITE_ONCE(dl_se->dl_bw, 0)
-  lock(&p->pi_lock)
-  dl_task_bw_span(p)
-    dl_task_bw_rd(p)
-      read p->dl.flags, dl_bw       <-- data race
-
-This causes a data race on p->dl.flags (via dl_entity_is_special()) and
-p->dl.dl_bw, and can spuriously fail a concurrent cpuset write with
--EBUSY.  Moving the TASK_DEAD check under p->pi_lock, as
-dl_task_leaves_span() does, serializes against set_special_state().
-
-> +	/*
-> +	 * Already out of that root domain, or counted nowhere: this change
-> +	 * takes nothing out. Test cpus_mask: in a migrate_disable() section,
-> +	 * cpus_ptr holds one CPU.
-> +	 */
-> +	if (!span || !cpumask_intersects(span, &p->cpus_mask))
+> +	if (cpuhp_tasks_frozen || !dl_bandwidth_enabled())
+> +		return false;
+> +	/* No task holds a bandwidth: do not walk the task list. */
+> +	if (!atomic_read(&dl_nr_bw_tasks))
+> +		return false;
+> +	if (cpuset_offline_moves_dl(cpu))
 > +		return true;
 
 [Severity: Medium]
-Should this intersection also mask with cpu_active_mask?
+Does cpuset_offline_moves_dl() introduce a data race on struct
+sched_dl_entity bitfields and deadline parameters in dl_task_in_cpuset()?
 
-Offline CPUs stay in def_root_domain.span (via rq_attach_root()) and in
-p->cpus_mask for top_cpuset tasks.  If a sleeping deadline task counted
-in def_root_domain was already moved off its active CPUs (e.g. via
-sched_setaffinity() with admission control off), an offline CPU matches.
+CPU0                              CPU1
+dl_cpu_last_of_task()
+  cpuset_offline_moves_dl()
+    dl_task_in_cpuset()
+      dl_task_holds_bw(task)
+                                  rq_lock(rq)
+                                  update_curr_dl_se()
+                                    dl_se->dl_throttled =3D 1;
+        dl_se->dl_server  <-- data race on shared bitfield word
 
-Because cpuset callers pass active-only masks for new_mask and pending,
-dl_task_keeps_root_domain() then returns false and spuriously rejects
-cpuset partition or cpuset.cpus changes until the task wakes up.
+dl_task_in_cpuset() reads task->policy and calls dl_task_holds_bw(task)
+without holding task->pi_lock or task_rq(task)->__lock.  In struct
+sched_dl_entity, dl_server shares the same unsigned int bitfield word as
+dl_throttled, dl_yielded, dl_non_contending, dl_overrun, and dl_bw_oncpu,
+which are continuously modified under rq->__lock.
 
-Using cpumask_intersects_and(span, &p->cpus_mask, cpu_active_mask), as
-__dl_task_bw_move_cpu() does, avoids matching offline CPUs.
+Unlocked reads of task->policy, u64 dl_se->dl_bw (which can tear on 32-bit),
+and dl_se->flags also race with concurrent __setparam_dl() or
+__dl_clear_params(), which can produce a spurious -EBUSY or miss a deadline
+task in an invalidated partition.  Taking task_rq_lock() around the check in
+dl_task_in_cpuset() would close both races.
+
+[ ... ]
+
+> +	guard(rcu)();
+> +	span =3D rcu_dereference_root_domain(cpu_rq(cpu)->rd)->span;
+> +	for_each_process_thread(g, p) {
+> +		if (task_has_dl_policy(p) && dl_task_leaves_span(p, cpu, span))
+> +			return true;
+> +	}
+> +	return false;
+> +}
+
+[Severity: Medium]
+Can dl_cpu_last_of_task() skip the cgroup and full thread-list walks on
+standard single-root-domain systems?
+
+Whenever any SCHED_DEADLINE task exists globally, every CPU offline now runs
+cpuset_offline_moves_dl() over the entire cgroup v2 cpuset hierarchy (even
+when subpartitions_cpus is empty) and walks every thread in the system under
+a single rcu_read_lock() (even when cpumask_subset(cpu_active_mask, span)
+holds, where a task cannot leave span).
+
+Both walks run while _cpu_down() holds global cpus_write_lock() and without
+cond_resched() inside the RCU read section (disabling preemption on
+!CONFIG_PREEMPT_RCU), turning multi-CPU offline paths such as
+cpuhp_smt_disable() and smp_shutdown_nonboot_cpus() into O(M * (C + T)) wor=
+k.
+Returning early when cpumask_empty(subpartitions_cpus) before the cpuset wa=
+lk
+and when cpumask_subset(cpu_active_mask, span) before the thread walk would
+keep the single-root-domain case O(1).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
-t.mathieu.desnoyers@efficios.com?part=3D36
+t.mathieu.desnoyers@efficios.com?part=3D35
