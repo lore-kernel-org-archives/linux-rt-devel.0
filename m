@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797008627;
-	b=KUege6qQery9zq7wc1FOueWwd8WBr4OY+fjuXip9td8AS0ORvAthcdhj1uex6oin4coj
-	 gDAkc2nXvCt+nscHO37dPT3kw2GJAgbgPyTe30OAcWjC/xsYSJo65/Qk4huWg/71COHue
-	 lPwqXEt0B1g4dwjNFTKpiumENDOmARUhzzLbI6uPFbL7zOxvykDDLt84Pg7Dk22NO6u/Q
-	 OHmNUujVXNgoNQ7bmSARNRHM160iuttQVqRefZIQNQZK1/U0ocdqKpRtKsHNCD0evefh9
-	 LRZ3ib6eLTfkQJXBNgMl7Wl54SVgauvHhZ+rt+neR+FNMWGqawc+soPOktaoP76kHhA==
+	b=zn35qj0vABA75jS2Kt7vCcIJzAaly6f7hrdlKepvFaQwmDo/FTtk1r100guEOu1hNf9h
+	 MwxhcxGmRG2lsVAh5+JPWc0+453n6Dn/Y8UXrdZU0iE4+e6du/+IBPR19H0ehrMLvsIt8
+	 QDUrTxzdLum+yehIVGs6z6Ve4Ft97I6o/Z++JHceBW9KB1IPnw9mlQnd0vw38nNtf9Lmq
+	 uCImuR7KqRuazp8MmgiCBaT21OkONc+k0BIyuQrPwH/x2y2dcTjj62wYsP4PR2MpKjFhV
+	 sPkaRech+xYsYIbaJpP4DNZqSTw+IKbD3KJFvxhUV1zpQX2MGKphM6TAiMPsPFvodBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797008627;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GQZqKAP/VBS40Q9GSLZe1ZYA6xypltQMsFHCL6wXlR4=;
-	b=3T2N4ffyPEQ9qDwW6AT7gQ6cq2MeDXL5BxDcR1p8zbOiUcCuwXwhureJBvq+DNakjWz/
-	 qMZUT6/MPyyBYqTwRJWnp0wjhNp83Od+okKBG18EhJ4U9FofrXA4lM/p4b42DhkBb4zcK
-	 OaZNLKcYGHxMZ26T2ZtNOJHl3TnSXw1s5MUNQo4/YSMjC/jM8CBRg4/7zKbxnEb+9qu14
-	 nx/s32VSVifcD2NWEoWXhlEWeUIzHyNQnjURLNTF3CcCqlk7a9spnNdxBZtkz67pGV7/G
-	 6AxmI0GUB7g9OjxeDmC86phtMreHF/P2Yo4HUQOW13d6vHiivjMQ1K3Nefrsr38U3Wg==
+	bh=kbjo4WcTTusPsMR22iZH8vGMTfYYQlA04ZZbEPB/If4=;
+	b=TKIdGTQl+NE0Xd6x+5V2nhLipM6GPSKqCQy6VC2KP4adiXmiwAOE/tPPPvHonttpbOpi
+	 t/Qus5+mqqAA3ADMXhgWgulmQMClbZHtUO1FpQ6WFkl0g1PreKUdn3nTXmVqiB+S8hlM/
+	 mZBi5pDR+xPF+GGCRXhweURyTUKDxuE+I7gIc27oua3tlBKU1XjO52uMZO2Id13KdyIYm
+	 GonMkmEwWyM/4p6ZOWcIEufeuREPjDCBuc0bIUd98LOaFpxgz2u7iWt6TOGU+33OS98w5
+	 seQC3xsGOF1kIJBVpht2ORhuvKE/tJt7LD7t9VsajriPd2Ixs0DK6gn0Bp7SZY2so9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=fmJmDcaW;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=nzIyoQ0Y;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 531FD60A3812
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D82606A68D
 	for <linux-rt-devel@lists.linux.dev>; Fri, 11 Dec 2026 17:03:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 531FD60A3812
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21D82606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=fmJmDcaW
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=nzIyoQ0Y
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797008621;
-	bh=GQZqKAP/VBS40Q9GSLZe1ZYA6xypltQMsFHCL6wXlR4=;
+	s=smtpout1; t=1797008620;
+	bh=kbjo4WcTTusPsMR22iZH8vGMTfYYQlA04ZZbEPB/If4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=fmJmDcaWh5mY3Pi/ngmFF50Hs9AmZu4UNycNFF3X2fz0yossFFhVzf7BT9zwbv6Q4
-	 zIbKV+dQF1x/8aP61nEBIbopfFH4jDk84UErY5CAANgj4ZZq0N35VSOl3Y36EnJ3nN
-	 +LQxRAtvobYOXezqIdEtLLhytTXXLhnpCQh/z938HvrFCDXfgp3jiFnblYvsv4/7E3
-	 EA4uXPlv0erywUYjwkUhy+aY1V9IYttLAggpZnZfeeh1V0O9AckyrNUqwzc3shvkm4
-	 F0H12PLJP/KhwpNrmqca53iWeszLYZNEkkwVJgG4vpESV0/MsD0mx1zRKoZTXPpKDF
-	 i5EL6UbwYR/UQ==
+	b=nzIyoQ0Y2AXD9A10MaRdxDfGMZEFOXrhVB4SQCxzARhRsBz+u67bf6yZJyuFK+k2o
+	 lHC60JoQ2AnRp+FHa2GQKEPQqnC5mG34Xr/Ciuyobj722M7avZzr4JNjrl+YC2/s8J
+	 rcsKLF0LN8E0ckZsHH8QshdUiwWZZXgthWzcLb8QdL90cBbWHzchqKwBBe4pzdD1VS
+	 v0P70w6QCs3p8Q54qL4QFZpURLqFv4t9MH0jy3ykP0de3S1u1idVj0/ZSCu10VccWb
+	 6wiyP+uQwOUyesiKdyo5GL0TFJB6AlF8FLc4xgsbKbuPWwUKlGQjTcCxMDNYwiTRbb
+	 C/DednN+4aIjQ==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB53sGbzdLB;
-	Fri, 11 Dec 2026 12:03:41 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB443T1zddP;
+	Fri, 11 Dec 2026 12:03:40 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v15 28/58] cgroup/cpuset: Reserve the bandwidth in the root domain a task moves to
-Date: Fri, 11 Dec 2026 12:03:03 -0500
-Message-ID: <9e26024fba22db761acd8f6bfe8167b0abbfaa4e.1797008330.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v15 23/58] sched: Make deadline policy changes wait for a cpuset attach
+Date: Fri, 11 Dec 2026 12:02:58 -0500
+Message-ID: <96699cce20b0dbbce7ac8752235445e8637329b9.1797008330.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
@@ -101,717 +101,189 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A cpuset attach reserves the bandwidth of a deadline task in the root
-domain of the first active CPU of the destination cpuset. The move
-frees the bandwidth in the old root domain if the new mask shares no
-CPU with it. This was written for exclusive cpusets, which are one
-root domain each. Two setups break it:
-- With isolcpus=domain, the root cpuset spans two root domains. The
-  task's sched_setaffinity() mask can put it in the one that got no
-  reservation.
-- The default root domain spans the offline CPUs. So does the mask of
-  a move to the root cpuset. A task counted in the default root
-  domain, such as one in an isolated partition, then moves no
-  bandwidth.
+__sched_setscheduler() takes cpuset_mutex for a change that involves
+SCHED_DEADLINE. Commit 710da3c8ea7d ("sched/core: Prevent race condition
+between cpuset and __sched_setscheduler()") added that lock. It keeps
+the cpuset code from changing the root domains while the deadline
+admission test runs.
 
-One root domain then runs the task, and another one counts it. The
-first one would admit deadline tasks beyond its capacity. The other one
-would refuse tasks that fit.
+But a cpuset attach drops cpuset_mutex between cpuset_can_attach() and
+cpuset_attach(). cpuset_can_attach() reserves room in the destination
+root domain for the deadline tasks it moves. cpuset_attach() then moves
+their bandwidth, relying on that reservation. A sched_setattr() can run
+in between.
 
-An example of the first setup. The machine has CPUs 0-4. It boots
-with isolcpus=domain,1,2. P is a partition root with CPU 4. T is a
-single-threaded process in the root cpuset.
+In this example, R is the root domain of the root cgroup. A process
+there has two deadline threads of 20% of a CPU each. Its thread T is
+not a deadline task. P is a partition root with one CPU and a root
+domain of its own. Task A, outside the process, moves the process into
+P. Task B makes T a deadline task of 30%:
 
-                                       total_bw of the root domain of
-  admin, task T                        CPUs 0, 3   CPUs 1, 2   CPU 4 (P)
+  A                                    B
 
-  sched_setaffinity(T, CPUs 1-2)
-  echo T > cgroup.procs of P
-  sched_setattr(T, SCHED_DEADLINE)                             + bw
-  echo T > cgroup.procs of the root
-    cpuset_can_attach()
-      reserves on CPU 0                + bw
-    __set_cpus_allowed_ptr()
-      keeps T's affinity: CPUs 1-2
-      set_cpus_allowed_dl()
-        frees where recorded, CPU 4                            - bw
-        records CPU 1
-  T runs on CPU 1
-  T exits
-    releases where recorded, CPU 1                 - bw
-                                       ---------   ---------   ---------
-  left after T exits                   + bw        - bw        0
+  echo PID > P/cgroup.procs
+  cpuset_can_attach()
+    lock cpuset_mutex
+    cpuset_reserve_dl_bw()
+      P's total_bw += 2 x 20%
+      (T is not a deadline task)
+    unlock cpuset_mutex
+                                       sched_setattr(T, SCHED_DEADLINE)
+                                         lock cpuset_mutex
+                                         sched_dl_overflow()
+                                           R's total_bw += 30%
+                                         unlock cpuset_mutex
+  cpuset_attach()
+    lock cpuset_mutex
+    move T to P
+      set_cpus_allowed_dl(T)
+        R's total_bw -= 30%
+    unlock cpuset_mutex
 
-After T exits, total_bw of CPUs 1 and 2 wraps below 0. Until the next
-rebuild, that root domain refuses small deadline tasks with EBUSY, and
-admits large ones.
+P has no room reserved for T, so no root domain counts T any more. In
+testing, P then admitted three tasks of 10% beyond its capacity.
+Deadline tasks that use all their runtime would then miss deadlines
+there.
 
-Fix this by choosing in cpuset_can_attach() one active CPU per task,
-within the mask the task will get. The attach reserves room in the
-root domain of that CPU. The move takes the task and its bandwidth
-there. "sched: Make sched_setaffinity() wait for a cpuset attach" keeps
-that CPU in the mask until the move. As Juri Lelli suggested, a task
-with no CPU chosen moves no bandwidth. So it cannot use the room made
-for another task.
+A deadline thread that leaves the class, or changes its bandwidth, in
+that window would leave P wrong too. P keeps the bandwidth reserved
+for the thread, which no longer matches it. P would then refuse tasks
+that fit, or admit too many.
 
-By reading, an arm64 execve() of a 32-bit program can still drop that
-CPU from the mask. "sched/deadline: Move a task's bandwidth to the root
-domain it runs in" then moves the bandwidth.
+Fix this by making these calls wait until no cpuset attach is in
+progress:
+ - sched_setattr() and sched_setscheduler() on a deadline task
+ - sched_setattr() that makes a task a deadline task
 
-A move into a cpuset still fails with EBUSY when the bandwidth does
-not fit. The check now uses the root domains where the tasks will run.
+They take cpuset_mutex with the new cpuset_lock_no_attach(). It waits
+on the count of attaches in progress, as cpuset_partition_write() and
+cpuset_hotplug_update_tasks() already do with wait_attach_done_lock().
+A policy change then comes before the attach and is part of its
+reservation, or comes after it.
 
-Both setups were reproduced. "selftests/sched: Test cpuset moves in
-deadline_bw_test" and "selftests/sched: Test the root domain of a task
-in deadline_bw_test" add the test cases.
+For user-space, these calls can now wait for any process that moves
+to another cpuset, or forks a child into one. The wait is for any
+attach, not only for an attach of the task, for these reasons:
+ - cpuset has one count of the attaches in progress.
+ - These calls already waited on cpuset_mutex, which both halves of an
+   attach take.
+ - A wait per task would need a mark on every task of the attach,
+   deadline task or not. That is more than a fix for stable should add.
 
-Fixes: 7f51412a415d ("sched/deadline: Fix bandwidth check/update when migrating tasks between exclusive cpusets")
-Suggested-by: Juri Lelli <juri.lelli@redhat.com>
+A fatal signal ends the wait of a call that checks permissions, such
+as a system call, with -EINTR. The task is then dying, so user-space
+never sees this error. Other signals stay pending, as they did while
+these calls slept on cpuset_mutex. The _nocheck() calls come from the
+kernel, and might not expect this error: they wait to the end. When
+no attach is in progress, the results of these calls are unchanged.
+
+With two threads of 30% and a T of 40%, P has no room for the three.
+The move and the sched_setattr() then no longer both succeed:
+ - If the sched_setattr() comes first, the move fails with EBUSY.
+ - If it comes after, sched_setattr() asks P for room, and fails with
+   EBUSY.
+
+Two cases of deadline_bw_test test this, one per configuration:
+move_became_deadline and move_became_deadline_no_room. Both fail
+without this patch. The patch "selftests/sched: Test cpuset moves in
+deadline_bw_test", later in this series, adds them.
+
+Fixes: 710da3c8ea7d ("sched/core: Prevent race condition between cpuset and __sched_setscheduler()")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
+Cc: stable@vger.kernel.org # 7.2.x and older: 75f7a25ec6bb: cgroup/cpuset: Prevent race between task attach and cpuset state change
 ---
- include/linux/sched.h           |   2 +-
- include/linux/sched/deadline.h  |   9 --
- kernel/cgroup/cpuset-internal.h |  12 --
- kernel/cgroup/cpuset.c          | 220 +++++++++++++++++++-------------
- kernel/sched/core.c             |  30 ++++-
- kernel/sched/deadline.c         |  88 ++++++-------
- kernel/sched/sched.h            |   2 +
- kernel/sched/syscalls.c         |   4 +
- 8 files changed, 204 insertions(+), 163 deletions(-)
+ include/linux/cpuset.h  |  2 ++
+ kernel/cgroup/cpuset.c  | 28 ++++++++++++++++++++++++++++
+ kernel/sched/syscalls.c | 14 +++++++++++++-
+ 3 files changed, 43 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 7c272135176a..39c36fff489f 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -1978,7 +1978,7 @@ extern void __set_cpus_allowed_force(struct task_struct *p, const struct cpumask
- extern int set_cpus_allowed_ptr(struct task_struct *p, const struct cpumask *new_mask);
- extern int set_cpus_allowed_bw_reserved(struct task_struct *p,
- 					const struct cpumask *new_mask,
--					u64 *moved);
-+					int cpu, u64 *moved);
- extern int dup_user_cpus_ptr(struct task_struct *dst, struct task_struct *src, int node);
- extern void release_user_cpus_ptr(struct task_struct *p);
- extern int dl_task_check_affinity(struct task_struct *p, const struct cpumask *mask);
-diff --git a/include/linux/sched/deadline.h b/include/linux/sched/deadline.h
-index 25fc04707f3f..7d41fa188121 100644
---- a/include/linux/sched/deadline.h
-+++ b/include/linux/sched/deadline.h
-@@ -47,15 +47,6 @@ extern void dl_accounting_lock(void);
- extern void dl_accounting_unlock(void);
- extern void lockdep_assert_dl_accounting_held(void);
- #endif
--/*
-- * Return whether moving DL task @p to @new_mask requires moving DL
-- * bandwidth accounting between root domains. This helper is specific to
-- * DL bandwidth move accounting semantics and is shared by
-- * cpuset_can_attach() and set_cpus_allowed_dl() so both paths use the
-- * same source root-domain test.
-- */
--extern bool dl_task_needs_bw_move(struct task_struct *p,
--				  const struct cpumask *new_mask);
- /*
-  * Return the CPU that a move of DL task @p to @new_mask should store in
-  * p->dl.dl_bw_cpu, and save it in p->dl.dl_bw_resv_cpu. Return -1 if no
-diff --git a/kernel/cgroup/cpuset-internal.h b/kernel/cgroup/cpuset-internal.h
-index a15e6b77d764..a83443dfb788 100644
---- a/kernel/cgroup/cpuset-internal.h
-+++ b/kernel/cgroup/cpuset-internal.h
-@@ -166,18 +166,6 @@ struct cpuset {
- 	 */
- 	bool remote_partition_updating;
+diff --git a/include/linux/cpuset.h b/include/linux/cpuset.h
+index db1cc2fc0324..49991657d8a9 100644
+--- a/include/linux/cpuset.h
++++ b/include/linux/cpuset.h
+@@ -73,6 +73,7 @@ extern void cpuset_init_smp(void);
+ extern void cpuset_force_rebuild(void);
+ extern void cpuset_update_active_cpus(void);
+ extern void cpuset_lock(void);
++extern int cpuset_lock_no_attach(bool killable);
+ extern void cpuset_unlock(void);
+ extern void lockdep_assert_cpuset_lock_held(void);
+ extern void cpuset_cpus_allowed_locked(struct task_struct *p, struct cpumask *mask);
+@@ -192,6 +193,7 @@ static inline void cpuset_update_active_cpus(void)
+ }
  
--	/* Number of SCHED_DEADLINE tasks the attach in progress moves here. */
--	int nr_migrate_dl_tasks;
--	/* DL bandwidth that needs destination reservation for this attach. */
--	u64 sum_migrate_dl_bw;
--	/* The part of sum_migrate_dl_bw that the attach moved. */
--	u64 sum_moved_dl_bw;
--	/*
--	 * CPU used for temporary DL bandwidth allocation during attach;
--	 * -1 if no DL bandwidth was allocated in the current attach.
--	 */
--	int dl_bw_cpu;
--
- 	/* Invalid partition error code, not lock protected */
- 	enum prs_errcode prs_err;
+ static inline void cpuset_lock(void) { }
++static inline int cpuset_lock_no_attach(bool killable) { return 0; }
+ static inline void cpuset_unlock(void) { }
+ static inline void lockdep_assert_cpuset_lock_held(void) { }
  
 diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 32df5768fb34..2aa388b593f0 100644
+index e5176ec7091f..7fb44094c31f 100644
 --- a/kernel/cgroup/cpuset.c
 +++ b/kernel/cgroup/cpuset.c
-@@ -272,7 +272,6 @@ struct cpuset top_cpuset = {
- 	.flags = BIT(CS_CPU_EXCLUSIVE) |
- 		 BIT(CS_MEM_EXCLUSIVE) | BIT(CS_SCHED_LOAD_BALANCE),
- 	.partition_root_state = PRS_ROOT,
--	.dl_bw_cpu = -1,
- };
- 
- /**
-@@ -357,7 +356,6 @@ static struct {
- 	struct cpuset *old_cs;	/* Source cpuset */
- 	nodemask_t nodemask_to;
- } attach_ctx;
--static LLIST_HEAD(src_cs_head);
- static LLIST_HEAD(dst_cs_head);
- 
- /*
-@@ -505,28 +503,24 @@ static inline bool partition_is_populated(struct cpuset *cs,
- }
- 
- /*
-- * Return in pmask the portion of a task's cpusets's cpus_allowed that
-- * are online and are capable of running the task.  If none are found,
-- * walk up the cpuset hierarchy until we find one that does have some
-- * appropriate cpus.
-+ * Return in @pmask the CPUs of @cs->effective_cpus that are active and
-+ * can run @tsk. If none are found, walk up the cpuset hierarchy until
-+ * we find a cpuset that has some.
-  *
-  * One way or another, we guarantee to return some non-empty subset
-  * of cpu_active_mask.
-  *
-  * Call with callback_lock or cpuset_mutex held.
-  */
--static void guarantee_active_cpus(struct task_struct *tsk,
-+static void guarantee_active_cpus(struct cpuset *cs, struct task_struct *tsk,
- 				  struct cpumask *pmask)
- {
- 	const struct cpumask *possible_mask = task_cpu_possible_mask(tsk);
--	struct cpuset *cs;
- 
- 	if (WARN_ON(!cpumask_and(pmask, possible_mask, cpu_active_mask)))
- 		cpumask_copy(pmask, cpu_active_mask);
- 
- 	rcu_read_lock();
--	cs = task_cs(tsk);
--
- 	while (!cpumask_intersects(cs->effective_cpus, pmask)) {
- 		cs = parent_cs(cs);
- 		if (unlikely(!cs)) {
-@@ -648,7 +642,6 @@ struct cpuset *dup_or_alloc_cpuset(struct cpuset *cs)
- 	if (!trial)
- 		return NULL;
- 
--	trial->dl_bw_cpu = -1;
- 	init_llist_node(&trial->attach_node);
- 
- 	/* Setup cpumask pointer array */
-@@ -3082,9 +3075,6 @@ static int cpuset_can_attach_check(struct cpuset *cs, struct cpuset *oldcs,
- 	if (!oldcs)
- 		return 0;
- 
--	if (!llist_on_list(&oldcs->attach_node))
--		llist_add(&oldcs->attach_node, &src_cs_head);
--
- 	if (!llist_on_list(&cs->attach_node))
- 		llist_add(&cs->attach_node, &dst_cs_head);
- 
-@@ -3116,61 +3106,87 @@ static int cpuset_can_attach_check(struct cpuset *cs, struct cpuset *oldcs,
- 	return 0;
- }
- 
-+/*
-+ * The deadline bandwidth that the attach in progress reserves, per CPU
-+ * whose root domain gets it. cpuset_can_attach() adds the bandwidth of
-+ * each task to the CPU that dl_task_bw_reserve_cpu() saved with it.
-+ * cpuset_reserve_dl_bw() then reserves each sum. cpuset_attach_task()
-+ * counts what it moves, and cpuset_attach() gives back the rest.
-+ * dl_attach_cpus holds the CPUs with a sum. cgroup_mutex lets one
-+ * attach run at a time, and
-+ * cpuset_mutex protects these.
-+ */
-+struct cpuset_dl_bw {
-+	u64	sum;
-+	u64	moved;		/* the part of sum moved */
-+	bool	reserved;	/* dl_bw_alloc() took sum */
-+};
-+
-+static DEFINE_PER_CPU(struct cpuset_dl_bw, cpuset_dl_bw);
-+static cpumask_var_t dl_attach_cpus;
-+
- static int cpuset_reserve_dl_bw(void)
- {
--	struct cpuset *cs;
- 	int cpu, ret;
- 
--	llist_for_each_entry(cs, dst_cs_head.first, attach_node) {
--		if (!cs->sum_migrate_dl_bw)
--			continue;
-+	for_each_cpu(cpu, dl_attach_cpus) {
-+		struct cpuset_dl_bw *b = per_cpu_ptr(&cpuset_dl_bw, cpu);
- 
--		cpu = cpumask_any_and(cpu_active_mask, cs->effective_cpus);
--		if (unlikely(cpu >= nr_cpu_ids))
--			return -EINVAL;
--
--		ret = dl_bw_alloc(cpu, cs->sum_migrate_dl_bw);
-+		ret = dl_bw_alloc(cpu, b->sum);
- 		if (ret)
- 			return ret;
--
--		cs->dl_bw_cpu = cpu;
-+		b->reserved = true;
+@@ -379,6 +379,34 @@ static void wait_attach_done_lock(void)
  	}
- 	return 0;
  }
  
- /*
-- * Clear the attach related data in the source or destination cpuset.
-- * Free the part of the reservation that the attach did not move: all of
-- * it if @cancel is true.
-+ * Give back the bandwidth the attach reserved and did not move. If the
-+ * attach is cancelled, that is all of the reservation. Otherwise, it is
-+ * what no move used, such as the part for a task that left
-+ * SCHED_DEADLINE. That task released its own bandwidth when it left the
-+ * class, in the root domain that counted it.
-  */
--static void clear_attach_data(struct llist_head *head, bool cancel)
-+static void cpuset_free_dl_bw(void)
++/**
++ * cpuset_lock_no_attach - Acquire cpuset_mutex with no task attach in progress
++ * @killable: let a fatal signal end the wait for the attach
++ *
++ * A task attach drops cpuset_mutex between cpuset_can_attach() and
++ * cpuset_attach(). Use this to keep a change out of that window.
++ * Release cpuset_mutex with cpuset_unlock().
++ *
++ * Return: 0 with cpuset_mutex held, or -EINTR without it if @killable is
++ * set and a fatal signal ended the wait.
++ */
++int cpuset_lock_no_attach(bool killable)
 +{
-+	int cpu;
-+
-+	for_each_cpu(cpu, dl_attach_cpus) {
-+		struct cpuset_dl_bw *b = per_cpu_ptr(&cpuset_dl_bw, cpu);
-+
-+		if (b->reserved && b->sum != b->moved)
-+			dl_bw_free(cpu, b->sum - b->moved);
-+		*b = (struct cpuset_dl_bw){ };
++	if (!killable) {
++		wait_attach_done_lock();
++		return 0;
 +	}
-+	cpumask_clear(dl_attach_cpus);
++	for (;;) {
++		mutex_lock(&cpuset_mutex);
++		if (!attach_ctx.in_progress)
++			return 0;
++		mutex_unlock(&cpuset_mutex);
++		if (wait_event_killable(cpuset_attach_wq,
++					attach_ctx.in_progress == 0))
++			return -EINTR;
++	}
 +}
 +
-+/* Empty @head, the list of the destination cpusets. */
-+static void clear_attach_data(struct llist_head *head)
+ static inline void check_insane_mems_config(nodemask_t *nodes)
  {
- 	struct cpuset *cs, *next;
- 	struct llist_node *lnode = __llist_del_all(head);
- 
--	llist_for_each_entry_safe(cs, next, lnode, attach_node) {
-+	llist_for_each_entry_safe(cs, next, lnode, attach_node)
- 		init_llist_node(&cs->attach_node);
--		if (cs->nr_migrate_dl_tasks) {
--			/*
--			 * A task that left SCHED_DEADLINE before the attach
--			 * moved it used no part of the reservation. Free that
--			 * part here. The task releases its bandwidth in the
--			 * source root domain, as any task that leaves the
--			 * class does.
--			 */
--			if (cs->dl_bw_cpu >= 0) {
--				u64 bw = cancel ? cs->sum_migrate_dl_bw :
--					 cs->sum_migrate_dl_bw - cs->sum_moved_dl_bw;
-+}
- 
--				if (bw)
--					dl_bw_free(cs->dl_bw_cpu, bw);
--			}
--			cs->nr_migrate_dl_tasks = 0;
--			cs->sum_migrate_dl_bw = 0;
--			cs->sum_moved_dl_bw = 0;
--			cs->dl_bw_cpu = -1;
--		}
--	}
-+/*
-+ * Protected by cpuset_mutex. cpus_attach is used by cpuset_can_attach() and
-+ * cpuset_attach_task(), but we can't allocate it dynamically there. Define
-+ * it global and allocate from cpuset_init().
-+ */
-+static cpumask_var_t cpus_attach;
-+
-+/* Set @mask to the CPUs that an attach to @cs gives @task. */
-+static void cpuset_attach_cpus(struct cpuset *cs, struct task_struct *task,
-+			       struct cpumask *mask)
-+{
-+	if (cs != &top_cpuset)
-+		guarantee_active_cpus(cs, task, mask);
-+	else
-+		cpumask_andnot(mask, task_cpu_possible_mask(task),
-+			       subpartitions_cpus);
- }
- 
- /* Called by cgroups to determine if a cpuset is usable; cpuset_mutex held */
-@@ -3180,7 +3196,7 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
- 	struct cpuset *cs, *oldcs;
- 	struct task_struct *task;
- 	bool setsched_check;
--	int ret;
-+	int cpu, ret;
- 
- 	cs = oldcs = NULL;
- 	mutex_lock(&cpuset_mutex);
-@@ -3246,16 +3262,20 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
- 				goto out_unlock;
- 		}
- 
--		if (dl_task(task)) {
--			/*
--			 * Count all migrating DL tasks, so that
--			 * clear_attach_data() clears the deadline data of
--			 * this cpuset. Only tasks that need a root-domain
--			 * bandwidth move contribute to sum_migrate_dl_bw.
--			 */
--			cs->nr_migrate_dl_tasks++;
--			if (dl_task_needs_bw_move(task, cs->effective_cpus))
--				cs->sum_migrate_dl_bw += task->dl.dl_bw;
-+		if (!dl_task(task))
-+			continue;
-+		/*
-+		 * Sum the bandwidth of the deadline tasks that move to another
-+		 * root domain, per CPU that the move records. That CPU depends
-+		 * on the CPUs the task gets. A cpuset can span more than one
-+		 * root domain, and the affinity of a task can keep it in any
-+		 * of them.
-+		 */
-+		cpuset_attach_cpus(cs, task, cpus_attach);
-+		cpu = dl_task_bw_reserve_cpu(task, cpus_attach);
-+		if (cpu >= 0) {
-+			per_cpu_ptr(&cpuset_dl_bw, cpu)->sum += task->dl.dl_bw;
-+			cpumask_set_cpu(cpu, dl_attach_cpus);
- 		}
- 	}
- 
-@@ -3279,8 +3299,10 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
- 
- out_unlock:
- 	if (ret) {
--		clear_attach_data(&src_cs_head, true);
--		clear_attach_data(&dst_cs_head, true);
-+		clear_attach_data(&dst_cs_head);
-+		cpuset_free_dl_bw();
-+		cgroup_taskset_for_each(task, css, tset)
-+			dl_task_bw_unreserve(task);
- 	} else {
- 		attach_ctx.in_progress++;
- 	}
-@@ -3291,51 +3313,58 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
- 
- static void cpuset_cancel_attach(struct cgroup_taskset *tset)
- {
-+	struct cgroup_subsys_state *css;
-+	struct task_struct *task;
-+
- 	mutex_lock(&cpuset_mutex);
- 	dec_attach_in_progress_locked();
--	clear_attach_data(&src_cs_head, true);
--	clear_attach_data(&dst_cs_head, true);
-+	clear_attach_data(&dst_cs_head);
-+	cpuset_free_dl_bw();
-+	cgroup_taskset_for_each(task, css, tset)
-+		dl_task_bw_unreserve(task);
- 	mutex_unlock(&cpuset_mutex);
- }
- 
--/*
-- * Protected by cpuset_mutex. cpus_attach is used only by cpuset_attach_task()
-- * but we can't allocate it dynamically there.  Define it global and
-- * allocate from cpuset_init().
-- */
--static cpumask_var_t cpus_attach;
--
- static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
- {
--	bool reserved = false;
-+	struct cpuset_dl_bw *b = NULL;
- 	struct mm_struct *mm;
-+	int cpu = -1;
- 
- 	lockdep_assert_cpuset_lock_held();
- 
--	if (cs != &top_cpuset)
--		guarantee_active_cpus(task, cpus_attach);
--	else
--		cpumask_andnot(cpus_attach, task_cpu_possible_mask(task),
--			       subpartitions_cpus);
-+	cpuset_attach_cpus(cs, task, cpus_attach);
- 	/*
--	 * cpuset_can_attach() counted the deadline tasks that need a
--	 * bandwidth move, and cpuset_reserve_dl_bw() made room for them.
--	 * Run the same test here. Flag the move of such a task, so that
--	 * its bandwidth moves with it.
-+	 * For each deadline task whose bandwidth changes root domain,
-+	 * cpuset_can_attach() made room on a CPU, and saved that CPU in
-+	 * dl_bw_resv_cpu. Flag the move with that CPU, so that the
-+	 * bandwidth goes there. Do not choose again: the choice prefers the
-+	 * CPU the task is on, which may have changed since.
-+	 *
-+	 * A task with no CPU saved needs no move, or was not a deadline
-+	 * task in cpuset_can_attach(). Its move is not flagged, so that it
-+	 * cannot use the room made for another task. Its bandwidth stays
-+	 * where it is counted.
- 	 */
--	if (dl_task(task) && dl_task_needs_bw_move(task, cs->effective_cpus))
--		reserved = true;
-+	cpu = dl_task_bw_reserved_cpu(task);
-+	if (cpu >= 0)
-+		b = per_cpu_ptr(&cpuset_dl_bw, cpu);
- 	/*
- 	 * can_attach beforehand should guarantee that this doesn't
- 	 * fail.  TODO: have a better way to handle failure here
- 	 */
--	if (reserved) {
-+	if (b) {
- 		u64 moved;
- 
- 		/* @task may have left SCHED_DEADLINE: count only what moved. */
- 		WARN_ON_ONCE(set_cpus_allowed_bw_reserved(task, cpus_attach,
--							  &moved));
--		cs->sum_moved_dl_bw += moved;
-+							  cpu, &moved));
-+		b->moved += moved;
-+		/*
-+		 * set_cpus_allowed_dl() cleared dl_bw_resv_cpu, unless the task
-+		 * left SCHED_DEADLINE. Clear it then too.
-+		 */
-+		dl_task_bw_unreserve(task);
- 	} else {
- 		WARN_ON_ONCE(set_cpus_allowed_ptr(task, cpus_attach));
- 	}
-@@ -3409,6 +3438,16 @@ static void cpuset_attach(struct cgroup_taskset *tset)
- 	if (cpuset_v2() && !attach_ctx.cpus_updated && !attach_ctx.mems_updated) {
- 		llist_for_each_entry(cs, dst_cs_head.first, attach_node)
- 			cs->old_mems_allowed = attach_ctx.nodemask_to;
-+		/*
-+		 * No mask changes, so no bandwidth moves. Forget the CPU that
-+		 * cpuset_can_attach() saved with a deadline task, as
-+		 * cpuset_attach_task() does. A later cpuset_can_attach()
-+		 * saves a CPU only for the deadline tasks it sees. A task it
-+		 * did not see could then keep a stale CPU, and take the room
-+		 * made for another task.
-+		 */
-+		cgroup_taskset_for_each(task, css, tset)
-+			dl_task_bw_unreserve(task);
- 		goto out;
- 	}
- 
-@@ -3419,8 +3458,8 @@ static void cpuset_attach(struct cgroup_taskset *tset)
- 		schedule_flush_migrate_mm();
- 	cs->old_mems_allowed = attach_ctx.nodemask_to;
- out:
--	clear_attach_data(&src_cs_head, false);
--	clear_attach_data(&dst_cs_head, false);
-+	clear_attach_data(&dst_cs_head);
-+	cpuset_free_dl_bw();
- 	dec_attach_in_progress_locked();
- 
- 	mutex_unlock(&cpuset_mutex);
-@@ -3929,6 +3968,7 @@ int __init cpuset_init(void)
- 	cpuset1_init(&top_cpuset);
- 
- 	BUG_ON(!alloc_cpumask_var(&cpus_attach, GFP_KERNEL));
-+	BUG_ON(!zalloc_cpumask_var(&dl_attach_cpus, GFP_KERNEL));
- 
- 	if (housekeeping_enabled(HK_TYPE_DOMAIN_BOOT))
- 		cpumask_andnot(isolated_cpus, cpu_possible_mask,
-@@ -4227,7 +4267,7 @@ static void __cpuset_cpus_allowed_locked(struct task_struct *tsk, struct cpumask
- 
- 	cs = task_cs(tsk);
- 	if (cs != &top_cpuset)
--		guarantee_active_cpus(tsk, pmask);
-+		guarantee_active_cpus(cs, tsk, pmask);
- 	/*
- 	 * Tasks in the top cpuset won't get update to their cpumasks
- 	 * when a hotplug online/offline event happens. So we include all
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index bcbfdefb5e1f..387234aea604 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -3264,6 +3264,23 @@ static int __set_cpus_allowed_ptr_locked(struct task_struct *p,
- 		goto out;
- 	}
- 
-+	/*
-+	 * The caller made room for the deadline bandwidth of @p in the root
-+	 * domain of ctx->dl_bw_cpu. The new mask can span more than one root
-+	 * domain: keep @p in that one. Also make dest_cpu the wakeup CPU of a
-+	 * sleeping @p. Else select_fallback_rq() could pick a CPU of another
-+	 * root domain.
-+	 */
-+	if ((ctx->flags & SCA_DL_BW_RESERVED) &&
-+	    cpumask_test_cpu(ctx->dl_bw_cpu, cpu_valid_mask) &&
-+	    cpumask_test_cpu(ctx->dl_bw_cpu, ctx->new_mask)) {
-+		if (!cpumask_test_cpu(dest_cpu,
-+			rcu_dereference_root_domain(cpu_rq(ctx->dl_bw_cpu)->rd)->span))
-+			dest_cpu = ctx->dl_bw_cpu;
-+		if (!task_on_rq_queued(p))
-+			p->wake_cpu = dest_cpu;
-+	}
-+
- 	do_set_cpus_allowed(p, ctx);
- 
- 	return affine_move_task(rq, p, rf, dest_cpu, ctx->flags);
-@@ -3314,16 +3331,19 @@ EXPORT_SYMBOL_GPL(set_cpus_allowed_ptr);
- 
- /*
-  * Set the affinity of @p to @new_mask, as set_cpus_allowed_ptr() does.
-- * Also move the deadline bandwidth of @p to the root domain of
-- * @new_mask. The caller must have made room for it there. Set @moved
-- * to the bandwidth moved, 0 if none. Return 0 on success, or a negative
-- * error code.
-+ * The caller made room for the deadline bandwidth of @p in the root
-+ * domain of @cpu. If @cpu is the CPU that dl_task_bw_reserve_cpu() saved
-+ * with @p, also move the bandwidth there with @p. Set @moved to the
-+ * bandwidth moved, 0 if none. Return 0 on success, or a negative error
-+ * code.
-  */
- int set_cpus_allowed_bw_reserved(struct task_struct *p,
--				 const struct cpumask *new_mask, u64 *moved)
-+				 const struct cpumask *new_mask, int cpu,
-+				 u64 *moved)
- {
- 	struct affinity_context ac = {
- 		.new_mask  = new_mask,
-+		.dl_bw_cpu = cpu,
- 		.flags     = SCA_DL_BW_RESERVED,
- 	};
- 	int ret;
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index c560ecfbc0ac..0072ebac357f 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -3701,9 +3701,8 @@ static void task_woken_dl(struct rq *rq, struct task_struct *p)
- /*
-  * Return a CPU of the root domain that counts the bandwidth of @p: the
-  * CPU recorded with it. Without a record, no root domain counts that
-- * bandwidth: return the CPU @p is on. Read the record once:
-- * cpuset_can_attach() calls this through dl_task_needs_bw_move() without
-- * the rq lock of @p.
-+ * bandwidth: return the CPU @p is on. Read the record once: a rebuild of
-+ * the accounting writes it without the rq lock of @p.
-  */
- static unsigned int dl_task_root_domain_cpu(struct task_struct *p)
- {
-@@ -3761,62 +3760,59 @@ static void set_cpus_allowed_dl(struct task_struct *p,
- 	 * bandwidth stays where it is counted until the next rebuild of
- 	 * the accounting.
- 	 *
--	 * Report in @ctx the bandwidth moved. cpuset_attach_task() tested
--	 * dl_task() without the rq lock, so it counts only what this reports.
-+	 * cpuset_can_attach() made room for @p in the root domain of
-+	 * ctx->dl_bw_cpu, and saved that CPU in dl_bw_resv_cpu. Move the
-+	 * bandwidth there. __set_cpus_allowed_ptr_locked() puts @p in that
-+	 * root domain.
-+	 *
-+	 * Report in @ctx the bandwidth moved. The caller gives back the room
-+	 * that no move used.
- 	 */
- 	if ((ctx->flags & SCA_DL_BW_RESERVED) &&
--	    dl_task_needs_bw_move(p, ctx->new_mask)) {
-+	    p->dl.dl_bw_resv_cpu == ctx->dl_bw_cpu) {
- 		unsigned int src_cpu = dl_task_root_domain_cpu(p);
- 		struct dl_bw *src_dl_b = &rcu_dereference_root_domain(cpu_rq(src_cpu)->rd)->dl_bw;
--		unsigned int cpu;
- 
-+		WRITE_ONCE(p->dl.dl_bw_resv_cpu, -1);
- 		/*
--		 * We now free resources of the root_domain we are migrating
--		 * off. In the worst case, sched_setattr() may temporary fail
--		 * until we complete the update. A rebuild that dropped the
--		 * bandwidth of @p leaves nothing to free. dl_departed_lock
--		 * keeps a rebuild from changing dl_bw_gen meanwhile.
-+		 * Move nothing if the CPU with the room is no longer active
-+		 * or in the new mask, or if its root domain counts @p
-+		 * already. The attach holds cpus_read_lock().
-+		 * sched_setaffinity(), a policy change and a cpuset write
-+		 * wait for the attach to end. An execve() does not wait: on
-+		 * arm64 it can shrink task_cpu_possible_mask(), and leave
-+		 * that CPU out.
- 		 */
--		guard(raw_spinlock)(&dl_departed_lock);
--		if (p->dl.dl_bw_gen == dl_bw_gen) {
--			raw_spin_lock(&src_dl_b->lock);
--			__dl_sub(src_dl_b, p->dl.dl_bw, dl_bw_cpus(src_cpu));
--			raw_spin_unlock(&src_dl_b->lock);
-+		if (p->dl.dl_bw && !dl_entity_is_special(&p->dl) &&
-+		    cpu_active(ctx->dl_bw_cpu) &&
-+		    cpumask_test_cpu(ctx->dl_bw_cpu, ctx->new_mask) &&
-+		    rcu_access_pointer(cpu_rq(src_cpu)->rd) !=
-+		    rcu_access_pointer(cpu_rq(ctx->dl_bw_cpu)->rd)) {
-+			/*
-+			 * We now free resources of the root_domain we are
-+			 * migrating off. In the worst case, sched_setattr()
-+			 * may temporary fail until we complete the update. A
-+			 * rebuild that dropped the bandwidth of @p leaves
-+			 * nothing to free. dl_departed_lock keeps a rebuild
-+			 * from changing dl_bw_gen meanwhile.
-+			 */
-+			guard(raw_spinlock)(&dl_departed_lock);
-+			if (p->dl.dl_bw_gen == dl_bw_gen) {
-+				raw_spin_lock(&src_dl_b->lock);
-+				__dl_sub(src_dl_b, p->dl.dl_bw, dl_bw_cpus(src_cpu));
-+				raw_spin_unlock(&src_dl_b->lock);
-+			}
-+
-+			/* Record the CPU the caller made room on. */
-+			WRITE_ONCE(p->dl.dl_bw_cpu, ctx->dl_bw_cpu);
-+			WRITE_ONCE(p->dl.dl_bw_gen, dl_bw_gen);
-+			ctx->dl_bw_moved = p->dl.dl_bw;
- 		}
--
--		/*
--		 * Record an active CPU of the new mask. When the destination
--		 * cpuset is one root domain, cpuset_can_attach() made room
--		 * there.
--		 */
--		cpu = cpumask_any_and(ctx->new_mask, cpu_active_mask);
--		p->dl.dl_bw_cpu = cpu < nr_cpu_ids ? (int)cpu : -1;
--		WRITE_ONCE(p->dl.dl_bw_gen, dl_bw_gen);
--		ctx->dl_bw_moved = p->dl.dl_bw;
- 	}
- 
- 	set_cpus_allowed_common(p, ctx);
- }
- 
--bool dl_task_needs_bw_move(struct task_struct *p,
--			   const struct cpumask *new_mask)
--{
--	unsigned int cpu;
--
--	/*
--	 * No root domain counts the bandwidth of a special entity:
--	 * sched_dl_overflow() and dl_add_task_root_domain() leave it out.
--	 * A task boosted into the class with no bandwidth of its own has
--	 * nothing to move.
--	 */
--	if (!dl_task(p) || dl_entity_is_special(&p->dl) || !p->dl.dl_bw)
--		return false;
--
--	cpu = dl_task_root_domain_cpu(p);
--	guard(rcu)();
--	return !cpumask_intersects(rcu_dereference_root_domain(cpu_rq(cpu)->rd)->span, new_mask);
--}
--
- /*
-  * Return the CPU that a move of @p to the CPUs of @new_mask should record
-  * with its bandwidth. That is the CPU @p is on, if @p can stay there. Else
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 0c6bf1023d37..72c745d0e5f3 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -2808,6 +2808,8 @@ struct affinity_context {
- 	struct cpumask		*user_mask;
- 	/* Out: the deadline bandwidth moved to the new root domain. */
- 	u64			dl_bw_moved;
-+	/* In, with SCA_DL_BW_RESERVED: the CPU the caller made room on. */
-+	int			dl_bw_cpu;
- 	unsigned int		flags;
- };
- 
+ 	if (!cpusets_insane_config() &&
 diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-index b0f1ad25ae3d..00d7c0b1ec70 100644
+index 7d8b19020c57..b608b0e58876 100644
 --- a/kernel/sched/syscalls.c
 +++ b/kernel/sched/syscalls.c
-@@ -1384,6 +1384,10 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
- 	 * of a deadline task, as a policy change does. The wait is for any
- 	 * attach, not only one of @p, so a fatal signal ends it.
- 	 *
-+	 * cpuset_can_attach() picks the CPU of the reservation within the
-+	 * affinity of the task, and cpuset_attach_task() moves the bandwidth
-+	 * there. So the affinity must not change in between.
+@@ -588,10 +588,22 @@ int __sched_setscheduler(struct task_struct *p,
+ 	 * the accounting. Take cpuset_mutex, or dl_accounting_mutex without
+ 	 * cpusets. Do not take them when pi is unset: the caller is
+ 	 * normalize_rt_tasks(), which holds tasklist_lock and cannot sleep.
 +	 *
- 	 * Also keep a rebuild of the root domains out, as an admission does.
- 	 * dl_task_check_affinity() reads the span of a root domain, which a
- 	 * rebuild changes one CPU at a time. cpuset_mutex keeps a rebuild
++	 * Wait for a task attach in progress. cpuset_can_attach() reserved
++	 * the bandwidth of the deadline tasks it saw, and cpuset_attach()
++	 * moves them. A task that enters or leaves the class, or changes its
++	 * bandwidth, in between would not match that reservation.
++	 *
++	 * The attach can be the move of any process. So a fatal signal ends
++	 * the wait when @user is set, as for a system call. The _nocheck()
++	 * calls (@user unset) come from the kernel, and might not expect
++	 * -EINTR: they wait to the end.
+ 	 */
+ 	if (pi && (dl_policy(policy) || dl_policy(p->policy))) {
++		retval = cpuset_lock_no_attach(user);
++		if (retval)
++			return retval;
+ 		dl_locked = true;
+-		cpuset_lock();
+ 		dl_accounting_lock();
+ 	}
+ 
 -- 
 2.47.3
 
