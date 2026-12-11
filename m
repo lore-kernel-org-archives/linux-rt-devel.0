@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012623;
-	b=SfZ28XHN/U74CM4q540ped2GToInpmsfd3rSPfx4ikgNRxr1aiMT3+YnPHOm2y+VQk6L
-	 O6VTB29FVIvC+efQ4JgyL+mvw542Yvx30MJrVVnxn+WOjo73u3meP+LfGpubXSSUSDt2i
-	 jCFiSm9/E2rEyyD/SdhzXSE483oL2uWY6j/9M3EjOsycvrAkh4dGmhumej5fT3GMX9xcX
-	 X3UQbZFxF8UIOyK+iGdQM/zUjSCxnvpMInIQHEZjb8F90XuuAH+gou3Q/hin4bJMZXmg/
-	 yHSUxFWxpgfsJz9HNercl2m7B0T57C9+ariMmu+HWTIddx2KTUmYQJtU4QqMoiNFJ1g==
+	t=1797012670;
+	b=Juc+Y5ckT2NT2qPLLmGEUPLKpVjqdRt9CGSgLJTd0zaMb0rnB/rbXbXDSAHKX9OxXTGr
+	 wjBap14fFXywlPirXVSiGkk6tGYwvp3dX9XLTVwdXowPj6HEwc9JCJXypWqbfgYohnzBV
+	 vZf/41xeviqya4LHombJsuI+aUIb7ov8jSk9k7+gCQJaDlJHkY9RCOo6vxGUSuwS4ITMh
+	 beRzs6WN+olce3elSeTSqHCfjhI//PhtrZmZ0EQhgdWwp2U0f7l2Z9xkogoTJWzC88qD6
+	 QyW51ARJKWMsGtfiKOh6wnqi4Nemr7wrLQDqHJjfP0FUhCv942QSvLdkcCTVLUOp7EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012623;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797012670;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=hiA0ry4DFwu8u0lQ16lJTvpZsaBH8OmIYYkBhHpcVkc=;
-	b=R67x3eLdWbWx/YL/MQCMlIfyjCbM8As8yVxi9lo2owG1SiXedTZZd3RJa2tBXiujn5RC
-	 PZCjMH+70sC9sFQK00A8NtsxtJ6P3+WxbA+ZdrwX5TkOdmgrqbGqEtJqMXxew8Ynkx4Qj
-	 OKvbrODaCsZ9ORtgWPAK/LW7bh5S1m5FSBnBttFKNUX38BcTfF1p2ddoKLT021xpM8uGf
-	 EC0iSFN4U8UQoR4vG3INc6O19pid1ieCX70b2FvVD5hYrWyXDudMTJMPfS4Y+00anF0Ic
-	 ZMEKWJK6hU3QIQvx4Jm7fL2XGH+Fis/dhQTWbjMt/6bsfrFJi4V25nq3Q/tP5YKJGwg==
+	bh=mbYDzM+cPYY+w6Ol9e/bTzqyBv/BHrfGYsx85tIZunc=;
+	b=bdGvAd90IeTTEObVYPEuH5CqPZLOOvKlXqD+lSQg5qTQZkScEGJxP29vrLn4dgwE/94s
+	 1PKrZwh1FbGBDRWjDQkxPbS3E46PemSXZVsD1jbBGqjCooM5NMCcXvm1WP1zeqebjFeZx
+	 g4xlDipyju22JKte9ouzA8VW/uC7hij4wJgJLvOmgZQ4Nlq3TqcumSYgpkqghu+aLeJgi
+	 jacEhRopvBINBaYV74YVAr7jmRI7jpZpy3nw5Vo8VArU8946pLS8jzBTVmravOIDge1ru
+	 alH111kUf1RI28pMRZ7SiPPEudL7I0UiPe2qCnt3lbABTqo0mqS5XTyMspWjwNpHykg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=curFcNoa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YMSLmC+k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C07B7606A31D;
-	Fri, 11 Dec 2026 18:10:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D10C606A31A;
+	Fri, 11 Dec 2026 18:11:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=curFcNoa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 221941F01562;
-	Fri, 11 Dec 2026 18:10:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YMSLmC+k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B19091F01562;
+	Fri, 11 Dec 2026 18:11:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797012623;
-	bh=hiA0ry4DFwu8u0lQ16lJTvpZsaBH8OmIYYkBhHpcVkc=;
+	s=k20260515; t=1797012670;
+	bh=mbYDzM+cPYY+w6Ol9e/bTzqyBv/BHrfGYsx85tIZunc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=curFcNoaY/5DTWLM1VgxKfuMTlzNO7MYIIR/dtB0Xa1JGqAJnCvJVyDzus6cgzZEy
-	 vg2BOHF/TnBfDhB5NeJ1rSvAnawqy6BuPK58tBH0KpkD9jF+/3Be22Q1LHfpbSnch4
-	 IzBFWMSb78BFurv9xc9uvWfCWh+QNlM58y11BFV5stqP2dGMnaR/AY+k2MSmErn4Uy
-	 6HrW9wOVFQVyvV9ZLFHL2zNjk9VMvfW84LowkYyOe4TzIigTONBMaXuyP9MYCj3yGQ
-	 9f5/vSygADUIf7YKxrIfQNTV9tla0KOtcvw75F2LlFJ+GvBo1Z3alXAwqBE9IvDucy
-	 PNYbZq3+KBczg==
-Message-ID: <sashiko-outbox-264226@kernel.org>
+	b=YMSLmC+kUJ76nG4PwJQr0jY0FtVZgEBFTJILRfcaWatj6+QDtWRt9stKaTA0fLEpI
+	 +Xu5PV1Qy4QNrhPEXMhJylP6FnBe7AfapLSNBL0eYtAKlw2s3VwdT/Wz5mqOKxE3MI
+	 +NASJYfO4nUEoMQDv2vPOHJvf1rhpDQdQE+hUq4u8w/meeoetGfguVMUJQwhpsCCPT
+	 Qpz3nuFTPokF/u6H1MbCUYjIptwME/rvCsRpRC8lgv4qG4UxUjXqdZaLjueqfmM+L0
+	 BKeCVA7oOfUZWwJR+ZIjnsNK8JGMEJRhrZudVEcUdTZxUYDCbFpqdNa1bM/mGtIOuH
+	 OZNSt7d5T8Akw==
+Message-ID: <sashiko-outbox-264228@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 46/58] sched/deadline: Add a flag to check the
- runtime at the next enqueue
+Subject: Re: [PATCH v15 56/58] selftests/sched: Test a deboost during a
+ rebuild in deadline_bw_test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <7dcc9ad7c0a744cc88158fbf07306c165d7bb198.1797008330.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <b9c987af104f331077d8dfc83a2fdd11943e6849.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
- <7dcc9ad7c0a744cc88158fbf07306c165d7bb198.1797008330.git.mathieu.desnoyers@efficios.com>
+ <b9c987af104f331077d8dfc83a2fdd11943e6849.1797008330.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,95 +61,161 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 18:10:22 +0000
+Date: Fri, 11 Dec 2026 18:11:09 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] sched/deadline: enqueue_dl_entity() skips dl_new_params check
-  on replenish
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] selftests/sched: CLOCK_REALTIME delta wraps dmax in
+  pi_deboost_during_rebuild()
+- [Medium] selftests/sched: unscaled spin_ns() breaks 0-lag assumption
+  in race_t()
+- [Low] selftests/sched: unbounded dmax latches stalls in
+  pi_deboost_during_rebuild()
+- [Low] selftests/sched: rs->w_done check races with kernel PI deboost
+  in race_w()
+- [Low] selftests/sched: missing rs->w_err check masks mutex failures in
+  race_w()
 --
 
-commit b225a1879290fb39c3def70d257c311dc5124040
+commit 44691946d350b540341d7cd4e7595d8bde623a32
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-sched/deadline: Add a flag to check the runtime at the next enqueue
+selftests/sched: Test a deboost during a rebuild in deadline_bw_test
 
-This commit adds the dl_new_params flag to struct sched_dl_entity so
-enqueue_dl_entity() runs update_dl_entity() on the next unboosted enqueue
-after a parameter change.
+This commit adds the pi_deboost_during_rebuild test case to deadline_bw_test
+to verify that a root domain's total_bw continues accounting for a
+SCHED_DEADLINE task when a priority-inheritance deboost removes it from the
+class during a cpuset partition rebuild.
 
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index f26494ca7ffc0..83e2a8e8c2f3b 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
-> @@ -2899,7 +2899,18 @@ static void __dequeue_dl_entity(struct sched_dl_en=
-tity *dl_se)
->  static void
->  enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
->  {
-> +	bool new_params =3D dl_se->dl_new_params;
-> +
->  	WARN_ON_ONCE(on_dl_rq(dl_se));
-> +	/*
-> +	 * Clear the flag: the code below checks the runtime left, as a
-> +	 * wakeup does. A throttled task gets the new parameters at its
-> +	 * replenishment instead. A boosted task runs on its donor's
-> +	 * reservation: keep the flag for its first enqueue after the
-> +	 * deboost.
-> +	 */
-> +	if (!is_dl_boosted(dl_se))
-> +		dl_se->dl_new_params =3D 0;
-> =20
->  	update_stats_enqueue_dl(dl_rq_of_se(dl_se), dl_se, flags);
-> =20
-> @@ -2948,12 +2959,12 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, =
-int flags)
->  		update_dl_entity(dl_se);
->  	} else if (flags & ENQUEUE_REPLENISH) {
->  		replenish_dl_entity(dl_se);
-> -	} else if ((flags & ENQUEUE_CLASS) && !is_dl_boosted(dl_se)) {
-> +	} else if (((flags & ENQUEUE_CLASS) || new_params) &&
-> +		   !is_dl_boosted(dl_se)) {
->  		/*
-> -		 * The task enters the class runnable. It may come back before
-> -		 * its deadline, with the runtime left from older parameters.
-> -		 * Check that runtime against the new parameters, as a wakeup
-> -		 * does.
-> +		 * The task enters the class while it is runnable, or it has
-> +		 * dl_new_params set. Its runtime left may come from older
-> +		 * parameters. Check it as a wakeup does.
->  		 */
->  		update_dl_entity(dl_se);
->  	} else if ((flags & ENQUEUE_MOVE) &&
+> diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
+tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> index f5542a8e1753c..402dbe4e8f465 100644
+> --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+
+[ ... ]
+
+> @@ -13274,6 +13274,401 @@ static int affinity_vs_setattr(void)
+
+[ ... ]
+
+> +			/* 2ms left: the 0-lag time is 20ms before the deadline. */
+> +			spin_ns(RACE_T_RUNTIME - 2 * NSEC_PER_MSEC);
+> +			set_flag(&rs->t_ready, i);
 
 [Severity: Medium]
-Can clearing dl_new_params before the throttled early return and skipping
-update_dl_entity() on ENQUEUE_REPLENISH violate CBS bandwidth guarantees?
+Can spin_ns() leave T with much more than 2ms of remaining deadline runtime
+on systems with frequency or CPU capacity scaling?
 
-Suppose a sleeping, throttled SCHED_DEADLINE task (period 200ms,
-period_start =3D 0, runtime =3D 0, dl_timer at 200ms) is PI-boosted on an
-rt_mutex.  While boosted, sched_setattr() shortens its period and deadline
-to 101ms (runtime 50ms).
+spin_ns() measures unscaled CLOCK_THREAD_CPUTIME_ID, whereas
+kernel/sched/deadline.c:dl_scaled_delta_exec() scales non-reclaiming
+deadline runtime by both arch_scale_freq_capacity() and
+arch_scale_cpu_capacity().  When a bare-metal CPU runs below full capacity
+or max frequency, 18ms of spinning consumes less than 18ms of dl.runtime,
+bringing T's real 0-lag time earlier than t_go + 180ms.
 
-With commit "sched/deadline: Keep the debt of a task across a change of
-parameters", dl_setattr_period() leaves dl_timer at 200ms and period_start
-at 0 with dl_new_params set.  If the task is deboosted and wakes up before
-200ms, enqueue_dl_entity() clears dl_new_params and returns early.
+If T's 0-lag time passes before total_bw_of(cpu[0]) runs, the skip check
+(now_ns() > t_go + 180 * NSEC_PER_MSEC) in pi_deboost_during_rebuild() does
+not trigger, and the test reports a false "T is missing" failure on a fixed
+kernel.  Querying T's remaining runtime with dl_runtime_left() would let the
+test compute the actual 0-lag bound.
 
-When dl_task_timer() fires at 200ms, ENQUEUE_REPLENISH runs
-replenish_dl_entity(), advancing period_start to 101ms, setting deadline
-to 202ms, and granting 50ms of runtime.  Since 202ms is still after
-rq_clock(rq), replenish_dl_new_period() is skipped.
+[ ... ]
 
-The task then runs with 50ms of runtime and a deadline 2ms away.  Once
-that runtime expires, dl_next_period() is already in the past and triggers
-an immediate second replenishment, which can cause other SCHED_DEADLINE
-tasks to miss their deadlines.
+> +		if (prio_of(rs->t_tid) !=3D DL_TASK_PRIO) {
+> +			/*
+> +			 * If W timed out already, the case was late. Skip the
+> +			 * round, and wait past the 0-lag time of T.
+> +			 */
+> +			if (rs->w_done =3D=3D i) {
+> +				sleep_ns(2 * RACE_T_PERIOD);
+> +				continue;
+> +			}
+> +			ksft_print_msg("round %d: W does not boost T\n", i);
+> +			goto out;
+> +		}
 
-Preserving dl_new_params across the throttled early return and running
-update_dl_entity() after replenish_dl_entity() when new_params is set and
-!is_dl_boosted(dl_se) would avoid this overflow.
+[Severity: Low]
+Can this one-shot rs->w_done =3D=3D i check race with W's timeout return pa=
+th
+and spuriously fail with "W does not boost T"?
+
+When pthread_mutex_timedlock() times out, the kernel deboosts T before the
+futex syscall returns to userspace, while race_w() only sets rs->w_done
+after calling realtime_ns() and checking err:
+
+parent                              W (race_w)
+                                    pthread_mutex_timedlock(&race_m, &ts)
+                                      futex_lock_pi() times out
+                                      deboosts T in kernel
+prio_of(rs->t_tid) !=3D DL_TASK_PRIO
+rs->w_done =3D=3D i  <-- sees i - 1
+                                    rs->w_ret =3D realtime_ns()
+                                    set_flag(&rs->w_done, i)
+
+On a late round, the parent can observe T already deboosted in that window
+and fail the test instead of skipping the round.  Waiting briefly with
+wait_for_step() for rs->w_done =3D=3D i (or checking realtime_ns() >=3D abs=
+) would
+avoid the race.
+
+[Severity: Low]
+Does skipping on rs->w_done =3D=3D i without checking !rs->w_err mask mutex
+errors in race_w()?
+
+If pthread_mutex_timedlock() unexpectedly acquires race_m or fails with a
+non-ETIMEDOUT error, race_w() records rs->w_err, still sets rs->w_done =3D =
+i,
+and returns to wait_change() in state S.  The parent then sees T unboosted
+and rs->w_done =3D=3D i, so it skips the round instead of failing; if the e=
+rror
+persists, checked stays 0 and the test returns KSFT_SKIP instead of
+KSFT_FAIL.
+
+> +		ts.tv_sec =3D (abs - lead) / NSEC_PER_SEC;
+> +		ts.tv_nsec =3D (abs - lead) % NSEC_PER_SEC;
+> +		while (clock_nanosleep(CLOCK_REALTIME, TIMER_ABSTIME, &ts, NULL) =3D=
+=3D EINTR)
+> +			;
+> +		w0 =3D realtime_ns();
+> +		if (toggle_q(&q_root)) {
+> +			ksft_print_msg("round %d: Q cannot change between root and member\n",=
+ i);
+> +			goto out;
+> +		}
+> +		d =3D realtime_ns() - w0;
+> +		if (d > dmax)
+> +			dmax =3D d;
+> +		if (wait_for_step(1000, 100 * NSEC_PER_USEC, rs->w_done =3D=3D i) || r=
+s->w_err) {
+> +			ksft_print_msg("round %d: the wait of W did not time out\n", i);
+> +			goto out;
+> +		}
+
+[Severity: Medium]
+Can a backward CLOCK_REALTIME step during toggle_q() wrap d and permanently
+poison dmax?
+
+Because d is an unsigned uint64_t, a negative realtime_ns() - w0 wraps near
+UINT64_MAX and latches into dmax.  On the next round, abs wraps while
+abs - lead becomes negative; dividing that negative int64_t by unsigned
+NSEC_PER_SEC produces a far-future ts.tv_sec, hanging clock_nanosleep()
+until the kselftest runner kills the test binary.  (A forward wall-clock
+step similarly inflates dmax.)  Measuring d with monotonic now_ns() as in
+the warmup loop, while keeping w0 only for the diagnostic print, avoids
+this.
+
+[Severity: Low]
+Even with a monotonic clock, can a single transient stall in toggle_q()
+permanently latch an unbounded dmax for the rest of the 25s loop?
+
+A one-off stall over ~142ms pushes abs past T's ~180ms 0-lag time on every
+remaining round so all later rounds are skipped, and a stall over ~834ms
+(making 1.2 * dmax > 1000ms) can leave abs more than 1000ms away after a
+normal toggle_q(), causing the fixed 1000ms wait_for_step() to fail with
+"the wait of W did not time out".  Capping or decaying dmax would prevent
+one outlier from breaking subsequent rounds.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
-t.mathieu.desnoyers@efficios.com?part=3D46
+t.mathieu.desnoyers@efficios.com?part=3D56
