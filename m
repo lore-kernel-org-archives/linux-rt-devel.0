@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011923;
-	b=fHHVaRP86uNEKzzoOwt3aM5YpyKwFG4CfkWiUSEtA5ZRXZfN12AHqdLM01fh9gHvB4Jm
-	 w93jJXbiDT9hXbHscNSDFMyuSClVt0b4A7+dHcFNjWtWTiYM13y0dbdaDJkTkphrIof6C
-	 pyT9+s2izl6lRnu89ED73rCYa/uHDudJC5xaysQce5C8mFBEidbiPGo8e1ZJ5qlUqry6B
-	 /SrNES+wkS5icIHPfwH5Qa/KvFFVKc/uHjtz+WY+F0Pu8JfN3111Iw3s8Tw3+ZGAY3w46
-	 TyIyNXQImX5rEfpsYRtxNGSLSzNW4MreooTidYFdfhxpsxEh2ZxiJ8wKAkH+1lOj8MQ==
+	t=1797011963;
+	b=1gDoS8hUBKpzNsQF5hwUID5wl1C1xs3n19k0qr2FnteKsu7/xX/q6G5sMVkEz3DVBGij
+	 AEwr1MgOwdhyCfySRbGLwyt7mEKxAfDUzDYAoc1+BHflIIZAlhu4M78O2SkDambR0uJwu
+	 xWcLiGB2W32/Yz7+DodH8Zc6kqjpMTK4pmzKwaKC5S624fEGpxSV6ig8VW1x3IGJ5p+HZ
+	 w/uikAxdUoUencPG3m5uXBfON0VrOIRm08qrGwRWqtn3ncPpzDZwwqoV6s1+hWNoazsS8
+	 JjFyhlw+BTbsIOcdDJMTZCjoxBXfVO1YhPWFscDdIvr9GKpxggGF+N1VjT3/UPlbwSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011963;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=hSBAOMhfB5UhmA2OGWvDV5wVd4cNt7OIITpNkDMQvFA=;
-	b=nGSo1NOmNI5PEmwPV90Y5TY+pd444FGxTqV6Q85pLslVfguo8Pm35K86VBsLbC1wsld3
-	 zjG500OTRFV7kbDLc6do0VgvF2sPlZ71TleYGdNLGTDxhqltF1O5SwKdwcfJJAjSbfkDU
-	 bGqYBmwfAn3UqptEKzEf04tDq3eyPnnJL6Z2EKhJ6xm2ED8hV1/ast5Hvz0/RQwcxXMSI
-	 VwJLrMOjxAWm+3+1kCHhckoxe7PvGm9UZGW/zDXL6anjpjYsUXaOhL247waWmiZGJvMhE
-	 xNcMjmzt16DPECvwrcG2ue2qlISi56NmWxAp55H3TR0cqYjoB9irKAEnqL9jTuVJ78Q==
+	bh=NWzzlp4t5XFmVFT7ajCBva/mOFy7lip/O+bvC3T2Bqw=;
+	b=JuxE69hNFVRDvZhnm5zsSIO4R6ostTvXKlocW6N42x875D5IOAv0jtHNwHNgXmIAwgCY
+	 Dxg7H6OyuXeFzILYASg7lQzDWfp6SFPUHNGbRa2FQdjzAPrWAQJHsy/7qdwCUsQo/sqRv
+	 Ck+UX65+j4+856qfxHUc6A68XpIJvL4PAYmgU0KRCxxIX93QS16E9JISoxY4ia7najjOr
+	 aXwHwKpK+uXUMMdmgxVdIZkcrxIpkHGEY5VpHmlALDqpBWdJbx/kTCxURqMJOKvQK0FN4
+	 EmKNZHWCfuDNYd3W+O+dfKihkD8lLIaF+z9jMySr3NEA2x94PlR2Hn6oapxZer8n1SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkxcGuzh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdSRpwVl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 973B5606A327;
-	Fri, 11 Dec 2026 17:58:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3220606A31A;
+	Fri, 11 Dec 2026 17:59:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkxcGuzh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC3FC1F01562;
-	Fri, 11 Dec 2026 17:58:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdSRpwVl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 715FF1F01562;
+	Fri, 11 Dec 2026 17:59:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011923;
-	bh=hSBAOMhfB5UhmA2OGWvDV5wVd4cNt7OIITpNkDMQvFA=;
+	s=k20260515; t=1797011962;
+	bh=NWzzlp4t5XFmVFT7ajCBva/mOFy7lip/O+bvC3T2Bqw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fkxcGuzhUNB81FqRFebgwGBRJsDgmbitR/wQjpRSDi+3p3crk4ABJjLBaqCfQ8BeN
-	 r/hFTvifkhv18HXEhs5BazoI+wSBaHJ/pmRPiqcSCngvUks2fiMqTzVT01I1qKpBy6
-	 25K6BR96CNtGwgxcxuhi/QmdXfzMbnM+eDNYh4j9EP35HmDa+D9YMFGIpHD4deMmJK
-	 tf56ICFj3GrewL6+olZgQXweDQMnha+6dkYrcP9Q1NstHZz9j+JwLHjxhRiiJGcLMs
-	 PlCL8boWWc4ShM0AYS3knMcuYWQDwX0NGzBb3+OeqXOKgz5Xk5HKcRE2BIGVZwLthe
-	 hGTMmrT2Oxu6w==
-Message-ID: <sashiko-outbox-264189@kernel.org>
+	b=jdSRpwVl+VtU1wBFiEKC9i1gorG7cOJP/xyFWuTWlSn6xLATc0HG1XYHU7GWe7f5C
+	 wwX66916zRKFA+cXVQH8j83u5xO2ufnOgED3lKUBRfizY8nyI/BaEbY+s2SvXvYgdT
+	 u8ShxCPbK2X+A8WDjt8vgTMSzyM0WVW7cxoq/K3kG9uaSGbjZ2ROHWt+J4MmLyVaG1
+	 NH15cQAPGPFooD0Y8y4900M90Y4AVJmJfgKd7oatNmXZVQ+FCr9no6wDn5PmsRdDzP
+	 F06CtEEkbydJoAweMRj3302HKTSWsq2ugRcnx+z6murflYFpaouVa1svY01sDUQ7tZ
+	 e/J/0IUNQIiHw==
+Message-ID: <sashiko-outbox-264199@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 33/58] sched/deadline: Keep a task in the root
- domain that counts its bandwidth
+Subject: Re: [PATCH v15 39/58] selftests/sched: Test the root domain of a
+ task in deadline_bw_test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <9831360b5757e84f2069f38fafd74c28e356f62b.1797008330.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <83d38f03e3187414b938c8270f799ac72033abae.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
- <9831360b5757e84f2069f38fafd74c28e356f62b.1797008330.git.mathieu.desnoyers@efficios.com>
+ <83d38f03e3187414b938c8270f799ac72033abae.1797008330.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,255 +61,233 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:58:42 +0000
+Date: Fri, 11 Dec 2026 17:59:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] sched/deadline: dl_task_offline_migration() ignores
-  task_cpu_possible_mask()
-- [Medium] sched/deadline: __select_fallback_rq() checks subset instead
-  of masking span
-- [Medium] sched/deadline: cpumask_first_and_and() bypasses cpudl and
-  capacity checks
-- [Medium] sched/deadline: race reading live rd->span in
-  dl_task_offline_migration()
-- [Medium] sched/deadline: unconditional dl_task_bw_span() in
-  select_task_rq_dl()
+- [Low] selftests/sched: partition_has() substring check hides skip
+  reasons
+- [Low] selftests/sched: spin_offline() 90% runtime leaves 1/2^20 margin
+  on 2 isolcpus
+- [Low] selftests/sched: hotplug_server_refused() turns probe() error
+  into KSFT_SKIP
+- [Low] selftests/sched: new deadline_bw_test cases duplicate existing
+  helpers
+- [Low] selftests/sched: gives_back_case() omits live total_bw check and
+  misformats errors
+- [Low] selftests/sched: silent KSFT_SKIP paths without reason messages
+  in deadline_bw_test
+- [Low] selftests/sched: fallback_case() duplicates cs_setup() and
+  cs_cleanup()
 --
 
-commit a95f48e925410c3b960a9d7246a2bb8e19a68847
+commit 256e7c903a7db2022c772a8e29121055be2d8993
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-sched/deadline: Keep a task in the root domain that counts its bandwidth
+selftests/sched: Test the root domain of a task in deadline_bw_test
 
-This commit adds dl_task_bw_span() and dl_task_bw_span_copy() so that
-affinity updates, wakeups, fallback selection, and offline migration keep
-a SCHED_DEADLINE task on a CPU in the root domain that counts its
-bandwidth.
+This commit adds 43 test cases to deadline_bw_test covering CPU hotplug,
+cpuset writes, partition roots, and isolcpus=3Ddomain to verify that
+SCHED_DEADLINE tasks remain in the root domain accounting their bandwidth.
 
-> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-> index 387234aea6042..ce58277538c6a 100644
-> --- a/kernel/sched/core.c
-> +++ b/kernel/sched/core.c
+Link: https://lore.kernel.org/r/20261108145744.1532128-1-mathieu.desnoyers@=
+efficios.com
+
+> diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
+tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> index be4a0b7193a90..b4a19596053ad 100644
+> --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
 
 [ ... ]
 
-> @@ -3702,6 +3749,37 @@ static int __select_fallback_rq(int cpu, struct ta=
-sk_struct *p)
->  	}
-> =20
->  	for (;;) {
-> +		/* The mask is wider now: look again in that root domain. */
-> +		if (span && state !=3D cpuset) {
-> +			for_each_cpu_and(dest_cpu, span, p->cpus_ptr) {
-> +				if (is_cpu_allowed(p, dest_cpu))
-> +					goto out;
-> +			}
-> +			/*
-> +			 * The wider mask has no active CPU in that root
-> +			 * domain. Allow the CPUs of the root domain instead,
-> +			 * even outside the cpuset. At an offline, the cpuset
-> +			 * update that comes next sets the real mask. During a
-> +			 * suspend, that update comes at the resume. Without
-> +			 * cpusets, the mask stays, as the fallback mask does.
-> +			 * A task of the top cpuset does not get here: its
-> +			 * fallback mask holds every CPU of the span. Give @p
-> +			 * a copy of the span: a rebuild can change the span
-> +			 * itself.
-> +			 */
-> +			if (!span_forced) {
-> +				struct cpumask *msk =3D dl_fallback_mask();
-> +
-> +				span_forced =3D true;
-> +				if (dl_task_bw_span_copy(p, msk) &&
-> +				    cpumask_intersects(msk, cpu_active_mask) &&
-> +				    cpumask_subset(msk, task_cpu_possible_mask(p))) {
-> +					__set_cpus_allowed_force(p, msk);
-> +					continue;
-> +				}
-> +			}
+> @@ -7021,6 +7022,69 @@ static int hotplug_server(void)
+[ ... ]
+> +	n =3D probe(NULL);
+> +	if (n < 2) {
+> +		ksft_print_msg("no room for two probe tasks\n");
+> +		return KSFT_SKIP;
+> +	}
+
+[Severity: Low]
+Does this turn a probe() error into KSFT_SKIP?  probe() returns -1 on
+unexpected sched_setattr() errors, timeouts, or internal failures, so
+checking n < 0 and returning KSFT_FAIL first (as hotplug_server() does)
+would avoid masking real failures as skips.
+
+[ ... ]
+
+> @@ -7061,12 +7125,510 @@ static int fallback_wake(int fd, pid_t pid)
+[ ... ]
+> +	snprintf(path, sizeof(path), "%s/cgroup.subtree_control", root);
+> +	if (read_file(path, buf, sizeof(buf))) {
+> +		ksft_print_msg("no cgroup.subtree_control\n");
+> +		return KSFT_SKIP;
+> +	}
+> +	if (!strstr(buf, "cpuset")) {
+> +		if (write_file(root, "cgroup.subtree_control", "+cpuset")) {
+> +			ksft_print_msg("no cpuset controller\n");
+> +			return KSFT_SKIP;
+> +		}
+> +		added =3D 1;
+> +	}
+> +	if (snprintf(cg_q, sizeof(cg_q), "%s/deadline_bw_q", root) >=3D (int)si=
+zeof(cg_q) ||
+> +	    snprintf(cg_b, sizeof(cg_b), "%s/deadline_bw_b", root) >=3D (int)si=
+zeof(cg_b) ||
+> +	    snprintf(cg_c, sizeof(cg_c), "%s/c", cg_b) >=3D (int)sizeof(cg_c))
+> +		goto out;
+[ ... ]
+> +	if (made) {
+> +		if (rmdir(cg_q) && errno !=3D ENOENT)
+> +			ksft_print_msg("rmdir %s: %s\n", cg_q, strerror(errno));
+> +		if (wait_for(1000, !rmdir(cg_c) || errno =3D=3D ENOENT) ||
+> +		    wait_for(1000, !rmdir(cg_b) || errno =3D=3D ENOENT))
+> +			ksft_print_msg("rmdir %s: %s\n", cg_b, strerror(errno));
+> +	}
+> +	if (added && write_file(root, "cgroup.subtree_control", "-cpuset"))
+> +		ksft_print_msg("the cpuset controller stays enabled\n");
+
+[Severity: Low]
+Can fallback_case() reuse cs_setup(), cs_make(), and cs_cleanup() instead
+of open-coding the same cpuset setup and teardown for deadline_bw_b,
+deadline_bw_b/c, and deadline_bw_q?  Moving those helpers above
+fallback_case() would also avoid the bare rmdir(cg_q) instead of
+remove_partition() and the silent skip when snprintf() truncates.
+
+[ ... ]
+
+> @@ -7324,937 +7890,3267 @@ static int move_back_cpu_offline(void)
+[ ... ]
+> +static int spin_offline(enum sp_mode mode)
+> +{
+> +	uint64_t runtime =3D (mode =3D=3D SP_HK_10 ? 10 : 90) * NSEC_PER_MSEC;
+[ ... ]
+> +		if (cpu_online(x, 0)) {
+> +			ksft_print_msg("offline of CPU %d with the task on it refused\n", x);
+> +			goto next;
 > +		}
 
-[Severity: Medium]
-Can cpumask_subset(msk, task_cpu_possible_mask(p)) reject a root domain
-span that still has an active 32-bit-capable CPU on asymmetric arm64?
+[Severity: Low]
+Is 90% runtime too tight for SP_ISO_WAKING when only two isolated CPUs are
+present?  After taking one isolated CPU offline, a single CPU at the default
+95% admission limit and 5% fair server has only 1/2^20 of spare bandwidth
+above a 90% task.
 
-On an arm64 system with arm64_mismatched_32bit_el0, a 32-bit compat
-deadline task can belong to a mixed 32-bit/64-bit root domain. When its
-last allowed CPU goes offline and cpuset_cpus_allowed_fallback() widens
-p->cpus_ptr to cs->cpus_allowed (containing a 32-bit CPU in another root
-domain), cpumask_subset() fails because of the 64-bit-only CPU in msk.
-
-__select_fallback_rq() then picks the CPU in the foreign root domain, and
-migrate_task_rq_dl() -> dl_task_move_bw() moves the task's bandwidth there
-with no admission check. Intersecting msk in place with
-cpumask_and(msk, msk, task_cpu_possible_mask(p)) before testing
-cpumask_intersects(msk, cpu_active_mask) would keep the task in its own
-root domain (commit "sched/deadline: Refuse an offline that moves a task
-to another root domain" has a matching cpumask_subset() check in
-dl_task_leaves_span()).
-
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index 2e66ff6404a50..dc80746497064 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
+On a system with sched_rt_runtime_us below 950000, a larger fair server, or
+asymmetric CPU capacities, set_deadline() succeeds across both CPUs and
+cpu_online(x, 0) then legitimately returns -EBUSY, producing a false
+KSFT_FAIL even though the task only runs at a 50% duty cycle.
 
 [ ... ]
 
-> @@ -1016,18 +1024,44 @@ static struct rq *find_lock_later_rq(struct task_=
-struct *task, struct rq *rq);
-> =20
->  static struct rq *dl_task_offline_migration(struct rq *rq, struct task_s=
-truct *p)
->  {
-> +	const struct cpumask *span;
->  	struct rq *later_rq =3D NULL;
->  	struct dl_bw *dl_b;
-> =20
->  	later_rq =3D find_lock_later_rq(p, rq);
-> +	/*
-> +	 * find_lock_later_rq() looks in the root domain of @rq. Once @rq is
-> +	 * offline, a rebuild attaches it to def_root_domain. That root domain
-> +	 * may not count @p. Do not take @p out of the root domain that counts
-> +	 * it while its mask has an active CPU there.
-> +	 */
-> +	span =3D dl_task_bw_span(p);
-> +	if (later_rq && span && !cpumask_test_cpu(later_rq->cpu, span) &&
-> +	    cpumask_first_and_and(cpu_active_mask, p->cpus_ptr, span) < nr_cpu_=
-ids) {
-> +		double_unlock_balance(rq, later_rq);
-> +		later_rq =3D NULL;
-> +	}
->  	if (!later_rq) {
->  		int cpu;
-> =20
->  		/*
->  		 * If we cannot preempt any rq, fall back to pick any
-> -		 * online CPU:
-> +		 * online CPU. Try the root domain that counts @p first.
->  		 */
-> -		cpu =3D cpumask_any_and(cpu_active_mask, p->cpus_ptr);
-> +		cpu =3D nr_cpu_ids;
-> +		if (span)
-> +			cpu =3D cpumask_first_and_and(cpu_active_mask,
-> +						    p->cpus_ptr, span);
-> +		if (cpu >=3D nr_cpu_ids)
-> +			cpu =3D cpumask_any_and(cpu_active_mask, p->cpus_ptr);
-> +		/*
-> +		 * No CPU of its mask is active: the CPU goes offline before
-> +		 * cpuset updates the mask. Keep the task in the root domain
-> +		 * that counts it, if that root domain has an active CPU. The
-> +		 * task runs there, outside its mask, until it gets a new one.
-> +		 */
-> +		if (cpu >=3D nr_cpu_ids && span)
-> +			cpu =3D cpumask_first_and(cpu_active_mask, span);
+> +	if (cs_make(cs_c, buf) ||
+> +	    write_file(cs_c, "cpuset.cpus.partition", "isolated") ||
+> +	    !partition_has(cs_b, "isolated", 1) || partition_has(cs_b, "invalid=
+", 0) ||
+> +	    !partition_has(cs_c, "isolated", 1) || partition_has(cs_c, "invalid=
+", 0))
+> +		goto out;
 
-[Severity: Medium]
-Can cpumask_first_and(cpu_active_mask, span) migrate a 32-bit compat task
-onto a 64-bit-only CPU on arm64 systems with arm64_mismatched_32bit_el0?
+[Severity: Low]
+Does this pattern suppress the diagnostic message whenever a partition
+becomes invalid?  cpuset_partition_show() prints "isolated invalid (...)\n"
+(or "root invalid (...)\n"), so partition_has() using strstr() still matches
+"isolated" without logging, and the second call matches "invalid" with
+tell=3D0.
 
-Unlike the companion fallback in __select_fallback_rq(), this path does
-not restrict the choice to task_cpu_possible_mask(p). If a throttled
-32-bit deadline task is in a mixed 32-bit/64-bit root domain and its last
-allowed CPU goes offline, dl_task_offline_migration() can pick a
-64-bit-only CPU and dl_task_timer() enqueues the task there, causing
-SIGILL on return to 32-bit EL0.
-
-Using cpumask_first_and_and(cpu_active_mask, span,
-task_cpu_possible_mask(p)) avoids selecting an incompatible CPU.
-
-[Severity: Medium]
-Can reading the live rd->span from dl_task_bw_span() race with a
-concurrent sched-domain rebuild?
-
-CPU0 (dl_task_timer)                CPU1 (partition_sched_domains_locked)
-dl_task_offline_migration(rq_2, p)
-  span =3D dl_task_bw_span(p)
-    /* returns def_root_domain.span */
-                                    dl_bw_rebuild_begin()
-                                    detach_destroy_domains()
-                                      rq_attach_root(rq_0,
-                                                     &def_root_domain)
-                                        cpumask_set_cpu(0, rd->span)
-  cpumask_first_and(cpu_active_mask,
-                    span)  <-- picks housekeeping CPU 0
-  set_task_cpu(p, 0)
-                                    dl_rebuild_rd_accounting()
-                                      dl_task_rebuild_cpu(p)
-                                        /* counts p in housekeeping rd */
-
-dl_task_offline_migration() holds p->pi_lock and the offline rq lock,
-which does not serialize against rq_attach_root() adding a housekeeping
-CPU to def_root_domain.span during a rebuild. Without intersecting
-p->cpus_ptr or rechecking dl_bw_rebuild_seq, cpumask_first_and() can
-migrate an isolated task onto that housekeeping CPU, and
-dl_task_rebuild_cpu() then counts its bandwidth in the housekeeping root
-domain with no admission test.
-
-Snapshotting the span into a per-CPU scratch mask via
-dl_task_bw_span_copy() after find_lock_later_rq() returns would validate
-dl_bw_rebuild_since() before using the mask.
+That causes silent KSFT_SKIP returns across the setup checks (including
+cc_make() and the other partition tests), and also makes the failure-path
+partition_has(cs_c, "isolated", 1) calls in partition_child_nocpu_refused()
+and partition_child_hk_refused() print nothing when cs_c becomes invalid.
+Matching "isolated\n" or "root\n" (as rebuild_record_taken() does) would
+log the invalidation reason.
 
 [ ... ]
 
-> @@ -3103,6 +3139,20 @@ select_task_rq_dl(struct task_struct *p, int cpu, =
-int flags)
->  		    dl_task_is_earliest_deadline(p, cpu_rq(target)))
->  			cpu =3D target;
->  	}
-> +
-> +	/*
-> +	 * Keep @p in the root domain that counts its bandwidth. Its mask
-> +	 * can hold CPUs of another root domain, with isolcpus=3D"domain",
-> +	 * and @p can sleep on one of them.
-> +	 */
-> +	span =3D dl_task_bw_span(p);
-> +	if (span && !cpumask_test_cpu(cpu, span)) {
+> +	for (i =3D 0; i < nisol && n < (int)sizeof(iso); i++)
+> +		n +=3D snprintf(iso + n, sizeof(iso) - n, "%s%d", i ? "," : "", isol[i=
+]);
+> +	if (n >=3D (int)sizeof(iso) || cs_setup())
+> +		return KSFT_SKIP;
 
-[Severity: Medium]
-Does calling dl_task_bw_span() unconditionally in select_task_rq_dl()
-regress wakeup latency on standard single-root-domain systems?
+[Severity: Low]
+Will this return KSFT_SKIP without printing a reason if the isolated CPU
+list overflows iso[]?  fallback_case() has similar silent KSFT_SKIP paths
+when total_bw_of() returns -1 while off_cpu is offline or when cgroup path
+formatting truncates, and the invalid-partition setup checks above also skip
+silently.
 
-On every WF_TTWU wakeup of a multi-CPU deadline task, dl_task_bw_span()
-executes smp_load_acquire() and smp_rmb() on dl_bw_rebuild_seq, reads
-cpu_rq(p->dl.dl_bw_cpu)->rd from a potentially remote rq cacheline
-dirtied on every tick, and reads rd->span from the contended first
-cacheline of struct root_domain (shared with rto_count, dlo_count, and
-overloaded). Before this change, the common wakeup fast path only read
-rq->curr and rq->donor on cpu_rq(cpu).
+[ ... ]
 
-Gating this check behind a static_branch_unlikely() for multi-root-domain
-or isolcpus=3Ddomain configurations, or short-circuiting when
-cpu =3D=3D p->dl.dl_bw_cpu, would keep the single-root-domain fast path free
-of these barriers and cache misses.
-
-> +		unsigned int in_span;
-> +
-> +		in_span =3D cpumask_first_and_and(span, p->cpus_ptr, cpu_active_mask);
-> +		if (in_span < nr_cpu_ids)
-> +			cpu =3D in_span;
+> +	if (pid < 0 || child_up("partition_gives_back_only_refused", 0) ||
+> +	    wait_for(1000, proc_state_of(pid) =3D=3D 'S') || totals_of(i1, h, &=
+def, &hk))
+> +		goto out;
+[ ... ]
+> +	err =3D cs_make(cs_b, buf);
+> +	if (!err)
+> +		err =3D enter(cs_b, pid);
+> +	cpu =3D task_cpu_of(pid);
+> +	for (i =3D 0; i < nisol && isol[i] !=3D cpu; i++)
+> +		;
+> +	if (err || i =3D=3D nisol) {
+> +		ksft_print_msg("the task in B: %s, on CPU %d\n", strerror(-err), cpu);
+> +		goto out;
 > +	}
+[ ... ]
+> +	if (!partition_has(cs_q, "isolated", 1) || partition_has(cs_q, "invalid=
+", 0) ||
+> +	    fallback_wake(fd[1], pid))
+> +		goto out;
+> +	cpu =3D task_cpu_of(pid);
+> +	for (i =3D 0; i < nisol && isol[i] !=3D cpu; i++)
+> +		;
+> +	if (i =3D=3D nisol) {
+> +		ksft_print_msg("woken on CPU %d, not an isolated CPU\n", cpu);
+> +		goto out;
+> +	}
+> +	ret =3D KSFT_PASS;
 
-[Severity: Medium]
-Can overwriting cpu with cpumask_first_and_and() bypass cpudl_find() and
-capacity filtering on asymmetric CPU capacity systems?
+[Severity: Low]
+Does gives_back_case() omit the live total_bw check after waking the task?
+The comment above it states that the default root domain must count the
+task after wakeup, and bw is computed earlier but never checked with
+totals_check() before setting KSFT_PASS.
 
-When cpu is outside span, select_task_rq_dl() unconditionally picks the
-lowest-numbered active CPU in span & p->cpus_ptr. On an asymmetric system
-where lower-numbered CPUs have lower capacity, this can place a
-high-utilization deadline task onto an idle under-capacity core that fails
-dl_task_fits_capacity().
+Two smaller issues in the same helper: child_up() hardcodes
+"partition_gives_back_only_refused" even when called from
+partition_swap_gives_back_refused(), and cs_make() returns -1 rather than
+-errno, so strerror(-err) prints EPERM when cs_make() fails (the same
+strerror(-err) pattern also appears in
+partition_root_swap_gives_back_refused()).
 
-Because dl_scaled_delta_exec() scales execution time by CPU capacity, a
-CPU-bound task can overrun its deadline; start_dl_timer() then returns 0
-and update_curr_dl_se() immediately replenishes and re-enqueues it on the
-same rq, trapping it on that core across periods.
+[ ... ]
 
-The same cpumask_first_and_and() fallback in
-__set_cpus_allowed_ptr_locked() also defeats cpumask_any_and_distribute(),
-piling out-of-span selections onto the lowest-numbered CPU in span during
-bulk affinity or cpuset updates.
+> @@ -8316,11 +11212,915 @@ static const struct p_case {
+[ ... ]
+> +/* Return 1 if @cpu is a CPU that isolcpus=3D"domain" isolates, else 0. =
+*/
+> +static int is_isol(int cpu)
+> +{
+> +	int i;
+> +
+> +	for (i =3D 0; i < nisol; i++) {
+> +		if (isol[i] =3D=3D cpu)
+> +			return 1;
+> +	}
+> +	return 0;
+> +}
+
+[Severity: Low]
+Is is_isol() duplicating in_cpu_list(isolated, cpu), which is already used
+in other cases?  Several other new functions in this commit
+(hotplug_isolated_partition_falls_back(), partition_gives_back_refused(),
+gives_back_case(), and partition_root_swap_gives_back_refused()) also
+open-code the same scan over isol[], and
+hotplug_isolated_partition_falls_back() open-codes
+(long long)((runtime << 20) / period) instead of calling bw_of().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
-t.mathieu.desnoyers@efficios.com?part=3D33
+t.mathieu.desnoyers@efficios.com?part=3D39
