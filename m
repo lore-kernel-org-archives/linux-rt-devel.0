@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012670;
-	b=Juc+Y5ckT2NT2qPLLmGEUPLKpVjqdRt9CGSgLJTd0zaMb0rnB/rbXbXDSAHKX9OxXTGr
-	 wjBap14fFXywlPirXVSiGkk6tGYwvp3dX9XLTVwdXowPj6HEwc9JCJXypWqbfgYohnzBV
-	 vZf/41xeviqya4LHombJsuI+aUIb7ov8jSk9k7+gCQJaDlJHkY9RCOo6vxGUSuwS4ITMh
-	 beRzs6WN+olce3elSeTSqHCfjhI//PhtrZmZ0EQhgdWwp2U0f7l2Z9xkogoTJWzC88qD6
-	 QyW51ARJKWMsGtfiKOh6wnqi4Nemr7wrLQDqHJjfP0FUhCv942QSvLdkcCTVLUOp7EA==
+	t=1797012815;
+	b=IE1hv6eZghk3DWPToaNSI8H7+aVT3y7xoIzU8QNPvDElZPv3VCpWK+yAVZJRdrnDpn5n
+	 6SWZNz/9QWDWKW+de5Lk29A3nlfcPKCmSBXEvAceknqp36mb5MRPSCVpr6KFFkeOvr63l
+	 BVvJrSjFz4XXEEMX3WvI4okJRbZ2C8kdopBQEWdoGxSf1WUwbxLE84FDQeRxIpVcJVCB3
+	 2gzFtv4IX5UU3myrO83oOcoExyXrm1+dSAywFQgrbFmBDSNfxIoGAdVyNqIB7dKuj76Ik
+	 KWKfi4PP9tY9URZwsdrtHCguOlXplrQZ6rLqGY5ClMwrytgQYRJq0WA3t/XrstOll1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012670;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797012815;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mbYDzM+cPYY+w6Ol9e/bTzqyBv/BHrfGYsx85tIZunc=;
-	b=bdGvAd90IeTTEObVYPEuH5CqPZLOOvKlXqD+lSQg5qTQZkScEGJxP29vrLn4dgwE/94s
-	 1PKrZwh1FbGBDRWjDQkxPbS3E46PemSXZVsD1jbBGqjCooM5NMCcXvm1WP1zeqebjFeZx
-	 g4xlDipyju22JKte9ouzA8VW/uC7hij4wJgJLvOmgZQ4Nlq3TqcumSYgpkqghu+aLeJgi
-	 jacEhRopvBINBaYV74YVAr7jmRI7jpZpy3nw5Vo8VArU8946pLS8jzBTVmravOIDge1ru
-	 alH111kUf1RI28pMRZ7SiPPEudL7I0UiPe2qCnt3lbABTqo0mqS5XTyMspWjwNpHykg==
+	bh=X24kt6TJQ3JhwlDNrJq2ipmLkXdPONde55w95tfoQEo=;
+	b=XC2QW8oxfd2zy0h05JLHbiFq+PIFAduXX1vCwQOy4CjIgHBz/rwxoPj9uc11KpLOk9Qz
+	 PZrYE+tRsc4LqOxrMF9Mj3MIJDx3JMKpOeYo+W9LyYiNSHaclevefT7YPwOCRjjVrjrwC
+	 NZdlh15zjvX//GNXQY4n1xMhinsZi+GAs+gn5MbEA/xgq/5UROdHzYjs7jnj8oP1OdKhw
+	 IPlkV0v/yu9NKfvVnlOYDIBfAtlHdglPqLLfjV8YeiBLV23C+nVnQ5KsL0sjWMWMY/AEj
+	 ATz+skLjdZk+G1Vmwn8kpMXMxJxVjaluBSqZTW+Yn0/SlfjKrhdJ8x3zd3dGmqLehDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YMSLmC+k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igaBuu0C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D10C606A31A;
-	Fri, 11 Dec 2026 18:11:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D389606A31A;
+	Fri, 11 Dec 2026 18:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YMSLmC+k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B19091F01562;
-	Fri, 11 Dec 2026 18:11:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igaBuu0C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 780A31F01562;
+	Fri, 11 Dec 2026 18:13:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797012670;
-	bh=mbYDzM+cPYY+w6Ol9e/bTzqyBv/BHrfGYsx85tIZunc=;
+	s=k20260515; t=1797012814;
+	bh=X24kt6TJQ3JhwlDNrJq2ipmLkXdPONde55w95tfoQEo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YMSLmC+kUJ76nG4PwJQr0jY0FtVZgEBFTJILRfcaWatj6+QDtWRt9stKaTA0fLEpI
-	 +Xu5PV1Qy4QNrhPEXMhJylP6FnBe7AfapLSNBL0eYtAKlw2s3VwdT/Wz5mqOKxE3MI
-	 +NASJYfO4nUEoMQDv2vPOHJvf1rhpDQdQE+hUq4u8w/meeoetGfguVMUJQwhpsCCPT
-	 Qpz3nuFTPokF/u6H1MbCUYjIptwME/rvCsRpRC8lgv4qG4UxUjXqdZaLjueqfmM+L0
-	 BKeCVA7oOfUZWwJR+ZIjnsNK8JGMEJRhrZudVEcUdTZxUYDCbFpqdNa1bM/mGtIOuH
-	 OZNSt7d5T8Akw==
-Message-ID: <sashiko-outbox-264228@kernel.org>
+	b=igaBuu0CNkMtmWGTsMlV45WVcewHV9spI9TVfBF/GD2KoV9DBm8noj3+x7NfTE60z
+	 ZVhzybvdbsct0JAtYQW9tM0/1lrSQjLTxQeVM6ywfMz0ogSeZhwrT0sC9nLrLDii+N
+	 IwGOgAssY8ZVP169M/kbkak5nBFfcl4aYj2h/5nLvBfDDcFOzdozPiVfhk0aQfXce9
+	 nSKpZNBpIV1NssBpje4zJFmOAK9BIXvz9wmULqrtySHj+Nb0gVPD9M0W8jN4c9HCsb
+	 UdpqtEtMKErWUEAKqgFW111OlXTqdRvRLThSHT1UyIgUyV+72Nhv7jpWz/aarfLtd3
+	 4hGLdkox3Hu5A==
+Message-ID: <sashiko-outbox-264251@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 56/58] selftests/sched: Test a deboost during a
- rebuild in deadline_bw_test
+Subject: Re: [PATCH v15 49/58] selftests/sched: Test parameter changes in
+ deadline_bw_test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <b9c987af104f331077d8dfc83a2fdd11943e6849.1797008330.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <5190288ea0263eb20345fb2553721f7ea1a3ca7b.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
- <b9c987af104f331077d8dfc83a2fdd11943e6849.1797008330.git.mathieu.desnoyers@efficios.com>
+ <5190288ea0263eb20345fb2553721f7ea1a3ca7b.1797008330.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,161 +61,241 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 18:11:09 +0000
+Date: Fri, 11 Dec 2026 18:13:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] selftests/sched: CLOCK_REALTIME delta wraps dmax in
-  pi_deboost_during_rebuild()
-- [Medium] selftests/sched: unscaled spin_ns() breaks 0-lag assumption
-  in race_t()
-- [Low] selftests/sched: unbounded dmax latches stalls in
-  pi_deboost_during_rebuild()
-- [Low] selftests/sched: rs->w_done check races with kernel PI deboost
-  in race_w()
-- [Low] selftests/sched: missing rs->w_err check masks mutex failures in
-  race_w()
+- [Medium] selftests/sched: sub-tick throttling margins fail without
+  HRTICK_DL
+- [Low] selftests/sched: redundant monolithic sched/debug scans in
+  run_p_cases()
+- [Low] selftests/sched: reenter_pi_blocked_in_gap() fails on
+  !CONFIG_FUTEX_PI
+- [Low] selftests/sched: missing bandwidth capacity check causes
+  KSFT_FAIL
 --
 
-commit 44691946d350b540341d7cd4e7595d8bde623a32
+commit 7f530c83845af9d1a5e17b398e0bf798a37c42fd
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-selftests/sched: Test a deboost during a rebuild in deadline_bw_test
+selftests/sched: Test parameter changes in deadline_bw_test
 
-This commit adds the pi_deboost_during_rebuild test case to deadline_bw_test
-to verify that a root domain's total_bw continues accounting for a
-SCHED_DEADLINE task when a priority-inheritance deboost removes it from the
-class during a cpuset partition rebuild.
+This commit adds 26 parameter-change test cases to deadline_bw_test and
+waits in run_p_cases() for total_bw and this_bw to settle after each
+case.
 
 > diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
 tools/testing/selftests/sched/deadline/deadline_bw_test.c
-> index f5542a8e1753c..402dbe4e8f465 100644
+> index 4b87e799cedfb..f5542a8e1753c 100644
 > --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
 > +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
 
 [ ... ]
 
-> @@ -13274,6 +13274,401 @@ static int affinity_vs_setattr(void)
+> @@ -1909,130 +2012,1883 @@ static int deboost_keeps_own_runtime(void)
 
 [ ... ]
 
-> +			/* 2ms left: the 0-lag time is 20ms before the deadline. */
-> +			spin_ns(RACE_T_RUNTIME - 2 * NSEC_PER_MSEC);
-> +			set_flag(&rs->t_ready, i);
+> +	if (widen_used_us >=3D 5000) {
+> +		ksft_print_msg("T got %lld us before its deadline, with 2ms left\n",
+> +			       (long long)widen_used_us);
+> +		goto out;
+> +	}
 
 [Severity: Medium]
-Can spin_ns() leave T with much more than 2ms of remaining deadline runtime
-on systems with frequency or CPU capacity scaling?
+Can deadline_widened_asleep() and five other new cases fail spuriously
+when HRTICK_DL is disabled?
 
-spin_ns() measures unscaled CLOCK_THREAD_CPUTIME_ID, whereas
-kernel/sched/deadline.c:dl_scaled_delta_exec() scales non-reclaiming
-deadline runtime by both arch_scale_freq_capacity() and
-arch_scale_cpu_capacity().  When a bare-metal CPU runs below full capacity
-or max frequency, 18ms of spinning consumes less than 18ms of dl.runtime,
-bringing T's real 0-lag time earlier than t_go + 180ms.
+In kernel/sched/features.h, HRTICK_DL defaults to false whenever
+CONFIG_HRTIMER_REARM_DEFERRED is not enabled, which is the default on
+arm64, arm, and powerpc.  Without HRTICK_DL, a running SCHED_DEADLINE
+task is only throttled on scheduler_tick() (every 4ms at HZ=3D250 or 10ms
+at HZ=3D100).
 
-If T's 0-lag time passes before total_bw_of(cpu[0]) runs, the skip check
-(now_ns() > t_go + 180 * NSEC_PER_MSEC) in pi_deboost_during_rebuild() does
-not trigger, and the test reports a false "T is missing" failure on a fixed
-kernel.  Querying T's remaining runtime with dl_runtime_left() would let the
-test compute the actual 0-lag bound.
+Here T wakes with 2ms of runtime left, so a one-tick overrun lets it run
+about 6ms at HZ=3D250 (or 12ms at HZ=3D100) and trip the 5000us threshold.
+The same sub-tick margin affects pr_t() in period_shrunk_running(),
+period_grown_running(), period_grown_untouched(), and
+runtime_raised_waited() (1.5ms to 4ms overshoot), as well as
+constrained_after_job() (where A's overrun at HZ=3D100 pushes B past the
+172ms threshold).
+
+Scaling these periods and margins above a tick, or skipping when
+HRTICK_DL is off, would avoid false failures on those kernels.
 
 [ ... ]
 
-> +		if (prio_of(rs->t_tid) !=3D DL_TASK_PRIO) {
-> +			/*
-> +			 * If W timed out already, the case was late. Skip the
-> +			 * round, and wait past the 0-lag time of T.
-> +			 */
-> +			if (rs->w_done =3D=3D i) {
-> +				sleep_ns(2 * RACE_T_PERIOD);
-> +				continue;
-> +			}
-> +			ksft_print_msg("round %d: W does not boost T\n", i);
-> +			goto out;
+> +	if (sem_wait_for(&cmix_b_ready, 5000) || cmix_b_err) {
+> +		cmix_stop =3D 1;
+> +		sem_post(&cmix_go);
+> +		join(b);
+> +		/*
+> +		 * A and B take 90% of P's CPU. The default limits leave
+> +		 * just that: 95% for deadline tasks, less 5% for the fair
+> +		 * server. On EBUSY, the case still fails and does not
+> +		 * skip: a leak of bandwidth by an earlier case also causes
+> +		 * EBUSY.
+> +		 */
+> +		goto out;	/* B said why */
+> +	}
+
+[Severity: Low]
+Should constrained_after_job() and params_swap_overload() check the
+configured bandwidth headroom up front and skip when the host leaves too
+little room?
+
+main() only checks that sched_rt_runtime_us is non-negative, while
+constrained_after_job() needs 90% of P's CPU and params_swap_overload()
+needs 71%.  With a partial sched_ext scheduler loaded
+(SCX_OPS_SWITCH_PARTIAL), both fair_server and ext_server stay attached
+at 5% each, leaving only 85% free on default limits so cmix_a() gets
+-EBUSY and reports KSFT_FAIL instead of KSFT_SKIP.
+
+Checking sched_rt_runtime_us, sched_rt_period_us, and the configured
+server bandwidths before starting the tasks would skip on unmet host
+configuration while still failing if -EBUSY is hit due to an earlier
+leak.
+
+[ ... ]
+
+> +	rb2_t_locking =3D 1;
+> +	if (syscall(SYS_futex, &rb2_pi, FUTEX_LOCK_PI | FUTEX_PRIVATE_FLAG,
+> +		    0, NULL, NULL, 0)) {
+> +		ksft_print_msg("FUTEX_LOCK_PI: %s\n", strerror(errno));
+> +		set_other(0);
+> +		return (void *)1;
+> +	}
+
+[ ... ]
+
+> +	err =3D pthread_mutexattr_init(&a);
+> +	if (!err) {
+> +		err =3D pthread_mutexattr_setprotocol(&a, PTHREAD_PRIO_INHERIT);
+> +		if (!err)
+> +			err =3D pthread_mutex_init(&m, &a);
+> +		if (!err)
+> +			pthread_mutex_destroy(&m);
+> +		pthread_mutexattr_destroy(&a);
+> +	}
+> +	if (err) {
+> +		ksft_print_msg("no priority inheritance mutex: %s\n", strerror(err));
+> +		return KSFT_SKIP;
+> +	}
+
+[Severity: Low]
+Does this pthread_mutex_init() probe fail to detect !CONFIG_FUTEX_PI on
+glibc?
+
+On glibc, pthread_mutex_init() with PTHREAD_PRIO_INHERIT runs purely in
+userspace without issuing FUTEX_LOCK_PI, so it returns 0 even when
+CONFIG_FUTEX_PI is disabled.  rb2_t() then hits -ENOSYS on FUTEX_LOCK_PI
+and exits without setting rb2_t_locking negative, so
+reenter_pi_blocked_in_gap() stalls for the full 1000ms wait_for()
+timeout and reports KSFT_FAIL instead of KSFT_SKIP.
+
+Probing FUTEX_LOCK_PI directly and setting rb2_t_locking negative on
+error in rb2_t() would avoid both the 1s stall and the false failure.
+
+[ ... ]
+
+> @@ -12177,6 +14352,35 @@ static const struct hp_case {
+> =20
+>  #define N_HP_CASES	((int)ARRAY_SIZE(hp_cases))
+> =20
+> +/*
+> + * Return the this_bw of the runqueue of @cpu, or -1 if sched_debug does
+> + * not show it.
+> + */
+> +static long this_bw_of(int cpu)
+> +{
+> +	long this_bw, running_bw;
+> +
+> +	return rq_bw_of(cpu, &this_bw, &running_bw) ? -1 : this_bw;
+> +}
+> +
+> +/*
+> + * Return 1 if total_bw, and the this_bw of the three CPUs that
+> + * random_mix() checks, are at @bw0 and @this0[] or lower. Return 0 if
+> + * not. Skip a value of -1: sched_debug does not show it.
+> + */
+> +static int bw_settled(long long bw0, const long this0[3])
+> +{
+> +	int k;
+> +
+> +	if (bw0 >=3D 0 && total_bw_of(top_cpu(1)) > bw0)
+> +		return 0;
+> +	for (k =3D 0; k < 3; k++) {
+> +		if (this0[k] >=3D 0 && this_bw_of(top_cpu(k + 1)) > this0[k])
+> +			return 0;
+> +	}
+> +	return 1;
+> +}
+> +
+>  /* Run the cases of p_cases[], each with a P made anew. */
+>  static void run_p_cases(void)
+>  {
+> @@ -12201,6 +14405,13 @@ static void run_p_cases(void)
+>  	}
+>  	for (i =3D 0; i < N_P_CASES; i++) {
+>  		const struct p_case *c =3D &p_cases[i];
+> +		/* Read sched_debug only for a case that runs: it is slow. */
+> +		long long bw0 =3D ok ? total_bw_of(top_cpu(1)) : -1;
+> +		long this0[3];
+> +		int k, late;
+> +
+> +		for (k =3D 0; k < 3; k++)
+> +			this0[k] =3D ok ? this_bw_of(top_cpu(k + 1)) : -1;
+> =20
+>  		if (ok && make_p()) {
+>  			remove_p();
+> @@ -12220,6 +14431,32 @@ static void run_p_cases(void)
+>  			ret =3D c->fn();
+>  		remove_p();
+>  		server_restore();
+> +		/*
+> +		 * A task of the case can keep its bandwidth counted after
+> +		 * it exits, until its 0-lag time. A debt puts that time
+> +		 * later. Wait for that time, so that the next case starts
+> +		 * from the same total_bw. The wait ends at a lower total_bw
+> +		 * too. A case that dropped a bandwidth leaves total_bw lower
+> +		 * until the next rebuild. Waiting for the old value would
+> +		 * then take the whole 10s.
+> +		 *
+> +		 * this_bw can keep a bandwidth that total_bw no longer
+> +		 * counts. A task moved to another cpuset while it sleeps
+> +		 * leaves its bandwidth in the this_bw of its old CPU until
+> +		 * it wakes up or dies. So the same wait also checks the
+> +		 * this_bw of the three CPUs that random_mix() checks.
+> +		 */
+> +		late =3D wait_for_step(10000, 10 * NSEC_PER_MSEC, bw_settled(bw0, this=
+0));
+> +		if (late && bw0 >=3D 0 && total_bw_of(top_cpu(1)) > bw0)
+> +			ksft_print_msg("%s: total_bw %lld after the case, %lld before\n",
+> +				       c->name, total_bw_of(top_cpu(1)), bw0);
+> +		for (k =3D 0; late && k < 3; k++) {
+> +			int cpu =3D top_cpu(k + 1);
+> +
+> +			if (this0[k] >=3D 0 && this_bw_of(cpu) > this0[k])
+> +				ksft_print_msg("%s: this_bw of CPU %d %ld after the case, %ld before=
+\n",
+> +					       c->name, cpu, this_bw_of(cpu), this0[k]);
 > +		}
 
 [Severity: Low]
-Can this one-shot rs->w_done =3D=3D i check race with W's timeout return pa=
-th
-and spuriously fail with "W does not boost T"?
+Can these repeated full scans of /sys/kernel/debug/sched/debug inflate
+test runtime on large SMP systems?
 
-When pthread_mutex_timedlock() times out, the kernel deboosts T before the
-futex syscall returns to userspace, while race_w() only sets rs->w_done
-after calling realtime_ns() and checking err:
+Both total_bw_of() and rq_bw_of() open the monolithic sched/debug file
+and scan from CPU 0 through top_cpu(1..3), where print_rq() walks
+for_each_process_thread() per CPU.  run_p_cases() does four separate
+scans before every case, up to four scans every 10ms in bw_settled(),
+and up to eight more on timeout, which can threaten the 600s kselftest
+timeout on systems with many CPUs and threads.
 
-parent                              W (race_w)
-                                    pthread_mutex_timedlock(&race_m, &ts)
-                                      futex_lock_pi() times out
-                                      deboosts T in kernel
-prio_of(rs->t_tid) !=3D DL_TASK_PRIO
-rs->w_done =3D=3D i  <-- sees i - 1
-                                    rs->w_ret =3D realtime_ns()
-                                    set_flag(&rs->w_done, i)
-
-On a late round, the parent can observe T already deboosted in that window
-and fail the test instead of skipping the round.  Waiting briefly with
-wait_for_step() for rs->w_done =3D=3D i (or checking realtime_ns() >=3D abs=
-) would
-avoid the race.
-
-[Severity: Low]
-Does skipping on rs->w_done =3D=3D i without checking !rs->w_err mask mutex
-errors in race_w()?
-
-If pthread_mutex_timedlock() unexpectedly acquires race_m or fails with a
-non-ETIMEDOUT error, race_w() records rs->w_err, still sets rs->w_done =3D =
-i,
-and returns to wait_change() in state S.  The parent then sees T unboosted
-and rs->w_done =3D=3D i, so it skips the round instead of failing; if the e=
-rror
-persists, checked stays 0 and the test returns KSFT_SKIP instead of
-KSFT_FAIL.
-
-> +		ts.tv_sec =3D (abs - lead) / NSEC_PER_SEC;
-> +		ts.tv_nsec =3D (abs - lead) % NSEC_PER_SEC;
-> +		while (clock_nanosleep(CLOCK_REALTIME, TIMER_ABSTIME, &ts, NULL) =3D=
-=3D EINTR)
-> +			;
-> +		w0 =3D realtime_ns();
-> +		if (toggle_q(&q_root)) {
-> +			ksft_print_msg("round %d: Q cannot change between root and member\n",=
- i);
-> +			goto out;
-> +		}
-> +		d =3D realtime_ns() - w0;
-> +		if (d > dmax)
-> +			dmax =3D d;
-> +		if (wait_for_step(1000, 100 * NSEC_PER_USEC, rs->w_done =3D=3D i) || r=
-s->w_err) {
-> +			ksft_print_msg("round %d: the wait of W did not time out\n", i);
-> +			goto out;
-> +		}
-
-[Severity: Medium]
-Can a backward CLOCK_REALTIME step during toggle_q() wrap d and permanently
-poison dmax?
-
-Because d is an unsigned uint64_t, a negative realtime_ns() - w0 wraps near
-UINT64_MAX and latches into dmax.  On the next round, abs wraps while
-abs - lead becomes negative; dividing that negative int64_t by unsigned
-NSEC_PER_SEC produces a far-future ts.tv_sec, hanging clock_nanosleep()
-until the kselftest runner kills the test binary.  (A forward wall-clock
-step similarly inflates dmax.)  Measuring d with monotonic now_ns() as in
-the warmup loop, while keeping w0 only for the diagnostic print, avoids
-this.
-
-[Severity: Low]
-Even with a monotonic clock, can a single transient stall in toggle_q()
-permanently latch an unbounded dmax for the rest of the 25s loop?
-
-A one-off stall over ~142ms pushes abs past T's ~180ms 0-lag time on every
-remaining round so all later rounds are skipped, and a stall over ~834ms
-(making 1.2 * dmax > 1000ms) can leave abs more than 1000ms away after a
-normal toggle_q(), causing the fixed 1000ms wait_for_step() to fail with
-"the wait of W did not time out".  Capping or decaying dmax would prevent
-one outlier from breaking subsequent rounds.
+Reading the per-CPU /sys/kernel/debug/sched/cpu/cpuN/debug files (or
+collecting all four values in a single pass and reusing them for the
+timeout messages) would avoid the redundant scans.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
-t.mathieu.desnoyers@efficios.com?part=3D56
+t.mathieu.desnoyers@efficios.com?part=3D49
