@@ -1,55 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008472;
-	b=MiHL1svbltbWWCd8h+RrjFqljgO7FWOBNbWyeQe5HhlZvRTBPAQqdub5O0DICjawd1Fb
-	 Kl0HMUp3j6fNMaCSIrTlWIoDCqgewWel/QSZFJMM2OrVLA9pue+wuffS6g9kPwaOsyeJ9
-	 Xub5di0sUoUEz9N00F5gvfbLjJRiASQZhcWaTrOMDl/jAQls/sqfRsfd5Vj5o91oCiRE3
-	 K8NTZe8iibzOMtxfQjiUhHiCbgBgRSL5jFDQUMLx8uEALlDqVG7glQxqxTdVBIJ/g3gmZ
-	 O7kbj3BsxScW3r0UHLIEA+jqhlqQidsxzVE/RpNdfamTW8XCc9UK7/4+pmwD6KP1HeQ==
+	t=1797008623;
+	b=hPulBB6bPex3lSAUfEscuclWCmZdl2yIX0Bbvy8HFS0/3NxgoIgxehV0/J80Hsmb254E
+	 l3S4BiDRDPr0+K/9HJ09bjcWZuarTVdn1f5H0Ppm0nFNsCvOVDfiuzr9usjM/lg1wlKaD
+	 /0JIeg1xw4mN9rNYab+6W1Sx6KO/gVSoXiJ0RljXzYYby6CSx6en3EhabAcpIQWbNLg/D
+	 TSIlUcZZQ/RJQMi8zCt6wuZBbKF0qimohLkUvsnhxiIVWsQTBMhJIR/5zXkCq7WONdDB3
+	 MXw+9NrYxh8tc8ynYcrdcsjtxcMj5EerA/ItwSsa+VoDNPpKVkpT+BeqYOm14jr+SWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008472;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=LDeSgFkqUYO/DJNkUEyrpqa9qujJR++thyjXqjgwFXM=;
-	b=v/ysgeTDqbI+n5txOlQNcHlHz8AhaGW9AG6wwhw7rToX6l7FVcdACqmB2nsFIyNORYI/
-	 /SAMns4FEyJjt3y5J/KSREmWMnBgOe6MlVMubc6yBB4BTijoaKGlPZeN+X6QaItrqUDo1
-	 6/3W/Rlr5ePRrqa0T44+LWTSeo9ipgC5yNdjuy+wVexNIjH2ccIVkMfFdrHqLr2tExFu8
-	 dibQBDGxh1EOerd4BTnxP8a7NLBlGmnYGWnlKFTjHnyxOVAIgSczRZDgzxUvYXPl0osex
-	 bOVu6g+K5BchDNpbFldg70nAN/1DRk+VniQUNtsQlsw3Cw9PIG6nz2pLFrJjYNghk4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008623;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GkfGBj9BlRoDC6GhIaIwJyEy+RlB1rXfc8Qucd17FiE=;
+	b=xu6/8C2674iT5jQdQ/32dd68l5/GFXFNI0epXjWhXr7QYga3iMj1Ibxg/DOGDdP9oOqX
+	 5HCvWuvd+VyACYXXlzikbNGFUDkkAVRvkJfHYwJTSJ/zW7qqBNoxMhjyV+CcZxDlrSBtK
+	 6P05VTe28HO7++mCRjSlQ8P1gAfDJMDhOX3EvbYcDq6W+2vSY0OTiiV+8CT+V+sMBBzQo
+	 wWWaJlDPEicMj8VZnyL6rYZzWdVbc3rrsWDHuHhg9JAp9AjMpQ4lBZaGGSZqtFnhaLBQ7
+	 jPAOw0Ev+0JCbidGcOFMoC+XBARU4sFfRt8Q5XvbkbyClJCsBCU9f1lco5EMr7Y9Dbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UadeKMNt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=uG1RPBE3;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 664EF606A31A;
-	Fri, 11 Dec 2026 17:01:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D83BD606A336
+	for <linux-rt-devel@lists.linux.dev>; Fri, 11 Dec 2026 17:03:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D83BD606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UadeKMNt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC7971F01562;
-	Fri, 11 Dec 2026 17:01:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008472;
-	bh=LDeSgFkqUYO/DJNkUEyrpqa9qujJR++thyjXqjgwFXM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UadeKMNtrG4VQXmdix7ZMtuaxRzqafY8baaKgwCO1eGmBzC8KrWyesmPDmzAqamEP
-	 7Qzw1R82c0KVHTyGgthyannImDEeFbf+3iOJiSksorkubOelL+hRBq0EQQtEUebnjS
-	 lsFMzFBWZFTjFe5yWDmjdzDCSSeoeTD9jUwSTvRVolKB1/B7IBvQQqCaVNC61GR9mb
-	 n4+HJPQpYM7xavw4motUy66mW0qt8QAI+rNPBo/Rnw3he2iW3CUs6rhG3EEKJVKkJw
-	 YWbJW92ZtuvKEqvrAwvWnKQA2uUUNwQYZdz1nFynpjDCEh5lN8ylBK7cQBLZYd9Qr8
-	 0RYhx/vo3RgJA==
-Message-ID: <sashiko-outbox-264040@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3] ipv6: bound VRF-local routing header recursion
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dickson Wu" <dickson.wu@certik.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261210-ipv6-rthdr-vrf-v3-1-25e3545c9894@certik.com>
-References: <20261210-ipv6-rthdr-vrf-v3-1-25e3545c9894@certik.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=uG1RPBE3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1797008616;
+	bh=GkfGBj9BlRoDC6GhIaIwJyEy+RlB1rXfc8Qucd17FiE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=uG1RPBE3pM5COTbvc7LYGi31BWGOsbQFdzHXepEZNNsz/iRu5FuXZufVIyMrYJwXN
+	 ljFMwnzAoGc00JpesbMuhaxxbtWVSmBLa1EyBUqVoKFbtN13Df6JlXA3ofdus8Lg0r
+	 JfsR7z33i8G6O6f9oilDLKJ73nLe+fUY0A3gm/qV2JDdxh7DDFX/3Ud3Hnbwv6UJLa
+	 YkEPmmIafYtkdsNuLByvm5fCD92F9OyyzDEU6h7gJg9XdYGtHhvdjLVAOEcEZi6WBZ
+	 zodGTcP0JvKkxiHqgBh3Ltzs8sv26Lqtoi784R1qQlhAQWXztZDNoDErl+G71dHAlx
+	 48yy9nQs8S9Tw==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB04CQjzdRD;
+	Fri, 11 Dec 2026 12:03:36 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: juri.lelli@redhat.com,
+	peterz@infradead.org,
+	mingo@redhat.com,
+	vincent.guittot@linaro.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	tglx@kernel.org,
+	anna-maria@linutronix.de,
+	frederic@kernel.org,
+	will@kernel.org,
+	boqun@kernel.org,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it,
+	tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org,
+	longman@redhat.com,
+	ridong.chen@linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	shuah@kernel.org,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	parri.andrea@gmail.com,
+	m.szyprowski@samsung.com,
+	kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com,
+	linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	oleg@redhat.com,
+	brauner@kernel.org
+Subject: [PATCH v15 04/58] sched/deadline: Do not truncate a bandwidth to 32 bits in __dl_add/sub()
+Date: Fri, 11 Dec 2026 12:02:39 -0500
+Message-ID: <a439a218f0737125f53a94e746a9c92a0675ca57.1797008330.git.mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -59,122 +99,68 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:01:10 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Critical] ipv6: narrow guard in ipv6_rthdr_dst_input() allows stack
-  overflow
-- [Critical] ipv6: ipv6_rthdr_dst_input() narrow guard leaves recursion
-  bypasses
-- [High] ipv6: separate ipv6_rthdr_recursion allows lwtunnel_input()
-  stacking
---
+__dl_add() and __dl_sub() spread a change of total_bw over the extra_bw
+of the active CPUs of the root domain. They cast the bandwidth to s32
+before the division. Commit daec57983670 ("sched/deadline: Reclaim
+bandwidth not used by dl tasks") added the cast for the bandwidth of
+one task. That is at most 1 << 20, the bandwidth of one CPU, so it
+fits.
 
-commit 9d487e380ef318f29a031dedcd0a6100b2f2e61b
-Author: Dickson Wu <dickson.wu@certik.com>
+Commit 2ef269ef1ac0 ("cgroup/cpuset: Free DL BW in case can_attach()
+fails") changed that. Since then, cpuset_can_attach() reserves the sum
+of the bandwidths of the deadline tasks it moves to another root
+domain. From the bandwidth of 2048 CPUs (2^31) up, the cast makes this
+sum negative, or too small by a multiple of 2^32. The extra_bw of each
+CPU then moves the wrong way, or by too little, until the next rebuild
+of the root domain. Tasks with SCHED_FLAG_RECLAIM use extra_bw.
+Reclaiming tasks then run beyond the free bandwidth, and other deadline
+tasks on these CPUs can miss deadlines. Or they get less runtime than
+is free.
 
-ipv6: bound VRF-local routing header recursion
+This needs a second root domain: a cpuset partition, a cgroup v1 cpuset
+with sched_load_balance off, or isolcpus=domain. It also needs one
+write, to cgroup.procs for example, which moves a total bandwidth of
+2048 CPUs or more. With admission control on, the destination must
+have room for the sum. That takes at least 4096 CPUs, half of them for
+the sources. With admission control off (sched_rt_runtime_us = -1),
+two CPUs are enough.
 
-This commit adds a per-task ipv6_rthdr_recursion counter to struct
-task_struct and wraps the non-loopback dst_input() call in ipv6_srh_rcv()
-and ipv6_rpl_srh_rcv() with ipv6_rthdr_dst_input() to bound nested
-VRF-local routing header re-entry.
+The Sashiko AI review found this by reading. No test covers it.
 
-> diff --git a/include/linux/sched.h b/include/linux/sched.h
-> index e4f6323d78555..f59649ef54e55 100644
-> --- a/include/linux/sched.h
-> +++ b/include/linux/sched.h
-> @@ -1073,6 +1073,7 @@ struct task_struct {
->  	unsigned                        in_thrashing:1;
->  #endif
->  	unsigned			in_nf_duplicate:1;
-> +	unsigned			ipv6_rthdr_recursion:4;
->  #ifdef CONFIG_PREEMPT_RT
->  	struct netdev_xmit		net_xmit;
->  #endif
+Fix this by dividing on 64 bits, with div_u64().
 
-[Severity: High]
-Can a separate ipv6_rthdr_recursion counter be stacked with
-dev_xmit_recursion() in lwtunnel_input() to exceed the intended stack
-budget?
+Fixes: 2ef269ef1ac0 ("cgroup/cpuset: Free DL BW in case can_attach() fails")
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+Cc: stable@vger.kernel.org
+---
+ kernel/sched/deadline.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-lwtunnel_input() already guards seg6local recursion with
-dev_xmit_recursion(), using the same 4/8 KASAN budget and
-current->net_xmit.recursion on CONFIG_PREEMPT_RT.
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 67dd22e5061b..14927ddb0e28 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -191,7 +191,7 @@ void __dl_sub(struct dl_bw *dl_b, u64 tsk_bw, int cpus)
+ {
+ 	dl_b->total_bw -= tsk_bw;
+ 	if (cpus)
+-		__dl_update(dl_b, (s32)tsk_bw / cpus);
++		__dl_update(dl_b, div_u64(tsk_bw, cpus));
+ }
+ 
+ static inline
+@@ -199,7 +199,7 @@ void __dl_add(struct dl_bw *dl_b, u64 tsk_bw, int cpus)
+ {
+ 	dl_b->total_bw += tsk_bw;
+ 	if (cpus)
+-		__dl_update(dl_b, -((s32)tsk_bw / cpus));
++		__dl_update(dl_b, -(s64)div_u64(tsk_bw, cpus));
+ }
+ 
+ static inline bool
+-- 
+2.47.3
 
-Because seg6_lookup_any_nexthop() only rejects IFF_LOOPBACK, an SRH packet
-can alternate 5 seg6local End and VRF-local segments under KASAN (9
-otherwise) while ipv6_rthdr_dst_input() leaves ipv6_rthdr_recursion at 0.
-Appending 4 (or 8) VRF-local segments stacks 14 (or 26) dst_input() frames.
-
-Reusing dev_xmit_recursion() and dev_xmit_recursion_inc()/dec() in
-ipv6_rthdr_dst_input() would avoid adding an IPv6-specific field to struct
-task_struct and enforce one shared stack budget across both paths.
-
-> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-> index 843f78d2c6c08..6756d6783584c 100644
-> --- a/net/ipv6/exthdrs.c
-> +++ b/net/ipv6/exthdrs.c
-
-[ ... ]
-
-> @@ -368,6 +369,34 @@ static void seg6_update_csum(struct sk_buff *skb)
->  			   (__be32 *)addr);
->  }
-> =20
-> +#ifdef CONFIG_KASAN
-> +#define IPV6_RTHDR_RECURSION_LIMIT 4
-> +#else
-> +#define IPV6_RTHDR_RECURSION_LIMIT 8
-> +#endif
-> +
-> +static int ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
-> +				struct inet6_dev *idev)
-> +{
-> +	int err;
-> +
-> +	if (READ_ONCE(skb_dst(skb)->input) !=3D ip6_input ||
-> +	    !netif_is_l3_master(skb_dst_dev(skb)))
-> +		return dst_input(skb);
-
-[Severity: Critical]
-Does filtering on netif_is_l3_master() leave non-VRF ip6_input() routes
-open to unbounded 127-segment recursion and stack overflow?
-
-When CONFIG_NET_VRF is disabled, netif_is_l3_master() is always false and
-the guard is compiled out.  With CONFIG_NET_VRF enabled, an RTN_ANYCAST
-route via Netlink leaves RTF_ANYCAST unset in rtm_to_fib6_config() (and
-SIOCADDRT leaves RTF_LOCAL/RTF_ANYCAST unset in rtmsg_to_fib6_config()).
-
-ip6_rt_get_dev_rcu() then keeps the non-loopback, non-VRF nexthop device
-while ip6_rt_init_dst() still sets dst->input =3D ip6_input.  An unprivileg=
-ed
-user in a user and network namespace can install such a route and send a
-127-segment SRH or RPL packet to bypass this guard and overflow the stack.
-
-The netif_is_l3_master() check also reads dev->priv_flags from the
-net_device_read_tx cacheline on the local receive path.
-
-[Severity: Critical]
-Can the READ_ONCE(skb_dst(skb)->input) !=3D ip6_input check also be bypassed
-through ip6_forward() proxy_ndp re-entry?
-
-With forwarding, proxy_ndp, a proxy neighbor entry on skb->dev, and a
-unicast route (dst->input =3D=3D ip6_forward), this guard is skipped.  For =
-an
-SRH or RPL packet carrying an ICMPv6 Neighbor Discovery payload,
-ip6_forward_proxy_check() skips the routing header via ipv6_skip_exthdr().
-
-ip6_forward() then calls ip6_input(skb) directly without decrementing
-hop_limit, recursing up to 127 times and overflowing the kernel stack.
-Skipping the guard for lwtunnel_input() also lets seg6local routes
-interleave with VRF-local segments for 15 nested input passes under KASAN.
-
-Bounding the non-loopback dst_input(skb) call unconditionally in
-ipv6_rthdr_dst_input() (and sharing the recursion counter with
-lwtunnel_input()) would close these bypasses.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-ipv6-rthdr=
--vrf-v3-1-25e3545c9894@certik.com?part=3D1
