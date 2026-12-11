@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797008625;
-	b=LA34ryfbWUEZhmLMszkQ3wEjwPZPBTk5kv6DWk2HtEY5MTBFa/o+O7uWu45bulVmolgM
-	 oiaQ6fnTygEjimR7NNUCI+1R+LMfeUFu1Y2ARkkNlNvFHNn70scJ150V7jLIU+TpixSUK
-	 mDSlt/qnW1mp3PRjRDst4EKihK8lqIW3EWoCYG+3/VsSy2NbtSJJChDDJSPKjkcj4ZX57
-	 RtUy9LooM8DHwP1eXIPCbqVKQW3BZaPI91G+sydvQVWby4ucOsFC4HsCMwRIrWD3x7PGa
-	 rDvwY1DedptmNgT5Eg2MVGbD0mA7e+vW0VAbaMCMoFBWsrnNfr8VuQO9IuxIItWF/Wg==
+	b=jkXfekYkeC7Fsrbgin+PfGLGUmQYLHWQZd0wFUof9Hy79Mc+8jFOU/R6bhfVFfhpnnXA
+	 FRl+CtfatiFvsYcuA8CB6F/jzbUknuLaP61nPZSuPUInjcVOkjIae8RY0NuP0LeGyWi31
+	 unb5RLAJ3tgiv3Z+mfAgzUXR03sfDlbVj6eMzDNCNdk0tIHlgTJ494vhKnyavO1d7fVF6
+	 gtBmah319DIMlqYuMhtrjzeGQ5NbYave0lpssyzo6aqR/zY8DLd+GBmgRE0ZUsAb3aLVz
+	 5lI1dsrxvAjotdAJCxRZAp3ZkOd3OPa8lCZlyK0Vt2lw6fmWlnlnm3/S9gOXxZOUzFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797008625;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3gfrB3kelQvmHpt3Aez/aV6pI23RpFmOKqnw9unUoE4=;
-	b=jQx6hDxy4ExXVvTAfwt0UYmuS9wHmQPPm+ZU2UqJJvEuascOO2gMIFsvoncx0qEfDuxk
-	 y9za3HVRXC+TEvwD/WAhd8LVY+tC7lTtxehUeBEAdpx7OvteSHqE+WZLf6ekpm2oBOK36
-	 HcusmrBwzWiK+e4mPwJYQgMP60wuARCE1ZBdzMpCeiqhZnRbr0fnCK+f3rJMnjlY6KZiC
-	 09e3kHUZpyOKgVLwbS72Dvdkr3RCiM//sdnXodeOQLorSXCwIC6r6b7RD6Sof98q/MT3x
-	 NCR13mcfnL+vyqKWrSeFoKIFDad8ZkBdo/12DgIysSnGhwh+9bEWKDCZ/7vHwyIB55w==
+	bh=7HIxoBX6pkNBar4bPTQlGJ2P3PCewL6N2LgTjw8Cvjo=;
+	b=aygv/8XGtq83nlboh+aw+9zInrm2ugOP1i2StLVpRZnomSat8CWWOAkzfe2PWZHB8f/y
+	 99GBm4dpR5VFLNSuIJhOWo8/JvZVqhoeLHQnaRv5cg7mrZC6IXtGIrb+hvzfrZcGE6WT8
+	 6n1S4W5cmRwGCufw66XFWx2i9wYB10AWiSnq3R+CvrL7Yri5BwEAVZc9x0FsxegVZy35w
+	 vNIwj8yyBz/Nh4lIQCZz2/+hziyZxI8BdIiXCiZi+Mu2s05PFuL9PWm3hMv1p6nsU+IFz
+	 IoP7wSEp9Ew6HBee1g/Px87YolI1yrNu92/y+gwUAWitmVf0FPT0q2Gyx2Dd7Xjph8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=bTMCYPsM;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=EiAymSc5;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D817A606A6B5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B9D606A699
 	for <linux-rt-devel@lists.linux.dev>; Fri, 11 Dec 2026 17:03:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D817A606A6B5
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67B9D606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=bTMCYPsM
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=EiAymSc5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797008618;
-	bh=3gfrB3kelQvmHpt3Aez/aV6pI23RpFmOKqnw9unUoE4=;
+	s=smtpout1; t=1797008617;
+	bh=7HIxoBX6pkNBar4bPTQlGJ2P3PCewL6N2LgTjw8Cvjo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=bTMCYPsMa2Sp69Os8+2PZMXB1HuChztfujn/JhQ9JvfsvTMyktJOq40r342koIjbL
-	 Hl5xjigY9ixcTwf6SIhbtp6J03Fszaxg8ACgSjH2k/sVB9+FdzOU1YZrrHTET7J67k
-	 q7KUvXXtVvppSyGQ3iSu5yVCI7FJ2MWafwAvcawkwnjAqVJWiImn4rY1Fm0TQ5WD1m
-	 sY1AHJXwqdrkXQV5ROuA0SPHF+2OE0Dv3YgsEgWcfbnMDiOrSQ9Z8Lu9Mfnr4IKAzN
-	 7Ym7MSbXRPNp8zfbMpWndYkW2CSINX95fIXanCOBNFbYJP5HuGTIZ2yo6NHFNXLQog
-	 aDBfHUzhBBuRA==
+	b=EiAymSc5xN0zEO4f9xa9J6qBk1oRazO7EsAU2xVbXs5blVi5fwyOtFjjFP1JndFSd
+	 DUTIZ65zmrY9Dc4SszCYAeCNYtzYyKdZMKHNkjAr76qIDnN8AgDdvN9AbiXKvehDRb
+	 1VpnpNOCu8oCU4RW9NWJsVAIQzwcsp0lN4iHyAUfyz6fWnEpYvb3s86qi4oQVbQIgc
+	 u8OLBsXX9trUMVI3CowRiumoz+puVIlNpQ27BrWuog0eHcU746DUmyfxr6x16V65K7
+	 UaDTpLOXkHIAKNdYprrPQstdqgW5biHLO9aA4I+xBlcLRmyJv1az3/3n43KDyN98dS
+	 QZr1OYjkveZ4w==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB215yKzdRH;
-	Fri, 11 Dec 2026 12:03:38 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB13W4QzfFZ;
+	Fri, 11 Dec 2026 12:03:37 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v15 11/58] sched: Keep the exec_start of a running task in normalize_rt_tasks()
-Date: Fri, 11 Dec 2026 12:02:46 -0500
-Message-ID: <f77a2e0195df6b0bce79e5baac9a6d5f0fc9c9a2.1797008330.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v15 08/58] sched/deadline: Leave an active task alone in the inactive timer
+Date: Fri, 11 Dec 2026 12:02:43 -0500
+Message-ID: <bdebfb5e734881488064e6a31f31fb035b8401ac.1797008330.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
@@ -101,58 +101,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sysrq-n calls normalize_rt_tasks(). It sets exec_start to 0 for every
-user task. Then it switches real-time and deadline tasks to
-SCHED_NORMAL.
+inactive_task_timer() runs at the 0-lag time of a deadline task that
+blocked. A wakeup cannot cancel the timer once its handler runs. So
+task_contending() clears dl_non_contending. The comment there says that
+the handler then sees the flag clear, and leaves the active utilization
+alone.
 
-Commit dd41f596cda0 ("sched: cfs core code") added this reset. It set
-the start times of every task to 0, together with the runqueue clock
-and the CFS fair clock. The commit does not say why. It looks like a
-restart of the CFS accounting from a clean state. At that time, an
-exec_start of 0 matched the runqueue clock.
+But the handler first checks whether the task left the class or is
+dying. It checks dl_non_contending after that. For a dying task, this
+first branch releases total_bw and clears the parameters, even if the
+task woke up in between. switched_to_dl() cannot cancel a running
+handler either, so a task that comes back into the class and then dies
+takes the same branch.
 
-Commit 3e51f33fcc7f ("sched: add optional support for
-CONFIG_HAVE_UNSTABLE_SCHED_CLOCK") made the runqueue clock follow
-sched_clock_cpu(), and removed its reset. It kept the reset of
-exec_start.
+T is a SCHED_DEADLINE task on CPU 1. It blocked before its 0-lag time,
+so dl_non_contending is set and its inactive timer is armed. The timer
+fires on CPU 0. CPU 0 is then delayed, for example by a preempted vCPU,
+and gets the rq lock of T only after T has exited:
 
-A task which is not running gets a new exec_start when it is next
-picked. A running task does not. Its next runtime update charges it the
-time since boot.
+  CPU 0                            CPU 1
+  inactive_task_timer() runs
+    task_rq_lock(T) waits
+                                   T wakes up
+                                     task_contending():
+                                       dl_non_contending = 0
+                                       cannot cancel the timer
+                                   T exits
+                                     do_task_dead():
+                                       T->__state = TASK_DEAD
+    gets the lock
+    T is TASK_DEAD:
+      releases total_bw
+      __dl_clear_params()
+                                     __schedule()
+                                       dequeue_task_dl(T)
+                                         task_non_contending():
+                                           dl_runtime == 0, returns
 
-In testing at about 60s of uptime, sysrq-n had these effects:
-- The CPU time of a running SCHED_FIFO task jumped by about 60s.
-- A running SCHED_OTHER task at nice 0 got the same charge. It then
-  did not run for about 60s, while a busy task on its CPU ran. With a
-  cpu.max of 50ms every 100ms, its cgroup was throttled for about twice
-  the uptime.
-- A running SCHED_DEADLINE task of 100us every 1ms got a 0-lag time ten
-  times the uptime ahead. Ten is its period over its runtime. The root
-  domain kept the task's bandwidth until then. Found by reading: a new
-  deadline task which needs this bandwidth would get EBUSY.
+The last dequeue of T then leaves its bandwidth in running_bw and in
+this_bw of CPU 1. schedutil reads running_bw, so CPU 1 would keep a
+raised minimum frequency. GRUB would also reclaim less runtime there.
 
-Fix this by leaving exec_start alone. A running task is then charged
-only the time it ran.
+Fix this by leaving the task alone when it is in the class and
+dl_non_contending is clear. Its last dequeue then removes its
+bandwidth, as for any task that dies.
 
-Fixes: 3e51f33fcc7f ("sched: add optional support for CONFIG_HAVE_UNSTABLE_SCHED_CLOCK")
+The Sashiko AI review of this series found this case by reading. It was
+not reproduced.
+
+Fixes: 209a0cbda7a0 ("sched/deadline: Improve the tracking of active utilization")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/core.c | 1 -
- 1 file changed, 1 deletion(-)
+ kernel/sched/deadline.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index bd8fdc6d6b07..fb3232adcb24 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -9381,7 +9381,6 @@ void normalize_rt_tasks(void)
- 		if (p->flags & PF_KTHREAD)
- 			continue;
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 83817d707958..c698afb57ea5 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -2327,6 +2327,14 @@ static enum hrtimer_restart inactive_task_timer(struct hrtimer *timer)
+ 	if (dl_server(dl_se))
+ 		goto no_task;
  
--		p->se.exec_start = 0;
- 		schedstat_set(p->stats.wait_start,  0);
- 		schedstat_set(p->stats.sleep_start, 0);
- 		schedstat_set(p->stats.block_start, 0);
++	/*
++	 * The task woke up, or came back into the class, while this handler
++	 * waited for the rq lock. Leave it alone, even if it is dying: its
++	 * last dequeue needs its parameters to remove its bandwidth.
++	 */
++	if (dl_task(p) && !dl_se->dl_non_contending)
++		goto unlock;
++
+ 	if (!dl_task(p) || READ_ONCE(p->__state) == TASK_DEAD) {
+ 		struct dl_bw *dl_b = dl_bw_of(task_cpu(p));
+ 
 -- 
 2.47.3
 
