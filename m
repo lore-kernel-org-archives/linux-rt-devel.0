@@ -1,75 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796958053;
-	b=B8duqfiTzKWSjAjXsvCjTwBKjQsQ6reQE2EZZ5VUYSKnFgRo+5h4HJLwjUxoCPcjcnsW
-	 rGGXT3GInUa61GhDPiYfagFO5SvcqmMEsqgj6iQCkmViJV1DuR03bhTEISIn5CZdp5vdS
-	 C1Uts4GYdZz8bgFxhiESN0MTImyiUdsRe+4OdXQOa+3lixkETa0RAgVJtNUXRUN0A5e0u
-	 BnarA7elBc+snx4PjNJUkTkRjP0x1X7yvZCraUY5ZtoGPfRg1x/MfyMb38kixLbEXW1Yt
-	 qOxLxU29YtkmWskFCFSXt+l50W1CNqP7vQMMXx+3P5GPLvaYDvJh3ePD/1LezvaajQA==
+	t=1796958798;
+	b=dv3OkdVf+5ZAh/m/V8OaWeFwYIdVUkCwSanIZTfzu+ui5u4nQO3ugCFX9Yp7CfEhNYbS
+	 dSGfVOEqXZCBDFHUF4SNetgdfUsbeOpIxJ1uHFWttmiLmlKRQShWFPsmozFuce8ZldfM9
+	 lhi09Bjqma8VGy1NFYLCd+UfzTjf6/4FWu6Pusv07/rdp8AmwByv7d7LxqGtvhsE2Pv8H
+	 T+RQKOvu6Xe3TZX1igj3e3vNQ/kszDSInVNk6p2rWvJamBP2FuAl5A+FaOKbhltsZaa7u
+	 PZ9ZaARdwMr2GmZXsTcCwlDs4E9loHZwfaZco+QEjhYqsJpWb5vl7YIXFuO8toHALcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796958053;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=1PKtgwJRUUQ88VJ9fLrM/1ZmF3GmGHBSNFRNxkGkwzk=;
-	b=qjwbiGRdcx2EMq81mw5CD12C/yiuzh3CNPyP0xCy8S4fZRpkZ7QerjXxNcw8hTEHucxD
-	 /rKgjErBqu4GBlzCmKm47+FfeFxRu21YzpnmM93s+TuqNQpEgqLL6f44fqTCuMcMy8xVt
-	 tkjCDZofF1ABs5y01CTBG/vWkRNj5s47d00CQI7gjmesnCz9EVpkWvpv94n0tBz4xijEw
-	 9TbwxDAF1k9kDLtNzZOPdBOhcXrHcX0tw7C+MkTU5mYqp3xyUBn0YM/S2BN4A3OzF6PVu
-	 vt48uOkHGPTZpxccjAzEGYQzM7c3L3bGqX/CFlqfG91eH/GoUbNyWU2/pmt248VgpPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796958798;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ib89CPw+YNVYa2eJZ68xoCbzOI8qVY3lvals8PJRIL4=;
+	b=T6OaeMx0cmqV9rcqRYIwFSNh5hiU0/JVplpOqmRZTT2JsEvR2CD1h2RgD+ZsfmODvIZa
+	 ySpFjjqqarOwl+rpoIdghNStyBzfqGebcIbQ33AQ02TzNnl7NXMRrI9dpQmpZ0M62rfnm
+	 2IJ+Bo6FU42MCrsCr5vMEHMm0v2G2b8d4MF4tqrU4whF7ZBHzygsb+P+BmAeJ5R4KfonH
+	 M/JaTbj4Q/6wECM63WBkqRteAVAATE+ltC2xrnkyvD+Tpm1E6yr1D5Zgc6yBqc+Ux6BIa
+	 lJYYtBa2poBlHQMqO0lj3c54vV5oRCyBG+O85NFarBKwp9mf3GarL5LAspyT5lLyTEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--surenb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LVrKXxmP;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdtD+Vxa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFC8606A334
-	for <linux-rt-devel@lists.linux.dev>; Fri, 11 Dec 2026 03:00:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EFC8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--surenb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE97606A325;
+	Fri, 11 Dec 2026 03:13:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LVrKXxmP
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3846d5f54c1so453261eec.1
-        for <linux-rt-devel@lists.linux.dev>; Thu, 10 Dec 2026 19:00:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796958052; x=1797562852; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1PKtgwJRUUQ88VJ9fLrM/1ZmF3GmGHBSNFRNxkGkwzk=;
-        b=LVrKXxmP0Cz6I2Vih1x2uNkZAZa3bAtissYYcydL9iNp4AKJRTnZotrZmPwB3gRTVV
-         CQ5zO7DXXpuyxSnWabzKO1A+gvqLaa7CmzU0YozBOMaLzW2BdNE1Y2wm1gr/OOfwmucU
-         /L53GwVUVbHIyaTC2S2J/pQ8ElDNpyxOqgvmEQqLUUVcyRafsywYngv9F1R1l1GzXcPH
-         +6cs+Df/9O87to3r196qDKNDGXmlq+m+C9K/ZVvTipxj7ZTLn/e+09ieKJGDZ0Dg6gWY
-         w9rH1+cE+nXvmEYREerf0CJI4bGFUdA3nNJ3hbzsUEiLvQrHrDwvuMy6pxkzaY7Pq58U
-         g+XA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796958052; x=1797562852;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1PKtgwJRUUQ88VJ9fLrM/1ZmF3GmGHBSNFRNxkGkwzk=;
-        b=E4R+ZXQhrob8NuHKAQeX2bMlKMk0f1hF1P0n3CFU6lcR9GeNE0XZcI+TQT+msvNREJ
-         xBx/4mxNipGpM/KtC33OgxBVZHcdGBIKSSBZBsh3VFyTdRS0/HqztHMr7ipXgntJXarL
-         OruQ1XFyQBRAW1AUeaqOcnqx3JJcBN46u2Kktu2YY5ARghdRbs25YuEXZFMoj3vBthA7
-         rvJmRMeEZ6S3geEl9k7i/zUFoJfW1N6apnvtyOVSn3dP2hcIsnM72qcEsEEXU7mJICaw
-         7xRn7qehvOV7XvKN1tOoJT2dA5FhUYMiW9o+HBiKrWwLpCBgw7LXqu+V43oUpi9P+OWH
-         6dGg==
-X-Forwarded-Encrypted: i=1; AL+hErE9IFC8kmCueBQ+N4xE5d49Rn/1Nbp/PvYIzOEdQzw5AdQy9BrcyVJlgqas4E6KqWUzhrRq53IpUHE5o3uxjQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEx0wkT4ZkM1lYJTLYnrWKv2LU1RgtYrXfMPUweUTmdqa5VDpHN
-	FFdDKtPgyRuru+JPmF6aEvYMVcsIK7/ChrUl0+lSeVM2egq6QeyfCiifqUlcaNZxRPsSXD+W4xy
-	ZzCHZbg==
-X-Received: from dybmh45.prod.google.com ([2002:a05:7301:f2d:b0:386:2134:b328])
- (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:4312:b0:389:cb97:4b9b
- with SMTP id 5a478bee46e88-389e34ca821mr1226641eec.5.1796958052063; Thu, 10
- Dec 2026 19:00:52 -0800 (PST)
-Date: Thu, 10 Dec 2026 19:00:41 -0800
-In-Reply-To: <20261211030041.2301648-1-surenb@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdtD+Vxa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75C1E1F0092B;
+	Fri, 11 Dec 2026 03:13:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796958797;
+	bh=ib89CPw+YNVYa2eJZ68xoCbzOI8qVY3lvals8PJRIL4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IdtD+VxaDE4Z1L/QBTxFcAUoy5NfpTAcaYGmGfP18TQVtqxrFmRA2ZPeJ66AXwDA7
+	 ghj/T2LMz2qJYJgR9MSCxM4U74tAqi/F44X2a/X+Loi7VGP3JBk6Jef58cy69pGrrW
+	 Pyu5vFG88l/bJPsVHNv5QSs/BhnY5HHGVkScp5iZQ8ArVhyK0KFjyUOi28DGCh9Smo
+	 /Fxbc/CKLg7NetWD4DcBVS8fyP7kzKPFcUJ8apeKDL2/HtDCblSo23AbrQRWFcbrn1
+	 PCeytsCuqdyR5pSY3mauC+K0nKcjCsIygM1Wkh/CUV88dSYvqTkG88jDH1Ur2l0iT7
+	 wTLpkm/5o/V+A==
+Subject: Re: [PATCH net 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA reset
+ timeout after safety error
+From: netdev-bot+sashiko@kernel.org
+To: hongmei.xu@oss.qualcomm.com
+Cc: mohd.anwar@oss.qualcomm.com, maxime.chevallier@bootlin.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, quic_jsuraj@quicinc.com,
+ fancer.lancer@gmail.com, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ rostedt@goodmis.org, linux@armlinux.org.uk, netdev@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev
+Date: Fri, 11 Dec 2026 03:13:15 +0000
+Message-ID: <179695879595.3148.13010877189617951108@kernel.org>
+In-Reply-To: <20261207-safety_fix-v1-1-ff8edc23f44c@oss.qualcomm.com>
+References: <20261207-safety_fix-v1-1-ff8edc23f44c@oss.qualcomm.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -78,297 +67,235 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261211030041.2301648-1-surenb@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211030041.2301648-4-surenb@google.com>
-Subject: [PATCH v3 3/3] mm/show_mem: avoid unsafe locking when reporting
- allocation profiling
-From: Suren Baghdasaryan <surenb@google.com>
-To: akpm@linux-foundation.org
-Cc: david@kernel.org, hao.ge@linux.dev, liam@infradead.org, vbabka@kernel.org, 
-	hannes@cmpxchg.org, brendan.jackman@linux.dev, ziy@nvidia.com, 
-	bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org, 
-	pasha.tatashin@soleen.com, pyyjason@gmail.com, usamaarif642@gmail.com, 
-	surenb@google.com, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-With CONFIG_MEM_ALLOC_PROFILING=y, __show_mem() reports the top memory
-allocation tags. __show_mem() can be reached from any context, including
-hardirq, NMI and panic, and the locking used for the report is not safe
-in all of them:
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-1. __show_mem() takes mem_alloc_profiling_spinlock with spin_trylock().
-   On PREEMPT_RT spinlock_t is based on rtmutex and must not be acquired,
-   even with a trylock, from hardirq or NMI context.
+Low priority / nit picks for your consideration:
 
-2. alloc_tag_top_users() takes alloc_tag_cttype->mod_lock with
-   down_read_trylock() and drops it with up_read(). The trylock never
-   blocks, but if a writer (module load/unload) queues up in the
-   meantime, up_read() has to take the rwsem's wait_lock and wake the
-   writer, which takes scheduler locks. From NMI this can deadlock if
-   the NMI interrupted a holder of one of those locks, and during panic
-   such a holder might have been stopped on another CPU. On PREEMPT_RT,
-   __rwbase_read_unlock() additionally uses raw_spin_lock_irq() and
-   raw_spin_unlock_irq(), enabling interrupts for a caller which had
-   them disabled.
+- [Low] The commit message says the SGMII TX-to-RX loopback enabled by
+  the new qcom_ethqos_dma_reset() hook "is cleared by…
+- [Low] The Fixes: tag points at 5c2215167d12 ("net: stmmac: Add driver
+  support for common safety IRQ", 2024-02-09).
+- [Low] The commit message blames the DMA reset hang on the external PHY
+  not regaining CDR lock after serdes_powerup().
+- [Low] In qcom_ethqos_probe(), the new hook is registered under `if
+  (plat_dat->core_type == DWMAC_CORE_GMAC4)`.
+- [Low] net: stmmac: qcom-ethqos: use stmmac_do_callback() in
+  qcom_ethqos_dma_reset()
 
-3. alloc_tag_top_users() drops alloc_tag_cttype->mod_lock before
-   returning raw struct codetag pointers to __show_mem(). Once the lock
-   is dropped, a concurrent module unload can free and NULL tag->counters
-   (and reuse the vm_module_tags slot) before __show_mem() calls
-   alloc_tag_read().
+--
 
-Replace alloc_tag_top_users() and the printing loop in __show_mem() with
-alloc_tag_show_top_users(), keeping alloc_tag_cttype->mod_lock held
-across both tag collection and printing. This prevents concurrent
-module unloads until reporting completes.
+net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety error
 
-Replace mem_alloc_profiling_spinlock with an atomic flag, which is safe
-in every context.
+This patch adds a fix_soc_reset hook to dwmac-qcom-ethqos. The hook turns on
+SGMII TX-to-RX loopback and FUNC_CLK_EN before the GMAC4 DMA soft reset.
+The goal is to fix a DMA reset timeout that happens when
+stmmac_reset_subtask() runs dev_close()/dev_open() after a functional safety
+error.
 
-Skip the report instead of trylocking the alloc_tag_cttype->mod_lock
-when dropping the lock would not be safe: in NMI, during panic, and on
-PREEMPT_RT in hardirq context or with interrupts disabled.
+> After a functional safety error (TXUES), stmmac_reset_subtask() performs
+> dev_close()/dev_open(). During dev_close(), serdes_powerdown() shuts down
+> the SerDes. When dev_open() calls stmmac_reset() shortly after
+> serdes_powerup(), the external PHY has not yet recovered its CDR lock,
+> so the GMAC4 RX clock domain has no clock and the DMA soft reset hangs.
 
-As a result the "Memory allocations" section is no longer printed by
-__show_mem() calls made from those contexts. Reports printed on OOM are
-not affected, including with panic_on_oom, since dump_header() runs
-before panic().
+[Severity: Low]
+The driver already turns on SGMII loopback and FUNC_CLK_EN before a DMA
+reset, in ethqos_clks_config():
 
-Fixes: 8147bc15b409 ("mm/show_mem: add trylock while printing alloc info")
-Fixes: 1438d349d16b ("lib: add memory allocations report in show_mem()")
-Closes: https://sashiko.dev/#/bug/linux-852c758c-0935-4ef7-b76a-6a9c8cd55b2a
-Signed-off-by: Suren Baghdasaryan <surenb@google.com>
----
- include/linux/alloc_tag.h |  8 +---
- mm/alloc_tag.c            | 98 ++++++++++++++++++++++++++++++++++-----
- mm/show_mem.c             | 35 +-------------
- 3 files changed, 91 insertions(+), 50 deletions(-)
+drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c:ethqos_clks_config() {
+    ...
+		qcom_ethqos_set_sgmii_loopback(ethqos, true);
+		ethqos_set_func_clk_en(ethqos);
+    ...
+}
 
-diff --git a/include/linux/alloc_tag.h b/include/linux/alloc_tag.h
-index a13104ece95e..16a9c15b9196 100644
---- a/include/linux/alloc_tag.h
-+++ b/include/linux/alloc_tag.h
-@@ -77,12 +77,7 @@ static inline void set_codetag_empty(union codetag_ref *ref)
- 
- #ifdef CONFIG_MEM_ALLOC_PROFILING
- 
--struct codetag_bytes {
--	struct codetag *ct;
--	s64 bytes;
--};
--
--size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sleep);
-+void alloc_tag_show_top_users(void);
- 
- static inline struct alloc_tag *ct_to_alloc_tag(struct codetag *ct)
- {
-@@ -289,6 +284,7 @@ static inline void alloc_tag_sub(union codetag_ref *ref, size_t bytes, const voi
- #else /* CONFIG_MEM_ALLOC_PROFILING */
- 
- #define DEFINE_ALLOC_TAG(_alloc_tag)
-+static inline void alloc_tag_show_top_users(void) {}
- static inline bool mem_alloc_profiling_enabled(void) { return false; }
- static inline bool mem_alloc_profiling_permanently_disabled(void) { return true; }
- static inline void alloc_tag_add(union codetag_ref *ref, struct alloc_tag *tag,
-diff --git a/mm/alloc_tag.c b/mm/alloc_tag.c
-index 7c12053445fe..5483b7439cf9 100644
---- a/mm/alloc_tag.c
-+++ b/mm/alloc_tag.c
-@@ -6,6 +6,8 @@
- #include <linux/kallsyms.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/panic.h>
-+#include <linux/preempt.h>
- #include <linux/compat.h>
- #include <linux/page_ext.h>
- #include <linux/pgalloc_tag.h>
-@@ -14,6 +16,7 @@
- #include <linux/seq_buf.h>
- #include <linux/seq_file.h>
- #include <linux/string_choices.h>
-+#include <linux/string_helpers.h>
- #include <linux/vmalloc.h>
- #include <linux/kmemleak.h>
- #include <uapi/linux/alloc_tag.h>
-@@ -610,27 +613,51 @@ void alloc_tag_trace_mem_free(const void *ptr, struct alloc_tag *tag,
- }
- EXPORT_SYMBOL(alloc_tag_trace_mem_free);
- 
--size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sleep)
-+/*
-+ * Trylocking the module list never blocks, but unlocking it can: if a writer
-+ * queued up after a successful trylock, up_read() has to take the rwsem's
-+ * wait_lock to wake the writer.
-+ */
-+static bool alloc_tag_can_trylock_module_list(void)
-+{
-+	/*
-+	 * Not safe from NMI (might have interrupted the lock holder).
-+	 * Not safe during panic (the lock holder might have been stopped
-+	 * on another CPU).
-+	 */
-+	if (in_nmi() || panic_in_progress())
-+		return false;
-+
-+	/*
-+	 * On PREEMPT_RT the unlock slow path uses raw_spin_lock_irq() and
-+	 * raw_spin_unlock_irq() which would enable interrupts unconditionally.
-+	 */
-+	if (IS_ENABLED(CONFIG_PREEMPT_RT) && (in_hardirq() || irqs_disabled()))
-+		return false;
-+
-+	return true;
-+}
-+
-+struct codetag_bytes {
-+	struct codetag *ct;
-+	s64 bytes;
-+	u64 calls;
-+};
-+
-+static size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count)
- {
- 	struct codetag_iterator iter;
- 	struct codetag *ct;
- 	struct codetag_bytes n;
- 	unsigned int i, nr = 0;
- 
--	if (IS_ERR_OR_NULL(alloc_tag_cttype))
--		return 0;
--
--	if (can_sleep)
--		codetag_lock_module_list(alloc_tag_cttype);
--	else if (!codetag_trylock_module_list(alloc_tag_cttype))
--		return 0;
--
- 	iter = codetag_get_ct_iter(alloc_tag_cttype);
- 	while ((ct = codetag_next_ct(&iter))) {
- 		struct alloc_tag_counters counter = alloc_tag_read(ct_to_alloc_tag(ct));
- 
- 		n.ct	= ct;
- 		n.bytes = counter.bytes;
-+		n.calls = counter.calls;
- 
- 		for (i = 0; i < nr; i++)
- 			if (n.bytes > tags[i].bytes)
-@@ -646,11 +673,60 @@ size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sl
- 		}
- 	}
- 
--	codetag_unlock_module_list(alloc_tag_cttype);
--
- 	return nr;
- }
- 
-+void alloc_tag_show_top_users(void)
-+{
-+	/*
-+	 * Prevents concurrent reports from interleaving. Use an atomic instead
-+	 * of a lock to keep it valid in any context, including hardirq, NMI,
-+	 * and on PREEMPT_RT.
-+	 */
-+	static atomic_t mem_alloc_profiling_busy;
-+	struct codetag_bytes tags[10];
-+	size_t i, nr;
-+
-+	if (IS_ERR_OR_NULL(alloc_tag_cttype))
-+		return;
-+
-+	if (!alloc_tag_can_trylock_module_list())
-+		return;
-+
-+	if (atomic_cmpxchg(&mem_alloc_profiling_busy, 0, 1))
-+		return;
-+
-+	if (!codetag_trylock_module_list(alloc_tag_cttype))
-+		goto out;
-+
-+	nr = alloc_tag_top_users(tags, ARRAY_SIZE(tags));
-+	if (nr) {
-+		pr_notice("Memory allocations (profiling is currently turned %s):\n",
-+			  mem_alloc_profiling_enabled() ? "on" : "off");
-+		for (i = 0; i < nr; i++) {
-+			struct codetag *ct = tags[i].ct;
-+			char bytes[10];
-+
-+			string_get_size(tags[i].bytes, 1, STRING_UNITS_2,
-+					bytes, sizeof(bytes));
-+
-+			/* Same as alloc_tag_to_text() but w/o intermediate buffer */
-+			if (ct->modname)
-+				pr_notice("%12s %8llu %s:%u [%s] func:%s\n",
-+					  bytes, tags[i].calls, ct->filename,
-+					  ct->lineno, ct->modname, ct->function);
-+			else
-+				pr_notice("%12s %8llu %s:%u func:%s\n",
-+					  bytes, tags[i].calls, ct->filename,
-+					  ct->lineno, ct->function);
-+		}
-+	}
-+
-+	codetag_unlock_module_list(alloc_tag_cttype);
-+out:
-+	atomic_set_release(&mem_alloc_profiling_busy, 0);
-+}
-+
- void pgalloc_tag_split(struct folio *folio, int old_order, int new_order)
- {
- 	int i;
-diff --git a/mm/show_mem.c b/mm/show_mem.c
-index b938cbcd774a..ae85ff955b41 100644
---- a/mm/show_mem.c
-+++ b/mm/show_mem.c
-@@ -5,6 +5,7 @@
-  * Copyright (C) 2008 Johannes Weiner <hannes@saeurebad.de>
-  */
- 
-+#include <linux/alloc_tag.h>
- #include <linux/blkdev.h>
- #include <linux/cma.h>
- #include <linux/cpuset.h>
-@@ -432,37 +433,5 @@ void __show_mem(unsigned int filter, const nodemask_t *nodemask,
- #ifdef CONFIG_MEMORY_FAILURE
- 	printk("%ld pages hwpoisoned\n", atomic_long_read(&num_poisoned_pages));
- #endif
--#ifdef CONFIG_MEM_ALLOC_PROFILING
--	static DEFINE_SPINLOCK(mem_alloc_profiling_spinlock);
--
--	if (spin_trylock(&mem_alloc_profiling_spinlock)) {
--		struct codetag_bytes tags[10];
--		size_t i, nr;
--
--		nr = alloc_tag_top_users(tags, ARRAY_SIZE(tags), false);
--		if (nr) {
--			pr_notice("Memory allocations (profiling is currently turned %s):\n",
--				mem_alloc_profiling_enabled() ? "on" : "off");
--			for (i = 0; i < nr; i++) {
--				struct codetag *ct = tags[i].ct;
--				struct alloc_tag *tag = ct_to_alloc_tag(ct);
--				struct alloc_tag_counters counter = alloc_tag_read(tag);
--				char bytes[10];
--
--				string_get_size(counter.bytes, 1, STRING_UNITS_2, bytes, sizeof(bytes));
--
--				/* Same as alloc_tag_to_text() but w/o intermediate buffer */
--				if (ct->modname)
--					pr_notice("%12s %8llu %s:%u [%s] func:%s\n",
--						  bytes, counter.calls, ct->filename,
--						  ct->lineno, ct->modname, ct->function);
--				else
--					pr_notice("%12s %8llu %s:%u func:%s\n",
--						  bytes, counter.calls, ct->filename,
--						  ct->lineno, ct->function);
--			}
--		}
--		spin_unlock(&mem_alloc_profiling_spinlock);
--	}
--#endif
-+	alloc_tag_show_top_users();
- }
+That code runs at probe time and on every runtime-PM resume. Could the
+commit message explain why it does not cover this path?
+
+The likely reason is that it never runs on this path:
+
+stmmac_reset_subtask()
+    dev_close()
+        stmmac_release()
+            pm_runtime_put()               <- async, no autosuspend
+    dev_open()
+        stmmac_open()
+            pm_runtime_resume_and_get()
+
+The device may never really runtime-suspend between the two calls. In that
+case clks_config(true) is skipped. The loopback that
+ethqos_mac_finish_serdes() cleared at the previous open is then not turned
+back on before stmmac_reset().
+
+The clks_config comment in qcom_ethqos_probe() already notes that this
+depends on "whether the device has already gone through one real
+suspend/resume cycle".
+
+The message also presents this as a TXUES safety error problem. However,
+stmmac_reset_subtask() runs the same dev_close()/dev_open() sequence for TX
+watchdog timeouts and DMA TX hard errors.
+
+Would it be worth mentioning those triggers too? It might also help to say
+that the new hook makes the loopback enable in ethqos_clks_config() partly
+redundant.
+
+> Register a fix_soc_reset hook that enables SGMII TX-to-RX loopback
+> before each DMA reset, providing an internal clock reference independent
+> of the external PHY. The loopback is cleared by ethqos_fix_mac_speed()
+> on subsequent link-up.
+
+[Severity: Low]
+Is this description accurate for this tree? There is no function called
+ethqos_fix_mac_speed(). Neither ethqos_fix_mac_speed_rgmii() nor
+ethqos_fix_mac_speed_sgmii() touches the loopback bit.
+
+The only place that clears loopback is ethqos_mac_finish_serdes():
+
+drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c:ethqos_mac_finish_serdes() {
+    ...
+	qcom_ethqos_set_sgmii_loopback(ethqos, false);
+    ...
+}
+
+phylink reaches that function through stmmac_mac_finish() during a major
+config (phylink_start() or phylink_resume()), not on every link-up.
+
+Commit 834c72ca306cf4 ("net: stmmac: qcom-ethqos: move loopback disable to
+.mac_finish()") moved the clear out of fix_mac_speed. Its changelog says it
+moves "the qcom_ethqos_set_sgmii_loopback() call which disables loopback
+from ethqos_fix_mac_speed() into ethqos' SerDes specific .mac_finish()
+method".
+
+Could the message be updated to name the callback that actually undoes the
+loopback?
+
+> Fixes: 5c2215167d12 ("net: stmmac: Add driver support for common safety IRQ")
+
+[Severity: Low]
+Is this the right commit for the Fixes: tag? 5c2215167d12 only added
+handling for a common safety IRQ line. It also predates the helper this fix
+depends on: qcom_ethqos_set_sgmii_loopback() was added later, in
+3c466d6537b99f.
+
+Stable trees that have 5c2215167d12 but not 3c466d6537b99f would pick up a
+patch that does not build.
+
+The hang is also not specific to the safety IRQ. Each of these callers
+reaches the same stmmac_reset_subtask() close/open sequence through
+stmmac_global_err():
+
+stmmac_tx_timeout()
+stmmac_dma_err_interrupt()        (DMA TX hard error)
+stmmac_safety_feat_interrupt()
+
+Would 3c466d6537b99f, or 834c72ca306cf4 which moved the loopback clear into
+mac_finish, be a better match for the origin?
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index d24509a4b4d7f..e1c8451d5371d 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+
+[ ... ]
+
+> @@ -951,6 +970,8 @@ static int qcom_ethqos_probe(struct platform_device *pdev)
+>  		plat_dat->serdes_powerup = qcom_ethqos_serdes_powerup;
+>  		plat_dat->serdes_powerdown  = qcom_ethqos_serdes_powerdown;
+>  	}
+> +	if (plat_dat->core_type == DWMAC_CORE_GMAC4)
+> +		plat_dat->fix_soc_reset = qcom_ethqos_dma_reset;
+
+[Severity: Low]
+Can this condition ever be false? Earlier in qcom_ethqos_probe(), core_type
+is set unconditionally:
+
+	plat_dat->core_type = DWMAC_CORE_GMAC4;
+
+So qcom_ethqos_dma_reset() gets installed for every ethqos variant.
+
+The comment above qcom_ethqos_dma_reset() says that "QCOM GMAC4 DMA soft
+reset requires an internal clock reference (SGMII TX-to-RX loopback)".
+However, qcom_ethqos_set_sgmii_loopback() returns early unless both of these
+hold:
+
+- needs_sgmii_loopback is set, which is true only for emac_v4_0_0_data and
+  emac_v4_0_0_scmi_data.
+- phy_mode is SGMII or 2500BASEX.
+
+	if (!ethqos->data->needs_sgmii_loopback ||
+	    (ethqos->phy_mode != PHY_INTERFACE_MODE_2500BASEX &&
+	     ethqos->phy_mode != PHY_INTERFACE_MODE_SGMII))
+		return;
+
+On emac_v2_1_0, emac_v2_3_0 and emac_v3_0_0, and on any RGMII setup, the
+hook provides no loopback clock reference. It only adds a FUNC_CLK_EN write
+before the normal dma->reset.
+
+Should the guard be dropped, or changed to check the condition that
+actually matters? Should the comment also be narrowed to the v4
+SGMII/2500BASEX case?
+
+>  
+>  	/* Enable TSO on queue0 and enable TBS on rest of the queues */
+>  	for (i = 1; i < plat_dat->tx_queues_to_use; i++)
+
+[ ... ]
+
+> @@ -632,6 +632,25 @@ static void ethqos_fix_mac_speed_sgmii(void *bsp_priv,
+>  	ethqos_pcs_set_inband(ethqos, interface == PHY_INTERFACE_MODE_SGMII);
+>  }
+>  
+> +/* QCOM GMAC4 DMA soft reset requires an internal clock reference (SGMII
+> + * TX-to-RX loopback) when the external PHY clock is unavailable (e.g. after
+> + * a safety error brings the link down). Without this loopback, the DMA
+> + * reset bit never auto-clears and the reset times out.
+> + */
+> +static int qcom_ethqos_dma_reset(struct stmmac_priv *priv)
+> +{
+> +	struct plat_stmmacenet_data *plat = priv->plat;
+> +	struct qcom_ethqos *ethqos = plat->bsp_priv;
+> +
+> +	qcom_ethqos_set_sgmii_loopback(ethqos, true);
+> +	ethqos_set_func_clk_en(ethqos);
+> +
+> +	if (priv->hw->dma->reset)
+> +		return priv->hw->dma->reset(priv->ioaddr);
+> +
+> +	return -EINVAL;
+> +}
+> +
+>  static int qcom_ethqos_serdes_powerup(struct net_device *ndev, void *priv)
+>  {
+>  	struct qcom_ethqos *ethqos = priv;
+
+[Severity: Low]
+This open-codes the DMA reset dispatch rather than using the existing
+hwif helper. stmmac_reset() in hwif.c already does the same thing
+through the callback macro once fix_soc_reset is absent:
+
+	return stmmac_do_callback(priv, dma, reset, ioaddr);
+
+stmmac_do_callback() checks both priv->hw->dma and
+priv->hw->dma->reset and returns -EINVAL if either is missing. The
+version here only checks the reset op, and dereferences priv->hw->dma
+unconditionally.
+
+That is not a runtime problem today, because priv->hw->dma is set up
+for GMAC4 before stmmac_reset() is reached. But as far as I can see,
+this would be the only place in the stmmac directory that reaches into
+priv->hw->dma directly instead of going through the hwif wrappers.
+
+Could the last four lines simply become:
+
+	return stmmac_do_callback(priv, dma, reset, priv->ioaddr);
+
+hwif.h is already pulled in via stmmac.h. That keeps the glue code on
+the same abstraction as stmmac_reset() and drops the duplicated
+-EINVAL fallback.
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-safety_fix-v1-0-ff8edc23f44c%40oss.qualcomm.com
