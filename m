@@ -1,84 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974537;
-	b=xybB87+4qPcN8cMBWX+4J+Fl/wneirhoub8W3sJlrDb3tVesWTbTRz7Getc06l2pM6cW
-	 GUhsf+3IFQQED9YgG1PqIgxqxJY6wt2w9InZvWpCB0XH6GzAiQLUvjOwzpKIjgHGo2K9m
-	 20Gp6WxRJD+rcyS9SDnAWl8PJ9AGWVm66rOSaV0X2KTbz0J1ztifP82nDU9BoLr6t1NCg
-	 aoiothyw5BBUSl7yTEnc70BBV2aoU9m/dM8msyTEcdMe3CV4Py6RDxKd+mtZfp/wvRZdg
-	 jcOe1yrh3xzLHavdSxDofAzGLj/Tn63Fuj3eIlHuRt+wko9ea13sSMdNceIR77OuuxQ==
+	t=1796976462;
+	b=XHBihvqxrxP2SltsFDKpwuN5Ghx86wyYIkJikZWmCdmbMgGWcRcTfXJlh+p0pXV0TQom
+	 DZHJozfG4YeWdTF0QFLPysxP+i7Wk4YSJzYV0I+dGWQUR1Sku7uxzFV9NNp3y/4lE0y28
+	 L7cCBA6TROPVV/av2Bq4uHQDhXZHO+fUZrSvZ/B+OhOuwSZTyqX3V3sEyZHPTN+FBYqur
+	 VRbDjwGhMBfw4BqaR3Xd3wu1Y+kt/utueaMqxhaw2zOSDO2kK267kbJ5T6uJ947QT0gJs
+	 TdBbIKWwDmhCcMgcKKMRVzPQjGBwcCV3TFQmpXx+V6wJtSmSbp6EIUOgIZLNdz84wZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974537;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=v0eLoHY+lAY81aIkOxiMGUiOjA+89pmLnSMCmJAGBWM=;
-	b=j3LzTJCBfHqlzVIv7B0X0bBChgOt/zpGM0E9TwehgpkYvpkjknlSUzYfN6Tra+yygwUt
-	 e7HnY/cxxEVSCsf9WGP6yCB3dDcjzlEXKwl+WScejgztEwsXx0z1xbSIAaSNjiIqt8Vo9
-	 Mhn413QuRdQNqvLB9kNCSAR18OrYcAz58+cF4F5YP5Vfdfu7Rsm7imHhij4eShL8hXJMi
-	 Zwm8xAVk/ky7wqxqiJ3Tis20EMk88sCWixFM3s+ZFELmTxECT+XDLkgf54GVv9erc/iPQ
-	 IX7n9zmXdrs1y8HuKmkgU/d322GU5jlqySvvcKIsgZ6CvXGqubEYGm7wjzQ8A6n4ifQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796976462;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PFa0N6kcYAZfF8rUMPpuzSCf82Y+XieR27HrrqmB0cc=;
+	b=f+ivT0jL17aTQ7SxkBAAtZMQKmWuVjXdUX7jj4NaiEUqqcrYoBE6AZchlI7D1sZ7ZgQC
+	 V676GanK8mcDm4o96Eypnrm8SHQ44PkiMzJmCcIv1Z7hQpKZTLHT/DxdTatoadSq+AQhq
+	 1PTv4fj5XOHgkHoYPIhQiskT58L0uacOHrhebSFdHFxzqLHwcYqTKWm4SSatUpUjiSFMr
+	 XciSpeOifiMZl+GTVtfX49Zu5DXH/3mChwaU65X2ECJL6dBzbWS0eZASgkwl68L1v8QHP
+	 OmTnCEhUC00ZWzU0dFsBch87u3L6bx9yOYQGMKGZHsXW1LaakEkDUTHV/Jpd/3BJt8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fn8Qmcm2;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VhtsQyE4;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWOscncC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF35606A325;
-	Fri, 11 Dec 2026 07:35:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF35606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D5AB606A31A;
+	Fri, 11 Dec 2026 08:07:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fn8Qmcm2;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VhtsQyE4
-Date: Fri, 11 Dec 2026 08:35:32 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796974534;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=v0eLoHY+lAY81aIkOxiMGUiOjA+89pmLnSMCmJAGBWM=;
-	b=fn8Qmcm2qVsArY9Q0eDHjpZfun6kE1/GkyiuTbdRhO3GzOmyoEW20iwfL6SjbZopj6Z4/e
-	d8Svyz7Merpd+FkleCHg8fj2vX8DxNkydUS+NvKdZagl4uSEUB2HGF6SHl0Cp3/CJtgklP
-	pX+QxPzHrlqRG7v6RC6uDqgrg4jJRSSgDu86SOa+PKgCYGkjMWLgr/E/QIJXoy3VwzPpze
-	5mOqe415shQ/E+mfnlVHqgviqin91miu5q5fDuSRY59KT7v/jcyRMmoOF2qZc502FaKZpG
-	m2Frd3QNIA4hc0n/2xnYNGD21jdmyP2XA6tqOdO9ZNwI8FIgxIuuLeYTw1bK0A==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796974534;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=v0eLoHY+lAY81aIkOxiMGUiOjA+89pmLnSMCmJAGBWM=;
-	b=VhtsQyE4BWE+ZJOf8Q3yhkgq3SJRqYbYcq6yL2R4BM4xAY23XbDfcNwQHB7x1qGS/SrHuY
-	c5yDM/hOjY41hRAQ==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Kris Pan <kris.pan@intel.com>
-Cc: florian.bezdeka@siemens.com, baolu.lu@linux.intel.com,
-	bhelgaas@google.com, bp@alien8.de, clrkwllms@kernel.org,
-	corbet@lwn.net, dave.hansen@linux.intel.com, davem@davemloft.net,
-	decui@microsoft.com, dwmw2@infradead.org, edumazet@kernel.org,
-	frederic@kernel.org, haiyangz@microsoft.com, hpa@zytor.com,
-	iommu@lists.linux.dev, jan.kiszka@siemens.com,
-	john.ogness@linutronix.de, joro@8bytes.org, juri.lelli@redhat.com,
-	kuba@kernel.org, linux-doc@vger.kernel.org,
-	linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	longman@redhat.com, lpieralisi@kernel.org, maz@kernel.org,
-	mingo@redhat.com, netdev@vger.kernel.org, pabeni@redhat.com,
-	peterz@infradead.org, radu@rendec.net, robin.murphy@arm.com,
-	steve.wahl@hpe.com, suravee.suthikulpanit@amd.com, tglx@kernel.org,
-	tj@kernel.org, vasant.hegde@amd.com, vincent.guittot@linaro.org,
-	wei.liu@kernel.org, will@kernel.org, x86@kernel.org
-Subject: Re: [RFC PATCH 00/10] genirq/cpuset: Evict unmanaged IRQs from
- runtime-isolated CPUs
-Message-ID: <20261211073532.KVnfCLxJ@linutronix.de>
-References: <20261130033709.2704805-1-kris.pan@intel.com>
- <6335f0ae6c267abd28a5446f6a3b2d482206b496.camel@siemens.com>
- <20261211022149.3041103-1-kris.pan@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWOscncC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A9951F0093B;
+	Fri, 11 Dec 2026 08:07:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796976461;
+	bh=PFa0N6kcYAZfF8rUMPpuzSCf82Y+XieR27HrrqmB0cc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UWOscncCXJjDK2WQM0tdX9dfbawSTd7dGQg7/36x5F95nbTXqkETkXfkAdIa6fjZ5
+	 LPoS402U2giFyZtGZ6swZ7JmfUjVO/qaaTpGdtC82HlRNvhelI3p3FTds0MjX5e6vJ
+	 iD2voTBzFBD8r6wbWhC6BZPuERSoonDiFWqSL0V6+mafsVsUnzMMuU8EnUPgOaoF81
+	 B7FJNQb6So2VCa1VYkMP47cXysC2n1Csamht9T2meIZXhM80JKtXa9GB6KmaUjIanM
+	 lsy66axyuztMbWKPuq8kVLO8csnWqMsmsH0GTTL0mWnlqDpLVQvcQZ6LKjr35Xk5ab
+	 bO8IfvDYBaiPw==
+Message-ID: <sashiko-outbox-262843@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v2] net/sched: sch_frag: guard against same-CPU
+ re-entrancy
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jamal Hadi Salim" <jhs@mojatatu.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <QDISC-R0QC.v2.r0.20261210030600-1@mojatatu.com>
+References: <QDISC-R0QC.v2.r0.20261210030600-1@mojatatu.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -88,35 +60,142 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261211022149.3041103-1-kris.pan@intel.com>
+Date: Fri, 11 Dec 2026 08:07:41 +0000
 
-On 2026-12-11 10:21:49 [+0800], Kris Pan wrote:
-> Hi Florian,
-Hi Kris,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Low] net/sched: sch_fragment() can embed state in stack dst_entry
+  without per-CPU lock
+- [Low] net/sched: stack bloat and duplicated lock logic in recursive
+  sch_fragment()
+- [Low] net/sched: unconditional sch_frag_copy_state() on non-nested
+  sch_fragment() path
+- [Low] net/sched: duplicated locking and redundant this_cpu_ptr() in
+  sch_fragment()
+--
 
-> Thanks for the LPC / RTL summary and the stmmac pointer!
-> 
-> Just a quick heads-up: this [00/10] thread was an accidental WIP
-> posting that I retracted.  The cleaner Phase-1 RFC was posted earlier
-> this week [1] (sorry for missing you, John, and Sebastian on Cc), and
-> Thomas just outlined a 9-step plan to rework the genirq / vector
-> foundation from scratch [2], which should address initial placement and
-> driver affinity hints centrally in the core.
+commit 2e6a85c6e4eb64ae7f52e76631a7a94cf3e7c917
+Author: Jamal Hadi Salim <jhs@mojatatu.com>
 
-Thanks for the update.
+net/sched: sch_frag: guard against same-CPU re-entrancy
 
-> I am reworking the series along [2] now and will make sure the three of
-> you are Cc'd on the next posting -- and please feel free to Cc me on
-> your /proc/irq timing RFC as well.
+This commit records the owning task in sch_frag_data_storage so that
+same-CPU re-entrancy into sch_fragment() skips re-acquiring bh_lock and
+instead saves and restores the per-CPU scratch state on the stack.
 
-Oki.
+Link: https://lore.kernel.org/netdev/20260827092345.2301937-1-fouriezhang@t=
+encent.com/
 
-> [1] https://lore.kernel.org/r/20261208064413.1613273-1-kris.pan@intel.com
-> [2] https://lore.kernel.org/r/87mrqei5u8.ffs@fw13
-> 
-> Thanks,
-> Kris
+> diff --git a/net/sched/sch_frag.c b/net/sched/sch_frag.c
+> index 75ee527509196..31590401ecb31 100644
+> --- a/net/sched/sch_frag.c
+> +++ b/net/sched/sch_frag.c
+> @@ -17,6 +17,7 @@ struct sch_frag_data {
+>  	unsigned int l2_len;
+>  	u8 l2_data[VLAN_ETH_HLEN];
+>  	int (*xmit)(struct sk_buff *skb);
+> +	struct task_struct *owner;
+>  	local_lock_t bh_lock;
+>  };
 
-Sebastian
+[Severity: Low]
+Can sch_fragment() avoid per-CPU storage and locking altogether by
+embedding the per-packet state alongside the stack dst_entry?
+
+sch_fragment() already allocates sch_frag_rt on the stack and attaches
+its dst_entry via skb_dst_set_noref().  Both ip_do_fragment() and
+ip6_fragment() copy that dst to every fragment in ip_copy_metadata() and
+ip6_copy_metadata() before invoking sch_frag_xmit().
+
+Wrapping the packet-local fields with a union of dst_entry, rtable, and
+rt6_info on the stack lets sch_frag_xmit() recover its state with
+container_of(skb_dst(skb), ...) before __skb_dst_copy() overwrites
+skb->_skb_refdst, removing the per-CPU scratch, bh_lock, and copies.
+
+[ ... ]
+
+> @@ -75,6 +76,19 @@ static void sch_frag_prepare_frag(struct sk_buff *skb,
+>  	skb_pull(skb, hlen);
+>  }
+> =20
+> +static void sch_frag_copy_state(struct sch_frag_data *to,
+> +				const struct sch_frag_data *from)
+> +{
+> +	to->dst =3D from->dst;
+> +	to->cb =3D from->cb;
+> +	to->inner_protocol =3D from->inner_protocol;
+> +	to->vlan_tci =3D from->vlan_tci;
+> +	to->vlan_proto =3D from->vlan_proto;
+> +	to->l2_len =3D from->l2_len;
+> +	memcpy(to->l2_data, from->l2_data, sizeof(to->l2_data));
+> +	to->xmit =3D from->xmit;
+> +}
+
+[Severity: Low]
+Should the per-packet fields live in a separate sub-struct instead of
+allocating a full struct sch_frag_data on the stack in sch_fragment()?
+
+sch_fragment() puts a full saved struct, including unused owner and
+bh_lock fields, on the stack in both branches.  Under CONFIG_PREEMPT_RT
+or CONFIG_DEBUG_LOCK_ALLOC this bloats each frame up to MIRRED_NEST_LIMIT
+(4), and CONFIG_INIT_STACK_ALL_ZERO zeros those dead fields every call.
+
+Moving the eight scratch fields into a nested state sub-struct also
+replaces the manual field-by-field copies in sch_frag_copy_state() with a
+plain struct assignment, avoiding missed fields if new ones are added.
+
+[ ... ]
+
+> @@ -98,9 +112,20 @@ static int sch_fragment(struct net *net, struct sk_bu=
+ff *skb,
+> =20
+>  	if (skb_protocol(skb, true) =3D=3D htons(ETH_P_IP)) {
+>  		struct rtable sch_frag_rt =3D { 0 };
+> +		struct sch_frag_data *data;
+> +		struct sch_frag_data saved;
+>  		unsigned long orig_dst;
+> +		bool nested;
+> +
+> +		data =3D this_cpu_ptr(&sch_frag_data_storage);
+> +		nested =3D READ_ONCE(data->owner) =3D=3D current;
+> +		if (!nested) {
+> +			__local_lock_nested_bh(&data->bh_lock);
+> +			data =3D this_cpu_ptr(&sch_frag_data_storage);
+> +			WRITE_ONCE(data->owner, current);
+> +		}
+
+[Severity: Low]
+Why does this re-fetch data with this_cpu_ptr() after taking bh_lock and
+switch to the internal __local_lock_nested_bh() helper?
+
+sch_fragment() runs with BH disabled, so the task cannot migrate across
+__local_lock_nested_bh(&data->bh_lock) and the second this_cpu_ptr() is
+dead code (and if migration were possible, unlocking data->bh_lock later
+would unlock the wrong CPU's lock).
+
+Because sch_frag_data_storage is a DEFINE_PER_CPU variable, this can keep
+using the public local_lock_nested_bh() and local_unlock_nested_bh()
+wrappers.  The lock, owner, save/restore, and unlock sequence is also
+duplicated verbatim in the ETH_P_IPV6 branch and could be factored out.
+
+> -		local_lock_nested_bh(&sch_frag_data_storage.bh_lock);
+> +		sch_frag_copy_state(&saved, data);
+>  		sch_frag_prepare_frag(skb, xmit);
+
+[ ... ]
+
+>  		ret =3D ip_do_fragment(net, skb->sk, skb, sch_frag_xmit);
+> -		local_unlock_nested_bh(&sch_frag_data_storage.bh_lock);
+> +		sch_frag_copy_state(data, &saved);
+
+[Severity: Low]
+Is sch_frag_copy_state() needed when nested is false?
+
+On the common non-nested path in both the IPv4 and IPv6 branches,
+sch_frag_data_storage holds stale values that sch_frag_prepare_frag()
+overwrites and nothing reads after unlock.  Guarding both copies with
+if (nested) avoids two unnecessary copies per packet.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/QDISC-R0QC.v2.r0.20=
+261210030600-1@mojatatu.com?part=3D1
