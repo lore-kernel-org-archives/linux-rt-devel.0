@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011626;
-	b=mYjSPbFgaGUlAQeZ03bPcKHAYEwVw42PGaCJ2+3C5E5IBFCERvKsbBclSzNE2oAPZimD
-	 0OEc6Q36B30bB+ieZIW73DbXAB8m7lAPZCezrpIrZtWLopbWwT9I3iGVXAPVclKAbWPVV
-	 sPNqFAP8e2H3naEILfDg7ekT1XA46Jh0vasEj1z26K4FWQ6B8ZrMn8Byu4TDoOi/WK5Vv
-	 6q8dh8nE3WEM3yJr18s1fuUuV11UIlEqAXeBliLlmXspLCoC65SXIHVvLHc6dE63I299r
-	 p0gYWhUG7VKDtdv4vWJd7BXe6xHQUqibb85PRalK0rSvtyOVj+3SLTQlP4HiBS0szRw==
+	t=1797011666;
+	b=g5UMX3P0sSnDnL9aRIGHAvijWhqTS+Vh77kA13N4AawYpEkr3Y1HLN42wPalJCh4bh/b
+	 3nAXCpQCWMK5rFPzybmxIXPa6ezr87x3vxXfDjnOwtgV0zE63qJBmA2wUaMZ1h/JiP7D9
+	 xVmMQkX+CWrZk8wnrI7MUxLjidpeW1oEMXDj746/dLKmMSKx4RbSIaqm/0WlEp9ya2E6k
+	 BW3TG9dv/p9gr19Ci1iiwN7lMmVn5nNkUsY6kSA7t+JX9JhC1vq9AufQXs+LvJEK06p3r
+	 WvBPvXo381/5rxY/lmVunV5wkH/Ol3Vo7SrDBcaTTaaVViba0fzS5fs8aBRYeHkwmLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011666;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wfapbPdRuQN/bc/cgKHhMkeo0vaLAnX+a8HSTIjpC/w=;
-	b=l/DLG1TitEBCP5YTHnxxJpW9J3CS94EGkitXXVEJRDCalW9FoQk+FRxNTFGAdxOEtkwD
-	 y1JHsTZkUGzlZ9UM7BqRd7r9e5dAAdHOmdNoD76JRMI4GX+SMO++ff0EVpj37kG9EMN49
-	 gDCNbnhlMoSHdoTSsd4SnL0LrbhxYKCBfrn59vDf61POpgj5ZuWIjnKfSmtQgvMpt3iir
-	 H+tK1oJRSHw/ogLpFgg47flhyX1Xg0g3g5COY2G6760P6MGZP2lXHvTr8SAMeChOEh7rE
-	 G5NVdVsFbGAdD6a6bSo4Y0fifkfxywANQZ97/CkYUGuQcNqjPLPEtsi9yqji+ZZxcYg==
+	bh=W5aT03YVQIIdvM8Z5NmX9Sb1X4Yea4/QD6vE3QRG0TA=;
+	b=A7zt2ICru/VkD8mKreincNon1ybS7btdzhU1rS3rdIXRaCTspJbhyLVxfxTZ/Rbza9LU
+	 IbqAVqqTsH9fgfAqX7LuqY4ZPffNP2PQZgtbysBaE2PWad+YUz/CHsFIdJZXjqlH3z49F
+	 WWSt9LpnfDRU0je9fuFORKZaNPM5IzCBugpvn5Qytb/qjdCJgKaqk18MVJWU8+KEsCozF
+	 3lt1so35mwUGdr4EagzvDCLTCyXPYjKi64aJQCORjNB3a2hDo4zTS3RGA5cdWTyZKfkJS
+	 S30wZy7c/A+HSiie9tb1iAYTkFwYpjJF339dsl93zDh80ex+BhyCfFghl13tEYqh31w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zg4dHBJZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZs0iBk4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD279606A336;
-	Fri, 11 Dec 2026 17:53:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC593606A31A;
+	Fri, 11 Dec 2026 17:54:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zg4dHBJZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C4C71F01564;
-	Fri, 11 Dec 2026 17:53:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZs0iBk4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31A4E1F01563;
+	Fri, 11 Dec 2026 17:54:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011626;
-	bh=wfapbPdRuQN/bc/cgKHhMkeo0vaLAnX+a8HSTIjpC/w=;
+	s=k20260515; t=1797011666;
+	bh=W5aT03YVQIIdvM8Z5NmX9Sb1X4Yea4/QD6vE3QRG0TA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Zg4dHBJZpnYVFaWgzkC6ItmfDqbyjA2Cza9NakXX8wZTYE1oNwlox+iMyIXmD0rOj
-	 JdhKZgEuIAcwxCXiSGrDMIW7EfT7KDSo+3XmKhT+Ht9CV7F/cYphmtXEkou9vsh3u8
-	 AATobMVeuuLTuRUwyW6sIRMKzm0/NQFBh9N1F0z4C2IXiS7d8idqOgcj94Z0W319ez
-	 4Y1Akm5cMhdRl8/eVzZ4YsicTSwy61wm4+Jf/uVFOOltM7F/2skrFc0420mkMNzf3W
-	 /IU/O9zQKXEYvYN+2P8pq7MVU89bA36FpXWUq9zuua8N77L5s3BfYYovQlRYFRCTpf
-	 A12gZv07zTmOA==
-Message-ID: <sashiko-outbox-264180@kernel.org>
+	b=BZs0iBk4i1HSAbcE0JI+iheqfqryXwYeXKU5zMMFxtwhk+gLu22aC3O8ALcOTBi03
+	 QhISVD+zQoDHpFkeF90pFBVlU4JAr8Pf3vR3zHbSSAihCmDVvEN2hIMi0uCpaoQTUJ
+	 UtjC+Tm7hhOkhDRxI0FBvD9wiU5AonFgVC6iQXQ6OswkVCtzr6+PQkzOqj/oGabCII
+	 4KNppBLcC4iqimUi7gUdWqNZ2Wd5bcRIA3DpgJRB389oOzegGqiPCFjY90SSwnYYw6
+	 roJx9CP4IfyTBCW7DmfX+qt3V1C1bgbco1D1SVk4lyjPtGJOfuMe3gDWa1R0yFvnOc
+	 wtinssy0WrPuw==
+Message-ID: <sashiko-outbox-264185@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 32/58] sched/deadline: Move a task's bandwidth to
- the root domain it runs in
+Subject: Re: [PATCH v15 36/58] sched/deadline: Add
+ dl_task_keeps_root_domain()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <e605f68247fe9c2b5473f2e6cb414e2719de5813.1797008330.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <b6069acb61593bfe22793fe558ca8f977f78f7a3.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
- <e605f68247fe9c2b5473f2e6cb414e2719de5813.1797008330.git.mathieu.desnoyers@efficios.com>
+ <b6069acb61593bfe22793fe558ca8f977f78f7a3.1797008330.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,223 +61,102 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:53:45 +0000
+Date: Fri, 11 Dec 2026 17:54:25 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] sched/deadline: lockless read order race in
-  dl_task_bw_elsewhere()
-- [Medium] sched/deadline: remote rq->rd cacheline bouncing in
-  dl_task_bw_elsewhere()
-- [Medium] sched/deadline: dl_task_move_bw() races with
-  sched_cpu_activate()
-- [Medium] sched/deadline: dl_task_move_bw() moves departed bw of
-  PI-boosted tasks
-- [Low] sched/deadline: false sharing of wakeup-hot dl_bw globals in
-  .bss
+- [Medium] sched/deadline: dl_task_keeps_root_domain() omits
+  cpu_active_mask check
+- [Low] sched/deadline: TASK_DEAD check before pi_lock in
+  dl_task_keeps_root_domain()
 --
 
-commit e1c574b102c87ef86e4b8fc37cf1764472c8ecd4
+commit 8e9af53d5cedcfccd8bf8420b26dcba0f35821b8
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-sched/deadline: Move a task's bandwidth to the root domain it runs in
+sched/deadline: Add dl_task_keeps_root_domain()
 
-This commit moves a SCHED_DEADLINE task's bandwidth to the root domain of
-the CPU it migrates to or wakes up on when another root domain counts it,
-while blocking those moves during sched-domain rebuilds and the subsequent
-task-list walk.
+This commit adds dl_task_keeps_root_domain() and dl_tasks_hold_bw() so
+cpuset changes can check whether a new CPU mask or domain rebuild would
+take a deadline task out of the root domain counting its bandwidth.
 
 > diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index 97494368db015..2e66ff6404a50 100644
+> index 6493a6b52ed70..7659666848aa6 100644
 > --- a/kernel/sched/deadline.c
 > +++ b/kernel/sched/deadline.c
-> @@ -281,23 +281,59 @@ static unsigned int dl_bw_gen;
->   * with a task may not be the one that counts its bandwidth.
->   * The new root domains count no task yet.
->   *
-> - * Changed under dl_departed_lock.
-> + * Changed under dl_departed_lock. dl_task_bw_elsewhere() reads it
-> + * without the lock.
->   */
->  static unsigned int dl_bw_rebuild_seq;
-> =20
-> +/*
-> + * True while dl_rebuild_rd_accounting() walks the task list: from
-> + * dl_clear_root_domains() until the walk ends. The root domains are fin=
-al
-> + * by then. A task the walk has not reached yet has a dl_bw_gen that is
-> + * not current. Changed under dl_departed_lock. dl_task_bw_elsewhere()
-> + * reads it without the lock.
-> + */
-> +static bool dl_bw_walking;
+> @@ -5522,6 +5522,75 @@ int dl_bw_deactivate(int cpu)
+
+[ ... ]
+
+> +bool dl_task_keeps_root_domain(struct task_struct *p,
+> +			       const struct cpumask *new_mask,
+> +			       const struct cpumask *pending,
+> +			       const struct cpumask *leaving)
+> +{
+> +	const struct cpumask *span, *user =3D cpu_possible_mask;
+> +
+> +	if (!dl_bandwidth_enabled() || !task_has_dl_policy(p))
+> +		return true;
+> +	/* A dead task does not run again, so its mask does not matter. */
+> +	if (READ_ONCE(p->__state) =3D=3D TASK_DEAD)
+> +		return true;
+> +	/* pi_lock also protects p->user_cpus_ptr. */
+> +	guard(raw_spinlock_irqsave)(&p->pi_lock);
+> +	guard(rcu)();
+> +	span =3D dl_task_bw_span(p);
 
 [Severity: Low]
-Should dl_bw_gen, dl_bw_rebuild_seq, and dl_bw_walking be marked
-__read_mostly to avoid false sharing with dl_departed_lock and
-dl_nr_bw_tasks?
+Can checking TASK_DEAD before taking p->pi_lock race with an exiting
+deadline task clearing its parameters?
 
-These globals are now read on every SCHED_DEADLINE wakeup and migration via
-dl_task_bw_elsewhere() -> dl_bw_move_blocked(), while sitting contiguously
-in .bss with dl_departed_lock and dl_nr_bw_tasks.  Any concurrent deadline
-task creation, exit, or 0-lag release that touches dl_departed_lock or
-dl_nr_bw_tasks invalidates that cacheline for unrelated wakeups.
+do_task_dead() sets TASK_DEAD under p->pi_lock, then __schedule() runs
+dequeue_task_dl() -> task_non_contending() -> __dl_clear_params() under
+rq->__lock without p->pi_lock:
 
-[ ... ]
+CPU0                                CPU1
+dl_task_keeps_root_domain(p)
+  READ_ONCE(p->__state) !=3D TASK_DEAD
+                                    do_task_dead()
+                                      set_special_state(TASK_DEAD)
+                                      __schedule()
+                                        lock(rq->__lock)
+                                        ... -> task_non_contending()
+                                          __dl_clear_params()
+                                            dl_se->flags =3D 0
+                                            WRITE_ONCE(dl_se->dl_bw, 0)
+  lock(&p->pi_lock)
+  dl_task_bw_span(p)
+    dl_task_bw_rd(p)
+      read p->dl.flags, dl_bw       <-- data race
 
-> @@ -3064,11 +3108,84 @@ select_task_rq_dl(struct task_struct *p, int cpu,=
- int flags)
->  	return cpu;
->  }
-> =20
-> -static void migrate_task_rq_dl(struct task_struct *p, int new_cpu __mayb=
-e_unused)
+This causes a data race on p->dl.flags (via dl_entity_is_special()) and
+p->dl.dl_bw, and can spuriously fail a concurrent cpuset write with
+-EBUSY.  Moving the TASK_DEAD check under p->pi_lock, as
+dl_task_leaves_span() does, serializes against set_special_state().
 
-[ ... ]
-
-> +static bool dl_task_bw_elsewhere(struct task_struct *p, int cpu)
-> +{
-> +	int bw_cpu =3D READ_ONCE(p->dl.dl_bw_cpu);
-> +
-> +	if (bw_cpu < 0 || !p->dl.dl_bw || !cpu_active(cpu) ||
-> +	    !cpumask_test_cpu(cpu, &p->cpus_mask) || dl_bw_move_blocked(p))
-> +		return false;
-
-[Severity: Medium]
-Can dl_task_bw_elsewhere() and dl_task_move_bw() move a task's bandwidth
-into def_root_domain while a CPU is coming online?
-
-In sched_cpu_activate(), set_cpu_active(cpu, true) runs before
-cpuset_cpu_active() reaches partition_sched_domains_locked() ->
-dl_bw_rebuild_begin().  During that window, cpu_active(cpu) is true and
-dl_bw_rebuilding() is false, while cpu_rq(cpu)->online is still 0 and
-cpu_rq(cpu)->rd still points to def_root_domain:
-
-CPU0 (hotplug)                     CPU1
-sched_cpu_activate(cpu)
-  set_cpu_active(cpu, true)
-  cpuset_cpu_active()
-    ...                            migrate_task_rq_dl(p, cpu)
-                                     dl_task_bw_elsewhere(p, cpu)
-                                     dl_task_move_bw(p, cpu)
-                                       __dl_add(def_root_domain, ...)
-                                       dl_record_bw_cpu(&p->dl, cpu)
-                                       // dl_bw_def =3D true  <-- wrong rd
-    partition_sched_domains_locked()
-      dl_bw_rebuild_begin()
-      ...
-      dl_rebuild_rd_accounting()
-
-With isolcpus=3Ddomain, if p is no longer queued on cpu when
-dl_rebuild_rd_accounting() runs, dl_task_rebuild_cpu() follows the flipped
-dl_bw_def =3D=3D true and assigns p's bandwidth to an isolated CPU in
-def_root_domain, corrupting accounting for both root domains.  Checking
-READ_ONCE(cpu_rq(cpu)->online) in dl_task_bw_elsewhere() and
-dl_task_move_bw() would keep bandwidth out of a transient def_root_domain.
-
-> +	return READ_ONCE(p->dl.dl_bw_gen) !=3D READ_ONCE(dl_bw_gen) ||
-> +	       rcu_access_pointer(cpu_rq(bw_cpu)->rd) !=3D rcu_access_pointer(c=
-pu_rq(cpu)->rd);
-> +}
+> +	/*
+> +	 * Already out of that root domain, or counted nowhere: this change
+> +	 * takes nothing out. Test cpus_mask: in a migrate_disable() section,
+> +	 * cpus_ptr holds one CPU.
+> +	 */
+> +	if (!span || !cpumask_intersects(span, &p->cpus_mask))
+> +		return true;
 
 [Severity: Medium]
-Could dl_task_bw_elsewhere() pair a stale dl_bw_cpu with a newly updated
-dl_bw_gen and falsely return false?
+Should this intersection also mask with cpu_active_mask?
 
-dl_add_task_root_domain() updates p->dl.dl_bw_cpu then p->dl.dl_bw_gen
-under p->pi_lock and dl_departed_lock without holding rq->__lock.
-Meanwhile, sched_ttwu_pending() -> ttwu_do_activate() -> task_woken_dl()
-(and push_dl_task() / pull_dl_task() -> migrate_task_rq_dl()) call
-dl_task_bw_elsewhere() holding only rq->__lock.  Because
-dl_task_bw_elsewhere() loads p->dl.dl_bw_cpu before p->dl.dl_bw_gen, this
-interleaving breaks even on strongly ordered CPUs:
+Offline CPUs stay in def_root_domain.span (via rq_attach_root()) and in
+p->cpus_mask for top_cpuset tasks.  If a sleeping deadline task counted
+in def_root_domain was already moved off its active CPUs (e.g. via
+sched_setaffinity() with admission control off), an offline CPU matches.
 
-CPU0 (wakeup on def_root_domain)   CPU1 (rebuild walk)
-task_woken_dl(rq0, p)
-  dl_task_bw_elsewhere(p, 0)
-    bw_cpu =3D p->dl.dl_bw_cpu (=3D 2)
-    // CPU 2 went offline -> def_rd
-                                   dl_add_task_root_domain(p)
-                                     dl_record_bw_cpu(&p->dl, 3) // rd_hk
-                                     p->dl.dl_bw_gen =3D G
-    dl_bw_move_blocked(p) // false
-    p->dl.dl_bw_gen !=3D dl_bw_gen
-      // G =3D=3D G (false)
-    cpu_rq(2)->rd !=3D cpu_rq(0)->rd
-      // both def_rd  <-- returns false
+Because cpuset callers pass active-only masks for new_mask and pending,
+dl_task_keeps_root_domain() then returns false and spuriously rejects
+cpuset partition or cpuset.cpus changes until the task wakes up.
 
-dl_task_move_bw() is skipped, leaving p running in def_root_domain while
-its bandwidth is counted in rd_hk, which lets def_root_domain over-admit
-deadline tasks and miss deadlines.  On weakly ordered architectures,
-writers also need smp_store_release() on p->dl.dl_bw_gen paired with
-smp_load_acquire() before reading p->dl.dl_bw_cpu.
-
-[Severity: Medium]
-Does dl_task_bw_elsewhere() cause cross-CPU cacheline bouncing on every
-SCHED_DEADLINE wakeup and migration?
-
-migrate_task_rq_dl() and task_woken_dl() now call dl_task_bw_elsewhere()
-unconditionally, even on single-root-domain systems, and p->dl.dl_bw_cpu is
-never updated on intra-root-domain migrations.  Because admission and
-rebuild helpers pick the first active CPU in the task's mask, many deadline
-tasks share the same dl_bw_cpu (often CPU 0).
-
-In struct rq, rd shares a 64-byte cacheline with ticks_without_resched,
-membarrier_state, balance_callback, and idle_balance, which the remote
-bw_cpu dirties on every sched_tick().  Reading cpu_rq(bw_cpu)->rd on every
-wakeup and migration pulls that dirty cacheline across the interconnect and
-adds latency jitter to SCHED_DEADLINE workloads.
-
-[ ... ]
-
-> +static void dl_task_move_bw(struct task_struct *p, int new_cpu)
-> +{
-> +	struct dl_bw *dl_b;
-> +	int cpu;
-> +
-> +	if (dl_entity_is_special(&p->dl) || !p->dl.dl_bw)
-> +		return;
-> +
-> +	guard(raw_spinlock)(&dl_departed_lock);
-> +	cpu =3D p->dl.dl_bw_cpu;
-> +	if (cpu < 0 || dl_bw_move_blocked(p))
-> +		return;
-> +	if (p->dl.dl_bw_gen =3D=3D dl_bw_gen) {
-> +		if (rcu_access_pointer(cpu_rq(cpu)->rd) =3D=3D rcu_access_pointer(cpu_=
-rq(new_cpu)->rd))
-> +			return;
-> +		dl_b =3D dl_bw_of(cpu);
-> +		raw_spin_lock(&dl_b->lock);
-> +		__dl_sub(dl_b, p->dl.dl_bw, dl_bw_cpus(cpu));
-> +		raw_spin_unlock(&dl_b->lock);
-> +	}
-> +	dl_b =3D dl_bw_of(new_cpu);
-> +	raw_spin_lock(&dl_b->lock);
-> +	__dl_add(dl_b, p->dl.dl_bw, dl_bw_cpus(new_cpu));
-> +	raw_spin_unlock(&dl_b->lock);
-> +	dl_record_bw_cpu(&p->dl, new_cpu);
-> +	WRITE_ONCE(p->dl.dl_bw_gen, dl_bw_gen);
-> +}
-
-[Severity: Medium]
-What happens when a PI-boosted task with !task_has_dl_policy(p) reaches
-dl_task_move_bw()?
-
-A SCHED_DEADLINE task that switches to SCHED_OTHER before its 0-lag time
-keeps its departing p->dl.dl_bw in its original root domain until
-inactive_task_timer() fires.  If it then moves to another root domain and
-is PI-boosted back into dl_sched_class by a deadline donor on an rt_mutex,
-it runs on the donor's reservation (pi_of(&p->dl)), yet a wakeup or
-migration calls dl_task_move_bw() because p->dl.dl_bw is still non-zero.
-
-That subtracts the departing bandwidth from the original root domain before
-0-lag time (allowing over-admission there) and adds it to the destination
-root domain via __dl_add() without an admission check.  If the destination
-exceeds capacity, __dl_update() underflows unsigned u64 rq->dl.extra_bw,
-causing grub_reclaim() to reclaim at the maximum rate on an overcommitted
-CPU until 0-lag time.  Skipping tasks with !task_has_dl_policy(p) in
-dl_task_bw_elsewhere() and dl_task_move_bw() would keep departing bandwidth
-in its original root domain.
+Using cpumask_intersects_and(span, &p->cpus_mask, cpu_active_mask), as
+__dl_task_bw_move_cpu() does, avoids matching offline CPUs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
-t.mathieu.desnoyers@efficios.com?part=3D32
+t.mathieu.desnoyers@efficios.com?part=3D36
