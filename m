@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957680;
-	b=h+Lx43FpFiOlkOAI2AiGZKYZzWRsv/Df4wxW6ArALrZnqu+yJE2NZhbz44oDFk3sgc+0
-	 e0au7SDLEUeQkH2/BY3g+GvxqiQA48HGIfM6vOKUpY6t3zxrwJWaH1aWz2Gw6VtN1Qj1l
-	 f4VPu5JuaCY1VSn8B/lSxLQkQ0VTADfXuSt0Hk3Jh4LdAVbwyAiIbYbL383pFTtaq6ySB
-	 ZHrkhDb8h4IEn5oNIRzQdWt0q2S7vsIlDwuevvdudvzBR5J4ycQfOkPCobOxntzDn2Fky
-	 Me3XHFp6FTpV2OfNbbhfZbXOnQ+2oBCd8ngIRXJJJbKSwFWDcfMJzO0O6T2BLmatTmA==
+	t=1796958046;
+	b=eBpIcHJAx3+nDrcq+jBQKk75Sj/n/5nFYJGf/G6BuklTiLCioPWsB+TNfmNaZdYDI5q0
+	 +0hV7b+52SMRyyIwCumhA0YWxfJ/jIgoUks4Cad9GbtvS5XKWx4ZoLu6xp9XVplpxhi34
+	 gapYTt9t8rfOO/OQi+v6kAUX3O4aOHX/O8WaXUafD4/B//vAgSGi2SnQEZH5F/dmWmj5E
+	 aG3s8qpp4DVRXbDt8EFLdFgfgGdx9iO9EtIYb2+nVMvDnBW/z8uQfDUzoKWqSGJVr+jmv
+	 gKNF386KaARHbVAtu1iuQGVq0UG9hWn/0lkx82j7MZFy7AGlaVk/DDG25BUVzgnHnjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957680;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=j5+cNqKZDi3+0szvZEcxICmloIDZPHIKlBGal5XS3bQ=;
-	b=Xgvf5W/Ri8fU+etIsRHd1fF0J+o3OKoWmIL9CmveQicUej8SqUgVGIrKRUVaVOnl68Ye
-	 OG5qG/UsBHXJDqz0m355R1graKauvYXTUll9Wu9lt3Jy8WFq9nsRCac97MH/WRaHArvcI
-	 2jjUFyDcJ9pVOlkwRvwA1s9iFZDlzwECkAuUG0qdqV/xbZa1YpOz8v0aV08w6VVLU8Y5z
-	 pH5r731ro7dXvmD4XWum3Knv/BO45sJuO3ka0no0NQsUrBBoXMURjCZ33Yd02hYO1dpI5
-	 EGq+UR+1tyrbeeO+9UnRl4YS+Tb1LdcXpM1kI9wYqkmK9HSAmWxRM+ivCVQyROjdHHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796958046;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=MxjxW5GiaBchKxEwwtfqUrJFHJX+HwdTIZIROrIrEXw=;
+	b=S4TXxbGKj6vpYcWwEq6fqkkgPU6uDJjcwIZRy+hQBSX8HR+Gt0OT++pPcUsUtbnoYNS/
+	 VWHsQuq8MTaxnJdbcE4Hu+eiO/fbACtdti+3yd6KYxWt2flu4fpRLTPCCs+Q4gawHX3fr
+	 hW4rrcjesms0ZIlmrc9t2Qausg3uD224VFm8b5TnMN4koEe3fjMmKuB7iUVg37dREd+1c
+	 9shJbDWCGtzKcEPCMhWCaevuhkNnPK7fOxmhnfeQdB5xe8d9z25aKi5E7tsvFFkh1tOVF
+	 4W/vVoldC558Lb9B3cmjq7JlPrsnFLPsgqwkktEZIsj5DrdE66a3OviwLadPqxuhd1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyqgpglA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--surenb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WYEueOUC;
+	arc=none smtp.remote-ip=74.125.82.72
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 918CF606A31A;
-	Fri, 11 Dec 2026 02:54:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A79606A330
+	for <linux-rt-devel@lists.linux.dev>; Fri, 11 Dec 2026 03:00:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2A79606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--surenb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyqgpglA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1350D1F0092B;
-	Fri, 11 Dec 2026 02:54:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796957680;
-	bh=j5+cNqKZDi3+0szvZEcxICmloIDZPHIKlBGal5XS3bQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dyqgpglA0f2ci+7vVEZQkZwsu1vMN7AArsZz8q+xVn1bs4SN7zXWTLGnHtqSbfP9/
-	 1DapXCXrIs7Nvpsybj57Q5d+akjuOxmhKYzNIlU8r2L+m6To353wX7qju94JgpaMZe
-	 ncbzJDwGqQ1/kYgpIlbV1ZuC/JxEXCBELBgPnYSeB2oiabKD9g77L0gqATiFXmCvWx
-	 JNf/rjdXAmfBRJecXdX0InZI2Wug3tNjV5AHNG08ETPWhNk7/cdcFDSjp7N4dp77FY
-	 Tf+UTKLiPdWaISTB1aXKB8DcNVruOdbI89bJTjqEK9/xZxsTtKlUvHOmNhCvNlJ8yU
-	 c2cGPFZduMhyQ==
-Message-ID: <sashiko-outbox-262402@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] pinctrl: ingenic: Use raw spinlock for regmap
-Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261211024602.514080-1-shanshanzhang711@gmail.com>
-References: <20261210100914.417267-1-shanshanzhang711@gmail.com>
- <20261211024602.514080-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WYEueOUC
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5cd84292dso15338c88.0
+        for <linux-rt-devel@lists.linux.dev>; Thu, 10 Dec 2026 19:00:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796958045; x=1797562845; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MxjxW5GiaBchKxEwwtfqUrJFHJX+HwdTIZIROrIrEXw=;
+        b=WYEueOUCRg7g7zpw7gP6AxvqVj9XVFK/+thVRqukXT5eiHAzhrJszduDPHPHpm+1Bl
+         KFHXZoHj8IpAZB+sz2fvPHDdQpxePIbWG78W2Pu7LvEQ9OMHECLOQMaWBc3Yh83yBU4f
+         8u9rt+iREkbWEvzbZBNXLWHTbnaXq1u7KPg51gnvhs7eAwUW1ChJ8C1MOHSrx6kztGNT
+         SXehQqZBoU95j1a++O/B5k6GCAbNbHSjM2TId6KTGhwMSLMKNiJ9IdRoSNyUC+1g52eO
+         OebtVFTUyJCcXHhJuKObh8qr72Zz5hW4TQe3WUxBcq8QhzVs3F6hZ86b6CYSFv63mAw0
+         mTEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796958045; x=1797562845;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MxjxW5GiaBchKxEwwtfqUrJFHJX+HwdTIZIROrIrEXw=;
+        b=ioNzUT88Lqo9q7TT3lNahUUn4w6R2OtlgZZtj6+wVli22t/n5cum5PbKfJh46YFEnb
+         KLFdPB60roo/PKBETNvEbEgP6vD7OZVCOKW/FNWQs10V/WggjZWepItKgLyqYM+YN71W
+         vUM9AlWGn9Bf3Nn7h5QSgA1XLjK/UWwhUdE3Wvd6xEWq0rGmClHcoYm4FsersApE6g3J
+         mn/llf8squRYtx2cmmPgejYAJmawGcMXRd6I7MTmQSE/oINSaJRxVdotHi2T2ZempbHr
+         L01wrWbX+afP+fE/oHUK0hdtRZv2JCsA9D7PB+4u8ZPC8TwtuRgtG2ehJnPD10zSfLiP
+         Od4Q==
+X-Forwarded-Encrypted: i=1; AL+hErECisnIDNTot7AynRhv+0+iIGRpnHpj1dXX0L+IJOKILQSxv6gDsFhJcWGw8iJ8Mh/qgkUZvLVlHSVQOYw51g==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8RvuP0eE2levm4BmWaJnOVykymfCNhKRZpKuVVGMlfBU6+CNcY
+	ZuNXPg0aUQRJxQbWqPj/HA+E3gUr7pjZvelb9+JypH5Vm1U0sCwfn2DHKaR4GuXDS/0/kSK6Sbw
+	rRhzSlA==
+X-Received: from dldyr5-n2.prod.google.com ([2002:a05:701b:4505:20b0:18c:3061:3bca])
+ (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7023:e4a:10b0:190:716:4822
+ with SMTP id a92af1059eb24-1b618e73552mr228427c88.8.1796958044698; Thu, 10
+ Dec 2026 19:00:44 -0800 (PST)
+Date: Thu, 10 Dec 2026 19:00:38 -0800
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -59,49 +75,52 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 02:54:39 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211030041.2301648-1-surenb@google.com>
+Subject: [PATCH v3 0/3] alloc_tag: fixes for module tag area handling and the
+ show_mem() report
+From: Suren Baghdasaryan <surenb@google.com>
+To: akpm@linux-foundation.org
+Cc: david@kernel.org, hao.ge@linux.dev, liam@infradead.org, vbabka@kernel.org, 
+	hannes@cmpxchg.org, brendan.jackman@linux.dev, ziy@nvidia.com, 
+	bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org, 
+	pasha.tatashin@soleen.com, pyyjason@gmail.com, usamaarif642@gmail.com, 
+	surenb@google.com, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] pinctrl: ingenic: Cc stable v4.20+ tag predates regmap
-  use_raw_spinlock
---
+This series fixes three issues in memory allocation profiling which were
+reported by Sashiko.
 
-commit 28683c68f1d54596a387184c8bf162fdb7090627
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+Patches 1 and 2 fix the error handling while operating on the maple tree
+which tracks the areas reserved for module allocation tags. Patch 3 fixes
+the locking used by the "Memory allocations" report in __show_mem(), which
+can be called from any context, including hardirq or NMI as well as on
+PREEMPT_RT. It also moves top allocation reporting code from __show_mem()
+into separate alloc_tag_show_top_users() function.
 
-> pinctrl: ingenic: Use raw spinlock for regmap
->
-> The Ingenic GPIO irqchip callbacks run in atomic context: irq_mask(),
-> irq_unmask(), irq_enable(), irq_disable(), irq_ack() and irq_set_type()
-> are invoked by genirq with the raw interrupt descriptor lock held, and
-> the chained parent handler enters the same raw context before calling
-> the GPIO domain.
->
-> These callbacks reach the MMIO regmap through ingenic_gpio_set_bit()
-> and ingenic_gpio_read_reg().  On PREEMPT_RT, the default regmap
-> spinlock_t is sleeping, so regmap_write(), regmap_update_bits() and
-> regmap_read() can sleep in this raw atomic context.
->
-> Because the MMIO bus uses fast I/O, setting .use_raw_spinlock makes
-> regmap use a raw spinlock.  The protected sections only perform short
-> MMIO accesses; behavior on non-RT builds is unchanged.
->
-> Fixes: e72394e2ea19 ("pinctrl: ingenic: Merge GPIO functionality")
-> Cc: <stable@vger.kernel.org> # v4.20+
-> Reviewed-by: Paul Cercueil <paul@crapouillou.net>
-> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+The series is based on mm-unstable.
 
-[Severity: Low]
-Should the stable tag be # v5.15+ instead of # v4.20+?
+Changes since v2 [1]:
+- Added Reviewed-by, Hao Ge
+- Refactrored top allocation reporting in __show_mem() into
+  alloc_tag_show_top_users() that holds alloc_tag_cttype->mod_lock
 
-struct regmap_config gained use_raw_spinlock in v5.15 via 67021f25d952
-("regmap: teach regmap to use raw spinlocks if requested in the config").
-Cherry-picking this patch onto older stable trees like v5.10.y will fail
-to build unless that commit is also listed as a prerequisite.
+[1] https://lore.kernel.org/all/20261209020219.509452-1-surenb@google.com/
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211024602.5140=
-80-1-shanshanzhang711@gmail.com?part=3D1
+Suren Baghdasaryan (3):
+  alloc_tag: preserve the error when reserving a module tag area fails
+  alloc_tag: do not leak module tag areas when removing them fails
+  mm/show_mem: avoid unsafe locking when reporting allocation profiling
+
+ include/linux/alloc_tag.h |   8 +--
+ mm/alloc_tag.c            | 115 +++++++++++++++++++++++++++++++++-----
+ mm/show_mem.c             |  35 +-----------
+ 3 files changed, 105 insertions(+), 53 deletions(-)
+
+
+base-commit: 65d3f40242fb4fe895681d992c413336cf2ff910
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
