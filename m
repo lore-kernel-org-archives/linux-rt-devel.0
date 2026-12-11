@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797008626;
-	b=NKgmiMsbmkMHhhkoG208wkZ5ErsH8dKL7EmTarxUfB0hv6CSWuHU5IFzZulc0/BdGZb9
-	 2YTkRl7OuwcUcfLnI9ZJrtV0D+fzA40tvlN5t5hta/vxeBiDS0CIWYu15NF/nkVLmVgLE
-	 0GF1zjI0GWdks26Lsok3I/Yg/zPstmXVwnr4PD+Zfzn3fkPQoXCbr05b6ZuzawVncqjtD
-	 isJxFSxYMrUKaiMh2BPbPcuXmJdgv2FOl1FonRpupJldvXmnSeLT8/YYgPJ5oEvDRgnZB
-	 AsiKZmH5YcBI3CjJkWVLqn4VLlEv9jGp+e6NsVwhtN2Y1Z5l2jS5ZZJyKtdtede3i+Q==
+	b=ASXVUrZF9TH6dOaDlN66LJX2T+XUEQogHPPuWJuIv3mFTySYXcIaUb6UQRw9p3Pd3/FJ
+	 cXuqnoZ3E9T1+uZWpeUWQIA8DpgT2FbxrW6D0xN0qtKFk6dgujZqYorUu7BaoNR9OjqVL
+	 DuSJZZZxNnJFbrTOUMtcHGkOhDJ1gca05Jr0cSrUfHi0gbQVNU54T2GtBJ+ZEGcDC5fv0
+	 WIkXytp7DvPNV2dHnLYr2VBLf9pGENt/kNlfuKPTCpvPw5P4V6pIGMc7x/pbAQNHioQCI
+	 tdl7jWCURsK37UfehBu+R7T81TYCdhqB2ayKRnw/oUqLSvIilU9vcnWkLxZgK2M71rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797008626;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Ucagnz8gtSdIywVGvvSOyuF05UoLrqe0VbB6EuFL9Ao=;
-	b=IAvp9VuCbSTZ6MtB+FtU1GObNxgflbc4smj4X0HQL8eGirfq7JDR+76B6rBqiCsDCK/W
-	 m3ebhkxTbQEOavUYZkIAQP4wSLGDftT5P5vYijTXS5eA9c659jsvnU/BNKrv3zR7Iy3TO
-	 iz07ro/fQddbM9+DP+yDbyTRdmdKgVKLLXhUYL1HsVHW/IwkpOQy2bSv1Tkp0bczMGdr+
-	 Bg7M+0lHRhoE/kuclgq/xmkV9BW9MsUSq5GBM38qs2YsoMLBJm8HQ9ScU6V6qBv5DJSyG
-	 zYis14mHhMBB46cKCyoLFgehOdRcHufsTS+OjcnN0gX3RZo+ZURMAdBhtjGM6UgHc5A==
+	bh=FR7i2jIjZfbAEYmdQ63n5Smoomkqu5fxxMB5oww8IRY=;
+	b=W65RLJtKD/vzf1b1NEd/zEQJBdBKko3k9/mwMYi3fnCQiLG9tjj25E11Y+AvU1l8geim
+	 DBJ9UC7tO2BYY7N4dao3lE8YJrPWU4NIVYIvDJyM1uKmVK9IdVh/vwvSSN4u+KytMjBr1
+	 N7rM0IBrMrR0KPCZDuhl75SFvpewFU0kvlQVZJDRbSwfUfy4Sa+siudlAbwhMG4GeZS+n
+	 FJKaLOXeOPX8KfhhNRVzMZZvTPOJ52csHvYy3caTrG3tS92KH+sPsAgMk+4YJgIpKmDYg
+	 oP3awJvXusk/i0yuy/i8rXRxcIUhnaBflBwxEtMtN0lDEwCVk+twJqwAlxfUBMhjTwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Vp+VaBXw;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=VLr32aXu;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A689360A2620
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E6160A2626
 	for <linux-rt-devel@lists.linux.dev>; Fri, 11 Dec 2026 17:03:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A689360A2620
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8E6160A2626
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Vp+VaBXw
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=VLr32aXu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797008619;
-	bh=Ucagnz8gtSdIywVGvvSOyuF05UoLrqe0VbB6EuFL9Ao=;
+	bh=FR7i2jIjZfbAEYmdQ63n5Smoomkqu5fxxMB5oww8IRY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Vp+VaBXwy5rsHnNio2w7Rf2Uv9tbws3D6/ZvJiDWe+RQG9Eqi3R03e/KJPYVEA7Hk
-	 sN7SUxtbgfQHEhB8CCe+RhFcS5PzZ7If3WYizAWkF6NHfpfq5JJK2m3flC8imnR4cC
-	 aQkMi8vEPzX1/4diSNHCpAH9tvgdxWGjMRg2YhdYdZbGcudZe+/VtE9Iv4Q/p1WIds
-	 shuJAekhqIkbKS2tp9Xfn2rp6zqrgqLELHcbW/ZyD7D/VDNC1Cg+2z1Xtv781ZkjQO
-	 BsdrkDOYZ6zp8siTd4i60e3DUOr4rFfmk91wdlHkfB2SBGJ00zRxgJd8ZphMfy5cz5
-	 /ZpJ0qb22ubDw==
+	b=VLr32aXu0Cx4Mws4qzFH20D6R/4BbcM9xeuGhTiArTcqxkk85rJbijKf4i303cb45
+	 /HW8w9ALtuCMdBFvhg8pQLlmnl2T+iTdhyPbYBJ/jkyxPsqX61N6C42A9MsJyhg0fB
+	 7PefxPwXDE7v4E9wpwz6HVstBkHe1EvtwfXoOA+L9IxtSE0gmGGOYKopXQPZMdap+7
+	 lcc+ZXcFOVYEecjh36LkT6uLQs8i1vS2j/tE/QpfVhSpaBsoULtK4ODZTCp4WuKNeN
+	 UUARJlf1qcuRewgEtAX5+AOg97G3YfVTW9AaTatcKssa7R3jmy0kPo3mt6gs/38hY2
+	 /5gx2Lcq1/EBg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB31fjmzdyQ;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB32wtrzdRM;
 	Fri, 11 Dec 2026 12:03:39 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v15 16/58] sched/deadline: Admit a sleeping task in the root domain it runs in
-Date: Fri, 11 Dec 2026 12:02:51 -0500
-Message-ID: <86f4bbe48d05343b030299fe3b825efa0db7c4b8.1797008330.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v15 17/58] sched/deadline: Leave a released dead task out of a rebuild
+Date: Fri, 11 Dec 2026 12:02:52 -0500
+Message-ID: <029c2c2399058f879ea8cd162f540e069d8c7915.1797008330.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
@@ -101,155 +101,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Admission control works per root domain. sched_setattr() and
-sched_setaffinity() test the root domain of the CPU a task is on. The
-affinity mask of a deadline task must hold every CPU of it. For a task
-that enters the class, sched_setattr() also wants room there. This
-assumes that the task runs there. But a sleeping task stays on the CPU
-it last ran on. After a cpuset move or a CPU offline, that CPU can be
-out of the mask, or offline.
+A rebuild of the root domains' accounting clears total_bw. Then it
+adds the dl_bw of each deadline task it finds. The walk of the task
+list, added earlier in this series, finds a dead task until it is
+reaped. By reading, the walk of each cpuset in mainline finds one too
+during its last schedule, if its process has other live threads. This
+holds since commit d245698d727a ("cgroup: Defer task cgroup unlink
+until after the task is done switching out").
 
-These calls then fail until the task wakes up:
- - sched_setattr() returns EPERM for a deadline or fair task moved into
-   a partition while it sleeps.
- - sched_setaffinity() would return EBUSY for a deadline task moved
-   into a partition while it sleeps, whatever the mask. The cpuset
-   limits the mask to the partition.
- - sched_setattr() returns EBUSY for a fair task asleep on an offline
-   CPU. Without isolcpus=domain, the default root domain of that CPU
-   has no active CPU.
+At its last schedule, a dead task past its 0-lag time releases its
+bandwidth. Then it sets dl_bw to 0, under the same rq lock.
+dl_add_task_root_domain() took that lock, so it never saw the task in
+between. Commit 318e18ed22e8 ("sched/deadline: Walk up cpuset
+hierarchy to decide root domain when hot-unplug") reads the root
+domain from the cpuset of the task. It no longer takes the rq lock.
 
-Fix this by testing the root domain in which the task will run. For a
-deadline task, that is the root domain which counts its bandwidth.
-Since commit 7f51412a415d ("sched/deadline: Fix bandwidth check/update
-when migrating tasks between exclusive cpusets"), a cpuset attach moves
-the bandwidth there. It does so when the destination cpuset is one root
-domain. Later in this series, "cgroup/cpuset: Reserve the bandwidth in
-the root domain a task moves to" covers the other cases. For other
-tasks, it is the root domain of an active CPU of the task's mask.
+T exits on CPU 0, and CPU 1 rebuilds the accounting. bw is the dl_bw
+of T, and dl_bw_cpu the CPU recorded with it:
 
-sched_setattr() now succeeds in these cases if that root domain has
-room. sched_setaffinity() accepts a mask that holds the CPUs of the
-partition. Nothing changes for a task on an active CPU of its mask, in
-the root domain that counts it.
+  CPU 0 (T)                                  CPU 1 (rebuild)
 
-Test cases added later in this series reproduce the sched_setattr()
-cases. They fail without this patch, and pass with it when no CPU is
-isolated. The sched_setaffinity() case was found by reading.
+  do_task_dead(): TASK_DEAD, under pi_lock
+  __schedule(): T's rq lock taken
+    task_non_contending(T)
+      dl_task_release_bw(T)
+        total_bw -= bw
+        dl_bw_cpu = -1
+                                             dl_rebuild_rd_accounting()
+                                               dl_clear_root_domains()
+                                                 total_bw reset
+                                               dl_add_task_root_domain(T)
+                                                 T's pi_lock taken
+                                                 dl_bw != 0
+                                                 total_bw += bw
+      dl_release_params(T): dl_bw = 0
 
-Fixes: 332ac17ef5bf ("sched/deadline: Add bandwidth management for SCHED_DEADLINE tasks")
+The walk skips a task that released its bandwidth after the clear. T
+released it before, so the walk counts bw again, and nothing releases
+it. Until the next rebuild, sched_setattr() would fail with EBUSY for
+a deadline task that fits in the root domain. Taking one of its CPUs
+offline could fail too. This needs a deadline task to exit while a
+CPU hotplug or a cpuset partition change rebuilds the accounting.
+
+Fix this by leaving out a dead task with no CPU recorded. The release
+clears dl_bw_cpu under dl_departed_lock, which the walk holds. So the
+walk needs no extra lock per task.
+
+These earlier patches of this series go to stable with this one:
+- "sched/deadline: Keep departing bandwidth across a root domain
+  rebuild"
+- "sched/deadline: Rebuild the root domains' accounting from the task
+  list"
+- "sched/deadline: Record the root domain holding a task's bandwidth"
+
+The Sashiko AI review of this series found this window, by reading.
+
+Fixes: 318e18ed22e8 ("sched/deadline: Walk up cpuset hierarchy to decide root domain when hot-unplug")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 36 +++++++++++++++++++++++++++---------
- kernel/sched/syscalls.c | 21 +++++++++++++++++----
- 2 files changed, 44 insertions(+), 13 deletions(-)
+ kernel/sched/deadline.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 393841ada427..dc45753f811e 100644
+index dc45753f811e..d285a12db42c 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -3714,19 +3714,37 @@ static unsigned int dl_task_root_domain_cpu(struct task_struct *p)
- }
- 
- /*
-- * Return a CPU of the root domain that admits new parameters for @p, in
-- * sched_dl_overflow(). It is the CPU recorded with the bandwidth of a
-- * deadline task, if that bandwidth is counted and not 0. Else it is the
-- * CPU @p is on. The caller holds the rq lock of @p. It also holds
-- * cpuset_mutex, or dl_accounting_mutex without cpusets. So no rebuild
-- * writes the record meanwhile.
-+ * Return a CPU of the root domain in which @p will run, to admit new
-+ * parameters for @p. A sleeping task can still be on a CPU out of its
-+ * mask, or offline. So for a deadline task whose bandwidth is counted
-+ * and not 0, return the CPU recorded with it. Else return the CPU of @p
-+ * if it is active and in its mask. Else return an active CPU of that
-+ * mask, or the CPU of @p if the mask has none.
-+ *
-+ * sched_setattr() holds the rq lock of @p. It also holds cpuset_mutex, or
-+ * dl_accounting_mutex without cpusets. So no rebuild writes the record
-+ * meanwhile. sched_setaffinity() holds the rq lock of @p, and may hold
-+ * neither mutex. A rebuild can then write the record while it is read,
-+ * but a rebuild writes only valid CPUs. On arm64, compat_elf_check_arch()
-+ * holds no lock at all. A policy change or a release of the bandwidth can
-+ * then write -1 meanwhile. So read the record once.
-  */
- static unsigned int dl_task_admit_cpu(struct task_struct *p)
- {
--	if (task_has_dl_policy(p) && p->dl.dl_bw && p->dl.dl_bw_cpu >= 0 &&
-+	int rec = READ_ONCE(p->dl.dl_bw_cpu);
-+	unsigned int cpu;
-+
-+	if (task_has_dl_policy(p) && p->dl.dl_bw && rec >= 0 &&
- 	    p->dl.dl_bw_gen == dl_bw_gen)
--		return p->dl.dl_bw_cpu;
--	return task_cpu(p);
-+		return rec;
-+	cpu = task_cpu(p);
-+	if (!cpumask_test_cpu(cpu, &p->cpus_mask) || !cpu_active(cpu)) {
-+		unsigned int other = cpumask_first_and(cpu_active_mask, &p->cpus_mask);
-+
-+		if (other < nr_cpu_ids)
-+			cpu = other;
-+	}
-+	return cpu;
- }
- 
- static void set_cpus_allowed_dl(struct task_struct *p,
-diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-index c56c2b8fe41c..7d8b19020c57 100644
---- a/kernel/sched/syscalls.c
-+++ b/kernel/sched/syscalls.c
-@@ -664,15 +664,22 @@ int __sched_setscheduler(struct task_struct *p,
- #endif /* CONFIG_RT_GROUP_SCHED */
- 		if (dl_bandwidth_enabled() && dl_policy(policy) &&
- 				!(attr->sched_flags & SCHED_FLAG_SUGOV)) {
--			struct root_domain *rd = rcu_dereference_root_domain(rq->rd);
-+			/*
-+			 * Test the root domain in which @p will run. A
-+			 * sleeping task can still be on a CPU of another
-+			 * root domain.
-+			 */
-+			struct root_domain *rd =
-+				rcu_dereference_root_domain(cpu_rq(dl_task_admit_cpu(p))->rd);
-+			cpumask_t *span = rd->span;
- 
- 			/*
- 			 * Don't allow tasks with an affinity mask smaller than
- 			 * the entire root_domain to become SCHED_DEADLINE. We
- 			 * will also fail if there's no bandwidth available.
- 			 */
--			if (!cpumask_subset(rd->span, &p->cpus_mask) ||
--			    rq->rd->dl_bw.bw == 0) {
-+			if (!cpumask_subset(span, &p->cpus_mask) ||
-+			    rd->dl_bw.bw == 0) {
- 				retval = -EPERM;
- 				goto unlock;
- 			}
-@@ -1209,6 +1216,8 @@ SYSCALL_DEFINE4(sched_getattr, pid_t, pid, struct sched_attr __user *, uattr,
- 
- int dl_task_check_affinity(struct task_struct *p, const struct cpumask *mask)
- {
-+	unsigned int cpu;
-+
- 	/*
- 	 * If the task isn't a deadline task or admission control is
- 	 * disabled then we don't care about affinity changes.
-@@ -1228,9 +1237,13 @@ int dl_task_check_affinity(struct task_struct *p, const struct cpumask *mask)
- 	 * if admission test is enabled, we only admit -deadline
- 	 * tasks allowed to run on all the CPUs in the task's
- 	 * root_domain.
-+	 *
-+	 * That is the root domain in which @p will run. dl_task_admit_cpu()
-+	 * gives a CPU of it, as for sched_setattr().
- 	 */
-+	cpu = dl_task_admit_cpu(p);
- 	guard(rcu)();
--	if (!cpumask_subset(rcu_dereference_root_domain(task_rq(p)->rd)->span, mask))
-+	if (!cpumask_subset(rcu_dereference_root_domain(cpu_rq(cpu)->rd)->span, mask))
- 		return -EBUSY;
- 
- 	return 0;
+@@ -3930,6 +3930,20 @@ static void dl_add_task_root_domain(struct task_struct *p)
+ 		if (recorded < 0 || !cpu_active(recorded))
+ 			goto unlock;
+ 		cpu = recorded;
++	} else if (READ_ONCE(p->__state) == TASK_DEAD && p->dl.dl_bw_cpu < 0) {
++		/*
++		 * Skip a dead task that is not on the departed list and has
++		 * no CPU recorded. Either its last schedule released its
++		 * bandwidth and is about to set dl_bw to 0, so counting it
++		 * would leak. Or a move to a mask with no active CPU left
++		 * its bandwidth in no root domain, and it stays out. The
++		 * release clears dl_bw_cpu under dl_departed_lock, which
++		 * this walk holds, so this test needs no rq lock. A dead
++		 * task with a CPU recorded is counted: its last schedule
++		 * releases the bandwidth, or puts the task on the departed
++		 * list.
++		 */
++		goto unlock;
+ 	}
+ 	rq = cpu_rq(cpu);
+ 	dl_b = &rcu_dereference_root_domain(rq->rd)->dl_bw;
 -- 
 2.47.3
 
