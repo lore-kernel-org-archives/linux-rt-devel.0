@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010359;
-	b=hxNuIxmk47FuChvKFPnqbZykDQd41qjjS5g8ojK9ogl0njYxgy5fydJST/7PfdnnnTLn
-	 ToHjkw3kk4Y378Fw6cLeH9aqzUix1OrfUPyPOcHCKKFg8+BYAa1rjtijYLHoRQQagLG49
-	 w9T6cg2S5xpG8bz8jwAu/MQTNlTJTwtlKgs/oXFjEYVP8WFUrqszDzHyKBzLRs0aPO431
-	 DFe1KCl7GRYjKUb3dxpk4EArN30xup/7zLo4k+zYzqC+0e5lM+6oCNot5s34lWxwJ1cWM
-	 UTmmT/MbgkhRzbBvFnyYngCFzDSLVp8THWY5NxMqIBUl58Z3TLNNRO/HRFzj4Wr6nlQ==
+	t=1797010590;
+	b=tCLBp0gaeqluN0wHTiSnmP+Pmw86i6auaK1DHMr2PZWSP87bVhPbB+SO5asOaF8Wx3g4
+	 4CER8PZXzwT6TNwszmxI+5Rx0VhMbsUflNbRS5zEuU11gZpPdRnM6Z48GPJ3M3Mpylmy9
+	 ksdSqnFcdYYqfxIp9fSkQWb2D/F6lXW5JKfP/Uo8fJVwNBuyxXAoWsUfy4xZF/q0xv9Fa
+	 yzkuD/Z//oxIfOVXg9MGOlzOVJbQ2/Ry/7/EavT4+fMJjkN4qUTcU7sHRdD4Qzaf9VKf6
+	 z6zNz2ikQQUvYDXNQrXkpiqfzcAXOFrCiED8DwcQSz3101XbokD8Oa8kHoKjqDLje+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010590;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=oLoAkqsQXPODtZOqBEANTvpkwXRbyiT/CEBNoYWu5+Q=;
-	b=HT+eAnBKbxHVRin8cQcQ/8VMIv643Pki6YkJB9tsYrnPLcPJSvsJPR7D1qfsLU7ri+mG
-	 Oz4nS9UeN8HwpGvezVqGLjEBeXm9jCV+51lJdRergXv+8pRno/xb9zUjPfhyGlkNDQbwf
-	 v2fyYm2pw6EowOak/u8ESoyWXN+g0B0n5GGjcmRauLdlvV+BmXJge9Au3vQ8p+3wh1Pnn
-	 AZpbSRBDYuCbZ86ReNNfOYoY6noWGuJbjhkaV+bpMSghbY4Z7FGrMpZ07MpFWrsbkHH2L
-	 GkByVGZ1rKt7qE8D9vxGbksY36gNgA0J+QQswRIq5z0h9dJlbmX+dutphAG+h12MpQg==
+	bh=IfthZwDCrKWEDIhdqaw4WEGKTAIPLJUelhgod+QbOgs=;
+	b=zP2Lg2k6InxzWBzEN88LojgXXBHn1ce868h+MCQ4LhJRqJwWA0w0EKc0mHSuG05aafs9
+	 SusLHFRQ7C2DUxV496XZ2T1z29LCrfrKZe8ZrtT4JmRJmTAvxUilT8aEZwJ3PIJ5UWgrF
+	 byluVMI8Kapg+pl0aaX1/9TAtkD/4R610HtsGxnqQqvuW6olgwK8ZB1OcKbX1rvgRJcvS
+	 V+b0mwN4wxtspjiJeoijm53aZahTViX2/uOdn8TLBPqsUke3u9U90mIchtco47JbQgJp7
+	 Bko4pVpDwrfe0fC5d4vu9RjkKox/kVfwAbFNeDtCS0EzpY/IMPEEZQ0k75N+Rz4vlLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buwPBMM7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5pXozjh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BAA606A31A;
-	Fri, 11 Dec 2026 17:32:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E7D606A31A;
+	Fri, 11 Dec 2026 17:36:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buwPBMM7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB3571F01563;
-	Fri, 11 Dec 2026 17:32:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5pXozjh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F108D1F01562;
+	Fri, 11 Dec 2026 17:36:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797010359;
-	bh=oLoAkqsQXPODtZOqBEANTvpkwXRbyiT/CEBNoYWu5+Q=;
+	s=k20260515; t=1797010590;
+	bh=IfthZwDCrKWEDIhdqaw4WEGKTAIPLJUelhgod+QbOgs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=buwPBMM70qOZRkF9nesVhIh4w6/ZuNWWjjSRb4Fr28yq0oh21y2a/eeXv52z6vrjn
-	 kzKMLPnv5Mcx+rdPxIbgoCZEovOVPSoJyC5l1r/w/FvHjIePLtuKg5H5cRaaNEkKb4
-	 iEOVQ3CxJTGUiGULFCw7ipT2WbE9j4nchWCtq/m3HUBhNrNmBqIM1CdJOtRyQTU2Hr
-	 7QjB0cmMfcPsPKL/Au0aCfdEyrMHVCnCM1P+QkvCDKJAZS3MT8Hr7Q3NbirTB8vzc7
-	 KZnqwm81lQUZf5g0g6UFp7br969EZgYiub3PaRxa8rzI0EvNBVJFaVEYGbTjA0nBbj
-	 RgOj49bRTPuIg==
-Message-ID: <sashiko-outbox-264141@kernel.org>
+	b=T5pXozjh28VymdTSWfjnnL8AcO5Wz4gbCKd6Yipxx2RCxvfjkHEd3iWm0jqrD0sIE
+	 0UuYXbe0NEIipu/8UnOk4356ZYchpFMuT6kVXfXA2/pqNj46zom7Nws1WdWuyx8o9X
+	 kftV6pj6O3uZw6gpneN75uwvCkc9lmS4kNNjFaAD4xA+iO4Z3Pea9SuBS4T3CoH3/8
+	 BHpZ+YQg1QlKalDxsN9f3T1nHLCFkovrS/vWacBtbnUFDUFCVPePBqOUVKfS35XFcf
+	 uQyDBIWUAVbrmN2weKmnMytS+fTxIDdgUrSO/F9XSHUz9TCIrqlM7nIHxfgJq7mPAz
+	 Lwz8Vksnk64kw==
+Message-ID: <sashiko-outbox-264149@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 18/58] selftests/sched: Test SCHED_DEADLINE
- bandwidth across a root domain rebuild
+Subject: Re: [PATCH v15 20/58] selftests/sched: Test the root domain rebuild
+ in deadline_bw_test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <267ad774e07957723d8cb5b27b60cfc5e42affea.1797008330.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <e7a77c8aa46dd62491e0c0fc071b5eb0ebc4abf4.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
- <267ad774e07957723d8cb5b27b60cfc5e42affea.1797008330.git.mathieu.desnoyers@efficios.com>
+ <e7a77c8aa46dd62491e0c0fc071b5eb0ebc4abf4.1797008330.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,199 +61,163 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:32:38 +0000
+Date: Fri, 11 Dec 2026 17:36:29 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Low] selftests/sched: setup failures reported as KSFT_FAIL instead of
-  error
-- [Low] selftests/sched: test_move() fails instead of skipping on
-  housekeeping admission rejection
-- [Low] selftests/sched: pick_cpus() truncates >4095-byte sysfs CPU
-  lists silently
-- [Low] selftests/sched: standalone deadline_rebuild_test duplicates
-  deadline_bw_test
-- [Low] selftests/sched: sleeper() returns before child sleeps in
-  pause()
+- [Medium] selftests/sched: hotplug_departed() assumes symmetric CPU
+  capacities
+- [Low] selftests/sched: fixed cpu_set_t breaks deadline_bw_test with
+  >1024 CPUs
+- [Low] selftests/sched: hotplug_sleeper_switched() skips 0-lag wait on
+  early return
 --
 
-commit 175539d6415275062ea583d20d5d64a536a412cb
+commit bedbdc86d6b019823b1067ecdc0b33601adf2645
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-selftests/sched: Test SCHED_DEADLINE bandwidth across a root domain rebuild
+selftests/sched: Test the root domain rebuild in deadline_bw_test
 
-This commit adds the deadline_rebuild_test selftest to verify that a
-departing SCHED_DEADLINE task's bandwidth is removed once from the right
-root domain when a root domain rebuild or cgroup move happens before its
-0-lag time.
+This commit adds eight test cases to deadline_bw_test covering root domain
+bandwidth accounting across CPU hotplug, priority inheritance of departing
+tasks, and races between sched_setaffinity() and sched_setattr().
 
-> diff --git a/tools/testing/selftests/sched/deadline/Makefile b/tools/test=
-ing/selftests/sched/deadline/Makefile
-> index c3156059bdcf4..15f1e96a21e6f 100644
-> --- a/tools/testing/selftests/sched/deadline/Makefile
-> +++ b/tools/testing/selftests/sched/deadline/Makefile
-> @@ -3,6 +3,6 @@
->  CFLAGS +=3D -O2 -Wall -g -I./ $(KHDR_INCLUDES)
->  LDLIBS +=3D -lpthread
-> =20
-> -TEST_GEN_PROGS :=3D deadline_switch_test deadline_bw_test
-> +TEST_GEN_PROGS :=3D deadline_switch_test deadline_rebuild_test deadline_=
-bw_test
-> =20
->  include ../../lib.mk
+Link: https://github.com/jlelli/sched-deadline-tests
 
-[Severity: Low]
-Should these three cases be added to deadline_bw_test.c instead of adding
-a separate deadline_rebuild_test binary?
-
-deadline_bw_test.c already tests SCHED_DEADLINE bandwidth accounting with
-cgroup v2 partition roots P and Q, and commit "selftests/sched: Test the
-root domain rebuild in deadline_bw_test" later in this series adds eight
-more rebuild cases there.
-
-Even after commit "selftests/sched: Share the helpers of the deadline
-tests" factors out several helpers, struct dl_attr, find_cgroup2(), and
-make_partition() remain duplicated with deadline_bw_test.c.  Also,
-report() duplicates ksft_test_result_report() from kselftest.h.
-
-> diff --git a/tools/testing/selftests/sched/deadline/deadline_rebuild_test=
-.c b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
-> new file mode 100644
-> index 0000000000000..568d78fa2de2d
-> --- /dev/null
-> +++ b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
+> diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
+tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> index 3463364e9b460..662907c6d1550 100644
+> --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
 
 [ ... ]
 
-> +static pid_t sleeper(const char *cg)
+> @@ -4594,6 +4606,231 @@ static void cpu_up(int cpu)
+
+[ ... ]
+
+> +static pid_t sleeper_on(int cpu)
 > +{
-> +	int fd[2];
-> +	pid_t pid;
-> +	char c;
+> +	pid_t pid =3D fork_child("a deadline sleeper");
 > +
-> +	if (pipe(fd))
-> +		return -1;
-> +	pid =3D fork();
-> +	if (pid < 0)
-> +		ksft_print_msg("fork: %s\n", strerror(errno));
 > +	if (!pid) {
-> +		die_with_parent();
-> +		close(fd[0]);
-> +		if (enter(cg, getpid()) || write(fd[1], "x", 1) !=3D 1)
-> +			_exit(1);
-> +		for (;;)
-> +			pause();
-> +	}
-> +	close(fd[1]);
-> +	if (pid > 0 && read(fd[0], &c, 1) !=3D 1) {
-> +		reap(pid);
-> +		pid =3D -1;
-> +	}
-> +	close(fd[0]);
-> +	return pid;
-> +}
-
-[Severity: Low]
-Can sleeper() return while the child is still runnable, before it enters
-pause()?
-
-p_has_room() and check_p() immediately call set_deadline() and then
-reap(), which assumes the child stayed asleep so it has no started
-deadline period and drops its 600ms bandwidth at once when switched to
-SCHED_OTHER.
-
-parent (CPU0)                     child (CPU1)
-                                  write(fd[1], "x", 1) wakes parent
-read(fd[0], &c, 1) returns
-set_deadline(pid, 600ms)
-  enqueue_dl_entity()
-    setup_new_dl_entity()         <-- starts period while child is queued
-                                  pause() -> task_non_contending()
-reap(pid) -> set_other(pid)       <-- arms inactive_timer, keeps 600ms bw
-
-If cpu_p's vCPU is preempted in a VM without paravirt steal-time
-accounting, the elapsed time is charged to rq->clock_task and produces a
-multi-millisecond 0-lag timer that can outlive partition teardown and
-make the next test case fail with EBUSY.  Waiting for the child to reach
-sleeping state 'S' in /proc/<pid>/stat, as deadline_bw_test.c does, would
-close this window.
-
-[ ... ]
-
-> +	pid =3D departing(NULL, SWITCHED_OUT, fd);
-> +	err =3D departed(&pid, SWITCHED_OUT, fd[0]);
-> +	if (err) {
-> +		ksft_print_msg("the deadline task failed (%d)\n", err);
-> +		goto out;
-> +	}
-
-[Severity: Low]
-Should test_move() skip rather than fail when set_deadline() is rejected
-in the housekeeping root domain?
-
-p_has_room() only probes admission in partition P.  When the test runs in
-a cpuset-restricted cgroup (where __sched_setscheduler() returns -EPERM
-because the task's cpus_mask does not cover the housekeeping root domain
-span) or when housekeeping lacks 400ms/s of free deadline bandwidth
-(-EBUSY), departing() exits with status 3 and test_move() reports a
-failure instead of skipping for the unmet environment prerequisite.
-
-[ ... ]
-
-> +static int pick_cpus(void)
-> +{
-> +	char buf[4096], *online, *isol;
-> +	int cpu, nr, n =3D 0;
+> +		cpu_set_t all, one;
 > +
-> +	if (read_file("/sys/devices/system/cpu/online", buf, sizeof(buf)))
-> +		return 0;
-> +	nr =3D last_cpu(buf) + 1;
-> +	if (nr <=3D 0)
-> +		return 0;
-> +	online =3D calloc(nr, 1);
-> +	isol =3D calloc(nr, 1);
-> +	hk_set =3D CPU_ALLOC(nr);
-> +	if (!online || !isol || !hk_set)
-> +		return 0;
-> +	hk_size =3D CPU_ALLOC_SIZE(nr);
-> +	parse_cpulist(buf, online, nr);
-> +	if (!read_file("/sys/devices/system/cpu/isolated", buf, sizeof(buf)))
-> +		parse_cpulist(buf, isol, nr);
+> +		CPU_ZERO(&one);
+> +		CPU_SET(cpu, &one);
+> +		if (sched_getaffinity(0, sizeof(all), &all) ||
+> +		    sched_setaffinity(0, sizeof(one), &one)) {
 
 [Severity: Low]
-Can pick_cpus() silently truncate /sys/devices/system/cpu/online or
-/sys/devices/system/cpu/isolated when the sysfs output exceeds 4095 bytes?
+Will fixed-size cpu_set_t masks fail here when nr_cpu_ids > 1024?
 
-sysfs_emit() formats up to PAGE_SIZE bytes (64 KiB on 64K-page systems),
-so a fragmented list on a system with more than 1024 CPUs can exceed
-buf[4096].  read_file() does not detect truncation, which can cause
-last_cpu() to undercount nr or isolated CPUs past the cut-off to be
-included in hk_set and picked for cpu_p or cpu_q.  Using a 65536-byte
-buffer and checking for truncation, as deadline_bw_test.c does, would
-avoid this.
+sys_sched_getaffinity() returns -EINVAL whenever len * BITS_PER_BYTE is
+smaller than nr_cpu_ids, so passing sizeof(all) fails unconditionally on
+large-SMP hosts both here and in affinity_vs_setattr().
+
+When hp_cpu >=3D 1024, CPU_SET() on a fixed cpu_set_t also drops the bit
+and leaves an empty mask for sched_setaffinity() here, in
+hotplug_no_admission_pinned(), and in hotplug_departed(), while
+affinity_vs_setattr() only scans up to CPU_SETSIZE.
+
+Using CPU_ALLOC() and CPU_ALLOC_SIZE(), as deadline_rebuild_test.c does,
+would handle systems with more than 1024 CPUs.
 
 [ ... ]
 
-> +static void report(const char *name, int ret)
+> +static int hotplug_sleeper_switched(void)
 > +{
-> +	if (ret =3D=3D KSFT_PASS)
-> +		ksft_test_result_pass("%s\n", name);
-> +	else if (ret =3D=3D KSFT_SKIP)
-> +		ksft_test_result_skip("%s\n", name);
-> +	else
-> +		ksft_test_result_fail("%s\n", name);
-> +}
+
+[ ... ]
+
+> +	mv_state[0] =3D 0;
+> +	pid =3D sleeper_on(hp_cpu);
+> +	if (pid < 0 || child_up("a deadline sleeper", 0)) {
+> +		reap(pid);
+> +		return KSFT_FAIL;
+> +	}
+> +	sleep_ns(PERIOD);
+> +	cpu =3D task_cpu_of(pid);
+> +	if (cpu !=3D hp_cpu) {
+> +		ksft_print_msg("the sleeper is on CPU %d, not on CPU %d\n", cpu, hp_cp=
+u);
+> +		reap(pid);
+> +		return KSFT_SKIP;
+> +	}
 
 [Severity: Low]
-Should setup failures be reported with ksft_test_result_error() rather
-than ksft_test_result_fail()?
+Can these early returns leave departing bandwidth counted for the next
+test case?
 
-report() never calls ksft_test_result_error(), so local setup failures
-such as pipe() failing in test_rebuild() or test_move() (which also
-return KSFT_FAIL without a diagnostic message), sleeper() failing in
-check_p(), or enter(cg_p, pid) failing in test_move() are reported as
-failures of the SCHED_DEADLINE behavior under test.
+When cpu !=3D hp_cpu, reap(pid) wakes the 30% deadline sleeper with SIGKILL
+into a fresh period.  If do_exit() runs long enough for
+task_non_contending() to arm inactive_timer, the task's bandwidth stays
+counted past waitpid().
+
+Because main() runs hp_cases[] back-to-back, hotplug_no_admission_pinned()
+can measure a reduced baseline in probe(NULL) and then fail on
+after !=3D base.  Calling sleep_ns(3 * PERIOD) after reap(pid) here, as on
+the normal exit path, would let the 0-lag time pass first.
+
+[ ... ]
+
+> @@ -4648,6 +4885,406 @@ static int hotplug_refused(void)
+
+[ ... ]
+
+> +static int hotplug_departed(void)
+> +{
+> +	int base =3D probe(NULL), base_off, after, cpu, ret =3D KSFT_PASS;
+> +	pid_t pid;
+> +
+> +	/*
+> +	 * Take the reference with hp_cpu offline and no task of ours. The
+> +	 * task may end up on another CPU: the case assumes that any one CPU
+> +	 * offline leaves the same room. The case compares while the task's
+> +	 * CPU is still offline. Bringing it back rebuilds the accounting,
+> +	 * which would hide an error.
+> +	 */
+> +	if (cpu_online(hp_cpu, 0)) {
+> +		ksft_print_msg("offline of CPU %d refused\n", hp_cpu);
+> +		return KSFT_FAIL;
+> +	}
+> +	base_off =3D probe(NULL);
+> +	cpu_up(hp_cpu);
+
+[ ... ]
+
+> +	cpu =3D task_cpu_of(pid);
+> +	if (cpu < 0 || !cpu_hotpluggable(cpu)) {
+> +		cpu_set_t set;
+> +
+> +		/* Out of the class now, the task can be pinned to hp_cpu. */
+> +		cpu =3D hp_cpu;
+> +		CPU_ZERO(&set);
+> +		CPU_SET(cpu, &set);
+> +		if (sched_setaffinity(pid, sizeof(set), &set))
+> +			ret =3D KSFT_FAIL;
+> +	}
+> +	if (ret =3D=3D KSFT_PASS && cpu_online(cpu, 0)) {
+> +		ksft_print_msg("offline of CPU %d refused\n", cpu);
+> +		ret =3D KSFT_FAIL;
+> +	}
+> +	sleep_ns(3 * PERIOD);	/* past its 0-lag time, the CPU still offline */
+> +	if (ret =3D=3D KSFT_PASS) {
+> +		after =3D probe(NULL);
+> +		if (after !=3D base_off) {
+
+[Severity: Medium]
+Will comparing after against base_off falsely fail on asymmetric CPU
+capacity systems?
+
+base_off is measured with hp_cpu offline, while the unpinned task may run
+on another hotpluggable CPU of different capacity.  On asymmetric systems
+(e.g. big.LITTLE or hybrid x86), dl_bw_capacity() sums per-CPU capacities,
+so offlining cpu leaves a different admission count than hp_cpu.
+
+Placing the task on hp_cpu initially, or measuring the offline reference
+for cpu when cpu !=3D hp_cpu, would avoid assuming symmetric capacities.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
-t.mathieu.desnoyers@efficios.com?part=3D18
+t.mathieu.desnoyers@efficios.com?part=3D20
