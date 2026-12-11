@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012618;
-	b=vf1dqlwlYlkvMG5l5blonnwUSURTpuN/o1BgnKPnSc8jeCdaePPgh1r+Y7nJn5EceGk4
-	 V4wrKX2WdiFfJISYzPiV5TXEAQLCrow137nVE1Km/wYKUXcuNsXDhFypgEkhIYGeUGIiO
-	 EwgxlazJ5h7ounwnRDM8bmV/LeskUvLrWBaU/3h5aKIHgrOv5ZASGwvspVdJVQOJfSr81
-	 NLT6ASG3+U+AUp/xhHocJD0dTLQgMmM2P5Sk8iUNj12ue61IkXBXPWnA9qGBlpUIEm3+s
-	 H61KuO07TMsTGB1HgmAsCWPDGVyZnGLlQma5sr8S4PqncWtfqYFDpzKe9bezbQ4hwDw==
+	t=1797012623;
+	b=SfZ28XHN/U74CM4q540ped2GToInpmsfd3rSPfx4ikgNRxr1aiMT3+YnPHOm2y+VQk6L
+	 O6VTB29FVIvC+efQ4JgyL+mvw542Yvx30MJrVVnxn+WOjo73u3meP+LfGpubXSSUSDt2i
+	 jCFiSm9/E2rEyyD/SdhzXSE483oL2uWY6j/9M3EjOsycvrAkh4dGmhumej5fT3GMX9xcX
+	 X3UQbZFxF8UIOyK+iGdQM/zUjSCxnvpMInIQHEZjb8F90XuuAH+gou3Q/hin4bJMZXmg/
+	 yHSUxFWxpgfsJz9HNercl2m7B0T57C9+ariMmu+HWTIddx2KTUmYQJtU4QqMoiNFJ1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797012623;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=POjdzBO/7vquMJ82DCtOIdQV7gUF9sQSGnM3ABK/utg=;
-	b=qaJ0CmiX3cehu7WpfjWXqE7kPfeQMoGASeacOLAWlWnxBfmyqqSuS7AY3VD5oGMYYoie
-	 uLH/IUZELxQJGm+BNKD0TTIlnlwrlqM3NiY1UMh4JLnhgmcin+xD6RrAUNN9SDOHuCe58
-	 VBvE0jBltWsO6BglKeh8Ev3F5cYrSJo+flrZAq97ZJp83DDKmLB7X09p0cT5Xg9GlcHkg
-	 AmgNwM8ofr1kqkgthuCW3mUGS7lcr3epFUYBEAdSZusWe8pw0RVLv7KOhLAgFfVjYvNQr
-	 jZ/0XzoicreUuuu1ZU+UHJ8ImI/CS7EsjhoiSXKyQ54e4NtemhhPBs2Wg3nDUfJfqRg==
+	bh=hiA0ry4DFwu8u0lQ16lJTvpZsaBH8OmIYYkBhHpcVkc=;
+	b=R67x3eLdWbWx/YL/MQCMlIfyjCbM8As8yVxi9lo2owG1SiXedTZZd3RJa2tBXiujn5RC
+	 PZCjMH+70sC9sFQK00A8NtsxtJ6P3+WxbA+ZdrwX5TkOdmgrqbGqEtJqMXxew8Ynkx4Qj
+	 OKvbrODaCsZ9ORtgWPAK/LW7bh5S1m5FSBnBttFKNUX38BcTfF1p2ddoKLT021xpM8uGf
+	 EC0iSFN4U8UQoR4vG3INc6O19pid1ieCX70b2FvVD5hYrWyXDudMTJMPfS4Y+00anF0Ic
+	 ZMEKWJK6hU3QIQvx4Jm7fL2XGH+Fis/dhQTWbjMt/6bsfrFJi4V25nq3Q/tP5YKJGwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDLEd6cL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=curFcNoa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15A11606A325;
-	Fri, 11 Dec 2026 18:10:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C07B7606A31D;
+	Fri, 11 Dec 2026 18:10:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDLEd6cL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 665FE1F01563;
-	Fri, 11 Dec 2026 18:10:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=curFcNoa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 221941F01562;
+	Fri, 11 Dec 2026 18:10:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797012617;
-	bh=POjdzBO/7vquMJ82DCtOIdQV7gUF9sQSGnM3ABK/utg=;
+	s=k20260515; t=1797012623;
+	bh=hiA0ry4DFwu8u0lQ16lJTvpZsaBH8OmIYYkBhHpcVkc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lDLEd6cLXJyHr7lElLQ6MrgAn5sdKrgjdyXXemK+5Snl5imgFQVk29bf+BalZCfcr
-	 JgSZtEzQKDmOLAMqYi/3XLM4f3j84hy/qiMGTimvaKbP3czZy4heQZpp433gYbSxKe
-	 lb9Zn2/5E6VeZfpBmWRe5OUTzbucuru23RmcwLorR/TKGmRcxbrPe3Yrt/hq4dDoaB
-	 NamzvM4DUomHC43NKO4CbGYD/5nIN3euOHJ2ZNXOG1DCm/7jehISiuhwosWUSiUe4V
-	 tpc20FKW6Ak0Ql4EYNpOLjvWRoY5lcmqaor20MQEqNKlk94Jk2EtiNag8CiMy9S455
-	 jqSRdSF9s/g+g==
-Message-ID: <sashiko-outbox-264225@kernel.org>
+	b=curFcNoaY/5DTWLM1VgxKfuMTlzNO7MYIIR/dtB0Xa1JGqAJnCvJVyDzus6cgzZEy
+	 vg2BOHF/TnBfDhB5NeJ1rSvAnawqy6BuPK58tBH0KpkD9jF+/3Be22Q1LHfpbSnch4
+	 IzBFWMSb78BFurv9xc9uvWfCWh+QNlM58y11BFV5stqP2dGMnaR/AY+k2MSmErn4Uy
+	 6HrW9wOVFQVyvV9ZLFHL2zNjk9VMvfW84LowkYyOe4TzIigTONBMaXuyP9MYCj3yGQ
+	 9f5/vSygADUIf7YKxrIfQNTV9tla0KOtcvw75F2LlFJ+GvBo1Z3alXAwqBE9IvDucy
+	 PNYbZq3+KBczg==
+Message-ID: <sashiko-outbox-264226@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 50/58] cgroup/cpuset: Add cpuset_cpus_allowed_rcu()
+Subject: Re: [PATCH v15 46/58] sched/deadline: Add a flag to check the
+ runtime at the next enqueue
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <9fa9ee441612acb6392ce078592ab3b4fac093cf.1797008330.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <7dcc9ad7c0a744cc88158fbf07306c165d7bb198.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
- <9fa9ee441612acb6392ce078592ab3b4fac093cf.1797008330.git.mathieu.desnoyers@efficios.com>
+ <7dcc9ad7c0a744cc88158fbf07306c165d7bb198.1797008330.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -60,130 +61,95 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 18:10:15 +0000
+Date: Fri, 11 Dec 2026 18:10:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] cgroup/cpuset: TOCTOU race in guarantee_active_cpus() under
-  RCU
-- [Low] cgroup/cpuset: missing data_race() in cpuset_cpus_allowed_rcu()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] sched/deadline: enqueue_dl_entity() skips dl_new_params check
+  on replenish
 --
 
-commit db82bd30ae1291026e816b13d6b3134b60cde5de
+commit b225a1879290fb39c3def70d257c311dc5124040
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-cgroup/cpuset: Add cpuset_cpus_allowed_rcu()
+sched/deadline: Add a flag to check the runtime at the next enqueue
 
-This commit adds cpuset_cpus_allowed_rcu() to read a task's allowed
-cpuset CPUs under RCU without taking cpuset_mutex or callback_lock, and
-updates guarantee_active_cpus()'s comment to allow RCU-only callers.
+This commit adds the dl_new_params flag to struct sched_dl_entity so
+enqueue_dl_entity() runs update_dl_entity() on the next unboosted enqueue
+after a parameter change.
 
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 7cc8577179958..3154667258675 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
-> @@ -511,7 +511,8 @@ static inline bool partition_is_populated(struct cpus=
-et *cs,
->   * One way or another, we guarantee to return some non-empty subset
->   * of cpu_active_mask.
->   *
-> - * Call with callback_lock or cpuset_mutex held.
-> + * Call with callback_lock or cpuset_mutex held. Or call it under RCU
-> + * alone, and accept a stale mask, as cpuset_cpus_allowed_rcu() does.
->   */
->  static void guarantee_active_cpus(struct cpuset *cs, struct task_struct =
-*tsk,
->  				  struct cpumask *pmask)
+> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+> index f26494ca7ffc0..83e2a8e8c2f3b 100644
+> --- a/kernel/sched/deadline.c
+> +++ b/kernel/sched/deadline.c
+> @@ -2899,7 +2899,18 @@ static void __dequeue_dl_entity(struct sched_dl_en=
+tity *dl_se)
+>  static void
+>  enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
+>  {
+> +	bool new_params =3D dl_se->dl_new_params;
+> +
+>  	WARN_ON_ONCE(on_dl_rq(dl_se));
+> +	/*
+> +	 * Clear the flag: the code below checks the runtime left, as a
+> +	 * wakeup does. A throttled task gets the new parameters at its
+> +	 * replenishment instead. A boosted task runs on its donor's
+> +	 * reservation: keep the flag for its first enqueue after the
+> +	 * deboost.
+> +	 */
+> +	if (!is_dl_boosted(dl_se))
+> +		dl_se->dl_new_params =3D 0;
+> =20
+>  	update_stats_enqueue_dl(dl_rq_of_se(dl_se), dl_se, flags);
+> =20
+> @@ -2948,12 +2959,12 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, =
+int flags)
+>  		update_dl_entity(dl_se);
+>  	} else if (flags & ENQUEUE_REPLENISH) {
+>  		replenish_dl_entity(dl_se);
+> -	} else if ((flags & ENQUEUE_CLASS) && !is_dl_boosted(dl_se)) {
+> +	} else if (((flags & ENQUEUE_CLASS) || new_params) &&
+> +		   !is_dl_boosted(dl_se)) {
+>  		/*
+> -		 * The task enters the class runnable. It may come back before
+> -		 * its deadline, with the runtime left from older parameters.
+> -		 * Check that runtime against the new parameters, as a wakeup
+> -		 * does.
+> +		 * The task enters the class while it is runnable, or it has
+> +		 * dl_new_params set. Its runtime left may come from older
+> +		 * parameters. Check it as a wakeup does.
+>  		 */
+>  		update_dl_entity(dl_se);
+>  	} else if ((flags & ENQUEUE_MOVE) &&
 
 [Severity: Medium]
-Can guarantee_active_cpus() return an empty pmask when called under RCU
-alone?
+Can clearing dl_new_params before the throttled early return and skipping
+update_dl_entity() on ENQUEUE_REPLENISH violate CBS bandwidth guarantees?
 
-guarantee_active_cpus() reads cs->effective_cpus twice without
-callback_lock or cpuset_mutex: first in cpumask_intersects(), then in
-cpumask_and().  On cgroup v2, update_cpumasks_hier() calls
-reset_partition_data() on non-partition updates, which transiently writes
-an all-zero mask into cs->effective_cpus before copying
-parent->effective_cpus whenever cs->cpus_allowed is empty or disjoint
-from parent->effective_cpus:
+Suppose a sleeping, throttled SCHED_DEADLINE task (period 200ms,
+period_start =3D 0, runtime =3D 0, dl_timer at 200ms) is PI-boosted on an
+rt_mutex.  While boosted, sched_setattr() shortens its period and deadline
+to 101ms (runtime 50ms).
 
-CPU0                                CPU1
-cpuset_cpus_allowed_rcu()
-  guarantee_active_cpus()
-    cpumask_intersects(
-      cs->effective_cpus, pmask)
-      -> true
-                                    update_cpumasks_hier()
-                                      spin_lock_irq(&callback_lock)
-                                      reset_partition_data(cs)
-                                        cpumask_and(cs->effective_cpus,
-                                          parent->effective_cpus,
-                                          cs->cpus_allowed) -> 0
-    cpumask_and(pmask, pmask,
-      cs->effective_cpus)
-      <-- pmask becomes empty
-                                        cpumask_copy(cs->effective_cpus,
-                                          parent->effective_cpus)
-                                      spin_unlock_irq(&callback_lock)
+With commit "sched/deadline: Keep the debt of a task across a change of
+parameters", dl_setattr_period() leaves dl_timer at 200ms and period_start
+at 0 with dl_new_params set.  If the task is deboosted and wakes up before
+200ms, enqueue_dl_entity() clears dl_new_params and returns early.
 
-When pmask comes back empty, __cpuset_cpus_allowed_locked() takes the
-top_cpuset fallback and masks out subpartitions_cpus instead of walking
-up to parent_cs(cs).  For a task in a member cpuset under a valid
-subpartition, this returns CPUs from top_cpuset's root domain rather than
-the task's partition.
+When dl_task_timer() fires at 200ms, ENQUEUE_REPLENISH runs
+replenish_dl_entity(), advancing period_start to 101ms, setting deadline
+to 202ms, and granting 50ms of runtime.  Since 202ms is still after
+rq_clock(rq), replenish_dl_new_period() is skipped.
 
-In the later deadline callers that reach cpuset_cpus_allowed_rcu()
-outside a rebuild (commits "sched/deadline: Count again a departed task
-that a boost brings back" and "sched/deadline: Keep a reaped deadline
-task in a rebuild"), this misaccounts the task's deadline bandwidth into
-top_cpuset's root domain until migration, release, or a later rebuild.
-Could guarantee_active_cpus() check the result of cpumask_and() and retry
-or walk up to parent_cs(cs) instead of returning an empty mask?
+The task then runs with 50ms of runtime and a deadline 2ms away.  Once
+that runtime expires, dl_next_period() is already in the past and triggers
+an immediate second replenishment, which can cause other SCHED_DEADLINE
+tasks to miss their deadlines.
 
-[ ... ]
-
-> @@ -4861,6 +4862,23 @@ void cpuset_cpus_allowed(struct task_struct *tsk, =
-struct cpumask *pmask)
->  	spin_unlock_irqrestore(&callback_lock, flags);
->  }
-> =20
-> +/**
-> + * cpuset_cpus_allowed_rcu - return cpus_allowed mask from a task's cpus=
-et.
-> + * @tsk: pointer to task_struct from which to obtain cpuset->cpus_allowe=
-d.
-> + * @pmask: pointer to struct cpumask variable to receive cpus_allowed se=
-t.
-> + *
-> + * Similar to cpuset_cpus_allowed(), but read the cpusets under RCU
-> + * alone, so that a caller can hold a raw spinlock. RCU keeps the cpusets
-> + * from being freed. Without cpuset_mutex or callback_lock, a change of
-> + * the cpusets in progress can make the mask stale. The caller must
-> + * accept a stale mask.
-> + */
-> +void cpuset_cpus_allowed_rcu(struct task_struct *tsk, struct cpumask *pm=
-ask)
-> +{
-> +	guard(rcu)();
-> +	__cpuset_cpus_allowed_locked(tsk, pmask);
-> +}
-
-[Severity: Low]
-Will this trigger KCSAN data-race warnings on cs->effective_cpus and
-subpartitions_cpus?
-
-__cpuset_cpus_allowed_locked() and guarantee_active_cpus() perform plain
-bitmap reads of cs->effective_cpus and subpartitions_cpus, while writers
-such as update_cpumasks_hier() and partition_xcpus_add() mutate those
-masks in place under callback_lock.  Callers outside a rebuild
-(dl_task_undepart() and dl_task_depart() added later in this series)
-invoke cpuset_cpus_allowed_rcu() without cpuset_mutex, callback_lock, or
-data_race().
-
-Wrapping the lockless read with kcsan_disable_current() and
-kcsan_enable_current() (or data_race()) would prevent KCSAN from
-reporting these expected concurrent reads.
+Preserving dl_new_params across the throttled early return and running
+update_dl_entity() after replenish_dl_entity() when new_params is set and
+!is_dl_boosted(dl_se) would avoid this overflow.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
-t.mathieu.desnoyers@efficios.com?part=3D50
+t.mathieu.desnoyers@efficios.com?part=3D46
