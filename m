@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010192;
-	b=z7jUF1P2xFV7oNoNOMxlz8PyGEDrMX46C1BP3gEl4FidTikmP6TLT15hJ0MKaG4vwbmM
-	 pbK8Z1gSsU82ZrW5Bmn1CJqwEve2zMA+MsQmiz5NGw7bMM++HByty0MOWlr8gtFVH3rBJ
-	 JsFkgCsuZCWTfcC3lIV+5JKxV3m53aO47uoqVtODkxgSdd4DAXRIQkexYlQHcj0P0YmtQ
-	 07JiZXq7Go+Y7rdBmEfDLzRgDkzvq8xQYyS9XXXnGmLJWX4uuhTGPOPoIguKG/L2N6+3D
-	 8A79eWuUCtzASg0EYszTHtYi2J6QSASDZPYF8F/GLuFspFPtdh/KpCmYPOr0zIcJDeA==
+	t=1797010359;
+	b=hxNuIxmk47FuChvKFPnqbZykDQd41qjjS5g8ojK9ogl0njYxgy5fydJST/7PfdnnnTLn
+	 ToHjkw3kk4Y378Fw6cLeH9aqzUix1OrfUPyPOcHCKKFg8+BYAa1rjtijYLHoRQQagLG49
+	 w9T6cg2S5xpG8bz8jwAu/MQTNlTJTwtlKgs/oXFjEYVP8WFUrqszDzHyKBzLRs0aPO431
+	 DFe1KCl7GRYjKUb3dxpk4EArN30xup/7zLo4k+zYzqC+0e5lM+6oCNot5s34lWxwJ1cWM
+	 UTmmT/MbgkhRzbBvFnyYngCFzDSLVp8THWY5NxMqIBUl58Z3TLNNRO/HRFzj4Wr6nlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010359;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=r3SVq6yZO6HUFW2Ngv1mcptxhO75X92jZsTxiqavAXk=;
-	b=pYQcPEA6d/M/bV6fBTaSR4DoO9MVeswRCBsaEmm2HTkrGyedDLOf4xMNUtlMCmLD2PJE
-	 4nHeOX63fCWNqUTCW3kU7GQuF1wKt7sd8U2Oe9oVHUw+sooBvOh2wqHf2aCoaq5s3tSoI
-	 Bgca0Apodvnb1lSCx4YxttmhlRGqKeqeTVdbHzlhyEFko2Y3M6RaXCPYGVsuTXjK0wdDi
-	 /bIR+IrhMRiDFulMvHVTwXOtekgp7X5/A7fBauzxkL5Sg+A10pjtMhaESmphdlS31UdPT
-	 5dwLn8PWltl0+DYyYCPYh+VoTTiP91rhfH+4t1qM7430nvF0oueQKuLxuHgs/3scsVQ==
+	bh=oLoAkqsQXPODtZOqBEANTvpkwXRbyiT/CEBNoYWu5+Q=;
+	b=HT+eAnBKbxHVRin8cQcQ/8VMIv643Pki6YkJB9tsYrnPLcPJSvsJPR7D1qfsLU7ri+mG
+	 Oz4nS9UeN8HwpGvezVqGLjEBeXm9jCV+51lJdRergXv+8pRno/xb9zUjPfhyGlkNDQbwf
+	 v2fyYm2pw6EowOak/u8ESoyWXN+g0B0n5GGjcmRauLdlvV+BmXJge9Au3vQ8p+3wh1Pnn
+	 AZpbSRBDYuCbZ86ReNNfOYoY6noWGuJbjhkaV+bpMSghbY4Z7FGrMpZ07MpFWrsbkHH2L
+	 GkByVGZ1rKt7qE8D9vxGbksY36gNgA0J+QQswRIq5z0h9dJlbmX+dutphAG+h12MpQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlE0XAlV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buwPBMM7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74D1D606A327;
-	Fri, 11 Dec 2026 17:29:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BAA606A31A;
+	Fri, 11 Dec 2026 17:32:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlE0XAlV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C04131F01562;
-	Fri, 11 Dec 2026 17:29:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buwPBMM7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB3571F01563;
+	Fri, 11 Dec 2026 17:32:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797010192;
-	bh=r3SVq6yZO6HUFW2Ngv1mcptxhO75X92jZsTxiqavAXk=;
+	s=k20260515; t=1797010359;
+	bh=oLoAkqsQXPODtZOqBEANTvpkwXRbyiT/CEBNoYWu5+Q=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VlE0XAlVWIy/B+mj0VIYir9Jh/b4KfjDoW+X0Yp89nMgTxh8L6KJk352QNW+OY5u/
-	 P+d4huUXhbeSOtS5jqV6wy3gWZNLvAzBY6iCXnWpX+MqLQB9rmvWqWFFDB/HjlcDFX
-	 qI6FaOJDgYkxK6SBD3OW2mnXpw8HosxXmX9/NzOa9B+p8ToB7G+UKjRTf1Qn/4+8JX
-	 36hvauY33DlfsIkpk/3cx5pmdPESA6s70PDOXWD5UvoWcbE3kNryWBrff3E17/reQl
-	 /GnXL2KR1wqzMtUQFt/frj+qCRufVOHFCiUOQdMHpvjHWbVDlPM3zpuOC5iFBTODFC
-	 hJiFkp7VI7MKA==
-Message-ID: <sashiko-outbox-264129@kernel.org>
+	b=buwPBMM70qOZRkF9nesVhIh4w6/ZuNWWjjSRb4Fr28yq0oh21y2a/eeXv52z6vrjn
+	 kzKMLPnv5Mcx+rdPxIbgoCZEovOVPSoJyC5l1r/w/FvHjIePLtuKg5H5cRaaNEkKb4
+	 iEOVQ3CxJTGUiGULFCw7ipT2WbE9j4nchWCtq/m3HUBhNrNmBqIM1CdJOtRyQTU2Hr
+	 7QjB0cmMfcPsPKL/Au0aCfdEyrMHVCnCM1P+QkvCDKJAZS3MT8Hr7Q3NbirTB8vzc7
+	 KZnqwm81lQUZf5g0g6UFp7br969EZgYiub3PaRxa8rzI0EvNBVJFaVEYGbTjA0nBbj
+	 RgOj49bRTPuIg==
+Message-ID: <sashiko-outbox-264141@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 12/58] sched/deadline: Keep departing bandwidth
- across a root domain rebuild
+Subject: Re: [PATCH v15 18/58] selftests/sched: Test SCHED_DEADLINE
+ bandwidth across a root domain rebuild
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <bfe267c12f8644130a6287138c29b3e7729e0bb4.1797008330.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <267ad774e07957723d8cb5b27b60cfc5e42affea.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
- <bfe267c12f8644130a6287138c29b3e7729e0bb4.1797008330.git.mathieu.desnoyers@efficios.com>
+ <267ad774e07957723d8cb5b27b60cfc5e42affea.1797008330.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,140 +61,199 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:29:51 +0000
+Date: Fri, 11 Dec 2026 17:32:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] sched/deadline: dl_clear_root_domains() holds global raw
-  spinlock over rebuild
-- [Medium] sched/deadline: global dl_departed_lock wraps dl_b->lock and
-  __dl_update()
+- [Low] selftests/sched: setup failures reported as KSFT_FAIL instead of
+  error
+- [Low] selftests/sched: test_move() fails instead of skipping on
+  housekeeping admission rejection
+- [Low] selftests/sched: pick_cpus() truncates >4095-byte sysfs CPU
+  lists silently
+- [Low] selftests/sched: standalone deadline_rebuild_test duplicates
+  deadline_bw_test
+- [Low] selftests/sched: sleeper() returns before child sleeps in
+  pause()
 --
 
-commit 7a328a3f7289011198bc1ade6d97df17d8b38358
+commit 175539d6415275062ea583d20d5d64a536a412cb
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-sched/deadline: Keep departing bandwidth across a root domain rebuild
+selftests/sched: Test SCHED_DEADLINE bandwidth across a root domain rebuild
 
-This commit tracks tasks that leave SCHED_DEADLINE or exit before their
-0-lag time on a global dl_departed_list with a recorded CPU and rebuild
-generation counter, so root domain rebuilds preserve their bandwidth and
-inactive_task_timer() removes it from the right root domain.
+This commit adds the deadline_rebuild_test selftest to verify that a
+departing SCHED_DEADLINE task's bandwidth is removed once from the right
+root domain when a root domain rebuild or cgroup move happens before its
+0-lag time.
 
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index be113278fdb79..5805a30492b4d 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
+> diff --git a/tools/testing/selftests/sched/deadline/Makefile b/tools/test=
+ing/selftests/sched/deadline/Makefile
+> index c3156059bdcf4..15f1e96a21e6f 100644
+> --- a/tools/testing/selftests/sched/deadline/Makefile
+> +++ b/tools/testing/selftests/sched/deadline/Makefile
+> @@ -3,6 +3,6 @@
+>  CFLAGS +=3D -O2 -Wall -g -I./ $(KHDR_INCLUDES)
+>  LDLIBS +=3D -lpthread
+> =20
+> -TEST_GEN_PROGS :=3D deadline_switch_test deadline_bw_test
+> +TEST_GEN_PROGS :=3D deadline_switch_test deadline_rebuild_test deadline_=
+bw_test
+> =20
+>  include ../../lib.mk
+
+[Severity: Low]
+Should these three cases be added to deadline_bw_test.c instead of adding
+a separate deadline_rebuild_test binary?
+
+deadline_bw_test.c already tests SCHED_DEADLINE bandwidth accounting with
+cgroup v2 partition roots P and Q, and commit "selftests/sched: Test the
+root domain rebuild in deadline_bw_test" later in this series adds eight
+more rebuild cases there.
+
+Even after commit "selftests/sched: Share the helpers of the deadline
+tests" factors out several helpers, struct dl_attr, find_cgroup2(), and
+make_partition() remain duplicated with deadline_bw_test.c.  Also,
+report() duplicates ksft_test_result_report() from kselftest.h.
+
+> diff --git a/tools/testing/selftests/sched/deadline/deadline_rebuild_test=
+.c b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
+> new file mode 100644
+> index 0000000000000..568d78fa2de2d
+> --- /dev/null
+> +++ b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
 
 [ ... ]
 
-> +static void dl_task_release_bw(struct task_struct *p, int cpu)
+> +static pid_t sleeper(const char *cg)
 > +{
-> +	struct sched_dl_entity *dl_se =3D &p->dl;
-> +	struct dl_bw *dl_b;
+> +	int fd[2];
+> +	pid_t pid;
+> +	char c;
 > +
-> +	lockdep_assert_irqs_disabled();
-> +	guard(raw_spinlock)(&dl_departed_lock);
-> +	if (dl_se->dl_departed_cpu >=3D 0) {
-> +		cpu =3D dl_se->dl_departed_cpu;
-> +		WRITE_ONCE(dl_se->dl_departed_cpu, -1);
-> +		list_del_init(&dl_se->dl_departed_node);
+> +	if (pipe(fd))
+> +		return -1;
+> +	pid =3D fork();
+> +	if (pid < 0)
+> +		ksft_print_msg("fork: %s\n", strerror(errno));
+> +	if (!pid) {
+> +		die_with_parent();
+> +		close(fd[0]);
+> +		if (enter(cg, getpid()) || write(fd[1], "x", 1) !=3D 1)
+> +			_exit(1);
+> +		for (;;)
+> +			pause();
 > +	}
-> +	if (dl_se->dl_bw_gen =3D=3D dl_bw_gen) {
-> +		dl_b =3D dl_bw_of(cpu);
-> +		raw_spin_lock(&dl_b->lock);
-> +		__dl_sub(dl_b, dl_se->dl_bw, dl_bw_cpus(cpu));
-> +		raw_spin_unlock(&dl_b->lock);
+> +	close(fd[1]);
+> +	if (pid > 0 && read(fd[0], &c, 1) !=3D 1) {
+> +		reap(pid);
+> +		pid =3D -1;
 > +	}
-> +	WRITE_ONCE(dl_se->dl_bw_gen, dl_bw_gen);
+> +	close(fd[0]);
+> +	return pid;
 > +}
 
-[Severity: Medium]
-Does nesting dl_b->lock and __dl_sub() inside the global dl_departed_lock
-break per-root-domain lock isolation across cpuset partitions?
+[Severity: Low]
+Can sleeper() return while the child is still runnable, before it enters
+pause()?
 
-__dl_sub() calls __dl_update(), updating remote cpu_rq(i)->dl.extra_bw
-across all active CPUs in rd->span.  Because dl_departed_lock is global, a
-slow __dl_update() on a large housekeeping root domain stalls hardirq
-inactive_task_timer() and departure paths on unrelated real-time partitions.
+p_has_room() and check_p() immediately call set_deadline() and then
+reap(), which assumes the child stayed asleep so it has no started
+deadline period and drops its 600ms bandwidth at once when switched to
+SCHED_OTHER.
 
-sched_dl_overflow() has the same nesting across dl_b->lock,
-dl_bw_capacity(), and __dl_add() even when old_bw =3D=3D 0 (departed bandwi=
-dth
-in another root domain or dropped), even though cpuset_mutex and
-task_rq_lock() already exclude rebuilds and concurrent releases on p.
+parent (CPU0)                     child (CPU1)
+                                  write(fd[1], "x", 1) wakes parent
+read(fd[0], &c, 1) returns
+set_deadline(pid, 600ms)
+  enqueue_dl_entity()
+    setup_new_dl_entity()         <-- starts period while child is queued
+                                  pause() -> task_non_contending()
+reap(pid) -> set_other(pid)       <-- arms inactive_timer, keeps 600ms bw
+
+If cpu_p's vCPU is preempted in a VM without paravirt steal-time
+accounting, the elapsed time is charged to rq->clock_task and produces a
+multi-millisecond 0-lag timer that can outlive partition teardown and
+make the next test case fail with EBUSY.  Waiting for the child to reach
+sleeping state 'S' in /proc/<pid>/stat, as deadline_bw_test.c does, would
+close this window.
 
 [ ... ]
 
-> @@ -3679,20 +3889,58 @@ void dl_clear_root_domain(struct root_domain *rd)
->  		dl_server_add_bw(rd, i);
->  }
-> =20
-> -void dl_clear_root_domain_cpu(int cpu)
-> -{
-> -	dl_clear_root_domain(rcu_dereference_root_domain(cpu_rq(cpu)->rd));
-> -}
-> -
->  /*
-> - * Clear def_root_domain if the rebuild with @cookie found no CPU in it.
-> - * The rebuild attaches CPUs to it for a while, and rq_attach_root()
-> - * leaves the bandwidth of their servers there.
-> + * Clear every root domain before a rebuild of their accounting, and cou=
-nt
-> + * the rebuild in dl_bw_gen. Put back the bandwidth of their servers. Put
-> + * back the bandwidth of the tasks on dl_departed_list, which no cpuset
-> + * holds as deadline tasks. Put each in the root domain of the CPU
-> + * recorded for it, or drop it if that CPU is not active.
-> + * dl_add_task_root_domain() then adds the deadline tasks of the cpusets.
->   */
-> -void dl_clear_def_root_domain(u64 cookie)
-> +void dl_clear_root_domains(void)
->  {
-> +	struct sched_dl_entity *dl_se;
-> +	u64 cookie =3D ++dl_cookie;
-> +	struct dl_bw *dl_b;
-> +	int cpu;
+> +	pid =3D departing(NULL, SWITCHED_OUT, fd);
+> +	err =3D departed(&pid, SWITCHED_OUT, fd[0]);
+> +	if (err) {
+> +		ksft_print_msg("the deadline task failed (%d)\n", err);
+> +		goto out;
+> +	}
+
+[Severity: Low]
+Should test_move() skip rather than fail when set_deadline() is rejected
+in the housekeeping root domain?
+
+p_has_room() only probes admission in partition P.  When the test runs in
+a cpuset-restricted cgroup (where __sched_setscheduler() returns -EPERM
+because the task's cpus_mask does not cover the housekeeping root domain
+span) or when housekeeping lacks 400ms/s of free deadline bandwidth
+(-EBUSY), departing() exits with status 3 and test_move() reports a
+failure instead of skipping for the unmet environment prerequisite.
+
+[ ... ]
+
+> +static int pick_cpus(void)
+> +{
+> +	char buf[4096], *online, *isol;
+> +	int cpu, nr, n =3D 0;
 > +
-> +	guard(raw_spinlock_irqsave)(&dl_departed_lock);
-> +	dl_bw_gen++;
-> +	for_each_possible_cpu(cpu) {
-> +		if (!dl_bw_visited(cpu, cookie))
-> +			dl_clear_root_domain(rcu_dereference_root_domain(cpu_rq(cpu)->rd));
-> +	}
-> +	/*
-> +	 * Clear def_root_domain if this rebuild found no CPU in it. The
-> +	 * rebuild attaches CPUs to it for a while, and rq_attach_root()
-> +	 * leaves the bandwidth of their servers there.
-> +	 */
->  	if (def_root_domain.visit_cookie !=3D cookie)
->  		dl_clear_root_domain(&def_root_domain);
-> +	list_for_each_entry(dl_se, &dl_departed_list, dl_departed_node) {
+> +	if (read_file("/sys/devices/system/cpu/online", buf, sizeof(buf)))
+> +		return 0;
+> +	nr =3D last_cpu(buf) + 1;
+> +	if (nr <=3D 0)
+> +		return 0;
+> +	online =3D calloc(nr, 1);
+> +	isol =3D calloc(nr, 1);
+> +	hk_set =3D CPU_ALLOC(nr);
+> +	if (!online || !isol || !hk_set)
+> +		return 0;
+> +	hk_size =3D CPU_ALLOC_SIZE(nr);
+> +	parse_cpulist(buf, online, nr);
+> +	if (!read_file("/sys/devices/system/cpu/isolated", buf, sizeof(buf)))
+> +		parse_cpulist(buf, isol, nr);
+
+[Severity: Low]
+Can pick_cpus() silently truncate /sys/devices/system/cpu/online or
+/sys/devices/system/cpu/isolated when the sysfs output exceeds 4095 bytes?
+
+sysfs_emit() formats up to PAGE_SIZE bytes (64 KiB on 64K-page systems),
+so a fragmented list on a system with more than 1024 CPUs can exceed
+buf[4096].  read_file() does not detect truncation, which can cause
+last_cpu() to undercount nr or isolated CPUs past the cut-off to be
+included in hk_set and picked for cpu_p or cpu_q.  Using a 65536-byte
+buffer and checking for truncation, as deadline_bw_test.c does, would
+avoid this.
 
 [ ... ]
 
-> +		dl_b =3D dl_bw_of(cpu);
-> +		raw_spin_lock(&dl_b->lock);
-> +		__dl_add(dl_b, dl_se->dl_bw, dl_bw_cpus(cpu));
-> +		raw_spin_unlock(&dl_b->lock);
-> +		WRITE_ONCE(dl_se->dl_bw_gen, dl_bw_gen);
-> +	}
->  }
+> +static void report(const char *name, int ret)
+> +{
+> +	if (ret =3D=3D KSFT_PASS)
+> +		ksft_test_result_pass("%s\n", name);
+> +	else if (ret =3D=3D KSFT_SKIP)
+> +		ksft_test_result_skip("%s\n", name);
+> +	else
+> +		ksft_test_result_fail("%s\n", name);
+> +}
 
-[Severity: Medium]
-Can holding the global raw spinlock dl_departed_lock with interrupts
-disabled across dl_clear_root_domains() cause long stalls on large systems
-and unrelated partitions?
+[Severity: Low]
+Should setup failures be reported with ksft_test_result_error() rather
+than ksft_test_result_fail()?
 
-For each root domain, dl_clear_root_domain() calls dl_server_add_bw() per
-CPU in rd->span, and each call runs __dl_add() -> __dl_update() (twice with
-ext_server).  That does O(|rd->span|^2) remote runqueue cacheline writes
-per domain, plus O(|rd->span|) per departed task, with interrupts disabled.
-
-Before this change, dl_rebuild_rd_accounting() re-enabled interrupts
-between domains and took only each domain's dl_bw.lock.  Now a housekeeping
-cpuset change or CPU hotplug blocks preemption even on CONFIG_PREEMPT_RT
-and stalls hardirq inactive_task_timer() on unrelated real-time partitions.
+report() never calls ksft_test_result_error(), so local setup failures
+such as pipe() failing in test_rebuild() or test_move() (which also
+return KSFT_FAIL without a diagnostic message), sleeper() failing in
+check_p(), or enter(cg_p, pid) failing in test_move() are reported as
+failures of the SCHED_DEADLINE behavior under test.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
-t.mathieu.desnoyers@efficios.com?part=3D12
+t.mathieu.desnoyers@efficios.com?part=3D18
