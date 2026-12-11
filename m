@@ -1,82 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796977454;
-	b=YoK6QFSc5AA8bAZF7kpxXVXLDbwF/YA5NmuDkfG6eaZMMcMbxVg6VynWhZgr6Nl7/BAi
-	 W81VbuCugAqsX8cy2HuTt1p9vANskSmDpLhycEGabwKRKz51lyBjnxAjwsy3tID1LVsJZ
-	 kgIrJuoBRmXx1GATWwi4tJC9eBkAhsmnKu+pHxMKcHqLsyTmxJGqOY3gg5QENPnpcMeJv
-	 gf+pu7S+uHIeeCPihvtQybYjIgv9dAriXs2WMUFGWnXhd6pN/D3mn/KiZCt1AOVZLFpjP
-	 VTzA6hCGzVYc/NGZEDOlpxzz8HRX798Au3jvfWkjlL3UrorKHD9JtU5HvbRnTRBbIYA==
+	t=1796977703;
+	b=SVJyV9X83buotgb8kBb1b6aBT0POxDiqfha28ZqMzeCUZndXENRDcaj/WG7J3HblqK30
+	 AQ74vZl5S2LzJ7OkNkTxmLJ3Ff0XgomY/p//USQOj214z36vXOsRwQOM3h2coSu0oxYHt
+	 yiwedDzcXTmDtyDBo7L4eDPq8fJhB68Ofzcnnx30DtQypzjBy+Ee5wSsLJgWLN3Qx9Gis
+	 XqJJkQgPNUPUtmvofBvgs7w+cokM4QtF0rdlFrHHFNq4UOmkFmpK8E3hnvb40Ddj5+YpK
+	 HxTdRap9CqfLoSm36Tau6jS0y1+09nhnZ+X9bX4LUtPXuG1wekuN1/1JkUvQTPJYv+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977454;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=yGHfnbd3hSs3TdzgaSUKFfSHPtwxZRRxitNDQvDg0ts=;
-	b=S7DR0o0etJmYB2PsRVbLzTslRhqceemyQ/5c1CzCDOIYxGe1yvCv/ZJuuaibowASqq4Z
-	 Bc5e/1go68OGSEvdgBm4OSYEwyCn1J30r4ty+5byofuw0yVP1BZOqwXRd8fxwnFIRn2CB
-	 WHnVzdxFa7XF4xsYR8+R4VAt9W1vnMim+27w3KfnA0JIWIqS+hSchhP2bpd1oYjc28MwA
-	 u8rGSjGCuGrU8DFf8g4n5M4IELgwdk7obWSfUDbmBxdLLvrEi90n0g8wDsuUyBzSnmfqZ
-	 /ZRuD/kk81+6EjvREhh02R2neLedP5woMtmvWZkP2wtoRkvm3y9bUBXpR3hGGvmf19A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977703;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	b=pJr063fuZfxYVRTdFmI2+iBSp5urnUfKjk2OtBp+ln0cYG/i8b8uSmwIbobntZrN/i7y
+	 ZF/Z8rrCPmiuMkkozsHQIr71WhF6DYp0vafqZhpIHbREib5I5XqHtxWC+BVMuBixxsjL0
+	 C+tgcAQWr/Dm/aRbWZOuMTPXg8tjQcNJ8lRL+SCgyS50Hl09ccotUP3t3zutLV7FKsVHR
+	 Du4/KuOeE8IlMD0TH2R3NIJ8g6cT4uTxrq1h5x/KFX7zxMBMi95nK7WtBDVa6OjDk8eFZ
+	 ephq7gF9YrcQ+UfMEDrP3gNLiZ5Ep+bnEshHkPshqqVrB567hmcKdxN7q93R8hxyaeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=CDVkb+ZF;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DGRJF3Qx;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YaC/I39Y";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30843606A31D
-	for <linux-rt-devel@lists.linux.dev>; Fri, 11 Dec 2026 08:24:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30843606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72210606A325;
+	Fri, 11 Dec 2026 08:28:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=CDVkb+ZF;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DGRJF3Qx
-Date: Fri, 11 Dec 2026 09:24:09 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796977451;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yGHfnbd3hSs3TdzgaSUKFfSHPtwxZRRxitNDQvDg0ts=;
-	b=CDVkb+ZFLvnS4sMFBlN/Iw0E81vJRNIqKve6YhSunM+LojLDrx4bopOYAHax/GGg1mcoIR
-	CeaxRH9stSK7gut1YVYM5MibmOEJC9+Wji7BVgqfZL4QIUBojxxwge4JRY9AiCVm8FuxGP
-	ofZcyJSxg8JZ5smQn8oXNSYI0TyNlPn5XiLFIBX/wOYImlnhgHZW90LCQd+pemq7nxVJc8
-	gb+NYISBoivQNi7lcD969EoTqUHeySfh7TjRfykrsF+yPx7uiMWa8Y45Uf/xNV6k4ZZD/i
-	VkUX/oXHmEQ9BrlT50cbgmaGhAe0uxVSQljPbWexqiucu2xWzcXn68AfmiJqtQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796977451;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yGHfnbd3hSs3TdzgaSUKFfSHPtwxZRRxitNDQvDg0ts=;
-	b=DGRJF3QxQn5ixb2hhovmkEGgZNvNhiJ1EuYcn+behvM62DnM1LGOeMov+D0AbLakdfv6i5
-	yoCynzEDgchYWBCw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: fcarli@gmail.com
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org,
-	Toshiaki Makita <toshiaki.makita1@gmail.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v2] veth: disable preemption between the NAPI mark
- and its wake-up
-Message-ID: <20261211082409.6xSGvS9N@linutronix.de>
-References: <20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YaC/I39Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69DC1F0092B;
+	Fri, 11 Dec 2026 08:28:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796977703;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YaC/I39Y1025s/i+xapws3KnO+nFgwMaRWJNU9jLzQFGXB5L/8g1D1N6NmcMpUmIm
+	 oM+4cGcg7g+TqymM5vLexKsAETSXlFS+UR7lDdu9ugoZ+FWy/zggaHo8t6DAH0/M3o
+	 BfnrBCtAyEZHealhpH6hUGnMSx2dSSQ/St2QYtjYHaLUcuE6upQv0m8AB2qc87Yd48
+	 NB5ovYi3xqN5R6FTkdr8Rklcho5rB1oingiLPkFPDxSyMLbhlebeZ1i028e0be5++W
+	 FazJx340nYheQuUT0a9MbiE/a3hRmGznP8TUCpvZ65lt4S3zbwdxVTLjY7SYnn3ra3
+	 NN/Et3nr8zhlQ==
+From: netdev-bot+sinfo@kernel.org
+To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Cc: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Suraj Jaiswal <quic_jsuraj@quicinc.com>,
+ Serge Semin <fancer.lancer@gmail.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Russell King <linux@armlinux.org.uk>, Bartosz Golaszewski <brgl@kernel.org>,
+ netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+ Andrew Lunn <andrew@lunn.ch>, Jianrong Wu <jianrong.wu@oss.qualcomm.com>
+Subject: Re: [PATCH net v3 0/2] net: stmmac: Fix regressions from dedicated
+ safety IRQ support
+Date: Fri, 11 Dec 2026 08:28:21 +0000
+Message-ID: <179697770123.3307.10182967903138075081@kernel.org>
+In-Reply-To: <20261211-safety_fix-v3-0-b083bfdba935@oss.qualcomm.com>
+References: <20261211-safety_fix-v3-0-b083bfdba935@oss.qualcomm.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -86,30 +75,22 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com>
 
-On 2026-12-07 15:12:39 [+0100], Florent Carli via B4 Relay wrote:
-> From: Florent Carli <fcarli@gmail.com>
->=20
-> On PREEMPT_RT the callers of __veth_xdp_flush() are preemptible: the
-> BH-disabled sections of the transmit path leave preemption enabled
-> there. A producer can be preempted after napi_schedule_prep() has
-> marked the peer's NAPI as scheduled, before __napi_schedule() wakes it
-> up. Every later producer then sees rx_notify_masked or
-=E2=80=A6
-> Fixes: 948d4f214fde ("veth: Add driver XDP")
-> Cc: stable@vger.kernel.org # 6.12.x
-> Signed-off-by: Florent Carli <fcarli@gmail.com>
+Hi!
 
-Starting with "Reproducer,=E2=80=A6" it gets to the reproducing part and the
-latency delays which with plenty of busy RT tasks can exceed it.  The
-key part is that you have SCHED_OTHER task and mix it with real-time
-tasks on the same "device". With real hardware you have threaded
-interrupt doing the wake up.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-Sebastian
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
