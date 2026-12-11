@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010021;
-	b=1w5oF+vgqTfVOAdlG9MwIRbW6c/7zuBI7bN67zD5aU4nNR5OfEAxjQsXByDPeORSzHN+
-	 BVXK3STgxCYRy6E6FUGZxG3HTLvvd/QQi6kYoeCJlKNwfO8HRPbmyLMPeKeTOZ4YFIia7
-	 GVk5iHNHggCEyPosXwgY3YDR0/yK6PVWQKoHt0ycCQd4ppj8rXDI2ikS1D91KIPvnn5wP
-	 sA5yAADiPZ9cnxbX2qoHsd+EGZ2LCI8m3/btEIn7ynZS1bwwi2J8uDrX0pCsx07kfC4nc
-	 nfWdzbGNe2cSDqL6ZjPxFto/L9XG3t5krSGLqYAygY9MDHGEUOhlun7zWsWSk8Wh1ug==
+	t=1797010155;
+	b=ZUfRuNXGV2ve0DaXlUKkRmDWkgZRJQ5tykAuUIqdpBNZFlgRzLJnm6oLHJY8LyEKPnCq
+	 C/C1Aj0awmQM2z8uXEkSCCUSj08RaZoNcD30Mx0IAP2sz5YzkCxCTVd75Fl1NpwvOFlH8
+	 /T+x8bHY7i2LS0qsc/nYep03R9KRhVT5dhyai7wKsKPqpuEVHlCtFv2uUvMi1mlOEKd3A
+	 RSr9U08+NyW4JScraOoBd4k7p76Ui4AI6CRqlzT2pk9ahDNyySvhZxFFVg97/V2n1nN4a
+	 89JDjg/0sXZ75uVMDhXk8CJu4Lp+ozwctJ7Xj6lbiJGfVH6jRmNgS2jUYwEYeDOd0vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010155;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=p9Jtq2qwTvPsPhJw0i1wztCcd7t3nFLrIt2zes23XTw=;
-	b=BY9C0SNT1x4XQKLgPa0+hJDcHWtoaiX7C/Xw4WUWMaPB1pA2I7GMc1WYWNAcYmNMpDWM
-	 xHmEV95ZcwuTkzvYWqirkjE0id5VuB5OpTLpIoyvekpWsLux1Ha5mGsSCkknR5GI99ZIA
-	 ExbF8xeHuOrEQhK1XuhL0ET8YwsKLtg5Gt52dLptVpP+2Uxmn8LfkTbcxhNa9yRXvBlzT
-	 siDlCyPt80XkZzYRfMDJEDEWtBRcHYxqWevqg53BsBaG+EmapTsqIEKbKR1dw3da3Kj1p
-	 9UttLgUO+txvtn8k/raRrgTZvtY7EYoiva9QYfQPRELvLIzAcz3xXMqONUjAmFBMPhg==
+	bh=2Q/krwoZDp1fwOmbhqW3m8ns0Q3y3EdBW5c7uLFB9fQ=;
+	b=DLNyLnETOV4ymx7LRgOofzF6NBa8902SslJO0/qk46KlbHlVmeG9zx/EmP+u2CX7DbfT
+	 U9yl9AgOoT1JAIhi9O5rf5kCVE+MclDIj8ObVxFsLSL5SJIwu60h8hZtt80Tr2OUWHFVP
+	 47vG3ugdKx7OK0cyNTzzLEwGySDjwctgV5hhMBoi4+9t6nNfLueaN2sHruGoYaYy3QlTW
+	 gpUG8s+UOVtzbP9aIdpkZYsrxUjM10yUbalWfXMkEZabLdgIJg5D5Osg413t0YgKKKMd8
+	 nirfTF8rvmD11vKsZSHeNnxUOdFzWooJT6LW4gz7GwszRVBa1tdzKFy+Smmv0IlppWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tjy444Kt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WT3IhmKq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55190606A31A;
-	Fri, 11 Dec 2026 17:27:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB90606A32D;
+	Fri, 11 Dec 2026 17:29:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tjy444Kt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC17B1F01562;
-	Fri, 11 Dec 2026 17:27:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WT3IhmKq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C7161F01562;
+	Fri, 11 Dec 2026 17:29:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797010021;
-	bh=p9Jtq2qwTvPsPhJw0i1wztCcd7t3nFLrIt2zes23XTw=;
+	s=k20260515; t=1797010154;
+	bh=2Q/krwoZDp1fwOmbhqW3m8ns0Q3y3EdBW5c7uLFB9fQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Tjy444KtuX66hw3+01Kp6KiE3miHWuKUx3L1Vk1BjE4evrUBwYi8pLUXCHmdwX5KD
-	 rUfC5N4263p3y1BjKFv4yYkv3waZpgwwPBGUJMU76UFkdG9aKpu5tnZIl3h8aTGf0q
-	 apOUleRNVoysw/yCw9zxHyu5M3egt8xlgkF/M+KKj9FvB/twiIIVM/T0+in7icZbBY
-	 hoBuVMg2O1NY5OV9BHzeFhE/CHWzhX+W7+oSN5puxPD+ID8Vnbh4QV5kK/lnA6itL7
-	 VgopxwtrjuwcyrNH8QB7fWK2pF1JoZbl7aMU483fV1dORxSq8Q3BCoc3+abZ1h0I43
-	 wI7r/POSJ9OzA==
-Message-ID: <sashiko-outbox-264117@kernel.org>
+	b=WT3IhmKqDT4Hna4+roA8qUsRroO0fJsl0HkTolR3UXzENzkXZoSpFq2dVPGYnbNEQ
+	 jtf9xuTrxTSipbVNG0yi5ypnd+8BVydTl+dXhxxI4MhjMBfIvcUn+PbUgfThefx6Q/
+	 df5U+I4hQOyu4RshBCEGkaqN60EU0UL8bBmpOO37P833e9E2RJsS0SBIJWQx/pdh6L
+	 uOU+YwOFR7m9EMelCv8N4+hH/p9sT2DhtqOA+67NjkyALNrtZ2kMxzCgrGHQXxy1Jm
+	 L0a5FuZ+xDkzwO/eNfc6a3XkpZmye08rQ253ao/rbAEP8Hc+m7q1ko27WVucksQXaX
+	 IZw9C0iYJVdMA==
+Message-ID: <sashiko-outbox-264125@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 03/58] sched/deadline: Replenish a throttled task
- boosted while asleep
+Subject: Re: [PATCH v15 15/58] sched/deadline: Record the root domain
+ holding a task's bandwidth
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <7dc9934e315c844659d5e53c301795679248670b.1797008330.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <1c56881b365229a4c2f6ae9f92a3027db5231c9d.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
- <7dc9934e315c844659d5e53c301795679248670b.1797008330.git.mathieu.desnoyers@efficios.com>
+ <1c56881b365229a4c2f6ae9f92a3027db5231c9d.1797008330.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,79 +61,52 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:27:00 +0000
+Date: Fri, 11 Dec 2026 17:29:13 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] sched/deadline: dl_task_timer() repays pre-boost overrun with
-  donor params
+- [Low] sched/deadline: dl_departed_lock comment omits unlocked
+  dl_bw_cpu write
 --
 
-commit 359f6c441a3219a94b781901305952a9d4900539
+commit 1a18fdd60a07a9233f7ed7240cf83e639cd24c83
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-sched/deadline: Replenish a throttled task boosted while asleep
+sched/deadline: Record the root domain holding a task's bandwidth
 
-This commit changes dl_task_timer() to return early for a boosted task
-only when it is queued on the runqueue, allowing a sleeping boosted task
-to be replenished.  It also returns early if the timer was re-armed
-while waiting for the runqueue lock.
+This commit replaces dl_departed_cpu with dl_bw_cpu to record a CPU of the
+root domain that currently counts a deadline task's bandwidth across cpuset
+moves, CPU hotplug, and policy changes.
+
+Link: https://lore.kernel.org/all/20261103-b4-sched-dl-bw-fixes-v1-1-dd761f=
+e005b4@redhat.com/
 
 > diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index e02f117b214f6..67dd22e5061b8 100644
+> index 137a8509cfe1e..393841ada4275 100644
 > --- a/kernel/sched/deadline.c
 > +++ b/kernel/sched/deadline.c
 
 [ ... ]
 
-> @@ -1363,10 +1371,12 @@ static enum hrtimer_restart dl_task_timer(struct =
-hrtimer *timer)
->  	}
-> =20
->  	/*
-> -	 * The task might have been boosted by someone else and might be in the
-> -	 * boosting/deboosting path, its not throttled.
-> +	 * A boost overrides the throttle. enqueue_task_dl() lifts it when a
-> +	 * boosted task is enqueued, so a queued task needs nothing here. A
-> +	 * sleeping task can be boosted and deboosted before it wakes up.
-> +	 * Nothing would lift its throttle then, so replenish it below.
->  	 */
-> -	if (is_dl_boosted(dl_se))
-> +	if (is_dl_boosted(dl_se) && task_on_rq_queued(p))
->  		goto unlock;
+> @@ -262,8 +262,8 @@ __dl_overflow(struct dl_bw *dl_b, unsigned long cap, =
+u64 old_bw, u64 new_bw)
+>   *    starts. The walk does not find it, and it was not dead yet when the
+>   *    list was put back.
+>   *
+> - * dl_departed_lock protects the list, dl_bw_gen, and the dl_departed_cpu
+> - * and dl_bw_gen of each task. sched_dl_overflow() also writes
+> + * dl_departed_lock protects the list, dl_bw_gen, and the dl_bw_cpu and
+> + * dl_bw_gen of each task. sched_dl_overflow() also writes
+>   * dl_se->dl_bw_gen without it, while rebuilds are kept out. Take it with
+>   * interrupts disabled, under the task's rq lock or pi_lock or in the
+>   * rebuild, and before any dl_bw lock.
 
-[Severity: Medium]
-Can falling through to replenish_dl_entity() here push a boosted task's
-deadline far into the future when repaying its pre-boost overrun with a
-smaller donor's parameters?
-
-If a SCHED_DEADLINE rt_mutex owner overruns its reservation and blocks
-with negative dl_se->runtime, then is boosted while asleep by an urgent
-waiter with a smaller dl_runtime and dl_period, dl_task_timer() now
-calls replenish_dl_entity() on the sleeping owner:
-
-kernel/sched/deadline.c:replenish_dl_entity() {
-	...
-	while (dl_se->runtime <=3D 0) {
-		dl_se->deadline +=3D period;
-		dl_se->runtime +=3D runtime;
-	}
-	...
-}
-
-Because replenish_dl_entity() reads runtime and period from pi_of(dl_se),
-it repays the owner's pre-boost negative runtime in the donor's smaller
-increments, pushing dl_se->deadline multiple donor periods forward.
-
-When the owner wakes while still boosted, update_dl_entity() sees a
-future deadline that does not overflow the donor's bandwidth and runs
-the task with that postponed deadline instead of the donor's urgent one,
-causing priority inversion.
-
-If the owner's overrun is large and the donor's dl_runtime is small,
-this loop can also run for many iterations in hardirq context under
-rq->lock.
+[Severity: Low]
+Should this comment also mention dl_se->dl_bw_cpu?  sched_dl_overflow() now
+writes p->dl.dl_bw_cpu without holding dl_departed_lock right before updati=
+ng
+dl_bw_gen, while rebuilds are kept out.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
-t.mathieu.desnoyers@efficios.com?part=3D3
+t.mathieu.desnoyers@efficios.com?part=3D15
