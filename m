@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797008627;
-	b=n7En3CWEGIV858PLHYNGknrSjtLXT52uN/tgz+9lHZ9wGgdKwWbC1forq+NZtV+SKU/s
-	 I52a5Up6gEw3TYtbd8bwg+RmYEPzUSpFmdFFyw8DfymslgZHrOM5QXrKxwnY7Mf0N6PEq
-	 SkPhjkO1f5C8ila/XQmKKFp0BfP7VQLinjGXOO2Sc1laKT8XfBBqygZyj077MFIhLdM+d
-	 tlpkkqWfwfFdn4zILhpoWv9BNUn/RPKvkUiCwTE0Bn6MmtSkAwun7pL7PCW0cGWNNHjNg
-	 wTFDMRgjq+QIY8S9gYb9I+Lx5tHz2uP2buxjx0J/IzQEoPMml/i2mWC7YBt71ZaqDtw==
+	b=N8VmfTWChsiFsIVPBb/ZxBk7bn2fNv35V2iDYs9ite2w6/GdUsV9AHAH9ZyRqPcilqe+
+	 jMxbb/yoQL5/uz68ZkKzMlWu67V+oSHjy547xe7nbdfS861DFIbAPimz8WE4Pnph4VkQi
+	 HhOkp8bFAY5Yess1XJJ+KiTndEZgOtpV4xc29WGIVzKacdcXpNvjTDpS4EdXUf9gKdCMb
+	 tT8qMYWran2RMtMneg6h7CIuphXnN5T3G+RxPg7FWoG/PIm6NfZEF33wqdLELcOX5Pw/w
+	 nhNTvWDjl2yeNWJ1+4Fd6xgVxeWzgNv/3GCNNtXeHmBro+xlxTmjY0geGginJVFJlyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797008627;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/G5bXyO/D6Rfi/b3qtfnc1E5+DLCf+3SFlGYYFvixPk=;
-	b=VsoJyNjgZXL1f8fpb6bXp6nLats7kHD2O0ADqZY8l1iKUll0fdJAahokH7UQdFaVLPgg
-	 JUZq9R1dpuobas1Xc0Flil6Z1nw4BqI2AAjU/79WKJWehDtv7j+tjQAiXUhXVK5pSFG3m
-	 cv63l4Xem8z7hmHpaTzXL7b/OiTT5ryV+w+5ZL4lu8tXNHq3F1fZNyzv6b+qQqV1ghf37
-	 goidEZkgxNJrNFb2UhrgFTJzmdtz5PAJ7jvz183KoSRZ2Y9vQn4QZmwdVD2H5u1gz17ix
-	 2iR+xGWZoFzs/TqSaWxcwn7JIx+WamdIPwb4F66XwNnAyksjTTmbZpjPIDynOKANJ8g==
+	bh=1NKBGmy+2x0BwwfecH07L6uKSPsPvJB5OS8hAMoZprg=;
+	b=nCn0ebNgofsixlaORjXb4d9PsLT3sL7Enybs4XduWStUT38HcHWBaIzBBLGOj/WGDQYV
+	 VbsSvjz7tEavVOfEbR7Pqq4ZnVvZA1rCbzhHiVDxPjw+TK/4M8DfjeGOe3dNSY1lkKU6F
+	 dXpGhtTVOwyYZyaFdnDA/E/wlYiJf2tYQZnH9wRl+719kmFpdPu5Dthi/jmfyA8AccVEx
+	 fg9xZ0PqUVoNMUSqvz4pR8ybPrgNZEubLt4aDscN7b9mkppLjVTIFG7kJWfM+ppeP82bx
+	 MybUN0sSLFE+Y38ccLhIm1hRz9VypLX2vCwlC/Chx9icHhBHqIzaDsOm3b7HZAwYg2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=FH7K1Qje;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=iOJVOLzt;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69EB0606A33A
-	for <linux-rt-devel@lists.linux.dev>; Fri, 11 Dec 2026 17:03:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69EB0606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B1B60A3811
+	for <linux-rt-devel@lists.linux.dev>; Fri, 11 Dec 2026 17:03:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51B1B60A3811
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=FH7K1Qje
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=iOJVOLzt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797008622;
-	bh=/G5bXyO/D6Rfi/b3qtfnc1E5+DLCf+3SFlGYYFvixPk=;
+	s=smtpout1; t=1797008621;
+	bh=1NKBGmy+2x0BwwfecH07L6uKSPsPvJB5OS8hAMoZprg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=FH7K1QjeY6CfjaAWiqqTIGp4b/EZQtdbkA1Q7scuC2jOGdP/D4BavpQVdZCq87pqr
-	 P7EtMIg1HaGyHYcEzZMyZJH6ViP4eX9lryzsj5qY8Ar0m3YuUhKk/K23Id5oAraw4v
-	 pBz+o6nekRCNsHMXbEGPYOSKTuINluwGoyPopwB6FcvVoVuSs77bfO14G2CyB1cKPv
-	 2RpyUY06+CqgszBfBTsokrY7TYnq0PD+qW/u0eXxP7YQYlDzKEscqurxy46ypYhxA8
-	 W7lSRljERgk/8V+s25ks9VaZ49E05ajQZk/6jeVceDKv8zqTPkbxyYLto25nxv5tur
-	 hv+Dc3aQSQs5Q==
+	b=iOJVOLztkz6a1iEvs1txRE/QqhvPuKgCSJ8r7LET++nY5zLqaJvZ3DSBsiwb11Eep
+	 ymivO0/wwpIfoTZk76FMQ9ILH0wXPeYCJmYbsebzWnxhDjvQhQAm94HtoGfDstMZQh
+	 ULWdmDl5AHm/fc6GJbr0J/I12sE9sI2PODM5XCfyiBigBMkqwpQXDrbYMhEIS2BBKO
+	 14hisGm4kxbJsXHSotLa4dacmOnhGeLDhECiPiazUWx+HfdFCKDbMthTXhhEMUHgUd
+	 g+xQzT1K57WUETuXYad2RYgPrPeoM4m/z77wvvm41gkWjNsQ4BTZutS091YaC7YvOV
+	 0+OZoDZcJA8aA==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB56kLKzfJY;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB52SjZzdL9;
 	Fri, 11 Dec 2026 12:03:41 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v15 30/58] sched/deadline: Use HK_TYPE_DOMAIN_BOOT for the isolated CPUs of a rebuild
-Date: Fri, 11 Dec 2026 12:03:05 -0500
-Message-ID: <c7b3b13197a6600a6f4de738dab7aa4d72e848c5.1797008330.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v15 27/58] sched: Keep a rebuild out of sched_setaffinity() without cpusets
+Date: Fri, 11 Dec 2026 12:03:02 -0500
+Message-ID: <ec1183c9828ac4f1e986145d62da1a5f9058aca6.1797008330.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
@@ -101,64 +101,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A rebuild of the sched domains counts the bandwidth of each deadline
-task again. dl_get_task_effective_cpus() gives the CPUs whose root
-domain counts it. A task whose mask holds no HK_TYPE_DOMAIN CPU is
-counted on the first active CPU outside HK_TYPE_DOMAIN. Any other task
-gets the CPUs of its cpuset. Commit 318e18ed22e8 ("sched/deadline: Walk
-up cpuset hierarchy to decide root domain when hot-unplug") added this
-rule. It relies on one fact: every CPU outside HK_TYPE_DOMAIN is in the
-default root domain.
+Bandwidth control works per root domain. So sched_setaffinity() refuses
+a mask that misses a CPU of a deadline task's root domain. Its check
+reads the span of that root domain under the rq lock only.
 
-Commit 03ff73510169 ("cpuset: Update HK_TYPE_DOMAIN cpumask from
-cpuset") made HK_TYPE_DOMAIN also leave out the CPUs of isolated cpuset
-partitions. These CPUs are in the default root domain too. At that
-time, cpuset updated HK_TYPE_DOMAIN before the rebuild, so the fact
-still held. Commit ca174c705db5 ("cgroup/cpuset: Call
-rebuild_sched_domains() directly in hotplug") switched
-generate_sched_domains() to HK_TYPE_DOMAIN_BOOT, and moved the rebuild
-before that update. It missed dl_get_task_effective_cpus().
+A rebuild of the root domains, as on CPU hotplug, changes their spans
+one CPU at a time. The check can then accept a mask that misses some
+CPUs of the span. The root domain still counts the task as if it could
+run on all of its CPUs. Its deadline tasks could then miss their
+deadlines.
 
-During the rebuild, a CPU that just left an isolated partition still
-looks isolated. But it is already in a new root domain. A deadline task
-allowed only on such CPUs can then be counted on a CPU that is still
-isolated, in the default root domain. The root domain that runs the
-task would admit deadline tasks beyond its capacity, and they would miss
-their deadlines. The default root domain would refuse with EBUSY a
-task that fits. One isolated partition is enough, with no boot option.
+"sched: Make sched_setaffinity() wait for a cpuset attach" closes this
+window with cpusets. There, sched_setaffinity() of a deadline task
+holds cpuset_mutex, as every rebuild does. Without cpusets, a rebuild
+and an admission hold dl_accounting_mutex instead.
 
-Fix this by using HK_TYPE_DOMAIN_BOOT here too. It leaves out only the
-CPUs isolated at boot, which are always in the default root domain.
+Fix this by making sched_setaffinity() of a deadline task also take
+dl_accounting_mutex, as sched_setattr() does.
 
-Found by reading.
+On arm64 with allow_mismatched_32bit_el0, two functions in execve() run
+the same check with neither lock. Their window stays open, with cpusets
+or without. relax_compatible_cpus_allowed_ptr() runs when a 64-bit
+program starts. It runs in execve() with the exec
+locks held, and must not fail. compat_elf_check_arch() runs before a
+32-bit program starts, with cred_guard_mutex held. Taking cpuset_mutex
+there would order it after the exec locks, which this series does not
+check.
 
-Fixes: ca174c705db5 ("cgroup/cpuset: Call rebuild_sched_domains() directly in hotplug")
+This was found by reading. In a guest of 8 CPUs, a test gave a deadline
+task masks that miss a CPU of its root domain. Two CPUs went offline
+and online in a loop meanwhile. Without this series, thousands of these
+masks passed in 2 minutes, with cpusets and without. With the series up
+to this patch, none did.
+
+Fixes: 332ac17ef5bf ("sched/deadline: Add bandwidth management for SCHED_DEADLINE tasks")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ kernel/sched/deadline.c | 15 ++++++++-------
+ kernel/sched/syscalls.c | 10 +++++++++-
+ 2 files changed, 17 insertions(+), 8 deletions(-)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 0072ebac357f..f03009eb08fa 100644
+index c19dea2c1931..c560ecfbc0ac 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -3935,8 +3935,13 @@ static void dl_get_task_effective_cpus(struct task_struct *p, struct cpumask *cp
+@@ -3722,13 +3722,14 @@ static unsigned int dl_task_root_domain_cpu(struct task_struct *p)
+  * if it is active and in its mask. Else return an active CPU of that
+  * mask, or the CPU of @p if the mask has none.
+  *
+- * sched_setattr() holds the rq lock of @p. It also holds cpuset_mutex, or
+- * dl_accounting_mutex without cpusets. So no rebuild writes the record
+- * meanwhile. sched_setaffinity() holds the rq lock of @p, and may hold
+- * neither mutex. A rebuild can then write the record while it is read,
+- * but a rebuild writes only valid CPUs. On arm64, compat_elf_check_arch()
+- * holds no lock at all. A policy change or a release of the bandwidth can
+- * then write -1 meanwhile. So read the record once.
++ * sched_setattr() and sched_setaffinity() hold the rq lock of @p. They
++ * also hold cpuset_mutex, or dl_accounting_mutex without cpusets. So no
++ * rebuild writes the record meanwhile. relax_compatible_cpus_allowed_ptr()
++ * holds the rq lock of @p, and neither mutex. A rebuild can then write the
++ * record while it is read, but a rebuild writes only valid CPUs. On arm64,
++ * compat_elf_check_arch() holds no lock at all. A policy change or a
++ * release of the bandwidth can then write -1 meanwhile. So read the record
++ * once.
+  */
+ static unsigned int dl_task_admit_cpu(struct task_struct *p)
  {
- 	const struct cpumask *hk_msk;
- 
--	hk_msk = housekeeping_cpumask(HK_TYPE_DOMAIN);
--	if (housekeeping_enabled(HK_TYPE_DOMAIN)) {
-+	/*
-+	 * Not HK_TYPE_DOMAIN: cpuset updates it after the rebuild. During
-+	 * the rebuild, it can still leave out a CPU that just left an
-+	 * isolated partition. That CPU is already in a new root domain.
-+	 */
-+	hk_msk = housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT);
-+	if (housekeeping_enabled(HK_TYPE_DOMAIN_BOOT)) {
- 		if (!cpumask_intersects(p->cpus_ptr, hk_msk)) {
- 			/*
- 			 * CPUs isolated by isolcpu="domain" always belong to
+diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
+index 2abaf96b46c6..b0f1ad25ae3d 100644
+--- a/kernel/sched/syscalls.c
++++ b/kernel/sched/syscalls.c
+@@ -1384,6 +1384,11 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
+ 	 * of a deadline task, as a policy change does. The wait is for any
+ 	 * attach, not only one of @p, so a fatal signal ends it.
+ 	 *
++	 * Also keep a rebuild of the root domains out, as an admission does.
++	 * dl_task_check_affinity() reads the span of a root domain, which a
++	 * rebuild changes one CPU at a time. cpuset_mutex keeps a rebuild
++	 * out with cpusets, and dl_accounting_lock() without them.
++	 *
+ 	 * The policy is read here with no lock. If sched_setattr() makes @p
+ 	 * a deadline task after this, SCA_DL_NOWAIT makes
+ 	 * __set_cpus_allowed_ptr_locked() return -EAGAIN. Then wait and try
+@@ -1400,10 +1405,13 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
+ 			retval = cpuset_lock_no_attach(true);
+ 			if (retval)
+ 				break;
++			dl_accounting_lock();
+ 		}
+ 		retval = __sched_setaffinity(p, &ac);
+-		if (dl)
++		if (dl) {
++			dl_accounting_unlock();
+ 			cpuset_unlock();
++		}
+ 		if (dl || retval != -EAGAIN)
+ 			break;
+ 	}
 -- 
 2.47.3
 
