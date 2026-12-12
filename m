@@ -1,125 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797089308;
-	b=jI+gT4nxkA3NA1SA82xgC4SW8yIQxOqeOICvqUlkuj5RsEF8yA/019Nfrrv9DZhj6UgZ
-	 bf/teb+k4dQHJRJkU4ODpzPHVKfOXm5SgnbRhhASa24bxBR31xQV4qlT0JxMa0McLKRk9
-	 I4RVOSfyQ+Xtr3YsDr0GsT+0zga8Dqhmai08cRQxDymZUECLv4U2V4D3l5rlzD3Fg2bIS
-	 T3CsIvYyXzBsKho6vOcCF1t3ZOA+mIb90s4XbSplpp/7/62xo+5pSh/FX5mK8NlnoyX5/
-	 G0Dj0YhMmLE3GhLWm4duRFpvYO9GHhq8aZG+vd6ZNRE6fApyzcDfPef91xhULxqFsNQ==
+	t=1797116956;
+	b=GGa4HfR+0LLTeF9H90qesCi5fZ1RhbmF01IXldffrUBVEqT/Q2kYttoVb4pcYo4u1j9e
+	 xPTZlm8RAtF2bUW5vx0Cud4OwqRa6KHv5LO5/IIM8oIqJErhbQ6ljembtr36OAXtffPK9
+	 3wxgZJW+hJx/vXkkM3RMWSJvlU5M1J2E43SpB+hkGTUqoTKC3ua7jv+QYHFpt5V/qPZBY
+	 IImx4xe4UAMB+1JbEo3vvwB1AO6WGDz9P5y9FxOpJwmWSK31xaE3/sjxnWqzO5RD6P2f4
+	 a13RXY0c6ogxbQlYmjw8yCMrJTCsodL5uTkABW7c3diMR+6VVTxslMbzA5GAmVz1SsQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089308;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=KthjJ3UjEam+z3XLpbIUQnoa4i5mdY4NdA5fBwVMtE4=;
-	b=tKzzwX+o3fM/mSsccASrAUcB2lmYe0GwLs+JALg5F/44qgKGHRFOCRDHc6Ed1Go90b9E
-	 cwPGm7puEARtUfPJS/cwTH9HBtSC7hEUCS/FR/hgo7hBCR0fCtGwAwZGXVxgFFgQy8oqY
-	 a60xT8VajyvosMqh3gVd//k0s2TGYhAvYXOpIgUkWUVaxzWqJhGkZaeRY3RyuWoLhleDa
-	 GXQWGjTodxLn7brN4/XjK8ZKICXplfmW/yFwrpaFRjC+CVe6u9g9vq+/kv58UhAugUNeU
-	 76SvKsUj3/OGqEolezR29EMUyIYQcNOzeVkh+2IMVYg6xFCTqjavfr2kSmwg6y4cYwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797116956;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MtUzYXujalm2kfWTYjjI1F2nNEs9MUs9xzIWYgyA+w4=;
+	b=2RD8X9/eA/EvFfbe6Tp2XJjXPKHOJWKQFzP1LKU5pwPmPFRLF9Drc6dr6Gvyhqj+hSXo
+	 bDrg0W+ic9UTZ62CkiaZw4MbLo9heOJhGZ+Tdhw+RiveuSA/RNHZ1URty+NbEUvWn/57A
+	 kPR+gP1juCFbtXBY0l/ZDwJgbKicv8zkvuhs/NGuSSU1xYZcz3n5pjtuXShss5EbxPguE
+	 LrBDzcVaUa0RY6eYn8s/UrM9Pln2glLYAiU5ysqyw/LHPuLFIDnP1dtr3ahJREYi/YwMv
+	 UEfc/zVG4sA7ArX7u7zJnmsx0KIiCKOwZUZEuV0ycYW836fD2kzLB/qkvCRolfMLcXA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UEOlHzYd;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RKmkh4T9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=googlemail.com;
+	spf=pass smtp.mailfrom=googlemail.com;
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=XkwveQt2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 240C4606A325
-	for <linux-rt-devel@lists.linux.dev>; Sat, 12 Dec 2026 15:28:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 240C4606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB05606A31A
+	for <linux-rt-devel@lists.linux.dev>; Sat, 12 Dec 2026 23:09:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB05606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UEOlHzYd;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RKmkh4T9
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC58cMi191005
-	for <linux-rt-devel@lists.linux.dev>; Sat, 12 Dec 2026 15:28:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	KthjJ3UjEam+z3XLpbIUQnoa4i5mdY4NdA5fBwVMtE4=; b=UEOlHzYdTaLHv/ZM
-	cUdH7lJA/o3FOPCZHYLpZrTbRP69gRPOR3xwXIVuZs2nGBojGjuyTNuMatWzxIlV
-	3yfaDjBSr3JqUeolk+YOlwI/Dw/H59l4SkAIamGrwA9TDWcwPaKVLM2Le1s5tHB8
-	TENRsSYPCHsJKpadTby9fd1AKz8KPLYbYTt79xtEWd/kQ+dCAbz3Hp6zuLqsPy6T
-	/S/r5yGvGHEPy8Sz12+w2ToYyC1vK0/WM6UTVUwT8iyTEceSIO3jDWWx/KVX5e/8
-	YSGLENedF4M8OgkA0ZN9n4GDh9zdO3t+dClRkqT+2foSrI7c66baZjym0GoNcuCs
-	gF9K9A==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfrgy9w-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-rt-devel@lists.linux.dev>; Sat, 12 Dec 2026 15:28:26 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f5844cb60so218079185a.0
-        for <linux-rt-devel@lists.linux.dev>; Sat, 12 Dec 2026 07:28:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797089306; cv=none;
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=XkwveQt2
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67da564d9f2so2773931d50.1
+        for <linux-rt-devel@lists.linux.dev>; Sat, 12 Dec 2026 15:09:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797116955; cv=none;
         d=google.com; s=arc-20260327;
-        b=FdM14YseVk0jQsdCXU2TPxSpIVXPNu/YQcag7UaSImo74QhO9/7OJdX40oQGM//xna
-         HAGU4GFfF+50KtnrXsTYUwAGCvGiklsvY6PXaOLp7QDslJlWmP+I6WOaB1bqyZzepaHC
-         vAKE1joLM6O294qSr6Cv8jxRcUdBonvEWs0O7ULVroIqPawEotxLVcPLyKT0hkwQ7nUl
-         aKJVfvYwMEpvfp2OsR+Z+uo0dPx+fMIOdYBIu1L4LSQpJmOiCKUjtnvifN9psH4rmuD+
-         VjoUEjfojsWcCFOVnjJd9z31XgZQQ87hWc9wWFxN54qRlsyfNO8uFXBaioRhsPJco2DG
-         WysA==
+        b=KZkKdATWixdjyBPSQCLokK3Npo2+O2mgsa/mPoIIjYxEjXkGphavkpF4x3yg/3d7Ua
+         xxk6PaQG/zpEGUWPTsykVlHD54fb0JJ8eoK+IJo28iU6vyklAYz+p9gQ1vDR3wxdkIfE
+         bw76kzB54osAium1AvLsUTfcK0GezAysjLS3Ie9qEfdvY7AAf3nhP0iOrZdCXKgp8Flg
+         Vyiuc72fef76wOmMovM1WwWc8hxyV66ogCzA18t1s0fal8tMhjAVc3KmdkuOLDpg3mLy
+         a0xQ7yYw722bryMmSFvx6b6sGaoKudsOVUQfXcqXbD8KUsEiPbQ89zf3jk+c9ZeK0EHg
+         x8KA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=KthjJ3UjEam+z3XLpbIUQnoa4i5mdY4NdA5fBwVMtE4=;
-        fh=yP5hxjIp/SzmQOstItMi/899NDOFpjEfcMsFo0VMsD4=;
-        b=KsmkberXern/xp9JcpAD0TymOdLHgI9+0JGV/p2Fn8DkVXgw1Ro8CFFGqT6CRYjmR1
-         NBkYquNAxdVcgFn6BEd/zMXrveZ/kK6VWOOAKdHVR7FTrwroSrG9KoMatsANtk4/ToEp
-         aKdwfrO1XBlLDhc9JD9dCwItQ3FsmXrL9VGFIg7iYkl+XCt74npL8dqX5+Q0d866c+7x
-         G1YuGUIKjVeWxN4ITy08nmAHUjsJ/KjUKmSW+VDY0mNw1n2RhO6+b+PxEXQpTkv137rX
-         n+75NZqrxKrev766Xcyy40M1q/i2YoPVkwzNyRlKp6x5LSJSUZzrFu0ewt3YqWi51Erp
-         ZqMg==;
+        bh=MtUzYXujalm2kfWTYjjI1F2nNEs9MUs9xzIWYgyA+w4=;
+        fh=Dq7t7DeNfXkgWSMnQemxtdTJ8DYBvxwaChU5s1W/x4E=;
+        b=F1POE7XBHLPYzPF0Lq5isO7N0/qE8ceEQJvErmC2QKUUjGbvJctTC5ORszqs/3RDBV
+         aY4ER9aWqkWaf9NVxDQJCDiO5846+A/KU2g2paLRoGZXbLLnke4lhzDrkwHmBbFJ+Hje
+         kQxt89JmHtNhB0ggtupYxCZK4fNH4EU6yHPDGOOf27eQUyRnM4ttbVzBH8TGTM0MDFev
+         OyiV3x5MUqqF1ruNOXbvbgC55WHoTOn96uCdt0Et4rCJ8+jevgoTtQRWGLwWtFSytPDF
+         Rez+BdjimwjULkZ7Kw7F4RKMcmbCugNR/DwPRtNj9nJqfkkijjUVdkdeiV1N9bO4Tka5
+         Py5w==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797089306; x=1797694106; darn=lists.linux.dev;
+        d=googlemail.com; s=20260707; t=1797116955; x=1797721755; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=KthjJ3UjEam+z3XLpbIUQnoa4i5mdY4NdA5fBwVMtE4=;
-        b=RKmkh4T9yAbWxg8HMjU3TPcVFNKZmug6spCpKepKfMu3h6NqYjxUb6CXiy/nkFQ8K3
-         /w2gFypxS4G4vChU1U+TNmXfncK3Y/zGHTW9FgMSG7+nRfX+m9MjeXcWYg3b4mRXJZEA
-         xHE1k5jrztAJ2Q4lZABHJ5MorfZWBy+mHne9iNIuRycXsjh4LxUNBSBIR+hWAWwEfSlL
-         iAc+KR14sMidxQGNPg0gZxqGCJ642AtwKplKr6ebY8XhJBUe/Mh82Oc7YZUSLKEuXyQz
-         PdbYnPbSzdklmlQPchxgRjmAdsWc1IzuwRHM8JX/lWmteO0skWJbsrmHTJz2rMxeWMS3
-         MPHA==
+        bh=MtUzYXujalm2kfWTYjjI1F2nNEs9MUs9xzIWYgyA+w4=;
+        b=XkwveQt2m5fZIyhyeDUa9ou6USf/LsEIeLNIVjQWpanp4bRf6CwcvsG3SUeawE5HuS
+         2XoAFz6iE3704g1ppQ1cPnJDqT5MQzn6uS1SBgULq8rdC5aC0+4hq1mYlDV43XT56cgm
+         5UdNPrgV/xFDXZehtychf44zBi58TD8tsl0WHRfG1WUKm9VTqG86j2bO701ezZ8ZVjGZ
+         iGc2UrMMgLj9MzRslCk1yGQ6QoAFZijsOyrOMDxYNviSH7duM5KV6Afon6LcXl6+fmTu
+         w+AY79kZM7VB0Z837wmNDIBo55JH9dxKATry72zlsSv1o1MjVJ2XHmRNp5wr5m5YjxQc
+         049Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797089306; x=1797694106;
+        d=1e100.net; s=20260707; t=1797116955; x=1797721755;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KthjJ3UjEam+z3XLpbIUQnoa4i5mdY4NdA5fBwVMtE4=;
-        b=LbCw+b1IqZ+3sNhV+q2NjxohkmLh5C+SvJpz2aauMyR3SjZralNJkOSl2NZKDu3kKR
-         5Enn0lvHFJs3YU8+66A6lLRAB3hRi7rF56cVuPmBy8tdLgchTJLSQArgTbH8U2Fnp8IG
-         mAz/TEnq1bRF0cCRSRs6ymPNAs77zqWXpJMxbQTUf0AXnkPBw3AmF9NuUUGOgloZRLX0
-         0uFEGERk+wmk3oh48rtrOTygjHk/050suJmV1XFIxqkL2LNdRSDWmmhfoEq3g3WsfNao
-         dwX2v6PCLEdGlo8+gukHExnUfFn0jbDJbSjOfoEtxlggkBCmQMIs/dMfiJTzmMx0luBy
-         YJWw==
-X-Forwarded-Encrypted: i=1; AL+hErGffxiAwFKAfJehQDU8yEflOq0AXyGiC3GQW4vHnxWaLE7EaTkcHCn1di6kga0FzJ1DtYIBqMcvJmhjjMOGww==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8k8pJ0sebUr7oD+Q3McdnLY6hZaflBHSgOYVoGK7vUzOnoEyPI
-	Zwo5DzcV0RbUkrl7VIcmNs8wQqc2rBgTwwfWEpEZankPEIb4H60fqtgIOA07pk5+g/p4wXJjMLw
-	AQnydG//Rp+wsu/1vJABwbw4YZhQfw9rxl5xtxWteRHftzfh6NPUXQgg5Nqftyu24T2CfYtG5e1
-	7JbaUGmSrKpsBfhEg+POgdzQPX5lLlDOc+EypIz1oH7izm
-X-Gm-Gg: AZFdTZexCtCu7KWEXAnhNV/nbRqza+ljWVEUnueFNdAa+52nJIOgDZq7IXU1cmOK+GD
-	Of28SrvhSk3GBg8tENqZtAPxrvQcSelOfU9Of9jC4wPQGQKJz+p3er63kAtmydqcVuJxUBkpFvS
-	6X9hrx4qbOUuVdzPESUUZdMA+MnDqjEREdC0gMDBAC5Rjjzbh0opyczxgCrANoVnxLLr/LwdJ0L
-	Vf6GXUfrO0bH149FwOaPNv8bIGg/oPOP5kYUL/M2ZMx0asLjLReD3w2IfulfDPX0Lz2yHZskc6Z
-	cbUhWdpuKkmHTRXgKcszKrCO6t9Gid/eDZ3C/Ws=
-X-Received: by 2002:a05:620a:4689:b0:949:698f:8beb with SMTP id af79cd13be357-94af86ad47amr427442685a.5.1797089306187;
-        Sat, 12 Dec 2026 07:28:26 -0800 (PST)
-X-Received: by 2002:a05:620a:4689:b0:949:698f:8beb with SMTP id
- af79cd13be357-94af86ad47amr427438585a.5.1797089305778; Sat, 12 Dec 2026
- 07:28:25 -0800 (PST)
+        bh=MtUzYXujalm2kfWTYjjI1F2nNEs9MUs9xzIWYgyA+w4=;
+        b=ZPktFCiwNYaX9jBGQc26qLfslof4bBLLKQsJ0N3c9z9BPX7vis3tb51XcG+Z8qRGPu
+         zH7MsMyMcSfef6S6MPr00U4jWJ+UC/N9mu1tOCsBdcgMKzeAQq3AqtctcMo3qsIL2N1s
+         jj0Tf87J5lMsTU1kqh5LSY9is8cVuJQuwVkwpXA6fV7C4j1kw/2bOAXLxDPfyqX6HtqZ
+         97sZ8lf1htPrKBqfHFIWgVgN2BgRrQfKKxvWcfg7EM07kjsGxMlEQuO9O4FtHxdMr9SJ
+         0Q2W1EPhpsPxLV10oYjG48a0/SAfrQ7h+JXE8LoZPt07yIl1unoX8iQN/6gsyhUzHau7
+         sa2w==
+X-Forwarded-Encrypted: i=1; AL+hErGaZf+ErkRQjSa4OQLWgOUt9IMTShvL306TgunWlriw6MDpw+2DcxbZFqZJlQ336jbS8XEaDjfINTRjpPl1uQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHtGGtkjBALoOPtaKFMOzAuhUks17M7W2YyHRGZojIRbv+M3+l6
+	VNzG4ST2dohPEWlPvP9Xv0rzmnx4X0l4nDvc92YfZBQRwqctqSAgpuiFY2iuYlh2N90lSy84UB5
+	NtAOkVqXSxMAnkTnJdQlT+4rI0tnN7m0=
+X-Gm-Gg: AZFdTZeEu/O7W1UlFOrYoo4A6dmQyyjgdGFrPi5g0UDsYM7M5cCmrSXxNG0JVh2duxo
+	vrYww/O/Qpw0oxlNNZ4jmNDCahSSxoESdxp28ORck05hkVEDq/mJ+iroUpYORMwRfWgSbcWW7YZ
+	n029wtUk2FM3a+VGQl2KDhxQoTYAbs8JLYF92IO4XrCPvNj71nY9Y6Sz6eEUJuijI6RB30MftfQ
+	4uD/+wxSIzXBtAzdm/VwWwXzQNPj68/k5Nt73JMf2pC653aI8W6iRLY/AKyUBK+5Q6YdnXKg/3i
+	qCUkdld4hAtTPUWBtntXCe1MhocMRJVfFLOsvUubveh1GOovzCLiBT1l7iF+PVu5VVOWJ3Mbt+d
+	hWeIlfW+Axxke9BD0UxYxbTuFgX+mrt6IU9OHqs3jOZcg9JFcTXdTaQoTHxAY/t2HZPB/KQ==
+X-Received: by 2002:a05:690e:4799:20b0:680:4421:864a with SMTP id
+ 956f58d0204a3-68067e3df73mr391635d50.70.1797116955105; Sat, 12 Dec 2026
+ 15:09:15 -0800 (PST)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -129,143 +104,41 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212101511.82121-1-shanshanzhang711@gmail.com>
-In-Reply-To: <20261212101511.82121-1-shanshanzhang711@gmail.com>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Sat, 12 Dec 2026 16:28:14 +0100
-X-Gm-Features: Aa3M54pgYz-K5_u3w0ezN-NbV9psae66a5oshfY1q_PsX3pVCkXUrcNER51eKwc
-Message-ID: <CAFEp6-0joH1Sx61Yu3fuZRGXaf0NMmvFzBDbgVkicJLt2cH9VA@mail.gmail.com>
-Subject: Re: [PATCH] net: wwan: iosm: Use raw spinlock for task queue
+References: <20261209161130.Qz2Vnt0p@linutronix.de> <20261210070207.367475-1-shanshanzhang711@gmail.com>
+In-Reply-To: <20261210070207.367475-1-shanshanzhang711@gmail.com>
+From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Date: Sun, 13 Dec 2026 00:09:04 +0100
+X-Gm-Features: Aa3M54ojGu8Ax0SRqZLqJ7RsqylMOSZVjjJIFTFt6C2f_xTEzI0GGAtoOZ1E23M
+Message-ID: <CAFBinCAHzqdkbLHXB_8DzC_Wfeaypn68uz_=pcZkyZ2vNFwUNQ@mail.gmail.com>
+Subject: Re: [PATCH v2] mmc: meson-mx-sdhc: move IRQ handling to threaded handler
 To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-        Johannes Berg <johannes@sipsolutions.net>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S . Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        M Chetan Kumar <m.chetan.kumar@intel.com>, netdev@vger.kernel.org,
-        Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-        Clark Williams <clrkwllms@kernel.org>,
-        Steven Rostedt <rostedt@goodmis.org>, linux-rt-devel@lists.linux.dev,
-        baijiaju1990@gmail.com
+Cc: Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Xin Yin <yinxin_1989@aliyun.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-amlogic@lists.infradead.org, linux-rt-devel@lists.linux.dev, 
+	baijiaju1990@gmail.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA2MSBTYWx0ZWRfX/fUvwzl8LRJ5
- 1hoHVBpTnQDZ/rI9UwSuI/7ajgoHPOkzZOO3qCaTi5Z2R/7HGuKJKpMD/2CX21mJyWTa8eC8EMV
- XJMRUjJiucNTQmUhnNChld7Rx5fOob8QMHTiJBIG4HSPqWE/4s2J9c+Y4l6qfpWw5JseunDo82u
- DWzfr4rm3UQJah2ey0Cdf5hyKpDXIYa2IhNAMrYOB5tgvxQbcl6+qtDgl51/AlJ1tMS8Oy7KeJx
- 7FtBex8EXkz2ew+EB7RH5oG82rFi4Iy1YvvK6ARaSCbWYScSbmn1ujK40Zp2Kd7PNA38sPpdBpj
- h/o0U5pg7+oWIATafDY8m4FEDHVeLP9KpmQ6Bq5WMGHK4MYN9imxXYlCip64J+s2xEuXH+JjJuu
- ex/yajhH5FY+etGuGm3mrZ5WBrjCpTOqMZDQDkWDrbKxTvu8atYpp0q289X1Bqq8rsyGAqxn0XE
- hfitfXf9H1HijM+NopQ==
-X-Authority-Analysis: v=2.4 cv=AMzCycPh c=1 sm=1 tr=0 ts=6b1d681a cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8
- a=IH-Ra-Sn6dRAjHPFhk8A:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-GUID: 1M4ahR9ePp3c-IdsrpPCYp4-i9DNCdHF
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA2MSBTYWx0ZWRfX5DayohOG+hAp
- 0u/zBaih6mOw0nN7J+giXox+WN2kH7ROc4CwvWm6US0SzXARbLlpyRelBpB1SR495DSBmF4My2B
- el9vFA04FCFezhhN+VcN+iDM/5agnow=
-X-Proofpoint-ORIG-GUID: 1M4ahR9ePp3c-IdsrpPCYp4-i9DNCdHF
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 priorityscore=1501 impostorscore=0 bulkscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1011 phishscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120061
 
-Hello,
-
-On Sat, Dec 12, 2026 at 11:15=E2=80=AFAM ShanShanZhang
+On Thu, Dec 10, 2026 at 8:02=E2=80=AFAM ShanShanZhang
 <shanshanzhang711@gmail.com> wrote:
 >
-> Five hrtimer callbacks post work to the IOSM task queue:
+> The IRQ is requested with a primary handler and a threaded handler.
+> The primary handler reads the ICTL and ISTA registers through regmap
+> from hardirq context. The regmap uses spinlock_t by default, which
+> sleeps under PREEMPT_RT.
 >
->   ipc_imem_startup_timer_cb()
->   ipc_imem_td_update_timer_cb()
->   ipc_imem_fast_update_timer_cb()
->   ipc_imem_td_alloc_timer_cb()
->   ipc_imem_adb_timer_cb()
+> The IRQ is not shared, and IRQF_ONESHOT masks the interrupt while the
+> threaded handler runs, so a separate primary handler has no advantage.
+> Move the status decoding into the threaded handler and request only
+> the threaded handler. This avoids regmap access from hardirq context.
 >
-> hrtimer callbacks run in hardirq context on PREEMPT_RT.
-
-That statement is already incorrect according to the documentation:
-https://docs.kernel.org/core-api/real-time/differences.html#timers
-
-What is the problem/issue you're trying to solve? Have you read the code?
-
-Regards,
-Loic
-
-
-> They call
-> ipc_task_queue_send_task() with wait=3Dfalse, which reaches
-> ipc_task_queue_add_task() and takes q_lock with
-> spin_lock_irqsave().  q_lock is a plain spinlock_t, which is a sleeping
-> lock on PREEMPT_RT.
->
-> Use a raw spinlock.  The critical section only updates the queue index
-> and element and is short.  The hrtimer callers use asynchronous posts,
-> so none of the reported paths waits for completion inside the timer
-> callback.  Existing synchronous callers remain in sleepable contexts.
->
-> Fixes: 3b575260cb86 ("net: iosm: bottom half")
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
-> ---
->  drivers/net/wwan/iosm/iosm_ipc_task_queue.c | 6 +++---
->  drivers/net/wwan/iosm/iosm_ipc_task_queue.h | 2 +-
->  2 files changed, 4 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c b/drivers/net/ww=
-an/iosm/iosm_ipc_task_queue.c
-> index 069075481825..70f12252160c 100644
-> --- a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
-> +++ b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
-> @@ -92,7 +92,7 @@ ipc_task_queue_add_task(struct iosm_imem *ipc_imem,
->         /* tasklet send may be called from both interrupt or thread
->          * context, therefore protect queue operation by spinlock
->          */
-> -       spin_lock_irqsave(&ipc_task->q_lock, flags);
-> +       raw_spin_lock_irqsave(&ipc_task->q_lock, flags);
->
->         pos =3D ipc_task->q_wpos;
->         nextpos =3D (pos + 1) % IPC_THREAD_QUEUE_SIZE;
-> @@ -121,7 +121,7 @@ ipc_task_queue_add_task(struct iosm_imem *ipc_imem,
->                 result =3D 0;
->         }
->
-> -       spin_unlock_irqrestore(&ipc_task->q_lock, flags);
-> +       raw_spin_unlock_irqrestore(&ipc_task->q_lock, flags);
->
->         if (result =3D=3D 0) {
->                 tasklet_schedule(ipc_tasklet);
-> @@ -180,7 +180,7 @@ int ipc_task_init(struct ipc_task *ipc_task)
->         /* Initialize the spinlock needed to protect the message queue of=
- the
->          * ipc_task
->          */
-> -       spin_lock_init(&ipc_queue->q_lock);
-> +       raw_spin_lock_init(&ipc_queue->q_lock);
->
->         tasklet_init(ipc_task->ipc_tasklet, ipc_task_queue_handler,
->                      (unsigned long)ipc_queue);
-> diff --git a/drivers/net/wwan/iosm/iosm_ipc_task_queue.h b/drivers/net/ww=
-an/iosm/iosm_ipc_task_queue.h
-> index df6e9cd925a9..2413773575a0 100644
-> --- a/drivers/net/wwan/iosm/iosm_ipc_task_queue.h
-> +++ b/drivers/net/wwan/iosm/iosm_ipc_task_queue.h
-> @@ -44,7 +44,7 @@ struct ipc_task_queue_args {
->   * @q_wpos:     First free element of the input queue.
->   */
->  struct ipc_task_queue {
-> -       spinlock_t q_lock; /* for atomic operation on queue */
-> +       raw_spinlock_t q_lock; /* for atomic operation on queue */
->         struct ipc_task_queue_args args[IPC_THREAD_QUEUE_SIZE];
->         unsigned int q_rpos;
->         unsigned int q_wpos;
-> --
-> 2.43.0
->
+> Keep use_raw_spinlock for the regmap; it is not harmful and keeps the
+> MMIO accesses atomic-safe.
+Before this patch .use_raw_spinlock was false.
+What the patch is doing: setting it to true - it's definitely not keeping i=
+t.
+Please come up with a better explanation or drop the .use_raw_spinlock chan=
+ge.
