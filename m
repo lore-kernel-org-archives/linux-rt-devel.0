@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797061230;
-	b=xDVKlzIMdBmzVz5/UZTcYywOkQnNkAIhxq8TWrNBe7Op5+lbSu20InoS7Tm7ExKIT/j/
-	 ivl6V7cgYJvpPlLZ1+OcX9o/o77eVgY2ni5pBAlZrsS6HG74VO0gDhVejMazE4R1RtIuS
-	 EXjC/1/G8HpiM253qSL1E668n9hOSALVe/9S63rbKuUx5gLfhYFnQh9+OZunLbTex61Lz
-	 Vas5Ynn0UqdYkd7E6Yk2gju5LgauvXAXrWJ8Ugi7Y+Ur2FX0U/fxk2i8DLw19UkepSHw1
-	 8B6oLMNI2KLAH3E5ggLS2HbLcZZbbG/4Jav5zaHML+ISnflydHGkAmc/y0J0SaGVdAg==
+	t=1797063710;
+	b=eJvPwvWa8P5OQ1JO5kppYBt1aHHTps6H0gJq5CRPfHCMOect65JhYqomx8F6gW5pMspR
+	 gNff/jdGJqLyFwvwubQhsfACoLkdcaIjOmcH22BeQtQmBA5LK3ZdOYf0FsKJbmn7ZVD9S
+	 AEqav3+uDKM4FzzmG727lCafU2TRAo2K1sv2lEgRrEbAVHr/MO6KMUA3EFHbQx14QnS48
+	 S0rQHYh8SRFsuuPpDNlbMEZZwD8WcZ++l3LxlFTgun2YoqawsmhteHiFoKaHAOQNB08ke
+	 ljdvNwmtwk8J9xf8wz/vzsHajtcDqm6v+fDG+j4NJjNApUoLMRBzvt3ouSFs2wXsWrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797061230;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797063710;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jXcaRkRNV0/OVvb2sxKNJXS5EADoyxx9fk4g1i/QsbM=;
-	b=VxDcX3ki+K9VI7jhTaMjZZJt4b4HHjhyXXDoqlWQySFrckfKRlYjVuo382bh25xo08zT
-	 qFNXZhEidCBUCupnHiSGhSTJ/K1VvSO835YmPuNFtFsSLxuxcOn6Dtp1j8G88jjjqfDOg
-	 2HkocV0KuE/rEZaT7/CdDzFYgiy7faDL+r97ZuCnLtfn55jpD0XwU/c1XW75/KwJ47iuw
-	 hkGB8F2Q5P6eutc61dds2aGSqnzc/Vy8o4Zj15qxB0IX7jEP1Tit51y3XEBm/A+iIuzg7
-	 xx/bsS5BgY/dGw2JCcG1BCmxkOTxGyC+vG3mf2GXPYyWVGK8VE35MLD36lAcosnkvjA==
+	bh=w1Abmgojuc/+3uhFcfuheoRCRGnYmV+ON3Qhy/GVnd8=;
+	b=WVaTN2KGsTwQcPRas+AhRBgdUAwogXdMTjiHWepQa1Us9kPcJrv5hmAlehArSv/yWuQB
+	 Wqs9VgQnE+CVzPowTqHWX9qiHV0zxGQadXVlHLOQ1AsaLTWNPTpUsiqS6Kv4GxNKJCV9D
+	 ZFy2qBtMBTsfs+qfAk1rDcP8VofMCRKxdqDQh7rLsUG69b9Dlkp+uw2rik3FYo1jlW8ob
+	 tsHyOosxwFm61o4DHI3ZaAP8huKGaDnkS+Q26Lk4MqOhf5ZsuFSd8knZjB0ES1A46WEX3
+	 nkbiAhLaY+jkeB/MjPKc/WnmbltY8Jm+7WwmUZkQabG9FFIw/5A79wKyJJlC4PAAvXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mz2IHVOr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKYM3gvB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE07606A31A;
-	Sat, 12 Dec 2026 07:40:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264C7606A31A;
+	Sat, 12 Dec 2026 08:21:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mz2IHVOr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77E0C1F00936;
-	Sat, 12 Dec 2026 07:40:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKYM3gvB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E8201F00936;
+	Sat, 12 Dec 2026 08:21:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797061229;
-	bh=jXcaRkRNV0/OVvb2sxKNJXS5EADoyxx9fk4g1i/QsbM=;
+	s=k20260515; t=1797063709;
+	bh=w1Abmgojuc/+3uhFcfuheoRCRGnYmV+ON3Qhy/GVnd8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mz2IHVOr09sIa/At6OPTzji8nIp1RjZoaJogi77JMktuGfGJvwbSjxTEjl8FRcP1A
-	 aGkJ2i/w8yTQj+b0K2LwkbQT8g/AGUP5cEwt6m5Y09IB0r9o+m/QFgOSq2znsfepWi
-	 qAu6CFdGy4tn/oI06o3ARq0r+16K6RWv/kMsGbk1+8MqAopLQO0ngiFiJhqaK24VR2
-	 YrzGuwcHfYHkKChD6fDjHfL/YuG/JTUUAv1LD4FUKg4Ikf6ZW0Ev803b+112w8ppSp
-	 6Tgr39IsGwPm5Nt7lediWJ9JNmgF8jd4+SmdwsZYDs/kNq7a6SA35b3kBoRTYDmrLn
-	 YJ0I2Tl/e3Irg==
-Message-ID: <sashiko-outbox-265167@kernel.org>
+	b=DKYM3gvBKcTllakYEoYYlZVnlP0Enm+NpXCn5RKddUMF/I/1ODMTJXOBIeXSsQ1gc
+	 gPmsgC8N0fZ4XnF1IQZYz7SfSeS0mJgs/q9tsR+nf62D+t84SsBzvFHiW/BEyOUPV0
+	 JmXVbsx6pQGrUwVGxNu4LdRYf/eXSclSgu08bqagfOe3FHon0VDLqLzV0LGxMdUXPJ
+	 S/UtqW17jjCKmup4guzjVSdQN75waH8aJgHotkdU55CVT0yRILoV3P12hQGyOvmsdu
+	 5RhAWUjrAyyR2Ox1A1bt+fqJHb7OtWuiJeRvuMCO2Yfrbl8+hEBTa7O8PP2tS13Pb8
+	 86zbdzfjkeOww==
+Message-ID: <sashiko-outbox-265207@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] watchdog: pretimeout: Use raw spinlock
+Subject: Re: [PATCH net v3 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA
+ reset timeout after safety error
 Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>, linux-watchdog@vger.kernel.org
+To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
 Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261212072755.52338-1-shanshanzhang711@gmail.com>
-References: <20261212072755.52338-1-shanshanzhang711@gmail.com>
+In-Reply-To: <20261211-safety_fix-v3-1-b083bfdba935@oss.qualcomm.com>
+References: <20261211-safety_fix-v3-0-b083bfdba935@oss.qualcomm.com>
+ <20261211-safety_fix-v3-1-b083bfdba935@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -59,145 +61,69 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 07:40:27 +0000
+Date: Sat, 12 Dec 2026 08:21:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] watchdog: pretimeout: kfree() called under raw_spin_lock_irq()
-- [High] watchdog: holding raw pretimeout_lock across governor
-  pretimeout() callback
-- [Low] watchdog: pretimeout: inaccurate PREEMPT_RT claims in commit
-  message
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] stmmac: qcom-ethqos misuses fix_soc_reset and internal
+  stmmac_do_callback()
 --
 
-commit 21aaba7892ec77bd48226115b5721b0cc286bbdf
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+commit d337172e9daa426033673cdc74d549e8354838ac
+Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
-watchdog: pretimeout: Use raw spinlock
+net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety error
 
-This commit converts pretimeout_lock in drivers/watchdog/watchdog_pretimeou=
-t.c
-from a regular spinlock_t to a raw_spinlock_t and updates all of its lock
-and unlock call sites accordingly.
+This commit registers a fix_soc_reset callback in dwmac-qcom-ethqos that
+enables SGMII TX-to-RX loopback and the functional clock before invoking
+the DMA soft reset.
 
-> watchdog_notify_pretimeout() is exported to watchdog drivers and is not
-> limited to process context.  It is called from hrtimer callbacks, the
-> generic hrtimer-based pretimeout support, softdog, and many hardware
-> watchdog interrupt handlers, including those used by aspeed, dw, imx,
-> keembay, marvell, mediatek, npcm, orion, pm8916, qcom, realtek,
-> renesas, sprd and stm32 devices.
->
-> On PREEMPT_RT, pretimeout_lock is a sleeping spinlock_t.  Taking it in
-> a hardirq or hrtimer context can trigger sleeping-while-atomic reports,
-> stall the interrupt, or block delivery of a pretimeout event.  That is
-> particularly severe for watchdog handling because the event may be the
-> last diagnostic before a reset and the selected governor may need to
-> log, dump state, or panic.
->
-> Protect the governor pointer and pretimeout list with a raw spinlock.
-> The governors only log, dump backtraces or panic, and the protected
-> operations are short list and pointer updates.  The raw lock therefore
-> matches the required atomic context without changing non-RT behavior.
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
+ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index d24509a4b4d7f..dbd3b53b31c88 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> @@ -632,6 +632,22 @@ static void ethqos_fix_mac_speed_sgmii(void *bsp_pri=
+v,
+>  	ethqos_pcs_set_inband(ethqos, interface =3D=3D PHY_INTERFACE_MODE_SGMII=
+);
+>  }
+> =20
+> +/* QCOM GMAC4 DMA soft reset requires an internal clock reference (SGMII
+> + * TX-to-RX loopback) when the external PHY clock is unavailable (e.g. a=
+fter
+> + * a safety error brings the link down). Without this loopback, the DMA
+> + * reset bit never auto-clears and the reset times out.
+> + */
+> +static int qcom_ethqos_dma_reset(struct stmmac_priv *priv)
+> +{
+> +	struct plat_stmmacenet_data *plat =3D priv->plat;
+> +	struct qcom_ethqos *ethqos =3D plat->bsp_priv;
+> +
+> +	qcom_ethqos_set_sgmii_loopback(ethqos, true);
+> +	ethqos_set_func_clk_en(ethqos);
+> +
+> +	return stmmac_do_callback(priv, dma, reset, priv->ioaddr);
+> +}
 
 [Severity: Low]
-Are the PREEMPT_RT context claims in the commit message accurate for the
-cited callers?
+As reported by Mohd Ayaan Anwar on v1 [1], should a glue driver override
+plat_dat->fix_soc_reset and invoke the core-internal stmmac_do_callback()
+macro here?
 
-None of the listed in-tree callers run in hardirq or hard-hrtimer context
-on CONFIG_PREEMPT_RT: watchdog_hrtimer_pretimeout and softdog use
-HRTIMER_MODE_REL (softirq on PREEMPT_RT), renesas_wwdt uses a threaded
-IRQ, imx_sc_wdt runs from a workqueue, and the remaining
-devm_request_irq() drivers omit IRQF_NO_THREAD and IRQF_PERCPU so they are
-force-threaded.
+No other stmmac glue driver calls stmmac_do_callback() or reaches into
+priv->hw->dma.  The existing fix_soc_reset users (imx_dwmac_mx93_reset()
+and loongson_dwmac_fix_reset()) replace the DMA reset sequence itself for
+custom delays or register writes, whereas qcom_ethqos_dma_reset() only runs
+pre-reset helpers before delegating back to the default reset.
 
-The last paragraph also states that only short list and pointer updates
-are protected, whereas pretimeout_lock is still held across kfree() in
-watchdog_unregister_pretimeout() and wdd->gov->pretimeout(wdd) in
-watchdog_notify_pretimeout().
+Instead of repurposing fix_soc_reset, could this use a dedicated pre-reset
+hook in stmmac core or another agreed callback?  Note that moving loopback
+setup strictly into qcom_ethqos_serdes_powerup() would miss paths like
+stmmac_change_mtu() that call stmmac_reset() without serdes_powerup().
 
-> diff --git a/drivers/watchdog/watchdog_pretimeout.c b/drivers/watchdog/wa=
-tchdog_pretimeout.c
-> index 02e09b9e396da..9a61dd64bbd33 100644
-> --- a/drivers/watchdog/watchdog_pretimeout.c
-> +++ b/drivers/watchdog/watchdog_pretimeout.c
-
-[ ... ]
-
-> @@ -103,14 +103,14 @@ void watchdog_notify_pretimeout(struct watchdog_dev=
-ice *wdd)
->  {
->  	unsigned long flags;
-> =20
-> -	spin_lock_irqsave(&pretimeout_lock, flags);
-> +	raw_spin_lock_irqsave(&pretimeout_lock, flags);
->  	if (!wdd->gov) {
-> -		spin_unlock_irqrestore(&pretimeout_lock, flags);
-> +		raw_spin_unlock_irqrestore(&pretimeout_lock, flags);
->  		return;
->  	}
-> =20
->  	wdd->gov->pretimeout(wdd);
-> -	spin_unlock_irqrestore(&pretimeout_lock, flags);
-> +	raw_spin_unlock_irqrestore(&pretimeout_lock, flags);
->  }
->  EXPORT_SYMBOL_GPL(watchdog_notify_pretimeout);
-
-[Severity: High]
-Can holding raw pretimeout_lock across wdd->gov->pretimeout(wdd) violate
-raw lock nesting and stall hard IRQs?
-
-When the dump governor is active, pretimeout_dump() calls
-trigger_all_cpu_backtrace().  On sparc64, arch_trigger_cpumask_backtrace()
-acquires the non-raw spinlock_t global_cpu_snapshot_lock, which nests a
-sleeping lock inside raw pretimeout_lock and triggers a lockdep invalid
-wait context splat under CONFIG_PROVE_RAW_LOCK_NESTING.
-
-On CONFIG_PREEMPT_RT, nmi_trigger_cpumask_backtrace() can also busy-wait
-with mdelay(1) for up to 10 seconds (NMI_BT_TIMEOUT_SEC) while hard IRQs
-and preemption are disabled.
-
-On architectures whose backtrace IPI is maskable (such as arm64 without
-SDEI or pseudo-NMI), another CPU spinning in
-watchdog_pretimeout_governor_get() with hard IRQs disabled cannot service
-that IPI until the 10-second timeout expires.
-
-Protecting wdd->gov with RCU and waiting with synchronize_rcu() in
-watchdog_unregister_governor() would avoid holding the raw spinlock across
-the governor callback.
-
-[ ... ]
-
-> @@ -205,7 +205,7 @@ void watchdog_unregister_pretimeout(struct watchdog_d=
-evice *wdd)
->  	if (!watchdog_have_pretimeout(wdd))
->  		return;
-> =20
-> -	spin_lock_irq(&pretimeout_lock);
-> +	raw_spin_lock_irq(&pretimeout_lock);
->  	wdd->gov =3D NULL;
-> =20
->  	list_for_each_entry_safe(p, t, &pretimeout_list, entry) {
-> @@ -215,5 +215,5 @@ void watchdog_unregister_pretimeout(struct watchdog_d=
-evice *wdd)
->  			break;
->  		}
->  	}
-> -	spin_unlock_irq(&pretimeout_lock);
-> +	raw_spin_unlock_irq(&pretimeout_lock);
->  }
-
-[Severity: High]
-Does watchdog_unregister_pretimeout() still call kfree(p) while holding
-raw pretimeout_lock?
-
-kfree() enters slab_free() -> free_to_pcs() / __slab_free(), which acquire
-regular spinlock_t locks (such as cpu_sheaves->lock and n->list_lock) that
-can sleep on CONFIG_PREEMPT_RT and trigger lockdep invalid wait context
-reports under CONFIG_PROVE_RAW_LOCK_NESTING.
-
-Saving the unlinked entry in a local pointer and calling kfree() after
-raw_spin_unlock_irq(&pretimeout_lock) avoids freeing under the raw lock.
+[1] https://lore.kernel.org/r/axcb+QdZaybgs5BP@oss.qualcomm.com
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212072755.5233=
-8-1-shanshanzhang711@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-safety_fix=
+-v3-0-b083bfdba935@oss.qualcomm.com?part=3D1
