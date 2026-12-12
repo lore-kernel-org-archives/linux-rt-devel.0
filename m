@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036926;
-	b=mFXobXwjk4IdDCHpFpvVE4TIbgqGsYs9WsAH4Dq57/4ypUoxykv43BlAkc1wciCEiXlg
-	 mYXYHX+j9x2GTsn6JB9lqlc34D7yqpvka8DGvy/CwsXHEJbShqtfZmsjtPidZG24TovGw
-	 xMy154B6DMw0nYhBXHu6mYPunnFe8GjewdxO93Qcwcf1+oEfu0taoLqbnJMj+vhZ2K/pU
-	 b/qxJgQziN+yIUrAgZ+xaiSR2mgdHOyNw7cyNKJpu4yAfK4acO3e4Fz9R+Tboe8FQMif6
-	 SbX+RF9LhTuAD3Gj0t4YWOdKdnzivLyQH7XqiVsPqTfoOHk3lSRVI+seLi1lxegXtFQ==
+	t=1797054392;
+	b=GlfrM59iFBO+n/uIQFP3vKzrUVAJl1g4CV9WtEuEhdkAsPnuuNWpUfqkk2f7rtafyYDR
+	 COR0NUBR4hQptxmxtfmyG2mD+K+KX+Fs47wH2/WsNkmnz1BWlapUpr0+PfbOnefFbQWba
+	 ymW+fN0hw1R3MKFyUcHw8NOkgfShMjvruzphYxXKt0zBezkMp4xCNXBDVMcJhpB7eij3+
+	 Eaw2jHkHiCIgcVeeoX3SQmR9qlV7UWKD9WUF5kq5H2FrST2vNT6ouaGFFXspZnz+SSIRW
+	 N+M0o5FNHKaUWMe3a/6afUVfuIZkc3lXRgekylmL4dTtculgbteF7cx3uGRhYLdAP9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036926;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yWkgHIUPCfL3uwrVpIKdMkrV3ndYe2tSALQo7UB0UCU=;
-	b=py7WqQqh4J61DVv2M9+zUGk3eYuSfZ+cpM+3FUy3sWnbzPvmZ3CiTF8Ydl7qG6MNb6f5
-	 r4h3pq55bJOhJ/ZJyl2aEwJYi2KBl7NsbStqeNh2nasO3mL9bpjAAuz+RqVg0q24fdJp+
-	 rDzd7ijCU+r6M25hII7JTTDeBnBk6xZ6ziWhEpQNVt13KjtTdt4pNCoH6uZSgKWIR/a34
-	 SDd3Grj/WRn5A/8em54B19B3q3gLwlFC2EOiXYH266DL0t1Ry1+h4cAuOxBpK0mKuX9sz
-	 o9o/yUXuFy9FMhTNQfiQFSysXoiN1O9qDFT/JJz98Vht3q1unR43MhB1U9NaeEbFNMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797054392;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PnpgMnMtZVQuR8RYQIv9AFIWWNKXgeo1Tv2PGDTVt1Q=;
+	b=cFHWY8sRZPATJhNy92ZxXbfZgsmmhe1I5+efyhvtuoW60vWsPTZgKr0hVPSlSC9ZiX1h
+	 Agior2ld/aRv7IleLLZqRnoDbOYThQKsEXn/O00lO7a4tqEHEMT77R2BJHFXT+oDhgvqv
+	 n2wIrjfhNX2wKWR3wpXXJBxU65dU7WwT4Xo0RJBUVBQWN1Yj+rvVQBERifpCG5sYOo5HN
+	 W1hvKINwjHR9vI9ETTXvMqTPd8TXY6QNbSGdb+tzAkYyvg3ohF7OTJta4WcDgsZwOZOaF
+	 iBw8Fc81QhJsmnaMR/7B1Cbg1QS0VkOtjIcdxkhHOMwofGx5rfyUiUL3NScrBgwRY4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7Y9zNS6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GT+ek7at;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B97BC606A31A;
-	Sat, 12 Dec 2026 00:55:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAABD606A327
+	for <linux-rt-devel@lists.linux.dev>; Sat, 12 Dec 2026 05:46:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAABD606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7Y9zNS6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 135E51F00936;
-	Sat, 12 Dec 2026 00:55:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797036926;
-	bh=yWkgHIUPCfL3uwrVpIKdMkrV3ndYe2tSALQo7UB0UCU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E7Y9zNS6cdIXXsvAY7mKzUzWaDafBMDhG8vb2JBVnUpRVHMryTyomTC+dzCV/+EwT
-	 OeWLMrxBranDE4d5ebGb6WN2By8ZtcLSkhdP5L1xeQXSQAZuvIvCxcxj3AWeVBNqXe
-	 WZHhmGvwkOshYVF0+IQjlRIVzILfqnIygE6R8Lw4jd6RpADBN5d/pvkiQzTiIa7NUF
-	 7tB72/iRPN4UrrFb/oY/DFyGoCzLO3o7wqf/I/2fa+VXGjBo54Amzcgk9QMVdWtt7q
-	 vtgBZx6GMLe+N+08pm0iiUtxY0hxDZwkmfiPnKNfmXvxCJkSUZi4nwcxhVXD/AbfLj
-	 RdkeyEhuzFuLA==
-Message-ID: <sashiko-outbox-264828@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] KVM: arm64: gic-v5: Don't make the vPE resident
- while in WFI
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jia He" <justin.he@arm.com>
-Cc: kvmarm@lists.linux.dev, linux-rt-devel@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261212004250.1405546-3-justin.he@arm.com>
-References: <20261212004250.1405546-1-justin.he@arm.com>
- <20261212004250.1405546-3-justin.he@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GT+ek7at
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso1063819a91.2
+        for <linux-rt-devel@lists.linux.dev>; Fri, 11 Dec 2026 21:46:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797054391; x=1797659191; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PnpgMnMtZVQuR8RYQIv9AFIWWNKXgeo1Tv2PGDTVt1Q=;
+        b=GT+ek7at++xRHesq71AHY5DPppx7YIzQqUhyozd13nmhU2b3Jba+S6XHY6RGLzmnDc
+         fHjVaqSik94e1XVLnSSQ8DQdiYKnhD7Yn+0Yn3sAJPEP8YkH8DLGTWkFaETFwJkXqlH4
+         pqVCpMw0AOdL7EWeRl5RopLUCcTL06nW8nFa4gEI1P/YDs8SPTfbiyS5KUlvgDJG9iD/
+         XY7XmZ6XA5IV5LfFrQQAVrgZMYlf/cd2tAedwmz6ktJU9lwvHB63qEnSfAck9uII7vx4
+         6paXfGVBEiEoY7cw+v8nwA+AtritGZy173onURPYktqBEL9G4lOW6KdcgBM8av111SxQ
+         vI0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797054391; x=1797659191;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PnpgMnMtZVQuR8RYQIv9AFIWWNKXgeo1Tv2PGDTVt1Q=;
+        b=jGEbl0FvDpA+Nn3/Iy5Rbn1Q5zwCbtDIuos6yPJNClLjo7fiqS6ECPkfwyfUe/zLxo
+         BGCC3GYJwBm3vCUpkOz23ExLJcZ7ZLznc/9paHUMmEudxnZ9fBWee90edjK0yMrUyqEL
+         n4pArPyeGabTWjDKhbDh6Xa2apwjM7fDOXNH/hFZ5MdUvssT9wWr1vJMV2iwsGtP6dJs
+         surN6wR9Bfc02jFVzsAuNt9nE4cw0Tje93TWsAAwejUrgTeXcAnONutQL2kAN5jwELjA
+         jRx1Ejj8YHD2NpJdCsWg/gX0NJYamgbcjHpPx9NzLVXEoeFlDhtfvqzTnWz4tQVIN3gd
+         ZoRQ==
+X-Forwarded-Encrypted: i=1; AL+hErGNw2U3NC/LYnuv3Y93ayRLBVEcEzcYsE1tc/xPDUUSKz474D0iov9e8YuXNgkTO78phMk8I4/aaj2IEJ6S3Q==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGincjtMapt8w9hsFfFO28Mejz1VU6yfrt91oHe/SspF0yPzL42
+	IszRYOJ8DEvSc02+NlFncZS/bhq5UgVSsnabkD1wE9DDn+ZmreHtTWae
+X-Gm-Gg: AZFdTZdlpXiSYwTyVOdZGyy+/g5WsxkQKvRMlpuLrGrLSGCzvkxQJ7FCNuRoKprbSZx
+	Au9rpbEgN7C4+xZTup7Tn7lYsOqpuDgf+nwS/beExsdMgyTB9iR8NEZClzToufMrizWtza+4M1u
+	xuhBN41M/00K96yXJepacQ+LM3ax2N7uWCohBNUVJbs2hBZEqhJ4Ge1DY1zIrlFsW4Qbj8OusFK
+	WfR75GaqYla5OxnlYWbtO1GkWSLHszGv+0v2+X0dAgeKJ5pHeY+2pcn+lxlRYq0Rb/FHmndJnO6
+	JGyUCpwD7QEfm+s5wGam9I+GXghYyG9S9wCpWohJlteSU7kw6jfqFxYoA69wBlz21ZMFpNmpqC6
+	iKpG69kvzozKM74cGH/Xc8/zjYqzJuFGie8fYZ87zoAEbwAGD9aHXgTPClH7v1N8TGR4StwlDoO
+	UkdyoJoXQ86Fk4OJw5FYplCP1IIURH56iZr43YBbvSY3Zc7Yc+oDjkAcK8kyfkZxAz0pGNw3U7e
+	2dGf6Fw6gf1+2sHwBs284lmpT5SIylJHWq7ZeVJGAdZUMatcjZqa5sZTof8dya2sVV98FKt9qnI
+	mRNg6nnXlxI0In2XK3q8719U4VpOtv45xE7kK3l7MAEgHqn9bKXtd81q/v+seQthsQBCEytOCFW
+	ZDWdcXRbL5R/12n5aGadJLw==
+X-Received: by 2002:a17:90b:4a06:b0:3b8:bab0:86da with SMTP id 98e67ed59e1d1-3b8e03ed7bdmr705055a91.8.1797054391125;
+        Fri, 11 Dec 2026 21:46:31 -0800 (PST)
+Received: from shan-YTG-XXX.. (ec2-16-163-163-222.ap-east-1.compute.amazonaws.com. [16.163.163.222])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b927fbd8sm4488843a91.1.2026.12.11.21.46.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 21:46:30 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Steen Hegelund <Steen.Hegelund@microchip.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	UNGLinuxDriver@microchip.com,
+	Linus Walleij <linusw@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev,
+	Colin Foster <colin.foster@in-advantage.com>,
+	Michael Walle <michael@walle.cc>,
+	baijiaju1990@gmail.com
+Subject: [PATCH] pinctrl: microchip-sgpio: Use raw locking for IRQ context
+Date: Sat, 12 Dec 2026 13:46:21 +0800
+Message-ID: <20261212054622.22107-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -62,81 +105,76 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 00:55:25 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: arm64: gic-v5: vgic_v5_load() IN_WFI skip breaks IRSEN
-  doorbell reload
---
+The SGPIO IRQ chip callbacks run in genirq atomic context, and the
+chained parent handler runs in hardirq context.  sgpio_readl(),
+sgpio_writel() and sgpio_clrsetbits() access the MMIO regmap from those
+paths.
 
-commit 5be4e3a8d68efb43a9279c69e825d270f6d43cb6
-Author: Jia He <justin.he@arm.com>
+On PREEMPT_RT the default regmap spinlock_t is sleeping, so set
+.use_raw_spinlock to use a raw spinlock instead.  The MMIO bus uses
+fast I/O and the protected sections only perform short register
+accesses.
 
-KVM: arm64: gic-v5: Don't make the vPE resident while in WFI
+Also convert priv->lock to a raw spinlock; microchip_sgpio_irq_settype()
+holds it across the IRQ register updates in atomic context.
 
-This commit updates vgic_v5_load() to return early when IN_WFI is set,
-keeping the vPE non-resident across schedule-ins while a vCPU is halted in
-WFI.
+Fixes: 2afbbab45c26 ("pinctrl: microchip-sgpio: update to support regmap")
+Fixes: 7996c5f5ec7a ("pinctrl: microchip-sgpio: lock RMW access")
+Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+---
+ drivers/pinctrl/pinctrl-microchip-sgpio.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-> diff --git a/arch/arm64/kvm/vgic/vgic-v5.c b/arch/arm64/kvm/vgic/vgic-v5.c
-> index 91810fbd99afa..e27467b41c47e 100644
-> --- a/arch/arm64/kvm/vgic/vgic-v5.c
-> +++ b/arch/arm64/kvm/vgic/vgic-v5.c
-> @@ -1171,13 +1171,8 @@ void vgic_v5_load(struct kvm_vcpu *vcpu)
->  	u16 vm =3D vgic_v5_vm_id(vcpu->kvm);
->  	u16 vpe =3D vgic_v5_vpe_id(vcpu);
-> =20
-> -	/*
-> -	 * On the WFI path, vgic_load is called a second time. The first is when
-> -	 * scheduling in the vcpu thread again, and the second is when leaving
-> -	 * WFI. Skip the second instance as it serves no purpose and just
-> -	 * restores the same state again.
-> -	 */
-> -	if (cpu_if->gicv5_vpe.resident)
-> +	/* Preserve any doorbell request across schedule-ins during WFI. */
-> +	if (cpu_if->gicv5_vpe.resident || vcpu_get_flag(vcpu, IN_WFI))
->  		return;
-> =20
->  	kvm_call_hyp(__vgic_v5_restore_vmcr_apr, cpu_if);
+diff --git a/drivers/pinctrl/pinctrl-microchip-sgpio.c b/drivers/pinctrl/pinctrl-microchip-sgpio.c
+index 7ffc34240dc5..9ef409ecb3a1 100644
+--- a/drivers/pinctrl/pinctrl-microchip-sgpio.c
++++ b/drivers/pinctrl/pinctrl-microchip-sgpio.c
+@@ -121,7 +121,7 @@ struct sgpio_priv {
+ 	u32 clock;
+ 	struct regmap *regs;
+ 	const struct sgpio_properties *properties;
+-	spinlock_t lock;
++	raw_spinlock_t lock;
+ 	/* protects the config register and single shot mode */
+ 	struct mutex poll_lock;
+ };
+@@ -647,7 +647,7 @@ static void microchip_sgpio_irq_settype(struct irq_data *data,
+ 
+ 	sgpio_pin_to_addr(bank->priv, gpio, &addr);
+ 
+-	spin_lock_irqsave(&bank->priv->lock, flags);
++	raw_spin_lock_irqsave(&bank->priv->lock, flags);
+ 
+ 	/* Disable interrupt while changing type */
+ 	ena = sgpio_readl(bank->priv, REG_INT_ENABLE, addr.bit);
+@@ -666,7 +666,7 @@ static void microchip_sgpio_irq_settype(struct irq_data *data,
+ 	/* Possibly re-enable interrupts */
+ 	sgpio_writel(bank->priv, ena, REG_INT_ENABLE, addr.bit);
+ 
+-	spin_unlock_irqrestore(&bank->priv->lock, flags);
++	raw_spin_unlock_irqrestore(&bank->priv->lock, flags);
+ }
+ 
+ static void microchip_sgpio_irq_setreg(struct irq_data *data,
+@@ -910,6 +910,7 @@ static int microchip_sgpio_probe(struct platform_device *pdev)
+ 		.reg_bits = 32,
+ 		.val_bits = 32,
+ 		.reg_stride = 4,
++		.use_raw_spinlock = true,
+ 	};
+ 
+ 	priv = devm_kzalloc_obj(dev, *priv);
+@@ -917,7 +918,7 @@ static int microchip_sgpio_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	priv->dev = dev;
+-	spin_lock_init(&priv->lock);
++	raw_spin_lock_init(&priv->lock);
+ 	mutex_init(&priv->poll_lock);
+ 
+ 	reset = devm_reset_control_get_optional_shared(&pdev->dev, "switch");
+-- 
+2.43.0
 
-[Severity: Medium]
-Does skipping vgic_v5_load() while IN_WFI is set prevent a blocked vCPU from
-updating its doorbell state when GICV5_IRS_CR0.IRSEN changes?
-
-Unlike vgic_v4_put(), vgic_v5_put() only requests a doorbell when
-vgic.enabled is true.  When another vCPU enables the IRS,
-vgic_v5_mmio_write_irs_misc() raises KVM_REQ_RELOAD_GICv5 without
-KVM_REQ_UNBLOCK, waking the vCPU without exiting kvm_vcpu_check_block():
-
-vCPU0                                  vCPU1
-kvm_vcpu_wfi() (vgic.enabled =3D=3D false)
-  vgic_v5_put() -> resident =3D false,
-                   no doorbell
-  kvm_vcpu_halt() -> schedule()
-                                       vgic_v5_mmio_write_irs_misc()
-                                         vgic.enabled =3D true
-                                         kvm_make_all_cpus_request(
-                                           KVM_REQ_RELOAD_GICv5)
-  kvm_sched_in() -> vgic_v5_load()
-    IN_WFI set -> returns early
-  kvm_vcpu_check_block() -> returns 0
-  schedule()
-    kvm_sched_out() -> vgic_v5_put()
-      !resident -> returns early       <-- doorbell never requested
-
-Because KVM_REQ_RELOAD_GICv5 is only handled in check_vcpu_requests() after
-kvm_vcpu_wfi() returns, vCPU0 goes back to sleep with no doorbell requested.
-Subsequent SPIs or LPIs then fail to wake it from WFI because
-vgic_v5_spi_queue_irq_unlock() relies on the hardware doorbell.
-
-On the reverse 1 -> 0 IRSEN transition, an already-armed doorbell is never
-cleared, letting db_handler() and kvm_vgic_vcpu_pending_irq() spuriously
-wake the vCPU while the IRS is disabled.
-
-Raising KVM_REQ_UNBLOCK alongside KVM_REQ_RELOAD_GICv5 on IRSEN transitions
-would allow blocked vCPUs to exit kvm_vcpu_halt() and process the reload.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212004250.1405=
-546-1-justin.he@arm.com?part=3D2
