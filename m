@@ -1,57 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797063710;
-	b=z5J3CoDH7SyHJmLSYdAnf3NGtks8LurmWE9kd6KDf8nCk/Zi7p0Z+POd3dLX3Ilriq+G
-	 eN3/LAzeOxsy0fkcZwFNE8B3YEV8+lrDbg3ffRjdlEVFTFJz/5pa1eIRA7g09k88QZOoC
-	 niv74aTJq6hrj/XfYUG3Y8WRT0+IF6cKiQ/M3Fnr02ddrduR5frTGNqKWp7KKeeKZ2n4q
-	 59rrdTRDWfrltIDn+s9Yfb5xXE4mgihsc2cUqJiOAd4JsYV/b4hjiMxLxAwpSWJD4dBTQ
-	 cEI80wzfdLDq+nlj7YUxv26OdiP+To5FyxUmR3ptf2EAiG5NGAFxxWySzHxp7eIH3Mw==
+	t=1797064153;
+	b=UnC36d09WfREOpGo2GYm9xzccTF5pGQRFZaL/tGKRR+69cjTodUt4MWbTzfIo+kb2GqM
+	 PnlxtZwFhCg/R141RhEPmvr1rUOGR2GQ2wg6prU0E/Py51gwmfOZyV4JwHUDDVIoqQCvJ
+	 mUBdqgUd3nCqGK4+Sn6BpjxM9wnYQVhoHjOQP5JaZVIIUy63labkUpWdlvdAjhIbrVi4v
+	 wAF+FgaJ7ltBPptL4Fr3/eMDPcS7KU8xQDGIiZL/5uMU/hotZK0WNw9KQfbZ4DXCFsspN
+	 Q747C8AQ+jDfUHWUO1bwH/Nh49Mk+2WLKuc+BKi7R330LDrc8QQlw31jRY128VX0LTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797063710;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=POfMbPCQw2FZz27O34W0VcuGHkY0//V4DB1HRBy8NWk=;
-	b=yQOma3ssvTXIIkStwUgTbQ9qviVy2bAJ77xFgAdMM4m0AFYy5ljUV+yniy02noFgaDH0
-	 fcnS9FL9KziYx6fZUxMNu+js6qIHGg0jIxFAy31S1hEblKddcBB2892U69ZjQNrtFmaOI
-	 gJx4QyxjAP8lfETZMUFRVBOXIQm6wql+n5Y5lfnyTnAVhhUkTgUK9UPy4IMNmJpNIJg2v
-	 UxMgpqhbKJUPyLxfNoOyC6L0aXje+Aurv49k6V5QByXZP/SEYyZCYuYBblwK9HWSngDhA
-	 MVPLW25eCDfJEA/7548iw8O6wCRdp2aWDPgwzi25UoVx2aX/4bnDKvS89Ld4zPokxgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064153;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=fmRl1dyyeFAw8yrVKnizqi8nyTywpsrVPP5KVVnZwJo=;
+	b=AaOl2izbgIp+pEXBMmMiKwWk2cg9LxAfDZObGthQ5vTziZIxlDrZ54eL4vvTLQ7VuiaJ
+	 omjrA/nZBngicApaA5SX/l43mdUtZdgpXZbVvoN1EPP8cZ4pbn07U3rqCVzLlwemtGJ/m
+	 arJZSytg3WzkuBIdfs96C9WFkP7XtNblnpAKyxI1aOolmWWOc2F6JpX8BWSDC5JHoG92h
+	 6EF/TphLn2nUOuuzrocMNP28s75TURMPCLZ2+IgfkwadI8m5Pg3zlNUgiSSxRgDYwpPfK
+	 RizFBr8HX75d6DEP84Hz7kUjqy58JgkzEhXgLJJZsydu2N08JJJAMl9123E866yPpjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QwOuPBko;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Q9bYTJvZ;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79803606A329;
-	Sat, 12 Dec 2026 08:21:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9DF0606A327
+	for <linux-rt-devel@lists.linux.dev>; Sat, 12 Dec 2026 08:29:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9DF0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QwOuPBko
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39EF41F01562;
-	Sat, 12 Dec 2026 08:21:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797063710;
-	bh=POfMbPCQw2FZz27O34W0VcuGHkY0//V4DB1HRBy8NWk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QwOuPBko7MhCAl6phUkQsJATVNLscd6iLdjLEyYrzguk+/PoBrMU8GoKBNsiY/kgx
-	 eBNOF9bViV+PVwXPh7f/I+zqGUmMaNah6NHgun8taTCKQf6r9j45sKmDDfcVISVw0s
-	 Wv8oaYA/VySx+pNMqIRZ3xSlwwrXC4uLdQdvU0YjFATi2gmAMFaWezCRXKMv0KeDmi
-	 oXqKv0coXYP46qM8FlNPj54zve/z7ot5cnxpDaFDBt+qo5KyXqMn6MdPLlfRsxVdD5
-	 4i0Ld5dFGoHd40C5hqxqNC95fsg8OOG9oI4/wxgx+al7drdY3hZNumz4yn+FgZPXuL
-	 RXoiAV28hqVwA==
-Message-ID: <sashiko-outbox-265208@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3 2/2] net: stmmac: fix MAC safety IRQ storm before
- handler registration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261211-safety_fix-v3-2-b083bfdba935@oss.qualcomm.com>
-References: <20261211-safety_fix-v3-0-b083bfdba935@oss.qualcomm.com>
- <20261211-safety_fix-v3-2-b083bfdba935@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Q9bYTJvZ
+Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
+	by cmsmtp with ESMTPS
+	id cBAgxaWHWV16IcITgxSUZA; Sat, 12 Dec 2026 08:29:12 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cITfxM9pil0cZcITfx5miE; Sat, 12 Dec 2026 08:29:11 +0000
+X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b1d05d7
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=7K_T5p_TrcnaJoUhF3oA:9 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=fmRl1dyyeFAw8yrVKnizqi8nyTywpsrVPP5KVVnZwJo=; b=Q9bYTJvZP9td
+	QoxV/RBbHQGrNqzZkwTJUVkRkF9gFMBeRFcxz6a/6Z/6A7IgIYc6qppJJqcOdkmonhs3U2s8OSXqJ
+	BLSsqHI5doQ6ddWsPx2+qlDy9hj9o8N93VhoNMAfgm9EoBmOFZHhGRaw9EONVkCPt3MCUSe/gkmvW
+	an9Kx3MGCrVQDsnxG/gImT92Y/c/6qbEVmztHediOPGBxjnEZOJ03f798EbUa3XtrxkVszXqUBZyW
+	2g8FBImS0WQrH/bjsWqSpZfkE32wa6HZRv0FfDYuYp0CXDVo+7DqRU3l/E7vbTuSPOxuLLuEj2W5k
+	URJAkFF9GGpIqb9N6vCn1g==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60604)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcITf-00000001R7B-0NAW;
+	Sat, 12 Dec 2026 13:59:11 +0530
+Message-ID: <a6335d9c-fcec-4e51-ad32-a023f7234a87@roeck-us.net>
+Date: Sat, 12 Dec 2026 00:29:09 -0800
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -61,169 +76,219 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 08:21:49 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] watchdog: pretimeout: Use raw spinlock
+To: sashiko-reviews@lists.linux.dev,
+ ShanShanZhang <shanshanzhang711@gmail.com>, linux-watchdog@vger.kernel.org
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261212072755.52338-1-shanshanzhang711@gmail.com>
+ <sashiko-outbox-265167@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-265167@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcITf-00000001R7B-0NAW
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:60604
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfB95l9EN1PihPHpc2FwDQBMzRozgNLg+mqkf2PXXDId+06fUgSSzWhky/jhaSrTD6oP0P1bV2QbfH1hqyixP/RXD9GuOtRlxRqJ+fpDPW/F7okW03QG9
+ rlZr+nPL5zhXvyBxkGkXOqYf0Tt/ox4DOBBZJ81wOpBYsgbwHom9BUhlfNCRt7b395DRc4w08L8eInpV0zz+VnVD+JBHCihBqYlOaoe2Koo2seAMshWWjTBW
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] net: stmmac: unbalanced phylink_stop() on irq_error in
-  __stmmac_open()
-- [Medium] net: stmmac: dwmac5_safety_feat_config() fails to drain
-  MAC_DPP_FSM_INT_STATUS
-- [Medium] net: stmmac: safety_lock shares cacheline with hot priv->plat
-  pointer
-- [Medium] net: stmmac: unconditional safety_lock in
-  stmmac_safety_feat_interrupt()
---
+On 12/11/26 23:40, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] watchdog: pretimeout: kfree() called under raw_spin_lock_irq()
+> - [High] watchdog: holding raw pretimeout_lock across governor
+>    pretimeout() callback
+> - [Low] watchdog: pretimeout: inaccurate PREEMPT_RT claims in commit
+>    message
+> --
+> 
+> commit 21aaba7892ec77bd48226115b5721b0cc286bbdf
+> Author: ShanShanZhang <shanshanzhang711@gmail.com>
+> 
+> watchdog: pretimeout: Use raw spinlock
+> 
+> This commit converts pretimeout_lock in drivers/watchdog/watchdog_pretimeout.c
+> from a regular spinlock_t to a raw_spinlock_t and updates all of its lock
+> and unlock call sites accordingly.
+> 
+>> watchdog_notify_pretimeout() is exported to watchdog drivers and is not
+>> limited to process context.  It is called from hrtimer callbacks, the
+>> generic hrtimer-based pretimeout support, softdog, and many hardware
+>> watchdog interrupt handlers, including those used by aspeed, dw, imx,
+>> keembay, marvell, mediatek, npcm, orion, pm8916, qcom, realtek,
+>> renesas, sprd and stm32 devices.
+>>
+>> On PREEMPT_RT, pretimeout_lock is a sleeping spinlock_t.  Taking it in
+>> a hardirq or hrtimer context can trigger sleeping-while-atomic reports,
+>> stall the interrupt, or block delivery of a pretimeout event.  That is
+>> particularly severe for watchdog handling because the event may be the
+>> last diagnostic before a reset and the selected governor may need to
+>> log, dump state, or panic.
+>>
+>> Protect the governor pointer and pretimeout list with a raw spinlock.
+>> The governors only log, dump backtraces or panic, and the protected
+>> operations are short list and pointer updates.  The raw lock therefore
+>> matches the required atomic context without changing non-RT behavior.
+> 
+> [Severity: Low]
+> Are the PREEMPT_RT context claims in the commit message accurate for the
+> cited callers?
+> 
+> None of the listed in-tree callers run in hardirq or hard-hrtimer context
+> on CONFIG_PREEMPT_RT: watchdog_hrtimer_pretimeout and softdog use
+> HRTIMER_MODE_REL (softirq on PREEMPT_RT), renesas_wwdt uses a threaded
+> IRQ, imx_sc_wdt runs from a workqueue, and the remaining
+> devm_request_irq() drivers omit IRQF_NO_THREAD and IRQF_PERCPU so they are
+> force-threaded.
+> 
+> The last paragraph also states that only short list and pointer updates
+> are protected, whereas pretimeout_lock is still held across kfree() in
+> watchdog_unregister_pretimeout() and wdd->gov->pretimeout(wdd) in
+> watchdog_notify_pretimeout().
+> 
+>> diff --git a/drivers/watchdog/watchdog_pretimeout.c b/drivers/watchdog/watchdog_pretimeout.c
+>> index 02e09b9e396da..9a61dd64bbd33 100644
+>> --- a/drivers/watchdog/watchdog_pretimeout.c
+>> +++ b/drivers/watchdog/watchdog_pretimeout.c
+> 
+> [ ... ]
+> 
+>> @@ -103,14 +103,14 @@ void watchdog_notify_pretimeout(struct watchdog_device *wdd)
+>>   {
+>>   	unsigned long flags;
+>>   
+>> -	spin_lock_irqsave(&pretimeout_lock, flags);
+>> +	raw_spin_lock_irqsave(&pretimeout_lock, flags);
+>>   	if (!wdd->gov) {
+>> -		spin_unlock_irqrestore(&pretimeout_lock, flags);
+>> +		raw_spin_unlock_irqrestore(&pretimeout_lock, flags);
+>>   		return;
+>>   	}
+>>   
+>>   	wdd->gov->pretimeout(wdd);
+>> -	spin_unlock_irqrestore(&pretimeout_lock, flags);
+>> +	raw_spin_unlock_irqrestore(&pretimeout_lock, flags);
+>>   }
+>>   EXPORT_SYMBOL_GPL(watchdog_notify_pretimeout);
+> 
+> [Severity: High]
+> Can holding raw pretimeout_lock across wdd->gov->pretimeout(wdd) violate
+> raw lock nesting and stall hard IRQs?
+> 
+> When the dump governor is active, pretimeout_dump() calls
+> trigger_all_cpu_backtrace().  On sparc64, arch_trigger_cpumask_backtrace()
+> acquires the non-raw spinlock_t global_cpu_snapshot_lock, which nests a
+> sleeping lock inside raw pretimeout_lock and triggers a lockdep invalid
+> wait context splat under CONFIG_PROVE_RAW_LOCK_NESTING.
+> 
+> On CONFIG_PREEMPT_RT, nmi_trigger_cpumask_backtrace() can also busy-wait
+> with mdelay(1) for up to 10 seconds (NMI_BT_TIMEOUT_SEC) while hard IRQs
+> and preemption are disabled.
+> 
+> On architectures whose backtrace IPI is maskable (such as arm64 without
+> SDEI or pseudo-NMI), another CPU spinning in
+> watchdog_pretimeout_governor_get() with hard IRQs disabled cannot service
+> that IPI until the 10-second timeout expires.
+> 
+> Protecting wdd->gov with RCU and waiting with synchronize_rcu() in
+> watchdog_unregister_governor() would avoid holding the raw spinlock across
+> the governor callback.
+> 
 
-commit 7f00a2fd5d71b8fd778769a100157864974e443f
-Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Does that mean that this is solving a non-problem ? Has an actual problem
+been observed anywhere ?
 
-net: stmmac: fix MAC safety IRQ storm before handler registration
+Guenter
 
-This commit reworks DWMAC5 and DWXGMAC3 safety feature configuration to
-disable and drain safety interrupt sources before IRQ registration,
-re-enabling them on link up and suppressing them on link down.  It also
-adds a spinlock to serialize safety register accesses with the interrupt
-handler.
+> [ ... ]
+> 
+>> @@ -205,7 +205,7 @@ void watchdog_unregister_pretimeout(struct watchdog_device *wdd)
+>>   	if (!watchdog_have_pretimeout(wdd))
+>>   		return;
+>>   
+>> -	spin_lock_irq(&pretimeout_lock);
+>> +	raw_spin_lock_irq(&pretimeout_lock);
+>>   	wdd->gov = NULL;
+>>   
+>>   	list_for_each_entry_safe(p, t, &pretimeout_list, entry) {
+>> @@ -215,5 +215,5 @@ void watchdog_unregister_pretimeout(struct watchdog_device *wdd)
+>>   			break;
+>>   		}
+>>   	}
+>> -	spin_unlock_irq(&pretimeout_lock);
+>> +	raw_spin_unlock_irq(&pretimeout_lock);
+>>   }
+> 
+> [Severity: High]
+> Does watchdog_unregister_pretimeout() still call kfree(p) while holding
+> raw pretimeout_lock?
+> 
+> kfree() enters slab_free() -> free_to_pcs() / __slab_free(), which acquire
+> regular spinlock_t locks (such as cpu_sheaves->lock and n->list_lock) that
+> can sleep on CONFIG_PREEMPT_RT and trigger lockdep invalid wait context
+> reports under CONFIG_PROVE_RAW_LOCK_NESTING.
+> 
+> Saving the unlinked entry in a local pointer and calling kfree() after
+> raw_spin_unlock_irq(&pretimeout_lock) avoids freeing under the raw lock.
+> 
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c b/drivers/net/e=
-thernet/stmicro/stmmac/dwmac5.c
-> index 37e70b82c8b56..3804ce4a624da 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> @@ -204,8 +204,42 @@ int dwmac5_safety_feat_config(void __iomem *ioaddr, =
-unsigned int asp,
->  	if (!asp)
->  		return -EINVAL;
-> =20
-> -	if (!safety_feat_cfg)
-> +	if (safety_feat_cfg) {
-
-[ ... ]
-
-> +		/* 2. Disable FSM parity/timeout and DPP */
-> +		if (asp > 0x1) {
-> +			value =3D readl(ioaddr + MAC_FSM_CONTROL);
-> +			value &=3D ~(PRTYEN | TMOUTEN);
-> +			writel(value, ioaddr + MAC_FSM_CONTROL);
-> +
-> +			value =3D readl(ioaddr + MTL_DPP_CONTROL);
-> +			value &=3D ~(EPSI | EDPP);
-> +			writel(value, ioaddr + MTL_DPP_CONTROL);
-> +		}
-> +
-> +		/* All-zero cfg: disable-only path, return without re-enabling */
-> +		if (!safety_feat_cfg->tsoee && !safety_feat_cfg->mestee &&
-> +		    !safety_feat_cfg->mrxee && !safety_feat_cfg->mtxee &&
-> +		    !safety_feat_cfg->mrxpee && !safety_feat_cfg->prtyen &&
-> +		    !safety_feat_cfg->tmouten && !safety_feat_cfg->edpp &&
-> +		    !safety_feat_cfg->epsi)
-> +			return 0;
-
-[Severity: Medium]
-Should this also drain MAC_DPP_FSM_INT_STATUS when asp > 0x1, as
-dwxgmac3_safety_feat_config() does for XGMAC_MAC_DPP_FSM_INT_STATUS?
-
-Without reading and writing back MAC_DPP_FSM_INT_STATUS (as
-dwmac5_handle_mac_err() does), any MAC DPP or FSM fault latched at boot
-or during link down keeps MCSIS asserted in MTL_SAFETY_INT_STATUS and
-DMA_SAFETY_INT_STATUS when stmmac_request_irq() runs, causing an
-immediate uncorrectable safety IRQ and stmmac_global_err() reset.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/e=
-thernet/stmicro/stmmac/stmmac.h
-> index fcc395321816f..ab593d251a23c 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-> @@ -300,6 +300,8 @@ struct stmmac_priv {
-> =20
->  	struct stmmac_extra_stats xstats ____cacheline_aligned_in_smp;
->  	struct stmmac_safety_stats sstats;
-> +	/* protect safety register reads/writes */
-> +	spinlock_t safety_lock;
->  	struct plat_stmmacenet_data *plat;
-
-[Severity: Medium]
-Does placing safety_lock directly before plat introduce cacheline false
-sharing with the hot read-mostly priv->plat pointer?
-
-xstats is ____cacheline_aligned_in_smp and sstats is an exact cacheline
-multiple (four unsigned long[32] arrays), so safety_lock and plat land on
-the same cacheline.  In single-IRQ mode (priv->sfty_irq <=3D 0),
-stmmac_interrupt() takes priv->safety_lock on every RX/TX interrupt,
-dirtying that line against CPUs dereferencing priv->plat in stmmac_xmit()
-and NAPI paths.  Moving safety_lock to a cold area of struct stmmac_priv
-(for example next to sfty_irq) would avoid this.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
-net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 15a3fa41879c2..ea09994084ace 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-
-[ ... ]
-
-> @@ -3152,8 +3186,10 @@ static bool stmmac_safety_feat_interrupt(struct st=
-mmac_priv *priv)
->  {
->  	int ret;
-> =20
-> +	spin_lock(&priv->safety_lock);
->  	ret =3D stmmac_safety_feat_irq_status(priv, priv->dev,
->  			priv->ioaddr, priv->dma_cap.asp, &priv->sstats);
-> +	spin_unlock(&priv->safety_lock);
->  	if (ret && (ret !=3D -EINVAL)) {
->  		stmmac_global_err(priv);
->  		return true;
-
-[Severity: Medium]
-Can stmmac_safety_feat_interrupt() return false early when
-!priv->dma_cap.asp instead of taking safety_lock unconditionally?
-
-In single-IRQ mode (priv->sfty_irq <=3D 0), stmmac_interrupt() calls this
-helper on every RX/TX/MAC interrupt.  Because
-stmmac_safety_feat_configuration() skips safety_lock when
-!priv->dma_cap.asp, devices without FuSa support now pay an unnecessary
-atomic spinlock (or rt_mutex on PREEMPT_RT) on every packet interrupt.
-
-[ ... ]
-
-> @@ -4288,14 +4309,14 @@ static int __stmmac_open(struct net_device *dev,
-> =20
->  	stmmac_init_coalesce(priv);
-> =20
-> -	phylink_start(priv->phylink);
-> -
-> -	stmmac_vlan_restore(priv);
-> -
->  	ret =3D stmmac_request_irq(dev);
->  	if (ret)
->  		goto irq_error;
-> =20
-> +	phylink_start(priv->phylink);
-> +
-> +	stmmac_vlan_restore(priv);
-> +
->  	stmmac_enable_all_queues(priv);
->  	netif_tx_start_all_queues(priv->dev);
->  	stmmac_enable_all_dma_irq(priv);
-
-[Severity: Medium]
-Will the irq_error path now call phylink_stop() without a matching
-phylink_start()?
-
-If stmmac_request_irq() fails during stmmac_open(), the irq_error label
-still calls phylink_stop(priv->phylink) -> phy_stop() while the PHY is in
-PHY_READY, triggering WARN(1) in phy_stop() and unbalanced
-sfp_upstream_stop() / phylink_pcs_disable() calls.  Since nothing after
-stmmac_request_irq() jumps to irq_error, phylink_stop() can be removed
-from that cleanup path.
-
-Also, the commit message does not mention reordering phylink_start() and
-stmmac_vlan_restore() after stmmac_request_irq().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-safety_fix=
--v3-0-b083bfdba935@oss.qualcomm.com?part=3D2
