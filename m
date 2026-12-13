@@ -1,70 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156287;
-	b=CqHOCgyGkQv52uW01berigbeWnnSngPWKxh5ENH+EkdssWLBsDV+ReuQZA13QWsaMqWY
-	 t0A0gclHTqc6HChiQhvVGoX12A5vXBiP5myKc6uFcCbuWQshjKk2/dykORNB0fQrS7LsT
-	 5XUBdv1YPLk86UG4TWPRd909s8cg9HCBnSs4+QBGKcMCvBB4yJFLHCnhrxgKOkdjMn/xU
-	 SOnJ9BtWz6TYWdso9xheDXCaXhcJG8EMW2J16wwAcVk5621y6NdT7gU2Qr8bxx0rdmY3v
-	 lz2DMvJuroX/FHZPtEDuUnKJAzBTv0AphHa6VR9dPEVmi1SVYA4ilmso97+Zdpqybow==
+	t=1797156936;
+	b=s5RjaR7ejvJ2aTx5iRg9K2LkUuBevGAl8v8TQlLQHxzGQ8aSSPFSpG0ix/uxLGOSp0HL
+	 ViRcfWuHdp2ogpKVsopzMxNWfdP9RfHy17E2l14FIO4hrNJ9JOC7ETFUyzDybSwjYbrfH
+	 17vpWlZ9ZYGJiPJRBMRPs2j69XJZqt+yqedAQuw4VMiiXp16Njma1bGkWDXtpz3hCoCiT
+	 l8jICfM+E+gTa535/mSamJHmLEVj8vpmLN9PFO67n2SWTDGamMy7eYIRcAPoycg1HX5yT
+	 xmCuduEb5530TI2GU+4cEun8eXYTHVUYLFpl6dImfpeXi3YfyJT8Hg1Ouf4CKUdYefQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156287;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kwtG78uJ1IL3+tAPQx7BZAyVNMPrDXbxV/nn5kTvfbI=;
-	b=kU17wg0X6CKSL7uhc3JuluTxlBC6Nj9rbG20S29pRN84b5a3p/jDvXQ4Gx2Lzw/zlWjd
-	 PCpoyZ04iFf+Q2j6FnrUBOxS+mBScctaeT7WsPflRMBOJiKOmw+TzbmpstrXEsPlVk2Nk
-	 0CmzqqYC5Gcfc/ycs4appCNsT50QgLXDoPPnjaCVHz7XQZjNPrwro3TCQL9NnIfIMKkLh
-	 qdAY0DFDsiGvAfloSuN0EWxF/5ZCIRruJi7tHo8QudGmCRNzZ6wxKj8/b3WwNaaQgxbC6
-	 D1zOD6R2R5K+8jeTTIGgc1PFW+L2SUdsjCKQv9I7QeyKJc4vR9mqAhiZpOTdLlzA7CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156936;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=KuT70pHa/Xp1Kkxy1YHp5Sb9p1O0xRmA4XXNZ87psUM=;
+	b=RSYjwLbIgzZTZ9mSOhBFFcNV8l1bYEGxwrl/OHpZTXwtJl+x5MqDqoDcQcvNYmILqVze
+	 jAIxif3FrI5B+la28THlDf4qIXbS6JSttCitu2bi3zqXJomtKBGIrTUW/biND1nYrKggi
+	 jj7eDDs7LVrjmJlFyXEXzHwOzhCj32ZPBwTLwaScmmV3KDkI4sza2x5us3fXBfrFa5Uha
+	 kMZD/imZRgk6VY2stsKPncV4TxGXHvJOG1QbmiYMyG1UritCmx/+9Jnre3CKC8RTZt0Fy
+	 elVcWeRQqkit5Sf2K2/LXYfXtw8tb3yIOIVdrb1DAUTs+66OQUwpzoslm47x0g0PHMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fezDGNJp;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B0F56086919;
-	Sun, 13 Dec 2026 10:04:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B0F56086919
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiVZFao8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87690606A32E;
+	Sun, 13 Dec 2026 10:15:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fezDGNJp
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 129511764;
-	Sun, 13 Dec 2026 02:04:43 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 31D283F7B4;
-	Sun, 13 Dec 2026 02:04:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797156285; bh=1wmc0g4CXr3dY1bRxbvbK49erZMlonArV+Xvb+/4ImE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=fezDGNJpIRaRzMH7dOaCXdho9ln/Lfouz6Cv3miRj4BOCHhsGQx2FO0cuPfLtHy6o
-	 t+BvSDIGvA9mOGxif8klVLA0OYwaQ7EXB8r+U8WeCCQJveHO9YiaqXS3QKxWCIhG/w
-	 PYZ+l4LWeI906uIl+aNYJIdUKQqlm5GD780NNGY0=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: nd@arm.com,
-	Jia He <justin.he@arm.com>,
-	Sascha Bischoff <sascha.bischoff@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev
-Subject: [PATCH v3 3/3] KVM: arm64: gic-v5: Don't make the vPE resident while in WFI
-Date: Sun, 13 Dec 2026 10:00:43 +0000
-Message-Id: <20261213100043.741587-4-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261213100043.741587-1-justin.he@arm.com>
-References: <20261213100043.741587-1-justin.he@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiVZFao8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEE5E1F00936;
+	Sun, 13 Dec 2026 10:15:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797156936;
+	bh=KuT70pHa/Xp1Kkxy1YHp5Sb9p1O0xRmA4XXNZ87psUM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NiVZFao82n5Fb5JF5DlX3ZXb0Zy61PPG8plhxBqEoRldIz2Mk4jxC6bShrAuZIVhi
+	 cqtVJ2xfBtzHLMmgmBVa1E+mTDoHnf0V1U1KzkDZI/fVHKWHpBezjZ2dARU3+6+/Pt
+	 L8mAQPKqnd7cIhV974LDQ/w15fFUpYy/VBmovGqEtmX9NyV1PMBelMElSilQo9hWb+
+	 24QfG2yDCxev6LyTwhqkPiIelYlCTH+gQb9MnThZdXmggmnszVQLUvfqAShnD2pyiv
+	 82skbcSLigjLEqXao9k2znyJM313JRn07YQZVv2YUCMgdWAK/lNqFCETH41x6x6lQp
+	 iokZylof9rEiQ==
+Message-ID: <sashiko-outbox-266619@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] net: wwan: iosm: Use raw spinlock for task queue
+Reply-To: sashiko-reviews@lists.linux.dev
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261212101511.82121-1-shanshanzhang711@gmail.com>
+References: <20261212101511.82121-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -74,45 +59,52 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 13 Dec 2026 10:15:35 +0000
 
-If a vCPU is scheduled back in during kvm_vcpu_halt(), vgic_v5_load()
-makes its vPE resident and cancels any doorbell request. If the vCPU
-has migrated, the next schedule-out can change the doorbell affinity
-under the runqueue lock. With forced IRQ threading this can deadlock:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: wwan: iosm: false PREEMPT_RT premise for raw_spinlock_t
+  q_lock
+--
 
-  rq->__lock -> desc->lock -> p->pi_lock -> rq->__lock
+commit 39b6b9bf1eb50a338fe6cb959d08145dedd14388
+Author: ShanShanZhang <shanshanzhang711@gmail.com>
 
-Keep the vPE non-resident until kvm_vcpu_wfi() clears IN_WFI, as
-vgic_v4_load() does. This preserves the doorbell request across
-preemption.
+net: wwan: iosm: Use raw spinlock for task queue
 
-Fixes: 2111261ac1c8 ("KVM: arm64: gic-v5: Request doorbells when VPEs enter WFI")
-Signed-off-by: Jia He <justin.he@arm.com>
----
- arch/arm64/kvm/vgic/vgic-v5.c | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+This commit converts q_lock in struct ipc_task_queue from spinlock_t to
+raw_spinlock_t, updating ipc_task_init() and ipc_task_queue_add_task().
 
-diff --git a/arch/arm64/kvm/vgic/vgic-v5.c b/arch/arm64/kvm/vgic/vgic-v5.c
-index 91810fbd99af..e27467b41c47 100644
---- a/arch/arm64/kvm/vgic/vgic-v5.c
-+++ b/arch/arm64/kvm/vgic/vgic-v5.c
-@@ -1171,13 +1171,8 @@ void vgic_v5_load(struct kvm_vcpu *vcpu)
- 	u16 vm = vgic_v5_vm_id(vcpu->kvm);
- 	u16 vpe = vgic_v5_vpe_id(vcpu);
- 
--	/*
--	 * On the WFI path, vgic_load is called a second time. The first is when
--	 * scheduling in the vcpu thread again, and the second is when leaving
--	 * WFI. Skip the second instance as it serves no purpose and just
--	 * restores the same state again.
--	 */
--	if (cpu_if->gicv5_vpe.resident)
-+	/* Preserve any doorbell request across schedule-ins during WFI. */
-+	if (cpu_if->gicv5_vpe.resident || vcpu_get_flag(vcpu, IN_WFI))
- 		return;
- 
- 	kvm_call_hyp(__vgic_v5_restore_vmcr_apr, cpu_if);
--- 
-2.34.1
+> diff --git a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c b/drivers/net/ww=
+an/iosm/iosm_ipc_task_queue.c
+> index 069075481825e..70f12252160c1 100644
+> --- a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
+> +++ b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
+> @@ -92,7 +92,7 @@ ipc_task_queue_add_task(struct iosm_imem *ipc_imem,
+>  	/* tasklet send may be called from both interrupt or thread
+>  	 * context, therefore protect queue operation by spinlock
+>  	 */
+> -	spin_lock_irqsave(&ipc_task->q_lock, flags);
+> +	raw_spin_lock_irqsave(&ipc_task->q_lock, flags);
 
+[Severity: Medium]
+Does q_lock need to be a raw_spinlock_t?
+
+All five hrtimers in ipc_imem_init() use HRTIMER_MODE_REL without
+HRTIMER_MODE_HARD.  On CONFIG_PREEMPT_RT, __hrtimer_setup() forces
+non-hard hrtimers onto softirq expiry (softtimer =3D true), so their
+callbacks run in preemptible softirq context where spinlock_t is valid.
+
+No other caller of ipc_task_queue_send_task() executes in hardirq context
+either; ipc_msi_interrupt() is registered via request_threaded_irq() with
+a NULL primary handler in ipc_acquire_irq(), and lockdep_hrtimer_enter()
+likewise permits spinlock_t in non-hard hrtimers on non-RT kernels.
+
+Switching q_lock to raw_spinlock_t unnecessarily disables hardware
+interrupts and preemption and busy-spins across CPUs on CONFIG_PREEMPT_RT
+hot paths.  The Fixes: 3b575260cb86 ("net: iosm: bottom half") tag also
+queues this unnecessary change for -stable backporting.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212101511.8212=
+1-1-shanshanzhang711@gmail.com?part=3D1
