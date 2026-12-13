@@ -1,84 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797169032;
-	b=U8mmS/cNOxhNATenWLbYMf9mnm/+8lV97wNxqTtBOKkmmA9uMNgnmig2L9ejmZSFFwLO
-	 DwvFu4NtR/u8KJa4f9hmObXTKmmKgudOf0Y5VwHM3O6f0/nLTXacWD487Sk0XJyYSufRs
-	 XDf/yKLjAsjKEkliv6yBL/NwNd21cw2Bmblc71gkkQ+J4E2eAj+QebNc+A9WKT8EAXcAE
-	 80dRHz6v4VT+gAFP8bz9nC/2VtfASm8QrTMjKPNS6nA3Hr4gsM8GPnCqHAEB10istQZFd
-	 QX98bjiX7Ae4k2to5qZYB3scTIqQjO7/dUspn0hOjcAPd+nTdMMM5TOfOSFW/mBtr/A==
+	t=1797176033;
+	b=mX7ars4BUMxdVR3+RHEcg5Mzouq67VrBG712E56+q+cDJSfpUGq/LBmjvqtNuSJ5ZmWw
+	 4SKwjzIt5zUEEi7QQivPCxVNtnuZsZ+IrdYHuI2EVaBoiOp6g/2H73zPIqxP0IEHwb5NC
+	 S9In/p+46tyIr3RV8i1QaclviCDKd/lWAutSsFyOxbps+KujnWYqT4TC8rFV+BhjwV9uq
+	 PRucGBgBFqywq2sZ2eEz1KtfUNl7iXrKw/axfKj2dZj8EtgyXJIcEmFak8Yid0PVF3/Gw
+	 QFt5LUQBsNR8N65dfsfQxHcqJQQKAJLqYV4Q6/h3ob3fLHEsfbNUKi/hEX000l1wjTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797169032;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=d9jy+g5chAn9pbH2/mAhqdYgpCSCucBHAHY5LlKJNcM=;
-	b=Sk+BEyxDAcFmfJaWHKoPGTTBorN3Rd17J3X0GWg5vLzc7mUev/P/i6gsJVUqG+xTA5Cy
-	 jxWd3Lue53pVZIx9E4WZtwdRFPbY6nmO7MDzLhlUes5jcgmFd+alodBBdIYAn4K0m1AxQ
-	 Ch+N07w4V65L6AQup54Zv57GK04SvJXSpv2jF5utyrK86zeH9EdZ8c4NYpbrP04vK+3Pk
-	 W54e3UlJLI/DTSdbF9E3zmBUVDhy5XkBHFkTFoLCFvJlq7u+F4/mfyA5hQ4pildfjJ3eN
-	 wC4+Nl8N+VPimhJ8Tj80jsivmu8HqZTJIMzuLbsFwrAH62fpbuh4DVfW0F9vWFdnfdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797176033;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=NnFsCy+/RJif0/1TW3S++2HKRzKvU6/L/9esGb7AnEA=;
+	b=vganO2IhDFXlrd8xOtslpCNXzsRSJGx1hdFmEoUAIYEfGt8i2fy8xO8635V3DLwCC+d7
+	 KU3Sxuy0UmLQIZCL8ghQ4HN1ELJD8vPOfGKzWIEhrI6WoHOKq7rVapL5C8dAkEJrJ3px3
+	 3B9yv+Ya4Be8H9I+gXOzx3bpTlAibNCUnP3LKSG4HdWivuiNDmp8K+wsO+yUAHxXsBEb9
+	 0k74kjKs0s3swIAdnH7EgehUMkCs/Jll6fjELtkBZteZrX2TaOo7ssL9gLhbUcCbR455S
+	 IyM3eULd8tpuX51cP95K07rbe2YUOSwNDdDgqsqXeLM4bAa/uKtV0cWwREtSXNbmKrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="asr8+0a/";
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opK3mySr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8964606A327
-	for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 13:37:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8964606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D91F1606A327;
+	Sun, 13 Dec 2026 15:33:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=asr8+0a/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797169032; x=1828705032;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=d9jy+g5chAn9pbH2/mAhqdYgpCSCucBHAHY5LlKJNcM=;
-  b=asr8+0a/nkJYYIgIpkgAAeTuN/VPIY4e2QQTi028HEfm7jaljoOmvsmm
-   nwTIdK2WPXeTBHJsvi8S4VBBbbld0uviBNQS0QFpvKgf3zD5VPZwuofjH
-   z8OFxWiU5jUZKpFyqVGaHcFVhRLVU3ayMwreaTTet0/PRG6wHL4bqNfpm
-   dKKMdR7hhQe5dJPHAug6tjBwWy66eVviOKkrmEAX6xtWSmSAGeMY+6czN
-   0NaRJTaJI06OJ1dvv0DV99kb3tiqGI3IgmECbWdYE8FpXh4n0xUx9nhX/
-   HArG7I3yosrSW+2QP89OAFyMoPqiEfzPIc0FqEalx8wp36WtVJf7Cr4Ew
-   Q==;
-X-CSE-ConnectionGUID: GCKH6l5JSQCdUqPbUqYQSQ==
-X-CSE-MsgGUID: e6jOKZG6Rxerq7qvuJ/AoA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6213512"
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6213512"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:37:12 -0800
-X-CSE-ConnectionGUID: 2pJ2K24RTqq3JGHCCcujig==
-X-CSE-MsgGUID: kIhfbVv0Tue361rSjBtHLQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16388025"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:37:07 -0800
-Date: Sun, 13 Dec 2026 15:37:05 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, Tony Lindgren <tony@atomide.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opK3mySr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718FE1F00936;
+	Sun, 13 Dec 2026 15:33:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797176033;
+	bh=NnFsCy+/RJif0/1TW3S++2HKRzKvU6/L/9esGb7AnEA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=opK3mySrNr7nkPzEgNGjmFd1B3kHhxYP1PCHfVSriLccYVMWIDM5QDW4GS0qn3MLJ
+	 s9ll3A5Xqd3OF33lMJT21lCEEIMA6E2fG6gTNrI95m0mkozXXXzAULz/LoPFsRF94i
+	 FoIYOMnQFiXr8OkbZiEWcSBwHv+drZ3unbjUGWOlnY1rw6H8sHV2PF50KnZ0M0W7a4
+	 9ZIOLBOGUtmjZJTdFdOlWjdoxbcn3dlDY/3beVE8WpBZqzVUpdmlHBdXSgWPzqIuLD
+	 p7UsD51jD2hAzNoApnE5z1GxYKsbxLNEc/lhfh5UxMjHULwLcxS4+na8KlKR+murO8
+	 P2xCLK2ScgD3g==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xclaA-0000000ApMs-47HO;
+	Sun, 13 Dec 2026 15:33:51 +0000
+Date: Sun, 13 Dec 2026 15:37:46 +0000
+Message-ID: <878q1tnqd1.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Jia He <justin.he@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd@arm.com,
+	Sascha Bischoff <sascha.bischoff@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden <seiden@linux.ibm.com>,
 	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Petr Mladek <pmladek@suse.com>,
-	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
-	Hugo Villeneuve <hvilleneuve@dimonoff.com>,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
-Subject: Re: [PATCH] serial: 8250: Pin runtime PM across RS485 stop delay
-Message-ID: <ax6fgXBDJDCaWQ19@ashevche-desk.local>
-References: <20261213022423.117892-1-shanshanzhang711@gmail.com>
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a separate lockdep class
+In-Reply-To: <20261213100043.741587-2-justin.he@arm.com>
+References: <20261213100043.741587-1-justin.he@arm.com>
+	<20261213100043.741587-2-justin.he@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -87,49 +80,41 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213022423.117892-1-shanshanzhang711@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, sascha.bischoff@arm.com, lpieralisi@kernel.org, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, fuad.tabba@linux.dev, seiden@linux.ibm.com, bigeasy@linutronix.de, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Sun, Dec 13, 2026 at 10:24:23AM +0800, ShanShanZhang wrote:
-
-You sent a few more patches nearby to this area. Are there dependencies?
-Are they substitute each other? Don't do this mess, if you want independent
-patches to be sent, do it in a few steps and not like a rain to the mailing
-list.
-
-> The RS485 stop-delay hrtimer is not marked HRTIMER_MODE_HARD.  On a
-> !PREEMPT_RT kernel it therefore runs in hard interrupt context.  Its
-> callback takes the 8250 runtime PM guard, which calls
-> pm_runtime_get_sync(); if the device is not active, the runtime PM core
-> can wait and the callback can sleep in atomic context.
+On Sun, 13 Dec 2026 10:00:41 +0000,
+Jia He <justin.he@arm.com> wrote:
 > 
-> Commit 8700a7ea5519 ("serial: 8250_omap: Drop pm_runtime_irq_safe()")
-> removed the irq_safe runtime PM flag which had previously made the
-> callback's synchronous get safe.  The generic RS485 stop-timer path was
-> not updated at that time.
-> 
-> This is reachable on UART_CAP_RPM hardware, currently OMAP, when the
-> hardware falls back to software RS485 and a nonzero RTS-after-send
-> delay is configured.  After the last FIFO byte is written, the stop
-> timer may be armed and the TX runtime PM reference can be dropped
-> before the timer callback accesses the hardware to deassert RTS.
-> 
-> Keep an atomic noresume runtime PM reference for the armed stop-delay
-> window.  At that point the device is already active by the normal TX
-> or stop_tx reference, so no synchronous resume is needed.  Track the
-> reference with a new rpm_held bit and release it from the stop timer or
-> from the em485 destroy path if the timer is cancelled first.  Use an
-> asynchronous autosuspend put, which is atomic-safe.  This preserves the
-> existing RTS timing and avoids sleeping in hard IRQ.
+> For a GICv5 guest, kvm_timer_vcpu_put() takes the host timer IRQ's
+> descriptor lock under the runqueue lock. The descriptor shares a lockdep
+> class with device IRQs. An affinity change on a bnxt IRQ can queue
 
-Write the commit message yourself, do not use AI for that.
+What is a "bnxt IRQ"?
+
+> notifier work under its descriptor lock, closing this cycle in lockdep:
+> 
+>   rq->__lock -> desc->lock -> pool->lock -> p->pi_lock -> rq->__lock
+> 
+> The timer PPIs have fixed affinity and no IRQ thread to wake. Give them
+> their own lockdep class in kvm_irq_init().
+
+Honestly, this commit message makes no sense. What is the relationship
+between taking the PPI desc_lock to clear the active state and some
+random device IRQ changing affinity? Why is it something that needs to
+change in the KVM subsystem? Why aren't other GIC implementations
+affected?
+
+This is the sort of discussion I expect to see in a commit message. It
+has to justify the change you are making, and I see none of that.
+
+Thanks,
+
+	M.
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Jazz isn't dead. It just smells funny.
