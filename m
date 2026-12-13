@@ -1,49 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129015;
-	b=MF/hl4wkZg+AR5kM5P3J+JzNORaouFJomgdiKGwe8gWVvon9HWk2oz5Hcr2qcx/atKnJ
-	 2RHd0+SHzNwFVXvOnnGe+ThNo7Qt0DZVAyA8bIxevVASD5OS4NviZpqf48v0CJZag1gud
-	 B2l81M4q/QtNVHq0jrUod0qRcvISaaD2dabPCm92txXqQgaH2M/Rb9W+WcoCcIwbUGfn7
-	 WfsHHzXPvxZ1YPmFKS8GUeSEXYevqcE55uoOZ9MWl0ygy9jsZG2LkStAnCtHdzFkGV6NF
-	 LN0pPBgRfWgc88jB+zTvL/znly+RqG/9sE6UA7y5D+AcAc+khQyX3aPWUsNz2HrHqog==
+	t=1797129423;
+	b=QF1FyhfHwctdDP5fWiXd+8QPbdI8fSRzvznUe17K6Wz//b/N8tkNiNrC9eRcbriTDs4W
+	 v4K5cO9vC8MkGDWduEcLuRH2JpOFfsYdiqswUzLhVmKV+pFOPcR+kuoCaNVIuf4DezYVZ
+	 dXJ/C9OXebAiPqPikRVgS4ATFK6OUYHuk/UJXmNUClqptXhAHKGKISAZfz+udTdnUOgW1
+	 uLWwL44oWneTUSPNNaskVUwLIMhg9/jPLZVQlISVBEppSYuGzvBtmq3eKnqit5O3C4t/d
+	 lrlDhGC9PwuUH2wHcm06CrtiIjAG+CKRvBJSHLaWMtCTCyGX9fvzdMwRZ6+g3Ky0g9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129015;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=16R8/W5ZsdEHmwrFyPhoFFB7+lpsWaruOqyrpshHQ7A=;
-	b=HDrWPFCf1OVI/g2cdUVCQBvwNxHQEePX8VBaEqUTJzkOVgDh7hRTum+IzJOxiEIz0XyK
-	 5gcYoGaullPfk6gRjUzjEHTCWhqsZ0T0dI4EXU/uu31MuPL/8nyO+eqG3CXaUl3oTK3hI
-	 AKoSpHv4mFNKE1hnv5h9I0aHpBjoOrFeg9vR+K/7cU9zatrEk1LcsQHRUAt/wuf5205+f
-	 0+I6QfLHmMz4uETvI5xT8xg778uRWKs9DjohySAmbSJYHa7NYhxCS4EqTSIZU+q6oJ3Qp
-	 u43Ul6c10EpIYXC3TVb8FSBZnubqfGsF1qJmA17SzYSMetqr5wjn3oSrGdgSTvEs2DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129423;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6fbYiGCYHtRm+Gc5Qoqy/vZg7FiPwN+79Vkz2OPttYw=;
+	b=ifTnFLl4cxCe1L50UsDlIeSPctAOW135QOmcFIIK8qHsd9FdDtwx3ksSXz4Pgs0/NNd5
+	 y6YSgTzxJXk1d1ee3SKqxDplrPcBlrGp2crpVfByCIsE7IwoppRfS0r2FFsyVSg7F+kcF
+	 BS6OZiycyeeArdcNt+24pDgwOrlgmezVPM6+FytT1qUOrDD4Ni5TRS9+XdrgtETn/Hs0Q
+	 E3nR4nEsAE4OZwWHddVHc5ATxiwZslqe2Hpxy71++wRsuTF/FS1RDO9qBMyZCCye2vThU
+	 FPUDgdJWKQ/zDhz8l43tItVvbLGfcx4wDZuzxiMppfAY8uavBbayjEmZUEzP4u7lKpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPyF7au0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="E//06VJ2";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2506B606A681;
-	Sun, 13 Dec 2026 02:30:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4DD606A31D;
+	Sun, 13 Dec 2026 02:37:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPyF7au0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4E8F1F01565;
-	Sun, 13 Dec 2026 02:30:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E//06VJ2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DE521F00936;
+	Sun, 13 Dec 2026 02:37:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797129015;
-	bh=16R8/W5ZsdEHmwrFyPhoFFB7+lpsWaruOqyrpshHQ7A=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=MPyF7au0ZT5nORPtAXd5VAP3SNNpa+3Feg4Fe9aZzBt1jDn9xY0ow1/wYkYe9OgHk
-	 +5IvW+SIaDAec0lGtmLb0R3CRxaj18oWbz4VE4T3VIk4h3KHBvImCt+SUuZS/0AbJB
-	 AaQZiDxL/ilMhNg9a3MMlOv8VpKiczUPN7ezZg6sUz8ixjpXwpTvSK2NxyhrN2kcv5
-	 ixhAIUU7xGRnH0oSe1HSnQtEdfd5kqHcDSnWq/eixTqu+qweuPHz0oha24jKOw002D
-	 SpTp9cf5qQzRQsm2nk3r09WCsl+QJvQfPJUKVT9ty3JvJM1VQwp9Q8MqMIWgq1xeVe
-	 h+2MqgsBKtl7g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3CE43808236;
-	Sun, 13 Dec 2026 02:30:14 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797129422;
+	bh=6fbYiGCYHtRm+Gc5Qoqy/vZg7FiPwN+79Vkz2OPttYw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E//06VJ2saICfjiUUn4mnKX+/WZ+Ghr4DqHJJQdU/7gjZFJShICnZLPL84bYyHs8d
+	 8qhkfLrQkEPUQXvRnKWptGNq4nJlcL+Poyx35Nx6Ogqji8uamjRwtAmPmmxkeArgGA
+	 Fkf92kbb3VlnZBsQdhmyVMDwf08g2H7hVOWf7CDiJwnDDQVPzRhcHHxGkE8ZMx5I9y
+	 oTJiodTr5pXxVocVfqIQDHWi7RbujdJ2ZmyUMUjzqflM29A73OeQoUwUqPeq5O+oIH
+	 l4vhCppZMCh3IJBeImdtBuOJaRWJ47ocvnzkgDkBeOuvHpEqpIg91QviT6xszTauqs
+	 evTGH87YCJJJA==
+Message-ID: <sashiko-outbox-266232@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] serial: 8250: Pin runtime PM across RS485 stop delay
+Reply-To: sashiko-reviews@lists.linux.dev
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: linux-serial@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261213022423.117892-1-shanshanzhang711@gmail.com>
+References: <20261213022423.117892-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -53,50 +59,75 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] veth: disable preemption between the NAPI mark and
- its wake-up
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179712901340.1592911.647156567237942054.git-patchwork-notify@kernel.org>
-Date: Sun, 13 Dec 2026 02:30:13 +0000
-References: <20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com>
-In-Reply-To: <20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com>
-To: Florent Carli <fcarli@gmail.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, bigeasy@linutronix.de,
- clrkwllms@kernel.org, rostedt@goodmis.org, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- bpf@vger.kernel.org, toshiaki.makita1@gmail.com, stable@vger.kernel.org
+Date: Sun, 13 Dec 2026 02:37:02 +0000
 
-Hello:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] serial: 8250: runtime PM ref leak when start_tx_rs485()
+  cancels stop_tx_timer
+--
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+commit 580295a66495dbf68c300036767abcedf0365f33
+Author: ShanShanZhang <shanshanzhang711@gmail.com>
 
-On Mon, 07 Dec 2026 15:12:39 +0100 you wrote:
-> From: Florent Carli <fcarli@gmail.com>
-> 
-> On PREEMPT_RT the callers of __veth_xdp_flush() are preemptible: the
-> BH-disabled sections of the transmit path leave preemption enabled
-> there. A producer can be preempted after napi_schedule_prep() has
-> marked the peer's NAPI as scheduled, before __napi_schedule() wakes it
-> up. Every later producer then sees rx_notify_masked or
-> NAPI_STATE_SCHED set, queues its packet in the ptr_ring and returns.
-> When the peer runs threaded NAPI, its thread then sleeps until the
-> preempted producer runs again. The other producers do not block on a
-> lock, so priority inheritance cannot shorten the wait.
-> 
-> [...]
+serial: 8250: Pin runtime PM across RS485 stop delay
 
-Here is the summary with links:
-  - [net,v2] veth: disable preemption between the NAPI mark and its wake-up
-    https://git.kernel.org/netdev/net-next/c/ff60ff141a3c
+This commit takes a noresume runtime PM reference when arming the RS485
+stop-delay hrtimer and tracks it with a new rpm_held flag.  The stop-timer
+callback and serial8250_em485_destroy() release it asynchronously so the
+hrtimer callback no longer calls pm_runtime_get_sync() in hard IRQ context.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
+0/8250_port.c
+> index 462441237a90b..a927524391e2c 100644
+> --- a/drivers/tty/serial/8250/8250_port.c
+> +++ b/drivers/tty/serial/8250/8250_port.c
 
+[ ... ]
 
+> @@ -1362,6 +1387,18 @@ static void __stop_tx_rs485(struct uart_8250_port =
+*p, u64 stop_delay)
+>  	 * AND flush RX FIFO if required.
+>  	 */
+>  	if (stop_delay > 0) {
+> +		/*
+> +		 * The hardware is active here: serial8250_start_tx() has the
+> +		 * TX runtime PM reference, or serial8250_stop_tx() has a
+> +		 * synchronous reference.  serial8250_rpm_put_tx() may drop the
+> +		 * TX reference before the stop delay expires, so keep another
+> +		 * reference until the timer has deasserted RTS.
+> +		 */
+> +		if ((p->capabilities & UART_CAP_RPM) && !em485->rpm_held) {
+> +			pm_runtime_get_noresume(p->port.dev);
+> +			em485->rpm_held =3D true;
+> +		}
+> +
+>  		em485->active_timer =3D &em485->stop_tx_timer;
+>  		hrtimer_start(&em485->stop_tx_timer, ns_to_ktime(stop_delay), HRTIMER_=
+MODE_REL);
+>  	} else {
+
+[Severity: Medium]
+Can this leak the runtime PM reference when start_tx_rs485() cancels
+stop_tx_timer?
+
+When new TX begins before stop_tx_timer expires, start_tx_rs485() calls
+hrtimer_try_to_cancel(&em485->stop_tx_timer) and clears em485->active_timer
+without clearing em485->rpm_held or calling pm_runtime_put_autosuspend().
+If hrtimer_try_to_cancel() returns 1, serial8250_em485_handle_stop_tx()
+never runs and rpm_held remains set with no timer armed.
+
+If userspace then sets delay_rts_after_send to 0 via TIOCSRS485,
+serial8250_em485_init() reuses p->em485 and the next stop enters the else
+branch here without releasing em485->rpm_held, keeping the UART pinned out
+of runtime autosuspend until RS485 is disabled or the port is unregistered.
+
+Clearing rpm_held and dropping the reference when hrtimer_try_to_cancel()
+returns 1 in start_tx_rs485() (not -1, since the callback is already
+running) and in the stop_delay =3D=3D 0 branch of __stop_tx_rs485() would a=
+void
+the leak.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213022423.1178=
+92-1-shanshanzhang711@gmail.com?part=3D1
