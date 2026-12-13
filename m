@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189289;
-	b=BAoc1cHfrteZJttBPfxIOoT9wXp/7Rpr9jev7oWXCIfDuA/EnNdR8hOWcs4noFbzjex4
-	 Qyh+r0HnaMDjbJmJAA8RSS0IBeXBlgUNJ4v2rKB3LNyEeie0aFABHSaOEQmB3aFba1/b7
-	 1RQ1fxX2jSuQ4qB5vx0DBFCjnMNFlMoSH/ckxsHFDVPuM4m/geyVynjGhJ/5LqIGrcRh2
-	 PzJXRNazG0NNpqkOOSLVR9wSn1N92KSAgq6KndJ7xstG0hUB2NYVj4BpZX6O8ouPcbRNK
-	 O8lesoBAQuFh/kykwmkHConrGO2Pd1HTa455t7KnA0NCYSLuhPTzmLpWr1yYh5pdHmw==
+	t=1797189294;
+	b=GLlNRfQ7U/1UuUtkV5ICk1NPtB39Vo9m7q576XDvjs1HU4sMZMznHr38d+7Sri4c5gsP
+	 U8mrsZ9dtp1YgpT5sJ8lki5EGn/GSXkfRwKEI9SkvIXck6H22kHuI5p5UpbZvW9CQnL4k
+	 Iu1ZVfcY78g3zomWcUiHUOLBpPUn5lUJNWyUkeLKE81eYPpuEGFhMav3A5kIeLrub/Xqi
+	 eZs+GFWQv2qJHvS2BLwozbomJLBSS+JzGMdDUa4lV6aH3rdvW3hDVboTLbuahdAsh6mTd
+	 n8KpVUusOliNS2n/H9fCZzjJ3X01u0WKg1iIDwKQrTfwxjukZJf/cmHyrxvPaCtvqGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797189294;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
 	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=rSW4K4gALrSc5LUhotOzjV+vR5qqFpZGsrjvsxvdDQ0=;
-	b=1RRSH4W7beRpRbffWUInyMOIvEAbISprNCQ1GQpXXI7Y8iqx9+8+AixWNkbOJWg/5uIQ
-	 DioZ7R7Q6gu9XYahtAqH1IZk+l7b5vRxNWKlyzmXgKFUKlDm2LSueGs4HkWphz2cdmcRC
-	 VxQhxN90HTPMqRbbHUlkkQuuCkcRVgL5V9+JyWT1+aqZrZQkGmjYGJSjxKg1Yhs9ThFlp
-	 tXyjtC78oDiujJFLLG+Opf4lr+id2BD+OSaFI011lJ0s4+IYY4Xa3Io5pW0jNSVZAZ22I
-	 23vlJOxQXZ5UUvSkvVmIbGs/An2+/W6QYO586A1104xzAgf/k5k+IRxUS4VHDNbsuIA==
+	bh=lACw7kqwVxMDWdLwpdtOZU6riBTKX/4F4YSL2AIn3ng=;
+	b=QsHKewdUC+Tjkpi9MiWMXzgYWPX9ZR5KsvLHUKRGR+gRs+wGOCLOBz9da7MrGijadr/B
+	 eg2gc0A8zMfb+90LubR7IlYtabOLc6TmUj0aPobCoSO12dhQa83flYfMjLK4go3KD2Hf5
+	 VD8SvzHr2+uXiEG8dwhpPcj399oJKjiAE9GryuAZWC5xC6HFbyPj4i+74ubKsdSOOyEQK
+	 95thcKF4w++tWQI3bnn1XAXM7jhi5kQjbnAuSrGwNIB2iJINOtDIKlS8a4VNdq9QrRlyh
+	 yfxKqBZX+qvdsDTPkbODi2+PqoRRqzr1Q4bkvm4RGnikLDLleYp9zmBl8/QDHc+Ptqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=o6bS0RXg;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=vlYbdml6;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=KJMlhBzC;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=Ff+LsjFa;
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4251260A2631
-	for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 19:14:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4251260A2631
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CCEB606A6B2
+	for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 19:14:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CCEB606A6B2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=o6bS0RXg;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=vlYbdml6
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=KJMlhBzC;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=Ff+LsjFa
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797189272; bh=rSW4K4gALrSc5LUhotOzjV+
-	vR5qqFpZGsrjvsxvdDQ0=; b=o6bS0RXg47zjna/k9CwDwvlfoHI4yAKYoOOYzHhT6Z3d1XaXCu
-	NMk1YaN/xpJ69NZ+2SZz/sm2mflMpbFaHABQ==;
+	h=To:Message-Id:Subject:Date:From; t=1797189264; bh=lACw7kqwVxMDWdLwpdtOZU6
+	riBTKX/4F4YSL2AIn3ng=; b=KJMlhBzCDpmisqskRQ8cjIwtDvc1IoijaHLXY+Mc56QuW5RgT1
+	J3ilwBc284VBfcHwXfm3pICeGKW3kJraciBw==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797189272; bh=rSW4K4gALrSc5LUhotOzjV+
-	vR5qqFpZGsrjvsxvdDQ0=; b=vlYbdml6gmrneZerKpaTnZ5qt+kcclTMRlxsvZvba9NVgfhLae
-	gDdFZKGeE7jaT9HINNK9tvHabOpBiTsNpnFId+OoovrSiv6Sp5G/EbQ96hooFE5V+PsNvZPYGdN
-	yYyMhVM5TUxAk7U/ZdcW9ITY13GgpXr8U622sNwxvAmDNiQlC5bUCkmpyuNG+r0SP0k+uqUloz7
-	9aJxjVUBibnGVFu2JUYHg9jAiuDOBmPpvVrAr9TbeAKhDUrRHpZXcI3KPi2ULtH3WPCW6qog7Fh
-	2RZudZLDhP9cKoLakCYsh4F+WNmmPQurt5hk4AegEj8i3fud+1++38ZwVa0AKfMG8LA==;
-Message-Instance: m=1; h=sha256:Rd37zOp7/v14FykJBAYKCfV9ZtzzhSUj8AfIsLdy
-	Qlw=:jo5R+24A6VbydY6Z/eIiGn1oyl5oxc7arFbyZhnVtJg=;
-DKIM2-Signature: i=1; m=1; t=1797189272; d=mainlining.org; mf=PHNldG90YXVA
+	h=To:Message-Id:Subject:Date:From; t=1797189264; bh=lACw7kqwVxMDWdLwpdtOZU6
+	riBTKX/4F4YSL2AIn3ng=; b=Ff+LsjFagYrPskxAZHugM5/5NJR9Qc0Ecl9jOio5c1eyw2ELxf
+	FwHVrOMiRD7LS/Xt0PeL//6xoKW/9DFuYk1Emv/eD/SJV4QiwKrz2WV+99H4xKiVKK75mUhE3Xp
+	fAadXfnYhvT3C84cAX6Vh2O/0D56c5NXtXAXvKPxvWcOQaSTOKpMmxB0zGZkPvIwDYMLW7IXbup
+	/i5TkmycKj64WgWg1AV3AqvdekyRzYDetlR9wH9F/FUSIUiP8+qK5QZdGYrL5PcSYhlzzbFkGUj
+	mR73HrEqzOl1GPRovG1HfRrQqKSTTf2obZ7RA+DupUaJXvGoATpyEGI0+R/xpcuHlAQ==;
+Message-Instance: m=1; h=sha256:DDhJ55unzf4eUNAziI/4hy0517ol7jytXFPx26w2
+	5SM=:9VAx9RRgWKvph4Rvt0uVGACe1dsxLdSr2O8ugw0nvjA=;
+DKIM2-Signature: i=1; m=1; t=1797189264; d=mainlining.org; mf=PHNldG90YXVA
 	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
 	QGdtYWlsLmNvbT4=,PHJvc3RlZHRAZ29vZG1pcy5vcmc+,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,
 	PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNscmt3bGxt
@@ -58,65 +58,66 @@ DKIM2-Signature: i=1; m=1; t=1797189272; d=mainlining.org; mf=PHNldG90YXVA
 	QGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJv
 	YmhAa2VybmVsLm9yZz4=,PHZrb3VsQGtlcm5lbC5vcmc+,PGJpZ2Vhc3lAbGludXRyb25peC5k
 	ZT4=,PGxpbnV4LXJ0LWRldmVsQGxpc3RzLmxpbnV4LmRldj4=,PGFuZHJldytuZXRkZXZAbHVu
-	bi5jaD4=,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3Jn
-	Pg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJu
-	ZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtl
-	cm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:rj0JB5cs8OmcQQgTmCkLNj2G
-	lCW3GAhKoZkU86iq9lopTjvcSAS5qAFhKGZlc8Mxzolaw6t+So+kqp7MiNfiBg==|
-	v2-mldsa44-20261206:mldsa44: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
-	298AAAAAABQkN0s=|v2-rsa-20261206:rsa-sha256:fVEILmar87Vcn+u493WQx33Fb9CG
-	QBLv3IGSIVowQPn3lexatAid1TwEvU+MijFGkicRXpn6Te0kAONVRtTiQkvxuhDa4Q2hqA8R
-	mvxf1rkJiPJN4Ot/RU9nBRMfAWhpb4E3zdTqg6pVcau0tLbBvdQmurIcK+E+7S3u4EmmEF+c
-	fQ1+9z1924I8iOmG7kzJXvbce4lyJngTN2/HTBhWvvmiLqpUdIQ4p5Jc3YeJW5bGfQjjllJk
-	8LRSYKiGZwhxNgklur+6cTRZIUDi1vf/7TUeHWV0T6rQFoupBj4o9Il0nB1GjqqUcmMyy3qb
-	rd1X7oVe54qvY57Ez6zZcHamog==;
+	bi5jaD4=,PHNldG90YXVAbWFpbmxpbmluZy5vcmc+,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRl
+	dmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,
+	PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtl
+	cm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:
+	ed25519-sha256:AqbnYt3BgaDPzDG7YM4QjbVuMzRcm9f6jMSjhxuMi73oJqBujuuzAowl5Xhf
+	8opIqr/pQ2KmAMWX8ko65tWhCQ==|v2-mldsa44-20261206:mldsa44:LEe0qbmZfWHVhH/o
+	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|v2-rsa-20261206:rsa-sha256:
+	jdxI69uHSZ+oAmYfuwWUdfi82IcV36koN4hVq2DLUp6znvh3ouZHlFI+oqShPt8/VsDAYjUp
+	3Vpw1U6zwfzD4tIkzgHYLLWBmZDY+2k7ZFzvQhoOj+YgkPQ/WdwjudNPQmr8HTUNPVwHHoh+
+	aWkYR1fDz1BvoDtYuAMSfIvFlZzK18KxSJiEQRqLutcPdVSu/t7Tnqo4edH6NOxAGOP5gALl
+	y8zbCLMdkBOmZCzc7lLcgrUuFmruZJ8+/lCdF1oWgMuaKtrxg6WINCYWFpD1MzECYK8RcsOZ
+	8oZOqY7IeePJamTuVUllKfwY8LtxX3KI6bITxUdnZJneMCmqFo4jcQ==;
 From: Nickolay Goppen <setotau@mainlining.org>
-Date: Sun, 13 Dec 2026 22:14:23 +0300
-Subject: [PATCH v3 12/16] net: ipa: add support for IPA v2 microcontroller
+Date: Sun, 13 Dec 2026 22:14:18 +0300
+Subject: [PATCH v3 07/16] net: ipa: add support for using BAM as a DMA
+ transport
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -128,7 +129,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-qcom-ipa2-support-v3-12-1f3397d83fa1@mainlining.org>
+Message-Id: <20261213-qcom-ipa2-support-v3-7-1f3397d83fa1@mainlining.org>
 References: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
 In-Reply-To: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -146,476 +147,1094 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, Nickolay Goppen <setotau@mainlining.org>, 
  linux-rt-devel@lists.linux.dev, Sireesh Kodali <sireeshkodali1@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189253; l=18631;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189253; l=34322;
  i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=jo5R+24A6VbydY6Z/eIiGn1oyl5oxc7arFbyZhnVtJg=;
- b=6ycgRb1xCgZTpJcybcIqIZPNb8ZT59p+oznnAKPAHIcH+rWxLoBUHowOIz/e5Y3sD9oaJSwFY
- rxaBWGmbim0BHKvj9DQvrXUBClMfPStmTDqCkFy4tcHFJpCq18z2p/a
+ bh=9VAx9RRgWKvph4Rvt0uVGACe1dsxLdSr2O8ugw0nvjA=;
+ b=h7FudivdojgdAEuD0SYZ7UhGQSn5RNwhmY0ZH8JCtUw5XklOKZj1Wo35967RGTV1AKLIu7gY8
+ 8A1RoNDfsTRCymFKYEL4B6NlBT0dhqvOOXuCWONwB3JqmekN+kSPq2N
 X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
  pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-IPA v2.x uses the same AP/microcontroller shared memory block as v3.x.
-The v2 layout has no high 32 bits of the command parameter, but has an
-extra reserved field after event_param, so response through event_param
-sit four bytes lower than in v3 while first_error_address onward are at
-the same offsets; the reserved fields are placed differently.  Add a v2
-arm to the ipa_uc_mem_area union and access members through the
-UC_FIELD() macro, which selects the arm matching the IPA version.
+BAM is used on IPA v2.x.  Since BAM already has a nice dmaengine
+driver, the IPA driver only makes calls to the dmaengine API.  Also
+add BAM transaction support to IPA's transaction abstraction layer.
 
-Also signal QMI readiness from the microcontroller response handler.
-With IPA v2.x the modem does not send a DRIVER_INIT_COMPLETE request,
-so the uC INIT_COMPLETED response is the only source of uc_ready;
-without the signal the QMI handshake never completes and the netdev
-never comes up.  The response handler changes apply to all versions:
-accept an INIT_COMPLETED response even when no SSR "before powerup"
-event armed a proxy power reference (the modem can boot and load the
-uC before the driver probes), and ignore duplicate responses once the
-uC is loaded.  A INIT_COMPLETED that arrived before the interrupt was
-enabled is recovered by ipa_uc_check_ready(), called from
-ipa_uc_config() while the UC interrupts are still masked: this runs
-before the QMI setup, so the INIT_DRIVER request sees the up-to-date
-uc_loaded flag, and it keeps the response handler single-threaded so
-the proxy power reference cannot be dropped twice; it delegates to
-the same response handler.  A uC that
-is already loaded is not reloaded on modem SSR (the INIT_DRIVER request
-skips the uC load), so ipa_uc_power() does not take the proxy power
-reference in that case - nothing would drop it.
+Each IPA channel maps to a BAM pipe operating in system mode, with the
+descriptor FIFO in memory owned by the AP.  Several v2.x integration
+details need handling that GSI does not:
 
-This adds the first IPA IRQ-thread -> QMI edge.  On IPA v2.x the UC
-response handler is the only source of uc_ready, so quiesce the
-microcontroller interrupts (mask them and synchronize_irq()) at the
-start of ipa_remove(), before the modem is stopped: a response
-interrupt landing later would reach released QMI handles, or restart
-the netdev after ipa_remove() has stopped it, leaving it pointing at
-the freed IPA structure.  Quiescing before the stop closes that window
-as well: an in-flight handler's ipa_modem_start() cannot get past its
-state check while the modem is still running, and synchronize_irq()
-waits for any handler already running.  ipa_uc_deconfig() quiesces
-the interrupts as well, so the error-path teardowns in ipa_config()
-and ipa_probe() cannot be raced by an in-flight handler either; the
-quiesce here just makes that one a no-op.
+- The IPA BAM does not raise its completion interrupt on all SoCs, so
+  completed descriptors are retired by a 2 ms polling workqueue calling
+  the bam_dma_poll() interface added to the BAM DMA driver.
+- Immediate commands are each a complete BAM transfer, so the command
+  channel is issued per command rather than in batches.  A command
+  transaction is accounted for, and marked pending, before any of its
+  descriptors is issued, so a completion can never be observed before
+  the transaction counters cover it.
+- RX byte counts come from the DMA residue: the BAM reports how much of
+  each buffer it did not receive, which is subtracted from the expected
+  total.  On a DMA error the residue is undefined and the transaction
+  is cancelled, so the endpoint layer drops the buffer.
 
-Document the two layouts in the kernel-doc for the union, and note in
-ipa_qmi_ready() that the handshake flags are updated from several
-contexts without a lock, with the setters' stores ordered by
-smp_store_mb().
+BAM transactions use NAPI just like GSI transactions: the DMA
+completion callbacks run in the BAM DMA driver's tasklet and schedule
+NAPI, which retires transactions in order and hands them to the
+endpoint layer.  A transaction is retired only once its completion
+callbacks have run - the DMA engine marks descriptors complete before
+its tasklet runs the callbacks, and the callbacks finalize the RX byte
+count - so the endpoint layer never sees a transaction whose data is
+not yet final.
+
+Channel stop drains in-flight transactions and then pauses the DMA
+channel, mirroring the GSI transport's stop: posted RX descriptors
+survive the pause, so an interface down/up cycle leaks no transaction,
+DMA mapping, or TRE credit, and an idle RX channel is not stalled
+waiting for buffers that no traffic will ever complete.  Channel reset
+instead terminates the channel and cancels its pending transactions;
+cancellation now only marks transactions, and each transport's update
+path retires them in order, so the channel counters have a single
+writer.  A commit failure is cleaned up (terminate, then cancel) from
+the polling workqueue, because that may sleep and a commit can fail in
+softirq.  ipa_trans_commit_wait() reports -ECANCELED when the
+transaction it waited for was cancelled rather than completed by
+hardware.
+
+The IPA-specific BAM instance configuration (workaround bits and fixed
+thresholds, RX interrupt descriptors) is applied by the driver through
+the bam_dma_set_config() runtime API added to the BAM DMA driver.
 
 Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
- drivers/net/ipa/ipa_interrupt.c |  14 +++
- drivers/net/ipa/ipa_interrupt.h |  11 +++
- drivers/net/ipa/ipa_main.c      |  13 +++
- drivers/net/ipa/ipa_qmi.c       |   9 ++
- drivers/net/ipa/ipa_uc.c        | 199 ++++++++++++++++++++++++++++------------
- drivers/net/ipa/ipa_uc.h        |  11 +++
- 6 files changed, 196 insertions(+), 61 deletions(-)
+ drivers/net/ipa/Makefile    |   2 +-
+ drivers/net/ipa/bam.c       | 834 ++++++++++++++++++++++++++++++++++++++++++++
+ drivers/net/ipa/gsi.c       |  23 ++
+ drivers/net/ipa/ipa_data.h  |   2 +
+ drivers/net/ipa/ipa_dma.h   |   2 +
+ drivers/net/ipa/ipa_trans.c |  27 +-
+ drivers/net/ipa/ipa_trans.h |   9 +-
+ 7 files changed, 890 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/ipa/ipa_interrupt.c b/drivers/net/ipa/ipa_interrupt.c
-index 766b094eb069..7a2d94367ec6 100644
---- a/drivers/net/ipa/ipa_interrupt.c
-+++ b/drivers/net/ipa/ipa_interrupt.c
-@@ -177,6 +177,20 @@ void ipa_interrupt_disable(struct ipa *ipa, enum ipa_irq_id ipa_irq)
- 	ipa_interrupt_enabled_update(ipa);
- }
+diff --git a/drivers/net/ipa/Makefile b/drivers/net/ipa/Makefile
+index 681f9fb1e71b..f644dbe9242e 100644
+--- a/drivers/net/ipa/Makefile
++++ b/drivers/net/ipa/Makefile
+@@ -14,7 +14,7 @@ obj-$(CONFIG_QCOM_IPA)	+=	ipa.o
+ ipa-y			:=	ipa_main.o ipa_power.o ipa_reg.o ipa_mem.o \
+ 				ipa_table.o ipa_interrupt.o gsi.o gsi_reg.o \
+ 				ipa_trans.o ipa_gsi.o ipa_smp2p.o ipa_uc.o \
+-				ipa_endpoint.o ipa_cmd.o ipa_modem.o \
++				ipa_endpoint.o ipa_cmd.o ipa_modem.o bam.o \
+ 				ipa_resource.o ipa_qmi.o ipa_qmi_msg.o \
+ 				ipa_sysfs.o
  
-+/* Mask the microcontroller interrupts and wait for any in-flight handler
-+ * to complete.  The UC response handler signals the QMI layer (on v2.x
-+ * the only source of uc_ready), so callers tearing down QMI state must
-+ * quiesce the UC interrupts first: masking alone is not enough, because
-+ * an already-running ipa_isr_thread() cached the enabled mask at entry
-+ * and can still dispatch a UC interrupt.
+diff --git a/drivers/net/ipa/bam.c b/drivers/net/ipa/bam.c
+new file mode 100644
+index 000000000000..b9ffe12c1921
+--- /dev/null
++++ b/drivers/net/ipa/bam.c
+@@ -0,0 +1,834 @@
++// SPDX-License-Identifier: GPL-2.0
++
++/* Copyright (c) 2020, The Linux Foundation. All rights reserved.
++ * Copyright (C) 2019-2024 Linaro Ltd.
 + */
-+void ipa_interrupt_uc_quiesce(struct ipa *ipa)
++
++#include <linux/dma-mapping.h>
++#include <linux/dma/qcom_bam_dma.h>
++#include <linux/dmaengine.h>
++#include <linux/mutex.h>
++#include <linux/netdevice.h>
++#include <linux/platform_device.h>
++#include <linux/refcount.h>
++#include <linux/types.h>
++
++#include "ipa.h"
++#include "ipa_cmd.h"
++#include "ipa_data.h"
++#include "ipa_dma.h"
++
++/* The IPA BAM does not raise its completion interrupt on all SoCs, so
++ * retire completed descriptors by polling instead.
++ */
++#define BAM_POLL_MS	2
++
++#include "ipa_dma_private.h"
++#include "ipa_endpoint.h"
++#include "ipa_gsi.h"
++#include "ipa_trans.h"
++
++/*
++ * IPA v2.x uses BAM rather than GSI as its DMA transport; each channel
++ * is one BAM pipe in system mode, with the descriptor FIFO in memory
++ * owned by the AP.
++ */
++
++/*
++ * IPA-specific BAM configuration (workaround bits, thresholds, RX
++ * interrupt descriptors), applied via bam_dma_set_config().
++ */
++static const struct bam_dma_config ipa_bam_config = {
++	.ctrl_clr = BAM_DMA_CTRL_LOCAL_CLK_GATING |
++		    BAM_DMA_CTRL_CACHE_MISS_ERR_RESP |
++		    BAM_DMA_CTRL_MESS_ONLY_CANCEL_WB,
++	.cnfg_bits = 0xfffff7ff,
++	.desc_threshold = 0x10,
++	.event_threshold = 0x10,
++	.rx_int_desc = true,
++};
++
++/* Retire transactions whose DMA completion callbacks have run */
++static void bam_channel_update(struct ipa_channel *channel)
 +{
-+	ipa_interrupt_disable(ipa, IPA_IRQ_UC_1);
-+	ipa_interrupt_disable(ipa, IPA_IRQ_UC_0);
-+	synchronize_irq(ipa->interrupt->irq);
++	struct ipa_trans_info *trans_info = &channel->trans_info;
++	struct ipa_trans *trans;
++	u16 trans_id;
++
++	/* Nothing to do if there are no pending transactions */
++	if (trans_info->pending_id == trans_info->committed_id)
++		return;
++
++	trans_id = trans_info->pending_id % channel->tre_count;
++	trans = &trans_info->trans[trans_id];
++
++	/*
++	 * Retire in order, and only once the DMA completion callbacks
++	 * have run (they finalize the RX residue and cancellation
++	 * status; the engine marks a descriptor complete before the
++	 * tasklet runs the callbacks).  Cancelled transactions are
++	 * retired without waiting: no callbacks will run for them.
++	 */
++	if (!smp_load_acquire(&trans->dma_done) &&
++	    !smp_load_acquire(&trans->cancelled)) /* pairs with release stores */
++		return;
++
++	/* For TX channels report what this completion represents up the
++	 * network stack before marking the transaction complete.  (For RX
++	 * channels the received byte count has already been recorded in
++	 * trans->len by the DMA completion callbacks.)
++	 */
++	if (channel->toward_ipa)
++		gsi_trans_tx_completed(trans);
++
++	ipa_trans_move_complete(trans);
 +}
 +
- void ipa_interrupt_irq_disable(struct ipa *ipa)
- {
- 	disable_irq(ipa->interrupt->irq);
-diff --git a/drivers/net/ipa/ipa_interrupt.h b/drivers/net/ipa/ipa_interrupt.h
-index d11c4af14fa2..9ffb6da6001e 100644
---- a/drivers/net/ipa/ipa_interrupt.h
-+++ b/drivers/net/ipa/ipa_interrupt.h
-@@ -61,6 +61,17 @@ void ipa_interrupt_enable(struct ipa *ipa, enum ipa_irq_id ipa_irq);
-  */
- void ipa_interrupt_disable(struct ipa *ipa, enum ipa_irq_id ipa_irq);
- 
-+/**
-+ * ipa_interrupt_uc_quiesce() - Quiesce the microcontroller interrupts
-+ * @ipa:	IPA pointer
-+ *
-+ * Masks the two microcontroller interrupt types and waits for any
-+ * in-flight IPA IRQ handler to complete.  The UC response handler
-+ * signals the QMI layer, so this must be called before tearing down
-+ * the QMI handles.
-+ */
-+void ipa_interrupt_uc_quiesce(struct ipa *ipa);
++static struct ipa_trans *bam_channel_poll_one(struct ipa_channel *channel)
++{
++	struct ipa_trans *trans;
 +
- /**
-  * ipa_interrupt_irq_enable() - Enable IPA interrupts
-  * @ipa:	IPA pointer
-diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
-index 334d49457d21..51487ae6210d 100644
---- a/drivers/net/ipa/ipa_main.c
-+++ b/drivers/net/ipa/ipa_main.c
-@@ -964,6 +964,19 @@ static void ipa_remove(struct platform_device *pdev)
- 	if (WARN_ON(ret < 0))
- 		goto out_power_put;
- 
-+	/* Quiesce the microcontroller interrupts before stopping the modem:
-+	 * on v2.x the UC response handler is the only source of uc_ready, and
-+	 * a response interrupt landing later would reach the released QMI
-+	 * handles - or restart the netdev after ipa_modem_stop() below,
-+	 * leaving it pointing at the freed IPA structure.  Masking alone is
-+	 * not enough (an already-running ipa_isr_thread() can still dispatch
-+	 * a UC interrupt), so quiesce also waits for in-flight handlers;
-+	 * with the modem still running, a racing ipa_modem_start() cannot
-+	 * get past its state check.  ipa_uc_deconfig() runs later and
-+	 * tolerates the interrupts already being masked.
-+	 */
-+	ipa_interrupt_uc_quiesce(ipa);
++	/* Get the first completed transaction */
++	trans = ipa_channel_trans_complete(channel);
++	if (trans)
++		ipa_trans_move_polled(trans);
 +
- 	if (ipa->setup_complete) {
- 		ret = ipa_modem_stop(ipa);
- 		/* If starting or stopping is in progress, try once more */
-diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
-index a8565f4ced64..6d01c6d10ad5 100644
---- a/drivers/net/ipa/ipa_qmi.c
-+++ b/drivers/net/ipa/ipa_qmi.c
-@@ -148,6 +148,15 @@ static void ipa_qmi_indication(struct ipa_qmi *ipa_qmi)
-  * with the AP sending the modem an INIT_DRIVER request.  Within
-  * that request, the uc_loaded flag will be zero (false) for an
-  * initial boot, non-zero (true) for a subsequent (SSR) boot.
-+ *
-+ * Concurrency: the handshake flags are plain bools updated from
-+ * several contexts without a lock; each setter stores its flag with
-+ * smp_store_mb() before checking them all, so concurrent setters
-+ * cannot both miss a flag on a weakly ordered CPU.  The remaining
-+ * races are bounded - racing the clears in ipa_server_bye() can at
-+ * worst start the modem after it went down or send the indication
-+ * twice.  A lock would have to be held across ipa_modem_start() and
-+ * the data-format negotiation, which the QMI workqueues also reach.
-  */
- static void ipa_qmi_ready(struct ipa_qmi *ipa_qmi)
- {
-diff --git a/drivers/net/ipa/ipa_uc.c b/drivers/net/ipa/ipa_uc.c
-index dc7e92f2a4fb..73e576d47e39 100644
---- a/drivers/net/ipa/ipa_uc.c
-+++ b/drivers/net/ipa/ipa_uc.c
-@@ -42,51 +42,71 @@
- #define IPA_SEND_DELAY		100	/* microseconds */
- 
- /**
-- * struct ipa_uc_mem_area - AP/microcontroller shared memory area
-- * @command:		command code (AP->microcontroller)
-- * @reserved0:		reserved bytes; avoid reading or writing
-- * @command_param:	low 32 bits of command parameter (AP->microcontroller)
-- * @command_param_hi:	high 32 bits of command parameter (AP->microcontroller)
-- *
-- * @response:		response code (microcontroller->AP)
-- * @reserved1:		reserved bytes; avoid reading or writing
-- * @response_param:	response parameter (microcontroller->AP)
-- *
-- * @event:		event code (microcontroller->AP)
-- * @reserved2:		reserved bytes; avoid reading or writing
-- * @event_param:	event parameter (microcontroller->AP)
-- *
-- * @first_error_address: address of first error-source on SNOC
-- * @hw_state:		state of hardware (including error type information)
-- * @warning_counter:	counter of non-fatal hardware errors
-- * @reserved3:		reserved bytes; avoid reading or writing
-- * @interface_version:	hardware-reported interface version
-- * @reserved4:		reserved bytes; avoid reading or writing
-+ * union ipa_uc_mem_area - AP/microcontroller shared memory area
-+ * @v2:		IPA v2.x layout; no command_param_hi, so response,
-+ *		response_param, event and event_param sit four bytes lower
-+ *		than in the v3 layout
-+ * @v3:		IPA v3.x layout
-  *
-  * A shared memory area at the base of IPA resident memory is used for
-  * communication with the microcontroller.  The region is 128 bytes in
-  * size, but only the first 40 bytes (structured this way) are used.
-+ *
-+ * The v2.x layout has no high 32 bits of command parameter, and
-+ * instead has an extra reserved field after event_param: response
-+ * through event_param therefore sit four bytes lower than in the
-+ * v3.x layout, while first_error_address onward are at the same
-+ * offsets in both arms.  The reserved fields are placed differently
-+ * in each arm.  Access members only through the UC_FIELD() macro,
-+ * which selects the arm matching the IPA version; reserved bytes
-+ * must not be read or written.
-  */
--struct ipa_uc_mem_area {
--	u8 command;		/* enum ipa_uc_command */
--	u8 reserved0[3];
--	__le32 command_param;
--	__le32 command_param_hi;
--	u8 response;		/* enum ipa_uc_response */
--	u8 reserved1[3];
--	__le32 response_param;
--	u8 event;		/* enum ipa_uc_event */
--	u8 reserved2[3];
--
--	__le32 event_param;
--	__le32 first_error_address;
--	u8 hw_state;
--	u8 warning_counter;
--	__le16 reserved3;
--	__le16 interface_version;
--	__le16 reserved4;
-+union ipa_uc_mem_area {
-+	struct {
-+		u8 command;		/* enum ipa_uc_command */
-+		u8 reserved0[3];
-+		__le32 command_param;
-+		u8 response;		/* enum ipa_uc_response */
-+		u8 reserved1[3];
-+		__le32 response_param;
-+		u8 event;		/* enum ipa_uc_event */
-+		u8 reserved2[3];
++	return trans;
++}
 +
-+		__le32 event_param;
-+		__le32 reserved3;
-+		__le32 first_error_address;
-+		u8 hw_state;
-+		u8 warning_counter;
-+		__le16 reserved4;
-+		__le16 interface_version;
-+		__le16 reserved5;
-+	} v2;
-+	struct {
-+		u8 command;		/* enum ipa_uc_command */
-+		u8 reserved0[3];
-+		__le32 command_param;
-+		__le32 command_param_hi;
-+		u8 response;		/* enum ipa_uc_response */
-+		u8 reserved1[3];
-+		__le32 response_param;
-+		u8 event;		/* enum ipa_uc_event */
-+		u8 reserved2[3];
++static int bam_channel_poll(struct napi_struct *napi, int budget)
++{
++	struct ipa_channel *channel;
++	int count;
 +
-+		__le32 event_param;
-+		__le32 first_error_address;
-+		u8 hw_state;
-+		u8 warning_counter;
-+		__le16 reserved3;
-+		__le16 interface_version;
-+		__le16 reserved4;
-+	} v3;
- };
- 
-+#define UC_FIELD(_ipa, _field)					\
-+	(*(((_ipa)->version >= IPA_VERSION_3_0) ?		\
-+	   &(ipa_uc_shared(_ipa)->v3._field) :			\
-+	   &(ipa_uc_shared(_ipa)->v2._field)))
++	channel = container_of(napi, struct ipa_channel, napi);
++	for (count = 0; count < budget; count++) {
++		struct ipa_trans *trans;
 +
- /** enum ipa_uc_command - commands from the AP to the microcontroller */
- enum ipa_uc_command {
- 	IPA_UC_COMMAND_NO_OP		= 0x0,
-@@ -117,7 +137,7 @@ enum ipa_uc_event {
- 	IPA_UC_EVENT_LOG_INFO		= 0x2,
- };
- 
--static struct ipa_uc_mem_area *ipa_uc_shared(struct ipa *ipa)
-+static union ipa_uc_mem_area *ipa_uc_shared(struct ipa *ipa)
- {
- 	const struct ipa_mem *mem = ipa_mem_find(ipa, IPA_MEM_UC_SHARED);
- 	u32 offset = ipa->mem_offset + mem->offset;
-@@ -128,22 +148,22 @@ static struct ipa_uc_mem_area *ipa_uc_shared(struct ipa *ipa)
- /* Microcontroller event IPA interrupt handler */
- static void ipa_uc_event_handler(struct ipa *ipa)
- {
--	struct ipa_uc_mem_area *shared = ipa_uc_shared(ipa);
- 	struct device *dev = ipa->dev;
-+	u32 event = UC_FIELD(ipa, event);
- 
--	if (shared->event == IPA_UC_EVENT_ERROR)
-+	if (event == IPA_UC_EVENT_ERROR)
- 		dev_err(dev, "microcontroller error event\n");
--	else if (shared->event != IPA_UC_EVENT_LOG_INFO)
-+	else if (event != IPA_UC_EVENT_LOG_INFO)
- 		dev_err(dev, "unsupported microcontroller event %u\n",
--			shared->event);
-+			event);
- 	/* The LOG_INFO event can be safely ignored */
- }
- 
- /* Microcontroller response IPA interrupt handler */
- static void ipa_uc_response_hdlr(struct ipa *ipa)
- {
--	struct ipa_uc_mem_area *shared = ipa_uc_shared(ipa);
- 	struct device *dev = ipa->dev;
-+	u32 response = UC_FIELD(ipa, response);
- 
- 	/* An INIT_COMPLETED response message is sent to the AP by the
- 	 * microcontroller when it is operational.  Other than this, the AP
-@@ -153,20 +173,30 @@ static void ipa_uc_response_hdlr(struct ipa *ipa)
- 	 * We can drop the power reference taken in ipa_uc_power() once we
- 	 * know the microcontroller has finished its initialization.
- 	 */
--	switch (shared->response) {
-+	switch (response) {
- 	case IPA_UC_RESPONSE_INIT_COMPLETED:
--		if (ipa->uc_powered) {
--			ipa->uc_loaded = true;
--			ipa_power_retention(ipa, true);
-+		if (ipa->uc_loaded)
++		trans = bam_channel_poll_one(channel);
++		if (!trans)
 +			break;
-+		/* The modem can boot (and load the microcontroller) before
-+		 * this driver probes, in which case no SSR "before powerup"
-+		 * event has set uc_powered.  The uC-ready signal is what
-+		 * completes the IPA QMI handshake on v2.x, so accept it
-+		 * regardless, and only drop the power reference if we
-+		 * actually took one.
-+		 */
-+		if (!ipa->uc_powered)
-+			dev_dbg(dev, "uC ready before modem powerup event\n");
-+		else
- 			(void)pm_runtime_put_autosuspend(dev);
--			ipa->uc_powered = false;
--		} else {
--			dev_warn(dev, "unexpected init_completed response\n");
--		}
-+		ipa->uc_powered = false;
-+		ipa->uc_loaded = true;
-+		ipa_power_retention(ipa, true);
-+		dev_dbg(dev, "microcontroller ready; signalling QMI\n");
-+		ipa_qmi_signal_uc_loaded(ipa);
- 		break;
- 	default:
- 		dev_warn(dev, "unsupported microcontroller response %u\n",
--			 shared->response);
-+			 response);
- 		break;
- 	}
- }
-@@ -180,11 +210,41 @@ void ipa_uc_interrupt_handler(struct ipa *ipa, enum ipa_irq_id irq_id)
- 		ipa_uc_response_hdlr(ipa);
- }
- 
-+/* Pick up a uC INIT_COMPLETED response that arrived before this driver
-+ * enabled its interrupt (for example, the modem booted long before ipa.ko
-+ * was loaded).  The response stays in the shared area until the AP writes
-+ * a new command, so it can be recovered here.
-+ */
-+void ipa_uc_check_ready(struct ipa *ipa)
-+{
-+	if (UC_FIELD(ipa, response) != IPA_UC_RESPONSE_INIT_COMPLETED)
-+		return;
++		ipa_trans_complete(trans);
++	}
 +
-+	/* Run the normal response handler, which deals with the power
-+	 * reference, the uc_loaded flag and signalling the QMI layer.
-+	 */
-+	ipa_uc_response_hdlr(ipa);
++	if (count < budget)
++		napi_complete(napi);
++
++	return count;
 +}
 +
- /* Configure the IPA microcontroller subsystem */
- void ipa_uc_config(struct ipa *ipa)
- {
- 	ipa->uc_powered = false;
- 	ipa->uc_loaded = false;
++/* Get and configure the BAM DMA channel */
++static int bam_channel_init_one(struct ipa_dma *bam,
++				const struct ipa_gsi_endpoint_data *data,
++				bool command)
++{
++	struct dma_slave_config bam_config = { };
++	u32 channel_id = data->channel_id;
++	struct ipa_channel *channel = &bam->channel[channel_id];
++	u32 tre_max;
++	int ret;
 +
-+	/*
-+	 * The uC may have signalled INIT_COMPLETED before this driver
-+	 * enabled its interrupt; recover that now, while the UC interrupts
-+	 * are still masked.  This also keeps the response handler
-+	 * single-threaded: it is otherwise reachable only from the
-+	 * (single-threaded) ISR, and a concurrent call could drop the
-+	 * proxy power reference twice.  The recovery must run before the
-+	 * QMI setup: the service lookup there can immediately trigger the
-+	 * INIT_DRIVER request, which must see the up-to-date uc_loaded
-+	 * flag.
-+	 */
-+	ipa_uc_check_ready(ipa);
++	channel->dma_subsys = bam;
++	channel->dma_chan = dma_request_chan(bam->dev, data->channel_name);
++	if (IS_ERR(channel->dma_chan)) {
++		ret = PTR_ERR(channel->dma_chan);
++		dev_err(bam->dev, "failed to request BAM channel %s: %d\n",
++			data->channel_name, ret);
++		goto err_clear_bam;
++	}
++	channel->toward_ipa = data->toward_ipa;
++	channel->command = command;
++	channel->trans_tre_max = data->channel.tlv_count;
++	channel->tre_count = data->channel.tre_count;
 +
- 	ipa_interrupt_enable(ipa, IPA_IRQ_UC_0);
- 	ipa_interrupt_enable(ipa, IPA_IRQ_UC_1);
- }
-@@ -194,8 +254,16 @@ void ipa_uc_deconfig(struct ipa *ipa)
- {
- 	struct device *dev = ipa->dev;
- 
--	ipa_interrupt_disable(ipa, IPA_IRQ_UC_1);
--	ipa_interrupt_disable(ipa, IPA_IRQ_UC_0);
-+	/*
-+	 * Quiesce the UC interrupts: masking alone is not enough,
-+	 * because an in-flight ipa_isr_thread() cached the enabled mask
-+	 * at entry and could still dispatch a UC response.  A response
-+	 * handler running after this point could re-enable power
-+	 * retention (which the uc_loaded check below would skip) or drop
-+	 * the proxy power reference a second time.
-+	 */
-+	ipa_interrupt_uc_quiesce(ipa);
++	ret = ipa_channel_trans_init(bam, channel_id);
++	if (ret)
++		goto err_dma_chan_free;
 +
- 	if (ipa->uc_loaded)
- 		ipa_power_retention(ipa, false);
- 
-@@ -214,6 +282,15 @@ void ipa_uc_power(struct ipa *ipa)
- 
- 	if (already)
- 		return;
++	if (data->toward_ipa) {
++		bam_config.direction = DMA_MEM_TO_DEV;
++		bam_config.dst_maxburst = channel->trans_tre_max;
++	} else {
++		bam_config.direction = DMA_DEV_TO_MEM;
++		bam_config.src_maxburst = channel->trans_tre_max;
++	}
 +
-+	/* If the microcontroller is already loaded, the INIT_DRIVER
-+	 * request will tell the modem to skip the uC load, so no
-+	 * INIT_COMPLETED response - and thus no drop of this reference -
-+	 * will follow; don't take one.
-+	 */
-+	if (ipa->uc_loaded)
++	ret = dmaengine_slave_config(channel->dma_chan, &bam_config);
++	if (ret) {
++		dev_err(bam->dev, "error %d configuring BAM channel %s\n",
++			ret, data->channel_name);
++		goto err_trans_exit;
++	}
++
++	if (command) {
++		tre_max = ipa_channel_tre_max(bam, channel_id);
++
++		ret = ipa_cmd_pool_init(channel, tre_max);
++		if (ret)
++			goto err_trans_exit;
++	}
++
++	return 0;
++
++err_trans_exit:
++	ipa_channel_trans_exit(channel);
++err_dma_chan_free:
++	dma_release_channel(channel->dma_chan);
++err_clear_bam:
++	channel->dma_chan = NULL;
++	channel->dma_subsys = NULL;	/* Mark it not (fully) initialized */
++
++	return ret;
++}
++
++/* Inverse of bam_channel_init_one() */
++static void bam_channel_exit_one(struct ipa_channel *channel)
++{
++	if (!channel->dma_subsys)
 +		return;
 +
- 	already = true;		/* Only do this on first boot */
- 
- 	/* This power reference dropped in ipa_uc_response_hdlr() above */
-@@ -229,16 +306,16 @@ void ipa_uc_power(struct ipa *ipa)
- /* Send a command to the microcontroller */
- static void send_uc_command(struct ipa *ipa, u32 command, u32 command_param)
- {
--	struct ipa_uc_mem_area *shared = ipa_uc_shared(ipa);
- 	const struct reg *reg;
- 	u32 val;
- 
- 	/* Fill in the command data */
--	shared->command = command;
--	shared->command_param = cpu_to_le32(command_param);
--	shared->command_param_hi = 0;
--	shared->response = 0;
--	shared->response_param = 0;
-+	UC_FIELD(ipa, command) = command;
-+	UC_FIELD(ipa, command_param) = cpu_to_le32(command_param);
-+	if (ipa->version >= IPA_VERSION_3_0)
-+		ipa_uc_shared(ipa)->v3.command_param_hi = 0;
-+	UC_FIELD(ipa, response) = 0;
-+	UC_FIELD(ipa, response_param) = 0;
- 
- 	/* Use an interrupt to tell the microcontroller the command is ready */
- 	reg = ipa_reg(ipa, IPA_IRQ_UC);
-diff --git a/drivers/net/ipa/ipa_uc.h b/drivers/net/ipa/ipa_uc.h
-index 12997ecf5faa..5d0c875be7c2 100644
---- a/drivers/net/ipa/ipa_uc.h
-+++ b/drivers/net/ipa/ipa_uc.h
-@@ -41,6 +41,17 @@ void ipa_uc_deconfig(struct ipa *ipa);
-  */
- void ipa_uc_power(struct ipa *ipa);
- 
-+/**
-+ * ipa_uc_check_ready() - Recover a missed uC INIT_COMPLETED response
-+ * @ipa:	IPA pointer
-+ *
-+ * If the modem (and its IPA microcontroller) started before this driver
-+ * registered its interrupt handler, the INIT_COMPLETED response from the
-+ * microcontroller can be missed.  The response remains readable in the
-+ * microcontroller shared area, so look for it there.
-+ */
-+void ipa_uc_check_ready(struct ipa *ipa);
++	/*
++	 * Terminate and release before freeing the pools: termination
++	 * drains queued descriptors and - through device_synchronize -
++	 * waits for completion callbacks, so nothing can touch the
++	 * pools afterwards.
++	 */
++	dmaengine_terminate_sync(channel->dma_chan);
++	dma_release_channel(channel->dma_chan);
++	channel->dma_chan = NULL;
 +
++	if (channel->command)
++		ipa_cmd_pool_exit(channel);
++
++	ipa_channel_trans_exit(channel);
++	channel->dma_subsys = NULL;
++}
++
++/* Get channels from BAM_DMA */
++static int bam_channel_init(struct ipa_dma *bam, u32 count,
++			    const struct ipa_gsi_endpoint_data *data)
++{
++	int ret = 0;
++	u32 i;
++
++	for (i = 0; i < count; ++i) {
++		bool command = i == IPA_ENDPOINT_AP_COMMAND_TX;
++
++		if (ipa_gsi_endpoint_data_empty(&data[i]) ||
++		    data[i].ee_id == GSI_EE_MODEM)
++			continue;
++
++		ret = bam_channel_init_one(bam, &data[i], command);
++		if (ret)
++			goto err_unwind;
++	}
++
++	return ret;
++
++err_unwind:
++	while (i--) {
++		if (ipa_gsi_endpoint_data_empty(&data[i]) ||
++		    data[i].ee_id == GSI_EE_MODEM)
++			continue;
++
++		bam_channel_exit_one(&bam->channel[data[i].channel_id]);
++	}
++
++	return ret;
++}
++
++/* Inverse of bam_channel_init() */
++static void bam_channel_exit(struct ipa_dma *bam)
++{
++	u32 channel_id = BAM_CHANNEL_COUNT_MAX - 1;
++
++	do
++		bam_channel_exit_one(&bam->channel[channel_id]);
++	while (channel_id--);
++}
++
++/* Inverse of bam_init() */
++static void bam_exit(struct ipa_dma *bam)
++{
++	mutex_destroy(&bam->mutex);
++	bam_channel_exit(bam);
++	free_netdev(bam->dummy_dev);
++}
++
++/* Setup function for a single channel */
++static void bam_channel_setup_one(struct ipa_dma *bam, u32 channel_id)
++{
++	struct ipa_channel *channel = &bam->channel[channel_id];
++
++	if (!channel->dma_subsys)
++		return;		/* Ignore uninitialized channels */
++
++	if (channel->toward_ipa)
++		netif_napi_add_tx(bam->dummy_dev, &channel->napi,
++				  bam_channel_poll);
++	else
++		netif_napi_add(bam->dummy_dev, &channel->napi,
++			       bam_channel_poll);
++	napi_enable(&channel->napi);
++}
++
++static void bam_channel_teardown_one(struct ipa_dma *bam, u32 channel_id)
++{
++	struct ipa_channel *channel = &bam->channel[channel_id];
++
++	if (!channel->dma_subsys)
++		return;		/* Ignore uninitialized channels */
++
++	napi_disable(&channel->napi);
++	netif_napi_del(&channel->napi);
++}
++
++/* Setup function for channels */
++static int bam_channel_setup(struct ipa_dma *bam)
++{
++	u32 channel_id = 0;
++
++	mutex_lock(&bam->mutex);
++
++	do
++		bam_channel_setup_one(bam, channel_id);
++	while (++channel_id < BAM_CHANNEL_COUNT_MAX);
++
++	mutex_unlock(&bam->mutex);
++
++	return 0;
++}
++
++/* Inverse of bam_channel_setup() */
++static void bam_channel_teardown(struct ipa_dma *bam)
++{
++	u32 channel_id;
++
++	mutex_lock(&bam->mutex);
++
++	channel_id = BAM_CHANNEL_COUNT_MAX;
++	while (channel_id--)
++		bam_channel_teardown_one(bam, channel_id);
++
++	mutex_unlock(&bam->mutex);
++}
++
++static void bam_channel_trans_cancel(struct ipa_dma *bam,
++				     struct ipa_channel *channel);
++
++static void bam_poll_work(struct work_struct *work)
++{
++	struct ipa_dma *bam = container_of(to_delayed_work(work),
++					   struct ipa_dma, poll_work);
++	u32 channel_id;
++
++	for (channel_id = 0; channel_id < bam->channel_count; channel_id++) {
++		struct ipa_channel *channel = &bam->channel[channel_id];
++
++		if (!channel->dma_chan)
++			continue;
++
++		/*
++		 * A commit failed on this channel (flagged from
++		 * softirq): terminate and retire in-flight transactions
++		 * as cancelled.  Must run in process context -
++		 * terminating may sleep, and the cancel takes the
++		 * mutex.
++		 */
++		if (channel->err_pending) {
++			channel->err_pending = false;
++
++			dmaengine_terminate_sync(channel->dma_chan);
++			bam_channel_trans_cancel(bam, channel);
++		}
++
++		bam_dma_poll(channel->dma_chan);
++	}
++
++	/*
++	 * Re-arm under the mutex: suspend/teardown set poll_disabled
++	 * under the mutex before cancelling, so a racing arming cannot
++	 * survive the cancel.
++	 */
++	mutex_lock(&bam->mutex);
++	if (!bam->poll_disabled)
++		schedule_delayed_work(&bam->poll_work,
++				      msecs_to_jiffies(BAM_POLL_MS));
++	mutex_unlock(&bam->mutex);
++}
++
++static int bam_setup(struct ipa_dma *bam)
++{
++	int ret = bam_channel_setup(bam);
++
++	if (ret)
++		return ret;
++
++	schedule_delayed_work(&bam->poll_work, msecs_to_jiffies(BAM_POLL_MS));
++
++	return 0;
++}
++
++static void bam_teardown(struct ipa_dma *bam)
++{
++	mutex_lock(&bam->mutex);
++	bam->poll_disabled = true;
++	mutex_unlock(&bam->mutex);
++
++	cancel_delayed_work_sync(&bam->poll_work);
++	bam_channel_teardown(bam);
++}
++
++static u32 bam_channel_tre_max(struct ipa_dma *bam, u32 channel_id)
++{
++	struct ipa_channel *channel = &bam->channel[channel_id];
++
++	/* Hardware limit is channel->tre_count - 1 */
++	return channel->tre_count - (channel->trans_tre_max - 1);
++}
++
++static int bam_channel_start(struct ipa_dma *bam, u32 channel_id)
++{
++	struct ipa_channel *channel = &bam->channel[channel_id];
++
++	/* Channel stop pauses the DMA channel; restart it here.
++	 * Resuming a channel that is not paused is harmless.
++	 */
++	return dmaengine_resume(channel->dma_chan);
++}
++
++/* Wait for transaction activity on a channel to complete.  The wait is
++ * bounded; the caller terminates the channel if the modem is gone.
++ */
++static void bam_channel_trans_quiesce(struct ipa_channel *channel)
++{
++	struct ipa_trans_info *trans_info = &channel->trans_info;
++	struct ipa_trans *trans;
++	u16 trans_id;
++
++	/*
++	 * TX and command channels retire in order: waiting for the last
++	 * un-retired transaction covers everything before it (all
++	 * issued by this point).  RX channels are different: posted
++	 * buffers complete only when the peer sends data, so an idle RX
++	 * channel must wait only for completed-but-unretired
++	 * transactions.
++	 */
++	if (channel->toward_ipa) {
++		if (trans_info->pending_id == trans_info->free_id)
++			return;
++
++		trans_id = trans_info->free_id - 1;
++	} else {
++		if (trans_info->polled_id == trans_info->pending_id)
++			return;
++
++		trans_id = trans_info->pending_id - 1;
++	}
++
++	trans = &trans_info->trans[trans_id % channel->tre_count];
++
++	/*
++	 * Take a reference for the caller's wait, unless the transaction
++	 * was concurrently retired and released (a timed-out
++	 * commit_wait() can leave one in flight); inc_not_zero avoids
++	 * resurrecting it and double-freeing its TREs.
++	 */
++	if (!refcount_inc_not_zero(&trans->refcount))
++		return;
++
++	if (!wait_for_completion_timeout(&trans->completion,
++					 msecs_to_jiffies(1000)))
++		dev_warn(channel->dma_subsys->dev,
++			 "channel %u transaction %u not completed\n",
++			 trans->channel_id, trans_id);
++
++	ipa_trans_free(trans);
++}
++
++/*
++ * Retire all of a channel's transactions as cancelled.  Batching-
++ * committed transactions were never issued; mark them pending so
++ * cancel_pending() covers them too.  No completion callbacks will run
++ * for any of them (descriptors terminated or never issued).
++ */
++static void bam_channel_trans_cancel(struct ipa_dma *bam,
++				     struct ipa_channel *channel)
++{
++	struct ipa_trans_info *trans_info = &channel->trans_info;
++
++	if (trans_info->committed_id != trans_info->free_id) {
++		struct ipa_trans *trans;
++
++		trans = &trans_info->trans[(trans_info->free_id - 1) %
++					   channel->tre_count];
++		ipa_trans_move_pending(trans);
++	}
++
++	mutex_lock(&bam->mutex);
++	ipa_channel_trans_cancel_pending(channel);
++	mutex_unlock(&bam->mutex);
++}
++
++static int bam_channel_stop(struct ipa_dma *bam, u32 channel_id)
++{
++	struct ipa_channel *channel = &bam->channel[channel_id];
++	struct ipa_trans_info *trans_info = &channel->trans_info;
++
++	/*
++	 * Issue transactions committed for batching (not yet in
++	 * hardware) so the quiesce below can wait for them.
++	 */
++	if (trans_info->committed_id != trans_info->free_id) {
++		struct ipa_trans *trans;
++
++		trans = &trans_info->trans[(trans_info->free_id - 1) %
++					   channel->tre_count];
++
++		if (channel->toward_ipa)
++			gsi_trans_tx_queued(trans);
++
++		ipa_trans_move_pending(trans);
++		dma_async_issue_pending(channel->dma_chan);
++	}
++
++	/*
++	 * Drain, then pause.  Pausing (rather than terminating) keeps
++	 * posted RX descriptors alive across an interface down/up
++	 * cycle - no transaction, DMA mapping, or TRE credit leaks -
++	 * and bam_channel_start() resumes the pipe.
++	 */
++	bam_channel_trans_quiesce(channel);
++
++	return dmaengine_pause(channel->dma_chan);
++}
++
++static void bam_channel_reset(struct ipa_dma *bam, u32 channel_id, bool doorbell)
++{
++	struct ipa_channel *channel = &bam->channel[channel_id];
++
++	dmaengine_terminate_sync(channel->dma_chan);
++	bam_channel_trans_cancel(bam, channel);
++}
++
++static int bam_channel_suspend(struct ipa_dma *bam, u32 channel_id)
++{
++	struct ipa_channel *channel = &bam->channel[channel_id];
++	int ret;
++
++	/*
++	 * Drain, pause, then wait for NAPI: after ipa_power_disable()
++	 * turns the IPA clocks off, no code may write to the IPA or BAM
++	 * registers or hand packets to the endpoint layer.
++	 */
++	bam_channel_trans_quiesce(channel);
++
++	ret = dmaengine_pause(channel->dma_chan);
++
++	napi_synchronize(&channel->napi);
++
++	return ret;
++}
++
++static int bam_channel_resume(struct ipa_dma *bam, u32 channel_id)
++{
++	struct ipa_channel *channel = &bam->channel[channel_id];
++
++	return dmaengine_resume(channel->dma_chan);
++}
++
++static void bam_suspend(struct ipa_dma *bam)
++{
++	/*
++	 * Stop polling: the clock and power are going away; retiring
++	 * descriptors after the clocks are off would hand transactions
++	 * to the endpoint layer.
++	 */
++	mutex_lock(&bam->mutex);
++	bam->poll_disabled = true;
++	mutex_unlock(&bam->mutex);
++
++	cancel_delayed_work_sync(&bam->poll_work);
++}
++
++static void bam_resume(struct ipa_dma *bam)
++{
++	mutex_lock(&bam->mutex);
++	bam->poll_disabled = false;
++	mutex_unlock(&bam->mutex);
++
++	schedule_delayed_work(&bam->poll_work, msecs_to_jiffies(BAM_POLL_MS));
++}
++
++static void bam_trans_callback(void *arg)
++{
++	struct ipa_trans *trans = arg;
++	struct ipa_channel *channel =
++		&trans->dma_subsys->channel[trans->channel_id];
++
++	/*
++	 * The transaction's DMA data is final; let NAPI retire it
++	 * (see bam_channel_update()).
++	 */
++	smp_store_release(&trans->dma_done, true);
++	napi_schedule(&channel->napi);
++}
++
++/* RX: subtract the DMA residue (bytes not received) from trans->len;
++ * on failure the residue is undefined, so mark cancelled and let the
++ * endpoint layer drop the uninitialized buffer.
++ */
++static void bam_rx_result_callback(void *arg,
++				   const struct dmaengine_result *result)
++{
++	struct ipa_trans *trans = arg;
++
++	if (result->result == DMA_TRANS_NOERROR)
++		trans->len -= result->residue;
++	else
++		trans->cancelled = true;
++}
++
++/* RX, last descriptor: account for the residue and mark the DMA data
++ * final (intermediate descriptors complete first, so trans->len is
++ * final here); let NAPI retire it.
++ */
++static void bam_rx_last_result_callback(void *arg,
++					const struct dmaengine_result *result)
++{
++	struct ipa_trans *trans = arg;
++	struct ipa_channel *channel =
++		&trans->dma_subsys->channel[trans->channel_id];
++
++	bam_rx_result_callback(arg, result);
++	/* Pair with the acquire loads in bam_channel_update() */
++	smp_store_release(&trans->dma_done, true);
++	napi_schedule(&channel->napi);
++}
++
++static void bam_trans_commit(struct ipa_trans *trans, bool ring_db)
++{
++	struct ipa_channel *channel =
++		&trans->dma_subsys->channel[trans->channel_id];
++	enum ipa_cmd_opcode opcode = IPA_CMD_NONE;
++	enum dma_transfer_direction direction;
++	struct scatterlist *sg;
++	u32 byte_count = 0;
++	u8 *cmd_opcode;
++	u32 i;
++
++	if (channel->toward_ipa)
++		direction = DMA_MEM_TO_DEV;
++	else
++		direction = DMA_DEV_TO_MEM;
++
++	/* A command channel's transaction supplies a command opcode in the
++	 * transfer length field, and requires the immediate command flag.
++	 */
++	cmd_opcode = channel->command ? &trans->cmd_opcode[0] : NULL;
++
++	/*
++	 * Command channels are issued one command at a time below, so a
++	 * transaction can complete before the loop submits its last
++	 * descriptor.  Account for it and mark it pending first, so a
++	 * completion is never observed before the counters cover it.
++	 */
++	if (channel->command) {
++		struct scatterlist *s;
++		u32 cmd_byte_count = 0;
++
++		for_each_sg(trans->sgl, s, trans->used_count, i)
++			cmd_byte_count += sg_dma_len(s);
++
++		trans->len = cmd_byte_count;
++		if (channel->toward_ipa) {
++			gsi_trans_tx_committed(trans);
++			gsi_trans_tx_queued(trans);
++		}
++
++		ipa_trans_move_pending(trans);
++	}
++
++	for_each_sg(trans->sgl, sg, trans->used_count, i) {
++		bool last_tre = i == trans->used_count - 1;
++		dma_addr_t addr = sg_dma_address(sg);
++		u32 len = sg_dma_len(sg);
++		unsigned long dma_flags = 0;
++		struct dma_async_tx_descriptor *desc;
++
++		if (upper_32_bits(addr))
++			dev_err_ratelimited(trans->dma_subsys->dev,
++					    "BAM address 0x%llx exceeds 32 bits (channel %u)\n",
++					    (u64)addr, trans->channel_id);
++
++		byte_count += len;
++		if (cmd_opcode)
++			opcode = *cmd_opcode++;
++
++		if (opcode != IPA_CMD_NONE) {
++			len = opcode;
++			dma_flags |= BAM_DMA_PREP_IMM_CMD;
++		}
++
++		/*
++		 * Immediate commands are each a complete BAM transfer (never
++		 * batched), so mark every command descriptor end-of-transfer;
++		 * only the last one carries the callback.
++		 */
++		if (last_tre || channel->command)
++			dma_flags |= DMA_PREP_INTERRUPT;
++
++		desc = dmaengine_prep_slave_single(channel->dma_chan, addr, len,
++						   direction, dma_flags);
++		if (!desc) {
++			dev_err_ratelimited(trans->dma_subsys->dev,
++					    "BAM prep failed: channel %u, %u bytes, flags 0x%lx\n",
++					    trans->channel_id, len, dma_flags);
++			goto err;
++		}
++
++		if (direction == DMA_DEV_TO_MEM) {
++			/* RX: the result callbacks account for the residue */
++			desc->callback_result = last_tre ?
++				bam_rx_last_result_callback :
++				bam_rx_result_callback;
++			desc->callback_param = trans;
++		} else if (last_tre) {
++			desc->callback = bam_trans_callback;
++			desc->callback_param = trans;
++		}
++
++		desc->cookie = dmaengine_submit(desc);
++		if (dma_submit_error(desc->cookie)) {
++			dev_err_ratelimited(trans->dma_subsys->dev,
++					    "BAM submit failed: channel %u, error %d\n",
++					    trans->channel_id, desc->cookie);
++			goto err;
++		}
++
++		if (last_tre)
++			trans->cookie = desc->cookie;
++
++		/* Ring the command channel for every immediate command. */
++		if (channel->command)
++			dma_async_issue_pending(channel->dma_chan);
++	}
++
++	/*
++	 * TX: trans->len is the bytes submitted.  RX: start from the
++	 * total; each completion callback subtracts the DMA residue, so
++	 * trans->len is the bytes received when the last descriptor
++	 * completes.  Command channels were accounted for above.
++	 */
++	if (!channel->command) {
++		trans->len = byte_count;
++		if (channel->toward_ipa)
++			gsi_trans_tx_committed(trans);
++	}
++
++	/*
++	 * Mark pending and issue the queued descriptors.  Like the GSI
++	 * transport, batching-committed transactions are issued with the
++	 * batch's last transaction or when TRE credits run out.
++	 */
++	if (!channel->command &&
++	    (ring_db || !atomic_read(&channel->trans_info.tre_avail))) {
++		if (channel->toward_ipa)
++			gsi_trans_tx_queued(trans);
++
++		ipa_trans_move_pending(trans);
++		dma_async_issue_pending(channel->dma_chan);
++	}
++
++	return;
++
++err:
++	/*
++	 * Descriptors submitted before the failure are orphaned.
++	 * Cleanup (terminate + retire as cancelled) may sleep and takes
++	 * the mutex, and a commit can fail in softirq, so flag the
++	 * channel and let the polling work clean up; the transaction
++	 * stays pending until then.
++	 */
++	channel->err_pending = true;
++	schedule_delayed_work(&channel->dma_subsys->poll_work, 0);
++}
++
++/* BAM transport operations */
++static const struct ipa_dma_ops bam_dma_ops = {
++	.setup			= bam_setup,
++	.teardown		= bam_teardown,
++	.exit			= bam_exit,
++	.suspend		= bam_suspend,
++	.resume			= bam_resume,
++	.channel_tre_max	= bam_channel_tre_max,
++	.channel_start		= bam_channel_start,
++	.channel_stop		= bam_channel_stop,
++	.channel_reset		= bam_channel_reset,
++	.channel_suspend	= bam_channel_suspend,
++	.channel_resume	= bam_channel_resume,
++	.channel_update		= bam_channel_update,
++	.trans_commit		= bam_trans_commit,
++};
++
++/* Initialize the BAM DMA channels.
++ * Actual hardware initialization is handled by the BAM_DMA driver.
++ */
++int bam_init(struct ipa_dma *bam, struct platform_device *pdev,
++	     enum ipa_version version, u32 count,
++	     const struct ipa_gsi_endpoint_data *data)
++{
++	struct device *dev = &pdev->dev;
++	u32 i;
++	int ret;
++
++	bam->dev = dev;
++	bam->version = version;
++	bam->channel_count = BAM_CHANNEL_COUNT_MAX;
++
++	/* Assign the ops first: bam_channel_init() below dispatches
++	 * through them (via ipa_channel_trans_init()).
++	 */
++	bam->ops = &bam_dma_ops;
++
++	/* Dummy netdev for the channel NAPI contexts. */
++	bam->dummy_dev = alloc_netdev_dummy(0);
++	if (!bam->dummy_dev)
++		return -ENOMEM;
++
++	ret = bam_channel_init(bam, count, data);
++	if (ret)
++		goto err_free_netdev;
++
++	/*
++	 * Hand the IPA-specific config to the BAM_DMA driver; any
++	 * channel's dma_device reaches the shared BAM instance.
++	 */
++	ret = -ENODEV;
++	for (i = 0; i < bam->channel_count; i++) {
++		struct dma_chan *dma_chan = bam->channel[i].dma_chan;
++
++		if (dma_chan) {
++			struct dma_device *dma_dev = dma_chan->device;
++
++			ret = bam_dma_set_config(dma_dev, &ipa_bam_config);
++			break;
++		}
++	}
++
++	if (ret) {
++		dev_err(dev, "failed to configure BAM: %d\n", ret);
++		bam_channel_exit(bam);
++		goto err_free_netdev;
++	}
++
++	mutex_init(&bam->mutex);
++	INIT_DELAYED_WORK(&bam->poll_work, bam_poll_work);
++
++	return 0;
++
++err_free_netdev:
++	free_netdev(bam->dummy_dev);
++
++	return ret;
++}
+diff --git a/drivers/net/ipa/gsi.c b/drivers/net/ipa/gsi.c
+index 589c52d05911..a2b7092a172f 100644
+--- a/drivers/net/ipa/gsi.c
++++ b/drivers/net/ipa/gsi.c
+@@ -1619,6 +1619,7 @@ void gsi_channel_doorbell(struct ipa_channel *channel)
+ /* Consult hardware, move newly completed transactions to completed state */
+ static void gsi_channel_update(struct ipa_channel *channel)
+ {
++	struct ipa_trans_info *trans_info = &channel->trans_info;
+ 	u32 evt_ring_id = channel->evt_ring_id;
+ 	struct ipa_dma *gsi = channel->dma_subsys;
+ 	struct gsi_evt_ring *evt_ring;
+@@ -1628,6 +1629,28 @@ static void gsi_channel_update(struct ipa_channel *channel)
+ 	u32 offset;
+ 	u32 index;
+ 
++	/*
++	 * Retire cancelled transactions first: their hardware events
++	 * will never arrive (the channel was reset), so they cannot
++	 * wait for the event ring.  Transactions retire in order, one
++	 * per call; the NAPI poll loop drains the rest.  (Cancelled
++	 * transactions are marked by ipa_channel_trans_cancel_pending(),
++	 * which no longer advances the counters itself.)
++	 */
++	if (trans_info->pending_id != trans_info->committed_id) {
++		trans = &trans_info->trans[trans_info->pending_id %
++					   channel->tre_count];
++
++		/* Pair with the release stores in cancel_pending() */
++		if (smp_load_acquire(&trans->cancelled)) {
++			if (channel->toward_ipa)
++				gsi_trans_tx_completed(trans);
++
++			ipa_trans_move_complete(trans);
++			return;
++		}
++	}
++
+ 	evt_ring = &gsi->evt_ring[evt_ring_id];
+ 	ring = &evt_ring->ring;
+ 
+diff --git a/drivers/net/ipa/ipa_data.h b/drivers/net/ipa/ipa_data.h
+index 3eb9dc2ce339..dc744d46d31a 100644
+--- a/drivers/net/ipa/ipa_data.h
++++ b/drivers/net/ipa/ipa_data.h
+@@ -120,6 +120,7 @@ struct ipa_endpoint_data {
+  * @channel_id:	GSI channel ID
+  * @endpoint_id: IPA endpoint ID
+  * @toward_ipa:	direction of data transfer
++ * @channel_name:	Name of the DMA channel, for BAM-based transports
+  * @channel:	GSI channel configuration data (see above)
+  * @endpoint:	IPA endpoint configuration data (see above)
+  */
+@@ -128,6 +129,7 @@ struct ipa_gsi_endpoint_data {
+ 	u8 channel_id;
+ 	u8 endpoint_id;
+ 	bool toward_ipa;
++	const char *channel_name;	/* used only for BAM DMA channels */
+ 
+ 	struct gsi_channel_data channel;
+ 	struct ipa_endpoint_data endpoint;
+diff --git a/drivers/net/ipa/ipa_dma.h b/drivers/net/ipa/ipa_dma.h
+index 9772dcaad38d..93a72018b03e 100644
+--- a/drivers/net/ipa/ipa_dma.h
++++ b/drivers/net/ipa/ipa_dma.h
+@@ -102,6 +102,7 @@ struct ipa_channel {
+ 	struct ipa_dma *dma_subsys;
+ 	bool toward_ipa;
+ 	bool command;			/* AP command TX channel or not */
++	bool err_pending;		/* BAM: deferred descriptor cleanup */
+ 
+ 	u8 trans_tre_max;		/* max TREs in a transaction */
+ 	u16 tre_count;
+@@ -183,6 +184,7 @@ struct ipa_dma {
+ 
+ 	/* BAM channels may not deliver their completion interrupt; poll */
+ 	struct delayed_work poll_work;
++	bool poll_disabled;	/* Stop polling (set while suspended) */
+ };
+ 
  /**
-  * ipa_uc_panic_notifier()
-  * @ipa:	IPA pointer
+diff --git a/drivers/net/ipa/ipa_trans.c b/drivers/net/ipa/ipa_trans.c
+index 32f51ba211cd..3e02268092ee 100644
+--- a/drivers/net/ipa/ipa_trans.c
++++ b/drivers/net/ipa/ipa_trans.c
+@@ -628,6 +628,15 @@ int ipa_trans_commit_wait(struct ipa_trans *trans)
+ 		dev_err(dev, "transaction timeout (ch%u, %u TREs)\n",
+ 			trans->channel_id, trans->used_count);
+ 		ret = -ETIMEDOUT;
++	} else if (trans->cancelled) {
++		/*
++		 * The transaction was cancelled - e.g. its descriptors
++		 * were terminated - rather than completed by hardware.
++		 * Report the failure so that callers do not proceed as
++		 * if the transaction reached the device.  (The completion
++		 * wait provides the ordering for reading the flag.)
++		 */
++		ret = -ECANCELED;
+ 	}
+ 
+ out_trans_free:
+@@ -664,18 +673,24 @@ void ipa_channel_trans_cancel_pending(struct ipa_channel *channel)
+ 	if (trans_id == trans_info->committed_id)
+ 		return;
+ 
+-	/* Mark all pending transactions cancelled */
++	/*
++	 * Mark all pending transactions cancelled.  They retire in
++	 * order through the transport's channel_update() operation,
++	 * which retires cancelled transactions without waiting for DMA
++	 * completion.  The counters must not be advanced here as well:
++	 * a concurrent update() would then compute deltas against a
++	 * pending_id that moved underneath it.
++	 */
+ 	do {
+ 		struct ipa_trans *trans;
+ 
+ 		trans = &trans_info->trans[trans_id % channel->tre_count];
+-		trans->cancelled = true;
+-	} while (++trans_id != trans_info->committed_id);
+ 
+-	/* All pending transactions are now completed */
+-	trans_info->pending_id = trans_info->committed_id;
++		/* Pair with the acquire loads in the update operations */
++		smp_store_release(&trans->cancelled, true);
++	} while (++trans_id != trans_info->committed_id);
+ 
+-	/* Schedule NAPI polling to complete the cancelled transactions */
++	/* Schedule NAPI polling to retire the cancelled transactions */
+ 	napi_schedule(&channel->napi);
+ }
+ 
+diff --git a/drivers/net/ipa/ipa_trans.h b/drivers/net/ipa/ipa_trans.h
+index 96a6f12c8eae..4a63d042850c 100644
+--- a/drivers/net/ipa/ipa_trans.h
++++ b/drivers/net/ipa/ipa_trans.h
+@@ -32,6 +32,9 @@ struct ipa_trans_pool;
+  * @dma_subsys: DMA subsystem pointer
+  * @channel_id: Channel number transaction is associated with
+  * @cancelled:	If set by the core code, transaction was cancelled
++ * @dma_done:	Set by the DMA transport once the transaction's
++ *		completion callbacks have run and its data is final
++ *		(BAM transport)
+  * @rsvd_count:	Number of TREs reserved for this transaction
+  * @used_count:	Number of TREs *used* (could be less than rsvd_count)
+  * @len:	Number of bytes sent or received by the transaction
+@@ -54,6 +57,7 @@ struct ipa_trans {
+ 	u8 channel_id;
+ 
+ 	bool cancelled;			/* true if transaction was cancelled */
++	bool dma_done;			/* transport callbacks have run */
+ 
+ 	u8 rsvd_count;			/* # TREs requested */
+ 	u8 used_count;			/* # entries used in sgl[] */
+@@ -214,8 +218,9 @@ void ipa_trans_commit(struct ipa_trans *trans, bool ring_db);
+  *			     to complete
+  * @trans:	Transaction to commit
+  *
+- * Return:	0 if the transaction completed, or -ETIMEDOUT if it did
+- *		not complete within the timeout window
++ * Return:	0 if the transaction completed, -ETIMEDOUT if it did not
++ *		complete within the timeout window, or -ECANCELED if the
++ *		transaction was cancelled rather than completed
+  */
+ int ipa_trans_commit_wait(struct ipa_trans *trans);
+ 
 
 -- 
 2.56.1
