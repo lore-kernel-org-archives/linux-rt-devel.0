@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189275;
-	b=C/q0XJJC8Ge7p47CNjf27Zt2/Y7f1kU7uSEzDJFue++fUjoI3X4xjst5pCnG/VG7KBin
-	 B+0RWhcA6U7ktRMJEJsn+ygl8v18wY25SnuV0HR4FuXNN/pV58MYLq8TPWGvo9ZZsBWY1
-	 E4RrJ5YAAPaRivj+obl68wkKWhkJRSetDvkg/p+ZXrgAOWsfRaf2slvvAsKjuM9XmDqYD
-	 KNDenXq3NDjUuG2H19X1HN3qCZKHbkhLQ1f/sr6RC74JD00e6UXNhglZRpURP3UxcegYL
-	 oui2RVNdljViKyB49dqZ4eYutz0vWgpsiDqojBITu1UJtLaztTw+DwN4P+I/Dhd79NA==
+	t=1797189277;
+	b=p1nOZJaSmP9TmDmRzpBU2OdvB4Cxayr0ErVhgAasrjPNvpPOf7RnSlRCt8ZmLG7IKEvD
+	 1VBjXrKgQC2e2//pN14KuKxXGukqUdUuUENJeUICAuNgTIZWGhYhN+sRCtpj++QJNSyU9
+	 otRIDDU/F56AoCws/iYocbb7CbgmJA/Z/8GaIOUA7ca4u8RPttYThSHUmdFZC3lhjqim6
+	 08nwiV8e8MSJzG+zPljj4bIBUTLuC8DKVhne68W//e8eM3GTEpjFhcnFPc9H86PltWYtf
+	 n5ARaWaL8UObAmOs+0zpsEHs7K4hDzYgo+KK7sSlSUR7KBNM489kcKf7FAZYsOwm/xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797189277;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
 	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=8jeKYc04e4fXLTARZPCkgGjoooGoO1upDvbV+Yj11YE=;
-	b=zja1akNkGQzIoxe0k6cpsPhouB7GVpJseHr9q1gPxuAbc7JdN2G9XtXenmDhr27FmhVB
-	 twrKU2LoBsuy/fg39PW/waD8nqrCiLEqL+hS33QLX2bav5EHBvE/qtyt2siAJ7BFc2EaM
-	 tOjaDpH7F9WzGgfw6XVkaNvodYjmKAYexkJISGyKeX1srgvgsOnT+XKR9ZfpwhKRLz534
-	 K1tJOe7CgzqcjjeIKZ5fAhfgR71/xBxbZRHLfJTVL9FTuPrrQfuDl4OO4LQimL1wkYvDd
-	 ApMPmgNIRnDLnt1ieXcYA8EnhrJTVXWFgdeCIPZ36FKWd7vVzDu8qPfMoWHNyxnFnRQ==
+	bh=6oyobZdTXWCFGCFSv8cHOjbkgxkTTL0NqsXmZaM0v80=;
+	b=Jk6ZwWlRPg2ilk+5sqt7SKYQ3gClVr8B23/u8lv+MMRkesiarFRWY5xw14vp60bY2qFJ
+	 JgvAjsuY4XP2gYwvFSSxvxloKIy+p+ENh3SPY1JMVLkP9F9M9P+joPPrVpORUZFNpmwVD
+	 K3gxoRGKQ3Asu3jkiLTFNqKfTnJ+YvK1gOU4HF48QOjiB3GYNlCA/z8xWU8KghxgJg5aR
+	 WJdDYi/Ml+M6YkastGqcnNmPXKj3B053CySpoG/m5+nhXeiAtmZ3EhJQzMdcYSrCsKZq8
+	 CjPg7uXYq/R31G7FAUXjoNxSyTR0e+1UrSNHUsH3DCRFmaXFWMsklDOROeXOGrqiUCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=skfrQSCW;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=yF5YJhkk;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=KZ48g8Wz;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b="OjqjFA/0";
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F239606A698
-	for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 19:14:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F239606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367C1606A688
+	for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 19:14:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 367C1606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=skfrQSCW;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=yF5YJhkk
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=KZ48g8Wz;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=OjqjFA/0
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797189263; bh=8jeKYc04e4fXLTARZPCkgGj
-	oooGoO1upDvbV+Yj11YE=; b=skfrQSCW/GfXKw28EhnekS9MN/PFkM9zcuXp6z7JA6Ew00iMTn
-	qKTm9TdJhPZtsCFpnmuboibw5s1LZTMiX4AQ==;
+	h=To:Message-Id:Subject:Date:From; t=1797189262; bh=6oyobZdTXWCFGCFSv8cHOjb
+	kgxkTTL0NqsXmZaM0v80=; b=KZ48g8WzwYqDnTpQ5sgJWPV962So3UHMq0/+AJy/9rn7RuI+b5
+	jPLOcnQ8E8mqGdcqzzv+76q15gqREnmubwAw==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797189263; bh=8jeKYc04e4fXLTARZPCkgGj
-	oooGoO1upDvbV+Yj11YE=; b=yF5YJhkkEg1rYWPeKGfwz8V4c4cnVEXptBviQ6BRy1SI+WvCv7
-	H91X0ppKK1Xw+GEQuICRKBuYzAgiSsJSrv8fPHHOqyuVzxf1oOuQtuQP86kMeG9wqVeyEzdlLj2
-	uf4oNtgAcZPHuDkHfCpFj78vb5YvfljHX1L7c4qRMh8j9hh8ot7ZTm+Fw8qGYT6CxHLbGPw8tM3
-	fkdmztqXVtXqs/Bs5Z4mUDfmrUFt0KXl3IsluUKg2ADlubNINSPgCL4EQNKaxtwYQ5OuoY2upcK
-	H+pAf3HovhhfAF4uT/d/goKY8ya9hPMWuELh7s1ueEZDpHUE888aXf1Fa4sPQYmOh7w==;
-Message-Instance: m=1; h=sha256:eRJTMyyPlQ/Sdw3I2CDiKd5mMiTZc5OolepxXDbz
-	Iiw=:TFxQiusGL202n7dVd5UZ7XECoav1oGvvyrws5WWLHmY=;
-DKIM2-Signature: i=1; m=1; t=1797189263; d=mainlining.org; mf=PHNldG90YXVA
+	h=To:Message-Id:Subject:Date:From; t=1797189262; bh=6oyobZdTXWCFGCFSv8cHOjb
+	kgxkTTL0NqsXmZaM0v80=; b=OjqjFA/0yoC+h6+XQsMaTTMw1UzWPKrHqdWSoq/h6P4Gq64Jal
+	xJC0SLfnM0nr5GXBdXi9lGO3lgE563ljDjcR4AtTibbx7FRCgoXbYYgsp4nsLobqCVYBwFp1810
+	1ZWvS7NYMAR3RiUJitl1hEd70mYdV4HOkit4yldaPghSy4L4btLcVIHYMLjAu9/JejmQ35PyiEG
+	xp63VDt6hY6JeQZtN5DO/O/CqN+aOWFXHq8MtQsTk6gUITDvGESseRHm1EfTxHMJwptb3DBmS3D
+	iVQ56wOlVbkxENFz9Z3gs+wEY3574zrFXYcHkOsxT6PMt1/EBdf0Bl/ptaj9WXXzujw==;
+Message-Instance: m=1; h=sha256:7eVXjCqXKigjjHjqd4hkfpxaJUujeH5WKpMeRhRx
+	TCw=:0tMRmCfCGb/dqOrdnV99NmRBMrFCmd6sqx+KRx8ulNU=;
+DKIM2-Signature: i=1; m=1; t=1797189262; d=mainlining.org; mf=PHNldG90YXVA
 	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHJvc3RlZHRAZ29vZG1p
 	cy5vcmc+,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVy
 	c3NvbkBrZXJuZWwub3JnPg==,PGNscmt3bGxtc0BrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtl
@@ -61,63 +61,63 @@ DKIM2-Signature: i=1; m=1; t=1797189263; d=mainlining.org; mf=PHNldG90YXVA
 	cmc+,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,
 	PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwu
 	b3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtlcm5l
-	bC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:KTbQXG/plTJhATKRZdGHvqAbEmvx
-	SUTDC4gUcDPoch3dY3NqW6j7q/AocyiteuAZ1AJbjQj/v4eDWBqjXFyhCQ==|
-	v2-mldsa44-20261206:mldsa44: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
-	AAAAAAAAAA4eKTk=|v2-rsa-20261206:rsa-sha256:W1Y0rBrS9ujoqk9/X6EBtWuQXvO0
-	U4mw5PZzMo/0uitC7rjyQrg23ZbrAJpSiIsTcKHBqKG5u1hG0ohz6iS/68nuCm8+r7xn6ab2
-	l75b2zlpChy9NPJxJEy6QXp7reMzOPjslmveKKlQqURcONuvHm4Hcn1shDpEsqkYSOx212Sy
-	7Puv3+SZlm36b1l/4Frzi4B5NZWf1mglqELr0CV99y6bKAinD9l+ZyYvGzlpCGBtwdWxoy3A
-	HFza0UYxXk4cuB2clofpI+NXthz46/9pg1Dea9lRkGwss64cro1+68vs1lSMT066Udvj0bIe
-	mxTZmOdWYROtl7ait+/Uty3ILw==;
+	bC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:mXBUCYYjo2brorxEWjXql970Hen0
+	goqVuMPGfQusuAMJTdZoW+Gz4xeUzdicF1/5LgVE1zxtzqOk5FSojUI6Cw==|
+	v2-mldsa44-20261206:mldsa44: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
+	AAAAAAAAAAsWLDk=|v2-rsa-20261206:rsa-sha256:rX7nHh3oDmNT6wYSqmV+bD40qrgw
+	O0vl0+vAZYWH9vqgaDCyReri/RXKf0Ysyc0uj4Amc4yURsWqWW4lIf2aCVrerXThnLXukGpT
+	7mREr61eDHvCZB1t5sDjv2JyIgkWKGI/ULNq5B4MfbDIjnIA0lbjxhp0pyS8Lr3oNDN/ocXy
+	eXV50n5zgp2hQd5nWErdHrVlfl0sCEVEhvci2YeGXqy7XovPRVBwRnYLppVf5Z9droPictaV
+	zHje/RrJZzgFDuVvN3KnvoLy8Nm9qxF94pGUXKhSXHWD6zZbgPb5CzTdwk0t1/lEKTDvDF+h
+	XqC8u2l7TPmjHBDiy9pe4ATgHw==;
 From: Nickolay Goppen <setotau@mainlining.org>
-Date: Sun, 13 Dec 2026 22:14:17 +0300
-Subject: [PATCH v3 06/16] dmaengine: qcom: bam_dma: implement
- device_synchronize
+Date: Sun, 13 Dec 2026 22:14:16 +0300
+Subject: [PATCH v3 05/16] dmaengine: qcom: bam_dma: add a polling API for
+ completed descriptors
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -129,7 +129,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-qcom-ipa2-support-v3-6-1f3397d83fa1@mainlining.org>
+Message-Id: <20261213-qcom-ipa2-support-v3-5-1f3397d83fa1@mainlining.org>
 References: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
 In-Reply-To: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -147,68 +147,256 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, Nickolay Goppen <setotau@mainlining.org>, 
  linux-rt-devel@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189253; l=2236;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189253; l=7669;
  i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=TFxQiusGL202n7dVd5UZ7XECoav1oGvvyrws5WWLHmY=;
- b=XkUeeeG4OayzHHw0R2uVEuszTgnZ1umFByO/L732aI0jJA7uYUvfNCM9MchdqMds+Xo+ZO3jC
- zBVawS3m6uYDWptcjMBf9syHSIM8278xZdfn4krMTkDHazX1ealyC1A
+ bh=0tMRmCfCGb/dqOrdnV99NmRBMrFCmd6sqx+KRx8ulNU=;
+ b=LPhH5ZVFNLphe30hi46x0HARumT616lXGMoq5W5wc2jV+BBO1mCE7ZR62fvJIl5CFNfFhyz4U
+ R4Cboo9sQhFCj9mM9n3+OZ/S/B5fliHwG38ooTarITXR3mrsNw9vloW
 X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
  pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-The dmaengine core documents that dmaengine_terminate_sync()
-guarantees that all of a channel's completion callbacks have finished
-running when it returns.  virt-dma runs those callbacks in a
-per-channel tasklet, and bam_dma neither drains the tasklet on
-termination nor implements device_synchronize, so the guarantee is
-silently void for BAM: a client that frees memory referenced by its
-callbacks after terminating can be raced by a still-running tasklet.
-
-Wire vchan_synchronize() up as the driver's device_synchronize
-callback, which kills the channel's tasklet (and frees its terminated
-cyclic descriptor).  Clients that terminate a channel before
-releasing it now get the documented behavior: no completion callback
-can run after dmaengine_terminate_sync() returns.
-
-The IPA BAM DMA transport relies on this guarantee when it frees its
-transaction pools after terminating a channel.
+Refactor the interrupt handling into bam_chan_process_done(), which
+retires the descriptors a channel's hardware has finished with, and
+export it to clients as bam_dma_poll(): some BAM instances never raise
+their completion interrupt (the IPA BAM on some Qualcomm SoCs is one),
+so clients can poll periodically to process finished descriptors and
+complete their cookies.
 
 Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
- drivers/dma/qcom/bam_dma.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ drivers/dma/qcom/bam_dma.c       | 180 +++++++++++++++++++++++++++------------
+ include/linux/dma/qcom_bam_dma.h |   4 +
+ 2 files changed, 131 insertions(+), 53 deletions(-)
 
 diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
-index d0314cf22f93..c4d4f7b025c0 100644
+index 851b8ea7a6d6..d0314cf22f93 100644
 --- a/drivers/dma/qcom/bam_dma.c
 +++ b/drivers/dma/qcom/bam_dma.c
-@@ -1189,6 +1189,19 @@ static enum dma_status bam_tx_status(struct dma_chan *chan, dma_cookie_t cookie,
- 	return ret;
+@@ -951,75 +951,149 @@ static void bam_update_rx_result(struct bam_chan *bchan,
  }
  
-+/*
-+ * The dmaengine core guarantees that dmaengine_terminate_sync() does not
-+ * return until the channel's completion callbacks have finished running.
-+ * virt-dma runs those callbacks in the channel's tasklet, so synchronize
-+ * it here.
-+ */
-+static void bam_dma_synchronize(struct dma_chan *chan)
-+{
-+	struct bam_chan *bchan = to_bam_chan(chan);
-+
-+	vchan_synchronize(&bchan->vc);
+ /**
+- * process_channel_irqs - processes the channel interrupts
+- * @bdev: bam controller
+- *
+- * This function processes the channel interrupts
++ * bam_chan_process_done_locked - retire descriptors the hardware has finished with
++ * @bchan: BAM channel to process
+  *
++ * The channel lock must be held, and register access requires the BAM
++ * clock to be enabled (runtime PM).
+  */
+-static u32 process_channel_irqs(struct bam_device *bdev)
++static void bam_chan_process_done_locked(struct bam_chan *bchan)
+ {
+-	u32 i, srcs, pipe_stts, offset, avail;
++	struct bam_device *bdev = bchan->bdev;
++	u32 pipe_stts, offset, avail;
+ 	struct bam_async_desc *async_desc, *tmp;
++	u32 i = bchan->id;
+ 
+-	srcs = readl_relaxed(bam_addr(bdev, 0, BAM_IRQ_SRCS_EE));
++	/* clear pipe irq */
++	pipe_stts = readl_relaxed(bam_addr(bdev, i, BAM_P_IRQ_STTS));
+ 
+-	/* return early if no pipe/channel interrupts are present */
+-	if (!(srcs & P_IRQ))
+-		return srcs;
++	writel_relaxed(pipe_stts, bam_addr(bdev, i, BAM_P_IRQ_CLR));
+ 
+-	for (i = 0; i < bdev->num_channels; i++) {
+-		struct bam_chan *bchan = &bdev->channels[i];
++	if (!bchan->initialized)
++		return;
+ 
+-		if (!(srcs & BIT(i)))
+-			continue;
++	offset = readl_relaxed(bam_addr(bdev, i, BAM_P_SW_OFSTS)) &
++			       P_SW_OFSTS_MASK;
++	offset /= sizeof(struct bam_desc_hw);
+ 
+-		/* clear pipe irq */
+-		pipe_stts = readl_relaxed(bam_addr(bdev, i, BAM_P_IRQ_STTS));
++	/* Number of bytes available to read */
++	avail = CIRC_CNT(offset, bchan->head, MAX_DESCRIPTORS + 1);
+ 
+-		writel_relaxed(pipe_stts, bam_addr(bdev, i, BAM_P_IRQ_CLR));
++	if (offset < bchan->head)
++		avail--;
+ 
+-		guard(spinlock_irqsave)(&bchan->vc.lock);
++	list_for_each_entry_safe(async_desc, tmp,
++				 &bchan->desc_list, desc_node) {
++		/* Not enough data to read */
++		if (avail < async_desc->xfer_len)
++			break;
+ 
+-		offset = readl_relaxed(bam_addr(bdev, i, BAM_P_SW_OFSTS)) &
+-				       P_SW_OFSTS_MASK;
+-		offset /= sizeof(struct bam_desc_hw);
++		bam_update_rx_result(bchan, async_desc);
+ 
+-		/* Number of bytes available to read */
+-		avail = CIRC_CNT(offset, bchan->head, MAX_DESCRIPTORS + 1);
++		/* manage FIFO */
++		bchan->head += async_desc->xfer_len;
++		bchan->head %= MAX_DESCRIPTORS;
+ 
+-		if (offset < bchan->head)
+-			avail--;
++		async_desc->num_desc -= async_desc->xfer_len;
++		async_desc->curr_desc += async_desc->xfer_len;
++		avail -= async_desc->xfer_len;
+ 
+-		list_for_each_entry_safe(async_desc, tmp,
+-					 &bchan->desc_list, desc_node) {
+-			/* Not enough data to read */
+-			if (avail < async_desc->xfer_len)
+-				break;
+-
+-			bam_update_rx_result(bchan, async_desc);
+-
+-			/* manage FIFO */
+-			bchan->head += async_desc->xfer_len;
+-			bchan->head %= MAX_DESCRIPTORS;
+-
+-			async_desc->num_desc -= async_desc->xfer_len;
+-			async_desc->curr_desc += async_desc->xfer_len;
+-			avail -= async_desc->xfer_len;
+-
+-			/*
+-			 * if complete, process cookie. Otherwise
+-			 * push back to front of desc_issued so that
+-			 * it gets restarted by the tasklet
+-			 */
+-			if (!async_desc->num_desc) {
+-				vchan_cookie_complete(&async_desc->vd);
+-			} else {
+-				list_add(&async_desc->vd.node,
+-					 &bchan->vc.desc_issued);
+-			}
+-			list_del(&async_desc->desc_node);
++		/*
++		 * if complete, process cookie. Otherwise
++		 * push back to front of desc_issued so that
++		 * it gets restarted by the tasklet
++		 */
++		if (!async_desc->num_desc) {
++			vchan_cookie_complete(&async_desc->vd);
++		} else {
++			list_add(&async_desc->vd.node,
++				 &bchan->vc.desc_issued);
+ 		}
++		list_del(&async_desc->desc_node);
++	}
 +}
 +
- /**
-  * bam_apply_new_config
-  * @bchan: bam dma channel
-@@ -1558,6 +1571,7 @@ static int bam_dma_probe(struct platform_device *pdev)
- 	bdev->common.device_terminate_all = bam_dma_terminate_all;
- 	bdev->common.device_issue_pending = bam_issue_pending;
- 	bdev->common.device_tx_status = bam_tx_status;
-+	bdev->common.device_synchronize = bam_dma_synchronize;
- 	bdev->common.dev = bdev->dev;
++/**
++ * bam_chan_process_done - retire descriptors the hardware has finished with
++ * @bchan: BAM channel to process
++ */
++static void bam_chan_process_done(struct bam_chan *bchan)
++{
++	guard(spinlock_irqsave)(&bchan->vc.lock);
++
++	bam_chan_process_done_locked(bchan);
++}
++
++/**
++ * bam_dma_poll() - retire completed descriptors without an interrupt
++ * @chan: BAM DMA channel
++ *
++ * Some BAM instances never raise their completion interrupt (the IPA BAM
++ * on some Qualcomm SoCs is one).  Clients can call this periodically to
++ * process finished descriptors and complete their cookies.
++ */
++void bam_dma_poll(struct dma_chan *chan)
++{
++	struct bam_chan *bchan = to_bam_chan(chan);
++	struct bam_device *bdev = bchan->bdev;
++	unsigned long flags;
++	bool work;
++	int ret;
++
++	spin_lock_irqsave(&bchan->vc.lock, flags);
++
++	/*
++	 * Don't wake the device for a channel with neither descriptors in
++	 * flight nor transfers queued.
++	 */
++	work = bchan->initialized &&
++	       (!list_empty(&bchan->desc_list) ||
++		!list_empty(&bchan->vc.desc_issued));
++
++	spin_unlock_irqrestore(&bchan->vc.lock, flags);
++
++	if (!work)
++		return;
++
++	/* Register access requires the BAM clock, held via runtime PM */
++	ret = pm_runtime_resume_and_get(bdev->dev);
++	if (ret < 0)
++		return;
++
++	spin_lock_irqsave(&bchan->vc.lock, flags);
++
++	bam_chan_process_done_locked(bchan);
++
++	/*
++	 * Descriptors split across FIFO batches, and transfers queued
++	 * while the channel was busy, are started by the tasklet; on a
++	 * channel without completion interrupts nothing else schedules
++	 * it.
++	 */
++	work = !list_empty(&bchan->vc.desc_issued);
++
++	spin_unlock_irqrestore(&bchan->vc.lock, flags);
++
++	if (work)
++		tasklet_schedule(&bdev->task);
++
++	pm_runtime_put_autosuspend(bdev->dev);
++}
++EXPORT_SYMBOL_GPL(bam_dma_poll);
++
++static u32 process_channel_irqs(struct bam_device *bdev)
++{
++	u32 i, srcs;
++
++	srcs = readl_relaxed(bam_addr(bdev, 0, BAM_IRQ_SRCS_EE));
++
++	/* return early if no pipe/channel interrupts are present */
++	if (!(srcs & P_IRQ))
++		return srcs;
++
++	for (i = 0; i < bdev->num_channels; i++) {
++		if (srcs & BIT(i))
++			bam_chan_process_done(&bdev->channels[i]);
+ 	}
  
- 	ret = dma_async_device_register(&bdev->common);
+ 	return srcs;
+diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_bam_dma.h
+index e07fdece9258..445f2899c5b7 100644
+--- a/include/linux/dma/qcom_bam_dma.h
++++ b/include/linux/dma/qcom_bam_dma.h
+@@ -37,6 +37,8 @@ struct bam_dma_config {
+ };
+ 
+ #if IS_ENABLED(CONFIG_QCOM_BAM_DMA)
++void bam_dma_poll(struct dma_chan *chan);
++
+ int bam_dma_set_config(struct dma_device *dma_dev,
+ 		       const struct bam_dma_config *config);
+ #else
+@@ -44,6 +46,8 @@ int bam_dma_set_config(struct dma_device *dma_dev,
+  * The engine is not built: provide stubs so that clients treating BAM
+  * as an optional transport still compile and link.
+  */
++static inline void bam_dma_poll(struct dma_chan *chan) { }
++
+ static inline int bam_dma_set_config(struct dma_device *dma_dev,
+ 				     const struct bam_dma_config *config)
+ {
 
 -- 
 2.56.1
