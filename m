@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797157143;
-	b=iWpBg47wkJaP9U9vQMiVL4mEcCZzAyj6qQePQUB5/Cn+leMkgVEtOJmK+HL1/2s0IZam
-	 35a5lEoUTcwdUAKdyQb9Rh+AZ53+jZOilC0nW5lH5Z8u6Hhin22xryxClAlMUj3kL7DHo
-	 py53hZdY3fa4acPgpXzW92gE2L+azhh7e3PDw1+M19NHD2XGi1+wGL0B61aWEPeDV3YNI
-	 mWZCi3kQKKvV3DLBtL4ifFKvKgb29WSWLK2zpnp82UXg/yYc318xiaedTaxltGTeKzuGT
-	 qyoR85RRbxLwUSrlkQpTJp3na+88i/G+oblsdXe3BtTGPDMQ+NU+wPTXa8P4PUhVVoA==
+	t=1797157514;
+	b=NWzSTDLNbehjYGrJdlpkb4Qap2VOpMEw4Snj4ODsdAn540EDK5AX6Wi999w/9faSixwx
+	 JO0Uot3GWedn2hwkjBezXt4ouzP/ps2c+wjIdqhzc2c4g3boq0fjtu2iUeOttfVoaOJ4i
+	 156A5BLJCiFe1sCm9HGJTrfxCc2HNWMJy5+lXW0DOdCnKiSOt1hZw2m0U1ZE8ejsc3KNp
+	 sVdeY/dJnlhauFf0uEqzsqTd5Mj79PsyIbnYSy3vRtSFj9aPH4lweZY+MxNVo8NHOB/Qr
+	 tBJNRum5ZxSWh14OxrJZ07ol8s0MnLyrnhk54smvZVnyGOc5WulZ/5AJjL/GQT+R/8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797157143;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=av2/fgItIrbYczAaHQoJ2SIx0fm2wMfAeEJIu6qg+DI=;
-	b=gfArgXAA1F4V3Y34jSTa7KQeyZ2PgwP8mgY5arm+hohgxdZF2HSVIgFWt2NmSWcDO2GC
-	 buE2XrxbR5fOR+2FYhcPQCkqGQnPO1apNUGOKkG1+XSZ2kzijUIDi2mF13qMrni3gOjFK
-	 IKrIamcVFpws8xpNQfM3YgT+58+oLtQHIa9GgTlbQFo9+/YdXeG1HXT4NgJRsTSP82j/8
-	 4D9R4GgTsrzUVOp6CCyWmVuVW4c4WmXnKLeH9OS8UI6CR7LfVF/z/1QYPqU/TRhqF17MV
-	 5YDEKKJmgw/VioopPum7NkM4kBMdZOZAi4IYKw5B57pOXrarGTL5vDJPwHj4W/rkHsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797157514;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=CQETpcwv6NO1Exa0DsmqeC/LysGlq2NMV73ttHuz3+A=;
+	b=ypiqW+ZrQxkjVo/iKE2sP9nETyhEGSiU2cF2Cek3+wrPRMrbdpT0ggulwQRkQYkmyQwF
+	 ZMS9TmmBsvjExfHJn+3Q3i57Q3hPeJJyqc/94SxFLGWmyBMxWlvsMZbo1fGdQ+od+neoR
+	 Nny79+doKh0VRpN7PysFRbNWn6oMc9sHkF56RzlSxUflDrxedeNs+NcYLcBOi4YDNguar
+	 r0GGhz45C1sjeXQs7ZO4OxA7jJRu+FaWTq2tZIFgDbriET2cKkHNor9C+bhHsNzqK4q6J
+	 SwUewEkufIjt9cjrBveoSoUzevyBqvJxbmUs5987xzHCLHd4O+8AtT018pFWep3kbLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUssRdrF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzN5UE1I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CD9606A695;
-	Sun, 13 Dec 2026 10:19:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBF8606A327;
+	Sun, 13 Dec 2026 10:25:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUssRdrF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0BC71F00936;
-	Sun, 13 Dec 2026 10:19:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzN5UE1I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A74101F00936;
+	Sun, 13 Dec 2026 10:25:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797157143;
-	bh=av2/fgItIrbYczAaHQoJ2SIx0fm2wMfAeEJIu6qg+DI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dUssRdrFWB+xmnVrdwOZpUsBjZ3UCb1RIRzxuRWDgR7uNyBGOd9gDyRgiV+y5gF7v
-	 z9zNQAwbPYuKD9gjnpdkIJwSKkqjTHjZ7hlg9Oz+7kTYIQrpIo1xLGltulKQjhQ8aA
-	 x8gUE1bLX/IBsFCXk6nBePGnwJ0FJjgv9zH3miWiL/DJYtuhaDBBvT6CPj7UPifThQ
-	 0yzYxzuzKGfwolgQoOwVp+LmKxd4CO2I8PCwAabIhdulBReRP3e90qMIlb2reOB8hs
-	 IQAAH9sPwWWZtAmE/VSeg00V8BLfrWd85HSpjufgNTnJOyrhhcswV8KHAWSPL3jO20
-	 wPk9U4p8tN2Og==
-Message-ID: <sashiko-outbox-266625@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload
- request
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jia He" <justin.he@arm.com>
-Cc: kvmarm@lists.linux.dev, linux-rt-devel@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261213100043.741587-3-justin.he@arm.com>
-References: <20261213100043.741587-1-justin.he@arm.com>
- <20261213100043.741587-3-justin.he@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797157514;
+	bh=CQETpcwv6NO1Exa0DsmqeC/LysGlq2NMV73ttHuz3+A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dzN5UE1I/UQroiXLEUBCe/8JAezDNfmdiaWm+W67dDPpfb3kZ8DS04+PXLuXCZDf7
+	 wYWkYcnEeTFpwNWBKg4HhYH5eWaEw5XKAT8cmYHu8nTKVJd4hGuO1H9RTFoZ62n2FQ
+	 uoicLksP7i9kAcmDABUj+lDlk5Nvu8yo27dPQUJfW4CtrzlBhzWBOFvMWeO9QjQsLz
+	 qTD/XF2m/oNDwAJXxnQGCJJDjFYcw6QEMCf0UuHT2dq3Udo/0UUKVfcYecoaKQtjbv
+	 NEjQswYx/ZD6dC0b7UGBYDQTYx9iZylei3M6v5Buf1KkBKz0LK69n8KATXc8O2zMOf
+	 c2l2OTPUYGA4w==
+Subject: Re: [PATCH] net: wwan: iosm: Use raw spinlock for task queue
+From: netdev-bot+sashiko@kernel.org
+To: shanshanzhang711@gmail.com
+Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
+ johannes@sipsolutions.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ m.chetan.kumar@intel.com, netdev@vger.kernel.org, bigeasy@linutronix.de,
+ clrkwllms@kernel.org, rostedt@goodmis.org, linux-rt-devel@lists.linux.dev,
+ baijiaju1990@gmail.com
+Date: Sun, 13 Dec 2026 10:25:13 +0000
+Message-ID: <179715751324.3136.15271730474186708804@kernel.org>
+In-Reply-To: <20261212101511.82121-1-shanshanzhang711@gmail.com>
+References: <20261212101511.82121-1-shanshanzhang711@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -62,67 +65,173 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 10:19:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] KVM: arm64: data race on v->arch.sflags via
-  kvm_arch_vcpu_runnable()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch rests on a false premise.
+- [Low] After the patch, q_lock is a raw_spinlock_t taken with
+  raw_spin_lock_irqsave().
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but teardown never
+  cancels adb_timer, even though its callback ipc_imem_adb_timer_cb() is…
+
 --
 
-commit d919487c10405a8a6f8913641a3818b40479a3a1
-Author: Jia He <justin.he@arm.com>
+net: wwan: iosm: Use raw spinlock for task queue
 
-KVM: arm64: gic-v5: Leave WFI on an IRS reload request
+This patch changes q_lock in struct ipc_task_queue from spinlock_t to
+raw_spinlock_t. The reason given is that five IOSM hrtimer callbacks run
+in hardirq context on PREEMPT_RT and post work through
+ipc_task_queue_add_task(), which takes q_lock.
 
-This patch updates kvm_arch_vcpu_runnable() to return runnable when a
-vCPU in WFI has KVM_REQ_RELOAD_GICv5 pending, allowing it to exit the
-block loop and reload the vPE.
+> hrtimer callbacks run in hardirq context on PREEMPT_RT.  They call
+> ipc_task_queue_send_task() with wait=false, which reaches
+> ipc_task_queue_add_task() and takes q_lock with
+> spin_lock_irqsave().  q_lock is a plain spinlock_t, which is a sleeping
+> lock on PREEMPT_RT.
 
-> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> index a148e80d0aef7..6b5587330ae79 100644
-> --- a/arch/arm64/kvm/arm.c
-> +++ b/arch/arm64/kvm/arm.c
-> @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu *v)
->  {
->  	bool irq_lines =3D *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF | HCR_EL2_VS=
-E);
-> =20
-> +	/* Leave WFI to reload the vPE after an IRS enable change. */
-> +	if (vcpu_get_flag(v, IN_WFI) && kvm_test_request(KVM_REQ_RELOAD_GICv5, =
-v))
-> +		return vcpu_can_run(v);
+[ ... ]
+
+> Fixes: 3b575260cb86 ("net: iosm: bottom half")
+
+[Severity: Medium]
+Is this accurate for these timers? ipc_imem_init() sets up all five of
+them with plain HRTIMER_MODE_REL:
+
+drivers/net/wwan/iosm/iosm_ipc_imem.c:ipc_imem_init() {
+    ...
+	hrtimer_setup(&ipc_imem->startup_timer, ipc_imem_startup_timer_cb, CLOCK_MONOTONIC,
+		      HRTIMER_MODE_REL);
+    ...
+	hrtimer_setup(&ipc_imem->adb_timer, ipc_imem_adb_timer_cb, CLOCK_MONOTONIC,
+		      HRTIMER_MODE_REL);
+    ...
+}
+
+On PREEMPT_RT, __hrtimer_setup() moves every timer that lacks
+HRTIMER_MODE_HARD to soft interrupt expiry:
+
+kernel/time/hrtimer.c:__hrtimer_setup() {
+    ...
+	 * On PREEMPT_RT enabled kernels hrtimers which are not explicitly
+	 * marked for hard interrupt expiry mode are moved into soft
+	 * interrupt context for latency reasons and because the callbacks
+	 * can invoke functions which might sleep on RT, e.g. spin_lock().
+	 */
+	if (IS_ENABLED(CONFIG_PREEMPT_RT) && !(mode & HRTIMER_MODE_HARD))
+		softtimer = true;
+    ...
+}
+
+So on RT these callbacks run in softirq context, where taking a
+spinlock_t is allowed.
+
+The other asynchronous poster, ipc_msi_interrupt(), is registered as a
+threaded handler in ipc_acquire_irq():
+
+		rc = request_threaded_irq(pdev->irq + i, NULL,
+					  ipc_msi_interrupt, IRQF_ONESHOT,
+					  KBUILD_MODNAME, ipc_pcie);
+
+Does any caller of ipc_task_queue_add_task() actually run in hardirq
+context on RT? If none does, the conversion doesn't fix anything. The
+Fixes: tag would then send an unneeded lock type change to stable.
+
+Should this patch be dropped, or resent with a different justification
+and without the Fixes: tag?
+
+> diff --git a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
+> index 069075481825e..70f12252160c1 100644
+> --- a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
+> +++ b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
+> @@ -92,7 +92,7 @@ ipc_task_queue_add_task(struct iosm_imem *ipc_imem,
+>  	/* tasklet send may be called from both interrupt or thread
+>  	 * context, therefore protect queue operation by spinlock
+>  	 */
+> -	spin_lock_irqsave(&ipc_task->q_lock, flags);
+> +	raw_spin_lock_irqsave(&ipc_task->q_lock, flags);
 
 [Severity: Low]
-Can this vcpu_get_flag() call introduce a data race on v->arch.sflags?
+This isn't a bug, but the comment in ipc_task_queue_handler() still
+names the spinlock_t API:
 
-arm64 uses the weak kvm_arch_dy_runnable(), which calls
-kvm_arch_vcpu_runnable() without locks from kvm_vcpu_on_spin() when a
-peer vCPU traps on WFE.  While the target vCPU is blocking, it can
-concurrently update v->arch.sflags:
+		/* Set invalid queue element. Technically
+		 * spin_lock_irqsave is not required here as
 
-CPU0 (target vCPU)                CPU1 (spinning vCPU)
-kvm_vcpu_block()
-  kvm_sched_out()
-    WRITE_ONCE(vcpu->ready, true)
-                                  kvm_handle_wfx() -> kvm_vcpu_on_spin()
-                                    vcpu_dy_runnable(vcpu)
-                                      kvm_arch_vcpu_runnable(vcpu)
-                                        vcpu_get_flag(v, IN_WFI)
-                                          READ_ONCE(v->arch.sflags)
-    kvm_arch_vcpu_put()
-      __vcpu_clear_flag(...)
-        *fset &=3D ~(m)  <-- data race
+Should it be updated to match the raw_spinlock_t conversion?
 
-Unlike __vcpu_copy_flag(), __vcpu_set_flag() and __vcpu_clear_flag()
-perform plain read-modify-writes (*fset |=3D (f) and *fset &=3D ~(m))
-without WRITE_ONCE().  Racing with READ_ONCE(v->arch.sflags) here
-triggers a KCSAN data-race report.
+>  
+>  	pos = ipc_task->q_wpos;
+>  	nextpos = (pos + 1) % IPC_THREAD_QUEUE_SIZE;
+> @@ -121,7 +121,7 @@ ipc_task_queue_add_task(struct iosm_imem *ipc_imem,
+>  		result = 0;
+>  	}
+>  
+> -	spin_unlock_irqrestore(&ipc_task->q_lock, flags);
+> +	raw_spin_unlock_irqrestore(&ipc_task->q_lock, flags);
+>  
+>  	if (result == 0) {
+>  		tasklet_schedule(ipc_tasklet);
 
-Updating __vcpu_set_flag() and __vcpu_clear_flag() to use
-READ_ONCE()/WRITE_ONCE() to match __vcpu_copy_flag() would resolve the
-race.
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch.
+ipc_imem_adb_timer_cb() is one of the callers listed in the commit
+message, though: is adb_timer ever cancelled on teardown?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213100043.7415=
-87-1-justin.he@arm.com?part=3D2
+ipc_imem_cleanup() cancels only four of the five timers:
+
+drivers/net/wwan/iosm/iosm_ipc_imem.c:ipc_imem_cleanup() {
+    ...
+	hrtimer_cancel(&ipc_imem->td_alloc_timer);
+	hrtimer_cancel(&ipc_imem->tdupdate_timer);
+	hrtimer_cancel(&ipc_imem->fast_update_timer);
+	hrtimer_cancel(&ipc_imem->startup_timer);
+    ...
+	if (test_and_clear_bit(FULLY_FUNCTIONAL, &ipc_imem->flag)) {
+		ipc_mux_deinit(ipc_imem->mux);
+    ...
+	ipc_task_deinit(ipc_imem->ipc_task);
+
+	kfree(ipc_imem->ipc_task);
+    ...
+}
+
+With MUX_AGGREGATION, ipc_mux_tq_ul_trigger_encode() arms adb_timer
+from the tasklet with a 500 us timeout during UL traffic. Queued tasks
+can also re-arm it until tasklet_kill() runs in ipc_task_deinit().
+
+The only other cancel of adb_timer is the ipc_imem_hrtimer_stop() call
+on the flow control command path in ipc_mux_dl_cmds_decode_process().
+
+Suppose adb_timer fires after ipc_pcie_remove()->ipc_imem_cleanup() has
+started freeing things. Could it hit any of these?
+
+  ipc_imem_tq_adb_timer_cb()->ipc_mux_ul_adb_finish(ipc_imem->mux) on
+  the mux freed by ipc_mux_deinit(), since ipc_imem->mux is never
+  cleared.
+
+  ipc_imem_adb_timer_cb()->ipc_task_queue_send_task()->
+  ipc_task_queue_add_task() taking q_lock in the freed ipc_imem->ipc_task,
+  then calling tasklet_schedule() on the freed tasklet.
+
+  An hrtimer that is still linked in the per-CPU timer queue but lives
+  inside the ipc_imem freed by ipc_pcie_deinit().
+
+Would it help to add hrtimer_cancel(&ipc_imem->adb_timer) to
+ipc_imem_cleanup(), after traffic is stopped and before the mux and
+task queue are freed?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212101511.82121-1-shanshanzhang711%40gmail.com
