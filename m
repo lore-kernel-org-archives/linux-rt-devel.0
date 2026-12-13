@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797184802;
-	b=2k9v3qmi1jmhN8s0h8P7XGLENqB4JTXej4FtzmUPjKP74KNZDQzeo2ASiW28lg2ILARY
-	 v8q+drb90sQpUuv0DpyuZHueKg/Qn85QGctqcXowRQajxx4JrGI5MlcX5MOG3Gs5yODy3
-	 OVSHLkVC0a8DIHctHTHr+USN47u0qxGA0Z6RI1ynYV6CKsyp9HySbm1ysK8Z+vQ2T2vtf
-	 iBr9Vhj3mJ8Ov/gKwrHOxClKGYwdCHO49jwBVs5rB0ztdSzop9Xs+t+6hvPdT0+Qn60tk
-	 R8QK5BC3T0p1JMK2Ey7TcAzW4uDuiaTTmIWHlIaBx3Q0cXmr3cHUp7uZ5Fd/IYyP8ng==
+	t=1797185350;
+	b=Xr8QBiv75dTxZFR5Xk3EGpyA5U+T1vSVOnleSjXVand0C4ZQ6c17AT8/DEzZ25gkHNiF
+	 aLDPedmi7SPX70UTVqHDpSV5M2eFcI6DwHDYWkIZAXcNzYOc216QV/ACPHLGBdLPSpMqo
+	 3koRz7YkA/gcrJuapYr/gluRiZEG+y0HPQTsifvFi0+WAGGqXRORfnhhZf44moWdKJX+6
+	 VbXDFKlx+e8oBQ1lJU8+U+JM4oWfQtMmtGSe5jHJehS/y0iF2kzBpt/kM6tjg65yRPKr4
+	 E+GBlsWC+uO+wVr9gsWtl0K/ntAogOcuUQNvB0N8I78c1X0j7B+pvtT4Z8MgbXFIYNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184802;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=YMZImM5zRn/In+MC52hN8aEis/LgbeYsHJkgX9ixyQ4=;
-	b=j8VfAaoe2fl2C/18kdv9prfeL7o9/MtwTWc4CXd08miryruXx0GEqjs38W3CbI3p+d2m
-	 CWUKs6hg9CXNaUN8Isy8NgSp2Tb7aXJlyQLSG+Dw2bi8INj8TpRpyA4yWSIuOkxf7j7DN
-	 lcZRfIFLRxlbE0O26JOq/+fOsqUjSo9ulE8NX7Swmxsk3mR2/1GUuGLLkyDez+6sgCIQs
-	 8lbi7Y+b0bIPZdi2XBtW1hljwO5tS933p/RAfzHCoynxoeHhXK1tOhC5TvofSBtt5yjw8
-	 OQ2E1/Bb5/ALmLAOxwHT+jQkEe0+6kdtZiIRt8wcAeceh1sWKmXf0qsZzpIWE8d8LUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797185350;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Al9xXD0cj/L8Lvk8uPzRGGmpKWUqvd1lpOW7DPnRdAE=;
+	b=ilAX9+j5um/mLwM5rAnJz9pDdNlbI78NCsQ6+4ncuVmgub6OheVnuUtnJhGLhne81MSe
+	 puLjqLedagTt6QoE7TgrlEAs55tIEXSOrXnUUSmN8e1W/Ovlq6bpGYlMHu74D0UIPNUC7
+	 tJoqSuAiPVazovIMQxCvueHHZ/JEF3is0rHyaYM4EZd4y9idW4InHx+9/6+Bd3qfkWX1A
+	 wlAHsTY5GLcl2KP47LMNGN1Noz+VCDAjdatX6LwMtsQje6YTYuawLY3GCNWVs2slx538y
+	 4pObWgyxjRrBDpKh3oZNQzlRjBri5QaHNOLqontCErifVIIzX+u00s4lyJTWqucC00w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="rZ/PZODd";
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pojc85bw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE44F606A681
-	for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 18:00:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE44F606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64347606A329
+	for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 18:09:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=rZ/PZODd
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jnWL05Jgdz8v5F;
-	Sun, 13 Dec 2026 18:59:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797184792;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YMZImM5zRn/In+MC52hN8aEis/LgbeYsHJkgX9ixyQ4=;
-	b=rZ/PZODdp6QXzP/UkVYkudJBYW3IH4ffeD3ImKVjB8WX07P+eBzIbLNlD9Pul809vdsaov
-	gaDs4E8ZqMjTh4dt+hq/c/yMSgh3SyL5ue6eL1+5p1+Kxlzkuzq6oSTEGIVuTCN6miWJ8J
-	9ITAM5/dBzy5eim1mOslJjZMmL8D73FqQLpH1g8GKrVLbvDvHHdzDZTG2AL5B1JmamrZnY
-	dpAXzxfmF+5TUGhLD7z20wW0aquBeegTkN/zqBGy5e4HkcbTGttGOMklWh4l87Ep9DwXim
-	qhUOKySKa4f7zr1CIICK7qXI9TvIW6D7S52BaIDkPWGmwi11HtL7lXFe9vjYlA==
-From: Lukas Beckmann <lbckmnn@mailbox.org>
-Date: Sun, 13 Dec 2026 18:59:22 +0100
-Subject: [PATCH 1/2] lib/crypto: x86/sha256: Limit FPU sections to 4 KiB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pojc85bw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 014631F01565
+	for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 18:09:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797185350;
+	bh=Al9xXD0cj/L8Lvk8uPzRGGmpKWUqvd1lpOW7DPnRdAE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Pojc85bwpmn05ZdKR2QYEt8h60XiFL5osOWuxqjYIWgcQiYiAdqF9ar6kPlF/h+5Z
+	 kkdHIBjXw11v4CLfBS1TTmykQKYskwBmYGJsUp6wmIPPSKmDt9oZmJf8R8VbYNauyF
+	 RL0mRPG3krSqzx/dnc4y3DX/51dt3JI33EVpnh0mWTdLgH/da+oYSMokreTlaB2NbC
+	 pX7YbkaMq9kS4lCb+kABMU5au1ZxxLiQa5U4nmF9YAUnNZ9r5qlZZijKKTgLeLIFzt
+	 M31bPBb1FeyGLXUBLOH8o/xlFQXeaKNy5DR4glS/0N9q5F0rP6fNm5QWHCosSl3wVM
+	 djzGl8zdjV6aA==
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5be4fea434bso2133953e87.1
+        for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 10:09:09 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF0wl4S9iq0VQ5DhawsATikr+ax4NFB+pRwHtAXm9JUjqcHuBfdR07f6gXoVZflMJdGwA5n3VNMPhWVIKcEfA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG6ye2XWhTq6nIWFgIf8ko/0NwQBcqDqghSPXcCpYdd1RrsmpUw
+	yMN75BpgPra648CTacKYv1c+hg4X7V912oNRMyf6JxO6AB8D05DlNmEoSkUfPBsd4jGjjCb7/92
+	PvLWxtMaAp1z3YfZptYVMaV72nJLywKE=
+X-Received: by 2002:a05:6512:159f:b0:5c3:9bae:199c with SMTP id
+ 2adb3069b0e04-5c5129e651bmr996579e87.19.1797185348784; Sun, 13 Dec 2026
+ 10:09:08 -0800 (PST)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -63,65 +59,131 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-b4-x86-sha-fpu-chunking-v1-1-2e5de73b7e92@mailbox.org>
-References: <20261213-b4-x86-sha-fpu-chunking-v1-0-2e5de73b7e92@mailbox.org>
-In-Reply-To: <20261213-b4-x86-sha-fpu-chunking-v1-0-2e5de73b7e92@mailbox.org>
-To: Eric Biggers <ebiggers@kernel.org>, 
- "Jason A. Donenfeld" <Jason@zx2c4.com>, Ard Biesheuvel <ardb@kernel.org>
-Cc: linux-crypto@vger.kernel.org, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- linux-rt-devel@lists.linux.dev, Lukas Beckmann <lbckmnn@mailbox.org>
-X-Mailer: b4 0.15.2
-X-MBO-RS-META: tqy96nrcg1jt3ikx91tguqaihb9yabzh
-X-MBO-RS-ID: d7a1269b549d35e15e1
+References: <20261210074442.386124-1-shanshanzhang711@gmail.com> <20261211051729.542007-1-shanshanzhang711@gmail.com>
+In-Reply-To: <20261211051729.542007-1-shanshanzhang711@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Sun, 13 Dec 2026 19:08:55 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmMrot1mf9EQPeyZf7pzf40-taDz3eihsTs+gUgKhLCjQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pk0pusvaXYoJxDhUXf2vK0J6cRrghS3jKiUbKaKAJWUl4poKNuh_jHUrU
+Message-ID: <CAD++jLmMrot1mf9EQPeyZf7pzf40-taDz3eihsTs+gUgKhLCjQ@mail.gmail.com>
+Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller provider
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, linux-kernel@vger.kernel.org, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	Steven Rostedt <rostedt@goodms.org>, Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>, 
+	Christian Marangi <ansuelsmth@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+	Benjamin Larsson <benjamin.larsson@genexis.eu>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	stable@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On x86 the sha256 functions run in a single FPU critical section
-regardless of the input size. Since FPU critical sections disable
-preemption, large inputs can lead to scheduling latency in the
-millisecond range.
+Hi ShanShah,
 
-Process the data in chunks of at most 4KiB and enable preemption in
-between chunks as it is already done for other x86 functions using FPU.
+thanks for your patch!
 
-Signed-off-by: Lukas Beckmann <lbckmnn@mailbox.org>
----
- lib/crypto/x86/sha256.h | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+On Fri, Dec 11, 2026 at 6:17=E2=80=AFAM ShanShanZhang
+<shanshanzhang711@gmail.com> wrote:
 
-diff --git a/lib/crypto/x86/sha256.h b/lib/crypto/x86/sha256.h
-index 6bcc4b46d59f..b1993d936969 100644
---- a/lib/crypto/x86/sha256.h
-+++ b/lib/crypto/x86/sha256.h
-@@ -17,13 +17,21 @@ DEFINE_STATIC_CALL(sha256_blocks_x86, sha256_blocks_generic);
- 	static void c_fn(struct sha256_block_state *state, const u8 *data, \
- 			 size_t nblocks)                                   \
- 	{                                                                  \
--		if (likely(irq_fpu_usable())) {                            \
--			kernel_fpu_begin_mask(0);                          \
--			asm_fn(state, data, nblocks);                      \
--			kernel_fpu_end();                                  \
--		} else {                                                   \
-+		if (unlikely(!irq_fpu_usable())) {                         \
- 			sha256_blocks_generic(state, data, nblocks);       \
-+			return;                                            \
- 		}                                                          \
-+		do {                                                       \
-+			/* Allow rescheduling every 4 KiB. */              \
-+			size_t n = min_t(size_t, nblocks,                  \
-+					 4096 / SHA256_BLOCK_SIZE);        \
-+									   \
-+			kernel_fpu_begin_mask(0);                          \
-+			asm_fn(state, data, n);                            \
-+			kernel_fpu_end();                                  \
-+			data += n * SHA256_BLOCK_SIZE;                     \
-+			nblocks -= n;                                      \
-+		} while (nblocks);                                         \
- 	}
- 
- DEFINE_X86_SHA256_FN(sha256_blocks_ssse3, sha256_transform_ssse3);
+> The EN7581 GPIO system controller is described as a generic syscon.
+> The pinctrl and PWM children fetch their shared regmap from the parent
+> DT node. Child probe order therefore determines which driver creates
+> the regmap.
+>
+> The pinctrl driver calls device_node_to_regmap() on its parent node.
+> The IRQ core holds the raw interrupt descriptor lock and then calls
+> the GPIO irq_chip callbacks. Those callbacks use regmap update, clear
+> and write helpers, so the access path is:
+>
+>   raw desc->lock
+>     -> airoha_irq_unmask()/airoha_irq_mask()/airoha_irq_ack()
+>       -> regmap helpers
+>         -> generic syscon regmap lock
+>
+> The pinctrl GPIO IRQ callbacks run in atomic context, but the generic
+> syscon regmap uses a sleeping lock under PREEMPT_RT. Creating the raw
+> regmap only in the pinctrl probe is not robust: any child can create
+> the generic regmap first, in which case
+> of_syscon_register_regmap() fails with -EEXIST.
+>
+> Add a dedicated SoC provider driver and register a raw-spinlock regmap
+> before the pinctrl and PWM platform drivers probe. Force its probe to
+> be synchronous and select it from the EN7581 pinctrl so disabling the
+> provider cannot silently restore the broken generic map. Restrict the
+> driver to ARM64 Airoha platforms to avoid enabling it for unrelated
+> 32-bit Airoha SoCs.
+>
+> Keep the generic syscon DT ABI by accepting any reg window of at least
+> one 32-bit register and deriving max_register from its actual size
+> instead of requiring exactly 0xc0 bytes.
+>
+> Cc: stable@vger.kernel.org
+> Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
+> Suggested-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
 
--- 
-2.56.1
+Aha OK...
 
+> diff --git a/drivers/pinctrl/airoha/Kconfig b/drivers/pinctrl/airoha/Kcon=
+fig
+> index 0f0986c81219..172678e65d9f 100644
+> --- a/drivers/pinctrl/airoha/Kconfig
+> +++ b/drivers/pinctrl/airoha/Kconfig
+> @@ -33,7 +33,9 @@ config PINCTRL_AIROHA_AN7563
+>  config PINCTRL_AIROHA_AN7581
+>         tristate "AN7581 pinctrl"
+>         depends on ARM64 || COMPILE_TEST
+> +       depends on HAS_IOMEM
+>         depends on PINCTRL_AIROHA
+> +       select AIROHA_EN7581_SYSCTL
+
+So if we have pin control we select sys control?
+
+Why?
+
+> +config AIROHA_EN7581_SYSCTL
+> +       bool "Airoha EN7581 GPIO system controller"
+> +       depends on OF && HAS_IOMEM && ((ARM64 && ARCH_AIROHA) || COMPILE_=
+TEST)
+> +       select MFD_SYSCON
+> +       select REGMAP_MMIO
+> +       default ARM64 && ARCH_AIROHA
+
+Look this is selected for ARCH_AIROHA anyway,
+and I bet PINCTRL_AIROHA us default for ARCH_AIROHA
+right? Otherwise make it.
+
+
+> +static struct platform_driver airoha_en7581_gpio_sysctl_driver =3D {
+> +       .probe =3D airoha_en7581_gpio_sysctl_probe,
+> +       .driver =3D {
+> +               .name =3D "airoha-en7581-gpio-sysctl",
+> +               .probe_type =3D PROBE_FORCE_SYNCHRONOUS,
+> +               .of_match_table =3D airoha_en7581_gpio_sysctl_of_match,
+> +               .suppress_bind_attrs =3D true,
+> +       },
+> +};
+
+This never is removed?
+
+> +/*
+> + * Register before the pinctrl and PWM platform drivers probe. The force=
+d
+> + * synchronous probe type keeps the provider ahead of any child that can
+> + * create a generic regmap for the same node.
+> + */
+> +static int __init airoha_en7581_gpio_sysctl_init(void)
+> +{
+> +       return platform_driver_register(&airoha_en7581_gpio_sysctl_driver=
+);
+> +}
+> +subsys_initcall(airoha_en7581_gpio_sysctl_init);
+
+Use subsys_platform_driver().
+
+But can't you use just platform_driver()? Have you tested?
+
+Yours,
+Linus Walleij
