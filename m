@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129013;
-	b=HiGYxPchIoksJA1HR5mE+xKL59+bcrfWkb442JlMJ/Kicah0tqN8kUktPg4vabGuMRWX
-	 UbwmmjbubF+626wurxHaD5RLVmvRdKLlzeA/TUhnM11zNd/jtKrtfmxzIFKpk76K6fXIZ
-	 o1PS2LsYeV1P8swmkXb9UEpYd88MzqHqUGXmFM2DudqHlvMxqnrdHjJeS3vOB9IyJJaDb
-	 cg8wtc2VSSU5l/N1ZvAbohKCtofYJDwz4+Axp6R+MlY6bXinq1JvHOgXH2Yi6pMBu13eF
-	 mk+xHoUZkFk9yk6hiWycCk7k9vssQhp4ztyEVVYyyBljsYGCvWUrlrxk7rVzljiVG1g==
+	t=1797129015;
+	b=MF/hl4wkZg+AR5kM5P3J+JzNORaouFJomgdiKGwe8gWVvon9HWk2oz5Hcr2qcx/atKnJ
+	 2RHd0+SHzNwFVXvOnnGe+ThNo7Qt0DZVAyA8bIxevVASD5OS4NviZpqf48v0CJZag1gud
+	 B2l81M4q/QtNVHq0jrUod0qRcvISaaD2dabPCm92txXqQgaH2M/Rb9W+WcoCcIwbUGfn7
+	 WfsHHzXPvxZ1YPmFKS8GUeSEXYevqcE55uoOZ9MWl0ygy9jsZG2LkStAnCtHdzFkGV6NF
+	 LN0pPBgRfWgc88jB+zTvL/znly+RqG/9sE6UA7y5D+AcAc+khQyX3aPWUsNz2HrHqog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129015;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=IzTHunyuJ5zTl1kdI3IEmHytc0KETEIth0YvxArgzlA=;
-	b=H9bdnxCtXseB5ddpIguVDJf+4InYPue5GyWy4997iOrmg6Z5Ge52Nc1KXHPIIbtS3zYv
-	 4FM4DznYGrjINsiGGyJZIXznR3KD3xLmJXp9RWkidp7QS5SRalub8+PYsmo7g5H92NpDv
-	 bpe27Yj/6eAnddyayHf+I4MR+uVGJyt/428LMdjIRDPhrWdxZy2xTNB3DkJxZ2t3t/KdU
-	 2R3VU/8qdEBvc7SDzUD8zj/wATe+wvi06VdxfPqgvoBOMHUaIhw7/6c9dQInq/IaAGIvU
-	 PHqYgUnZXGTO+0mAAN+07FqPIzrJbETMn92HFWEjjJtxDNU7Wm9QYxpFSglinnXj2cw==
+	bh=16R8/W5ZsdEHmwrFyPhoFFB7+lpsWaruOqyrpshHQ7A=;
+	b=HDrWPFCf1OVI/g2cdUVCQBvwNxHQEePX8VBaEqUTJzkOVgDh7hRTum+IzJOxiEIz0XyK
+	 5gcYoGaullPfk6gRjUzjEHTCWhqsZ0T0dI4EXU/uu31MuPL/8nyO+eqG3CXaUl3oTK3hI
+	 AKoSpHv4mFNKE1hnv5h9I0aHpBjoOrFeg9vR+K/7cU9zatrEk1LcsQHRUAt/wuf5205+f
+	 0+I6QfLHmMz4uETvI5xT8xg778uRWKs9DjohySAmbSJYHa7NYhxCS4EqTSIZU+q6oJ3Qp
+	 u43Ul6c10EpIYXC3TVb8FSBZnubqfGsF1qJmA17SzYSMetqr5wjn3oSrGdgSTvEs2DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LUo+Iqsy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPyF7au0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D118F606A334;
-	Sun, 13 Dec 2026 02:30:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2506B606A681;
+	Sun, 13 Dec 2026 02:30:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LUo+Iqsy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65E1C1F00936;
-	Sun, 13 Dec 2026 02:30:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPyF7au0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4E8F1F01565;
+	Sun, 13 Dec 2026 02:30:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797129013;
-	bh=IzTHunyuJ5zTl1kdI3IEmHytc0KETEIth0YvxArgzlA=;
+	s=k20260515; t=1797129015;
+	bh=16R8/W5ZsdEHmwrFyPhoFFB7+lpsWaruOqyrpshHQ7A=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=LUo+IqsyFzK0JR0QqUM2AINb/h8SYS0xSTiK/BYzLN/8ckxr9WzrnOOZh+XEuOLdH
-	 gTCSqAWZ3L1tI8u26FvOQ6m4TcRzn/WoiwzeDGYKoRbZCoH6gTgTpzYlTckMZDie2c
-	 9LN3wxd2Dt6ZaWw3/9jocvIV3WyrDvI93o4F/Zx/hEqVq69EDRcS/dJ6wM5v3gb/QH
-	 rF9Xfp3Ab1p5yb/9pEpwRxaUChu7U31IP23oZK5lGqXYAU71x+OGkp8++V6AFAU6Xy
-	 3H0hjJnk7eUbvddHFTrxGFEx2ea4b/0nvKinEOx+D8+0Gk8L/OM/fDgEGdbjvDZRdU
-	 Ok/gLOHkrONmg==
+	b=MPyF7au0ZT5nORPtAXd5VAP3SNNpa+3Feg4Fe9aZzBt1jDn9xY0ow1/wYkYe9OgHk
+	 +5IvW+SIaDAec0lGtmLb0R3CRxaj18oWbz4VE4T3VIk4h3KHBvImCt+SUuZS/0AbJB
+	 AaQZiDxL/ilMhNg9a3MMlOv8VpKiczUPN7ezZg6sUz8ixjpXwpTvSK2NxyhrN2kcv5
+	 ixhAIUU7xGRnH0oSe1HSnQtEdfd5kqHcDSnWq/eixTqu+qweuPHz0oha24jKOw002D
+	 SpTp9cf5qQzRQsm2nk3r09WCsl+QJvQfPJUKVT9ty3JvJM1VQwp9Q8MqMIWgq1xeVe
+	 h+2MqgsBKtl7g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BDF3808236;
-	Sun, 13 Dec 2026 02:30:13 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3CE43808236;
+	Sun, 13 Dec 2026 02:30:14 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
@@ -54,46 +54,45 @@ List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v4 0/2] net/x25: don't call lock_sock() from softirq
- in
- x25_kill_by_neigh()
+Subject: Re: [PATCH net v2] veth: disable preemption between the NAPI mark and
+ its wake-up
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179712901189.1592911.1786421362902284729.git-patchwork-notify@kernel.org>
-Date: Sun, 13 Dec 2026 02:30:11 +0000
-References: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
-In-Reply-To: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
-To: Martin Schiller <ms@dev.tdt.de>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, linma@zju.edu.cn,
- duoming@zju.edu.cn, xiyuyang19@fudan.edu.cn, tanxin.ctf@gmail.com,
- bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
- linux-x25@vger.kernel.org, netdev@vger.kernel.org,
- ngocthang2710.1999@gmail.com, 847807867@qq.com, krystianmkaniewski@gmail.com,
- syzbot+300375dfd44665f063a6@syzkaller.appspotmail.com,
- syzbot+9faa82ae2e94c5c7d2ef@syzkaller.appspotmail.com,
- linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+ <179712901340.1592911.647156567237942054.git-patchwork-notify@kernel.org>
+Date: Sun, 13 Dec 2026 02:30:13 +0000
+References: <20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com>
+In-Reply-To: <20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com>
+To: Florent Carli <fcarli@gmail.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, bigeasy@linutronix.de,
+ clrkwllms@kernel.org, rostedt@goodmis.org, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ bpf@vger.kernel.org, toshiaki.makita1@gmail.com, stable@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 7 Dec 2026 09:48:37 +0100 (CET) you wrote:
-> x25_kill_by_neigh() takes lock_sock() on all sockets of a neighbour,
-> but it also runs in softirq context when the link layer reports a
-> disconnect or the peer restarts the link. syzbot hits this on mainline,
-> net, net-next and the LTS trees. A plain "ip link set lapb0 down" with a
-> connected peer is enough: LAPB sends a DISC, and the peer clears its
-> calls from softirq.
+On Mon, 07 Dec 2026 15:12:39 +0100 you wrote:
+> From: Florent Carli <fcarli@gmail.com>
+> 
+> On PREEMPT_RT the callers of __veth_xdp_flush() are preemptible: the
+> BH-disabled sections of the transmit path leave preemption enabled
+> there. A producer can be preempted after napi_schedule_prep() has
+> marked the peer's NAPI as scheduled, before __napi_schedule() wakes it
+> up. Every later producer then sees rx_notify_masked or
+> NAPI_STATE_SCHED set, queues its packet in the ptr_ring and returns.
+> When the peer runs threaded NAPI, its thread then sleeps until the
+> preempted producer runs again. The other producers do not block on a
+> lock, so priority inheritance cannot shorten the wait.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v4,1/2] net/x25: re-check x25->neighbour after re-acquiring the socket lock
-    https://git.kernel.org/netdev/net-next/c/0d1ae3bc2881
-  - [net,v4,2/2] net/x25: don't call lock_sock() from softirq in x25_kill_by_neigh()
-    https://git.kernel.org/netdev/net-next/c/f984d2536148
+  - [net,v2] veth: disable preemption between the NAPI mark and its wake-up
+    https://git.kernel.org/netdev/net-next/c/ff60ff141a3c
 
 You are awesome, thank you!
 -- 
