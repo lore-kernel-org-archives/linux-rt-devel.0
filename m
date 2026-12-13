@@ -1,77 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797176263;
-	b=J//78cvnA1ad1P56W25zqt2YBru0LZ4y6QqF2I1OsZmToLJEy2450Q0gUKL9wIxOEqgY
-	 65VLrRzTiQh71YsD+tRW3RT1IsMbartdv95RTlOe/jh5oCbrj1Ymz5yLzHzBXwMvKO895
-	 tndTCSaEdbXEspuJYLt7WkOhJKMcsmbNyL5LSLOMObYytJJXSi5Qxujz+gVbcrcRPvIEP
-	 f8Q4lpUijCn1vpORPb/Q9+R12YWBl3EYwBqu2FFhY2RoDCUPq4CQ+la6gS6WBXk3a+kPk
-	 TB00HjloYLFS3r2zD0mH3suxhp9PKd6Mf0uIvpzLCDBZsFGV1BoeLCivSitwhxC4awQ==
+	t=1797176867;
+	b=ZCqU7DMi9IA1GLspajUnYc7I2THMUeUIV0CqcBVpj+xCI1bosj7Oyord6vD8eV7+145N
+	 wfqej9XFwuPebfAoThMGgpd+JU2q5yhckOReQpdY59wymzoLle525Nnsi1tlTwfco1UPr
+	 quWo993ogcJAgUCXnoq4Oj5+RQXCY9yVm6gcXc71i9Ycwckg3qsNaPapszf1nMlN78Uik
+	 5DzWN13kL63JiChnXHzyTB9DRTLvlLblaasIQQDZ3LpywIgP9Eei51qc7l8IwFD+BO5xo
+	 VV8mxSvU8E5Xed3YNTdKwfvgHswGebkIaKXkcFmg6B/NWJG4N7G41X9L2pIsfwigVSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797176263;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=oG6N4eERZgNFJOH6RJkCV/s+44VDEsy/R9UuysPsJ9A=;
-	b=t0/4wYgZzoqabP6HvWcenlAFiD/NY/9T5jklrcFEDNvxwDsJnVTgnd6yBkmsSJtXxrHb
-	 blvbTBeO/qhTlAz/kD/CcXxHOXtILRKvmzrHKzSf0cmGVgedTrk4vJxDoT57UvHaZj9wV
-	 nFBn2Uvl5SiS9pL7lnXZO08IRbHrqrx0FoUUQ1WXo72Xwvuf5qKl4ggxevhMEnSDPxELH
-	 dEtj77kDtN18FkEmTCI7vBag7ucw0YTrjcfhR4RxiYPREI2fNhNDfoFBnq6LIimqbHP51
-	 KXqYN/a+hCelnmcsg9iDwLHEbCTK+dobp9bPeQuvdNokOolDJk4Fr0x6kO7GOSd4OYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797176867;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xAK5+cG4gxfXi7wfVUjfMXp2gWqR/JztbfeYnMCnXDI=;
+	b=zKJ2I2+AxxVrqfLP+nhXOZnFem74NnPUWiXSBYoW4FGltjjK8DMIFZPLzgfGzh/N3EzP
+	 iw3nubZzf4J0TMrtPhl4g+RawPc6F/A+CLbt0D37KQGOwMXn5K5VvFxyZ3+ouYDaaO1Es
+	 WmX6a7Y757UFOpboHJXR3V2rifNjhBqz3XjRbiY9wRnbdLvltsDdt5O0KItpBke/EjK6+
+	 5sY+DsR71F9WBn/+CU0ExFjmDILeNzN+kCwiWORXdOEf1JhhbR2aYIACT0UGp5ETl6XxX
+	 Zkr4wFw/N9FhsXtY06BrMLD2+LeEFoR9Y/W+3kX8rdKfoATtiNsGJV4wEfnMKTyBBRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TkFEUpuS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e0DnEYUk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B16606A31D;
-	Sun, 13 Dec 2026 15:37:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D9BF606A33C;
+	Sun, 13 Dec 2026 15:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TkFEUpuS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 707871F00936;
-	Sun, 13 Dec 2026 15:37:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797176263;
-	bh=oG6N4eERZgNFJOH6RJkCV/s+44VDEsy/R9UuysPsJ9A=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=TkFEUpuSQVnPOkG3UNDtfTPnXnVYF2lVlVM/bvubFxkGT/c09zDfq+sbX/AmBLfKr
-	 V5GMkp1Fsg/82O3eKv+9rYJTJPwSl+lOVQmQ9CebkJLJAfUP1DZYWEXZAhGz1Yy5aK
-	 o+8gcqoQX7MXhL94n8E4L/MOsBAPJY1slpvlVAEZSAMTjFFHJErDEP6LL4HVuORNEN
-	 7dSbmEqc/+UT7h3pFkl/aSDcV9S8y4RobYr9Yyt1KVbPdvGqavspnTxp95CBnpT3lP
-	 Zu6KP7zai1SraT0+Tni2P0U26uXSxlXTUkBJgWlZm3BeTx23Qz+R6pOWvWeKfX6QEw
-	 FmMerEHBp1TKA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xcldt-0000000ApOm-2BIM;
-	Sun, 13 Dec 2026 15:37:41 +0000
-Date: Sun, 13 Dec 2026 15:41:36 +0000
-Message-ID: <877bhdnq6n.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	nd@arm.com,
-	Sascha Bischoff <sascha.bischoff@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e0DnEYUk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BDED1F01563;
+	Sun, 13 Dec 2026 15:47:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797176867;
+	bh=xAK5+cG4gxfXi7wfVUjfMXp2gWqR/JztbfeYnMCnXDI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=e0DnEYUkZi6lQrvNYVTzcLQEpRvqZEPTj7ngJblWZq9vL9oz272PkPOQUiAY9/+F9
+	 IZm855RriCS+APGU32T9TEP9H3vrAls8pES/Mzt5tVIuKDa7Tis2spfC/b5hNpb8D8
+	 DPP25FN4j+HJPND/WNX/AKfad30Y0in5OIcZe6sM=
+Date: Sun, 13 Dec 2026 14:43:35 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request
-In-Reply-To: <20261213100043.741587-3-justin.he@arm.com>
-References: <20261213100043.741587-1-justin.he@arm.com>
-	<20261213100043.741587-3-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Cristian Birsan <cristian.birsan@microchip.com>,
+	Joshua Henderson <joshua.henderson@microchip.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Brian Masney <bmasney@redhat.com>,
+	Andrei Pistirica <andrei.pistirica@microchip.com>,
+	Alan Cox <alan@linux.intel.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
+Subject: Re: [PATCH v2 1/3] irqchip/irq-pic32-evic: Set IRQCHIP_EOI_THREADED
+ for level IRQs
+Message-ID: <2026121317-pretzel-thicket-4de2@gregkh>
+References: <sashiko-outbox-266387@kernel.org>
+ <cover.1797168239.git.shanshanzhang711@gmail.com>
+ <0a79dd708e4e86c789f5bbabf88d5819c46f9df7.1797168239.git.shanshanzhang711@gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -80,49 +67,87 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, sascha.bischoff@arm.com, lpieralisi@kernel.org, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, fuad.tabba@linux.dev, seiden@linux.ibm.com, bigeasy@linutronix.de, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0a79dd708e4e86c789f5bbabf88d5819c46f9df7.1797168239.git.shanshanzhang711@gmail.com>
 
-On Sun, 13 Dec 2026 10:00:42 +0000,
-Jia He <justin.he@arm.com> wrote:
+On Sun, Dec 13, 2026 at 09:26:03PM +0800, ShanShanZhang wrote:
+> PIC32 EVIC level/persistent interrupts require the peripheral condition
+> to be cleared before the IFS bit can be acked.  The ->irq_eoi callback
+> writes IFSCLR for that purpose.
 > 
-> A vCPU entering WFI with the IRS disabled does not request a doorbell.
-> Enabling the IRS on another vCPU wakes the thread, but the block loop
-> can put it back to sleep with the reload request still pending.
+> When such an interrupt is handled by a threaded handler,
+> handle_fasteoi_irq() masks the interrupt and wakes the thread.  Without
+> IRQCHIP_EOI_THREADED, cond_unmask_eoi_irq() calls ->irq_eoi before the
+> threaded handler has cleared the peripheral condition.  Unmasking the
+> interrupt after the thread completes can therefore retrigger the same
+> level interrupt.
 > 
-> Let a vCPU in WFI leave the block loop on KVM_REQ_RELOAD_GICv5. Test
-> the request here and leave it for check_vcpu_requests() to consume.
+> Set IRQCHIP_EOI_THREADED so ->irq_eoi is deferred to
+> unmask_threaded_irq() and is issued after the threaded handler has
+> completed.  Non-threaded handlers still get the same immediate EOI via
+> handle_fasteoi_irq().
 > 
-> Fixes: 0829416d816e ("KVM: arm64: gic-v5: Set IRICHPPIDIS based on IRS enable state")
-> Signed-off-by: Jia He <justin.he@arm.com>
+> This is a prerequisite for threading the persistent RX/TX interrupts of
+> the PIC32 UART driver.
+> 
+> Fixes: aaa8666ada78 ("IRQCHIP: irq-pic32-evic: Add support for PIC32 interrupt controller")
+> Link: https://lore.kernel.org/all/sashiko-outbox-266387@kernel.org/
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
 > ---
->  arch/arm64/kvm/arm.c | 4 ++++
->  1 file changed, 4 insertions(+)
+>  drivers/irqchip/irq-pic32-evic.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
-> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> index a148e80d0aef..6b5587330ae7 100644
-> --- a/arch/arm64/kvm/arm.c
-> +++ b/arch/arm64/kvm/arm.c
-> @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu *v)
->  {
->  	bool irq_lines = *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF | HCR_EL2_VSE);
+> diff --git a/drivers/irqchip/irq-pic32-evic.c b/drivers/irqchip/irq-pic32-evic.c
+> index 3c48288c9e6c..01a18e57d555 100644
+> --- a/drivers/irqchip/irq-pic32-evic.c
+> +++ b/drivers/irqchip/irq-pic32-evic.c
+> @@ -280,7 +280,8 @@ static int __init pic32_of_init(struct device_node *node,
+>  		gc->chip_types[0].chip.irq_eoi		= irq_gc_ack_set_bit;
+>  		gc->chip_types[0].chip.irq_mask		= irq_gc_mask_clr_bit;
+>  		gc->chip_types[0].chip.irq_unmask	= irq_gc_mask_set_bit;
+> -		gc->chip_types[0].chip.flags		= IRQCHIP_SKIP_SET_WAKE;
+> +		gc->chip_types[0].chip.flags		= IRQCHIP_EOI_THREADED |
+> +							  IRQCHIP_SKIP_SET_WAKE;
 >  
-> +	/* Leave WFI to reload the vPE after an IRS enable change. */
-> +	if (vcpu_get_flag(v, IN_WFI) && kvm_test_request(KVM_REQ_RELOAD_GICv5, v))
-> +		return vcpu_can_run(v);
-> +
->  	irq_lines |= (!irqchip_in_kernel(v->kvm) &&
->  		      (kvm_timer_should_notify_user(v) ||
->  		       kvm_pmu_should_notify_user(v)));
+>  		/* Edge interrupts */
+>  		gc->chip_types[1].type			= IRQ_TYPE_EDGE_BOTH;
+> -- 
+> 2.43.0
+> 
+> 
 
-Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
-doesn't seem to require this stuff. Or does it?
+Hi,
 
-	M.
+This is the friendly patch-bot of Greg Kroah-Hartman.  You have sent him
+a patch that has triggered this response.  He used to manually respond
+to these common problems, but in order to save his sanity (he kept
+writing the same thing over and over, yet to different people), I was
+created.  Hopefully you will not take offence and will fix the problem
+in your patch and resubmit it so that it can be accepted into the Linux
+kernel tree.
 
--- 
-Jazz isn't dead. It just smells funny.
+You are receiving this message because of the following common error(s)
+as indicated below:
+
+- It looks like you did not use your "real" name for the patch on either
+  the Signed-off-by: line, or the From: line (both of which have to
+  match).  Please read the kernel file,
+  Documentation/process/submitting-patches.rst for how to do this
+  correctly.
+
+- This looks like a new version of a previously submitted patch, but you
+  did not list below the --- line any changes from the previous version.
+  Please read the section entitled "The canonical patch format" in the
+  kernel file, Documentation/process/submitting-patches.rst for what
+  needs to be done here to properly describe this.
+
+If you wish to discuss this problem further, or you have questions about
+how to resolve this issue, please feel free to respond to this email and
+Greg will reply once he has dug out from the pending patches received
+from other developers.
+
+thanks,
+
+greg k-h's patch email bot
