@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168864;
-	b=tmQEk/EJglwdgdciOAn2T545wdbvLgG3FfvwOMgBvEUVSL1Uk/uLO3a3gsG0R71jcH/P
-	 bxNJrLiluf7X3ENwuzR2z5mMVJfZVZfcn8Ubx+0Qg0rnjOtW+wLma1I6UMNaO0ZfJl5/l
-	 Nk/YFEiN1a2R9WF4iI1PLHZs9CAtz5xTVuy8enPQyMQS5c07+4iV/cAoygSBi1sOJVftc
-	 eqe2sG8K9harjUWVexo1eKtvl6VipQzY09xy5Hew9MVtK3JrEFmgsj8tXAc+VBaySDpf2
-	 sEeF8Orf2osE/wkcWllbczsg87AupHqqnJ6XE3w6jTNiTBQTGefGXZaOZT+9TJlwEGA==
+	t=1797169032;
+	b=U8mmS/cNOxhNATenWLbYMf9mnm/+8lV97wNxqTtBOKkmmA9uMNgnmig2L9ejmZSFFwLO
+	 DwvFu4NtR/u8KJa4f9hmObXTKmmKgudOf0Y5VwHM3O6f0/nLTXacWD487Sk0XJyYSufRs
+	 XDf/yKLjAsjKEkliv6yBL/NwNd21cw2Bmblc71gkkQ+J4E2eAj+QebNc+A9WKT8EAXcAE
+	 80dRHz6v4VT+gAFP8bz9nC/2VtfASm8QrTMjKPNS6nA3Hr4gsM8GPnCqHAEB10istQZFd
+	 QX98bjiX7Ae4k2to5qZYB3scTIqQjO7/dUspn0hOjcAPd+nTdMMM5TOfOSFW/mBtr/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168864;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797169032;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=iv/L3g2RyQhIovuIx9dlzTdexFuCg8ZNqZlG1O81Lpc=;
-	b=BPWAXA6+FWEk2XBjoJJbRkmkHDSkWr3IL7lqfM88BbD1dBc5Z2fbOWwYbafzrYYw0h1X
-	 FNKA1HGT0lmo8S9UkBifAaxP1kXyTiVCCiKwJkVeop+8ITUZwkoy1gNa5t6zXFFCm6z2I
-	 /GoFiJy/AOB9V62UCUemmxnaLPx8R/Y/eELLFnaElbmDUJxTQU0otgpQ1jzXuZlnfNNYR
-	 TdyBnKcce0Co0X+/u1wW3bUexfbTuchOarCB0Sf7rrMeTdDhq75alUtXDH/DX8VO5I7Sy
-	 gzs0bS+k3WBGmI6qZ9LoGduzuGzNwh+UlGqOXtfyWr2c167H4Gi8Umjs/cC0FN/Z/kA==
+	bh=d9jy+g5chAn9pbH2/mAhqdYgpCSCucBHAHY5LlKJNcM=;
+	b=Sk+BEyxDAcFmfJaWHKoPGTTBorN3Rd17J3X0GWg5vLzc7mUev/P/i6gsJVUqG+xTA5Cy
+	 jxWd3Lue53pVZIx9E4WZtwdRFPbY6nmO7MDzLhlUes5jcgmFd+alodBBdIYAn4K0m1AxQ
+	 Ch+N07w4V65L6AQup54Zv57GK04SvJXSpv2jF5utyrK86zeH9EdZ8c4NYpbrP04vK+3Pk
+	 W54e3UlJLI/DTSdbF9E3zmBUVDhy5XkBHFkTFoLCFvJlq7u+F4/mfyA5hQ4pildfjJ3eN
+	 wC4+Nl8N+VPimhJ8Tj80jsivmu8HqZTJIMzuLbsFwrAH62fpbuh4DVfW0F9vWFdnfdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j9kWLDaI;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="asr8+0a/";
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B97B2606A31D
-	for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 13:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B97B2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8964606A327
+	for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 13:37:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8964606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j9kWLDaI
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=asr8+0a/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797168864; x=1828704864;
+  t=1797169032; x=1828705032;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=iv/L3g2RyQhIovuIx9dlzTdexFuCg8ZNqZlG1O81Lpc=;
-  b=j9kWLDaIduvRVeJ5BdXUbm61O0LGEMA49G9duuBtN6wJWdbVOfsXA0Ui
-   frQFA2fz3eEk5lz7tSu5F9baSL/jwgy508QKyveqLBYvAlavfOGlamjgn
-   IY711Ten2zP6vmKWudJGO6ROLKnXA/BOykZfLjJWS2HBj20QUxG4xqvo+
-   sZSd9zObazBK9CI5W0NKEtogIa3y3wzDQbbIUgGadFbJbInSIWm8Tqqzo
-   KqKiSnKN5J88y5dsOWdAq227OFHa/8ZF2K0RxgRt3NMG/zpYqgBEAfJSW
-   WXcLXzEIiJqa34nnP83RVoOHHvSGgQRC2c1lLcQGi0iz+S5IuaN81dwDD
-   g==;
-X-CSE-ConnectionGUID: yJ07QQQhQ1ukX7pVTxL6jA==
-X-CSE-MsgGUID: lewy7aisSaeBbje2VA3f6Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6197696"
+  bh=d9jy+g5chAn9pbH2/mAhqdYgpCSCucBHAHY5LlKJNcM=;
+  b=asr8+0a/nkJYYIgIpkgAAeTuN/VPIY4e2QQTi028HEfm7jaljoOmvsmm
+   nwTIdK2WPXeTBHJsvi8S4VBBbbld0uviBNQS0QFpvKgf3zD5VPZwuofjH
+   z8OFxWiU5jUZKpFyqVGaHcFVhRLVU3ayMwreaTTet0/PRG6wHL4bqNfpm
+   dKKMdR7hhQe5dJPHAug6tjBwWy66eVviOKkrmEAX6xtWSmSAGeMY+6czN
+   0NaRJTaJI06OJ1dvv0DV99kb3tiqGI3IgmECbWdYE8FpXh4n0xUx9nhX/
+   HArG7I3yosrSW+2QP89OAFyMoPqiEfzPIc0FqEalx8wp36WtVJf7Cr4Ew
+   Q==;
+X-CSE-ConnectionGUID: GCKH6l5JSQCdUqPbUqYQSQ==
+X-CSE-MsgGUID: e6jOKZG6Rxerq7qvuJ/AoA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6213512"
 X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6197696"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:34:23 -0800
-X-CSE-ConnectionGUID: b4UoTqL+QtG0ltQkOi4ToQ==
-X-CSE-MsgGUID: Xrnhn71RTV6iBuFylyhGug==
+   d="scan'208";a="6213512"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:37:12 -0800
+X-CSE-ConnectionGUID: 2pJ2K24RTqq3JGHCCcujig==
+X-CSE-MsgGUID: kIhfbVv0Tue361rSjBtHLQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16453532"
+   d="scan'208";a="16388025"
 Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:34:20 -0800
-Date: Sun, 13 Dec 2026 15:34:17 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:37:07 -0800
+Date: Sun, 13 Dec 2026 15:37:05 +0200
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 To: ShanShanZhang <shanshanzhang711@gmail.com>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -76,12 +76,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Hugo Villeneuve <hvilleneuve@dimonoff.com>,
 	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
-Subject: Re: [PATCH v2] serial: 8250: Fix RS485 stop-delay runtime PM and
- cleanup
-Message-ID: <ax6e2Q1Tr0hzKrVd@ashevche-desk.local>
+Subject: Re: [PATCH] serial: 8250: Pin runtime PM across RS485 stop delay
+Message-ID: <ax6fgXBDJDCaWQ19@ashevche-desk.local>
 References: <20261213022423.117892-1-shanshanzhang711@gmail.com>
- <20261213030458.123667-1-shanshanzhang711@gmail.com>
- <20261213102746.202567-1-shanshanzhang711@gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -93,120 +90,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213102746.202567-1-shanshanzhang711@gmail.com>
+In-Reply-To: <20261213022423.117892-1-shanshanzhang711@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Dec 13, 2026 at 06:27:46PM +0800, ShanShanZhang wrote:
+On Sun, Dec 13, 2026 at 10:24:23AM +0800, ShanShanZhang wrote:
 
-Do not reply with a new version into the thread with previous version.
+You sent a few more patches nearby to this area. Are there dependencies?
+Are they substitute each other? Don't do this mess, if you want independent
+patches to be sent, do it in a few steps and not like a rain to the mailing
+list.
 
-> The RS485 stop-delay hrtimer is not marked HRTIMER_MODE_HARD, so on a
-> !PREEMPT_RT kernel its callback runs in hardirq.  The callback previously
-> used the 8250 runtime PM guard, which calls pm_runtime_get_sync().  Since
-> 8250_omap no longer marks runtime PM irq-safe, that synchronous resume can
-> sleep in hardirq.
+> The RS485 stop-delay hrtimer is not marked HRTIMER_MODE_HARD.  On a
+> !PREEMPT_RT kernel it therefore runs in hard interrupt context.  Its
+> callback takes the 8250 runtime PM guard, which calls
+> pm_runtime_get_sync(); if the device is not active, the runtime PM core
+> can wait and the callback can sleep in atomic context.
 > 
-> serial8250_em485_destroy() is called with the UART port lock held from
-> rs485_config paths.  It called hrtimer_cancel(), which waits for a running
-> callback.  Both em485 callbacks take the same port lock, so waiting under
-> the lock can deadlock.
+> Commit 8700a7ea5519 ("serial: 8250_omap: Drop pm_runtime_irq_safe()")
+> removed the irq_safe runtime PM flag which had previously made the
+> callback's synchronous get safe.  The generic RS485 stop-timer path was
+> not updated at that time.
 > 
-> Keep a noresume runtime PM reference for each armed stop-delay window.  The
-> device is already active when the timer is armed, so the noresume get does
-> not sleep.  The stop callback now touches hardware only after checking that
-> its instance is still attached, and it releases its reference with an
-> atomic-safe asynchronous autosuspend put.
+> This is reachable on UART_CAP_RPM hardware, currently OMAP, when the
+> hardware falls back to software RS485 and a nonzero RTS-after-send
+> delay is configured.  After the last FIFO byte is written, the stop
+> timer may be armed and the TX runtime PM reference can be dropped
+> before the timer callback accesses the hardware to deassert RTS.
 > 
-> Cancel without waiting in the destroy fast path.  Only when a callback is
-> already running, detach the em485 state and defer waiting, cancellation and
-> freeing to a work item.  Stale callbacks no longer touch hardware or resume
-> the device before checking attachment.  Export a flush helper and use it
-> before system suspend and after unregistering a port so delayed cleanup
-> cannot race with suspend, port removal, or slot reinitialization.
-> 
-> This also fixes the runtime PM reference leak when start_tx_rs485()
-> successfully cancels a pending stop-delay timer.  If the callback is
-> already running, it consumes the reference instead.
+> Keep an atomic noresume runtime PM reference for the armed stop-delay
+> window.  At that point the device is already active by the normal TX
+> or stop_tx reference, so no synchronous resume is needed.  Track the
+> reference with a new rpm_held bit and release it from the stop timer or
+> from the em485 destroy path if the timer is cancelled first.  Use an
+> asynchronous autosuspend put, which is atomic-safe.  This preserves the
+> existing RTS timing and avoids sleeping in hard IRQ.
 
-Write the commit message yourself (yes, it's fine to use AI as translator, but
-not okay to use it to create the whole message without editing and reducing it
-to the point).
-
-> Changes in v2:
-> - Merge the two v1 fixes because they operate on the same em485 state and
->   cannot be applied independently.
-> - Replace the synchronous runtime PM get in the stop callback with a
->   noresume reference taken while arming the timer.
-> - Track stop-delay references so cancellation and stale callbacks cannot
->   leak or resume from hardirq.
-> - Add a fast destroy path with hrtimer_try_to_cancel(); defer waiting only
->   when a callback is already running.
-> - Export and call the cleanup flush before suspend and after unregister.
-> - Update the Fixes tags to the commits that introduced the hrtimer and
->   removed OMAP runtime PM irq-safe operation.
-
-This is located in a wrong place.
-
-> Fixes: 6e0a5de2136b ("serial: 8250: Use hrtimers for rs485 delays")
-> Fixes: 8700a7ea5519 ("serial: 8250_omap: Drop pm_runtime_irq_safe()")
-> Link: https://lore.kernel.org/all/20261213022423.117892-1-shanshanzhang711@gmail.com/
-> Link: https://lore.kernel.org/all/20261213030458.123667-1-shanshanzhang711@gmail.com/
-
-We don't want to see unreferred Link tags. What are they for?
-
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
-
-...
-
->  static enum hrtimer_restart serial8250_em485_handle_start_tx(struct hrtimer *t);
->  static enum hrtimer_restart serial8250_em485_handle_stop_tx(struct hrtimer *t);
-> +static void serial8250_em485_destroy_work(struct work_struct *work);
-
-Are you sure there is no better place for this? At bare minimum don't group the
-new call with TX handling one.
-
->  void serial8250_clear_and_reinit_fifos(struct uart_8250_port *p)
-
-...
-
-> +/*
-> + * The noresume references are taken only while the device is already active.
-> + * They prevent it from autosuspending before the stop-delay callback has
-> + * deasserted RTS.  The asynchronous put is safe in the hardirq callback.
-> + */
-> +static void serial8250_em485_put_rpm_refs(struct uart_8250_port *p,
-> +					  struct uart_8250_em485 *em485)
-> +{
-> +	unsigned int refs = em485->rpm_refs;
-> +
-> +	em485->rpm_refs = 0;
-> +
-> +	while (refs--)
-> +		pm_runtime_put_autosuspend(p->port.dev);
-
-Why all this? The reference counting is done inside runtime PM. This looks like
-a papering over the issue which happens somewhere else.
-
-> +}
-
-...
-
-> struct uart_8250_em485 {
-
->  	struct hrtimer		*active_timer;  /* pointer to active timer */
->  	struct uart_8250_port	*port;          /* for hrtimer callbacks */
->  	unsigned int		tx_stopped:1;	/* tx is currently stopped */
-> +	unsigned int		rpm_refs;	/* pins active across stop delay */
->  };
-
-When modifying data structures always run `pahole` and act accordingly.
-
-...
-
-Overall the impression is that there is a minimal understanding of what's going
-on and how this code is supposed to work. The change itself is cumbersome and
-hard to follow. Try to split it to several steps.
+Write the commit message yourself, do not use AI for that.
 
 -- 
 With Best Regards,
