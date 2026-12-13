@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189277;
-	b=p1nOZJaSmP9TmDmRzpBU2OdvB4Cxayr0ErVhgAasrjPNvpPOf7RnSlRCt8ZmLG7IKEvD
-	 1VBjXrKgQC2e2//pN14KuKxXGukqUdUuUENJeUICAuNgTIZWGhYhN+sRCtpj++QJNSyU9
-	 otRIDDU/F56AoCws/iYocbb7CbgmJA/Z/8GaIOUA7ca4u8RPttYThSHUmdFZC3lhjqim6
-	 08nwiV8e8MSJzG+zPljj4bIBUTLuC8DKVhne68W//e8eM3GTEpjFhcnFPc9H86PltWYtf
-	 n5ARaWaL8UObAmOs+0zpsEHs7K4hDzYgo+KK7sSlSUR7KBNM489kcKf7FAZYsOwm/xQ==
+	t=1797189278;
+	b=qB1gApk68IA8sLIFTqWRnzbwDchvYJeHHo9nrAs5mz2fiMVPlJLNW8sWE9Ipuokegxc/
+	 cm6UNBNZnp+3qtvaG1+Sub0m8eWiAJudZqFN+g+1WH49QTb8o09a2f9QnDJ2ZT3QyAqD6
+	 3mP6i5O7N+tgG2CZ/ETog+fbD4IWdmLgsmsl+22Qj6XmwxKRKZwKAUACtiO6oo+02HdC2
+	 VUo2g5ox5dwpoxgvulORhOJ8C6cnWn+vVLwd8Q9FnpBocTzyCu1mpoQxFCooAXmxNK0pa
+	 FSvY8/tn28CcAHBRoHa8EJpI4jXZHg2eyu3j58Jm5AcFP6wLfVpeRbfJcjMx6cGbJOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797189278;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=6oyobZdTXWCFGCFSv8cHOjbkgxkTTL0NqsXmZaM0v80=;
-	b=Jk6ZwWlRPg2ilk+5sqt7SKYQ3gClVr8B23/u8lv+MMRkesiarFRWY5xw14vp60bY2qFJ
-	 JgvAjsuY4XP2gYwvFSSxvxloKIy+p+ENh3SPY1JMVLkP9F9M9P+joPPrVpORUZFNpmwVD
-	 K3gxoRGKQ3Asu3jkiLTFNqKfTnJ+YvK1gOU4HF48QOjiB3GYNlCA/z8xWU8KghxgJg5aR
-	 WJdDYi/Ml+M6YkastGqcnNmPXKj3B053CySpoG/m5+nhXeiAtmZ3EhJQzMdcYSrCsKZq8
-	 CjPg7uXYq/R31G7FAUXjoNxSyTR0e+1UrSNHUsH3DCRFmaXFWMsklDOROeXOGrqiUCg==
+	 DKIM2-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Gt48GZiAZAwPt6zDzQP97l103UfBY5/tWaNN4/Vyrmk=;
+	b=U4b3DzMRb1GLG30yw7OR8xV47estrCx0Q3wi/5y4nnle+BUHc2YH81RhRT1Pv17JsMi2
+	 CUMR+VIlqm7r0vZTPNS+BjcpHH2yRCz7ZHcUXN/d2fMh98VHePZhXXnJAlvmtfpQWmkR4
+	 31B5uWBGCdTE0JneCIL6i/O+jmCQ+edgDYiFpJ3w8BXwhUUBYWnUwR9/NP+BZvPhgTufq
+	 GPKtVR5ADoT2OODUsxxfICRWubTRfAQ+vfpWYLnYntn+GhyFXQeg7LcTTzaYHk70B3Aiy
+	 GVWk7vzSAOg9FcNdlnsGvMcyewvjYocjg2dFHi8zbtbq9EPCxIt0LkNcHv6lM6v7hQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=KZ48g8Wz;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b="OjqjFA/0";
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=QxARsLk8;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=P7VhRbmM;
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367C1606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA66660A2634
 	for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 19:14:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 367C1606A688
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA66660A2634
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=KZ48g8Wz;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=OjqjFA/0
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=QxARsLk8;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=P7VhRbmM
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797189262; bh=6oyobZdTXWCFGCFSv8cHOjb
-	kgxkTTL0NqsXmZaM0v80=; b=KZ48g8WzwYqDnTpQ5sgJWPV962So3UHMq0/+AJy/9rn7RuI+b5
-	jPLOcnQ8E8mqGdcqzzv+76q15gqREnmubwAw==;
+	h=To:Message-Id:Date:Subject:From; t=1797189254; bh=Gt48GZiAZAwPt6zDzQP97l1
+	03UfBY5/tWaNN4/Vyrmk=; b=QxARsLk8eablumBvUQCP8K4zPMlhK3W7MpHxTFtNVvJNxHrn1i
+	QJQsheCEbgfiq0OopiGIhIDTJy9KkDF+0aCQ==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797189262; bh=6oyobZdTXWCFGCFSv8cHOjb
-	kgxkTTL0NqsXmZaM0v80=; b=OjqjFA/0yoC+h6+XQsMaTTMw1UzWPKrHqdWSoq/h6P4Gq64Jal
-	xJC0SLfnM0nr5GXBdXi9lGO3lgE563ljDjcR4AtTibbx7FRCgoXbYYgsp4nsLobqCVYBwFp1810
-	1ZWvS7NYMAR3RiUJitl1hEd70mYdV4HOkit4yldaPghSy4L4btLcVIHYMLjAu9/JejmQ35PyiEG
-	xp63VDt6hY6JeQZtN5DO/O/CqN+aOWFXHq8MtQsTk6gUITDvGESseRHm1EfTxHMJwptb3DBmS3D
-	iVQ56wOlVbkxENFz9Z3gs+wEY3574zrFXYcHkOsxT6PMt1/EBdf0Bl/ptaj9WXXzujw==;
-Message-Instance: m=1; h=sha256:7eVXjCqXKigjjHjqd4hkfpxaJUujeH5WKpMeRhRx
-	TCw=:0tMRmCfCGb/dqOrdnV99NmRBMrFCmd6sqx+KRx8ulNU=;
-DKIM2-Signature: i=1; m=1; t=1797189262; d=mainlining.org; mf=PHNldG90YXVA
-	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHJvc3RlZHRAZ29vZG1p
+	h=To:Message-Id:Date:Subject:From; t=1797189254; bh=Gt48GZiAZAwPt6zDzQP97l1
+	03UfBY5/tWaNN4/Vyrmk=; b=P7VhRbmMjfnKChmpB8LQciRuVQA6FpJ6zqd4DrRg1G7Lpdg8u/
+	lqHsAHUvjWh4h8mQnpTQxpSJOiOM3pY0mW/UcLyaSfujGBU0mUj81XADDPHpNjEpUHmbxdkiRuG
+	mZNL1Gdz7ghFi9mnF2Jr1gWZezzNkYvqyKEWpCDdIlm8ILv58H+1l2CDqDVUecVnl29ctBhAgPa
+	dg8ugS/U+UHpGdezRPbO0EOMKtP4Dd470ofEiDTX1LnPmmXSrJ9/QIpVgHJoiCmmetc+COyuvb9
+	FiVKSyy1KFfaiRNgBDBVrghAi4eyPuTQkohfhXNHGDEFdfYmn950wiiGlF3E4spodTg==;
+Message-Instance: m=1; h=sha256:30HWtSFZlyZ/65jKUc1gu0nCILcOF2Fuu4DFgJfY
+	xlI=:Tdoeiq3feyJZRTKmqucrc1laZ0XYucmBwSvVqo11dwg=;
+DKIM2-Signature: i=1; m=1; t=1797189254; d=mainlining.org; mf=PHNldG90YXVA
+	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
+	QGdtYWlsLmNvbT4=,PHZsYWRpbWlyLmx5cGFrQGdtYWlsLmNvbT4=,PHJvc3RlZHRAZ29vZG1p
 	cy5vcmc+,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVy
 	c3NvbkBrZXJuZWwub3JnPg==,PGNscmt3bGxtc0BrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtl
 	cm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5vcmc+,PEZyYW5r
@@ -61,63 +62,63 @@ DKIM2-Signature: i=1; m=1; t=1797189262; d=mainlining.org; mf=PHNldG90YXVA
 	cmc+,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,
 	PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwu
 	b3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtlcm5l
-	bC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:mXBUCYYjo2brorxEWjXql970Hen0
-	goqVuMPGfQusuAMJTdZoW+Gz4xeUzdicF1/5LgVE1zxtzqOk5FSojUI6Cw==|
-	v2-mldsa44-20261206:mldsa44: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
-	AAAAAAAAAAsWLDk=|v2-rsa-20261206:rsa-sha256:rX7nHh3oDmNT6wYSqmV+bD40qrgw
-	O0vl0+vAZYWH9vqgaDCyReri/RXKf0Ysyc0uj4Amc4yURsWqWW4lIf2aCVrerXThnLXukGpT
-	7mREr61eDHvCZB1t5sDjv2JyIgkWKGI/ULNq5B4MfbDIjnIA0lbjxhp0pyS8Lr3oNDN/ocXy
-	eXV50n5zgp2hQd5nWErdHrVlfl0sCEVEhvci2YeGXqy7XovPRVBwRnYLppVf5Z9droPictaV
-	zHje/RrJZzgFDuVvN3KnvoLy8Nm9qxF94pGUXKhSXHWD6zZbgPb5CzTdwk0t1/lEKTDvDF+h
-	XqC8u2l7TPmjHBDiy9pe4ATgHw==;
+	bC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:W2QnRemmgT0B2C1MdpyKwL4DgsLu
+	CLXJhr/odSd21tDiOfxcOVCgnCvKOEqhsffEwwoH9vRgz0/dXBZckEcjCw==|
+	v2-mldsa44-20261206:mldsa44:xo11AhvwDA+q1p+cOqE5bPBGobfsPkNLS//zRNtSYGDG
+	5nx/rgijRMMO0YrhR1XZe2MJ12vNFE/K0L8fVZcf3OUDHcG55KsIBjTwFDT7LzIHHJWhoTAR
+	WYdz/EDhi6ZJmtoqDXI7qN88Cf2fHRNchf5F6d4C7NEigw2OJpX6jSpJtak1gHjOhNn5ZwgP
+	I/KxS6Pt6Uwi9XUYuVOM/HZFmJHyCU6J7vb3qFIK2Lok20DIVnOL5neGcJ5ZtqKg+iaNNPiP
+	wR1OM/LD4KHYJchXCSuqtoHjTkxY2QQXmcYVkIj8dt6CAJmasSGkEvKltGJP2qlY6go/f3zc
+	ORoSGKWC9g2NyLO6Uzz6Iiw5rR9oT59DwhfkNf7idBORuLtPN/+qq/GhOywYbhqhTjc9lQfW
+	oi1GL5qm1T6QrNqNqkRrOLGwrOLx+I8UCx7I+hhPRkCwhGqaiRWMzarabwP7RCGVstA05TfU
+	9wUNxKfteLrPgyQ8Myed7FpGFATpAwO96JD7jt03wmuwyetsiB8gpNe09kLEh93gtBXjOtLs
+	dIcgPulllsFSeLSzPKhsIXLUBlaeeT6HC8RfLRMZHfcJ8pCsJficvlTRHpOmu2axI+nyEO52
+	xtqcDC6618PfY5jjh2pBimLGRb9aLPMLZ3wmr9aG+ULvF7cmN/uyA/s2Ru+GZfDGhtQ4JVrG
+	3GcI5ZkBN9HB540rsPu5tzY5x3dEr4fKXXgeMHnNyYAgzFWxyuCGxFFx1s00tR3dRno4odK6
+	UbITXySud+xLgkTnVHAsjCubXn3HL0nmExMZyacLS4KKlyWaKoL72kRWnsv7trvp8i1C7SI/
+	CPSmNtMIoSv05ttT5UWv+Nq6BpOPj5hh/HfywXjTEwknlO5jQ2DDkCfKUTwDidjCk/AQpSV7
+	4lvtDv+uIHdINgrdHnhgp5hjj+3qMoVCrvl5ovX4lnxxyHhwXpXCaTsYWGrrBi6Q8fG/mOBH
+	u2T+zYXO+6UruDEudZnM5EKouYsHykBgCs8i6w8IvN5b8jUcc5Ue8vYDAWM49jAgfoZ/Ted3
+	2iLAmdJQXChjVVHoLRoip5FI6ZNhy2WyO61yLibMNIo2g7nBfErGzUnlNGNyXhUVrHoj5SHe
+	yNWSdhyW4pbN3FcZU6GFOS4LmF8muFCsBUZ/eco40l2hAgNpzN0dtDud1mOwwspa55lja2X3
+	/t9ekLRx3sELapW9LJN4sah1lmmhSEj6gaplRx5TazA9NffXEVHxESBm9CozkwxRy3pnFIOA
+	RmXNXosXXh0d0P1E+AlLXN+UqVGs2e5NpFOPorVBUjXJQIzsGaNbFv6oe9MlUU6zxgpRwDW3
+	aD6NWd8mrcRglK6CWDhftTTDqXhogpAEtPsFXX4RpC2sWcDkZgXZJDfoivSSuz9zsM8X6zUW
+	WYVH0g2wDq0rf5dvIE1e6RRhnKaxFPXXpNOjBG5RmxDqAslC6TOY6mjgXoR44fbjOh29ClxY
+	5jQ1CJ1wnWmYZZZDv2Q8WQF0ScnRSnYhWFIYQp9geUOMetedLwruakXeXfpAQpHWUqwcKvN2
+	NSMdWjTZscLNQBc2SVi8vEQejXcNj4D8rDovC+vgiMPmCYTkipIYuOclEDa7bDKsMvyRLYX1
+	L+t/TOxzDw+oZ7o6SiuYPooYQLM/03ZP6Y0vq+kJTsA8HrejOSY8k2HXawEJJOJ5x3ojwh90
+	GDUpnT3XrHCDQPevoBR96pfZG5W5V8gibtzjZz7dE0aAyGGPAYofzm3Gndrwp+IJmQpXiQGW
+	YQdRRDLFR/PkNsSv5QBReFcYivZjs1OxUjFVQRF6LrC0DErnQeC6LDHcBX75d/1Wp+o8cVtS
+	yIz6WnWCdn6Qjd29MyL2IlVZvAlLTnJwg5oKTpL8HsejK2IWoWPkRJbbSu4cjRd3N7RTO77y
+	TslH4H8jl/xhQS65Grj6CUi2AUGgyGjAshJkUi1p0bIjvDmIPugDmBtZZlMPZwvzUgoRSosA
+	o3i32a0MEy6LSfDwQYV60LMds2uhdiJISHfHPGIqA+fzDGQDB7HzkYI0F4dsLSyzmKOKf5mb
+	quvEFOePo4tg/EHZDUbNOguZtijYPy7gMXtPz70ExBfKgUO9NuUKpo4pC18YCoi/51TqB1u+
+	SjpSeivnINyIgkCINN8e5hc5319WX3rBL7mVHwt08YeCopGmLuts1fwv1wGonBFKp+2IvWVx
+	Vfqv1kmjvoeKZNOP1IG4kHrc8wcTJS2afg4o+6vvbPRw+WPyh9i1jO9oQulb/2K/EFjCgCu3
+	WMB4WKGI1kHrdcAR+sc1uKq0S3ctyhul90VIcNIhLLEJBuN6+xn9AiE7uYI9HmS4ykhKFLnt
+	gjcunjZ3yulDYcbyswirEv4jPklkLm0u/B4O9IH49HZ3EljGBb4mzWCtpM/baLsS/wuOuYKO
+	FjurpY7oB4Y/GPsVBa0k+igEYsFp8cZCtUYdKZ3WNKB9PDdJF72w40/WvPEGOz0euHJSTRVO
+	tFi99eXactd0MV8ePNQ9H51LNPsA+bsOJAzEpvQw/0tMVVlITdW58Wcaits5Sp14ETyD+8n5
+	bndsSoz7mpENcJo5atUA2/cVucaLaeXbq+/7xqPRI+b+aIIQbYQTJchS9cTdzY/AuS5uKtmr
+	LtvLoDnlloKEs3x5b6DahlRduYumR233Gg02WXnTiOVBcvilWyVuXtl+x6g8fWJ7XITIBNTz
+	jB2sPlfsqdllKGKZTuNBpm2NCWKkjjLgz1SVuIAqBMHoWE2Brbdo3zB2m4YdyOoAgzKtSWa6
+	fK7cDMGbOeQmo+SgqmZfOCyEmhc+2FqKhkbdxcaBaqabYzOz8hp7HOD6wHKA5vrTUdF3W5+b
+	g0aUfV5AqGTYo0PvtMWXm/MvLqENXpSk8o49QunzsBb4H5L4c+9VN1Aj7X2ab/P0BLb5PZUb
+	CPxuflA8h+cjuZuSn7wdEMQBT70pyfTV9XiX8aDPs9NgAEU+BARZmLZaf7LJ/aFTG/S6ckO1
+	ZV6Z0GHlU0TCZsxEJfy6k0ubRIl/V3AuH9u2NjlrBY/oohYittVuhA3RioR9kpOXXluXvASJ
+	lc1WzZ0sFBkzLIyfY+nR++WycvGdzWTV/Qo/B4kaa6RQm0oDDB5jcHuKjpeczNHW3fn9S1td
+	dICio8nU3+n+CBMZGy0uQ1heZmqNtLni7fP4LT9RUlmMj5KUwP8AAAAAAAAAAAAAAAAAAAAA
+	AAAAAAAAABAcLjk=|v2-rsa-20261206:rsa-sha256:FD7S3E6j+/HQwG0nwi5l8WxzhR+Q
+	p5mh2UrgJzdBqLP5E1mLPS1ljIeRGZkV5Xl2XeFEagxFb5JtBZqOCFbY89ERBCCsI12pWB5m
+	lbdsqzscAA93K2mREttAIcHL3CX3/OijkfEa9Goz8iJOkguRJjlVzYWrjAMEWjXDzE9mM9BF
+	DqSTSGeysBwxeFbP23t7ZgmuaALadwax+G2xBcFgn0a/fcpbKSBUEp//ffWbSZofdMJ5FGC0
+	wKb6DxKkgsxwMQK0UQQk9lBTyZKbG3YHGAE3Y3WVp2CYMJqKN3r2a6dy2LkGo8Jxi+NsznyJ
+	aCyZ0w0zyxuxZqyKDIbijgAb4A==;
 From: Nickolay Goppen <setotau@mainlining.org>
-Date: Sun, 13 Dec 2026 22:14:16 +0300
-Subject: [PATCH v3 05/16] dmaengine: qcom: bam_dma: add a polling API for
- completed descriptors
+Subject: [PATCH v3 00/16] net: ipa: ipa2 support
+Date: Sun, 13 Dec 2026 22:14:11 +0300
+Message-Id: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -129,9 +130,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-qcom-ipa2-support-v3-5-1f3397d83fa1@mainlining.org>
-References: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
-In-Reply-To: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32QzU7DMBCEX6XymUXxmthxTrwH4uCfdWuEk9ROo
+ qKq747TVqISiONIM9/s7JkVypEK63dnlmmNJY5DFeJpx9zBDHuC6Ktm2KDk2Cg4ujFBnAxCWaZ
+ pzDN4pTsSpIXqiNXclCnE05X59n7TZbEf5OYNdHdkOi61bL7Zfrr63b2J35qsSeDTcoJjMhPIT
+ umgwkvXhtCvnD1eeU9y3j4mDcSUyEczE7RKcSGcUg6pX8WWtqYQVHeKc81rSxa5Q268UXWs1Gj
+ RSx1c23nneeuNlaTZtuoQyzzmr+vj6iXbiH9+tHJowHauEV4FqT2+JhOHzzjEYf885v0VueIDh
+ vO/MFgxKNEEIywq635hLpfLN5KonfHUAQAA
+X-Change-ID: 20261207-qcom-ipa2-support-d798e3e9378e
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -145,259 +150,169 @@ To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
  devicetree@vger.kernel.org, Nickolay Goppen <setotau@mainlining.org>, 
- linux-rt-devel@lists.linux.dev
+ linux-rt-devel@lists.linux.dev, Sireesh Kodali <sireeshkodali1@gmail.com>, 
+ Vladimir Lypak <vladimir.lypak@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189253; l=7669;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189253; l=7680;
  i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=0tMRmCfCGb/dqOrdnV99NmRBMrFCmd6sqx+KRx8ulNU=;
- b=LPhH5ZVFNLphe30hi46x0HARumT616lXGMoq5W5wc2jV+BBO1mCE7ZR62fvJIl5CFNfFhyz4U
- R4Cboo9sQhFCj9mM9n3+OZ/S/B5fliHwG38ooTarITXR3mrsNw9vloW
+ bh=Tdoeiq3feyJZRTKmqucrc1laZ0XYucmBwSvVqo11dwg=;
+ b=iJ0Zvlks0DtuA1Uf/dX4l0/pR6eosMgigJf+d4bAarc27+HWwLmRzRkTMkZZLiVNel+I6Pqir
+ k90F3DOJnVUDJB20IwJv6aOXUh6IPQzOofFoE4rYfHXwZhxJgcD1l/f
 X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
  pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-Refactor the interrupt handling into bam_chan_process_done(), which
-retires the descriptors a channel's hardware has finished with, and
-export it to clients as bam_dma_poll(): some BAM instances never raise
-their completion interrupt (the IPA BAM on some Qualcomm SoCs is one),
-so clients can poll periodically to process finished descriptors and
-complete their cookies.
+This series adds support for ipa2 to the existing ipa driver
+It's a modernized version of this series: 
+https://lore.kernel.org/netdev/09719f6e-a886-68b8-3fb9-cc0a92db41af@ieee.org/T/
+
+Basic description:
+IPA v2.x is the older version of the IPA hardware found on Qualcomm
+SoCs. The biggest differences between v2.x and later versions are:
+- 32 bit hardware (the IPA microcontroler is 32 bit)
+- BAM (as opposed to GSI as a DMA transport)
+- Changes to the QMI init sequence (described in the commit message)
+
+The fact that IPA v2.x are 32 bit only affects us directly in the table
+init code. However, its impact is felt in other parts of the code, as it
+changes the size of fields of various structs (e.g. in the commands that
+can be sent).
+
+BAM support is already present in the mainline kernel, however it lacks
+two things:
+- Support for DMA metadata, to pass the size of the transaction from the
+  hardware to the dma client
+- Support for immediate commands, which are needed to pass commands from
+  the driver to the microcontroller
+
+Separate patch series have been created to deal with these (linked in 
+deps).
+
+This patch series adds support for BAM as a transport by refactoring the
+current GSI code to create an abstract uniform API on top. This API
+allows the rest of the driver to handle DMA without worrying about the
+IPA version.
+
+Testing:
+This series was tested on the sdm660-xiaomi-clover-plus 
+(not in mainline yet).
+Pings are working, and web pages can be fetched using browser.
 
 Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
- drivers/dma/qcom/bam_dma.c       | 180 +++++++++++++++++++++++++++------------
- include/linux/dma/qcom_bam_dma.h |   4 +
- 2 files changed, 131 insertions(+), 53 deletions(-)
+Changes in v3:
+- Addressed more issues reported by Sashiko.
+- Dropped WAN DL filter rules install as modem installs it by itself.
+- Link to v2: https://patch.msgid.link/20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org
 
-diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
-index 851b8ea7a6d6..d0314cf22f93 100644
---- a/drivers/dma/qcom/bam_dma.c
-+++ b/drivers/dma/qcom/bam_dma.c
-@@ -951,75 +951,149 @@ static void bam_update_rx_result(struct bam_chan *bchan,
- }
- 
- /**
-- * process_channel_irqs - processes the channel interrupts
-- * @bdev: bam controller
-- *
-- * This function processes the channel interrupts
-+ * bam_chan_process_done_locked - retire descriptors the hardware has finished with
-+ * @bchan: BAM channel to process
-  *
-+ * The channel lock must be held, and register access requires the BAM
-+ * clock to be enabled (runtime PM).
-  */
--static u32 process_channel_irqs(struct bam_device *bdev)
-+static void bam_chan_process_done_locked(struct bam_chan *bchan)
- {
--	u32 i, srcs, pipe_stts, offset, avail;
-+	struct bam_device *bdev = bchan->bdev;
-+	u32 pipe_stts, offset, avail;
- 	struct bam_async_desc *async_desc, *tmp;
-+	u32 i = bchan->id;
- 
--	srcs = readl_relaxed(bam_addr(bdev, 0, BAM_IRQ_SRCS_EE));
-+	/* clear pipe irq */
-+	pipe_stts = readl_relaxed(bam_addr(bdev, i, BAM_P_IRQ_STTS));
- 
--	/* return early if no pipe/channel interrupts are present */
--	if (!(srcs & P_IRQ))
--		return srcs;
-+	writel_relaxed(pipe_stts, bam_addr(bdev, i, BAM_P_IRQ_CLR));
- 
--	for (i = 0; i < bdev->num_channels; i++) {
--		struct bam_chan *bchan = &bdev->channels[i];
-+	if (!bchan->initialized)
-+		return;
- 
--		if (!(srcs & BIT(i)))
--			continue;
-+	offset = readl_relaxed(bam_addr(bdev, i, BAM_P_SW_OFSTS)) &
-+			       P_SW_OFSTS_MASK;
-+	offset /= sizeof(struct bam_desc_hw);
- 
--		/* clear pipe irq */
--		pipe_stts = readl_relaxed(bam_addr(bdev, i, BAM_P_IRQ_STTS));
-+	/* Number of bytes available to read */
-+	avail = CIRC_CNT(offset, bchan->head, MAX_DESCRIPTORS + 1);
- 
--		writel_relaxed(pipe_stts, bam_addr(bdev, i, BAM_P_IRQ_CLR));
-+	if (offset < bchan->head)
-+		avail--;
- 
--		guard(spinlock_irqsave)(&bchan->vc.lock);
-+	list_for_each_entry_safe(async_desc, tmp,
-+				 &bchan->desc_list, desc_node) {
-+		/* Not enough data to read */
-+		if (avail < async_desc->xfer_len)
-+			break;
- 
--		offset = readl_relaxed(bam_addr(bdev, i, BAM_P_SW_OFSTS)) &
--				       P_SW_OFSTS_MASK;
--		offset /= sizeof(struct bam_desc_hw);
-+		bam_update_rx_result(bchan, async_desc);
- 
--		/* Number of bytes available to read */
--		avail = CIRC_CNT(offset, bchan->head, MAX_DESCRIPTORS + 1);
-+		/* manage FIFO */
-+		bchan->head += async_desc->xfer_len;
-+		bchan->head %= MAX_DESCRIPTORS;
- 
--		if (offset < bchan->head)
--			avail--;
-+		async_desc->num_desc -= async_desc->xfer_len;
-+		async_desc->curr_desc += async_desc->xfer_len;
-+		avail -= async_desc->xfer_len;
- 
--		list_for_each_entry_safe(async_desc, tmp,
--					 &bchan->desc_list, desc_node) {
--			/* Not enough data to read */
--			if (avail < async_desc->xfer_len)
--				break;
--
--			bam_update_rx_result(bchan, async_desc);
--
--			/* manage FIFO */
--			bchan->head += async_desc->xfer_len;
--			bchan->head %= MAX_DESCRIPTORS;
--
--			async_desc->num_desc -= async_desc->xfer_len;
--			async_desc->curr_desc += async_desc->xfer_len;
--			avail -= async_desc->xfer_len;
--
--			/*
--			 * if complete, process cookie. Otherwise
--			 * push back to front of desc_issued so that
--			 * it gets restarted by the tasklet
--			 */
--			if (!async_desc->num_desc) {
--				vchan_cookie_complete(&async_desc->vd);
--			} else {
--				list_add(&async_desc->vd.node,
--					 &bchan->vc.desc_issued);
--			}
--			list_del(&async_desc->desc_node);
-+		/*
-+		 * if complete, process cookie. Otherwise
-+		 * push back to front of desc_issued so that
-+		 * it gets restarted by the tasklet
-+		 */
-+		if (!async_desc->num_desc) {
-+			vchan_cookie_complete(&async_desc->vd);
-+		} else {
-+			list_add(&async_desc->vd.node,
-+				 &bchan->vc.desc_issued);
- 		}
-+		list_del(&async_desc->desc_node);
-+	}
-+}
-+
-+/**
-+ * bam_chan_process_done - retire descriptors the hardware has finished with
-+ * @bchan: BAM channel to process
-+ */
-+static void bam_chan_process_done(struct bam_chan *bchan)
-+{
-+	guard(spinlock_irqsave)(&bchan->vc.lock);
-+
-+	bam_chan_process_done_locked(bchan);
-+}
-+
-+/**
-+ * bam_dma_poll() - retire completed descriptors without an interrupt
-+ * @chan: BAM DMA channel
-+ *
-+ * Some BAM instances never raise their completion interrupt (the IPA BAM
-+ * on some Qualcomm SoCs is one).  Clients can call this periodically to
-+ * process finished descriptors and complete their cookies.
-+ */
-+void bam_dma_poll(struct dma_chan *chan)
-+{
-+	struct bam_chan *bchan = to_bam_chan(chan);
-+	struct bam_device *bdev = bchan->bdev;
-+	unsigned long flags;
-+	bool work;
-+	int ret;
-+
-+	spin_lock_irqsave(&bchan->vc.lock, flags);
-+
-+	/*
-+	 * Don't wake the device for a channel with neither descriptors in
-+	 * flight nor transfers queued.
-+	 */
-+	work = bchan->initialized &&
-+	       (!list_empty(&bchan->desc_list) ||
-+		!list_empty(&bchan->vc.desc_issued));
-+
-+	spin_unlock_irqrestore(&bchan->vc.lock, flags);
-+
-+	if (!work)
-+		return;
-+
-+	/* Register access requires the BAM clock, held via runtime PM */
-+	ret = pm_runtime_resume_and_get(bdev->dev);
-+	if (ret < 0)
-+		return;
-+
-+	spin_lock_irqsave(&bchan->vc.lock, flags);
-+
-+	bam_chan_process_done_locked(bchan);
-+
-+	/*
-+	 * Descriptors split across FIFO batches, and transfers queued
-+	 * while the channel was busy, are started by the tasklet; on a
-+	 * channel without completion interrupts nothing else schedules
-+	 * it.
-+	 */
-+	work = !list_empty(&bchan->vc.desc_issued);
-+
-+	spin_unlock_irqrestore(&bchan->vc.lock, flags);
-+
-+	if (work)
-+		tasklet_schedule(&bdev->task);
-+
-+	pm_runtime_put_autosuspend(bdev->dev);
-+}
-+EXPORT_SYMBOL_GPL(bam_dma_poll);
-+
-+static u32 process_channel_irqs(struct bam_device *bdev)
-+{
-+	u32 i, srcs;
-+
-+	srcs = readl_relaxed(bam_addr(bdev, 0, BAM_IRQ_SRCS_EE));
-+
-+	/* return early if no pipe/channel interrupts are present */
-+	if (!(srcs & P_IRQ))
-+		return srcs;
-+
-+	for (i = 0; i < bdev->num_channels; i++) {
-+		if (srcs & BIT(i))
-+			bam_chan_process_done(&bdev->channels[i]);
- 	}
- 
- 	return srcs;
-diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_bam_dma.h
-index e07fdece9258..445f2899c5b7 100644
---- a/include/linux/dma/qcom_bam_dma.h
-+++ b/include/linux/dma/qcom_bam_dma.h
-@@ -37,6 +37,8 @@ struct bam_dma_config {
- };
- 
- #if IS_ENABLED(CONFIG_QCOM_BAM_DMA)
-+void bam_dma_poll(struct dma_chan *chan);
-+
- int bam_dma_set_config(struct dma_device *dma_dev,
- 		       const struct bam_dma_config *config);
- #else
-@@ -44,6 +46,8 @@ int bam_dma_set_config(struct dma_device *dma_dev,
-  * The engine is not built: provide stubs so that clients treating BAM
-  * as an optional transport still compile and link.
-  */
-+static inline void bam_dma_poll(struct dma_chan *chan) { }
-+
- static inline int bam_dma_set_config(struct dma_device *dma_dev,
- 				     const struct bam_dma_config *config)
- {
+Changes in v2:
+- Addressed numerous issues reported by Sashiko.
+- Switched ipa-bam configuration to runtime API (Konrad)
+- Added missing commit messages
+- Link to v1: https://patch.msgid.link/20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org
 
--- 
-2.56.1
+To: Alex Elder <elder@kernel.org>
+To: Andrew Lunn <andrew+netdev@lunn.ch>
+To: "David S. Miller" <davem@davemloft.net>
+To: Eric Dumazet <edumazet@kernel.org>
+To: Jakub Kicinski <kuba@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+To: Vinod Koul <vkoul@kernel.org>
+To: Frank Li <Frank.Li@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Clark Williams <clrkwllms@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: dmaengine@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-rt-devel@lists.linux.dev
+
+---
+Nickolay Goppen (16):
+      net: ipa: add IPA v2.x version definitions
+      net: ipa: refactor GSI code
+      net: ipa: add IPA v2.x register definitions
+      dmaengine: qcom: bam_dma: add a runtime configuration API
+      dmaengine: qcom: bam_dma: add a polling API for completed descriptors
+      dmaengine: qcom: bam_dma: implement device_synchronize
+      net: ipa: add support for using BAM as a DMA transport
+      net: ipa: add support for IPA v2.x commands and table init
+      net: ipa: add support for IPA v2.x endpoints
+      net: ipa: add support for IPA v2.x memory map
+      net: ipa: add support for IPA v2.x in the driver's QMI interface
+      net: ipa: add support for IPA v2 microcontroller
+      net: ipa: add IPA v2.6L initialization sequence support
+      dt-bindings: net: qcom,ipa: add support for MSM8953, MSM8996 and SDM630
+      net: ipa: add hw config describing IPA v2.x hardware
+      arm64: dts: qcom: sdm630: add IPA node
+
+ .../ABI/testing/sysfs-devices-platform-soc-ipa     |   11 +-
+ .../devicetree/bindings/net/qcom,ipa.yaml          |  152 ++-
+ arch/arm64/boot/dts/qcom/sdm630.dtsi               |   61 +
+ drivers/dma/qcom/bam_dma.c                         |  279 ++++-
+ drivers/net/ipa/Makefile                           |    8 +-
+ drivers/net/ipa/bam.c                              |  834 +++++++++++++
+ drivers/net/ipa/data/ipa_data-v2.5.c               |  247 ++++
+ drivers/net/ipa/data/ipa_data-v2.6L.c              |  246 ++++
+ drivers/net/ipa/gsi.c                              |  375 +++---
+ drivers/net/ipa/gsi_reg.c                          |   12 +-
+ drivers/net/ipa/gsi_reg.h                          |    8 +-
+ drivers/net/ipa/ipa.h                              |   98 +-
+ drivers/net/ipa/ipa_cmd.c                          |  253 ++--
+ drivers/net/ipa/ipa_cmd.h                          |   31 +-
+ drivers/net/ipa/ipa_data.h                         |    4 +
+ drivers/net/ipa/{gsi.h => ipa_dma.h}               |  199 +++-
+ .../net/ipa/{gsi_private.h => ipa_dma_private.h}   |   70 +-
+ drivers/net/ipa/ipa_endpoint.c                     |  302 ++++-
+ drivers/net/ipa/ipa_endpoint.h                     |    8 +-
+ drivers/net/ipa/ipa_gsi.c                          |   18 +-
+ drivers/net/ipa/ipa_gsi.h                          |   12 +-
+ drivers/net/ipa/ipa_interrupt.c                    |   47 +-
+ drivers/net/ipa/ipa_interrupt.h                    |   11 +
+ drivers/net/ipa/ipa_main.c                         |  122 +-
+ drivers/net/ipa/ipa_mem.c                          |  281 ++++-
+ drivers/net/ipa/ipa_mem.h                          |    7 +
+ drivers/net/ipa/ipa_modem.c                        |   12 +-
+ drivers/net/ipa/ipa_power.c                        |    4 +-
+ drivers/net/ipa/ipa_qmi.c                          |  464 +++++++-
+ drivers/net/ipa/ipa_qmi.h                          |   18 +
+ drivers/net/ipa/ipa_qmi_msg.c                      |  561 +++++++++
+ drivers/net/ipa/ipa_qmi_msg.h                      |  152 ++-
+ drivers/net/ipa/ipa_reg.c                          |   57 +-
+ drivers/net/ipa/ipa_reg.h                          |    3 +
+ drivers/net/ipa/ipa_resource.c                     |    4 +
+ drivers/net/ipa/ipa_smp2p.c                        |   54 +-
+ drivers/net/ipa/ipa_sysfs.c                        |   28 +-
+ drivers/net/ipa/ipa_table.c                        | 1226 +++++++++++++++++++-
+ drivers/net/ipa/ipa_table.h                        |   21 +
+ drivers/net/ipa/{gsi_trans.c => ipa_trans.c}       |  219 ++--
+ drivers/net/ipa/{gsi_trans.h => ipa_trans.h}       |  103 +-
+ drivers/net/ipa/ipa_uc.c                           |  199 +++-
+ drivers/net/ipa/ipa_uc.h                           |   11 +
+ drivers/net/ipa/ipa_version.h                      |   15 +
+ drivers/net/ipa/reg/ipa_reg-v2.6L.c                |  232 ++++
+ include/linux/dma/qcom_bam_dma.h                   |   45 +
+ 46 files changed, 6200 insertions(+), 924 deletions(-)
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261207-qcom-ipa2-support-d798e3e9378e
+prerequisite-change-id: 20261201-qcom-bam-dmux-qmap-6879f7f485ff:v1
+prerequisite-patch-id: 71bdb8aa4d64bb86c63f2fe88794413dc18bd4fe
+prerequisite-patch-id: 5c9324904715cf9f0229848b1eb04d78f1b9e8f0
+prerequisite-patch-id: ee994a0a518d6ec629d3f643af49c15c946d142e
+prerequisite-change-id: 20261115-qcom-bam-dma-immediate-577133c77c2e:v3
+prerequisite-patch-id: 33929d9c5af2de3a7c15d2dd431525f963168b4e
+prerequisite-patch-id: d14e7242c6ba1d837b46fb5d883b8a0f56910ff8
+prerequisite-patch-id: 7f9837c7a121afd7eed55fe94869f0cc09b6a1fc
+
+Best regards,
+--  
+Nickolay Goppen <setotau@mainlining.org>
 
