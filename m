@@ -1,109 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168427;
-	b=5P2Yz2gyZxT0/MINzJFt3BpW3zj7l2Z9daOnkz8tjL4SNOtEYsRhpsN/+yJTeK0Gp6R7
-	 JGyRhINEgFEmyRkqli7EAjLXQiyzdpFaokt5AxbuIY7TsY5jM6xjwOs0qXuZMnH4wjMpL
-	 RaVjBj67KA1IIz+Vaa6sE2ZgL2G9fEfZka+bY+IUAesL/hg+h6cnt9QWH7zKkOQG0wBGV
-	 Zoa7kRiQFseURLv1tbCKuEi8zSoRF3BTC6v7G6uTxa98TQKHjXinn98yX/3TRKxJCdoq3
-	 DuEBx0W0XBCMZr7Yv1Xk2ThisdYIzCNph2p+C4H/bfZOkYtN/nh4T6XkooS/ShrQ62A==
+	t=1797168864;
+	b=tmQEk/EJglwdgdciOAn2T545wdbvLgG3FfvwOMgBvEUVSL1Uk/uLO3a3gsG0R71jcH/P
+	 bxNJrLiluf7X3ENwuzR2z5mMVJfZVZfcn8Ubx+0Qg0rnjOtW+wLma1I6UMNaO0ZfJl5/l
+	 Nk/YFEiN1a2R9WF4iI1PLHZs9CAtz5xTVuy8enPQyMQS5c07+4iV/cAoygSBi1sOJVftc
+	 eqe2sG8K9harjUWVexo1eKtvl6VipQzY09xy5Hew9MVtK3JrEFmgsj8tXAc+VBaySDpf2
+	 sEeF8Orf2osE/wkcWllbczsg87AupHqqnJ6XE3w6jTNiTBQTGefGXZaOZT+9TJlwEGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168427;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=VmeGz0dirN4bOxvZmaCR8ohFeBKIdSUWnsTdBRrao7I=;
-	b=cBbLtBzOr7BVyOHvF+MeWIk/eAtRmKfg0zNECiRLVKqyvvMvyCf1rfMJtLiZWXCUCCO/
-	 7SjQFimmsSKqzsP2Q4RY2iC6p3oUeMQ6LL2VsJHKqosuRDZClwBKPuys/IJ1T5k1cg+b9
-	 gnU0YI1Kc4aFBkgky+VBH9iHjZuW7RxQIjvLe1uuZmbjqvwzeZa/FnhbZrN8+H31vsWqd
-	 StAweHRfkzBaxfvkhSc6FDCsepLG+ZiViO18uXopSoC4FzIddwecUP740T32G+pPiur1Z
-	 WSPoj1DujQPJ8JKxEpB2Jv9CbBwdqUejJ0EqBNY2Z/fC1vH0GKQsaGNT9bwKtVPN8Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168864;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=iv/L3g2RyQhIovuIx9dlzTdexFuCg8ZNqZlG1O81Lpc=;
+	b=BPWAXA6+FWEk2XBjoJJbRkmkHDSkWr3IL7lqfM88BbD1dBc5Z2fbOWwYbafzrYYw0h1X
+	 FNKA1HGT0lmo8S9UkBifAaxP1kXyTiVCCiKwJkVeop+8ITUZwkoy1gNa5t6zXFFCm6z2I
+	 /GoFiJy/AOB9V62UCUemmxnaLPx8R/Y/eELLFnaElbmDUJxTQU0otgpQ1jzXuZlnfNNYR
+	 TdyBnKcce0Co0X+/u1wW3bUexfbTuchOarCB0Sf7rrMeTdDhq75alUtXDH/DX8VO5I7Sy
+	 gzs0bS+k3WBGmI6qZ9LoGduzuGzNwh+UlGqOXtfyWr2c167H4Gi8Umjs/cC0FN/Z/kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ROP/zGmu";
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j9kWLDaI;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0329606A327
-	for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 13:27:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0329606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B97B2606A31D
+	for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 13:34:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B97B2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ROP/zGmu
-Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f14dd53363so8476025ad.1
-        for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 05:27:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j9kWLDaI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797168426; x=1797773226; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VmeGz0dirN4bOxvZmaCR8ohFeBKIdSUWnsTdBRrao7I=;
-        b=ROP/zGmuxZx7aJWataNE5dh0dL2f1mezW67bVMazKlsxzJOALHdDblBAJP4dn8WNmr
-         kLVgI0ZeAcBC7UMml4B1IR5r9eXpF6samEhET74Ss190NuZ0uchRdYyo2cH6w5bi3VZ6
-         Cp5pgzVfStzLM7NIKtpKnR4I4fAgsF4sg+hS+iX+hivaXR4C8iLPqwKGx1xIErBl0+x8
-         ClKiNBRySA9uOS3CKYopRMLo2bIohF72ll1h5Wu6PM23ObX99n/X91zm5YUX6k4bpK5z
-         jfK0cdoR+wQSi7X8vzLh7XDZvvA2hJKcS6NdGHh8XRzj1bICyOCeqXM/XkAXdh8nILPl
-         virA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797168426; x=1797773226;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VmeGz0dirN4bOxvZmaCR8ohFeBKIdSUWnsTdBRrao7I=;
-        b=Pp7ONBGoCukb+ltePdwhjmXhg/LJ7pDqx7ft22SGVMsAsJoN1IhykQ7bJhr0WF4B2y
-         3wj3F7242DbXdPe9Jt1cxb/8puegjjknzbEajoiJO33Q/TrDCe09ojH8dXCz0rX78PNn
-         FmLEd1boJaNth92Shq8DphzHmlutRRAea05IL7g6yFrGOReGM/3Q6S0pAOSQ/YanbI5W
-         qGCqCJcbLT2027DQ0g7LAF4fV5FEzE690ZX3czxBdru3mm4pHb5C81RCClDzoZHUeSfX
-         N3IfTFNNbv3ZunygNqdeqWYpEKfwupLVtN4/IqnIb89tVpN7ohLEKKj5epueNz46hFFx
-         2bGw==
-X-Forwarded-Encrypted: i=1; AL+hErHxy3SmVlLzyi0vKZ7E0XMDVjtW9SC4Ldlt2GANI5X3bvnLXCgSaNpQBBQCv/eK3f6gvzapft0BGefeN9dv8w==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+BCsa55d///dyzWqaiXNlw56WARfBiOO6j+GqVyggU4jjBfNKf
-	3NGqMxh4sb3N32THCM7OnZUk/vrc6f56SNB6N2D2APLPC8ADqIyjf+rq
-X-Gm-Gg: AZFdTZf4eWcjyiPVZK8Z7q9MPQZv1f8mMaAqv61v7JziMrXRs5KuwR56QePwnyAHysQ
-	XawoydDYcpXg/t7zewZI0Fe823veSOlJRk3VoOk3lkDGrZDcesU4XNU4tG3cWV3dkJYyAFa7xC1
-	sQG2YUHbuZ9Tk5++PtJBM8D+pVj5RVo/nlUyl2XNH5ad2LCxq+KuNZujcUmiepRc6yBlZpQ47mN
-	/CXavK17SHgmmQngvrJ9f7+c6H98CXWCPmbcUX7JBBa6PtaTL5k/fVBtlpioJlpjkuoHWelGhMi
-	zLOjxYNAVkW9ImdwV68VjZsZe9E355CYFKYBFVGwGWxWT9U/w4rtOlnjC36wgocLaWzKd+MrRjV
-	SAc9MLOz2byByVRNrS8+6Y7vUnvHYcz0f2VZzEz+03e9YS7K9On4WwvMl/jUrbPJtopMvDM5ZVT
-	7o1RZMp6S68D0POp8suWDjKJuqEi/v//ulGHKwIh3EvQHB10qaheDb1Z+5ondjWTkZSsz1Vt6/0
-	S5FM8mxLJjxVoOBUNYN0thtwPd9maHwq0oaNmltaRLNovgjBjRdjhKuUdopdVI1IbAKsoPx8xNj
-	jTMxolDzrD8lbNZxQmR03xA8uR6PddLbfYnh4IBsbB6fdVRI33ER9Gzmng2U/+Wt4sXnOhOBgGr
-	ci3DPVLuO/TaITFDFVjE=
-X-Received: by 2002:a05:6a21:8285:b0:3fa:7d82:5e9b with SMTP id adf61e73a8af0-42342314ae7mr3204918637.64.1797168425967;
-        Sun, 13 Dec 2026 05:27:05 -0800 (PST)
-Received: from shan-YTG-XXX.. (ec2-16-106-84-210.ap-east-1.compute.amazonaws.com. [16.106.84.210])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bb6f98edsm1006532a12.0.2026.12.13.05.26.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 05:27:05 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Cristian Birsan <cristian.birsan@microchip.com>,
-	Joshua Henderson <joshua.henderson@microchip.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Brian Masney <bmasney@redhat.com>,
-	Andrei Pistirica <andrei.pistirica@microchip.com>,
-	Alan Cox <alan@linux.intel.com>,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797168864; x=1828704864;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=iv/L3g2RyQhIovuIx9dlzTdexFuCg8ZNqZlG1O81Lpc=;
+  b=j9kWLDaIduvRVeJ5BdXUbm61O0LGEMA49G9duuBtN6wJWdbVOfsXA0Ui
+   frQFA2fz3eEk5lz7tSu5F9baSL/jwgy508QKyveqLBYvAlavfOGlamjgn
+   IY711Ten2zP6vmKWudJGO6ROLKnXA/BOykZfLjJWS2HBj20QUxG4xqvo+
+   sZSd9zObazBK9CI5W0NKEtogIa3y3wzDQbbIUgGadFbJbInSIWm8Tqqzo
+   KqKiSnKN5J88y5dsOWdAq227OFHa/8ZF2K0RxgRt3NMG/zpYqgBEAfJSW
+   WXcLXzEIiJqa34nnP83RVoOHHvSGgQRC2c1lLcQGi0iz+S5IuaN81dwDD
+   g==;
+X-CSE-ConnectionGUID: yJ07QQQhQ1ukX7pVTxL6jA==
+X-CSE-MsgGUID: lewy7aisSaeBbje2VA3f6Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6197696"
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="6197696"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:34:23 -0800
+X-CSE-ConnectionGUID: b4UoTqL+QtG0ltQkOi4ToQ==
+X-CSE-MsgGUID: Xrnhn71RTV6iBuFylyhGug==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="16453532"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:34:20 -0800
+Date: Sun, 13 Dec 2026 15:34:17 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, Tony Lindgren <tony@atomide.com>,
 	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Clark Williams <clrkwllms@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: [PATCH v2 3/3] serial: pic32: Allow RX and TX IRQ handlers to be threaded
-Date: Sun, 13 Dec 2026 21:26:05 +0800
-Message-ID: <8fe51cf517dea676f95ae4bbc1d5e21818d35e2c.1797168239.git.shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <5c1bdf0e0e00ba6ef1a651e307bb86ddaf529591.1797168239.git.shanshanzhang711@gmail.com>
-References: <sashiko-outbox-266387@kernel.org> <cover.1797168239.git.shanshanzhang711@gmail.com> <0a79dd708e4e86c789f5bbabf88d5819c46f9df7.1797168239.git.shanshanzhang711@gmail.com> <5c1bdf0e0e00ba6ef1a651e307bb86ddaf529591.1797168239.git.shanshanzhang711@gmail.com>
+	John Ogness <john.ogness@linutronix.de>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Petr Mladek <pmladek@suse.com>,
+	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
+	Hugo Villeneuve <hvilleneuve@dimonoff.com>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
+Subject: Re: [PATCH v2] serial: 8250: Fix RS485 stop-delay runtime PM and
+ cleanup
+Message-ID: <ax6e2Q1Tr0hzKrVd@ashevche-desk.local>
+References: <20261213022423.117892-1-shanshanzhang711@gmail.com>
+ <20261213030458.123667-1-shanshanzhang711@gmail.com>
+ <20261213102746.202567-1-shanshanzhang711@gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -113,88 +91,125 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213102746.202567-1-shanshanzhang711@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-pic32_uart_rx_interrupt() and pic32_uart_tx_interrupt() are registered
-with IRQF_NO_THREAD, so they remain in hardirq context even on
-PREEMPT_RT.  The RX handler calls uart_port_lock(), and the TX handler
-calls uart_port_lock_irqsave().  Both wrappers use struct uart_port's
-spinlock_t, which is a sleeping lock on PREEMPT_RT.  Keeping these
-handlers in hardirq therefore makes sleeping-while-atomic unavoidable.
+On Sun, Dec 13, 2026 at 06:27:46PM +0800, ShanShanZhang wrote:
 
-Drop IRQF_NO_THREAD from the RX and TX interrupts so PREEMPT_RT can
-force-thread them, and so the handlers can also be threaded when
-threadirqs is requested.  The fault interrupt is a no-op, so leave it in
-hardirq context.
+Do not reply with a new version into the thread with previous version.
 
-PIC32 UART interrupts are persistent level interrupts.  The EVIC level
-chip must defer EOI until after a threaded handler has cleared the
-peripheral condition; otherwise unmasking can retrigger the interrupt.
-The preceding IRQCHIP_EOI_THREADED patch provides that behavior.
+> The RS485 stop-delay hrtimer is not marked HRTIMER_MODE_HARD, so on a
+> !PREEMPT_RT kernel its callback runs in hardirq.  The callback previously
+> used the 8250 runtime PM guard, which calls pm_runtime_get_sync().  Since
+> 8250_omap no longer marks runtime PM irq-safe, that synchronous resume can
+> sleep in hardirq.
+> 
+> serial8250_em485_destroy() is called with the UART port lock held from
+> rs485_config paths.  It called hrtimer_cancel(), which waits for a running
+> callback.  Both em485 callbacks take the same port lock, so waiting under
+> the lock can deadlock.
+> 
+> Keep a noresume runtime PM reference for each armed stop-delay window.  The
+> device is already active when the timer is armed, so the noresume get does
+> not sleep.  The stop callback now touches hardware only after checking that
+> its instance is still attached, and it releases its reference with an
+> atomic-safe asynchronous autosuspend put.
+> 
+> Cancel without waiting in the destroy fast path.  Only when a callback is
+> already running, detach the em485 state and defer waiting, cancellation and
+> freeing to a work item.  Stale callbacks no longer touch hardware or resume
+> the device before checking attachment.  Export a flush helper and use it
+> before system suspend and after unregistering a port so delayed cleanup
+> cannot race with suspend, port removal, or slot reinitialization.
+> 
+> This also fixes the runtime PM reference leak when start_tx_rs485()
+> successfully cancels a pending stop-delay timer.  If the callback is
+> already running, it consumes the reference instead.
 
-pic32_uart_stop_rx() can be called by the serial core with the port lock
-held.  Once the RX handler can be threaded, disable_irq() there would
-wait for the RX thread while the thread may be waiting for the same port
-lock.  Use disable_irq_nosync() instead; later free_irq() in
-pic32_uart_shutdown() still synchronizes the handler.
+Write the commit message yourself (yes, it's fine to use AI as translator, but
+not okay to use it to create the whole message without editing and reducing it
+to the point).
 
-pic32_uart_shutdown() now frees all IRQs before disabling the peripheral
-clock, so no outstanding RX/TX thread can access UART registers after
-the clock has been turned off.
+> Changes in v2:
+> - Merge the two v1 fixes because they operate on the same em485 state and
+>   cannot be applied independently.
+> - Replace the synchronous runtime PM get in the stop callback with a
+>   noresume reference taken while arming the timer.
+> - Track stop-delay references so cancellation and stale callbacks cannot
+>   leak or resume from hardirq.
+> - Add a fast destroy path with hrtimer_try_to_cancel(); defer waiting only
+>   when a callback is already running.
+> - Export and call the cleanup flush before suspend and after unregister.
+> - Update the Fixes tags to the commits that introduced the hrtimer and
+>   removed OMAP runtime PM irq-safe operation.
 
-Fixes: 157b9394709e ("serial: pic32_uart: Add PIC32 UART driver")
-Link: https://lore.kernel.org/all/20261213070643.144455-1-shanshanzhang711@gmail.com/
-Link: https://lore.kernel.org/all/sashiko-outbox-266387@kernel.org/
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
-Changes in v2:
-- Add the EVIC IRQCHIP_EOI_THREADED prerequisite to the series.
-- Add the shutdown clock-ordering fix to the series.
-- Use disable_irq_nosync() in pic32_uart_stop_rx() to avoid waiting for
-  a threaded RX handler while the port lock is held (Sashiko).
-- Explain the RX/TX locking, EVIC level-IRQ, and shutdown-ordering
-  constraints.
----
- drivers/tty/serial/pic32_uart.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+This is located in a wrong place.
 
-diff --git a/drivers/tty/serial/pic32_uart.c b/drivers/tty/serial/pic32_uart.c
-index b210224e1c14..b08b789d5208 100644
---- a/drivers/tty/serial/pic32_uart.c
-+++ b/drivers/tty/serial/pic32_uart.c
-@@ -228,8 +228,12 @@ static void pic32_uart_stop_rx(struct uart_port *port)
- {
- 	struct pic32_sport *sport = to_pic32_sport(port);
- 
--	/* disable rx interrupts */
--	disable_irq(sport->irq_rx);
-+	/*
-+	 * The serial core may call this callback with the port lock held.
-+	 * Use disable_irq_nosync() because disable_irq() would wait for a
-+	 * threaded RX handler that may be waiting for the same port lock.
-+	 */
-+	disable_irq_nosync(sport->irq_rx);
- 
- 	/* receiver Enable bit OFF */
- 	pic32_uart_writel(sport, PIC32_CLR(PIC32_UART_STA),
-@@ -511,7 +515,7 @@ static int pic32_uart_startup(struct uart_port *port)
- 	}
- 	irq_set_status_flags(sport->irq_rx, IRQ_NOAUTOEN);
- 	ret = request_irq(sport->irq_rx, pic32_uart_rx_interrupt,
--			  IRQF_NO_THREAD, sport->irq_rx_name, port);
-+			  0, sport->irq_rx_name, port);
- 	if (ret) {
- 		dev_err(port->dev, "%s: request irq(%d) err! ret:%d name:%s\n",
- 			__func__, sport->irq_rx, ret,
-@@ -529,7 +533,7 @@ static int pic32_uart_startup(struct uart_port *port)
- 	}
- 	irq_set_status_flags(sport->irq_tx, IRQ_NOAUTOEN);
- 	ret = request_irq(sport->irq_tx, pic32_uart_tx_interrupt,
--			  IRQF_NO_THREAD, sport->irq_tx_name, port);
-+			  0, sport->irq_tx_name, port);
- 	if (ret) {
- 		dev_err(port->dev, "%s: request irq(%d) err! ret:%d name:%s\n",
- 			__func__, sport->irq_tx, ret,
+> Fixes: 6e0a5de2136b ("serial: 8250: Use hrtimers for rs485 delays")
+> Fixes: 8700a7ea5519 ("serial: 8250_omap: Drop pm_runtime_irq_safe()")
+> Link: https://lore.kernel.org/all/20261213022423.117892-1-shanshanzhang711@gmail.com/
+> Link: https://lore.kernel.org/all/20261213030458.123667-1-shanshanzhang711@gmail.com/
+
+We don't want to see unreferred Link tags. What are they for?
+
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+
+...
+
+>  static enum hrtimer_restart serial8250_em485_handle_start_tx(struct hrtimer *t);
+>  static enum hrtimer_restart serial8250_em485_handle_stop_tx(struct hrtimer *t);
+> +static void serial8250_em485_destroy_work(struct work_struct *work);
+
+Are you sure there is no better place for this? At bare minimum don't group the
+new call with TX handling one.
+
+>  void serial8250_clear_and_reinit_fifos(struct uart_8250_port *p)
+
+...
+
+> +/*
+> + * The noresume references are taken only while the device is already active.
+> + * They prevent it from autosuspending before the stop-delay callback has
+> + * deasserted RTS.  The asynchronous put is safe in the hardirq callback.
+> + */
+> +static void serial8250_em485_put_rpm_refs(struct uart_8250_port *p,
+> +					  struct uart_8250_em485 *em485)
+> +{
+> +	unsigned int refs = em485->rpm_refs;
+> +
+> +	em485->rpm_refs = 0;
+> +
+> +	while (refs--)
+> +		pm_runtime_put_autosuspend(p->port.dev);
+
+Why all this? The reference counting is done inside runtime PM. This looks like
+a papering over the issue which happens somewhere else.
+
+> +}
+
+...
+
+> struct uart_8250_em485 {
+
+>  	struct hrtimer		*active_timer;  /* pointer to active timer */
+>  	struct uart_8250_port	*port;          /* for hrtimer callbacks */
+>  	unsigned int		tx_stopped:1;	/* tx is currently stopped */
+> +	unsigned int		rpm_refs;	/* pins active across stop delay */
+>  };
+
+When modifying data structures always run `pahole` and act accordingly.
+
+...
+
+Overall the impression is that there is a minimal understanding of what's going
+on and how this code is supposed to work. The change itself is cumbersome and
+hard to follow. Try to split it to several steps.
+
 -- 
-2.43.0
+With Best Regards,
+Andy Shevchenko
+
 
