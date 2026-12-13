@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156936;
-	b=s5RjaR7ejvJ2aTx5iRg9K2LkUuBevGAl8v8TQlLQHxzGQ8aSSPFSpG0ix/uxLGOSp0HL
-	 ViRcfWuHdp2ogpKVsopzMxNWfdP9RfHy17E2l14FIO4hrNJ9JOC7ETFUyzDybSwjYbrfH
-	 17vpWlZ9ZYGJiPJRBMRPs2j69XJZqt+yqedAQuw4VMiiXp16Njma1bGkWDXtpz3hCoCiT
-	 l8jICfM+E+gTa535/mSamJHmLEVj8vpmLN9PFO67n2SWTDGamMy7eYIRcAPoycg1HX5yT
-	 xmCuduEb5530TI2GU+4cEun8eXYTHVUYLFpl6dImfpeXi3YfyJT8Hg1Ouf4CKUdYefQ==
+	t=1797157143;
+	b=iWpBg47wkJaP9U9vQMiVL4mEcCZzAyj6qQePQUB5/Cn+leMkgVEtOJmK+HL1/2s0IZam
+	 35a5lEoUTcwdUAKdyQb9Rh+AZ53+jZOilC0nW5lH5Z8u6Hhin22xryxClAlMUj3kL7DHo
+	 py53hZdY3fa4acPgpXzW92gE2L+azhh7e3PDw1+M19NHD2XGi1+wGL0B61aWEPeDV3YNI
+	 mWZCi3kQKKvV3DLBtL4ifFKvKgb29WSWLK2zpnp82UXg/yYc318xiaedTaxltGTeKzuGT
+	 qyoR85RRbxLwUSrlkQpTJp3na+88i/G+oblsdXe3BtTGPDMQ+NU+wPTXa8P4PUhVVoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797157143;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KuT70pHa/Xp1Kkxy1YHp5Sb9p1O0xRmA4XXNZ87psUM=;
-	b=RSYjwLbIgzZTZ9mSOhBFFcNV8l1bYEGxwrl/OHpZTXwtJl+x5MqDqoDcQcvNYmILqVze
-	 jAIxif3FrI5B+la28THlDf4qIXbS6JSttCitu2bi3zqXJomtKBGIrTUW/biND1nYrKggi
-	 jj7eDDs7LVrjmJlFyXEXzHwOzhCj32ZPBwTLwaScmmV3KDkI4sza2x5us3fXBfrFa5Uha
-	 kMZD/imZRgk6VY2stsKPncV4TxGXHvJOG1QbmiYMyG1UritCmx/+9Jnre3CKC8RTZt0Fy
-	 elVcWeRQqkit5Sf2K2/LXYfXtw8tb3yIOIVdrb1DAUTs+66OQUwpzoslm47x0g0PHMA==
+	bh=av2/fgItIrbYczAaHQoJ2SIx0fm2wMfAeEJIu6qg+DI=;
+	b=gfArgXAA1F4V3Y34jSTa7KQeyZ2PgwP8mgY5arm+hohgxdZF2HSVIgFWt2NmSWcDO2GC
+	 buE2XrxbR5fOR+2FYhcPQCkqGQnPO1apNUGOKkG1+XSZ2kzijUIDi2mF13qMrni3gOjFK
+	 IKrIamcVFpws8xpNQfM3YgT+58+oLtQHIa9GgTlbQFo9+/YdXeG1HXT4NgJRsTSP82j/8
+	 4D9R4GgTsrzUVOp6CCyWmVuVW4c4WmXnKLeH9OS8UI6CR7LfVF/z/1QYPqU/TRhqF17MV
+	 5YDEKKJmgw/VioopPum7NkM4kBMdZOZAi4IYKw5B57pOXrarGTL5vDJPwHj4W/rkHsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiVZFao8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUssRdrF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87690606A32E;
-	Sun, 13 Dec 2026 10:15:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CD9606A695;
+	Sun, 13 Dec 2026 10:19:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiVZFao8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEE5E1F00936;
-	Sun, 13 Dec 2026 10:15:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUssRdrF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0BC71F00936;
+	Sun, 13 Dec 2026 10:19:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797156936;
-	bh=KuT70pHa/Xp1Kkxy1YHp5Sb9p1O0xRmA4XXNZ87psUM=;
+	s=k20260515; t=1797157143;
+	bh=av2/fgItIrbYczAaHQoJ2SIx0fm2wMfAeEJIu6qg+DI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NiVZFao82n5Fb5JF5DlX3ZXb0Zy61PPG8plhxBqEoRldIz2Mk4jxC6bShrAuZIVhi
-	 cqtVJ2xfBtzHLMmgmBVa1E+mTDoHnf0V1U1KzkDZI/fVHKWHpBezjZ2dARU3+6+/Pt
-	 L8mAQPKqnd7cIhV974LDQ/w15fFUpYy/VBmovGqEtmX9NyV1PMBelMElSilQo9hWb+
-	 24QfG2yDCxev6LyTwhqkPiIelYlCTH+gQb9MnThZdXmggmnszVQLUvfqAShnD2pyiv
-	 82skbcSLigjLEqXao9k2znyJM313JRn07YQZVv2YUCMgdWAK/lNqFCETH41x6x6lQp
-	 iokZylof9rEiQ==
-Message-ID: <sashiko-outbox-266619@kernel.org>
+	b=dUssRdrFWB+xmnVrdwOZpUsBjZ3UCb1RIRzxuRWDgR7uNyBGOd9gDyRgiV+y5gF7v
+	 z9zNQAwbPYuKD9gjnpdkIJwSKkqjTHjZ7hlg9Oz+7kTYIQrpIo1xLGltulKQjhQ8aA
+	 x8gUE1bLX/IBsFCXk6nBePGnwJ0FJjgv9zH3miWiL/DJYtuhaDBBvT6CPj7UPifThQ
+	 0yzYxzuzKGfwolgQoOwVp+LmKxd4CO2I8PCwAabIhdulBReRP3e90qMIlb2reOB8hs
+	 IQAAH9sPwWWZtAmE/VSeg00V8BLfrWd85HSpjufgNTnJOyrhhcswV8KHAWSPL3jO20
+	 wPk9U4p8tN2Og==
+Message-ID: <sashiko-outbox-266625@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] net: wwan: iosm: Use raw spinlock for task queue
+Subject: Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload
+ request
 Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261212101511.82121-1-shanshanzhang711@gmail.com>
-References: <20261212101511.82121-1-shanshanzhang711@gmail.com>
+To: "Jia He" <justin.he@arm.com>
+Cc: kvmarm@lists.linux.dev, linux-rt-devel@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>, linux-kernel@vger.kernel.org
+In-Reply-To: <20261213100043.741587-3-justin.he@arm.com>
+References: <20261213100043.741587-1-justin.he@arm.com>
+ <20261213100043.741587-3-justin.he@arm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -59,52 +62,67 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 10:15:35 +0000
+Date: Sun, 13 Dec 2026 10:19:02 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] net: wwan: iosm: false PREEMPT_RT premise for raw_spinlock_t
-  q_lock
+- [Low] KVM: arm64: data race on v->arch.sflags via
+  kvm_arch_vcpu_runnable()
 --
 
-commit 39b6b9bf1eb50a338fe6cb959d08145dedd14388
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+commit d919487c10405a8a6f8913641a3818b40479a3a1
+Author: Jia He <justin.he@arm.com>
 
-net: wwan: iosm: Use raw spinlock for task queue
+KVM: arm64: gic-v5: Leave WFI on an IRS reload request
 
-This commit converts q_lock in struct ipc_task_queue from spinlock_t to
-raw_spinlock_t, updating ipc_task_init() and ipc_task_queue_add_task().
+This patch updates kvm_arch_vcpu_runnable() to return runnable when a
+vCPU in WFI has KVM_REQ_RELOAD_GICv5 pending, allowing it to exit the
+block loop and reload the vPE.
 
-> diff --git a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c b/drivers/net/ww=
-an/iosm/iosm_ipc_task_queue.c
-> index 069075481825e..70f12252160c1 100644
-> --- a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
-> +++ b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
-> @@ -92,7 +92,7 @@ ipc_task_queue_add_task(struct iosm_imem *ipc_imem,
->  	/* tasklet send may be called from both interrupt or thread
->  	 * context, therefore protect queue operation by spinlock
->  	 */
-> -	spin_lock_irqsave(&ipc_task->q_lock, flags);
-> +	raw_spin_lock_irqsave(&ipc_task->q_lock, flags);
+> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> index a148e80d0aef7..6b5587330ae79 100644
+> --- a/arch/arm64/kvm/arm.c
+> +++ b/arch/arm64/kvm/arm.c
+> @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu *v)
+>  {
+>  	bool irq_lines =3D *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF | HCR_EL2_VS=
+E);
+> =20
+> +	/* Leave WFI to reload the vPE after an IRS enable change. */
+> +	if (vcpu_get_flag(v, IN_WFI) && kvm_test_request(KVM_REQ_RELOAD_GICv5, =
+v))
+> +		return vcpu_can_run(v);
 
-[Severity: Medium]
-Does q_lock need to be a raw_spinlock_t?
+[Severity: Low]
+Can this vcpu_get_flag() call introduce a data race on v->arch.sflags?
 
-All five hrtimers in ipc_imem_init() use HRTIMER_MODE_REL without
-HRTIMER_MODE_HARD.  On CONFIG_PREEMPT_RT, __hrtimer_setup() forces
-non-hard hrtimers onto softirq expiry (softtimer =3D true), so their
-callbacks run in preemptible softirq context where spinlock_t is valid.
+arm64 uses the weak kvm_arch_dy_runnable(), which calls
+kvm_arch_vcpu_runnable() without locks from kvm_vcpu_on_spin() when a
+peer vCPU traps on WFE.  While the target vCPU is blocking, it can
+concurrently update v->arch.sflags:
 
-No other caller of ipc_task_queue_send_task() executes in hardirq context
-either; ipc_msi_interrupt() is registered via request_threaded_irq() with
-a NULL primary handler in ipc_acquire_irq(), and lockdep_hrtimer_enter()
-likewise permits spinlock_t in non-hard hrtimers on non-RT kernels.
+CPU0 (target vCPU)                CPU1 (spinning vCPU)
+kvm_vcpu_block()
+  kvm_sched_out()
+    WRITE_ONCE(vcpu->ready, true)
+                                  kvm_handle_wfx() -> kvm_vcpu_on_spin()
+                                    vcpu_dy_runnable(vcpu)
+                                      kvm_arch_vcpu_runnable(vcpu)
+                                        vcpu_get_flag(v, IN_WFI)
+                                          READ_ONCE(v->arch.sflags)
+    kvm_arch_vcpu_put()
+      __vcpu_clear_flag(...)
+        *fset &=3D ~(m)  <-- data race
 
-Switching q_lock to raw_spinlock_t unnecessarily disables hardware
-interrupts and preemption and busy-spins across CPUs on CONFIG_PREEMPT_RT
-hot paths.  The Fixes: 3b575260cb86 ("net: iosm: bottom half") tag also
-queues this unnecessary change for -stable backporting.
+Unlike __vcpu_copy_flag(), __vcpu_set_flag() and __vcpu_clear_flag()
+perform plain read-modify-writes (*fset |=3D (f) and *fset &=3D ~(m))
+without WRITE_ONCE().  Racing with READ_ONCE(v->arch.sflags) here
+triggers a KCSAN data-race report.
+
+Updating __vcpu_set_flag() and __vcpu_clear_flag() to use
+READ_ONCE()/WRITE_ONCE() to match __vcpu_copy_flag() would resolve the
+race.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212101511.8212=
-1-1-shanshanzhang711@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213100043.7415=
+87-1-justin.he@arm.com?part=3D2
