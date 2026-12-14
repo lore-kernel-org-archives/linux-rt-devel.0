@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263305;
-	b=XaON1QI2s3ZHBLIf/LqF2picXjdOFFFOXwMu0OtlDlSZDRTS4SrCub06wDIm0I3RzVrt
-	 SEAPEGLc7G418OdBiGCBSbhDAtNzvL92gPL4lCaoNK9Ez2dfRysvM71NZ6NdbMUHAGKmR
-	 Jco/GoQ+nhGKSRsryVFmOajuF6Cpe+VEhQYyXIgHAUpI6Hqgu9U5r2+LYBGPV2cEMiixR
-	 ILXqE4McvHX+VhBkhmUPxb6JVlTqZgpWX93ANSnx9c5dCJaDdNLMPqlsX6puPt8gucegD
-	 bZiNK7qwHUcSe1kputGw5CtGTCeUDbKmJXI13Oi42fWfHJroo79+MHGgpqKKtFEDq6w==
+	t=1797263617;
+	b=yusHplkofhKIZ/yBMz0oj6DNUNCv5yYEedvUh6celyj/FU69aJpN4YooOe+/XRxxn+mQ
+	 HI0wQcVUtEBHZEq3EJwNeosnuQASpfQuS+2uI6ACSauOeisg7ra9xWGGHg+/AfUtrBB+J
+	 W6mPFBFG32/6y1brABOkEoffRL0jlVKvCTJhkeef0riOqGnWikbW6XDv0CQ7a14A9iISP
+	 TPNc8rmBGEAsTCkOz5MKKSRM7YIcJnlwRVJLz+LuXzHCqII3HXt5Utzt1OT1YgbBDUYQk
+	 K8usSSb5oHlL7DFqAjySrkOgbbLKdPxlKOmMq2nRlzV0OQyCLd+gbuACJpXlcXTe0wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263617;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Ianq92WsLsKI7OWlo0tUwkAnVJSpi6Dlvf0v3Sh6mkE=;
-	b=RpBcig5/72Whv1IEjM50cUPHeGLxcnLMqLMnobqTic/ECN5Z7v62ByG5eGKMiQp9RVH5
-	 AKizHZJ19po3g68kCeqHnkQ3Q4bHn3WwkSQAHTzqAgnoRqTKF7BRgGbyYEL9cmzWbpWSP
-	 6DzPXHB2VBmwh41bksdySPfyxjjTe+yLSOwgSAn00gbOuC1q1BB4tiTbedv70zyYot8fq
-	 xUkt/Rj4tZ69r8fRKPX2qZunfNJUtR6EbKPc5wvfIXq8VWHchc2cLWB428okpX7E8f1t2
-	 4qeozlu4I2dCOUQ2icqQi/spGfkZkI28Wa2G96EYE1zwrxdA8wwt3w9Qwwvuake2yEA==
+	bh=jTV97+GQwnblARyuklbUyxMbCwYTlKa2EMlZwDjb7pY=;
+	b=rfDrQ2XvDdJfTLOm8T5DMa/uR88TJ/DjRrGUc58a5MNYIxqxo3tq32kXUeqnO10TleEe
+	 05fpSFs3Yqhe4L4QK2ihNVfhJI2p3G1u4T1LZHVZUE+A1ewl1Hs6IVk5IPwoebvOxr/8d
+	 CKrWItf6MHFZGC2tslS57dYQ8/uE4QJhZAmWDZ5YvFnaT9kqAn8l0lUv736cthEeWrClv
+	 1RU2lkFinDZEmfLvBQ4sAMaA9jsaicShT+MAYPRiel7wMkNbjvmCANrDNrgiLy4lBO/mC
+	 ZQFT+S3jYyBOYseCeLcM5OC21/7pVN5++6polmtLxp4NjhZM1DbFYhMhd77h/hRqhcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTN0oyOV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I1kpLI/d";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2051606A31D;
-	Mon, 14 Dec 2026 15:48:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADC0606A31D;
+	Mon, 14 Dec 2026 15:53:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTN0oyOV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11EB61F01564;
-	Mon, 14 Dec 2026 15:48:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1kpLI/d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED06E1F00936;
+	Mon, 14 Dec 2026 15:53:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797263305;
-	bh=Ianq92WsLsKI7OWlo0tUwkAnVJSpi6Dlvf0v3Sh6mkE=;
+	s=k20260515; t=1797263617;
+	bh=jTV97+GQwnblARyuklbUyxMbCwYTlKa2EMlZwDjb7pY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZTN0oyOVkLZl/1IGmcX+ZhDmoch++GibyvGRmQ94d6sMYRQKgpBnHiVutOGQ7Ds0p
-	 yJc3vV+4Bmw05mNOP3sP4I7SigLDhAUtMKjq9shF1kjKWnKK79ZTLvFPdxYcFCGxVx
-	 UQ5cUlke96dNIdYfSHewH8m2EmlxpY9PLIm3s4x1u1ww5yKTA/alp2CxW7pRLoT1ct
-	 UAAXeCSzJJ50BiNa//DtmhNq3nNgRrU1MwoBQG14+H5zhwwjSm72pjzKazH7ETTany
-	 9SGZSbU5+4Fzfp7SNA4LQPxk9mUNgSlzInXDoH4cLTbC5J3cLOvGLV3LAE25HmjhlX
-	 aXAeXMAa0lKIA==
-Message-ID: <sashiko-outbox-268923@kernel.org>
+	b=I1kpLI/dVUlY6oyHnP4or0CosjGKzCZ4MmHkyVyw5Rnnv3WIJSWQ9hA0gzB90PaZM
+	 4B+SDMbTd/AcBZcAUnCyTwNXZs/uPjtPHHn0qno2Dcb+63t3xoc0QI2ZT1iid7xSb4
+	 mWbvuwYT9mbwyqV6eKGvddfLJGlUfMzbHvB/ui4riL9dJnt9YHpqURnMfGmUaR7JBI
+	 wn6WQ8mj5dSSOoIQUzWHpRxL653VbqOmSYhxTJqmsFhW/1Sy7Y/f1wV84tyti63cL5
+	 wZEqAdjUKKfVn4G5E4D5AIjPNnXS99L37reICVOfwNXU13sMy+RJPmVLsPxT1YoCMT
+	 IdlIbTXFtR/Rg==
+Message-ID: <sashiko-outbox-268935@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 22/58] cgroup/cpuset: Wait for an attach before
- rebuilding the sched domains
+Subject: Re: [PATCH v16 23/58] sched: Make deadline policy changes wait for
+ a cpuset attach
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <ba33d270a3c06d84aa1e677cd1a3c148c1a4b39c.1797258820.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <65065a9b13bd7cb5fe89a117d354fc55a993b387.1797258820.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <ba33d270a3c06d84aa1e677cd1a3c148c1a4b39c.1797258820.git.mathieu.desnoyers@efficios.com>
+ <65065a9b13bd7cb5fe89a117d354fc55a993b387.1797258820.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,69 +61,64 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:48:24 +0000
+Date: Mon, 14 Dec 2026 15:53:36 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] cgroup/cpuset: missing context-analysis annotations on
-  cpuset_full_lock()
+- [Low] cgroup/cpuset: data race on attach_ctx.in_progress in
+  cpuset_lock_no_attach()
 --
 
-commit e44c023ea331fea9ea350924576dba87504828e0
+commit 397a347529700fa296fae25f63cda55c62c110ed
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-cgroup/cpuset: Wait for an attach before rebuilding the sched domains
+sched: Make deadline policy changes wait for a cpuset attach
 
-This patch makes rebuild_sched_domains_cpuslocked() and cpuset_full_lock()
-wait for any in-progress task attach via wait_attach_done_lock(), and
-switches cpuset_write_resmask() and cpuset_partition_write() to call
-cpuset_full_lock().
+This commit adds cpuset_lock_no_attach() and uses it in
+__sched_setscheduler() so SCHED_DEADLINE policy changes wait for any
+in-progress cpuset attach to finish before acquiring cpuset_mutex.
 
 > diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 850ccca3a44dd..e5176ec7091f7 100644
+> index e5176ec7091f7..7fb44094c31f4 100644
 > --- a/kernel/cgroup/cpuset.c
 > +++ b/kernel/cgroup/cpuset.c
-> @@ -296,17 +296,21 @@ void lockdep_assert_cpuset_lock_held(void)
->  	lockdep_assert_held(&cpuset_mutex);
+> @@ -379,6 +379,34 @@ static void wait_attach_done_lock(void)
+>  	}
 >  }
 > =20
-> +static void wait_attach_done_lock(void) __acquires(&cpuset_mutex);
-> +
->  /**
->   * cpuset_full_lock - Acquire full protection for cpuset modification
->   *
-> - * Takes both CPU hotplug read lock (cpus_read_lock()) and cpuset mutex
-> - * to safely modify cpuset data.
-> + * Takes cpuset_top_mutex, the CPU hotplug read lock (cpus_read_lock())
-> + * and cpuset_mutex, to safely modify cpuset data. Waits for an attach in
-> + * progress before it takes cpuset_mutex, so that cpuset_attach() can re=
-ly
-> + * on what cpuset_can_attach() set up.
->   */
->  void cpuset_full_lock(void)
->  {
->  	mutex_lock(&cpuset_top_mutex);
->  	cpus_read_lock();
-> -	mutex_lock(&cpuset_mutex);
-> +	wait_attach_done_lock();
->  }
-> =20
->  void cpuset_full_unlock(void)
+[ ... ]
+> +int cpuset_lock_no_attach(bool killable)
+> +{
+> +	if (!killable) {
+> +		wait_attach_done_lock();
+> +		return 0;
+> +	}
+> +	for (;;) {
+> +		mutex_lock(&cpuset_mutex);
+> +		if (!attach_ctx.in_progress)
+> +			return 0;
+> +		mutex_unlock(&cpuset_mutex);
+> +		if (wait_event_killable(cpuset_attach_wq,
+> +					attach_ctx.in_progress =3D=3D 0))
+> +			return -EINTR;
 
 [Severity: Low]
-Should cpuset_full_lock() carry __acquires(&cpuset_top_mutex) and
-__acquires(&cpuset_mutex), with matching __releases() annotations on
-cpuset_full_unlock()?
+Does this wait_event_killable() condition introduce a data race on
+attach_ctx.in_progress?
 
-cpuset_write_resmask() and cpuset_partition_write() now call
-cpuset_full_lock() instead of locking cpuset_top_mutex and calling
-wait_attach_done_lock() directly.  Both still unlock through
-cpuset_update_sd_hk_unlock(), which carries __releases() for both mutexes.
+cpuset_lock_no_attach() drops cpuset_mutex before reading
+attach_ctx.in_progress without READ_ONCE() or data_race(), while
+cpuset_can_attach() and dec_attach_in_progress_locked() modify it with plain
+increments and decrements under cpuset_mutex.
 
-Under CONFIG_WARN_CONTEXT_ANALYSIS_ALL=3Dy, Clang's -Wthread-safety check
-sees both callers release locks they did not statically acquire and
-reports lock imbalance warnings (or fails the build with CONFIG_WERROR=3Dy).
+When a SCHED_DEADLINE policy change waits on a concurrent cpuset attach und=
+er
+CONFIG_KCSAN, this triggers a KCSAN data-race report, even though the loop
+re-checks the counter after re-acquiring cpuset_mutex.
+
+Wrapping the lockless hint read in data_race(), or using READ_ONCE() here
+with WRITE_ONCE() on the locked updates, would avoid the KCSAN warning.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
-t.mathieu.desnoyers@efficios.com?part=3D22
+t.mathieu.desnoyers@efficios.com?part=3D23
