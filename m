@@ -1,152 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.21
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797221727;
-	b=DdK0Vc1NNGWGgLXomWNIfM5ZGSMbrIiRC2VrBN8hvranXh7MuMXBkjzqnhKyDTX03ZT/
-	 ErYwGySR76UyvQnquG6icAQP5ApA9kPFhudqKi0bf2hkasfLRClNzOCEcsMUzBj94DO90
-	 kvjbTaL9Dr653cgzgXpIImmgxnAKSPMWAwNDHhm9IvnnZQjP94eROGoQ1Rf3Q0+roBVkh
-	 NSm8zy24T0Iv1rdMqaqVV4AjO9mi/Eq9GVrvk95sPNbSX2BMX0vl8VpkPGZjbhPsyhiLt
-	 gimLq07AgIlMRsYFRk/YUPTUN6tN9MveXvsZDebuSqwfrY4B7h8XcvlbmLYSEAGb2/w==
+	t=1797225515;
+	b=MZGuEPIq63zsWUZLk784nwZfop0f6f6uNOiHLO9A5QVkJqvhlxIG8OenXvuOZEFq7REv
+	 z2YOO7Rrsnr+jLFu2t4wyL+ClduxmXYYMltI5ej5ft9KwlcoEHhSV0X+MW+OpS1+IUllb
+	 GKG7tkLS8/SMRGvTXFg+aJoeLjCvpyfRWI7ROxWQTiBm9WQmvWlExDtJupYwV/l1mAQ1h
+	 9othDg7j+jDzi02ijLycaMpNCiHNwX83SVuWd8MN6TDPMuup6R9vn6+zzzaxryXFAOzCP
+	 6f8fwAo6ip97zdG5+xxhi/0m57XkMB50ndUTxMpUsQq9uLxYpl0y3ibrDSA3s3j42AQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797221727;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:nodisclaimer:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=HuB5upYilhxQsYPN0e6EB44K8olAfY0HXy830eAqvjc=;
-	b=sc9DfArySk6YmxCa8v/OFPG7mVgDAkj2r7kIZCQYNy6norYVXI8UgN2GTHpNRT0nTRtX
-	 5L3PSnYZdKi3AjxRanyURHunOg5oA/wecv692ac//oPpMyfyCebUi4vYvGLo6xB6Y1pt1
-	 BO1MlnDPCPhUhaL/JZBcajhiPax0N0Jh9Cybl/QlJoZkrjcc2/QgMHLeQqXLuW2jW+F2h
-	 8HIh9Tp2YHd6yvZtpE5gktNXqYC1y71c1VoTpxM/9lN2KbWooHo/hzTVuen/+x4pDNX0w
-	 hntkOIgGsTdhNcoClSCxYaFWqQunIKWqx7FuRKAyCk87NhiqBxzd0lp+htDS5KL4XnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797225515;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=2lBZ9hYaNCsVPFsyzbQx3QCgI4iXj0lzClofX8DiUWU=;
+	b=MYG+1vYrqSOGCXs13LtjsB239IlX0wRLbNcOcWvz5Ugb2IlvTH27XmSAGtPAWZoHVBGz
+	 fHBf6q/8pP/MpPvU0h+gjuF+CPKWlVfwDpc3d+1htpfy76ZGRiJA/YhwoIxxGKk4gECKC
+	 ph7SLRtg5FYdCsMPBQKVnhDFUTnlg4UF+XMZLLGcMbJHxVXLAccJa5XrqWEVQl/wVYp83
+	 xySXsoiufmR6mBwfWdyXwZOUxor/myeEvKN014CzjvNQzY3/m9QxVbEAwnN4p6oJn00XA
+	 17UGHE/R9MJuAwIrlFrxijRdISGSj5v3BDUtXvHcctVTaTGZRImfF/yyL8OCquYzr2Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=ixQkWSge;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.21
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011021.outbound.protection.outlook.com [52.101.70.21])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="HRD4/p4f";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LXEcl4ok;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E7A606A31D;
-	Mon, 14 Dec 2026 04:15:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E7A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84C89606A327
+	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 05:18:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84C89606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=ixQkWSge
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CBkzN59V1lFl9nF0ts7l+836k5wOh2ffmSOXHq82ao4O18KjFlUe2z8oWrZgf1htLLUHyAH1JJlPy+QID3dteQoWGTonYJ8SZ2YG31lqcQWgop0WKcjrMIRiFOoCcoDbZSjLi/YuK7QUkv1e+qji3xJWNuVxGEvJiGmC/nFarXqm+NnxEzcnJO6ZIfCbdBB6iZKsrkPtp1vwBzYcT3YG+YI1T//2u6+bJNXUnMEpVJAHZf91mpcw3Fpk6oc2VbDdmkZ85jnqPtlqxHXKbapLx4Maf507IkiyQZ3COiWfCme/ePT+CSzOf+xPJAMSlmakzw4psZsJcsxReJ/uIDz2FQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HuB5upYilhxQsYPN0e6EB44K8olAfY0HXy830eAqvjc=;
- b=e/1Q2k1ApaOkNv1tfcN94dPnMZJx2Ui1wNhjPrwnBvpkvttLeigvNg2l2viq+pW5sZ9ctjIMoM4k0u87mzGgyYG+P+jNWzB5j/GRlIB65PgvkE7BRBoEHBYRyyMFQZ/KiFbEisFy9j3FATfDF+Ya88ieNmE9a8hUKRRim5onpHAxocmMWDAIsWiOUp6ENStLcza40acuur34TYqY/01bhUV+omInNjsSk8H6woGeVXiiHHEGhN3/LKNi59BLt1H0jN20RNImcYPy+FabLSM7nhIz7CGs92r2PXfDsB2tEUt95xec40GA8g6RHRyECdQP8YfT6roLR9hpgWZx/kPQ3Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HuB5upYilhxQsYPN0e6EB44K8olAfY0HXy830eAqvjc=;
- b=ixQkWSge8HtqwEPLhqqLmgZT6h39NWHHao9CAoUIYJXyFEvaR9koZ46C8ab3H8erLtjG15M1assD17LhDYVzdiHHn/gu2JDOwllLCshpd8qlPXjc6jKzELy33YHS0mwl71p5HLXGwTNpc18eG7RhTtrwkywmfMuNdaahDErWlK4=
-Received: from AS2PR08MB9786.eurprd08.prod.outlook.com (2603:10a6:20b:605::22)
- by DU5PR08MB10679.eurprd08.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 04:15:23 +0000
-Received: from AS2PR08MB9786.eurprd08.prod.outlook.com
- ([fe80::d721:dfdb:2f83:155]) by AS2PR08MB9786.eurprd08.prod.outlook.com
- ([fe80::d721:dfdb:2f83:155%6]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 04:15:23 +0000
-From: Justin He <Justin.He@arm.com>
-To: Marc Zyngier <maz@kernel.org>
-CC: Oliver Upton <oupton@kernel.org>, nd <nd@arm.com>, Sascha Bischoff
-	<Sascha.Bischoff@arm.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, Joey
- Gouly <Joey.Gouly@arm.com>, Suzuki Poulose <Suzuki.Poulose@arm.com>, Zenghui
- Yu <yuzenghui@huawei.com>, Fuad Tabba <fuad.tabba@linux.dev>, Steffen Eiden
-	<seiden@linux.ibm.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "kvmarm@lists.linux.dev"
-	<kvmarm@lists.linux.dev>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-rt-devel@lists.linux.dev"
-	<linux-rt-devel@lists.linux.dev>
-Subject: RE: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload
- request
-Thread-Topic: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload
- request
-Thread-Index: AQHdiulg6R9no447EEGvJlNvLa/mx7dbGwwAgADDUqA=
-Date: Mon, 14 Dec 2026 04:15:23 +0000
-Message-ID:
- <AS2PR08MB9786F4DD05C54129615C33EDF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References: <20261213100043.741587-1-justin.he@arm.com>
-	<20261213100043.741587-3-justin.he@arm.com> <877bhdnq6n.wl-maz@kernel.org>
-In-Reply-To: <877bhdnq6n.wl-maz@kernel.org>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=arm.com;
-x-ms-traffictypediagnostic: AS2PR08MB9786:EE_|DU5PR08MB10679:EE_
-x-ms-publictraffictype: Email
-client-request-id: 0a6fba09-9295-4e97-8d45-c0f50fdb5218
-request-id: 03c2599b-53ca-4e92-0c91-08df5998dfe8
-x-ms-office365-filtering-correlation-id: 03c2599b-53ca-4e92-0c91-08df5998dfe8
-nodisclaimer: true
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|10070799003|22082099003|18002099003|38070700021|10067099003|261028144727099003|261102123227099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|11063799006|56012099006|4143699003;
-x-microsoft-antispam-message-info:
- asWEf+1FhDOzVnOhP3hsbSmF5OPxePh1wk1ogV9qU1ijGSJR0rel8I8wJyav7+FD/ZVN//MZLwSaBRPxD4xoT2J46OvdEy/ByC/Qaox/MiLlFwsRC+F1ryaVqmsdUQ3UPcSwPi+2AEjYfQe+hQaZDgfEC+UuIU9jmtU5c+ZLZlbsons/OBRGyk8O+15BhVqbI98kiIlLiYw5EIxdLaZubCKlVZqSFwTe+J9+27r9yOMG5zOsd/N58p3rGWpctF0kgd5G1dKnq0bdzScytMX6bRM62hI4xqS7CJDhalbmieI2X7R525KJxRTnZIeJQb5XOm1XjAEWg3gkaRJMtYR1vyMvj2vqJZlMvEGeusw/ggHLbyQXZyIBpG07lLSH0EIlg5QOl9rL7bEUGbJopRx1QuBnjy244U0B59QCx/nia1hyjHKynq8H0h3NrrM4WFsKZhKV9n0s5lBD5sU5OORcGvFU/whrgePGWty0jdXTlsMS61y4b9Wlr2Twww5YrBoLF3sp3vwMl5SstmOuNURFZXElw3K9pI8yGFk5jWomnmBLBQ3vvOlThtQGEiiqflN+onzhmhKszrALcvXMojWjH/El+MTJKpvKcVsXUTf75LrxBCFelN4rHrvuICE6n7hfqlrHUatqovtrRCnlH6RwXLfVzRWnIWkoErpiEoLJ5DM0XOLTVb5OOEaJzbYWLSci6vH6UPWKakFwDmMxiC+4nUhgl6Um+6cmr12p76ZZVrc=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(10070799003)(22082099003)(18002099003)(38070700021)(10067099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?X4wxdZ+ms+oxLxmrqNdIkcjI5N3wXELH6SATFtV9vcYJEzE7E2K5VMpTUh?=
- =?iso-8859-1?Q?SEhkMj/nL0HPoGUsHjzUQRGwv9AebypJSvKetnRBDxh9awpFIT9CrEPNnK?=
- =?iso-8859-1?Q?gAo9JEsW6pCigBX/oH1tptBxsOBZnrFBUQYlo0ZvZMTqQjHHEmkTXWl2UL?=
- =?iso-8859-1?Q?6J5LR+T16W11f9w4uikt6Xq3AN5RdsLpZvsB42YPMN1ExUW5QkC5T0aCV9?=
- =?iso-8859-1?Q?vEI9sS+BbpPmPWYzC/l/NFSKg3rPXMGm2oPnjaRa4+9B3n/OyDvWE8Wu7c?=
- =?iso-8859-1?Q?33kUiWovHEMoUGpIPvtxqr9bUR5aGnG9Gp34YmW5+NYVP1yLqtyq/BEbbX?=
- =?iso-8859-1?Q?D92rpCx4bcUii89GyveLg4+5uMX9VgJszNVt/M/m5rx2ClsY4FZGurZN7X?=
- =?iso-8859-1?Q?a06gB2NhJQdwfQU7rl5LdAR1G9ptZQTOyArlY0OjYgjeIOmVvRc9zotoVH?=
- =?iso-8859-1?Q?3oeprWJNcRnhMnNfR/I2uu8MBCzmvbZGZHyFwEQA8TdxkOzhq8GoERsgUE?=
- =?iso-8859-1?Q?YVHUtdEV0ZknG374orv8FY60yT3QMhKGGmn3fFbx6tWCbGwGJW6N6/Q40d?=
- =?iso-8859-1?Q?nrBFVeo659m4znuQc4o3FwXgIKu+Glc/xuLXqqCak85pVJJPsqnLwk4i51?=
- =?iso-8859-1?Q?tppsR/u/wU8HwZyv9MsoCbHvhlTk0aW13vMkGPkXKC6m65aMLF60qKgFid?=
- =?iso-8859-1?Q?W/n3gYptiOy/OT5kb4UMuD2BnDoqOyHOFAIh2EPhLNHZ7+o8Ql8w6met/4?=
- =?iso-8859-1?Q?RrPgO72vx4G2kBE54YlW0uOoGg5pcIGmmslhmqJh5qGU3Y1oUBlDYMdOJP?=
- =?iso-8859-1?Q?Hub2jeLHknM1s2SibURSBl5osaxyYDXuma2Kj/4++2G6hNOsAbeiNh+Uuf?=
- =?iso-8859-1?Q?OBYziRJgb/gvg2vPQQc+T9GtypesG7yGmgOZDZ1MAsc/csMX7QpbXtUPuL?=
- =?iso-8859-1?Q?JLKRrSCmURNZusa5B1Ib5OqtYMb+EIIYNS0Nikrday9BYbhy8Xxz9PtDth?=
- =?iso-8859-1?Q?EVQx46kz4F9Pth2ZN8H9iYC6lntsJsoJInoANSrHYLbqyr0AaSMBFpVdk/?=
- =?iso-8859-1?Q?cp9CzP5Rwjo+550nxpqSC5b4wxu1mBRO9TC+HPm04WCDU/3wqZa7R2ebwH?=
- =?iso-8859-1?Q?ThNnkJ/1lK8a0ZZqYyYIRBhxbON3ZHK0f0CsVKWo8y+Ql0O4qQSrDW5MYA?=
- =?iso-8859-1?Q?sdG6u6yx2yH1P/4E1IX42aLj7vXSC84x16v5n6qX7Nod5uudRTYY1J0Th2?=
- =?iso-8859-1?Q?NMGrac4o7Kgoqz7VZtAR34i6HxqAL3MAT640QAMK27wb2hyPOsr0SnEWg2?=
- =?iso-8859-1?Q?ZZCBNtrxH4jrN4igLLpc8ruAHWUFp3oCYMpgxtgAvgjTgvkCaPCv/o1xpv?=
- =?iso-8859-1?Q?wPehev3po4rEmcjnF7ylQsleRxlL16ptpBQjjgL4QYS+BYLT68H27E29jK?=
- =?iso-8859-1?Q?I6iP01HylD8j4XE046INcPgUwi5iERVoxr12JQpSQFVASq3iJyYoP+k7Ah?=
- =?iso-8859-1?Q?ktMLzQsizdk1c4YQGBqYvm1LLHNmFW3hdtVkxrn+FOoYHbIEQdEk8U6qRk?=
- =?iso-8859-1?Q?Ip4Fsft/rW2kxmsL2Rj04qIu/Akv83vTwj0GBGSuQrF8yWuZ5h3Q2lrQtE?=
- =?iso-8859-1?Q?QRVUaBGgYwx0szBsOfYXWZdFarkFvF1tNzoBI5E2vIBKRfyAT3OlJUY4BD?=
- =?iso-8859-1?Q?W2sY4zQ3l1Qng39s/jQ+D3mc/vHmFUJ9G9Yh7WMJYcFU5b2tuZFzcQ7scK?=
- =?iso-8859-1?Q?RP1+fBp5aJ2Quvi+t4iJaKfG96pDO29aWopsjdJuA/imAhoAe5leIGD3GX?=
- =?iso-8859-1?Q?6lC/bgCGxgUxNdoMkWY7JL9LPQBKaIeJHi2dtkTuCcW2xf294rEk?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HRD4/p4f;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LXEcl4ok
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3fC7m052928
+	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 05:18:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	2lBZ9hYaNCsVPFsyzbQx3QCgI4iXj0lzClofX8DiUWU=; b=HRD4/p4f9kU46PGm
+	TK+lGsH+tohJoQgvwWcnk4CzQk3bXLOrug06lV01wB4f7UIVZ5TBtdac+ErtwE/q
+	ZxI7RKvy+3sPcoeex91qVIxKBbP9B+qKKZFJP2qRUA29UTBe85VGG3wUIuxPcQue
+	HDO2Z6LyqYCInp1hvZDGkis7stcYHaPtnB3yV3aKxB7BCPXBd2saDXQSS21hH9Gu
+	QVpYVUD8H/vQqyxJCvwXglWYj0Ij7a+V3gw3CYeU6eWFLW0g0qgukO+5nF0vxKhj
+	JlHATDT5xkj2+hH//Q9jfKnb87eC4ijCOxq7UbFvZdPUZMN/JSYSVVganvY5xrG8
+	Qxtdpw==
+Received: from mail-yx1-f71.google.com (mail-yx1-f71.google.com [74.125.224.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyj34ehh-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 05:18:34 +0000 (GMT)
+Received: by mail-yx1-f71.google.com with SMTP id 956f58d0204a3-6798fd97f3aso5330096d50.1
+        for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 21:18:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797225514; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DiyShSpx4oczM/6+Aas0uLBW27LxSzjllmRWUyzyG+3Hbsr0+kZ8aGC1dmWd95a6Vh
+         VlYpNPHaBxqU6XyH8Q/UkxoG+dizaaB+kfWrUELGhYfIbf4tKlrLiQZVl+TLf01Fd8f8
+         Gq4AiGux/HsZpyX5ECeQUdmaeMIwcAMUIdsI7tIpwJiOKfUXvkUpYJRqSXJG+WLSUJUw
+         7ux5xb84aoroqP+9+svIppft7ze2EDP45WJi/1aTmJj6ELhw+GqjwSeV2RstvjauHraE
+         LEs4FIa9lZc6aFo0PbeNjrzkC6AATse+beGQAHcu7tFsSWL6kfatO+rkWGqw3CbvB7Mf
+         8Phw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=2lBZ9hYaNCsVPFsyzbQx3QCgI4iXj0lzClofX8DiUWU=;
+        fh=xLMIvr/pz7G9CQ2ZglJuqJ3UVqzLRcz1lQUUc1vwAR4=;
+        b=cVhLLvno2US9Rt4d0JqELulwWhfgR5z26DDHHof+qkXjHqDfBNiON84J418M8fCyKA
+         9QwNRILfHSe9FI/5LL1ktvnWaNGFF7TmhXXU0Ya6FY12/U9jasv2RPQ92miYx2wMZwJH
+         fvrZ7mUjHmQkGqovqcVbLP9jKKxI8QVt5JEZ5/iM/0SRchLwv+TAW+U1tPK6cuLr0251
+         uu1sxnd8wrVbWH5T/9uKKtRMzN8OyIqx1AMKBwGHzLHBZ6x6+ijAxIXhngmA0ThntOkM
+         LTniDRRgUdAacRdzfZoVvL+KvGxEJIa5Mh+YG1taiOjZAQRp3+cZlk2QfYU4WfcGy5SF
+         M/zA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797225514; x=1797830314; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2lBZ9hYaNCsVPFsyzbQx3QCgI4iXj0lzClofX8DiUWU=;
+        b=LXEcl4okCNJjrHyuppW3bxPFT9laRzf7PVkbPj+XLaO+9AMa1nj165LYAuJ32ro1pB
+         r19895l95lZ482PXd4PdK3xqvdc5hXRN5UktG6iO2ZS+C5ilOChZ2ym7NzLrmiLerx53
+         IClD1ByZMhQGzQ+vvsD2xisXkf8hv6x1RDba8kXakdkxp/GKYfqAYGusTtCXiN1Ag1Ko
+         DGlr/K+Nf94tRaSi23AZHz6UbSNrVbX3/4N12VHVz/U34dcDJS9R8WraVykXQD8UU2wo
+         SABzAyple5Yj+fnXXCcY7qg0U+a5578Bk4OViooXUGB/yGKnzxZQSSJOhleU9zFVTtct
+         4PSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797225514; x=1797830314;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2lBZ9hYaNCsVPFsyzbQx3QCgI4iXj0lzClofX8DiUWU=;
+        b=tUykdohFhUk2Vr8QvvQzYUWUtK/2Cb7YDglh9KwgEA9ht8f5fj4FjoTasQxrBGgrII
+         Sxu4krsyRpPDI21LkrZxk9TYAp+3TwtPKvUx14Pvo6usX53BKJwjeNOYAJRU9wbOLtS2
+         8SkczdFCv3wF2lIpb2LkLoDO1u8KSoYWXAqBGtp5C/Fn20I5w1K77CV/tQWgYVeHi7V0
+         31FEUij4VIevkMS2zXsUBWk5IoLD8iimXywENKoo7VPU/woCguTK2E+XlPh2nZZdfmYT
+         l/qET2b1FHjC0MWrWFEiZaExMvf0OYkzdRukacBZCIn2xHx2nQRht2j/Lbg9M2WqctbH
+         fVQA==
+X-Gm-Message-State: AB4q+uFk9AMTAc2a4aeHi0GcaApCAZntcH0DC+goic1QwKcsSOtbViyY
+	n1pLJ8c0dEUQ0DrPqchELtzbJ0GcwBjPsT+XZ9G+ObcU9SeFqkz+fco9Rw5HMVek+P6hnAax21k
+	RX5R2z8CCpghr1E7lcFqYUgMZsPZZevTNugtiD23lzk99Bxac/9nVAkh7NkozU2D5MeWZzlTbnv
+	XGO70xjaMGlbphHptedzRyNGRv23h5bAAHuhqkmKLm96xb
+X-Gm-Gg: AZFdTZfMO2O8XsHnIe2LugMnO7pvaXXwYfcvTA2LG8oRoY9AqhuhqeimIiDb5hCX1dO
+	w+fqOb+BXMGS8BBXNjWdM21fxyMroGLmRhX5+nuhwmEDF9Oli0Pg3SIAO7CweTzo7wR4pDLZWTx
+	DOJBcCTJ+H4bm4Fn6UJ2P2qbOraHIWIGVzsVgsck/mR+Bqkwy+PW7D7/DshA==
+X-Received: by 2002:a05:690e:14c8:b0:680:67bd:e0ae with SMTP id 956f58d0204a3-68067bded69mr1983751d50.161.1797225513528;
+        Sun, 13 Dec 2026 21:18:33 -0800 (PST)
+X-Received: by 2002:a05:690e:14c8:b0:680:67bd:e0ae with SMTP id
+ 956f58d0204a3-68067bded69mr1983743d50.161.1797225512824; Sun, 13 Dec 2026
+ 21:18:32 -0800 (PST)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -156,69 +126,232 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS2PR08MB9786.eurprd08.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 03c2599b-53ca-4e92-0c91-08df5998dfe8
-X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 04:15:23.5581
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: qXYUViRkPl25C3ny0ZwvQAcDPY3XgiqROviV6urXZa3SamBDA9qYI2PRlmuQv0Rgdj6tjsGSe1RY4oSeZaGObw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU5PR08MB10679
+References: <20261211-safety_fix-v3-0-b083bfdba935@oss.qualcomm.com>
+ <20261211-safety_fix-v3-2-b083bfdba935@oss.qualcomm.com> <sashiko-outbox-265208@kernel.org>
+In-Reply-To: <sashiko-outbox-265208@kernel.org>
+From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 13:18:21 +0800
+X-Gm-Features: Aa3M54oMwdeR9z6IyvmZ7NVLAppcKmnOUfgBFDUQYf5dh1VLwJsa_QKf2PNCQ-o
+Message-ID: <CAPTcHHQNuQPBm+2cXmkRFgcXHVw1eoyqYDn29-w_363FyUJaYg@mail.gmail.com>
+Subject: Re: [PATCH net v3 2/2] net: stmmac: fix MAC safety IRQ storm before
+ handler registration
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-GUID: Ve1Po4r1PxB9mqLNbokc9VZ0LUHdS5I7
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyMCBTYWx0ZWRfX3SM2KlMS3gnf
+ H1h/2LkolcfdBG+2DokXeuB+MB5Q2t+I99eAfkxr/cdZu+mDAU072OJcjrqJ99y3P77cg2iGkee
+ V+0B5mFlN93l5cHNnmLRSPkZKRn/kFM1Fg05Y/80F2oa6XFuwfgrz6X5DsY4XkhOniNNHEavi3L
+ x6FA8uGd6EEy5kdnqQl4UmSv/18Mm7uQcv9EjaG8vICPKoe/jinFAlGRiEpsVAsFZEFKVlD6q6q
+ 4OmGA/9rB8u62Lfb7N/Ew8Db1bko7Xzvqql6Iy6d2d61QwAmngxXhs9UnT8fzLibiuC9JPKsk7k
+ K8sdP9fid5p6hik01ALjm37Wj9PWdNDTW5U4Gxq2penHRCvR7q+e47d1rQw9xhNJjXnnai5t1aQ
+ kCwSgL+DOWARFIMufy/Lv2N7jLwRPbFhtJI0g0Lkxgb0GvXzBgqt3noNbbIGK84xQRb5z7oLviP
+ 2v3EWD/rTotCnL3lNng==
+X-Authority-Analysis: v=2.4 cv=M4HYuCws c=1 sm=1 tr=0 ts=6b1f7c2a cx=c_pps
+ a=ngMg22mHWrP7m7pwYf9JkA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=yOCtJkima9RkubShWh1s:22 a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8
+ a=gD_wtAUZ5gtBTBxIBoQA:9 a=QEXdDO2ut3YA:10 a=yHXA93iunegOHmWoMUFd:22
+ a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyMCBTYWx0ZWRfX1C2aw3Q8ax4c
+ otz12W6OOizNIXQL/Adn2DH239bKM0aHiCQvR/CVak21+kfB/MBSV6duSt8Y5UpdHxWWKvBDaRD
+ Mp0N83IhUYnuIKcqmA8JB2jTottniR4=
+X-Proofpoint-ORIG-GUID: Ve1Po4r1PxB9mqLNbokc9VZ0LUHdS5I7
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 malwarescore=0 priorityscore=1501 phishscore=0
+ adultscore=0 impostorscore=0 suspectscore=0 clxscore=1015 bulkscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140020
 
-Hi Marc,
-
-> -----Original Message-----
-> From: Marc Zyngier <maz@kernel.org>
-[...]
-> > diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> > index a148e80d0aef..6b5587330ae7 100644
-> > --- a/arch/arm64/kvm/arm.c
-> > +++ b/arch/arm64/kvm/arm.c
-> > @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu *v)
-> >  {
-> >  	bool irq_lines =3D *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF |
-> HCR_EL2_VSE);
+On Sat, Dec 12, 2026 at 4:21=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] net: stmmac: unbalanced phylink_stop() on irq_error in
+>   __stmmac_open()
+> - [Medium] net: stmmac: dwmac5_safety_feat_config() fails to drain
+>   MAC_DPP_FSM_INT_STATUS
+> - [Medium] net: stmmac: safety_lock shares cacheline with hot priv->plat
+>   pointer
+> - [Medium] net: stmmac: unconditional safety_lock in
+>   stmmac_safety_feat_interrupt()
+> --
+>
+> commit 7f00a2fd5d71b8fd778769a100157864974e443f
+> Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+>
+> net: stmmac: fix MAC safety IRQ storm before handler registration
+>
+> This commit reworks DWMAC5 and DWXGMAC3 safety feature configuration to
+> disable and drain safety interrupt sources before IRQ registration,
+> re-enabling them on link up and suppressing them on link down.  It also
+> adds a spinlock to serialize safety register accesses with the interrupt
+> handler.
+>
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c b/drivers/net=
+/ethernet/stmicro/stmmac/dwmac5.c
+> > index 37e70b82c8b56..3804ce4a624da 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
+> > @@ -204,8 +204,42 @@ int dwmac5_safety_feat_config(void __iomem *ioaddr=
+, unsigned int asp,
+> >       if (!asp)
+> >               return -EINVAL;
 > >
-> > +	/* Leave WFI to reload the vPE after an IRS enable change. */
-> > +	if (vcpu_get_flag(v, IN_WFI) &&
-> kvm_test_request(KVM_REQ_RELOAD_GICv5, v))
-> > +		return vcpu_can_run(v);
+> > -     if (!safety_feat_cfg)
+> > +     if (safety_feat_cfg) {
+>
+> [ ... ]
+>
+> > +             /* 2. Disable FSM parity/timeout and DPP */
+> > +             if (asp > 0x1) {
+> > +                     value =3D readl(ioaddr + MAC_FSM_CONTROL);
+> > +                     value &=3D ~(PRTYEN | TMOUTEN);
+> > +                     writel(value, ioaddr + MAC_FSM_CONTROL);
 > > +
-> >  	irq_lines |=3D (!irqchip_in_kernel(v->kvm) &&
-> >  		      (kvm_timer_should_notify_user(v) ||
-> >  		       kvm_pmu_should_notify_user(v)));
->=20
-> Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
-> doesn't seem to require this stuff. Or does it?
->=20
+> > +                     value =3D readl(ioaddr + MTL_DPP_CONTROL);
+> > +                     value &=3D ~(EPSI | EDPP);
+> > +                     writel(value, ioaddr + MTL_DPP_CONTROL);
+> > +             }
+> > +
+> > +             /* All-zero cfg: disable-only path, return without re-ena=
+bling */
+> > +             if (!safety_feat_cfg->tsoee && !safety_feat_cfg->mestee &=
+&
+> > +                 !safety_feat_cfg->mrxee && !safety_feat_cfg->mtxee &&
+> > +                 !safety_feat_cfg->mrxpee && !safety_feat_cfg->prtyen =
+&&
+> > +                 !safety_feat_cfg->tmouten && !safety_feat_cfg->edpp &=
+&
+> > +                 !safety_feat_cfg->epsi)
+> > +                     return 0;
+>
+> [Severity: Medium]
+> Should this also drain MAC_DPP_FSM_INT_STATUS when asp > 0x1, as
+> dwxgmac3_safety_feat_config() does for XGMAC_MAC_DPP_FSM_INT_STATUS?
+>
+> Without reading and writing back MAC_DPP_FSM_INT_STATUS (as
+> dwmac5_handle_mac_err() does), any MAC DPP or FSM fault latched at boot
+> or during link down keeps MCSIS asserted in MTL_SAFETY_INT_STATUS and
+> DMA_SAFETY_INT_STATUS when stmmac_request_irq() runs, causing an
+> immediate uncorrectable safety IRQ and stmmac_global_err() reset.
+>
+Yes, this is needed.
 
-> Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
-> doesn't seem to require this stuff. Or does it?
+> [ ... ]
+>
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net=
+/ethernet/stmicro/stmmac/stmmac.h
+> > index fcc395321816f..ab593d251a23c 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> > @@ -300,6 +300,8 @@ struct stmmac_priv {
+> >
+> >       struct stmmac_extra_stats xstats ____cacheline_aligned_in_smp;
+> >       struct stmmac_safety_stats sstats;
+> > +     /* protect safety register reads/writes */
+> > +     spinlock_t safety_lock;
+> >       struct plat_stmmacenet_data *plat;
+>
+> [Severity: Medium]
+> Does placing safety_lock directly before plat introduce cacheline false
+> sharing with the hot read-mostly priv->plat pointer?
+>
+> xstats is ____cacheline_aligned_in_smp and sstats is an exact cacheline
+> multiple (four unsigned long[32] arrays), so safety_lock and plat land on
+> the same cacheline.  In single-IRQ mode (priv->sfty_irq <=3D 0),
+> stmmac_interrupt() takes priv->safety_lock on every RX/TX interrupt,
+> dirtying that line against CPUs dereferencing priv->plat in stmmac_xmit()
+> and NAPI paths.  Moving safety_lock to a cold area of struct stmmac_priv
+> (for example next to sfty_irq) would avoid this.
+>
+Ok, will move next to sfty_irq.
 
-GICv4.1 needs this too. I reproduced it on a GICv4.1 host with
-WFI trapping forced and halt_poll_ns=3D0. A Group 1 vSGI failed to
-wake the target vCPU in all 10 runs.
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
+s/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > index 15a3fa41879c2..ea09994084ace 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+>
+> [ ... ]
+>
+> > @@ -3152,8 +3186,10 @@ static bool stmmac_safety_feat_interrupt(struct =
+stmmac_priv *priv)
+> >  {
+> >       int ret;
+> >
+> > +     spin_lock(&priv->safety_lock);
+> >       ret =3D stmmac_safety_feat_irq_status(priv, priv->dev,
+> >                       priv->ioaddr, priv->dma_cap.asp, &priv->sstats);
+> > +     spin_unlock(&priv->safety_lock);
+> >       if (ret && (ret !=3D -EINVAL)) {
+> >               stmmac_global_err(priv);
+> >               return true;
+>
+> [Severity: Medium]
+> Can stmmac_safety_feat_interrupt() return false early when
+> !priv->dma_cap.asp instead of taking safety_lock unconditionally?
+>
+> In single-IRQ mode (priv->sfty_irq <=3D 0), stmmac_interrupt() calls this
+> helper on every RX/TX/MAC interrupt.  Because
+> stmmac_safety_feat_configuration() skips safety_lock when
+> !priv->dma_cap.asp, devices without FuSa support now pay an unnecessary
+> atomic spinlock (or rt_mutex on PREEMPT_RT) on every packet interrupt.
+>
+Make sense, should return early when !priv->dma_cap.asp.
 
-The target enters WFI with VGrp1En clear. Another vCPU enables
-Group 1 and wakes the target thread. But vgic_v4_load() returns
-early while IN_WFI is set. The thread can go back to sleep with
-KVM_REQ_RELOAD_GICv4 still pending.
+> [ ... ]
+>
+> > @@ -4288,14 +4309,14 @@ static int __stmmac_open(struct net_device *dev=
+,
+> >
+> >       stmmac_init_coalesce(priv);
+> >
+> > -     phylink_start(priv->phylink);
+> > -
+> > -     stmmac_vlan_restore(priv);
+> > -
+> >       ret =3D stmmac_request_irq(dev);
+> >       if (ret)
+> >               goto irq_error;
+> >
+> > +     phylink_start(priv->phylink);
+> > +
+> > +     stmmac_vlan_restore(priv);
+> > +
+> >       stmmac_enable_all_queues(priv);
+> >       netif_tx_start_all_queues(priv->dev);
+> >       stmmac_enable_all_dma_irq(priv);
+>
+> [Severity: Medium]
+> Will the irq_error path now call phylink_stop() without a matching
+> phylink_start()?
+>
+> If stmmac_request_irq() fails during stmmac_open(), the irq_error label
+> still calls phylink_stop(priv->phylink) -> phy_stop() while the PHY is in
+> PHY_READY, triggering WARN(1) in phy_stop() and unbalanced
+> sfp_upstream_stop() / phylink_pcs_disable() calls.  Since nothing after
+> stmmac_request_irq() jumps to irq_error, phylink_stop() can be removed
+> from that cleanup path.
+>
+This is a regression of moving stmmac_request_irq() ahead of
+phylink_start(), need to fix.
 
-We do request a doorbell on GICv4.1. But the GIC may use the group
-enables from the last time the vPE was scheduled (IHI 0069H.b,
-section 8.5.2). If it does, it still sees VGrp1En clear and may
-skip the default doorbell for the vSGI.
+> Also, the commit message does not mention reordering phylink_start() and
+> stmmac_vlan_restore() after stmmac_request_irq().
+>
+Will add this information to commit message as well.
 
-On GICv5, vgic_v5_put() doesn't request a doorbell at all if the
-IRS is disabled.
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-safety_f=
+ix-v3-0-b083bfdba935@oss.qualcomm.com?part=3D2
 
-I'll handle both reload requests in v4. I'll also fix the race on
-v->arch.sflags that Sashiko pointed out.
+pw-bot: cr
 
-
-___=A0
 Best Regards,
-Jia He (Justin)
+Hongmei Xu
