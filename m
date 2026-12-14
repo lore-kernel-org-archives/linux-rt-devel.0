@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262787;
-	b=IhB9s3xq9OwrCQGfEoC5j0iEdEhaEx3gNPBaclfTyN3LjJu+B8CUQpMFTdl+cgtcaqPK
-	 fiNB35QaWxzIHN1/t16eWRLD5RjibnnIre+byiXe3hFnCWmvouKlzByxHw23v2wz4HBN2
-	 AA1jIA1aY6AiUvjfkssNDhZkMlLO3/qD3z6SALAfczefq+JyAPyC10W2Hqb/350K3KItC
-	 KWwmfkfcCIXzPMSP2NmiAlX6LF2V3uJ6CQu4rOI8LokdIKHNWSE0oQvp0zY8labGcJ6QK
-	 Uq0HE3kSJMulFNatGssNQ2dkU8yZrWuHRNLDtUa44f1R6rYn4t2gYioYmayKEWrxsjQ==
+	t=1797263019;
+	b=KZbmqE4/MrvWoDbny2VJfYF9oeFN3ir93IcXk18buBN1GUtR7Qjgtvb8rxLfn5aoSeBL
+	 L3DIkMJ3th/rGzpg3E96Ls36l3MnyLGG4CF+WhFfcLZgYv8W+gASJJeqFCOLT/p0LUj8/
+	 vlzI8UKFvXkGk91cB/+yKFEJSRuZEwoDNEa6vfn+r+CuSEATv3e1qTZoK9/z1CQv6LI0h
+	 29XG+HVPNopy6RYngDOM8vQO9vRVT7dbiIzgG88e2DwcUvk/axrjWR9daZFzf9gfsd7V4
+	 J9ZwJEXWVnvyfvv4sHh9gznn5FwzyHLGplBShNo2bn5bL6+pupMrIiovUEKiBUh+Gkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263019;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4ZOkh+gimkWvO9hr25xIO4AqwMno8d6rImfKnbEwieY=;
-	b=EjwxCB0w4XtW44wWrPChObu7LC02Nsz5c4aY/4oBUMDJ+t6/IAtwwgm2ryoj+SI3dUAP
-	 m1/ceM5v8zq4v3bStZj3EQcR2VEndfxxlH3XJocJclJ3BbfBQ9uwIWbeS4CgFiACUmu/3
-	 1KvxJHHhjpeTBdLp7HHsLRgY3/2oEL4Nm+yAuFUnZiBKVu5Oa2nBsdwHR4lacPNzWZtsZ
-	 K3F+fwTadxr0qqdV69vtONXY65I8Zb7/ZQ+IL62TABIgo+7udyeiBsJmOI6Es0E9CQEYp
-	 xlPVdcXCbCZeNosMzBuvuHnHbkEkEWbQCtsZ9xW0XZSAoCLBjno/mqD4m5G2qbKqFJA==
+	bh=mEkuRxwVKE+mZag+kx0uUQaLgpCYY2qQoVWkREZWSYw=;
+	b=hL5B/73NFhVv5l4dJLWI8GJawuMcjRmziiSuOGUekGQrWrl/WqwUiLt1AzXmYQyKdcWM
+	 vyhYbnMpHhD553z3r203mAtTU+EaQVvCUf950uTYt+Mx4hODaDKiDbW/mM9f6JI80ofBt
+	 Wt/3fpIANRmeP70/57zF+fk/WSI6f5qUAwiB4IZmgZyarD/M+iLrxmh9C48kKTKXL8+nw
+	 A20dq31iwb65e71Uw1rIS3gQAhqsUgr/EstZdjqMYVOT/W6hLed/YlfHjVFCyL0kNNmiZ
+	 BQ0ZmmZy1ZizGvqHfbg7msm4J1ez9yREzVLbn+KCDdam+u3+iDAZyg6nviR9GAhfIvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+aO3mkT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V23L7CAh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3221606A33A;
-	Mon, 14 Dec 2026 15:39:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE7E5606A31D;
+	Mon, 14 Dec 2026 15:43:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+aO3mkT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A5DA1F01564;
-	Mon, 14 Dec 2026 15:39:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V23L7CAh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B2AA1F00936;
+	Mon, 14 Dec 2026 15:43:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262787;
-	bh=4ZOkh+gimkWvO9hr25xIO4AqwMno8d6rImfKnbEwieY=;
+	s=k20260515; t=1797263018;
+	bh=mEkuRxwVKE+mZag+kx0uUQaLgpCYY2qQoVWkREZWSYw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M+aO3mkTkZxVVadxDH52UQZl6emMUbEq7VlTeVSRQy3gzQ+hAb8VK5axr7cOmtwGP
-	 FWc5WZKgs3xys+0pPy42Cb9NrsXgFR6qCrWgjN0LqBkbViKiAu0zzQaQx/bYhYnpCq
-	 2A19l/0+72/QSgCia8g3Le5gVLmeXnRLWVvm1d9E/8pOtl1Ayn/mq4qAJ7nI9cq6Zn
-	 i9Jnfgmtmpd7B8TH/vspaKURu4Fa/hxKU5TJ07qRH3Pi5dv9mlEo/VjnlPMv6gZLzy
-	 B1O/Gl4eekzm/WDud7+/RPttqMEMWTcJ6P8v97qfWb9veyoFB7dRQ8QJKlK6v/u1KW
-	 q/jlrtFNMEgSA==
-Message-ID: <sashiko-outbox-268904@kernel.org>
+	b=V23L7CAh/1SO8boU26HRK5VfdONakFAl+K83GDYWnWtHauGwrpqvrsXQx0cW8sa8+
+	 dVDMK4pIxMvNdoBb9xZxZyNcNCi9yBaMBxc87yxO70NkdkYn1iNG6q5Zx+ilkPKbgT
+	 /vyqdO2laKsytmGOY8MrRY/kfySimg0G7RAWvwHQP3P8ZqJxFRaKqkH39oPubN/X+i
+	 2gm3jlvn4snU54eIGb2eCjj2c2URGnikd3L4nKEYSD/PbkROhLU4oht4MmG1W2TVBF
+	 GCAL8jKhgQSAFXGzzm/n4LM+a65v1r9NRQxfoU3pfUccmDogt5BT2uS6OAf9h878Al
+	 TSa1+YcE6bT1A==
+Message-ID: <sashiko-outbox-268909@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 18/58] selftests/sched: Test SCHED_DEADLINE
- bandwidth across a root domain rebuild
+Subject: Re: [PATCH v16 20/58] selftests/sched: Test the root domain rebuild
+ in deadline_bw_test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <87c8d42265a6fa725cd9e8c8dd1fca74704dcbc7.1797258820.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <aaa2f53b002e852a74bb4c00d009379f11b3f35b.1797258820.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <87c8d42265a6fa725cd9e8c8dd1fca74704dcbc7.1797258820.git.mathieu.desnoyers@efficios.com>
+ <aaa2f53b002e852a74bb4c00d009379f11b3f35b.1797258820.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,132 +61,173 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:39:44 +0000
+Date: Mon, 14 Dec 2026 15:43:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Low] selftests/sched: sleeper() races /proc/pid/stat S state against
-  rq dequeue
-- [Low] selftests/sched: report() maps setup failures to KSFT_FAIL
-  instead of error
-- [Low] selftests/sched: pick_cpus() truncates >4095-byte sysfs CPU
-  lists silently
+- [Medium] selftests/sched: hotplug_departed() 0-lag race and
+  asymmetric-CPU failure
+- [Low] selftests/sched: main() possible-CPU check skips suite over 1024
+  CPUs
+- [Low] selftests/sched: death_zombie_hotplug() omits mv_state[0] =3D -1
+  on error
+- [Low] selftests/sched: hotplug_sleepers() omits 0-lag wait on setup
+  error
 --
 
-commit 00ff6299e76d4212e72d0bed926ea0d4eabee0e4
+commit 64d8d71fc1ed3b2f7b70fc001b21ab6e6294aca5
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-selftests/sched: Test SCHED_DEADLINE bandwidth across a root domain rebuild
+selftests/sched: Test the root domain rebuild in deadline_bw_test
 
-This commit adds deadline_rebuild_test to verify that departing
-SCHED_DEADLINE bandwidth is removed once from the right root domain when a
-root domain rebuild or cgroup move happens before the 0-lag time.
+This commit adds eight test cases to deadline_bw_test covering root domain
+rebuild accounting and sched_setaffinity() versus sched_setattr() races,
+along with a possible-CPU limit check in main().
 
-> diff --git a/tools/testing/selftests/sched/deadline/deadline_rebuild_test=
-.c b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
-> new file mode 100644
-> index 0000000000000..3e1f44ba6b633
-> --- /dev/null
-> +++ b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
+Link: https://github.com/jlelli/sched-deadline-tests
+
+> diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
+tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> index 3463364e9b460..e73c54c7f9811 100644
+> --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
 
 [ ... ]
 
-> +	if (pid > 0) {
-> +		char path[64], buf[1024], *p =3D NULL;
-> +		uint64_t end =3D now_ns() + NSEC_PER_SEC;
+> +static int hotplug_sleepers(void)
+> +{
+> +	int base =3D probe(NULL), after, i, ret =3D KSFT_PASS;
+> +	pid_t pid[4];
 > +
-> +		snprintf(path, sizeof(path), "/proc/%d/stat", pid);
-> +		while (now_ns() < end) {
-> +			p =3D read_file(path, buf, sizeof(buf)) ? NULL : strrchr(buf, ')');
-> +			if (p && p[1] =3D=3D ' ' && p[2] =3D=3D 'S')
-> +				break;
-> +			sleep_ns(NSEC_PER_MSEC / 10);
+> +	if (base < 0)
+> +		return KSFT_FAIL;
+> +	if (base < 22) {
+> +		ksft_print_msg("needs room for 22 probe tasks\n");
+> +		return KSFT_SKIP;
+> +	}
+> +	for (i =3D 0; i < 4; i++) {
+> +		mv_state[0] =3D 0;
+> +		pid[i] =3D mover(MV_ASLEEP, 30 * NSEC_PER_MSEC);
+> +		if (pid[i] < 0 || child_up("a deadline sleeper", 0)) {
+> +			while (i >=3D 0)
+> +				reap(pid[i--]);
+> +			return KSFT_FAIL;
 > +		}
+> +	}
 
 [Severity: Low]
-Can polling /proc/<pid>/stat for state 'S' return before the sleeper is
-dequeued from the runqueue?
+Should this error path wait for the reaped sleepers' 0-lag time before
+returning?
 
-pause() sets TASK_INTERRUPTIBLE before calling schedule(), and
-/proc/<pid>/stat reports tsk->__state without checking tsk->on_rq.  If
-p_has_room() or check_p() calls set_deadline() in that window, the child
-starts a live SCHED_DEADLINE period:
-
-CPU0 (test)                        CPU1 (child)
-                                   pause()
-                                     __set_current_state(TASK_INTERRUPTIBLE)
-read /proc/<pid>/stat -> 'S'
-set_deadline(pid, 600ms)
-  starts live DL period            <-- child still on_rq
-                                     schedule()
-                                       deactivate_task()
-                                         task_non_contending()
-reap(pid)
-  set_other(pid)
-    dl_task_depart()               <-- 600ms bw held until 0-lag
-
-When delta_exec is stretched enough (for example by VM vCPU preemption)
-that the resulting 0-lag timer outlives partition teardown and setup of the
-next case, the next departing() task of 400ms can be rejected with EBUSY.
+If spawning a later sleeper fails, the already-started sleepers keep their
+30% deadline bandwidth in the housekeeping root domain until their inactive
+timers fire.  Because main() runs hp_cases[] back-to-back without rebuilding
+the root domain, the immediately following hotplug_sleeper_switched() can
+probe a skewed baseline or fail its initial CPU offline.  Adding
+sleep_ns(3 * PERIOD) before returning would match the normal teardown and
+hotplug_sleeper_switched()'s error path.
 
 [ ... ]
 
-> +static int pick_cpus(void)
-> +{
-> +	char buf[4096], *online, *isol;
-> +	int cpu, nr, n =3D 0;
+> +	pid =3D mover(MV_THROTTLED, 40 * NSEC_PER_MSEC);
+> +	if (pid < 0 || child_up("a departing deadline task", 0)) {
+> +		reap(pid);
+> +		return KSFT_FAIL;
+> +	}
+> +	sleep_ns(PERIOD / 2);
+> +	/* Not asleep: its bandwidth stays until its 0-lag time. */
+> +	if (set_other(pid))
+> +		ret =3D KSFT_FAIL;
+> +	cpu =3D task_cpu_of(pid);
+> +	if (cpu < 0 || !cpu_hotpluggable(cpu)) {
+> +		cpu_set_t set;
 > +
-> +	if (read_file("/sys/devices/system/cpu/online", buf, sizeof(buf)))
-> +		return 0;
-> +	nr =3D last_cpu(buf) + 1;
-> +	if (nr <=3D 0)
-> +		return 0;
-> +	online =3D calloc(nr, 1);
-> +	isol =3D calloc(nr, 1);
-> +	hk_set =3D CPU_ALLOC(nr);
-> +	if (!online || !isol || !hk_set)
-> +		return 0;
-> +	hk_size =3D CPU_ALLOC_SIZE(nr);
-> +	parse_cpulist(buf, online, nr);
-> +	if (!read_file("/sys/devices/system/cpu/isolated", buf, sizeof(buf)))
-> +		parse_cpulist(buf, isol, nr);
+> +		/* Out of the class now, the task can be pinned to hp_cpu. */
+> +		cpu =3D hp_cpu;
+> +		CPU_ZERO(&set);
+> +		CPU_SET(cpu, &set);
+> +		if (sched_setaffinity(pid, sizeof(set), &set))
+> +			ret =3D KSFT_FAIL;
+> +	}
+> +	if (ret =3D=3D KSFT_PASS && cpu_online(cpu, 0)) {
+> +		ksft_print_msg("offline of CPU %d refused\n", cpu);
+> +		ret =3D KSFT_FAIL;
+> +	}
 
-[Severity: Low]
-Can reading /sys/devices/system/cpu/online or isolated into buf[4096]
-silently truncate the CPU list?
+[Severity: Medium]
+Can hotplug_departed() silently pass without exercising the root domain
+rebuild when CPU offline takes 50ms or more?
 
-pick_cpus() uses CPU_ALLOC(nr) to support systems with more than 1024 CPUs,
-but sysfs_emit() can produce up to PAGE_SIZE bytes (up to 64 KiB on
-64K-page kernels), and read_file() does not report truncation.  If a
-fragmented isolated list exceeds 4095 bytes, higher isolated CPUs remain
-unmarked in isol[] and get added to hk_set and picked for cpu_p or cpu_q.
+With a 100ms PERIOD and a 50ms sleep before set_other(), at most 50ms
+remain until the task's 0-lag time.  CPU offline can easily exceed that,
+letting the inactive timer release the departing bandwidth before the
+rebuild occurs, with no elapsed-time check to skip as death_zombie_hotplug()
+does with ZOMBIE_PERIOD.
 
-Using a 65536-byte buffer and checking for strlen(buf) =3D=3D sizeof(buf) -=
- 1,
-as deadline_bw_test.c:read_online() does, would avoid silent truncation.
+Also, on asymmetric-capacity systems, base_off < 4 is only checked with
+hp_cpu offline.  If the task runs on a higher-capacity hotpluggable CPU,
+taking that CPU offline while the 40% departing bandwidth is still
+accounted can fail with -EBUSY and report KSFT_FAIL instead of KSFT_SKIP.
 
 [ ... ]
 
-> +static void report(const char *name, int ret)
-> +{
-> +	if (ret =3D=3D KSFT_PASS)
-> +		ksft_test_result_pass("%s\n", name);
-> +	else if (ret =3D=3D KSFT_SKIP)
-> +		ksft_test_result_skip("%s\n", name);
-> +	else
-> +		ksft_test_result_fail("%s\n", name);
-> +}
+> +	mv_state[0] =3D 0;
+> +	pid =3D fork_child("a deadline task that exits");
+> +	if (!pid) {
+> +		if (enter(cg_q, getpid()) || set_deadline(0, ZOMBIE_RUNTIME, ZOMBIE_PE=
+RIOD))
+> +			_exit(1);
 
 [Severity: Low]
-Should report() use ksft_test_result_error() for setup failures instead of
-mapping them to ksft_test_result_fail()?
+Should the child set mv_state[0] =3D -1 before _exit(1) here, as mover(),
+sleeper_on(), and departed_owner() do?  Leaving mv_state[0] at 0 makes
+child_up() stall for its full 5-second timeout and log "the task never
+started" instead of failing immediately.
 
-Setup failures such as pipe() in test_rebuild() and test_move(),
-enter(cg_p, pid) in test_move(), or sleeper() failing in check_p() are
-currently reported as failures of the SCHED_DEADLINE behavior under test.
-The pipe() failure paths in test_rebuild() and test_move() also return
-KSFT_FAIL without printing a diagnostic message.
+[ ... ]
+
+> @@ -4909,13 +5702,26 @@ static int read_online(int **cpus, int iso)
+> =20
+>  int main(void)
+>  {
+> -	char buf[64];
+> +	char buf[4096], *p;
+>  	cpu_set_t set;
+>  	int i, ext;
+> =20
+>  	ksft_print_header();
+>  	if (geteuid())
+>  		ksft_exit_skip("needs root\n");
+> +	/*
+> +	 * The test uses cpu_set_t, of CPU_SETSIZE CPUs. With more possible
+> +	 * CPUs, sched_getaffinity() fails with EINVAL and CPU_SET() drops
+> +	 * the CPUs beyond. The last number of the file is the highest CPU.
+> +	 */
+> +	if (read_file("/sys/devices/system/cpu/possible", buf, sizeof(buf)) ||
+> +	    strlen(buf) >=3D sizeof(buf) - 1)
+> +		ksft_exit_fail_msg("the possible CPUs cannot be read\n");
+> +	for (p =3D buf + strlen(buf); p > buf && p[-1] !=3D '-' && p[-1] !=3D '=
+,'; p--)
+> +		;
+> +	if (atoi(p) >=3D CPU_SETSIZE)
+> +		ksft_exit_skip("CPU %d is possible: a cpu_set_t holds %d CPUs\n",
+> +			       atoi(p), CPU_SETSIZE);
+
+[Severity: Low]
+Does this possible-CPU check need to skip the entire suite on systems with
+1024 or more possible CPUs?
+
+Before this patch, deadline_bw_test only called sched_setaffinity(), whose
+get_user_cpu_mask() accepts masks smaller than cpumask_size(), so all 47
+existing tests ran when possible CPUs reached 1024 and online CPUs stayed
+below it.  Only the new sched_getaffinity() calls in sleeper_on() and
+affinity_vs_setattr() hit the nr_cpu_ids check, and deadline_rebuild_test.c
+already avoids the fixed CPU_SETSIZE limit with CPU_ALLOC().
+
+Additionally, this behavioral change is not mentioned in the commit
+message, and buf is 4096 bytes here while read_online() uses a 65536-byte
+buffer for sysfs CPU lists.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
-t.mathieu.desnoyers@efficios.com?part=3D18
+t.mathieu.desnoyers@efficios.com?part=3D20
