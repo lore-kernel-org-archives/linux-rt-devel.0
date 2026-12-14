@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264508;
-	b=i91INsMQTZIgXlIj0aA/qtQNmOD9hVJAsZUneu4moKy3zzI5BvUe7TbK4XnC5Y6NVmQj
-	 bEWwl8vRfXxzQVH1OUhf13dv+ao6X0vEvxr1IiHEwqXCvkB2H+GO1NaCBJFrIFfHx6IaI
-	 sClv2IH1CP4rqzoPOEnxZrec5ZsuKn4iCt/WzvfW5PjVsHYyUD7dXVQ6DWkwW0iiQcJuw
-	 PB/QeO/d3uEM+AR2yKfC8CJdsO6l02LYf/Qlh7tgC5Jnme61ok0GgeIRUzymuru+fm5pp
-	 eJVgJrFAeklS+VD9oTyIbiOrF0FuD6Ykf+mUg4L1bcJNJU5m4xLau9eEGb5ZSPFNA9Q==
+	t=1797264751;
+	b=ZqX+HnnygeT9O/Mnm5dAf2D0lRXH13aMUB8rrdWIj9cH5kacQtfQ0KhU0djuKDU8LVzL
+	 /1NuNhIOMk9KHtX+yENdFO49Nyg6O6XDFjr0LpW64y8D2nj90LnnSB0eYnbctboTXO7fZ
+	 DVhmsOs1QmmB8kJfDZjhmnJoLSG7FPE88wHd9QMR2zLPU4/BPW5jnd/TlZSe8G77DccOI
+	 pwn/USGuCDWLDRDgJshA0Bz0EckQTwDF98iYmU55i22qQKKGCdch6Jk9EqQxNbDJZOcos
+	 hHzXC2QdSq5Ndpc6+AE4xmEkJua+Qs1v9103/9plCmBKOUtVOyn7ZzvGHU2OlcVkzGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264751;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=eMRTqoFYKXsQeSOM8sDlhN5OhB7H+p3PrQ5Tf0rSdXc=;
-	b=xQvj6kRE7KfobSxAdQ4D1n9ujNZEr0Hy9GeJKberV19vpsZ/0muxOiLIQYryHPYpEr2/
-	 nSKVkSSAPzMr6mKHom8EYDnqlIdKxZrThPf/nro1MoVMoV8D3bT7lvuAsTniV7mqg6YO9
-	 ML3VTdjon61g3h0Vk0BghYomclgHf1r/BYwQsJ+3amHEVyiWMhZ6psKG2lcReWx4n+Abl
-	 333UPhpPXbjST3sJ/APQvsvypA8na3ArNVr8ma12Ests3v/Ydq9UofvrnT0lyi9WllngX
-	 fQT35vAPtyz+QDoN/7PyTI1U4MX6KJC4CKZqJjX6l1g7K2pyfLaAZSx2oaGkRDppwuA==
+	bh=i6ADX1Bh5UeQ6LHKMA0k/VkInVxEGtZlVVcP9wPDJUI=;
+	b=zB38x3qRy39YxCjjIugauXBC34ICaYjTtZLnqRbBJHkpPVTckoVWAHVBPjL961/trYLA
+	 JeD5tGVdSL7nlcT0QuG1bxTvKpYJXF5u9SiBGuY2tG069mn45Udq+fKPsgO/dhXKHzCJe
+	 NMhpOK8B8B8KyDwx7MMDGQ2PTo9IA5P2Ha2R+LfJhWiSu+3q5ASe6EYTcXWpQzUCS9Zsu
+	 y9Hg7b7AXM9PvuvDqjeUcLP24VwYE6ZERYBu7Fo9nQdGEvRlbt9yLhiFAzy+vdIfBspYH
+	 +sbJTfDqZPsROQx5T5XApJSMsezdQoEBvS4Tk4VzyN41QbG1mfOtixEVdApdhOn/sgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BM9KQoki;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CebYaTCI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD7C6606A32C;
-	Mon, 14 Dec 2026 16:08:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9685A606A31D;
+	Mon, 14 Dec 2026 16:12:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BM9KQoki
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 038691F01564;
-	Mon, 14 Dec 2026 16:08:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CebYaTCI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3363D1F00936;
+	Mon, 14 Dec 2026 16:12:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797264508;
-	bh=eMRTqoFYKXsQeSOM8sDlhN5OhB7H+p3PrQ5Tf0rSdXc=;
+	s=k20260515; t=1797264751;
+	bh=i6ADX1Bh5UeQ6LHKMA0k/VkInVxEGtZlVVcP9wPDJUI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BM9KQoki2A0Q1i2JOLR1hZc8R6ApewENP+T/Jx4DGJ2bbNdyESGAa8zRDOQSoMwvV
-	 ebc6mgz3H4+OCzDO+A+CZ2L6hX68Uvvcpm8JM9fMzdD2ife7rQtoKIlFMcj1QUdgcP
-	 oitYF1mo3xobDaW6a2qyYi7o8YsyxzZY9EL3Xguoxkvy6YOL5NimkNmcAv/lsGCRPE
-	 z8iBxB2B2m5vzygx3hgY/3LRkgghINx8k+1BjsOhUJ0z9HHlUr9pDYB/vxG2Nubt5s
-	 HtxY/uGO9Kgez+L8UyfEqJYwbHVm4S4cPpyu5wy6I82njiVuJFjWQei9kgDaeuZvGY
-	 +xuDgE5KNiSMA==
-Message-ID: <sashiko-outbox-268966@kernel.org>
+	b=CebYaTCI++AiElJPIFUNF46i17Kp8zgEJpXr1+7YCDfq35axawg4+0f45DoZrmF2j
+	 FnvfLIBwAZJZOIksLhp6du2kRZYHxWmVU5aivcB4sP6P5jjP9cdQbYIz+hNb3CHaJo
+	 9mKmgbOCtqm24h3aoWXpnxN+gu1O+h5U6RhMBzKj6EBu+Q0g7nxtpz2d2TqgsKAqVB
+	 yL0sfNSzL2WB5S9X+cI9s8ixcdG7kdas7dWaE8al5jT2lurTFEt/7foSsOGGvtHAoS
+	 GPuNC0zfej37fTJFuIqry+weJBJccV4D3hYtMO0mHeU4bvGX7y4VDWiMRoNtwTY2vv
+	 E1FnZi3UDyE9g==
+Message-ID: <sashiko-outbox-268970@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 28/58] cgroup/cpuset: Reserve the bandwidth in the
- root domain a task moves to
+Subject: Re: [PATCH v16 29/58] selftests/sched: Test cpuset moves in
+ deadline_bw_test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <dc3a0eee452b3fd2066e59173cfeffd93222c2c6.1797258820.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <44849476d460686bb9978e4185db4cba50287744.1797258820.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <dc3a0eee452b3fd2066e59173cfeffd93222c2c6.1797258820.git.mathieu.desnoyers@efficios.com>
+ <44849476d460686bb9978e4185db4cba50287744.1797258820.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,313 +61,331 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 16:08:27 +0000
+Date: Mon, 14 Dec 2026 16:12:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [Medium] cgroup/cpuset: reserve DL bandwidth on v2 no-op attach
-- [Medium] sched: sched_setaffinity() misses attach wait for PI-boosted
-  DL tasks
-- [Medium] cgroup/cpuset: unconditional dl_task_bw_unreserve() walk
-  defeats v2 fast path
-- [Medium] sched/deadline: affine_move_task() skips migration to
-  reserved root domain
-- [Low] cgroup/cpuset: unlocked dl_bw read and zero-bw alloc in
-  cpuset_can_attach()
-- [Low] cgroup/cpuset: uncoalesced per-CPU dl_bw_alloc() causes O(C^2)
-  updates
+- [Medium] selftests/sched: move_vs_rebuild() treats rebuilder() -EBUSY
+  as KSFT_SKIP
+- [Low] selftests/sched: missing 0-lag wait on early exits in
+  deadline_bw_test
+- [Low] selftests/sched: missing post-reap wait and bw check in affinity
+  move cases
+- [Low] selftests/sched: became_deadline() silently inverts test variant
+  and skips root check
+- [Low] selftests/sched: silent skip and bw_of() duplication in
+  affinity_moved_asleep()
+- [Low] selftests/sched: SIGKILL teardown race on counters in
+  server_write_vs_rebuild()
+- [Low] selftests/sched: lost SIGUSR1 wakeup race in dl_sleeper_tid()
+  during move_died()
+- [Low] selftests/sched: repeated O(ncpus) probe() loops risk 600s
+  kselftest timeout
 --
 
-commit afc6fb12e0aba1b28d3ef45b7ed84ff54b8bf0d5
+commit f1312060b63e3c313457df68ce6f751cde99344c
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-cgroup/cpuset: Reserve the bandwidth in the root domain a task moves to
+selftests/sched: Test cpuset moves in deadline_bw_test
 
-This commit changes cpuset attach to pick an active destination CPU per
-migrating deadline task in cpuset_can_attach(), reserve bandwidth per chosen
-CPU in the destination root domain, and direct the task and its bandwidth
-there during cpuset_attach_task().
+This commit adds 26 test cases to deadline_bw_test covering cpuset moves
+of SCHED_DEADLINE tasks (including concurrent rebuilds, policy and
+affinity changes, wakeups, deaths, sysrq-n, and isolated CPUs), fair
+server writes during rebuilds, and sched_setaffinity() against hotplug
+rebuilds.
 
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 32df5768fb344..2aa388b593f00 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
-
-[ ... ]
-
-> @@ -3116,61 +3106,87 @@ static int cpuset_can_attach_check(struct cpuset =
-*cs, struct cpuset *oldcs,
+> diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
+tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> index e73c54c7f9811..e62cabd2eab17 100644
+> --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
 
 [ ... ]
 
->  static int cpuset_reserve_dl_bw(void)
+> @@ -2726,76 +2935,66 @@ static int move_zero_bw(void)
+
+[ ... ]
+
+> +static pid_t rebuilder(int n)
 >  {
-> -	struct cpuset *cs;
->  	int cpu, ret;
-> =20
-> -	llist_for_each_entry(cs, dst_cs_head.first, attach_node) {
-> -		if (!cs->sum_migrate_dl_bw)
-> -			continue;
-> -
-> -		cpu =3D cpumask_any_and(cpu_active_mask, cs->effective_cpus);
-> -		if (unlikely(cpu >=3D nr_cpu_ids))
-> -			return -EINVAL;
-> +	for_each_cpu(cpu, dl_attach_cpus) {
-> +		struct cpuset_dl_bw *b =3D per_cpu_ptr(&cpuset_dl_bw, cpu);
-> =20
-> -		ret =3D dl_bw_alloc(cpu, cs->sum_migrate_dl_bw);
-> +		ret =3D dl_bw_alloc(cpu, b->sum);
->  		if (ret)
->  			return ret;
-> -
-> -		cs->dl_bw_cpu =3D cpu;
-> +		b->reserved =3D true;
+> +	pid_t pid =3D fork_child("a sysctl writer");
+> +
+> +	if (!pid) {
+> +		char buf[64];
+> +
+> +		if (read_file("/proc/sys/kernel/sched_rt_runtime_us", buf, sizeof(buf)=
+))
+> +			_exit(1);
+> +		while (n-- > 0) {
+> +			if (write_file("/proc/sys/kernel", "sched_rt_runtime_us", buf))
+> +				_exit(1);
+> +			sleep_ns(5 * NSEC_PER_MSEC);
+> +		}
+> +		_exit(0);
 >  	}
->  	return 0;
+> +	return pid;
+>  }
+
+[ ... ]
+
+> @@ -2839,1401 +3034,2649 @@ static pid_t pinned_mover(int threads, int fi=
+fo)
+
+[ ... ]
+
+> +		while (!err && (w =3D waitpid(writer, &status, WNOHANG)) =3D=3D 0) {
+> +			err =3D enter(cg_p, pid);
+> +			if (!err)
+> +				err =3D enter(root, pid);
+>  		}
+> +		if (err) {
+> +			ksft_print_msg("%s: a move refused: %s\n", name, strerror(-err));
+> +			reap(writer);
+>  			ret =3D KSFT_FAIL;
+>  			break;
+>  		}
+> +		if (w < 0 || !WIFEXITED(status) || WEXITSTATUS(status)) {
+> +			ksft_print_msg("%s: cannot write sched_rt_runtime_us\n", name);
+> +			ret =3D KSFT_SKIP;
+> +			break;
+> +		}
+
+[Severity: Medium]
+Can move_vs_rebuild() mask bandwidth-accounting corruption as KSFT_SKIP
+when rebuilder() hits -EBUSY?
+
+When a rebuild races between cpuset_can_attach() and cpuset_attach() of
+enter(cg_p, pid) and drops P's reservation, the next enter(root, pid)
+underflows P's unsigned dl_b->total_bw in __dl_sub().  On the next write
+to sched_rt_runtime_us, sched_rt_handler() -> sched_dl_global_validate()
+sees new_bw * cpus < dl_b->total_bw and returns -EBUSY.
+
+Because rebuilder() turns every write_file() error into _exit(1),
+move_vs_rebuild() converts that -EBUSY into KSFT_SKIP instead of
+KSFT_FAIL.  Distinguishing -EBUSY from environment errors (or verifying
+sysctl writability once up front) would avoid masking the bug under test.
+
+[ ... ]
+
+> +static int became_deadline(int thread, int leader, const char *name)
+>  {
+> +	int base_p, base_r, ret =3D KSFT_PASS, i, raced =3D 0;
+> +	int need =3D (2 * thread + leader) / 10, fits;
+> +	uint64_t start, len;
+>  	pid_t pid;
+> =20
+> +	base_p =3D probe(cg_p);
+> +	base_r =3D probe(root);
+> +	if (base_p < 0 || base_r < 0)
+> +		return KSFT_FAIL;
+> +	fits =3D base_p >=3D need;
+> +	if (base_p < 2 * thread / 10) {
+> +		ksft_print_msg("%s: P admits %d probe tasks, %d needed\n", name, base_=
+p,
+> +			       2 * thread / 10);
+> +		return KSFT_SKIP;
+> +	}
+
+[Severity: Low]
+Can became_deadline() silently invert the with-room and no-room variants
+under non-default bandwidth settings?
+
+Computing fits from base_p >=3D need means move_became_deadline() (need 7)
+runs the no-room path and reports PASS if base_p is 4..6 (for example with
+a larger fair server), while move_became_deadline_no_room() (need 10) runs
+the with-room path if base_p is 10 (100% RT bandwidth with the fair server
+off).  In addition, base_r is never checked against the headroom needed in
+root, so insufficient room there fails instead of skipping.  Passing the
+expected fits flag and skipping when base_p or base_r does not match would
+keep each variant's contract intact.
+
+[ ... ]
+
+> +	} else {
+> +		sleep_ns(2 * PERIOD);
+> +		if (admits_in(cg_p, with_p, "P, which the thread left") ||
+> +		    admits_in(root, with_r, "the root domain of the thread"))
+> +			ret =3D KSFT_FAIL;
+> +	}
+> +	reap(pid);
+> +	return ret;
 >  }
 
 [Severity: Low]
-Can calling dl_bw_alloc() once per CPU in dl_attach_cpus cause O(C^2)
-root-domain updates when many deadline tasks move into the same root domain?
+Should move_affinity_changed() and move_affinity_became_deadline() wait
+for the 0-lag time and check bandwidth recovery after reap(pid)?
 
-When migrating a multi-threaded SCHED_DEADLINE process where each thread has
-a distinct user_cpus_ptr affinity within a large root domain,
-dl_task_bw_reserve_cpu() returns a different CPU for each thread even though
-they map to the same root_domain.  Each dl_bw_alloc() call (and each
-dl_bw_free() in cpuset_free_dl_bw() on rollback or unmoved tasks) takes
-dl_b->lock with IRQs disabled and runs __dl_update(), which iterates over a=
-ll
-active CPUs in rd->span to update rq->dl.extra_bw.
+Unlike the other FROM_OUTSIDE move cases, neither function records
+base_p/base_r before spawning pid, sleeps 3 * PERIOD after reap(pid), or
+verifies that free bandwidth recovers.  When reap(pid) kills the process,
+the deadline thread wakes to exit and can leave departed bandwidth on
+dl_departed_list, polluting move_died() right after (and on early error
+exits in move_affinity_became_deadline(), pid is still in cg_p).
 
-Coalescing per-CPU sums that belong to the same root_domain before calling
-dl_bw_alloc() and dl_bw_free() would preserve the previous O(C) scaling.
+The later commit "selftests/sched: Test parameter changes in
+deadline_bw_test" adds bw_settled() between cases, but it is a no-op
+without debugfs and does not verify post-reap recovery.
 
 [ ... ]
 
-> @@ -3246,16 +3262,20 @@ static int cpuset_can_attach(struct cgroup_taskse=
-t *tset)
->  				goto out_unlock;
->  		}
-> =20
-> -		if (dl_task(task)) {
-> -			/*
-> -			 * Count all migrating DL tasks, so that
-> -			 * clear_attach_data() clears the deadline data of
-> -			 * this cpuset. Only tasks that need a root-domain
-> -			 * bandwidth move contribute to sum_migrate_dl_bw.
-> -			 */
-> -			cs->nr_migrate_dl_tasks++;
-> -			if (dl_task_needs_bw_move(task, cs->effective_cpus))
-> -				cs->sum_migrate_dl_bw +=3D task->dl.dl_bw;
-> +		if (!dl_task(task))
-> +			continue;
-> +		/*
-> +		 * Sum the bandwidth of the deadline tasks that move to another
-> +		 * root domain, per CPU that the move records. That CPU depends
-> +		 * on the CPUs the task gets. A cpuset can span more than one
-> +		 * root domain, and the affinity of a task can keep it in any
-> +		 * of them.
-> +		 */
-> +		cpuset_attach_cpus(cs, task, cpus_attach);
-> +		cpu =3D dl_task_bw_reserve_cpu(task, cpus_attach);
-> +		if (cpu >=3D 0) {
-> +			per_cpu_ptr(&cpuset_dl_bw, cpu)->sum +=3D task->dl.dl_bw;
-> +			cpumask_set_cpu(cpu, dl_attach_cpus);
->  		}
->  	}
+> +static void *late_killer(void *arg)
+> +{
+
+[ ... ]
+
+> +	mv_state[4] =3D late.kill;
+> +	late.ret =3D syscall(SYS_tgkill, late.tgid, late.pid, SIGUSR1) ? -errno=
+ : 0;
+> +	late.done =3D now_ns();
+> +	return arg;
+> +}
+
+[ ... ]
+
+> +		pid =3D pinned_mover(2048, 0);
+> +		if (pid < 0 || child_up(name, 0)) {
+> +			reap(pid);
+> +			return mv_state[0] =3D=3D -2 ? KSFT_SKIP : KSFT_FAIL;
+> +		}
 
 [Severity: Low]
-Is reading task->dl.dl_bw here without task_rq_lock() or READ_ONCE() a data
-race with __dl_clear_params()?
+Can dl_sleeper_tid() miss the SIGUSR1 wakeup from late_killer() in
+move_died()?
 
-dl_task_bw_reserve_cpu() releases task_rq_lock() before returning.  Another
-CPU can then zero task->dl.dl_bw via WRITE_ONCE(dl_se->dl_bw, 0) in
-__dl_clear_params() (for example from inactive_task_timer() or an exiting
-task in task_non_contending()), causing a KCSAN data race.
+For iterations i >=3D 1, move_died() does not wait for dl_sleeper_tid() to
+reach sleeping state before releasing late_killer().  With SIGUSR1
+unblocked between checking mv_state[4] and calling pause(), the signal can
+arrive in the window between them:
 
-If task->dl.dl_bw drops to 0 in that window, cpu is still set in
-dl_attach_cpus with b->sum =3D=3D 0, and cpuset_reserve_dl_bw() no longer s=
-kips
-zero sums, so it still invokes dl_bw_alloc(cpu, 0).  Returning the locked
-dl_bw snapshot from dl_task_bw_reserve_cpu() and skipping zero sums avoids
-both issues.
+dl_sleeper_tid()                  late_killer()
+  mv_state[0] =3D 1
+  while (!mv_state[4])            (true)
+                                    mv_state[4] =3D 1
+                                    tgkill(..., SIGUSR1)
+  no_op(SIGUSR1)
+  pause()                         <-- sleeps until reap(pid)
 
-[ ... ]
-
-> @@ -3409,6 +3438,16 @@ static void cpuset_attach(struct cgroup_taskset *t=
-set)
->  	if (cpuset_v2() && !attach_ctx.cpus_updated && !attach_ctx.mems_updated=
-) {
->  		llist_for_each_entry(cs, dst_cs_head.first, attach_node)
->  			cs->old_mems_allowed =3D attach_ctx.nodemask_to;
-> +		/*
-> +		 * No mask changes, so no bandwidth moves. Forget the CPU that
-> +		 * cpuset_can_attach() saved with a deadline task, as
-> +		 * cpuset_attach_task() does. A later cpuset_can_attach()
-> +		 * saves a CPU only for the deadline tasks it sees. A task it
-> +		 * did not see could then keep a stale CPU, and take the room
-> +		 * made for another task.
-> +		 */
-
-[Severity: Medium]
-Can cpuset_can_attach() spuriously fail with -EBUSY on this cgroup v2 no-op
-attach path?
-
-Because cpuset_can_attach() now picks a reservation CPU from
-cpuset_attach_cpus() intersected with task->user_cpus_ptr,
-dl_task_bw_reserve_cpu() can return a CPU in another root domain even when
-oldcs->effective_cpus equals cs->effective_cpus (for example after an arm64
-32-bit execve() shrinks task_cpu_possible_mask() or after sched_setaffinity=
-()
-with admission control disabled).  cpuset_can_attach() then calls
-cpuset_reserve_dl_bw() unconditionally.
-
-If that root domain lacks spare capacity, the attach fails with -EBUSY even
-though cpuset_attach() skips cpuset_attach_task(), changes no CPU masks, and
-moves no bandwidth.  Skipping cpuset_reserve_dl_bw() when
-cpuset_v2() && !attach_ctx.cpus_updated && !attach_ctx.mems_updated would
-align cpuset_can_attach() with cpuset_attach().
-
-> +		cgroup_taskset_for_each(task, css, tset)
-> +			dl_task_bw_unreserve(task);
->  		goto out;
->  	}
-
-[Severity: Medium]
-Does this unconditional taskset walk defeat the cgroup v2 fast-path
-optimization in cpuset_attach()?
-
-This branch exists to skip iterating tset when effective CPUs and mems are
-unchanged.  Walking every task with an out-of-line dl_task_bw_unreserve()
-call touches task->dl.dl_bw_resv_cpu for every non-deadline task while
-cgroup_update_dfl_csses() holds the global cgroup_threadgroup_rwsem write
-lock during +cpuset enablement, stalling system-wide forks and exits.  The
-same unconditional walk is also added to cpuset_can_attach() error rollback
-and cpuset_cancel_attach() after cpuset_free_dl_bw() clears dl_attach_cpus.
-
-Since cpuset_can_attach() sets a bit in dl_attach_cpus whenever
-dl_task_bw_reserve_cpu() returns a CPU >=3D 0, gating these unreserve loops=
- on
-!cpumask_empty(dl_attach_cpus) before cpuset_free_dl_bw() preserves the fast
-path when no deadline tasks reserved bandwidth.
+The deadline thread then stays asleep until reap(pid) kills it after
+enter(cg_p, pid) completes, silently skipping the death-during-move race
+on that iteration.  Blocking SIGUSR1 and using sigsuspend() (or waiting on
+a pipe/futex) eliminates the lost wakeup.
 
 [ ... ]
 
-> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-> index bcbfdefb5e1f2..387234aea6042 100644
-> --- a/kernel/sched/core.c
-> +++ b/kernel/sched/core.c
-> @@ -3264,6 +3264,23 @@ static int __set_cpus_allowed_ptr_locked(struct ta=
-sk_struct *p,
->  		goto out;
->  	}
-> =20
-> +	/*
-> +	 * The caller made room for the deadline bandwidth of @p in the root
-> +	 * domain of ctx->dl_bw_cpu. The new mask can span more than one root
-> +	 * domain: keep @p in that one. Also make dest_cpu the wakeup CPU of a
-> +	 * sleeping @p. Else select_fallback_rq() could pick a CPU of another
-> +	 * root domain.
-> +	 */
-> +	if ((ctx->flags & SCA_DL_BW_RESERVED) &&
-> +	    cpumask_test_cpu(ctx->dl_bw_cpu, cpu_valid_mask) &&
-> +	    cpumask_test_cpu(ctx->dl_bw_cpu, ctx->new_mask)) {
-> +		if (!cpumask_test_cpu(dest_cpu,
-> +			rcu_dereference_root_domain(cpu_rq(ctx->dl_bw_cpu)->rd)->span))
-> +			dest_cpu =3D ctx->dl_bw_cpu;
-> +		if (!task_on_rq_queued(p))
-> +			p->wake_cpu =3D dest_cpu;
+> +		if (ret =3D=3D KSFT_PASS &&
+> +		    (admits_in(cg_p, base_p, "P, which the thread left") ||
+> +		     admits_in(root, free_r - 3, "the root domain of the thread"))) {
+
+[Severity: Low]
+Can the repeated probe(root) loops and 2,048-thread spawns push
+deadline_bw_test past the 600s kselftest timeout on large systems?
+
+probe(root) forks a child and serially creates, handshakes, and joins
+roughly 9 * (ncpus - 1) deadline threads plus a 300ms sleep.  Calling it
+inside loops in move_vs_rebuild() (6 rounds), became_deadline() (30
+iterations), move_affinity_changed() (20 iterations), move_died(),
+move_normalized(), and woken() (12 iterations each) scales as
+O(iterations * ncpus) on 128-256 CPU hosts.
+
+In addition, move_died(), move_normalized(), and woken() spawn a fresh
+2,049-thread pinned_mover(2048, 0) per iteration,
+move_affinity_became_deadline() spawns 2,048 sleeping threads despite
+running sequentially with no concurrent racer, and
+server_write_vs_rebuild() runs 300 partition-toggle rebuilds without a
+wall-clock cap, while tools/testing/selftests/sched/deadline/settings
+stays at timeout=3D600.  Probing root once after each loop (or using
+total_bw_of() when debugfs is present), using pinned_mover(0, 0) in
+move_affinity_became_deadline(), and time-bounding
+server_write_vs_rebuild() would keep runtime bounded.
+
+[ ... ]
+
+> +		if (write_file(cg_p, "cgroup.freeze", "1")) {
+> +			ksft_print_msg("P cannot be frozen\n");
+> +			reap(pid);
+> +			return KSFT_SKIP;
+> +		}
+
+[Severity: Low]
+Can early exits in frozen_moved_switched(), move_back_cpu_offline(), and
+move_isolated() pollute the next test case with lingering 0-lag bandwidth?
+
+A killed deadline task whose 0-lag time is still in the future stays on
+dl_departed_list, and dl_clear_root_domains() preserves its bandwidth
+across root-domain rebuilds.  Returning right after reap(pid) without
+sleep_ns(3 * PERIOD) can lower the baseline probed by the next case and
+trigger a cascading failure (for example, frozen_moved_switched() skipping
+when cgroup.freeze is unavailable, move_back_cpu_offline() failing before
+setaffinity_vs_rebuild(), or move_isolated() failing before
+move_isolated_refused()).
+
+The later commit "selftests/sched: Test parameter changes in
+deadline_bw_test" adds bw_settled() to run_p_cases(), but it is a no-op
+without debugfs, never checks isol[0], and is not called in the hp_cases[]
+loop.
+
+[ ... ]
+
+> +	pid =3D fork_child("the server writer");
+> +	if (!pid) {
+> +		for (i =3D 0; !w->stop; i++) {
+> +			err =3D server_put(cpu, "runtime",
+> +					 SERVER_RUNTIME + (i & 1) * SERVER_RUNTIME / 100);
+> +			w->writes++;
+> +			if (err =3D=3D -EBUSY)
+> +				w->busy++;
+> +			else if (err)
+> +				w->other++;
+> +		}
+> +		_exit(0);
 > +	}
-> +
->  	do_set_cpus_allowed(p, ctx);
-> =20
->  	return affine_move_task(rq, p, rf, dest_cpu, ctx->flags);
-
-[Severity: Medium]
-Can affine_move_task() leave a runnable deadline task executing in a
-different root domain than ctx->dl_bw_cpu after set_cpus_allowed_dl() moves
-its bandwidth?
-
-affine_move_task() returns immediately without migrating p to dest_cpu
-whenever task_cpu(p) is already in p->cpus_mask, regardless of whether
-task_cpu(p) is in ctx->dl_bw_cpu's root domain:
-
-CPU0 (cpuset attach)               CPU1 (task T, 32-bit execve)
-cpuset_can_attach()
-  reserves T on CPU 2 (RD_hk)
-  unlocks cpuset_mutex
-cgroup_migrate_execute()
-  css_set_move_task(T -> top_cs)
-                                   force_compatible_cpus_allowed_ptr(T)
-                                     cpuset_cpus_allowed(T) -> {0, 2, 3}
-                                     set_cpus_allowed_ptr(T, {0, 2, 3})
-                                       migrates T to isolated CPU 0 (RD_iso)
-cpuset_attach_task(T)
-  set_cpus_allowed_bw_reserved(T, {0, 2, 3}, 2)
-    set_cpus_allowed_dl()
-      moves T's bw to RD_hk (CPU 2)
-    affine_move_task()
-      CPU 0 is in p->cpus_mask    <-- skips migration to CPU 2
-
-T then continues running in RD_iso while its bandwidth is accounted in RD_h=
-k,
-so RD_iso can over-admit deadline tasks and RD_hk can reject valid ones with
--EBUSY until T later migrates or a sched-domain rebuild occurs.
 
 [ ... ]
 
-> diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-> index 113eaf3e9f798..5ae59c4813472 100644
-> --- a/kernel/sched/syscalls.c
-> +++ b/kernel/sched/syscalls.c
-> @@ -1392,6 +1392,10 @@ long sched_setaffinity(pid_t pid, const struct cpu=
-mask *in_mask)
->  	 * of a deadline task, as a policy change does. The wait is for any
->  	 * attach, not only one of @p, so a fatal signal ends it.
->  	 *
-> +	 * cpuset_can_attach() picks the CPU of the reservation within the
-> +	 * affinity of the task, and cpuset_attach_task() moves the bandwidth
-> +	 * there. So the affinity must not change in between.
-> +	 *
->  	 * Also keep a rebuild of the root domains out, as an admission does.
->  	 * dl_task_check_affinity() reads the span of a root domain, which a
->  	 * rebuild changes one CPU at a time. cpuset_mutex keeps a rebuild
+> +	w->stop =3D 1;
+> +	reap(pid);
+> +	pid =3D 0;
+> +	ksft_print_msg("%ld changes of the server, %ld refused with EBUSY, %ld =
+failed otherwise\n",
+> +		       (long)w->writes, (long)w->busy, (long)w->other);
+> +	if (!w->busy && !w->other && w->writes)
+> +		ret =3D KSFT_PASS;
 
-[Severity: Medium]
-Does sched_setaffinity() miss waiting for an in-progress cpuset attach when
-@p is a PI-boosted non-deadline task carrying departed deadline bandwidth?
+[Severity: Low]
+Can reap(pid) immediately after w->stop =3D 1 drop an error count on the
+final server_put() in server_write_vs_rebuild()?
 
-cpuset_can_attach() and __dl_task_bw_move_cpu() reserve and move bandwidth
-for any task with dl_task(p) and p->dl.dl_bw > 0, which includes a
-SCHED_NORMAL task that left SCHED_DEADLINE and was PI-boosted back into
-dl_sched_class before its 0-lag timer expired.  However, sched_setaffinity()
-gates cpuset_lock_no_attach() on dl_policy(READ_ONCE(p->policy)), and the
-SCA_DL_NOWAIT recheck in __set_cpus_allowed_ptr_locked() checks
-task_has_dl_policy(p).
+reap() sends SIGKILL unconditionally without waiting for the child to exit
+voluntarily.  If SIGKILL lands between w->writes++ and
+w->busy++/w->other++ (or while the final server_put() is returning an
+error), that error is lost; if a delayed child is killed before its first
+write, the test fails spuriously with w->writes =3D=3D 0.  Waiting briefly
+with waitpid(..., WNOHANG) for the child to observe w->stop before falling
+back to reap(pid) avoids the race.
 
-CPU0 (cpuset attach)               CPU1 (sched_setaffinity)
-cpuset_can_attach()
-  dl_task(T) is true
-  reserves T on CPU 0 (RD_hk)
-  unlocks cpuset_mutex
-cgroup_migrate_execute()
-  css_set_move_task(T -> top_cs)
-                                   sched_setaffinity(T, {0, 1})
-                                     dl_policy(T) is false -> no wait
-                                     SCA_DL_NOWAIT sees !task_has_dl_policy
-                                     migrates T to CPU 1 (RD_iso)
-cpuset_attach_task(T)
-  set_cpus_allowed_bw_reserved(T, ..., 0)
-    set_cpus_allowed_dl()
-      moves T's bw to RD_hk (CPU 0)
-    affine_move_task()
-      CPU 1 is in p->cpus_mask    <-- T stays in RD_iso
+[ ... ]
 
-T then runs in RD_iso while its bandwidth is accounted in RD_hk (or if
-sched_setaffinity() set {1}, CPU 0 is excluded from new_mask and the
-bandwidth stays in the old root domain).  Gating the attach wait and
-SCA_DL_NOWAIT check on dl_task(p) would close this race.
+> @@ -5117,258 +7609,527 @@ static pid_t departed_owner(void)
+
+[ ... ]
+
+> +	if (snprintf(cg_h, sizeof(cg_h), "%s/deadline_bw_h", root) >=3D (int)si=
+zeof(cg_h))
+> +		goto out;
+
+[ ... ]
+
+> +	bw =3D (30 * NSEC_PER_MSEC << 20) / PERIOD;	/* as to_ratio() */
+
+[Severity: Low]
+Does the path-length check in affinity_moved_asleep() skip silently
+without printing a reason?
+
+ret is initialized to KSFT_SKIP, so jumping to out: returns KSFT_SKIP
+without a ksft_print_msg() reason (and runs an unnecessary
+sleep_ns(3 * PERIOD) on the way out).  Also, the bandwidth calculation
+below duplicates the existing bw_of(30 * NSEC_PER_MSEC, PERIOD) helper.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
-t.mathieu.desnoyers@efficios.com?part=3D28
+t.mathieu.desnoyers@efficios.com?part=3D29
