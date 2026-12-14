@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262182;
-	b=RND4mvLW+0+iwoX6lh90a6u19ScE+IUekRvP8OyAyrEUqWXAdcdNiQ6diQc7YNoBI51Y
-	 qNM5aiQq5Da1REEZd14NptrocTZjB74K3tN9VBLpjZTJSR9TBxGwLATtD9hb3AMR4+2zY
-	 h31wdR/xqdxe+u/0COEXuOCv4zg68x47ZAb7Ym1YpohXFRYN4Tt3lOIUsctp1EyUZn3WS
-	 8C/1lLon70jk7449v2YjiBVcWjOT/7s37lcL/60gzGbmvzMcMHt/p/yndbYUOeKYG9vHh
-	 TYyJUhrBgrI9j+6TL/Z8ep1AuYW0Q11IfdIe3grzHrcPKAkUXY9jqctt/6GT+jayIKw==
+	t=1797262630;
+	b=s2rYTNChSl9tF1qgRbsV+GzFgnsqclcEXVrEv/amDyZUaPcx+Nm1IFJVUVx5TGoxzkkF
+	 KZL+JGnozRl4IcbePZlsowrkdqeZY4ayUiyeo11xqBYAwtH5AGWTK1ZpzTTukz5EGAFaD
+	 k9xFPxW5TFwmz8+zNUK5oJEop7IpU0wpop+etfUSlad8EuBq135g4VuEWvvkfXSy/jwIG
+	 RQpUqMBDhEgdj5PoAKC8kNWHHys7uwZIfN0xYgMkPRdZ84H4fkcw9gZhvhMJY+p6zo4hw
+	 464qfGoPQ6efSYcIjgsYnR/taHLDnzHLzohDYshQ98BisRDTpCcO05kyYCOlEIXjp3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262182;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262630;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=K53G7hoI228rlxfeukYIEM+/BNTMgHeuzQRyXyWseP0=;
-	b=wUX8903wgocnpGppZR3N6apatxdh+PUcAIE45sa7B6SsiQrBYk1Uap07/vO8HyVUIGDT
-	 el3LnF4kQP1aPhkMrCN9B8gXUs9LWHUtr1bZC0j88qmazDSLFT2RgRQfWqiKbCfYM3ISa
-	 KHwY2087+bZlUBaAMVH2hiQ0LqXZhWuHC8tI+NW7Q7jsRqWsm3LI8MUxDy49BtO4D42an
-	 m6IWEbSnFnfUu5d4AiD6o8zKFoxDakaBjo7CmeO/4xcWzlZ0G5Z999rtVqX4X2y5FfFFr
-	 1ypZj81EwhgvWVvfakkBhC8CHdUrOG+nMy1ubX6cD7EMhyCc9bFWyAVZzugMAVs8KQg==
+	bh=l4KWoA1AgWI9Tqg6yFUHj8pTQz/aTbOFEghgvkoWcbQ=;
+	b=fLN3dUwfWps0FZGwHl3x3H7y9Zb7XYGvpvMks+WUGu3qJkbvgKublbWg6YIZiM8Q3Xuy
+	 F+2HkeZKZvXXfEnrLdS8P0swgrH6fO5/cBlt5FY+IbfM8mR4gjswbdMK4xMZz3EDmMjK1
+	 TRbsd/A1fYiiqviO3BO96FNAK0KY3PcjKQM9FaPJQ1OA5OHT0Vr/MPfeEaoH3GiK2hJDy
+	 nrCBo+OhkprLh7qX0+zIIribfxhN1zBs6uifvg+YCDK9b12X7TqxNv3rufeHBitOahwxw
+	 oWTN+0I7Wz3NdKl+3M8PO8cA8JWIwg16Jebb1uRDxkb4dq1g9iy4l4qs77YGDRAf/vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e05IC39+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZrPrs8s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB4E606A31D;
-	Mon, 14 Dec 2026 15:29:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7165C606A31D;
+	Mon, 14 Dec 2026 15:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e05IC39+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA0D71F00936;
-	Mon, 14 Dec 2026 15:29:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZrPrs8s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA32F1F01564;
+	Mon, 14 Dec 2026 15:37:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262182;
-	bh=K53G7hoI228rlxfeukYIEM+/BNTMgHeuzQRyXyWseP0=;
+	s=k20260515; t=1797262630;
+	bh=l4KWoA1AgWI9Tqg6yFUHj8pTQz/aTbOFEghgvkoWcbQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=e05IC39+/PtkoNKLZbWIauL8f8NSs0T8335A96QlZrHvriyMAmWG7p5dAWjdTxYZS
-	 Cqfh2Ickcpk9jAFM9D9XKtvHWq3Qx6ZhUVNodnVY0HRUgZCuUee2a1AN7E5hJ+kqsc
-	 TgkOsFKnqE0J0RP3ojUkt12eS0J2XStI7BnwAYh6cz/ebzo3o5mxekanoGPC8rQJrF
-	 mE2whXbRu6qNlIlrjfuQ6906tmymCklICRW9x9mef32yW6VbJ+qVC9fn4lQRc/CfGw
-	 +/aadBnAwJMk+1Aw8pAZdc6vz4OwdzfuhMy+rjGjNG4RWUhOw/+Wrk2pw9IrS0OF23
-	 9rxh6SROYPaQQ==
-Message-ID: <sashiko-outbox-268874@kernel.org>
+	b=TZrPrs8sDBmnSM6RQe5xfxzARVJILSO0T+h5rjXSHUiYqJEWkxDT0Wzd87upCg6NO
+	 eNdfsKSH1r24RdzLlWHErEIrqfkEp9iNnXe47/Z1SpEZZoSjUUomKPrnYG3DPvtMkD
+	 qvB+QMOgDdzO6nB7Ayj0s0ODPU63jWdwuevZFaBIXT7CFGvcsGvD+PmXxGS3X6U8ww
+	 MxnZ3u2BsQ9DP5NIAiNQ4iQLluHd942peHIkJsCaopquLrsZ20Ef544fjRIdEpwDOk
+	 +8fwwFS7iwR+7NVajHIqXIfAnl7SGHtBjRC/qRIxvsiBg+sAj4748s0JtCgPdOcnE0
+	 pG/pIGf8T0GmQ==
+Message-ID: <sashiko-outbox-268897@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 15/58] sched/deadline: Record the root domain
- holding a task's bandwidth
+Subject: Re: [PATCH v16 16/58] sched/deadline: Admit a sleeping task in the
+ root domain it runs in
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <4e05b077c46f449b7d7cc219e67aa080284b8d94.1797258820.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <8c0f8b55fd9179bbb927cf019eb91850df9bc5fc.1797258820.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <4e05b077c46f449b7d7cc219e67aa080284b8d94.1797258820.git.mathieu.desnoyers@efficios.com>
+ <8c0f8b55fd9179bbb927cf019eb91850df9bc5fc.1797258820.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,75 +61,144 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:29:41 +0000
+Date: Mon, 14 Dec 2026 15:37:09 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] sched/deadline: unlocked plain read of dl_bw_gen in
-  sched_dl_overflow()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] sched/deadline: torn read of dl_bw_cpu and dl_bw_gen in
+  dl_task_admit_cpu()
+- [Medium] sched/deadline: dl_task_admit_cpu() returns stale dl_bw_cpu
+  during rebuild
 --
 
-commit 75b53620d707266449c49e73825da7a09da6c63d
+commit 35bc0036a44044d07dd512aaf871137f7261e1ec
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-sched/deadline: Record the root domain holding a task's bandwidth
+sched/deadline: Admit a sleeping task in the root domain it runs in
 
-This patch replaces dl_departed_cpu with dl_bw_cpu to record a CPU of the
-root domain currently accounting for a deadline task's bandwidth, and
-updates bandwidth moves, releases, rebuilds, and sched_dl_overflow() to use
-it.
-
-Link: https://lore.kernel.org/all/20261103-b4-sched-dl-bw-fixes-v1-1-dd761f=
-e005b4@redhat.com/
+This commit updates dl_task_admit_cpu() and its callers in
+__sched_setscheduler() and dl_task_check_affinity() so admission checks
+inspect the root domain in which a sleeping task will run rather than the
+CPU it last ran on.
 
 > diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index 137a8509cfe1e..0f57169bf5143 100644
+> index 0f57169bf5143..0af8d23fe718a 100644
 > --- a/kernel/sched/deadline.c
 > +++ b/kernel/sched/deadline.c
+> @@ -3714,19 +3714,37 @@ static unsigned int dl_task_root_domain_cpu(struc=
+t task_struct *p)
 
 [ ... ]
 
-> @@ -4365,20 +4424,33 @@ int sched_dl_overflow(struct task_struct *p, int =
-policy,
->  	if (new_bw =3D=3D p->dl.dl_bw && task_has_dl_policy(p))
->  		return 0;
-> =20
-> +	/*
-> +	 * counted tells that @p is a deadline task now, and that the root
-> +	 * domain of the CPU recorded with it counts its bandwidth. It is
-> +	 * false when no CPU is recorded, or when a rebuild dropped that
-> +	 * bandwidth. A task that enters the class is handled below. The new
-> +	 * bandwidth goes to the root domain of the CPU that dl_task_admit_cpu()
-> +	 * returns. That is the recorded CPU when a bandwidth is counted there.
-> +	 */
-> +	counted =3D task_has_dl_policy(p) && p->dl.dl_bw_cpu >=3D 0 &&
-> +		  p->dl.dl_bw_gen =3D=3D dl_bw_gen;
+>  static unsigned int dl_task_admit_cpu(struct task_struct *p)
+>  {
+> -	if (task_has_dl_policy(p) && p->dl.dl_bw && p->dl.dl_bw_cpu >=3D 0 &&
+> -	    p->dl.dl_bw_gen =3D=3D dl_bw_gen)
+> -		return p->dl.dl_bw_cpu;
+> -	return task_cpu(p);
+> +	int rec =3D READ_ONCE(p->dl.dl_bw_cpu);
+> +	unsigned int cpu;
+> +
+> +	if (task_has_dl_policy(p) && READ_ONCE(p->dl.dl_bw) && rec >=3D 0 &&
+> +	    READ_ONCE(p->dl.dl_bw_gen) =3D=3D READ_ONCE(dl_bw_gen))
+> +		return rec;
+
+[Severity: Medium]
+Can dl_task_admit_cpu() return a stale p->dl.dl_bw_cpu paired with a newer
+p->dl.dl_bw_gen on lockless callers?
+
+On arm64, compat_elf_check_arch() calls dl_task_check_affinity() with
+preemption enabled and no scheduler or rebuild locks held.  Writers such as
+dl_add_task_root_domain() update p->dl.dl_bw_cpu before p->dl.dl_bw_gen
+without release ordering, while dl_task_admit_cpu() reads p->dl.dl_bw_cpu
+before checking p->dl.dl_bw_gen:
+
+CPU0 (compat_elf_check_arch)      CPU1 (dl_add_task_root_domain)
+rec =3D READ_ONCE(p->dl.dl_bw_cpu)
+  /* reads stale CPU 1 */
+                                  p->dl.dl_bw_cpu =3D 2
+                                  WRITE_ONCE(p->dl.dl_bw_gen, G)
+READ_ONCE(p->dl.dl_bw_gen) =3D=3D G
+  return rec                      <-- returns stale CPU 1
+
+Even without preemption, arm64 can reorder these loads and stores without
+acquire/release pairing.  dl_task_check_affinity() then checks the wrong
+root_domain->span (such as an offlined CPU's def_root_domain), which can
+either fail a valid 32-bit execve() with -ENOEXEC or let a SCHED_DEADLINE
+task bypass the check and get restricted to a subset of its active root
+domain.
+
+Pairing smp_store_release() on p->dl.dl_bw_gen writes with checking
+smp_load_acquire(&p->dl.dl_bw_gen) =3D=3D READ_ONCE(dl_bw_gen) before readi=
+ng
+p->dl.dl_bw_cpu would prevent the torn read without needing locks in
+execve().
+
+[ ... ]
+
+> diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
+> index c56c2b8fe41c3..107d640f7a9d0 100644
+> --- a/kernel/sched/syscalls.c
+> +++ b/kernel/sched/syscalls.c
+
+[ ... ]
+
+> @@ -1228,9 +1245,13 @@ int dl_task_check_affinity(struct task_struct *p, =
+const struct cpumask *mask)
+>  	 * if admission test is enabled, we only admit -deadline
+>  	 * tasks allowed to run on all the CPUs in the task's
+>  	 * root_domain.
+> +	 *
+> +	 * That is the root domain in which @p will run. dl_task_admit_cpu()
+> +	 * gives a CPU of it, as for sched_setattr().
+>  	 */
 > +	cpu =3D dl_task_admit_cpu(p);
-> +	dl_b =3D dl_bw_of(cpu);
+>  	guard(rcu)();
+> -	if (!cpumask_subset(rcu_dereference_root_domain(task_rq(p)->rd)->span, =
+mask))
+> +	if (!cpumask_subset(rcu_dereference_root_domain(cpu_rq(cpu)->rd)->span,=
+ mask))
+>  		return -EBUSY;
+> =20
+>  	return 0;
 
-[Severity: Low]
-Can these unlocked plain reads of dl_bw_gen race with
-dl_clear_root_domains()?
+[Severity: Medium]
+Can dl_task_check_affinity() inspect a stale root domain during a
+sched-domain rebuild?
 
-normalize_rt_tasks() (via SysRq-N) calls __sched_setscheduler(p, &attr,
-false, false) with policy =3D SCHED_NORMAL.  Because pi is false,
-__sched_setscheduler() skips cpuset_lock() and dl_accounting_lock(), yet
-still calls sched_dl_overflow() for SCHED_DEADLINE tasks.
+In partition_sched_domains_locked(), build_perf_domains() and
+update_sched_domain_debugfs() run after root domains are rebuilt and before
+dl_rebuild_rd_accounting() increments dl_bw_gen.  On arm64 with
+allow_mismatched_32bit_el0, relax_compatible_cpus_allowed_ptr() and
+compat_elf_check_arch() call dl_task_check_affinity() without cpuset_mutex
+or dl_accounting_mutex, so p->dl.dl_bw_gen =3D=3D dl_bw_gen still holds and
+dl_task_admit_cpu() returns the stale recorded CPU:
 
-CPU0                                   CPU1
-normalize_rt_tasks()                   dl_rebuild_rd_accounting()
-  __sched_setscheduler(..., false)       dl_clear_root_domains()
-    sched_dl_overflow()                    lock(&dl_departed_lock)
-      p->dl.dl_bw_gen =3D=3D dl_bw_gen         dl_bw_gen++;  <-- data race
-      dl_task_admit_cpu(p)
+CPU0 (execve)                     CPU1 (partition_sched_domains_locked)
+                                  detach_destroy_domains()
+                                  build_sched_domains()
+                                    /* rec now in def_root_domain */
+                                  build_perf_domains()
+                                  update_sched_domain_debugfs()
+relax_compatible_cpus_allowed_ptr()
+  __sched_setaffinity()
+    dl_task_check_affinity()
+      dl_task_admit_cpu()         <-- returns stale rec, -EBUSY
+                                  dl_rebuild_rd_accounting()
+                                    dl_clear_root_domains()
 
-On this path sched_dl_overflow() takes the !dl_policy(policy) &&
-task_has_dl_policy(p) branch and never uses counted or cpu, so this
-manifests as a KCSAN data race rather than accounting corruption.  Returning
-0 early when !dl_policy(policy) && task_has_dl_policy(p), or using
-READ_ONCE(dl_bw_gen) paired with WRITE_ONCE() in dl_clear_root_domains(),
-avoids the race.
+During that sleepable window, if the recorded CPU was offlined into
+def_root_domain or moved to another partition,
+relax_compatible_cpus_allowed_ptr() gets -EBUSY, hits WARN_ON_ONCE(ret),
+and leaves affinity unrestored on 64-bit execve() (and
+compat_elf_check_arch() can spuriously fail 32-bit execve() with -ENOEXEC
+or bypass admission control).
+
+Checking !dl_bw_rebuilding() in dl_task_admit_cpu() (as introduced later in
+this series in commit "sched/deadline: Count a task in the root domain it
+runs in at a rebuild") would fall back to task_cpu(current), which is
+already attached to the new root domain.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
-t.mathieu.desnoyers@efficios.com?part=3D15
+t.mathieu.desnoyers@efficios.com?part=3D16
