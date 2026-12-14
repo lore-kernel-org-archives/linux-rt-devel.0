@@ -1,61 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240024;
-	b=SbcAOqJMlkF/x1SpeJ/dVt9QWFrsykE0vF2aBeUC0uU5uFaVCPf/hjjfuzgmHvA6chgG
-	 Kqvf16rIrTt0mHAjebRXUNJjdBVYzGm5B8j8p2nL0dPwrDmcT+rZ/c1Y3cS4aWd5pNIfO
-	 KJ1vmtAbDGevQCNumo0YqIhFp+YcdI1bAyO7vMZ0417Oev9eSqXUlLpJnRj9fJTShj5oh
-	 a2fplidHBESSpJaYj8jDsMQJQ9mD73k1LoOSSFXwRvwG1e4ad/jqrtdcKf+l9jxOvRlIY
-	 vOCcBlw3vQRLjzcQyLFta2W1J6YcMQHTpjryWYH2qblAg5dOzbRGxXbdzzNB0OH4vFQ==
+	t=1797245845;
+	b=SMXTLs19mojPRdKvTTnuM784k/O4gL6trCfxJOTFXIxS8HcKWB5QqhyUJNNk1okqhw6n
+	 7oYaY3JQ+7zo5X1xsFGZIVrH7yuidqU5TXDuIycI5JxP3mfyqJQ+8RH/oqtMOlfUYjF3b
+	 DqjxQeGLeYUvEwaJK4KLdwL3uKQeE1BwlNyESpC8p+cwCV5Z1ZnGdv7n5+sxykdZs+jfs
+	 kyt9iWOR9Mgzw+1Xj7hqY9Bv1x1ICwF08RaNlCa7DjsgeR4RspL8Y5Rt4ra+a686Der9Y
+	 he5GqCD9DylCvrzDl5TyPyatfULRfgbaoCzQVUDcd7O8uGF1L5qNlemj0RNW9+iyc1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240024;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=+VJEISK5yEqTeTuyM4Pt1UmSCSlkDZDqIn+6wxDC89c=;
-	b=buDggI+XoafS78rXUJPn3v2m2mHI8A2kd84f8oR5ivlbYZdASMjI+ZymnLhELF1kMmaq
-	 6irkK9sL5VOfjR1KAP6yPzPETBZvVrhqMGMb1ebrpvHc1ojZr2UhoFl8lGcoQhJCkOGsb
-	 ak8pVaLj+yCb/ZUL4xa+OG02izou54mHodKbmHLPRjAl2oism1iKawabCESfBj+OAoqiH
-	 7HKIlQq7tA0jYs7mW4SPNK9R7g9eZAQkG7IEse6sHzqThpmYsI2zRrCSDcI4cm+78epHS
-	 UoUuZ32uKWbFt4U0ZwaV4gplfb0gzvTsgEYUWNs+O/JLpeBP4qGYbzpeYtgBi3XLhwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245845;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=b2fycIcmO8SU2H0OTToLagtyX3+2NjfHYpv+Nn2CcOc=;
+	b=ZLrCW1njo9l/eZmIig3sVcHPpZkAqq9rynjWPC+R9d25dKnrA5YSgJ0/TUfok6E9lDRz
+	 eoGWtkZHV2kwcR4zIxeaZ+El1EascMRzWQLizEUkMVyVWBYcqy+n3TKb95mP/G4gqQnb0
+	 MLpv3/x0YQbJW6zOwZSY+uiz4wvmSRkRw/L8PCHaMAGHmPQ6nf33n6Hx9KROgU/7ANDeq
+	 30z8hwUJU3ndJTqAr5BadAVZ6PRp9OEqc4no3Y9OVSEd8+wc8Og7qIRXGYMx0hBOz8z1v
+	 CbRZatLXPD8QHIC13K5Ti+3kqrJDtbye5Z5mup0OdysIt0pQ4CT5SfVVQxa4YT379iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KwVW/g3A";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REyKWH48;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81CE1606A327;
-	Mon, 14 Dec 2026 09:20:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA6DA606A31D;
+	Mon, 14 Dec 2026 10:57:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KwVW/g3A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 371791F01563;
-	Mon, 14 Dec 2026 09:20:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REyKWH48
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFA111F01563;
+	Mon, 14 Dec 2026 10:57:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240024;
-	bh=+VJEISK5yEqTeTuyM4Pt1UmSCSlkDZDqIn+6wxDC89c=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KwVW/g3AJ2Bi07gdKzEXFa2ferDqWM/VTKU5/bxo8FWZRyy6linV1gWJGWCNbWJWV
-	 omdHEZAKGAi3INwcmS0ot2cu6PKzZ+p/zKU/yxgHMCqlmuNCoaeGCVaY2w5YkpVvFP
-	 CSEv9uhX99gDRya5rE4+5po0n7JCk6aoCqXAviz01r1AgUDFwrM0oQ4H0HbHZ4m5zb
-	 swiqlwt24Qt9pGwseFdTRQLYbcCST2+YvcgZUjlh3fLBNkXDMKiDqFGxLhw5aCoybc
-	 JVpuhqDEYXQQwx7x1OysTWYaeUvsBrMsXD5hUcqr4sE5/SZAvHlA1nMpcI3KUOlq0A
-	 XgaX0xiDtxZ4g==
-Subject:
- Re: [PATCH net v2] net/sched: sch_frag: guard against same-CPU re-entrancy
-From: netdev-bot+sashiko@kernel.org
-To: jhs@mojatatu.com
-Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
- rostedt@goodmis.org, linux-rt-devel@lists.linux.dev, stable@vger.kernel.org,
- victor@mojatatu.com, sashiko-bot@kernel.org
-Date: Mon, 14 Dec 2026 09:20:22 +0000
-Message-ID: <179724002276.3136.13136276041353052247@kernel.org>
-In-Reply-To: <QDISC-R0QC.v2.r0.20261210030600-1@mojatatu.com>
-References: <QDISC-R0QC.v2.r0.20261210030600-1@mojatatu.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797245844;
+	bh=b2fycIcmO8SU2H0OTToLagtyX3+2NjfHYpv+Nn2CcOc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=REyKWH48QD7bJros8vImqRdekW6ELNCMrN8ldVl5gGH1GPTaL3xv4b0OucHY8lTGk
+	 aOJcvWZh3KN5gs4k+GMROcjwMIcUOpPklVzi22N2IdqnY4SDAVq2wi6XtgwhQUjatJ
+	 5Rb+ugZd8HhUwA3IJr73ivDnrMsQgZGqFVciyezFFp7YXzG8v1D4JwOKnlkCk+qvv4
+	 fVHwqsMfS02k8jo2zyoPRi8dx98mpMffa9Zg/z+yXU6T9ppTdEODUn2m0TvMJz6YUm
+	 br/VHUHfNQDPrAfjkaI0rQ2JOla4VngOLuljHGSNoeBcXfryiScIIgexgr8cVy71cr
+	 jltyBTaLsJ9rw==
+Date: Mon, 14 Dec 2026 10:57:18 +0000
+From: Lee Jones <lee@kernel.org>
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, linux-kernel@vger.kernel.org,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodms.org>,
+	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Benjamin Larsson <benjamin.larsson@genexis.eu>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	stable@vger.kernel.org, mfd@lists.linux.dev,
+	linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	baijiaju1990@gmail.com
+Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller
+ provider
+Message-ID: <20261214105718.GH4353@kernel.org>
+References: <20261210074442.386124-1-shanshanzhang711@gmail.com>
+ <20261211051729.542007-1-shanshanzhang711@gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -65,136 +70,76 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261211051729.542007-1-shanshanzhang711@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Fri, 11 Dec 2026, ShanShanZhang wrote:
 
-Critical: 0 路 High: 1 路 Medium: 0 路 Low: 0
+> The EN7581 GPIO system controller is described as a generic syscon.
+> The pinctrl and PWM children fetch their shared regmap from the parent
+> DT node. Child probe order therefore determines which driver creates
+> the regmap.
+> 
+> The pinctrl driver calls device_node_to_regmap() on its parent node.
+> The IRQ core holds the raw interrupt descriptor lock and then calls
+> the GPIO irq_chip callbacks. Those callbacks use regmap update, clear
+> and write helpers, so the access path is:
+> 
+>   raw desc->lock
+>     -> airoha_irq_unmask()/airoha_irq_mask()/airoha_irq_ack()
+>       -> regmap helpers
+>         -> generic syscon regmap lock
+> 
+> The pinctrl GPIO IRQ callbacks run in atomic context, but the generic
+> syscon regmap uses a sleeping lock under PREEMPT_RT. Creating the raw
+> regmap only in the pinctrl probe is not robust: any child can create
+> the generic regmap first, in which case
+> of_syscon_register_regmap() fails with -EEXIST.
+> 
+> Add a dedicated SoC provider driver and register a raw-spinlock regmap
+> before the pinctrl and PWM platform drivers probe. Force its probe to
+> be synchronous and select it from the EN7581 pinctrl so disabling the
+> provider cannot silently restore the broken generic map. Restrict the
+> driver to ARM64 Airoha platforms to avoid enabling it for unrelated
+> 32-bit Airoha SoCs.
+> 
+> Keep the generic syscon DT ABI by accepting any reg window of at least
+> one 32-bit register and deriving max_register from its actual size
+> instead of requiring exactly 0xc0 bytes.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
+> Suggested-by: Uwe Kleine-K鰊ig <u.kleine-koenig@baylibre.com>
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+> ---
+> Changes in v3:
+> - Accept DT reg windows other than 0xc0 bytes and derive max_register
+>   from the actual resource size.
+> - Move the regmap-only provider to drivers/soc/airoha/.
+> - Add HAS_IOMEM to the selected EN7581 pinctrl dependency.
+> - Include linux/ioport.h directly.
+> 
+> Link: https://lore.kernel.org/all/20261210074442.386124-1-shanshanzhang711@gmail.com/
+> Link: https://lore.kernel.org/all/sashiko-outbox-260471@kernel.org/
+> ---
+>  drivers/pinctrl/airoha/Kconfig                |  2 +
+>  drivers/soc/Kconfig                           |  1 +
+>  drivers/soc/Makefile                          |  1 +
+>  drivers/soc/airoha/Kconfig                    | 13 +++
+>  drivers/soc/airoha/Makefile                   |  3 +
+>  .../soc/airoha/airoha-en7581-gpio-sysctl.c    | 87 +++++++++++++++++++
+>  6 files changed, 107 insertions(+)
+>  create mode 100644 drivers/soc/airoha/Kconfig
+>  create mode 100644 drivers/soc/airoha/Makefile
+>  create mode 100644 drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Firstly, please do not send subsequent versions in reply to older ones.
+They get real confusing, real fast!
 
-- [High] On PREEMPT_RT, net/sched/sch_frag.c:sch_fragment() can still
-  deadlock.
-
---
-
-net/sched: sch_frag: guard against same-CPU re-entrancy
-
-The patch records the task that owns the per-CPU sch_frag_data_storage in
-a new owner field. When the owner calls sch_fragment() again, the call
-skips the bh_lock and saves and restores the per-CPU state around its
-own fragmentation. Calls from other tasks still take bh_lock as before.
-
-Link: https://lore.kernel.org/netdev/20260827092345.2301937-1-fouriezhang@tencent.com/
-Closes: https://sashiko.dev/#/patchset/20260827092345.2301937-1-fouriezhang@tencent.com
-
-> diff --git a/net/sched/sch_frag.c b/net/sched/sch_frag.c
-> index 75ee527509196..31590401ecb31 100644
-> --- a/net/sched/sch_frag.c
-> +++ b/net/sched/sch_frag.c
-
-[ ... ]
-
-> @@ -98,9 +112,20 @@ static int sch_fragment(struct net *net, struct sk_buff *skb,
->  
->  	if (skb_protocol(skb, true) == htons(ETH_P_IP)) {
->  		struct rtable sch_frag_rt = { 0 };
-> +		struct sch_frag_data *data;
-> +		struct sch_frag_data saved;
->  		unsigned long orig_dst;
-> +		bool nested;
-> +
-> +		data = this_cpu_ptr(&sch_frag_data_storage);
-> +		nested = READ_ONCE(data->owner) == current;
-> +		if (!nested) {
-> +			__local_lock_nested_bh(&data->bh_lock);
-> +			data = this_cpu_ptr(&sch_frag_data_storage);
-> +			WRITE_ONCE(data->owner, current);
-> +		}
->  
-> -		local_lock_nested_bh(&sch_frag_data_storage.bh_lock);
-> +		sch_frag_copy_state(&saved, data);
->  		sch_frag_prepare_frag(skb, xmit);
->  		dst_init(&sch_frag_rt.dst, &sch_frag_dst_ops, NULL,
->  			 DST_OBSOLETE_NONE, DST_NOCOUNT);
-> @@ -111,13 +136,28 @@ static int sch_fragment(struct net *net, struct sk_buff *skb,
->  		IPCB(skb)->frag_max_size = mru;
->  
->  		ret = ip_do_fragment(net, skb->sk, skb, sch_frag_xmit);
-
-[Severity: High]
-
-The commit message says:
-
-  "A call from a different task is not the owner: it waits for the lock
-  and works on its own state"
-
-On PREEMPT_RT, can this wait between two tasks still deadlock against a
-qdisc root_lock on the same CPU? The question applies to both the IPv4
-branch and the IPv6 ip6_fragment() branch.
-
-The owner holds bh_lock across ip_do_fragment(), and the xmit callback
-takes the root_lock of the redirect target:
-
-sch_fragment()
-  __local_lock_nested_bh(&data->bh_lock)
-  ip_do_fragment()
-    sch_frag_xmit()
-      data->xmit() == dev_queue_xmit()
-        __dev_xmit_skb()
-          spin_lock(root_lock);
-
-The reverse order happens when a classful qdisc such as HTB or prio runs
-its filters under root_lock, and one of those filters is action ct
-followed by action mirred egress redirect:
-
-__dev_xmit_skb()
-  spin_lock(root_lock);
-  dev_qdisc_enqueue()
-    ... tcf_mirred_forward()
-      tcf_dev_queue_xmit()
-        sch_frag_xmit_hook()
-          sch_fragment()
-            __local_lock_nested_bh(&data->bh_lock)
-
-On PREEMPT_RT without CONFIG_PREEMPT_RT_NEEDS_BH_LOCK,
-__local_bh_disable_ip() only calls migrate_disable(). That allows two
-tasks on CPU0 to interleave like this:
-
-Task A (CPU0)
-  sch_fragment(): takes bh_lock, owner = A
-  ip_do_fragment() -> dev_queue_xmit(dev2)
-  <preempted before spin_lock(root_lock)>
-
-Task B (CPU0)
-  __dev_xmit_skb(dev2): defer_list empty, takes root_lock
-  llist_del_all(&q->defer_list)
-  dev_qdisc_enqueue() -> act_ct -> mirred -> sch_fragment()
-  owner == A != current, so B blocks on bh_lock
-
-Task A resumes
-  try_cmpxchg() sees first_n == NULL because B emptied defer_list
-  spin_lock(root_lock) blocks on B
-
-Would A and B then wait on each other with no way out? After that,
-every later sch_fragment() on CPU0 and every transmit through the dev2
-qdisc would hang as well.
-
-The owner check covers a task re-entering itself. The per-CPU lock is
-still held across a transmit path that can take other locks.
-
-On non-RT kernels with CONFIG_DEBUG_LOCK_ALLOC, wouldn't these two
-orders (bh_lock -> root_lock and root_lock -> bh_lock) also produce a
-lockdep circular dependency report?
-
-Could the per-CPU lock be kept out of the xmit callback entirely, instead
-of adding the owner check on top of it?
-
-[ ... ]
+Also, this is a complete pivot in strategy, so shouldn't really have
+been treated as a whole new submission in its own right.
 
 -- 
-Sashiko AI review 路 https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-R0QC.v2.r0.20261210030600-1%40mojatatu.com
+Lee Jones
