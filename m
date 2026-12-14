@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275707;
-	b=C1MTRkzfvH8rh7atTNvb7YZiFyM70YsWZKpD9HY59lhZ9IImFz0ZANYIwfy7t80rg72y
-	 O7eHCrkDNnpxnjC61KWuLAkoDq6WGt23VDoSaEsBnMcZoQYkRrvBi5QbIlLyakmbdUjoE
-	 jnj5JP5RIxSnpkoIAYjaeo7IUXodNd3y+Yp8YKDAvO0l4uRRfQJHeQ+aPPHFYkZjx+rrS
-	 IycB0rfsvD4LvI8O4Qn+Xektbw+p2MYkfP1p1Iv4DkddhCHNf0+7MLAbkYFzQ2RXMdBDN
-	 n66c+LvUzZGjKf0KmdSEqA0ZW6famoQWzEbf9Cryqc635tkhyNZKN4qg7wyiQ7SY59Q==
+	t=1797275709;
+	b=Z/3zFqGIXwf+rjBCr55FC8moNBAGwKD7/2gVD1x/ahD+dIwEJk8PQMI7r4skmxG0EbYz
+	 Q1YR+nMDvTwNcjiR51CucK/hPdXMsJ22yx3sqATcP+5//7BLVi0qXquKScUiHMJfpfe54
+	 g7VV/DiFq7Z/j2Etgb/nvhOwLyjzOt5T5+C0mcMevKxEpiwB3VHKHzAAFM2pYpKShLjyk
+	 jbmNCc49R8wSb4EP+GB2jHjFOpCXeC7ANjAnhVtqoaecnqT7GjC9ifGHdPbOe2dSe6lMc
+	 EVbR24cX99lxeba4IYtf0fLfzRDquSaKRaqHdg/SbNOg5ADly4racov716mTdrvmpTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275707;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275709;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=g1OUHDDUubgfY+qkdNpsCuOIEBb5s7joRFGY/Kw1ois=;
-	b=q2kZpbZYztTDUPt0XLMIdDc8QmLPM7xWhMNsoiEX0iC2sqAsUcyTnOciPUafL1OYbxlG
-	 xW2x/+bAxaEJj3sBlP4F7zlozti8lrWOoiMisMVnzd5br0z0o2IgxfDQJ/D3zNtlHjuvd
-	 dfAK7ypO552218smFFy7lRAmVbucOA1L6vdxeZl8NIy/Mefmk9S0teHdj6v23B6F4IOPL
-	 8k9lWRoyCpGrHcwxtKv+t+bjS4Ub8yc5LYTvRSYMstwO9IwYhUSxyEm9Lkh/7n/FTQ5P9
-	 vORAFWrAsBjRqHM3S8PoRS4e0sRR2VVpzw0RCrZQF1UIH5gpSYhRdXZh+vcI+uVO6bA==
+	bh=5okHuXaYPxy3HQSnmcPPDL5ueb3QAhzuT9z/EiUwjLI=;
+	b=HRqGOmswmjBHeHQFqBnaF1LV1z9X5r6QDjkTAwR9O9trYs4QI4nIWScV/32zGE+X69Yw
+	 v6BchxCbFvwWoNJDFF3plLVwCd/zKmzSlAxumsxsyuOl88cbOM8lS6QOZ7UEmSK9onXy3
+	 2gP3WF1Xc162m8ssigr3WmtgLxJ/RkVIL27Vvg9QEKedTVFJE1fgs4nWXlwd18UdPbwLb
+	 czE0GGpd/owfhDykK/vEpDCJgeqj4E528z+ES5GIsTqOnJqBKAgqLGBZDkCq/TIdJTDGw
+	 BOGFdV9HnwDbKVNoPasQQ8IHd0D4tjgcf5ETqoT8cNEbm3SHFRIQ6wlpicLINkfti1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC1AD3Zp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lND2EpNX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA68E606A327;
-	Mon, 14 Dec 2026 19:15:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C2F606A339;
+	Mon, 14 Dec 2026 19:15:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC1AD3Zp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 203C81F01574;
-	Mon, 14 Dec 2026 19:15:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lND2EpNX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3C9C1F01564;
+	Mon, 14 Dec 2026 19:15:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797275707;
-	bh=g1OUHDDUubgfY+qkdNpsCuOIEBb5s7joRFGY/Kw1ois=;
+	s=k20260515; t=1797275709;
+	bh=5okHuXaYPxy3HQSnmcPPDL5ueb3QAhzuT9z/EiUwjLI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jC1AD3ZpyPFGaKWepGoHArkVqQTjFXG+nACilG6btctxDh/3/JEbkaf97vHHHgrLH
-	 3Yp6bQhn1SseeAKeImZPNIOAdIUfbqI4M58FQgftYv7CISNDacc92iXXR8MCk1Iqsu
-	 CT1HXcR844klS0Utlfg9Oawvmey3o9CBQa4a4en1fnmK2RxqAXRXYTiBHECFKXgqj4
-	 4cNili5PtShMOAER/FXvLzWPgpauR0ZvIEGhxSIWBgujeoe8YXeq1QwSI6OpySUM7u
-	 P7KG1SX7+l1Xqi6vsRB9pjAu/+3pOLctGCEY/fQYrPtv7AekBAnLul2sYsQZULtYw3
-	 5DjZGxAYnQmGg==
-Message-ID: <sashiko-outbox-269340@kernel.org>
+	b=lND2EpNX5kwUjd7Gt64p0nR/Q+ifDK4Z3+df6CZv2g9ijRlXswyRWJ5BUu72YwXqI
+	 lKDSswO6sW9VKXBJp48abeN4OxWqCuO5pSSR6rq9OQVsn7HDWRgmV90cAGOwHO7Hnm
+	 96qG06x2OQ4XCS5RulRjgTmyICbO3/gOnhbc3WWB6rGroqCiNcajNw0qt3DwpiWDOE
+	 94xCcuSUGoHGMbxv18WiLEa96aMPEuAOT2BrcR/Qr5o3gS5E8hFAG7fpfLGAW49HLS
+	 HGkUsoBUGNlxOKFbnDzixArARKgQVPMnzivq1QFk+RdVU1GPxfu6ithQxR4j5BUUXy
+	 4yUPdg7ZfxMmw==
+Message-ID: <sashiko-outbox-269341@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 09/16] net: ipa: add support for IPA v2.x endpoints
+Subject: Re: [PATCH v3 10/16] net: ipa: add support for IPA v2.x memory map
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261213-qcom-ipa2-support-v3-9-1f3397d83fa1@mainlining.org>
+In-Reply-To: <20261213-qcom-ipa2-support-v3-10-1f3397d83fa1@mainlining.org>
 References: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
- <20261213-qcom-ipa2-support-v3-9-1f3397d83fa1@mainlining.org>
+ <20261213-qcom-ipa2-support-v3-10-1f3397d83fa1@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -60,152 +60,216 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 19:15:06 +0000
+Date: Mon, 14 Dec 2026 19:15:07 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] net: ipa: swapped v2.x 48-bit tag decoding in
-  ipa_status_extract()
-- [Medium] net: ipa: TX pipe used for ROUTE_FRAG_DEF_PIPE on v2.x
-- [Medium] net: ipa: incomplete RX status bounds checks in
-  ipa_endpoint_status_parse()
+- [High] net: ipa: missing cache maintenance for non-coherent v2.x
+  system window
+- [Medium] net: ipa: missing identity IOMMU domain check in SMEM and
+  IMEM helpers
+- [Medium] net: ipa: hardcoded v2.x system window mapped without IOVA
+  reservation
+- [Low] net: ipa: missing kernel-doc entry for struct ipa member
+  hdr_table_armed
+- [Low] net: ipa: unbatched per-page iommu_unmap() loop for v2.x system
+  window
 --
 
-commit a4498c1495d676e4ea3b5423d292804c50eae7ea
+commit 55acfcbc3f45a0a0e7d727ae627dc54edb89a8d6
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-net: ipa: add support for IPA v2.x endpoints
+net: ipa: add support for IPA v2.x memory map
 
-This commit adds IPA v2.x endpoint handling for status decoding, tagged
-transfers, aggregation workarounds, filter map setup, and register
-programming.  It also fixes ipa_endpoint_init() to fail with -EINVAL
-when ipa_endpoint_max() returns zero.
+This commit adds IPA v2.x memory map support, including byte-unit
+SHARED_MEM_SIZE decoding, 4-byte region alignment, a 32-bit DMA mask,
+system header table allocation, SMMU mapping of the v2.x system table
+window, and physical-address SMEM access without an IOMMU.
 
-> diff --git a/drivers/net/ipa/ipa_endpoint.c b/drivers/net/ipa/ipa_endpoin=
-t.c
-> index eff6d9770de64..ece8ffa97f2d2 100644
-> --- a/drivers/net/ipa/ipa_endpoint.c
-> +++ b/drivers/net/ipa/ipa_endpoint.c
+> diff --git a/drivers/net/ipa/ipa.h b/drivers/net/ipa/ipa.h
+> index f8dc1e8b51cf3..d99b88d264d4d 100644
+> --- a/drivers/net/ipa/ipa.h
+> +++ b/drivers/net/ipa/ipa.h
+> @@ -92,8 +92,8 @@ struct ipa_smp2p;
+>   * @system_hdr_addr:	DMA address of the IPA v2.x system header table
+>   * @system_hdr_virt:	Virtual address of the IPA v2.x system header table
+>   * @system_hdr_size:	Size (bytes) of the IPA v2.x system header table
+> - * @system_window_page:	Page for the zeroed window mapped at the IPA v2.x
+> - *			system table range
+> + * @system_window_pages:	Pages for the zeroed window mapped at the IPA
+> + *			v2.x system table range
+>   * @endpoint_count:	Number of defined bits in most bitmaps below
+>   * @available_count:	Number of defined bits in the available bitmap
+>   * @defined:		Bitmap of endpoints defined in config data
+
+[Severity: Low]
+In this kernel-doc block for struct ipa, member hdr_table_armed (added by
+commit "net: ipa: add support for IPA v2.x commands and table init") is
+missing an @hdr_table_armed description, which triggers a W=3D1 kernel-doc
+warning.
 
 [ ... ]
 
-> @@ -156,46 +163,85 @@ static u32 ipa_status_extract(struct ipa *ipa, cons=
-t void *data,
+> diff --git a/drivers/net/ipa/ipa_mem.c b/drivers/net/ipa/ipa_mem.c
+> index 9a98dd6fee0c1..90ce76142cd52 100644
+> --- a/drivers/net/ipa/ipa_mem.c
+> +++ b/drivers/net/ipa/ipa_mem.c
 
 [ ... ]
 
->  	case STATUS_TAG_LOW32:
-> +		/* IPA v2.x: word 5 is the full 32-bit time of day, and the
-> +		 * 48-bit tag is in word 3 bits 16-31 (high) and word 4 (low).
-> +		 * This is not the v3+ tag split shifted one word earlier:
-> +		 * v2.x uses words 5 and 6 for entirely different fields
-> +		 * (time of day; router and NAT), so the tag placement is
-> +		 * specific to v2.x hardware.
+> @@ -584,8 +654,14 @@ static int ipa_smem_init(struct ipa *ipa, size_t siz=
+e)
+> =20
+>  	domain =3D iommu_get_domain_for_dev(dev);
+>  	if (!domain) {
+> -		dev_err(dev, "no IOMMU domain found for SMEM\n");
+> -		return -EINVAL;
+> +		/* IPA v2.x has no IOMMU: access SMEM by physical address */
+> +		if (ipa->version > IPA_VERSION_2_6L) {
+> +			dev_err(dev, "no IOMMU domain found for SMEM\n");
+> +			return -EINVAL;
+> +		}
+> +		ipa->smem_iova =3D qcom_smem_virt_to_phys(virt);
+> +		ipa->smem_size =3D size;
+> +		return 0;
+>  	}
+> =20
+>  	/* Align the address down and the size up to a page boundary */
+
+[Severity: Medium]
+Can ipa_smem_init() fail probe with WARN_ON_ONCE and -EINVAL when the
+device is attached to an IOMMU_DOMAIN_IDENTITY domain?
+
+While ipa_mem_init() gates the v2.x system window on
+(domain->type & __IOMMU_DOMAIN_PAGING), ipa_smem_init() only checks
+!domain and falls through to iommu_map(), which triggers WARN_ON_ONCE and
+returns -EINVAL on non-paging domains in iommu_map_nosync().
+
+ipa_smem_exit() and ipa_imem_exit() likewise call iommu_unmap() without
+checking __IOMMU_DOMAIN_PAGING, hitting WARN_ON_ONCE in __iommu_unmap().
+ipa_imem_init() also omits the __IOMMU_DOMAIN_PAGING check and the v2.x
+!domain physical-address fallback if an IMEM/sram region is configured.
+
+[ ... ]
+
+> +/* Release the IPA v2.x system window mapping, if present */
+> +static void ipa_mem_window_exit(struct ipa *ipa)
+> +{
+> +	struct device *dev =3D ipa->dev;
+> +	struct iommu_domain *domain;
+> +	size_t npages =3D SZ_1M >> PAGE_SHIFT;
+> +	size_t n;
+> +
+> +	if (!ipa->system_window_pages)
+> +		return;
+> +
+> +	domain =3D iommu_get_domain_for_dev(dev);
+> +	if (domain) {
+> +		for (n =3D 0; n < npages; n++)
+> +			iommu_unmap(domain, IPA_V2_SYSTEM_WINDOW +
+> +				    (n << PAGE_SHIFT), PAGE_SIZE);
+> +	}
+
+[Severity: Low]
+Can this loop be replaced with a single
+iommu_unmap(domain, IPA_V2_SYSTEM_WINDOW, SZ_1M)?
+
+Each iommu_unmap() call performs a full iommu_iotlb_sync(), so unmapping
+256 pages individually issues 256 hardware TLB syncs and 512 SMMU
+runtime-PM transitions on arm-smmu and qcom_iommu, whereas iommu_unmap()
+can aggregate contiguous mappings in one call.  The partial-unwind loop in
+ipa_mem_init() has the same per-page iommu_unmap() pattern and can unmap
+(n << PAGE_SHIFT) in one call before freeing the pages.
+
+[ ... ]
+
+> +		int prot =3D IOMMU_READ | IOMMU_WRITE;
+> +
+> +		/*
+> +		 * Map cacheably when the device is DMA-coherent, as the
+> +		 * DMA and IOMMU layers do; a non-coherent path would
+> +		 * need cache maintenance impossible at a fixed IOVA.
 > +		 */
-> +		if (version <=3D IPA_VERSION_2_6L)
-> +			return le32_to_cpu(word[4]);
->  		return le32_get_bits(word[4], GENMASK(31, 16)) |
->  			(le32_get_bits(word[5], GENMASK(15, 0)) << 16);
->  	case STATUS_TAG_HIGH16:
-> +		if (version <=3D IPA_VERSION_2_6L)
-> +			return le32_get_bits(word[3], GENMASK(31, 16));
->  		return le32_get_bits(word[5], GENMASK(31, 16));
+> +		if (of_dma_is_coherent(dev->of_node))
+> +			prot |=3D IOMMU_CACHE;
+> +
+> +		/* An identity domain leaves DMA untranslated, so there is
+> +		 * nothing to map; a blocking domain cannot do DMA at all.
+> +		 * Only a paging domain needs the window.
+> +		 */
+> +		if (domain && (domain->type & __IOMMU_DOMAIN_PAGING)) {
+> +			pages =3D kmalloc_array(npages, sizeof(*pages),
+> +					      GFP_KERNEL);
+> +			if (!pages)
+> +				return -ENOMEM;
+> +
+> +			for (n =3D 0; n < npages; n++) {
+> +				struct page *page;
+> +
+> +				page =3D alloc_pages(GFP_KERNEL | __GFP_ZERO,
+> +						   0);
+> +				if (!page) {
+> +					ret =3D -ENOMEM;
+> +					break;
+> +				}
+> +
+> +				ret =3D iommu_map(domain,
+> +						IPA_V2_SYSTEM_WINDOW +
+> +						(n << PAGE_SHIFT),
+> +						page_to_phys(page), PAGE_SIZE,
+> +						prot, GFP_KERNEL);
 
 [Severity: High]
-Does ipa_status_extract() invert the low and high parts of the v2.x
-48-bit status tag?
+Can this expose stale RAM contents and corrupt DMA on non-coherent IPA
+v2.x devices?
 
-On IPA v2.x, word[3] bits 31:16 hold tag_f_1 (the low 16 bits) and
-word[4] holds tag_f_2 (the high 32 bits, matching
-IPA_IP_PACKET_TAG_FMASK_V2 in drivers/net/ipa/ipa_cmd.c).  Here
-STATUS_TAG_LOW32 returns word[4] and STATUS_TAG_HIGH16 returns word[3]
-bits 31:16, while ipa_endpoint_status_tag_valid() checks IPA_COOKIE
-against tag_high16 and (tag_low32 >> 16), which compares word[3] bits
-31:16 and word[4] bits 31:16 instead of word[4].
-
-As a result, pipeline sync status packets carrying IPA_COOKIE in word[4]
-never match the cookie check and are delivered to rmnet_ipa0 as corrupt
-RX frames, while ordinary tagged downlink packets matching those two
-halfwords are dropped.
-
-For v2.x, STATUS_TAG_LOW32 should combine word[3] bits 31:16 with
-word[4] bits 15:0 shifted left by 16, and STATUS_TAG_HIGH16 should
-return word[4] bits 31:16.
+When of_dma_is_coherent() is false, prot omits IOMMU_CACHE so
+arm_lpae_prot_to_pte() creates Normal Non-Cacheable mappings that bypass
+CPU caches, yet execution proceeds to map pages zeroed through the CPU
+write-back cache via __GFP_ZERO without cleaning or invalidating the CPU
+cache (for example via arch_dma_prep_coherent(), as
+__iommu_dma_alloc_noncontiguous() does).  The IPA hardware can then read
+stale pre-allocation DRAM contents while walking IPA_V2_SYSTEM_WINDOW, and
+later eviction of dirty CPU zero lines can overwrite hardware writes.
 
 [ ... ]
 
-> @@ -1591,6 +1712,16 @@ static void ipa_endpoint_status_parse(struct ipa_e=
-ndpoint *endpoint,
->  		if (endpoint->config.checksum)
->  			len +=3D sizeof(struct rmnet_map_dl_csum_trailer);
+> diff --git a/drivers/net/ipa/ipa_mem.h b/drivers/net/ipa/ipa_mem.h
+> index b25babade787e..f032e0a1557df 100644
+> --- a/drivers/net/ipa/ipa_mem.h
+> +++ b/drivers/net/ipa/ipa_mem.h
+> @@ -45,6 +45,12 @@ struct ipa_mem_data;
+>  /* The maximum allowed size for any memory region */
+>  #define IPA_MEM_MAX	(2 * PAGE_SIZE)
 > =20
-> +		if (ipa->version <=3D IPA_VERSION_2_6L &&
-> +		    (len > resid || length > buffer_size)) {
-> +			u32 word0 =3D le32_to_cpu(*(__le32 *)data);
+> +/* Size of the IPA v2.x system (DRAM) header table */
+> +#define IPA_SYSTEM_HDR_SIZE	2048
 > +
-> +			dev_err_ratelimited(dev,
-> +					    "invalid RX status length %u (resid %u, word0 0x%08x)\n",
-> +					    length, resid, word0);
-> +			break;
-> +		}
-> +
->  		if (!ipa_endpoint_status_drop(endpoint, data)) {
+> +/* Base of the firmware-reserved IPA v2.x system table window in DRAM */
+> +#define IPA_V2_SYSTEM_WINDOW	0xfd900000
 
 [Severity: Medium]
-Can ipa_endpoint_status_parse() still underflow resid on IPA v3+ or read
-past the receive page?
+Can mapping this hardcoded 0xfd900000 window directly with iommu_map() in
+ipa_mem_init() collide with DMA-API allocations or pre-mapped reserved
+regions?
 
-Gating len > resid on ipa->version <=3D IPA_VERSION_2_6L leaves IPA v3+
-unprotected against resid -=3D len underflow and out-of-bounds page walks
-if a status length exceeds resid.
+Without reserving the range in the domain's IOVA allocator, top-down
+32-bit DMA allocations from alloc_iova_fast() (starting at 0xffffffff,
+38 MiB above 0xfda00000) can overlap the window, causing
+arm_lpae_init_pte() to hit WARN_ON and -EEXIST on 4 KiB PTEs or tear down
+the L3 table on a 2 MiB block mapping.  Relying on DT iommu-addresses
+does not prevent this on qcom_iommu platforms such as msm8953
+(qcom_iommu_ops has no .get_resv_regions) or when another device in a
+shared IOMMU group initializes the domain first so
+iommu_dma_init_domain() skips iova_reserve_iommu_regions().
 
-In addition, total_len is not validated against buffer_size - NET_SKB_PAD
-on entry (bam_rx_result_callback() can underflow trans->len), and
-length > buffer_size ignores the NET_SKB_PAD + IPA_STATUS_SIZE prefix,
-letting ipa_endpoint_skb_copy() read past the end of the page.
-
-Validating total_len <=3D buffer_size - NET_SKB_PAD on entry and checking
-len > resid for all IPA versions avoids both issues.
-
-[ ... ]
-
-> @@ -1665,8 +1801,19 @@ void ipa_endpoint_default_route_set(struct ipa *ip=
-a, u32 endpoint_id)
->  	val =3D reg_encode(reg, ROUTE_DEF_PIPE, endpoint_id);
->  	val |=3D reg_bit(reg, ROUTE_DEF_HDR_TABLE);
->  	/* ROUTE_DEF_HDR_OFST is 0 */
-> -	val |=3D reg_encode(reg, ROUTE_FRAG_DEF_PIPE, endpoint_id);
-> -	val |=3D reg_bit(reg, ROUTE_DEF_RETAIN_HDR);
-> +	if (ipa->version <=3D IPA_VERSION_2_6L) {
-> +		/* Stock v2.5/2.6L: fragments go to the AP's modem TX pipe
-> +		 * and the default route does not retain the header.
-> +		 * ipa_endpoint_default_route_clear() passes endpoint_id 0,
-> +		 * which also clears the fragment pipe.
-> +		 */
-> +		if (endpoint_id)
-> +			val |=3D reg_encode(reg, ROUTE_FRAG_DEF_PIPE,
-> +					  ipa->name_map[IPA_ENDPOINT_AP_MODEM_TX]->endpoint_id);
-> +	} else {
-> +		val |=3D reg_encode(reg, ROUTE_FRAG_DEF_PIPE, endpoint_id);
-> +		val |=3D reg_bit(reg, ROUTE_DEF_RETAIN_HDR);
-> +	}
-> =20
->  	iowrite32(val, ipa->reg_virt + reg_offset(reg));
-
-[Severity: Medium]
-Should ROUTE_FRAG_DEF_PIPE point to an RX consumer pipe instead of
-IPA_ENDPOINT_AP_MODEM_TX?
-
-IPA_ENDPOINT_AP_MODEM_TX is a unidirectional AP-to-IPA TX producer pipe
-(toward_ipa =3D true, DMA_MEM_TO_DEV in bam_channel_init_one()) with no RX
-ring or buffer replenishment, so unmatched IP fragments routed there
-cannot be delivered to the AP and are dropped or trigger exceptions.
-
-Gating ROUTE_FRAG_DEF_PIPE on if (endpoint_id) also conflates
-ipa_endpoint_default_route_clear() passing 0 with a valid RX endpoint ID
-of 0.  Encoding endpoint_id (an RX consumer pipe such as
-IPA_ENDPOINT_AP_LAN_RX) avoids both issues.
+Conversely, if a DT reserved-memory node provides both reg and matching
+iommu-addresses for 0xfd900000, it is pre-mapped as IOMMU_RESV_DIRECT
+before probe and ipa_mem_init()'s unconditional iommu_map() fails with
+WARN_ON and -EEXIST.  Hardcoding 0xfd900000 and SZ_1M globally also
+prevents supporting other IPA v2.x SoCs with different firmware memory
+maps.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-qcom-ipa2-=
-support-v3-0-1f3397d83fa1@mainlining.org?part=3D9
+support-v3-0-1f3397d83fa1@mainlining.org?part=3D10
