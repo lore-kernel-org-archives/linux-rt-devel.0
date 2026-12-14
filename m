@@ -1,71 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236842;
-	b=0f+pAK77n4WrvZr44JDBPl2frkl3fjVkrJTs2OlcKJSeQTeKE8AR57eEaXzKNTZWqWIp
-	 kLmOwlvvnbF6nX+id0fGeloXnUrHaF65nc7OUdmMQqd+uLHLEkpbc4gIQFPMxmQqW1Kg/
-	 t7lCpM/81gl1CyHtD1TqehbTrL7z/xw55Jo2R0RmOeJo8bzpC8M46KRqlViWDzz6obdc1
-	 V4nK0RvGysYz4sHfhEY12+fsXXi8x2ON/yOLiQsEAeEPkhI4zBz6F8oicq9JH9yOr1RUo
-	 sJIyMbx6Q+xDYbcBNCfcROvrS0UzjCXXp4/FxaWjdTj/N3R+THFOoQ5LSoQ/Vd96HHQ==
+	t=1797238756;
+	b=3UrAw8tjXuX/wk/brxPYOsp2Mw4nrZxuquEQsrPn7qH0yqadGeHR4Rv40zkbqAlktKu5
+	 D7Y3KWFE4tp1QdDtTspvEUCS68b7HzFxIbvTP/KMb5wvCsiJyGnu7GtYU1zBEm3J4BHg2
+	 Nnvg19TU3e2lzlVR2+d+0t+TguHyyiknPPdboeLff/YZkicV+XodFBCGzP0bZcd9Xy/KQ
+	 XOKAJ3es8xolb9FsjTKZu5oksXXlYWdapKaScPWLU88Tc/wEbcalr53ooqBbS9ix3vTSP
+	 qzrMG0F/2dWNXpJcXbAFl+v9zZTtbtPmaCbnJ0WFFUMZ62nf5HZzet7B+8IocC2kReg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236842;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META:
-	 X-Rspamd-Queue-Id;
-	bh=lLvUWwk45tbuuIngvg+vz2avoO8ur5S8RAGYvGG4cyg=;
-	b=F7HVIM02HPWoRF0C8ADWgbIpQlIVTNzRoCScQHEPQ/hW3oZsD/gKOuXydTV3V491aRfH
-	 KC3/fLaM4FQiWtFBOzGdkru2q0jgyfoRNjGbkftaNYy24bRuzwa5xfwSLo7ZBNdGH34os
-	 Qt4TeNCPu3ySgTusNqKGkYVlb2o1eWicS7gOALYlh6dorxq9ETRcnrjkPHqpu7+m60era
-	 qSa11yL2GeNvoXuWzEChVEDf0xz2MhJdacH4c8dNXBcuvypaSw6OgebF1mDmaRdlH8l65
-	 FFaNYqICJHELulYOH9iYk7hwKZduL2EoMjV+i7qwlQqUl7T6wreNDOeh7UTPENVcY+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238756;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Autocrypt:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PUnVduY+FH4zzlXAP4SEFuJCx5Au+9kfOgIK9xx5xm8=;
+	b=P1am7/GfzW9b/c6WwIsIqjJCsn5BX6uHS1lJaf81eW4VtTgVuYwJLYR4VwwGHqaLc2K7
+	 pbt0KkgvKcdzI07qQZDjoq10YyEIOP6Z2CY+AgCbyl493CJaF24bdR2ScJ3fE120WPdq4
+	 4zTqC977xgmAzZjRdGVhdFXC/QZ15llV953e+kGUIevCl8OmXKY4nvC/LIAM2qx5i1k23
+	 CeuXxpjaY/oGEGwgslvsBt15b6FeQkDxVA8BYDPXDrkkix7nPyCTFEgUz6tYSJ14AF9yJ
+	 AvMNY1FwID2P2H0UzHt7vS/6ro0h7qCC8R01gXQ5y7Lk0FELKDYST8MGcA0x2csVkKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=XZKDlY5h;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TNqh4n8S;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B80E606A327
-	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 08:27:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B80E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B35606A31D
+	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 08:59:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B35606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=XZKDlY5h
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jntZk6jTwzMlrs;
-	Mon, 14 Dec 2026 09:27:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797236837;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TNqh4n8S
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797238755;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lLvUWwk45tbuuIngvg+vz2avoO8ur5S8RAGYvGG4cyg=;
-	b=XZKDlY5hyeXyu4r3TuoPenFpiUuzyInPfUvXuSiLQ6NbvWTsEGD66roq54H+HTxjKBMv5x
-	mGLIqZcS03/qpv/66Zo7jI7Ug5oj1f4nX746zIlvtVvcnj5FEgTeDdjfTPEBIlcjon84YA
-	oB1vJVNUsPFib5wsCTIlev+mCL7AtKHRTJ6wPnzY+2RE4PG7SmMZ5OIyfoDiL6gMxMgwiL
-	HaZp/RnVpDvSzEMrcbHUCN4ZklnQ0Ywb2gH7laNH9+747rtfgDuaN77U5jxWUqeCBIfxKO
-	4b30r8VLfyzNuWBsBhRBkb8dzEW9QG2X0TWbILC0aV0h4g6ItvwRTMsHbhtLvA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of lbckmnn@mailbox.org designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=lbckmnn@mailbox.org
-Date: Mon, 14 Dec 2026 09:26:57 +0100
-From: Lukas Beckmann <lbckmnn@mailbox.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Ard Biesheuvel <ardb@kernel.org>, linux-crypto@vger.kernel.org,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-rt-devel@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH 0/2] lib/crypto: x86/sha2: Limit FPU sections to 4 KiB
-Message-ID: <ax-nJgz1ks7sE82U@lukas-arch>
-References: <20261213-b4-x86-sha-fpu-chunking-v1-0-2e5de73b7e92@mailbox.org>
- <20261213184619.GA2106@sol>
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=PUnVduY+FH4zzlXAP4SEFuJCx5Au+9kfOgIK9xx5xm8=;
+	b=TNqh4n8SPBW+rCJvgEBDJC0elzb/q42JfmdcbHkYa1AR8mg6Hr/Z9U8R4Q2t0EwtC3yDnf
+	rCbo7FPPX+Sjkov39uDpCHFqEyAZgNkq1T05Apt9Rv0yQorUFOyqYgmEImW8hTpMwosRTO
+	XL/+3dxzsEHOGHqwTbLN5NjHAoipc50=
+X-MC-Rep: binary re single
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-516-xrY0Iyh6NbKDy9sYG-Fq3Q-1; Mon, 14 Dec 2026 08:59:13 +0000
+X-MC-Unique: xrY0Iyh6NbKDy9sYG-Fq3Q-1
+X-Mimecast-MFC-AGG-ID: xrY0Iyh6NbKDy9sYG-Fq3Q_1797238752
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4cb2e59c263so1751442f8f.1
+        for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 00:59:12 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797238752; x=1797843552;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PUnVduY+FH4zzlXAP4SEFuJCx5Au+9kfOgIK9xx5xm8=;
+        b=eLU5WIfEu8Yj72RIToxh9cCvHhVPnHRM1BNLQyeRDpLPXko4PAOxmMHUb070/95vWl
+         Kv9bIXgtPMYFaeo9HgC1H6fKJgC1L3CixeiUGEs2GW4AG5vHTDaj4fuPXXD0rAWslnTu
+         +pWffoOpbOGJjSGhgOWBK9Fm9C+5wmbK34FiYUIMHta2b4+a7XslSW2F1JcyuydhsyuB
+         Z/dB5VdV8ovjr1h0lItFQIxVf17zaa4UMy6ImlL9uWDLWgeCmtMHPd2WGEZmmuu9ZjfY
+         1+1xZ0ENhvIOikZ11xSlZaPydxrbA6QXgPSpOs/ynj1bUyUKdtPhDnmF3jVWoF4jlarW
+         Kwxw==
+X-Forwarded-Encrypted: i=1; AL+hErE+FU0tR93dLgq44p/sGexuN4WfKgEfdMT8NEgm5Pmd+Xk9T8xP+3kDVzPMjEF+0q5HfYxW8riTwHYUVCapLg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uE4+4Q9xkMQfxvezvhkiwxWaUbHWi7ETMtJVuOEj8EKQNc39Vrj
+	1rDL3cCNgrUcDf4QKQAvPM4gM9ZU3KyvkW3fsMBhBLqke59dNqw077qTjS0GUNxUFjS1sGW4Z7X
+	h6rI5Vk5f7jPfCxlP4lKkbgRUAd8RA/AyXdD9tjcltlaJTYjmAazpfRl+BURy3j4whQgz
+X-Gm-Gg: AZFdTZdGc4k1qfeHvV+FY7ZofFhqOG21uTJpRgegDkvJ57Ldzo1TyWxGWpMX+Kh0ybL
+	vzB861T+dq/Q3WCSfIRfgKlZ9RlmBjICSUxpGjAjxvxdeBa1iUCEpAPmIN5ayQHFKIjXM5KnwTu
+	ByN5VffgseH4Ldqz5vpd+z21iRlXJZVHnxccSwH2gSqjX02UABMUZuSoQlvguaJTkVJEo68e7yL
+	zzNQ69WtVfumsXrUXqD/s63BxX+OLqBAFnObulrp5f6e7kBCEv9PkDFOSFmJnoXO7BSPRCpf04t
+	n7ryjNMAv0I8G8xOz5qoEpb4HD5M7Qk88PQYphQoOvorWVDlUPSMRRSzyb2XB2cjH4NhK778/Wi
+	XrNHIinz0d+ZyYhLym2Tn7zABKRsKikSr8zOyfESWPeQhPL+EwKt9GP/cx66R7d18e++/XV3oR2
+	ej
+X-Received: by 2002:a05:6000:2484:b0:4e2:b959:d45 with SMTP id ffacd0b85a97d-4e55823f46cmr8516508f8f.29.1797238751523;
+        Mon, 14 Dec 2026 00:59:11 -0800 (PST)
+X-Received: by 2002:a05:6000:2484:b0:4e2:b959:d45 with SMTP id ffacd0b85a97d-4e55823f46cmr8516458f8f.29.1797238751014;
+        Mon, 14 Dec 2026 00:59:11 -0800 (PST)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.133.78])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d9166sm9433783f8f.24.2026.12.14.00.59.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:59:10 -0800 (PST)
+Message-ID: <38172c3464dce707eba16c238d05aeb0c7a2655b.camel@redhat.com>
+Subject: Re: [RFC PATCH v2 0/9] rv: Verify generic IRQ context transitions
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>,  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Thomas Gleixner <tglx@kernel.org>, Sebastian Andrzej Siewior	
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, Ingo Molnar
+	 <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Andy Lutomirski
+	 <luto@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot	
+ <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, Valentin
+ Schneider <vschneid@redhat.com>,  K Prateek Nayak <kprateek.nayak@amd.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Wen Yang <wen.yang@linux.dev>,
+ linux-trace-kernel@vger.kernel.org, 	linux-rt-devel@lists.linux.dev,
+ linux-doc@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Mon, 14 Dec 2026 09:59:07 +0100
+In-Reply-To: <awq_lh1x7P6NQrx8@gmail.com>
+References: <20261107171252.25090-1-kmehltretter@gmail.com>
+	 <9419fa94de8acc8f1ae445004b77d20d0be3e98e.camel@redhat.com>
+	 <awq_lh1x7P6NQrx8@gmail.com>
+Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
+ keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
+ 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
+ Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
+ Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
+ cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
+ T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
+ eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
+ 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -75,112 +129,90 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261213184619.GA2106@sol>
-X-MBO-RS-ID: 1112d6ba008acb29d1a
-X-MBO-RS-META: qecpykdbokbmum731nu5yk1rmxp96oww
-X-Rspamd-Queue-Id: 4jntZk6jTwzMlrs
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: t_zGNLn3Zh539ADHX8mcEG-cb5xXM1mq4GlgaMKjXiw_1797238752
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 13, 2026 at 10:46:19AM -0800, Eric Biggers wrote:
-> [ +Cc x86@kernel.org ]
-> 
-> On Sun, Dec 13, 2026 at 06:59:21PM +0100, Lukas Beckmann wrote:
-...
-> > 
-> > Throughput was tested on a (PREEMPT_RT) system with an Intel Atom
-> > x7425E. Since the existing benchmark is capped at 16KiB (only 4 chunks),
-> > the 1MiB length was added locally. The CPU frequency was fixed to 2 GHz.
-> > In general there seems to be a slight performance decrease.
-> > 
-> > Throughput (median of 9 runs) in MB/s: 
-> > 
-> >        SHA-256 (SHA-NI)    SHA-256 (AVX2)   SHA-256 (SSSE3)
-> >     len   before  after     before  after     before  after
-> >      64      307    305         93     93         80     79
-> >     128      496    495        136    136        112    112
-> >     256      718    718        174    174        140    140
-> >      4K     1235   1235        235    235        184    184
-> >      1M     1297   1294        239    238        187    187
-> > 
-> >         SHA-512 (AVX2)  SHA-512 (SSSE3)
-> >     len  before  after    before  after
-> >      64     139    138       117    115
-> >     128     157    156       129    129    
-> >     256     223    223       181    180
-> >      4K     370    370       291    291
-> >      1M     382    381       303    303
-> > 
-> 
-> Thanks.  It's annoying that x86 kernel-mode FPU is non-preemptible
-> (compared to arm64 where it's preemptible), even on PREEMPT_RT.  And of
-> course the vast majority of users of hashing in the kernel don't pass
-> lengths that run into this.  But sure, I guess we do need to limit
-> these, due to the use cases you mentioned.  It's been done for some of
-> the algorithms already, but others including SHA-* have never had it.
->
-Yes, adding the chunking here felt a bit "wrong" to be honest. At least
-for the SHA-256 and SHA-512 functions, I think realtime workloads are
-able to isolate themselfes from the existing callers with CPU isolation,
-but there probably should be some upper limit.
+Took so long to come back to this, but here I am.
 
-> Do you think 4 KiB is the right number (3.1 μs at 1235 MB/s SHA-256, or
-> 11.0 μs at 370 MB/s SHA-256)?  Some of the existing code uses 4 KiB, but
-> I think it was fairly arbitrary, and it doesn't really account for how
-> fast these algorithms actually are when acceleration is available.
-> 
-> You cited gf128hash_blocks_x86() using 4 KiB, but I'm actually bumping
-> that up to 32 KiB in
-> https://lore.kernel.org/linux-crypto/20261129200245.146503-1-ebiggers@kernel.org/
-> 
-Ah sorry, I started working on this a month ago and missed that during
-rebasing.
+On Sat, 2026-11-28 at 12:54 +0100, Karl Mehltretter wrote:
+> Good point. With the BUG_ON() in preempt_schedule_irq(), every irqexit
+> check is already enforced elsewhere.
+>=20
+> It seems dropping irqexit and its scheduler tracepoints is best.
 
-> However, GHASH is typically over 10x faster than SHA-256, and on my
-> system it will be 39348 MB/s which is only 0.8 μs per 32 KiB (granted,
-> that's with a desktop CPU with AVX-512; elsewhere it's slower).  So
-> maybe because of the speed difference, 32 KiB makes sense for GHASH
-> whereas 4 KiB makes sense for SHA-256.  But there are speed differences
-> everywhere else too, and the 4 KiB was a guess in the first place.
-> 
-> I'm wondering if you have any sort of specific number for the max μs per
-> non-preemptible section that would be considered acceptable.  If there
-> was, we could be a bit more methodical in how we set these.
->
+Agree, it doesn't add much value at this point.
 
-Yes, that makes sense.
+> For irqstate, I injected faults on arm64 and x86_64, with and without
+> lockdep, and went through past IRQ context fixes:
 
-In [1] (the thread regarding the commit I cited) 20 us was proposed as
-"ballpark upper bound" for this.
+How do you inject faults? Do you change the code to allow some unexpected e=
+vent
+ordering? Or simply simulate events in the model?
 
-On the Atom x7425E at 2 GHz 4096 results in:
+> - Its only unique catch was an injected traced entry paired with a raw
+> =C2=A0 exit.
 
-Implementation  Throughput  single FPU section
+So if we see something like this on a real run, do you see a potential kern=
+el
+bug tied to it? Or only wrong tracepoint reporting?
 
-SHA256 (SHA-NI) 1235 MB/s   3.1 us
-SHA256 (AVX2)   235 MB/s    16.62 us
-SHA256 (SSSE3)  184 MB/s    21.23 us
+In other words, if the tracepoints you receive give the exact representatio=
+n of
+the system (no missing events) and the model is correct, what may be causin=
+g
+this?
 
-SHA512 (AVX2)   370 MB/s    10.56 us
-SHA512 (SSSE3)  291 MB/s    13.42 us
+I cannot think of anything else but a bad state corruption, not something w=
+e
+quite expect. But I may be missing something.
 
-So SHA256 (SSSE3) is already aligned with the 20 us on this system.
+Validating existing tracepoints are consistent is also a use-case, by the w=
+ay.
+But actual bugs are obviously more catchy.
 
-Would you want to use different numbers (depending on the
-implementation)? E.g. 4 KiB for AVX2 and SSSE3 and a larger size for
-SHA-NI? 
+> - A leaked PREEMPT_RT serving-softirq bit was reported first by RCU or
+> =C2=A0 lockdep, even with lockdep compiled out.
 
-Throughput probably varies quite a bit between different CPUs so we
-would need to decide which CPU is the slowest one we size the chunks
-for. I can run the benchmarks on the CPUs I have access to and also
-check how much performance improvement a higher chunk size for e.g.
-SHA-NI even has. At least in the benchmark above, having no chunk size
-at all for SHA-NI is only about 0.2% (1297 MB/s vs 1294 MB/s) faster
-than 4096 which is probably still within the run-to-run noise. 
+Do you mean even without lockdep, RCU would eventually report it?
 
-[1] https://lore.kernel.org/all/CAMj1kXGRNCEkTFPGM03h1N+HtOiLVMcm89UJYMZcuWjyFAp5Ag@mail.gmail.com/
-> - Eric
+> - It would not have caught any of the past bugs I looked at. Most were
+> =C2=A0 preempt_count disagreeing with lockdep, irqtime or nohz.
 
-Thanks, 
-Lukas
+What bugs are you referring to? Can you think of what is the rule that is
+essentially violated? Would that fit an RV model (e.g. DA/HA or LTL)?
+
+> - On a Raspberry Pi 500+, it added about 73 ns to each
+> =C2=A0 irq_enter_rcu()/irq_exit_rcu() pair and had no measurable effect o=
+n
+> =C2=A0 hackbench or locktorture. PROVE_LOCKING added only 12 ns to the pa=
+ir
+> =C2=A0 but made hackbench eight times slower.
+
+That's reasonable, lockdep adds a significant overhead, if this model can c=
+atch
+even a subset of bugs you'd need lockdep for. Having it on production kerne=
+ls is
+definitely a use case.
+
+> How do you see it? The results above only measure detection beyond the
+> existing checks. Is irqstate worth a v3 for other reasons, such as
+> running a model of the IRQ context rules on production kernels, or is
+> there something you would like me to investigate first?
+
+As I said, it isn't clear to me if you could get this monitor report violat=
+ions
+that only (built-in) lockdep would report. If you could, that's certainly a=
+dding
+value.
+
+Otherwise, since you're adding most of the tracepoints and then roughly onl=
+y
+validate them, we'd need to see if irq folks think they are at least useful=
+ for
+observability purpose.
+
+Thanks,
+Gabriele
