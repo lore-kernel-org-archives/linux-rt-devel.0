@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281029;
-	b=j02BTyv1qdz4X6zK+5eu/n9ibQH5vNe4C7E8rrkrh8CAEbj+6w+p0GaXxsEOAHf2nljU
-	 L7NMGX61usgTrT8udUWLRAJsMS03hEB73VAs3L/awlTeqiZl4Pbmqa5nl2Mg4oOysjzES
-	 dT6YliaWIIJgpVv3DiwPo11OopcSu7b2Owz+M7dwEqBxwQAPikvdvlFyOcTqLL4uXgTWJ
-	 TAr/ewpE0I6yN1KSBTpR1IpFmho2rU/Ph9ce0kcyCF2UxzOUVEP9JFen5x1WzMZ6Rnia0
-	 uMwyPgEFjA2OSX+WtmpwHrSHEyhteyCqQTHwhL/V5Uw6YQLd2Tsa62vQPaK0b7XnxVA==
+	t=1797281593;
+	b=DiEh61oH9Sp9o+X0596x5q+BaC/GE1BA8McR3GczYun/YJSPvu+J/pAbaPIYLHNT/MKF
+	 0mDlgjA2PNrBUZkGnqMLUO+ub/ItWi7EJMa62fupulPzGT7NkIBtI0oTXm1pzOR+qrbTz
+	 JhAtMYrmrkigY1DvFkmU0/1FODEA5Q1T0Ns5J2zpk9Rk7pIyphGV09tZSXRDRY9FDeUHw
+	 DePO03cvbXu+BUa/PcWD05b8W7q713S+rU10lSXfaikwR+V3JkdQITOootAJFKsRQXtBE
+	 zOM3Z6/8eb9u6lX3Vh76nQpxQu64+nfwkysrcxpzNRIuuiiVo14sFUFJcr58wCTY7SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281029;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=oIRO5YWhFNXf/Iif2Yp/RmT636FkpiJ353LO5mSZJfg=;
-	b=vT5nvrWi1CjPDaIxxeroCUWE8OrwavF2uj6hU489Y5/MA0GT5FAjSoZvegQpc2VM5yje
-	 k5jse0hI8IeaQ6VRkBdb5BtxRJYfKDxKHSci1ZJZYmTfKapcG/irWRde7xjZi13W4gCsg
-	 Cdp4GRuJeoUpvp8+XN1nJXrrEFy8SNTQOhWbgXQeqsZFN/1gR82eGOecdihgWxi8A/HuJ
-	 Llw9hH6pNAwhMnVz917XIYhDqwoTLnZzxgVlOhWjk54k/sVFLwwDqaSRTQTd+SrJRqHPh
-	 Msm0BXRVIAjLYrcj6CKoUByZ+KjQN23GsJzWuCl7Y8/vIqOE86rbPsg1HRsi/G6FMSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281593;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=foTvaFFqBk53HoKXoQjNbEcDhWbrlSlY0Up572Zbb4E=;
+	b=qZXT3Jvl1mS9EFQcbSQ8KxZU7jVphMyMGBq0D5gQ+z2EHwBEoXeZ9JwaCmL3NLn9goLP
+	 uFH8Z3YmAuwiVjt9pOlEQWArkMdcsIJExlRwMq4+tajFwaDQusKOx0hgR6+zoC7YICZrS
+	 csxGyiX1FawrYkckJ0U3M5685467UqOTN1GaTGQYqw3bqA32xccBCj5NwU357/buaZIRb
+	 0HTSSE5m0/ijpDJ8sz/5pfNNgxvbW24UEGeVZQ5kVLJ/SJz9ru+dCiNqOcLL+TBXiCLN7
+	 Rx9pQ/oI9lQItEjxMUQB8t2AYv80ZHEq91w0KbNqj/LnRbTQGksKRTs4kpMTrChjlnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YtMJbGHL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6xj8BwH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB65606A31F
-	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 20:43:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E69606A33B;
+	Mon, 14 Dec 2026 20:53:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YtMJbGHL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 819911F0156A
-	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 20:43:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6xj8BwH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACEEC1F01565;
+	Mon, 14 Dec 2026 20:53:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797281029;
-	bh=oIRO5YWhFNXf/Iif2Yp/RmT636FkpiJ353LO5mSZJfg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YtMJbGHLDAfv0XRgtSwYAd3whzL2bvLQ2Tx8qlXGsegdUHlGoSpf4oufeNQjZTOw2
-	 KqyT8fJFn0LZEn9+NyKCcEx4TuqyUV7ry1rdsyu+/IiF/QfOxNAH2PydKhupemBJrh
-	 pwjZYWQupDualPb4Zjyu5WNAdpVMV1gpargDqLvNCijl4G1u6zb+tj1xp2KRSRGfs4
-	 l1rQ674NpuNXXD6ieqPehouRW/U9Tfuyk2GmXzP1f+EC1DPpjVu16T+Fhsotu7feav
-	 ym6daf42HB5jTBeSCIxgX1SwUx94YON+z1v4rYjFpDDRjy2qgwGYixeuuZYqHT+aS1
-	 R6wci+aYF0djw==
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so4058158e87.1
-        for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 12:43:49 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHjVph9qzcX2oABYQytCCJwwSiD334+BddEOHXKW9xe2b78V5py0XcclWbcyAX4UkPz8osgl5JW4GHkLKW59w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHfxicpWBhz/z6KE+B0Lbppz6c/Mm3LIcqiwfeVdCDIfk+H4+O8
-	T1+SNk8vWsvHvobA4ZBw8Qm/fW85a7ifmYZeglKYSD4Zqy0hr5x23chqZM5WvDYyS4NyzEpAFEo
-	rxZHklAhr4734xB3779/FsK1wsG0rDJM=
-X-Received: by 2002:a05:6512:1192:b0:5c3:384d:e2c4 with SMTP id
- 2adb3069b0e04-5c5189d8f2fmr1989787e87.61.1797281028306; Mon, 14 Dec 2026
- 12:43:48 -0800 (PST)
+	s=k20260515; t=1797281593;
+	bh=foTvaFFqBk53HoKXoQjNbEcDhWbrlSlY0Up572Zbb4E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=G6xj8BwHsYOmvr8zwfU7oBjTT73LHuWM8TYA0g65xE6A/mgaza/ppGGyMmbYr9WN2
+	 rXoZiQL8u0hEfIOdG9kYAHfKIGQDv0T0sjJFBjads33+AIk2npzCdKpKSe9r96u+o+
+	 snw7hg68UQ25c/d0ZXHRyCoLhXwRPN1B4l8h7DTvSnIFqN5WId00dI/uIop5w3BiXa
+	 dtjOAZrTNacrkT7qqIA+m8NfuQERPBZBBeGinLNy0rQv3DVkNGOH3ES+dX50MdpoXr
+	 QQ15eQqz/Pl1Cir1DuJ3OVkYSx4NvoyWuftHS2+V6uI9OGdl1P68oJbPUjtBcxu2Pi
+	 eKivZUEpFeurw==
+Date: Mon, 14 Dec 2026 21:53:07 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
+	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
+	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
+ locks
+Message-ID: <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -59,67 +63,53 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213093103.176418-1-shanshanzhang711@gmail.com>
-In-Reply-To: <20261213093103.176418-1-shanshanzhang711@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 14 Dec 2026 21:43:35 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnGKRRcsR7JRXGT6A0G=BRc9-GTenYv_9AGM345z+3=fw@mail.gmail.com>
-X-Gm-Features: Aa3M54qCRp2G05fI0uQCmnLuO35LZbCDbYt5d_AWtFrChGk1opK7kgW5aWeOh9U
-Message-ID: <CAD++jLnGKRRcsR7JRXGT6A0G=BRc9-GTenYv_9AGM345z+3=fw@mail.gmail.com>
-Subject: Re: [PATCH] gpio: uniphier: Use raw spinlock for register updates
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: brgl@kernel.org, hayashi.kunihiko@socionext.com, mhiramat@kernel.org, 
-	bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org, 
-	yamada.masahiro@socionext.com, linux-gpio@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, baijiaju1990@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
 
-Hi ShanShan,
+On Mon, Dec 14, 2026 at 10:52:39AM -0800, Linus Torvalds wrote:
+> On Mon, 14 Dec 2026 at 10:39, Christian Brauner <brauner@kernel.org> wrote:
+> >
+> > I'm not attached to how we solve this. This was the most obvious
+> > approach to me but I'm not a lockdep expert. So guidance welcome.
+> 
+> Honestly, I'd prefer something that works on a source code level
+> rather than with lockdep.
+> 
+> Don't get me wrong - lockdep has been an integral part to getting our
+> lock ordering working at all, but at the same time the whole "test at
+> runtime" has always been a source of serious holes in the coverage
+> because it only gets those common paths that actually get test
+> coverage.
+> 
+> So it would be really nice to have some *static* checks that don't
+> depend on particular hardware or configurations.
+> 
+> The whole "lockdep didn't know about X" is just one random example of
+> that kind of lack of coverage.
+> 
+> I wonder if we could have our automated friend simply build a full map
+> of "this functions XYZZY calls functions A, B and C while holdsing
+> locks X, Y and Z", and then just generate a complete lock map across
+> all architectures (and all drivers).
+> 
+> And then statically see "look, function Q  does a user access, and it
+> was called from P -> R, and P took lock X which you should *not* be
+> holding over a user access".
+> 
+> It wouldn't have to cover all locks - you wanted to mark the
+> particular locks you wanted checked anyway.
+> 
+> Hmm? Wouldn't it be nice to also catch those random ioctl calls that
+> nobody actually tests because they are special cases that are only
+> used for some odd thing that isn't run on the test servers?
 
-thanks for your patch!
+It would be great if we could get this. But I have zero idea how likely
+it is that this gets done in a workable state in a reasonable amount of
+time and I'm swamped enough as it is.
 
-On Sun, Dec 13, 2026 at 10:31=E2=80=AFAM ShanShanZhang
-<shanshanzhang711@gmail.com> wrote:
-
-> The UniPhier GPIO IRQ chip implements .irq_mask(), .irq_unmask(), and
-> .irq_set_type(). These callbacks run with the IRQ descriptor raw spin
-> lock held. uniphier_gpio_reg_update() then takes priv->lock with
-> spin_lock_irqsave(), which is a sleeping lock on PREEMPT_RT and causes
-> an invalid wait context.
->
-> Protect register updates with a raw spinlock. The lock only protects
-> short MMIO read-modify-write operations, so it is safe in atomic
-> context.
-
-Makes sense.
-
-> Fixes: dbe776c2ca54 ("gpio: uniphier: add UniPhier GPIO controller driver=
-")
->
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
-
-Weird newline?
-
-> @@ -62,12 +62,12 @@ static void uniphier_gpio_reg_update(struct uniphier_=
-gpio_priv *priv,
->         unsigned long flags;
->         u32 tmp;
->
-> -       spin_lock_irqsave(&priv->lock, flags);
-> +       raw_spin_lock_irqsave(&priv->lock, flags);
->         tmp =3D readl(priv->regs + reg);
->         tmp &=3D ~mask;
->         tmp |=3D mask & val;
->         writel(tmp, priv->regs + reg);
-> -       spin_unlock_irqrestore(&priv->lock, flags);
-> +       raw_spin_unlock_irqrestore(&priv->lock, flags);
->  }
-
-Take this opportunity to convert this to a
-guard(raw_spinlock_irqsave)(&priv->lock);
-using <linux/cleanup.h>.
-
-Yours,
-Linus Walleij
+So can we maybe do this in the interim? It's very painful to chase after
+people introducing more of these issues. And syzbot and so on is pretty
+good at excercising even rather odd cases. I would gladly take a
+heuristic know and will happily git rm -rf it as soon as we have
+something as pleasant as you describe.
