@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275705;
-	b=wx9XGYWruSwyNuCaB1tBoMZyZt21CSeLs4SLJgvUwgqyjw+QgG6oMD1xAqNKBBVy+M1X
-	 dUpFF8HYX4esHuZJIZReecrZuH1JiRGlxC4sV9ao6/ZEUxupDbSrMPEDG5bsg623Y0Fcr
-	 9ey4yfwy6LVjDpOsz0r10PhWrHtIA0Ula3Y7vjrO35XCHISHSwgrbM96R8/G7nPyaNDXX
-	 sDTVYybZ7sn8/bk1Sgz0Dr5sEXTiKfKF2cSfn2k9syiA3OtgJGoCE/PpwZiitJ0CP6YmH
-	 hZ6YQ56+WhspGt1M7JC71D0EHepfkJgqY/FmLqyrW8xgndjxraou5aZ4wvVMys3jTUQ==
+	t=1797275707;
+	b=UJTvgfKDe7DSnmMRG4iy+R2kiGUTV5oyFxQuWhtoAymB2BeXWUfJjt6hAfhCAwSgv6Iz
+	 8iifbUUYLmlDxePHqisnQdaRxMi2qOqkayDq64gEEAjxj/9gxqHQUkG8gKqFKGaLhoRXy
+	 b5z7phiTaPEGQwRbSheKe40nCuQxqQqyV9bVWe+vZdjYyad+m8U8P0bHl4hU4+m3Id6zQ
+	 lWSWiOYoiUCXAXnqnWtF/tJotDy4p39KZssbRkvTrhdS1J0tKHm4wcMkZvqLYyrQdnttd
+	 v8KlSh9MMCP/GqQC0POqG1XANqXKiQXjXtn2q313R4x7jywKIKZX8icbh5AhJOSUjiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275707;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4HMzn5OdnWu8zYAYl0jGF6v7gyfuS9onXRniCImomNE=;
-	b=tD7eLfTgvlQ98SW3lUDRXugWn5LKkS+cIMMwUnkXtQV3hN4pcLYecRFvP9MuVHxxct+G
-	 tXWeTC9J+WlHw6avH3jpDVUL5KZe3QznVjO9JvkVTxshCALmB+2dei2kHo1zqKV8z5juD
-	 2FjtWzLH5iKi7kJKky//3KUfLpEXWMs1nbwiO5x3zMffyhrjlupN67bX3oVF3n3bRuIax
-	 Uw2OTtMfmlToPGyPfNqYJb3ZwfYOePZb+OdYMNXPAXF0Sq7zuJJNiJ2c2iWud9GRVCjGI
-	 aykNRID08ls/H7yWGVloHx3Z7xQ3y4zjnRRYyI4CKUMYTpmhTxHRO1wxa7FjIJ/uT2A==
+	bh=GzQ9STLY1xfFv/EF4HylIxRacGzcj2hPSkmvoxjrPeg=;
+	b=NjYtfZdAmAhNF9TtcCEZzrYnKf0J4vIfCl+Nw4muI/RwcuoX9+BED2H31b10V86TXD/b
+	 hDDM/LWKEul1AzHS4asar3DbbOMoj0tPG1JskJG0QJHtLC+fJC5k6N6rETwcA8GUON1iS
+	 wJRCqe156ZwlgO6PIvmF3U9KfwPRFV9Xoe4XPAwo47yjH+/xILMfuUI9fMHpfyCBHn/wW
+	 QbcOUN1+CTlG7uHqWzdqorfs3Ijq0/xOAdj2VcMvcbUYar707ihEB7dSHfobyYciLgBlR
+	 cvlnpd1DmmXt8sWeGYCW/GMLbW6uliiEslu3uGVjGBJLTRKpd8WnF3+oHHtBKkg1mxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mv6rAU+B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Od6VPxp9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE44606A684;
-	Mon, 14 Dec 2026 19:15:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F973606A32D;
+	Mon, 14 Dec 2026 19:15:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mv6rAU+B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF5FB1F01567;
-	Mon, 14 Dec 2026 19:15:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Od6VPxp9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EC511F01567;
+	Mon, 14 Dec 2026 19:15:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797275705;
-	bh=4HMzn5OdnWu8zYAYl0jGF6v7gyfuS9onXRniCImomNE=;
+	s=k20260515; t=1797275706;
+	bh=GzQ9STLY1xfFv/EF4HylIxRacGzcj2hPSkmvoxjrPeg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mv6rAU+BZJdEzkxfPhiIsXSNAzvf9JtAzkDrNkJZZpTFHbwmMzX8MnPAJmM3tNamp
-	 MTVQ483bYihQDTwbc7jJK7flL/BTIKeqmP5NsMpiN5aRlyUPHTbgTTnccM3JbUAHJ+
-	 5m8TGCh5Cv1OmsKRpbzgV2tUcecbzQHhuWyvkrV7lS1TdFIoHDDhqOFZiM+qM0kDDe
-	 wk1wi+EWCtRyjb1AVIYLyithnnSMBFsngwbSnevlTLcymi4/q9Ckcjcw8eapQb/jR6
-	 jM0KSp37GTcGbE0arPzwtJCFmqgHoaWFNDms4Yv8V/AXVHX2LFUDeU2+bBoCrD4fBQ
-	 +QRaRIWG2YZWQ==
-Message-ID: <sashiko-outbox-269338@kernel.org>
+	b=Od6VPxp9XVft5ue7WnUujd5VFgvGTyRdNHCpDHwFZToVzkupWp8ppA+l9MXLjeaRG
+	 3oVjkNIdIPf94f1uLDo5RGU8EUQP6mpvbUlhqCwA222aYOznUrf4ieVEij7M/fO/fh
+	 aXNE0dyqYhMEsq3ci6xYu72C2NWwUVITc25KgXHPNqVzRf7eile9vcKyCVAECbnRVG
+	 UZ4booSAiaK1pb2CZdlGcDkx/5JKfJSn9CRXVySg6ayPlyzNOL6RZn6zMMYNp6tgSd
+	 KKB2ESlQ+fpHuwpZM+AaAzNmR8EaXuL0fNmEj3Znbp0gJx5BO+j6XlXQU/rHIxnsiK
+	 4dzuhhU/O6Q7Q==
+Message-ID: <sashiko-outbox-269339@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 07/16] net: ipa: add support for using BAM as a DMA
- transport
+Subject: Re: [PATCH v3 08/16] net: ipa: add support for IPA v2.x commands
+ and table init
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261213-qcom-ipa2-support-v3-7-1f3397d83fa1@mainlining.org>
+In-Reply-To: <20261213-qcom-ipa2-support-v3-8-1f3397d83fa1@mainlining.org>
 References: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
- <20261213-qcom-ipa2-support-v3-7-1f3397d83fa1@mainlining.org>
+ <20261213-qcom-ipa2-support-v3-8-1f3397d83fa1@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,771 +61,591 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 19:15:04 +0000
+Date: Mon, 14 Dec 2026 19:15:05 +0000
 
-Thank you for your contribution! Sashiko AI review found 21 potential
+Thank you for your contribution! Sashiko AI review found 15 potential
 issues to consider:
-- [High] net: ipa: undefined BAM_DMA_PREP_IMM_CMD in bam_trans_commit()
-  breaks build
-- [High] net: ipa: bam_suspend() does not sync BAM tasklets or NAPI
-  before power-off
-- [High] net: ipa: bam_rx_result_callback() sets cancelled before
-  dma_done
-- [High] net: ipa: bam_channel_stop() misses NAPI sync, causing netdev
-  UAF
-- [High] net: ipa: unlocked committed_id update in bam_channel_stop()
-  and cancel
-- [High] net: ipa: TX cancel triggers BQL underflow BUG_ON in
-  dql_completed()
-- [High] net: ipa: bam_poll_work() error recovery races live TX/RX
-  submissions
-- [High] net: ipa: bam_channel_update() calls netdev_completed_queue()
-  per packet
-- [High] net: ipa: missing release/acquire ordering on
-  trans_info->committed_id
-- [High] net: ipa: BAM cancel races with NAPI polling and advancing
-  committed_id
-- [Medium] net: ipa: missing QCOM_BAM_DMA Kconfig dependency breaks
-  vmlinux link
-- [Medium] net: ipa: bam_channel_trans_quiesce() skips polled TX check
-  on TX channels
-- [Medium] net: ipa: bam_channel_suspend() omits TX batch flush before
-  quiescing
-- [Medium] net: ipa: bam_trans_commit() issues orphaned SGL fragments
-  after error
-- [Medium] net: ipa: bam_trans_commit() error path ignores poll_disabled
-  and races flag
-- [Medium] net: ipa: data race on polled_id in
-  bam_channel_trans_quiesce()
-- [Medium] net: ipa: bam_trans_commit() sets RX trans->len after
-  dmaengine_submit()
-- [Medium] net: ipa: bam_trans_commit() submits each SG fragment
-  individually
-- [Medium] net: ipa: bam_poll_work() polls every 2 ms, defeating BAM
-  runtime PM
-- [Medium] net: ipa: bam_channel_stop() races with RX replenish on ring
-  indices
-- [Medium] net: ipa: bam_teardown() disables NAPI before cancelled
-  transactions drain
+- [High] net: ipa: ipa_server_bye() wipes modem_sq for any node and
+  races new_server
+- [High] net: ipa: v2.x QMI handlers expose OOB decode and alloc churn
+  to local users
+- [Medium] net: ipa: skipping pipeline-clear wait on clean modem stop
+- [Medium] net: ipa: concurrent filter install races with modem SSR
+  table reset
+- [Medium] net: ipa: false success and mismatched indices in QMI filter
+  rule reply
+- [Medium] net: ipa: ipa_table_reset() reloads stale UL rules and undoes
+  modem SSR reset
+- [Medium] net: ipa: permanent DMA leak in
+  ipa_table_install_filter_rules()
+- [Medium] net: ipa: hardcoded modem route index 2 in
+  ipa_table_install_filter_rules()
+- [Medium] net: ipa: unawaited pipeline-clear tag races with
+  reinit_completion()
+- [Medium] net: ipa: ipa_trans_free() on unused cmd trans races NAPI and
+  wedges ring
+- [Low] net: ipa: missing hdr_table_armed kernel-doc and contradictory
+  rule comments
+- [Low] net: ipa: excessive stack usage in filter-rule QMI handlers
+- [Low] net: ipa: unlocked read of qmi_handle.sq.sq_node in
+  ipa_qmi_modem_sq_get()
+- [Low] net: ipa: v2.x QMI recv buffer sizes overshoot slab page order
+- [Low] net: ipa: unused proc_ctx alloc and doc mismatch in
+  ipa_hdr_proc_ctx_setup()
 --
 
-commit eab16e1cf3e2b91e981cad94f4d0d06b7d3ef270
+commit e010626de9e825931dcdbfbbba04edaae3af2c19
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-net: ipa: add support for using BAM as a DMA transport
+net: ipa: add support for IPA v2.x commands and table init
 
-This commit adds the BAM DMA transport backend for IPA v2.x using the
-dmaengine API and a 2 ms polling workqueue, and updates GSI and IPA
-transaction cancellation so cancelled transactions retire through each
-transport's channel_update() path.
+This commit adds 32-bit IPA v2.x command formats, system-memory filter and
+route table management, QMI filter-rule installation handlers, command
+channel serialization, and a timeout for pipeline-clear waits.
 
-> diff --git a/drivers/net/ipa/bam.c b/drivers/net/ipa/bam.c
-> new file mode 100644
-> index 0000000000000..b9ffe12c19214
-> --- /dev/null
-> +++ b/drivers/net/ipa/bam.c
-> @@ -0,0 +1,834 @@
+> diff --git a/drivers/net/ipa/ipa.h b/drivers/net/ipa/ipa.h
+> index f65ca52dbb89e..f8dc1e8b51cf3 100644
+> --- a/drivers/net/ipa/ipa.h
+> +++ b/drivers/net/ipa/ipa.h
 
 [ ... ]
 
-> +/* Retire transactions whose DMA completion callbacks have run */
-> +static void bam_channel_update(struct ipa_channel *channel)
-> +{
-> +	struct ipa_trans_info *trans_info =3D &channel->trans_info;
-> +	struct ipa_trans *trans;
-> +	u16 trans_id;
-> +
-> +	/* Nothing to do if there are no pending transactions */
-> +	if (trans_info->pending_id =3D=3D trans_info->committed_id)
-> +		return;
-> +
-> +	trans_id =3D trans_info->pending_id % channel->tre_count;
-> +	trans =3D &trans_info->trans[trans_id];
-> +
-> +	/*
-> +	 * Retire in order, and only once the DMA completion callbacks
-> +	 * have run (they finalize the RX residue and cancellation
-> +	 * status; the engine marks a descriptor complete before the
-> +	 * tasklet runs the callbacks).  Cancelled transactions are
-> +	 * retired without waiting: no callbacks will run for them.
+> @@ -140,10 +144,21 @@ struct ipa {
+>  	size_t dl_flt_rule_size;
+>  	dma_addr_t wan_route_rule_addr;
+>  	void *wan_route_rule_virt;
+> -	/* Processing context for the QMAP mux */
+> +	/* QMAP header template table and processing context used by the
+> +	 * WAN route (IPA v2.x); armed during filter rule installation.
 > +	 */
-> +	if (!smp_load_acquire(&trans->dma_done) &&
-> +	    !smp_load_acquire(&trans->cancelled)) /* pairs with release stores =
-*/
-> +		return;
-
-[Severity: High]
-Can bam_channel_update() observe stale dma_done or cancelled flags from a
-previous ring cycle on weakly-ordered CPUs?
-
-ipa_channel_trans_alloc() clears the reused slot with memset(), and
-ipa_trans_move_pending() updates trans_info->committed_id with a plain store
-(on command channels, before any dmaengine call).  Here bam_channel_update()
-(and gsi_channel_update() in drivers/net/ipa/gsi.c) reads committed_id with=
- a
-plain load and indexes trans via pending_id, so there is no address
-dependency ordering dma_done or cancelled after committed_id.
-
-On ARM64, the polling CPU can observe the new committed_id together with a
-stale true flag from the prior cycle and prematurely unmap and free an acti=
-ve
-transaction while it is still being submitted.  Pairing smp_store_release()
-on committed_id in ipa_trans_move_pending() with smp_load_acquire() in
-bam_channel_update() and gsi_channel_update() would close this.
-
-> +	/* For TX channels report what this completion represents up the
-> +	 * network stack before marking the transaction complete.  (For RX
-> +	 * channels the received byte count has already been recorded in
-> +	 * trans->len by the DMA completion callbacks.)
+> +	void *hdr_table_virt;
+> +	dma_addr_t hdr_table_addr;
+> +	size_t hdr_table_size;
+>  	void *proc_ctx_virt;
+>  	dma_addr_t proc_ctx_addr;
+>  	size_t proc_ctx_size;
+> +	/* True once the tables above have been armed in hardware.  A
+> +	 * commit failure leaves them allocated but unarmed, so a later
+> +	 * installation re-issues the commands with the same buffers
+> +	 * (which must not be freed: hardware may reference them).
 > +	 */
-> +	if (channel->toward_ipa)
-> +		gsi_trans_tx_completed(trans);
-> +
-> +	ipa_trans_move_complete(trans);
-> +}
+> +	bool hdr_table_armed;
+>  	dma_addr_t route_table_addr;
+>  	void *route_table_virt;
+>  	size_t route_table_size;
 
-[Severity: High]
-Does retiring only one transaction per bam_channel_update() call break BQL =
-on
-TX channels?
+[Severity: Low]
+hdr_table_armed is missing from the struct ipa kernel-doc comment, which
+triggers a W=3D1 scripts/kernel-doc warning.
 
-bam_channel_poll() invokes bam_channel_update() on every iteration because
-ipa_trans_move_polled() immediately advances completed_id to match
-pending_id, so gsi_trans_tx_completed() calls netdev_completed_queue() once
-per packet instead of once per NAPI completion batch.  Calling
-dql_completed() per packet clears dql->prev_ovlimit on intermediate
-completions before inprogress reaches zero, preventing BQL limit growth and
-stalling TX throughput to roughly two MTU packets per polling interval.
-
-Advancing across all consecutive completed transactions in
-bam_channel_update() and calling gsi_trans_tx_completed() and
-ipa_trans_move_complete() once for the last one would match the BQL contrac=
-t.
+In addition, hdr_table_{virt,addr,size} duplicates the existing
+system_hdr_{addr,virt,size} fields in struct ipa.  Several comments in this
+patch also contradict the implementation: ipa_table.h and ipa_qmi_msg.h say
+INSTALL_FILTER_RULE installs rules on the modem TX pipe and updates every
+referenced route entry, whereas ipa_table_install_filter_rules() installs
+them on the AP uplink TX pipe and only updates AP-owned entry IPA_V2_WAN_RT;
+ipa_table.c labels that single entry "selected modem route entries" above a
+batched loop over BIT(wan_rt), and ipa_table_init() still says QMI 0x23 is
+ACKed without programming.
 
 [ ... ]
 
-> +		/*
-> +		 * A commit failed on this channel (flagged from
-> +		 * softirq): terminate and retire in-flight transactions
-> +		 * as cancelled.  Must run in process context -
-> +		 * terminating may sleep, and the cancel takes the
-> +		 * mutex.
-> +		 */
-> +		if (channel->err_pending) {
-> +			channel->err_pending =3D false;
-> +
-> +			dmaengine_terminate_sync(channel->dma_chan);
-> +			bam_channel_trans_cancel(bam, channel);
-> +		}
-
-[Severity: High]
-Can err_pending recovery in bam_poll_work() race with live TX and RX
-submissions and cause a use-after-free?
-
-When bam_trans_commit() fails, it leaves TX and RX producers running while
-bam_poll_work() resets the BAM pipe and cancels transactions up to free_id:
-
-CPU0 (producer)                   CPU1 (bam_poll_work / NAPI)
-ipa_channel_trans_alloc()
-  trans->used_count =3D 0
-  free_id++
-                                  bam_poll_work()
-                                    dmaengine_terminate_sync(...)
-                                    bam_channel_trans_cancel(...)
-                                      ipa_trans_move_pending(trans)
-                                      trans->cancelled =3D true
-                                  bam_channel_poll()
-                                    ipa_trans_complete(trans)
-                                      ipa_trans_free(trans)  <-- frees slot
-bam_trans_commit(trans)                                          under prod=
-ucer
-  dmaengine_submit(...)           <-- UAF / ring corruption
-
-If ipa_trans_free() runs while used_count is still zero, it also
-double-increments committed_id, pending_id, and completed_id.  If the
-producer already mapped the buffer, NAPI unmaps and frees the SKB or page
-while descriptors referencing it are still being submitted.
-
-> +		bam_dma_poll(channel->dma_chan);
-> +	}
-> +
-> +	/*
-> +	 * Re-arm under the mutex: suspend/teardown set poll_disabled
-> +	 * under the mutex before cancelling, so a racing arming cannot
-> +	 * survive the cancel.
-> +	 */
-> +	mutex_lock(&bam->mutex);
-> +	if (!bam->poll_disabled)
-> +		schedule_delayed_work(&bam->poll_work,
-> +				      msecs_to_jiffies(BAM_POLL_MS));
-> +	mutex_unlock(&bam->mutex);
-> +}
-
-[Severity: Medium]
-Does polling every channel every 2 ms defeat bam_dma_poll()'s idle skip and
-BAM runtime PM?
-
-Enabled RX channels always keep buffers posted on bchan->desc_list, so
-bam_dma_poll() never treats them as idle.  Every 2 ms it takes bchan->vc.lo=
-ck,
-reads and writes BAM MMIO registers, and calls pm_runtime_resume_and_get()
-followed by pm_runtime_put_autosuspend(), refreshing last_busy and keeping
-BAM's 100 ms autosuspend timer from expiring while IPA is awake.
+> diff --git a/drivers/net/ipa/ipa_endpoint.c b/drivers/net/ipa/ipa_endpoin=
+t.c
+> index 914cdfdc63d24..eff6d9770de64 100644
+> --- a/drivers/net/ipa/ipa_endpoint.c
+> +++ b/drivers/net/ipa/ipa_endpoint.c
 
 [ ... ]
 
-> +static void bam_teardown(struct ipa_dma *bam)
-> +{
-> +	mutex_lock(&bam->mutex);
-> +	bam->poll_disabled =3D true;
-> +	mutex_unlock(&bam->mutex);
-> +
-> +	cancel_delayed_work_sync(&bam->poll_work);
-> +	bam_channel_teardown(bam);
-> +}
-
-[Severity: Medium]
-Can bam_teardown() disable NAPI before all cancelled RX transactions finish
-draining, leaking pages and DMA mappings?
-
-During ipa_teardown(), ipa_endpoint_teardown() calls bam_channel_reset(),
-which marks up to 249 posted RX transactions cancelled and schedules NAPI
-asynchronously, and then bam_teardown() immediately calls napi_disable().
-Because bam_channel_poll() retires at most one 64-entry budget per call and
-__napi_poll() forces napi_complete() without repolling once
-NAPI_STATE_DISABLE is pending, up to 185 cancelled transactions per RX
-channel never reach ipa_trans_complete().
-
-bam_channel_exit_one() then frees the transaction array without calling
-dma_unmap_sg() or releasing the RX pages.
-
-[ ... ]
-
-> +	if (channel->toward_ipa) {
-> +		if (trans_info->pending_id =3D=3D trans_info->free_id)
-> +			return;
-> +
-> +		trans_id =3D trans_info->free_id - 1;
-> +	} else {
-> +		if (trans_info->polled_id =3D=3D trans_info->pending_id)
-> +			return;
-> +
-> +		trans_id =3D trans_info->pending_id - 1;
-> +	}
-
-[Severity: Medium]
-On TX channels, shouldn't bam_channel_trans_quiesce() still check
-polled_id !=3D pending_id when pending_id =3D=3D free_id?
-
-Unlike gsi_channel_trans_last(), the channel->toward_ipa branch returns
-immediately when pending_id =3D=3D free_id even if bam_channel_update() alr=
-eady
-marked the last TX transaction complete while bam_channel_poll() has not yet
-finished ipa_trans_complete() and ipa_trans_free().  bam_channel_stop() can
-then return while TX DMA unmapping and SKB freeing are still running in NAP=
-I.
-
-[ ... ]
-
-> +	if (!refcount_inc_not_zero(&trans->refcount))
-> +		return;
-> +
-> +	if (!wait_for_completion_timeout(&trans->completion,
-> +					 msecs_to_jiffies(1000)))
-> +		dev_warn(channel->dma_subsys->dev,
-> +			 "channel %u transaction %u not completed\n",
-> +			 trans->channel_id, trans_id);
-> +
-> +	ipa_trans_free(trans);
-> +}
-
-[Severity: Medium]
-Is there a data race on trans_info->polled_id when
-bam_channel_trans_quiesce() calls ipa_trans_free() concurrently with NAPI?
-
-bam_channel_trans_quiesce() runs in process context while bam_channel_poll()
-is still active on another CPU:
-
-CPU0 (bam_channel_trans_quiesce)  CPU1 (bam_channel_poll)
-refcount_inc_not_zero(&T0)
-wait_for_completion_timeout(&T0)
-                                  ipa_trans_complete(T0)
-                                    complete(&T0->completion)
-                                    ipa_trans_free(T0) (ref 2 -> 1)
-                                  ipa_trans_complete(T1)
-                                    ipa_trans_free(T1) (ref 1 -> 0)
-ipa_trans_free(T0) (ref 1 -> 0)       trans_info->polled_id++
-  trans_info->polled_id++         <-- data race / lost increment
-
-Because polled_id is a plain u16 updated without a lock, a lost increment
-leaves it permanently behind pending_id and causes later RX quiesce calls to
-wait 1000 ms on an uncompleted buffer.
-
-[ ... ]
-
-> +	if (trans_info->committed_id !=3D trans_info->free_id) {
-> +		struct ipa_trans *trans;
-> +
-> +		trans =3D &trans_info->trans[(trans_info->free_id - 1) %
-> +					   channel->tre_count];
-> +		ipa_trans_move_pending(trans);
-> +	}
-
-[Severity: High]
-Can calling ipa_trans_move_pending() here and in bam_channel_stop() without
-producer exclusion corrupt trans_info->committed_id?
-
-Neither function synchronizes with active producers (for example,
-ipa_modem_stop() calls ipa_stop(), which only calls netif_stop_queue() rath=
-er
-than netif_tx_disable(), while ipa_start_xmit() can still be in flight).  If
-bam_trans_commit() and bam_channel_stop() or bam_channel_trans_cancel() run
-ipa_trans_move_pending() concurrently, the non-atomic
-delta =3D trans_index - trans_info->committed_id + 1 can underflow once the
-other thread advances committed_id past trans_index + 1, jumping committed_=
-id
-ahead by up to tre_count - 1 unallocated slots.
-
-> +	mutex_lock(&bam->mutex);
-> +	ipa_channel_trans_cancel_pending(channel);
-> +	mutex_unlock(&bam->mutex);
-> +}
-
-[Severity: High]
-Can cancelling a failed or batched TX transaction trigger a BQL BUG_ON panic
-in dql_completed()?
-
-On a failed non-command TX commit, bam_trans_commit() jumps to err: before
-calling gsi_trans_tx_committed(), leaving trans->byte_count at 0.  When
-bam_channel_trans_cancel() moves it to pending and bam_channel_update() cal=
-ls
-gsi_trans_tx_completed(), trans->byte_count - channel->compl_byte_count
-underflows to nearly 4 GiB and panics at
-BUG_ON(count > num_queued - dql->num_completed) in dql_completed().
-
-Batched TX transactions (ring_db =3D=3D false) were also never reported via
-gsi_trans_tx_queued(), so moving them to pending here without calling
-gsi_trans_tx_queued() trips the same BUG_ON when retired.
-
-[ ... ]
-
-> +	if (trans_info->committed_id !=3D trans_info->free_id) {
-> +		struct ipa_trans *trans;
-> +
-> +		trans =3D &trans_info->trans[(trans_info->free_id - 1) %
-> +					   channel->tre_count];
-> +
-> +		if (channel->toward_ipa)
-> +			gsi_trans_tx_queued(trans);
-> +
-> +		ipa_trans_move_pending(trans);
-> +		dma_async_issue_pending(channel->dma_chan);
-> +	}
-
-[Severity: Medium]
-Can bam_channel_stop() race with an active RX ipa_endpoint_replenish() and
-double-increment committed_id?
-
-ipa_endpoint_disable_one() calls ipa_endpoint_replenish_disable(), which on=
-ly
-clears IPA_REPLENISH_ENABLED without waiting for an already-running
-ipa_endpoint_replenish() holding IPA_REPLENISH_ACTIVE to exit.  If
-bam_channel_stop() runs after ipa_channel_trans_alloc() increments free_id
-(with used_count =3D=3D 0), it advances committed_id past that uncommitted =
-slot;
-if ipa_endpoint_replenish_one() then fails and calls ipa_trans_free(), the
-!trans->used_count path increments committed_id a second time past free_id.
-
-[ ... ]
-
-> +	bam_channel_trans_quiesce(channel);
-> +
-> +	return dmaengine_pause(channel->dma_chan);
-> +}
-
-[Severity: High]
-Does returning from bam_channel_stop() without disabling or synchronizing N=
-API
-allow a net_device use-after-free during ipa_modem_stop()?
-
-Unlike gsi_channel_stop(), bam_channel_stop() leaves channel->napi enabled
-and bam->poll_work running, and bam_dma_poll() does not check bchan->paused.
-During ipa_modem_stop(), unregister_netdev() does not stop channel->napi
-because it is attached to bam->dummy_dev, and free_netdev() runs right after
-clearing endpoint->netdev:
-
-CPU0 (ipa_modem_stop)             CPU1 (bam_poll_work / NAPI)
-ipa_stop() -> bam_channel_stop()
-  dmaengine_pause(...)
-                                  bam_dma_poll() -> vchan_complete()
-                                    napi_schedule(&channel->napi)
-unregister_netdev(netdev)
-priv->rx->netdev =3D NULL
-free_netdev(netdev)
-                                  bam_channel_poll()
-                                    ipa_endpoint_skb_build()
-                                      netif_receive_skb(netdev)  <-- UAF
-
-[ ... ]
-
-> +static int bam_channel_suspend(struct ipa_dma *bam, u32 channel_id)
-> +{
-> +	struct ipa_channel *channel =3D &bam->channel[channel_id];
-> +	int ret;
-> +
-> +	/*
-> +	 * Drain, pause, then wait for NAPI: after ipa_power_disable()
-> +	 * turns the IPA clocks off, no code may write to the IPA or BAM
-> +	 * registers or hand packets to the endpoint layer.
-> +	 */
-> +	bam_channel_trans_quiesce(channel);
-> +
-> +	ret =3D dmaengine_pause(channel->dma_chan);
-> +
-> +	napi_synchronize(&channel->napi);
-> +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Should bam_channel_suspend() flush batched TX transactions before calling
-bam_channel_trans_quiesce(), as bam_channel_stop() does?
-
-If ipa_endpoint_skb_tx() commits with netdev_xmit_more() and a subsequent
-packet in the batch is rejected before ringing the doorbell, unissued
-descriptors remain in vc.desc_submitted with committed_id !=3D free_id.
-bam_channel_trans_quiesce() then waits 1000 ms on free_id - 1 which was nev=
-er
-issued to BAM hardware, stalling suspend with a warning and leaving the
-descriptors stranded across suspend and resume.
-
-[ ... ]
-
-> +static void bam_suspend(struct ipa_dma *bam)
-> +{
-> +	/*
-> +	 * Stop polling: the clock and power are going away; retiring
-> +	 * descriptors after the clocks are off would hand transactions
-> +	 * to the endpoint layer.
-> +	 */
-> +	mutex_lock(&bam->mutex);
-> +	bam->poll_disabled =3D true;
-> +	mutex_unlock(&bam->mutex);
-> +
-> +	cancel_delayed_work_sync(&bam->poll_work);
-> +}
-
-[Severity: High]
-Can BAM tasklets or channel NAPI still run after bam_suspend() returns and
-ipa_power_disable() turns off IPA clocks and interconnects?
-
-ipa_runtime_suspend() calls ipa_endpoint_suspend() (bam_channel_suspend())
-before bam_suspend().  Because bam->poll_work is still running during
-bam_channel_suspend(), its final run can schedule both vchan_complete and
-dma_tasklet:
-
-CPU0 (ipa_runtime_suspend)        CPU1 (bam_poll_work / softirq)
-bam_channel_suspend()
-  dmaengine_pause(...)
-  napi_synchronize(...)
-                                  bam_poll_work() -> bam_dma_poll()
-                                    vchan_cookie_complete()
-                                    tasklet_schedule(&bdev->task)
-bam_suspend()
-  cancel_delayed_work_sync(...)
-ipa_power_disable(ipa)
-                                  vchan_complete() -> napi_schedule()
-                                  dma_tasklet() -> bam_start_dma()
-                                    writel(..., BAM_P_EVNT_REG)  <-- uncloc=
-ked
-
-bam_suspend() does not synchronize the DMA channels (bchan->vc.task and
-bdev->task) or call napi_synchronize() afterward, so completed transactions=
- can
-still reach the endpoint layer and dma_tasklet() (which does not check
-bchan->paused) can write BAM_P_EVNT_REG after power-off.
-
-[ ... ]
-
-> +static void bam_rx_result_callback(void *arg,
-> +				   const struct dmaengine_result *result)
-> +{
-> +	struct ipa_trans *trans =3D arg;
-> +
-> +	if (result->result =3D=3D DMA_TRANS_NOERROR)
-> +		trans->len -=3D result->residue;
-> +	else
-> +		trans->cancelled =3D true;
-> +}
-> +
-> +/* RX, last descriptor: account for the residue and mark the DMA data
-> + * final (intermediate descriptors complete first, so trans->len is
-> + * final here); let NAPI retire it.
-> + */
-> +static void bam_rx_last_result_callback(void *arg,
-> +					const struct dmaengine_result *result)
-> +{
-> +	struct ipa_trans *trans =3D arg;
-> +	struct ipa_channel *channel =3D
-> +		&trans->dma_subsys->channel[trans->channel_id];
-> +
-> +	bam_rx_result_callback(arg, result);
-> +	/* Pair with the acquire loads in bam_channel_update() */
-> +	smp_store_release(&trans->dma_done, true);
-> +	napi_schedule(&channel->napi);
-> +}
-
-[Severity: High]
-Can setting trans->cancelled =3D true in bam_rx_result_callback() before
-smp_store_release(&trans->dma_done, true) corrupt a recycled transaction
-slot?
-
-bam_channel_update() retires a transaction as soon as either dma_done or
-cancelled is true, and the callback holds no extra reference on trans:
-
-CPU0 (bam_rx_last_result_callback)  CPU1 (bam_channel_poll)
-bam_rx_result_callback()
-  trans->cancelled =3D true
-                                    bam_channel_update()
-                                      sees trans->cancelled =3D=3D true
-                                    ipa_trans_complete() -> ipa_trans_free()
-                                    ipa_endpoint_replenish()
-                                      ipa_channel_trans_alloc() (reuses slo=
-t)
-smp_store_release(&trans->dma_done,
-                  true)             <-- corrupts new active RX trans
-
-On an RX DMA error, NAPI can free and reallocate the ring slot before
-dma_done is stored, causing the store to mark a freshly posted RX buffer do=
-ne
-so NAPI unmaps and frees its page while BAM is still DMA-ing into it.
-trans->cancelled =3D true is also a plain store racing with
-smp_load_acquire(&trans->cancelled).
-
-[ ... ]
-
-> +		if (opcode !=3D IPA_CMD_NONE) {
-> +			len =3D opcode;
-> +			dma_flags |=3D BAM_DMA_PREP_IMM_CMD;
-> +		}
-
-[Severity: High]
-Does BAM_DMA_PREP_IMM_CMD break the build whenever CONFIG_QCOM_IPA is
-enabled?
-
-BAM_DMA_PREP_IMM_CMD is not defined anywhere in the tree;
-include/linux/dma/qcom_bam_dma.h only defines BAM_DMA_PREP_CMD, and
-drivers/dma/qcom/bam_dma.c only checks BAM_DMA_PREP_CMD.
-
-[ ... ]
-
-> +		desc =3D dmaengine_prep_slave_single(channel->dma_chan, addr, len,
-> +						   direction, dma_flags);
-> +		if (!desc) {
-> +			dev_err_ratelimited(trans->dma_subsys->dev,
-> +					    "BAM prep failed: channel %u, %u bytes, flags 0x%lx\n",
-> +					    trans->channel_id, len, dma_flags);
-> +			goto err;
-> +		}
-> +
-> +		if (direction =3D=3D DMA_DEV_TO_MEM) {
-> +			/* RX: the result callbacks account for the residue */
-> +			desc->callback_result =3D last_tre ?
-> +				bam_rx_last_result_callback :
-> +				bam_rx_result_callback;
-> +			desc->callback_param =3D trans;
-> +		} else if (last_tre) {
-> +			desc->callback =3D bam_trans_callback;
-> +			desc->callback_param =3D trans;
-> +		}
-> +
-> +		desc->cookie =3D dmaengine_submit(desc);
-
-[Severity: Medium]
-For non-command transfers, can bam_trans_commit() call
-dmaengine_prep_slave_sg() once per transaction instead of preparing and
-submitting each scatterlist entry individually?
-
-bam_prep_slave_sg() already handles multi-entry scatterlists in a single
-struct bam_async_desc.  Calling dmaengine_prep_slave_single() and
-dmaengine_submit() in a loop performs O(nr_frags) GFP_NOWAIT allocations,
-vc->lock spinlock round trips, and virt-dma completions for every fragmented
-TX skb when NETIF_F_SG is enabled.
-
-[ ... ]
-
-> +	if (!channel->command) {
-> +		trans->len =3D byte_count;
-> +		if (channel->toward_ipa)
-> +			gsi_trans_tx_committed(trans);
-> +	}
-
-[Severity: Medium]
-Can setting trans->len after dmaengine_submit() cause an RX length underflow
-or overwrite the received byte count?
-
-If bam_channel_stop() runs while an active RX ipa_endpoint_replenish() is
-between dmaengine_submit() and trans->len =3D byte_count, bam_channel_stop()
-issues the descriptor while trans->len is still 0.  If
-bam_rx_result_callback() runs before trans->len =3D byte_count,
-trans->len -=3D result->residue underflows to near 4 GiB (causing out-of-bo=
-unds
-reads in ipa_endpoint_status_parse() or skb_over_panic()); otherwise
-trans->len =3D byte_count overwrites the received length with the full buff=
-er
-size.
-
-Initializing trans->len before submitting descriptors, as done for command
-channels, would avoid this.
-
-> +	/*
-> +	 * Mark pending and issue the queued descriptors.  Like the GSI
-> +	 * transport, batching-committed transactions are issued with the
-> +	 * batch's last transaction or when TRE credits run out.
-> +	 */
-> +	if (!channel->command &&
-> +	    (ring_db || !atomic_read(&channel->trans_info.tre_avail))) {
-> +		if (channel->toward_ipa)
-> +			gsi_trans_tx_queued(trans);
-> +
-> +		ipa_trans_move_pending(trans);
-> +		dma_async_issue_pending(channel->dma_chan);
-> +	}
-
-[Severity: Medium]
-If bam_trans_commit() fails partway through a multi-fragment TX scatterlist,
-can the next TX packet issue the orphaned fragments and corrupt the frame?
-
-When dmaengine_prep_slave_single() or dmaengine_submit() fails on fragment
-i > 0, fragments 0..i-1 remain queued in vc.desc_submitted without
-end-of-transfer or callbacks while cleanup is deferred to bam_poll_work().
-Because bam_trans_commit() never checks channel->err_pending on entry, the
-next softirq TX packet queues its descriptors behind the orphaned fragments
-and calls dma_async_issue_pending(), causing BAM hardware to transmit the
-truncated fragments concatenated with the next packet.
-
-> +err:
-> +	/*
-> +	 * Descriptors submitted before the failure are orphaned.
-> +	 * Cleanup (terminate + retire as cancelled) may sleep and takes
-> +	 * the mutex, and a commit can fail in softirq, so flag the
-> +	 * channel and let the polling work clean up; the transaction
-> +	 * stays pending until then.
-> +	 */
-> +	channel->err_pending =3D true;
-> +	schedule_delayed_work(&channel->dma_subsys->poll_work, 0);
-> +}
-
-[Severity: Medium]
-Can this error path re-arm bam->poll_work after bam_suspend() or
-bam_teardown() has already cancelled it?
-
-schedule_delayed_work(&channel->dma_subsys->poll_work, 0) does not check
-bam->poll_disabled or synchronize with bam->mutex.  During bam_teardown(),
-cancel_delayed_work_sync(&bam->poll_work) runs before bam_channel_teardown()
-disables NAPI, so an in-flight bam_channel_poll() -> ipa_endpoint_replenish=
-()
--> bam_trans_commit() hitting err: can re-arm poll_work to run after
-bam_exit() and kfree(ipa) (use-after-free); during runtime suspend, an
-in-flight replenish_work can likewise re-arm poll_work after
-ipa_power_disable().
-
-Also, if (channel->err_pending) { channel->err_pending =3D false; ... } in
-bam_poll_work() is a non-atomic check-then-clear that can lose a concurrent
-error flag set here.
-
-[ ... ]
-
-> +	ret =3D -ENODEV;
-> +	for (i =3D 0; i < bam->channel_count; i++) {
-> +		struct dma_chan *dma_chan =3D bam->channel[i].dma_chan;
-> +
-> +		if (dma_chan) {
-> +			struct dma_device *dma_dev =3D dma_chan->device;
-> +
-> +			ret =3D bam_dma_set_config(dma_dev, &ipa_bam_config);
-> +			break;
-> +		}
-> +	}
-
-[Severity: Medium]
-Does calling bam_dma_set_config() here and bam_dma_poll() in bam_poll_work()
-break linking vmlinux when CONFIG_QCOM_IPA=3Dy and CONFIG_QCOM_BAM_DMA=3Dm?
-
-drivers/net/ipa/Kconfig has no depends on QCOM_BAM_DMA || QCOM_BAM_DMA=3Dn,=
- and
-include/linux/dma/qcom_bam_dma.h guards both declarations with
-IS_ENABLED(CONFIG_QCOM_BAM_DMA), which is true when QCOM_BAM_DMA=3Dm.  Buil=
-t-in
-ipa.o then fails to link against symbols exported only from qcom_bam_dma.ko.
-
-> diff --git a/drivers/net/ipa/ipa_trans.c b/drivers/net/ipa/ipa_trans.c
-> index 32f51ba211cde..3e02268092ee4 100644
-> --- a/drivers/net/ipa/ipa_trans.c
-> +++ b/drivers/net/ipa/ipa_trans.c
-
-[ ... ]
-
-> @@ -664,18 +673,24 @@ void ipa_channel_trans_cancel_pending(struct ipa_ch=
-annel *channel)
->  	if (trans_id =3D=3D trans_info->committed_id)
->  		return;
+> @@ -639,11 +650,16 @@ int ipa_endpoint_modem_exception_reset_all(struct i=
+pa *ipa)
 > =20
-> -	/* Mark all pending transactions cancelled */
-> +	/*
-> +	 * Mark all pending transactions cancelled.  They retire in
-> +	 * order through the transport's channel_update() operation,
-> +	 * which retires cancelled transactions without waiting for DMA
-> +	 * completion.  The counters must not be advanced here as well:
-> +	 * a concurrent update() would then compute deltas against a
-> +	 * pending_id that moved underneath it.
-> +	 */
->  	do {
->  		struct ipa_trans *trans;
+>  	ret =3D ipa_trans_commit_wait(trans);
+>  	if (ret)
+> -		return ret;
+> +		goto out_unlock;
 > =20
->  		trans =3D &trans_info->trans[trans_id % channel->tre_count];
-> -		trans->cancelled =3D true;
-> -	} while (++trans_id !=3D trans_info->committed_id);
-> =20
-> -	/* All pending transactions are now completed */
-> -	trans_info->pending_id =3D trans_info->committed_id;
-> +		/* Pair with the acquire loads in the update operations */
-> +		smp_store_release(&trans->cancelled, true);
-> +	} while (++trans_id !=3D trans_info->committed_id);
-> =20
-> -	/* Schedule NAPI polling to complete the cancelled transactions */
-> +	/* Schedule NAPI polling to retire the cancelled transactions */
->  	napi_schedule(&channel->napi);
+> -	ipa_cmd_pipeline_clear_wait(ipa);
+> +	if (wait_clear)
+> +		ipa_cmd_pipeline_clear_wait(ipa);
+
+[Severity: Medium]
+Can an unawaited or timed-out pipeline-clear transfer race with
+reinit_completion() on a later SSR?
+
+ipa_endpoint_modem_exception_reset_all() still queues
+ipa_cmd_pipeline_clear_add(trans) when wait_clear is false, and
+ipa_cmd_pipeline_clear_wait() now returns after a 1-second timeout.  Because
+AP_LAN_RX stays enabled across modem stop and restart, a delayed tagged
+packet from the earlier stop can arrive during a subsequent SSR:
+
+SSR 1 / AP_LAN_RX (NAPI)          SSR 2 (notifier)
+ipa_endpoint_modem_exception_reset_all(ipa, false)
+  ipa_cmd_pipeline_clear_add()
+  ipa_trans_commit_wait()
+  (returns without waiting)
+                                  ipa_endpoint_modem_exception_reset_all()
+                                    ipa_cmd_pipeline_clear_add()
+                                      reinit_completion(&ipa->completion)
+ipa_endpoint_status_tag_valid()
+  complete(&ipa->completion)      <-- data race / premature wakeup
+                                    ipa_cmd_pipeline_clear_wait()
+                                      (returns early before clear finishes)
+
+reinit_completion() performs an unlocked write to completion.done that races
+with complete(), and a late completion wakes the next wait prematurely so
+ipa_modem_crashed() proceeds before the hardware pipeline clear finishes.
+Skipping the tag-status transfer when wait_clear is false (or matching a
+per-request tag with locking around completion reset) avoids this.
+
+[ ... ]
+
+> diff --git a/drivers/net/ipa/ipa_modem.c b/drivers/net/ipa/ipa_modem.c
+> index d84c1dbd3b1a8..e87da9dd152de 100644
+> --- a/drivers/net/ipa/ipa_modem.c
+> +++ b/drivers/net/ipa/ipa_modem.c
+> @@ -404,8 +404,12 @@ int ipa_modem_stop(struct ipa *ipa)
+>  	return 0;
 >  }
+> =20
+> -/* Treat a "clean" modem stop the same as a crash */
+> -static void ipa_modem_crashed(struct ipa *ipa)
+> +/* Handle the modem going away: a clean stop is treated like a crash,
+> + * except that the pipeline-clear confirmation is not waited for, since
+> + * the modem-side pipeline is being torn down and the status packet can
+> + * never arrive.
+> + */
+> +static void ipa_modem_crashed(struct ipa *ipa, bool crashed)
+>  {
+>  	struct device *dev =3D ipa->dev;
+>  	int ret;
+> @@ -429,7 +433,7 @@ static void ipa_modem_crashed(struct ipa *ipa)
+>  	if (ret)
+>  		dev_err(dev, "error %d flushing hash caches\n", ret);
+> =20
+> -	ret =3D ipa_endpoint_modem_exception_reset_all(ipa);
+> +	ret =3D ipa_endpoint_modem_exception_reset_all(ipa, crashed);
+>  	if (ret)
+>  		dev_err(dev, "error %d resetting exception endpoint\n", ret);
+
+[Severity: Medium]
+Should ipa_modem_crashed() skip waiting for the pipeline clear on a clean
+modem stop across all IPA versions?
+
+ipa_cmd_pipeline_clear_add() sends the tagged transfer from
+IPA_ENDPOINT_AP_COMMAND_TX directly to IPA_ENDPOINT_AP_LAN_RX, not through
+the modem-side pipeline as the new comments state.  Because the transfer is
+still committed, skipping the wait lets ipa_endpoint_modem_pause_all(ipa,
+false), ipa_modem_stop(), ipa_mem_zero_modem(), and runtime PM release race
+with the in-flight pipeline clear on all IPA versions, and this behavioral
+change is undisclosed in the commit message.
+
+[ ... ]
+
+> diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
+> index d771f3a71f94f..445d79a70979c 100644
+> --- a/drivers/net/ipa/ipa_qmi.c
+> +++ b/drivers/net/ipa/ipa_qmi.c
+
+[ ... ]
+
+> +static bool ipa_qmi_modem_sq_get(struct ipa_qmi *ipa_qmi,
+> +				 struct sockaddr_qrtr *sq)
+> +{
+> +	mutex_lock(&ipa_qmi->modem_sq_lock);
+> +	*sq =3D ipa_qmi->modem_sq;
+> +	mutex_unlock(&ipa_qmi->modem_sq_lock);
+> +
+> +	return sq->sq_family =3D=3D AF_QIPCRTR && sq->sq_port &&
+> +	       sq->sq_node !=3D ipa_qmi->client_handle.sq.sq_node;
+> +}
+
+[Severity: Low]
+Is reading ipa_qmi->client_handle.sq.sq_node here without holding
+client_handle.sock_lock safe against qmi_handle_net_reset()?
+
+ipa_qmi_modem_sq_get() reaches into private struct qmi_handle state from
+server_handle.wq and system_wq, while qmi_handle_net_reset() overwrites
+qmi->sq under qmi->sock_lock on client_handle.wq whenever QRTR signals
+ENETRESET.  Without a net_reset or del_server callback, ENETRESET also
+leaves modem_sq stale.
+
+[ ... ]
+
+> @@ -155,7 +185,9 @@ static void ipa_server_bye(struct qmi_handle *qmi, un=
+signed int node)
+>  	ipa_qmi =3D container_of(qmi, struct ipa_qmi, server_handle);
+> =20
+>  	/* The modem client and server go away at the same time */
+> +	mutex_lock(&ipa_qmi->modem_sq_lock);
+>  	memset(&ipa_qmi->modem_sq, 0, sizeof(ipa_qmi->modem_sq));
+> +	mutex_unlock(&ipa_qmi->modem_sq_lock);
 
 [Severity: High]
-On BAM channels, can ipa_channel_trans_cancel_pending() race with active NA=
-PI
-polling and chase an advancing committed_id, cancelling live DMA buffers?
+Can ipa_server_bye() wipe modem_sq when an unrelated remoteproc restarts,
+or race with ipa_client_new_server() during modem SSR?
 
-Unlike GSI, BAM leaves NAPI enabled across bam_channel_reset() and
-bam_poll_work() error recovery, and neither caller synchronizes NAPI before
-cancelling.  On an active RX channel during err_pending recovery:
+QRTR broadcasts QRTR_TYPE_BYE to all local servers when any remote node dies
+(such as ADSP or WiFi), and ipa_server_bye() ignores its node parameter.
+Zeroing modem_sq here causes the new ipa_qmi_modem_sq_get() check in
+ipa_server_install_filter_rule() to silently reject all subsequent filter
+requests from a healthy modem until the modem reboots.
 
-CPU0 (bam_poll_work)              CPU1 (bam_channel_poll)
-ipa_channel_trans_cancel_pending()
-  trans[T0]->cancelled =3D true
-                                  ipa_trans_complete(T0)
-                                    ipa_endpoint_trans_complete(T0)
-                                      ipa_endpoint_replenish()
-                                        bam_trans_commit(T_new)
-                                          dma_async_issue_pending()
-                                          committed_id++
-  while (++trans_id !=3D committed_id)
-    trans[T_new]->cancelled =3D true  <-- cancels live DMA buffer
-                                  ipa_trans_complete(T_new)
-                                    dma_unmap_sg() / put_page()  <-- DMA UAF
+During modem SSR, ipa_client_new_server() and ipa_server_bye() also run on
+separate workqueues, so a delayed BYE from the old modem can wipe the new
+modem's address:
 
-Because the loop re-reads live trans_info->committed_id on every iteration,
-it marks freshly submitted RX buffers as cancelled so NAPI unmaps and frees
-their pages while BAM hardware is still DMA-ing into them, and continuous
-replenishment can livelock bam_poll_work() while holding bam->mutex.
+client_handle.wq                  server_handle.wq
+ipa_client_new_server()
+  mutex_lock(&modem_sq_lock)
+  modem_sq =3D new_modem
+  schedule_work(&init_driver_work)
+  mutex_unlock(&modem_sq_lock)
+                                  ipa_server_bye()  (old modem BYE)
+                                    mutex_lock(&modem_sq_lock)
+                                    memset(&modem_sq, 0, ...)  <-- wipes new
+                                    mutex_unlock(&modem_sq_lock)
+
+Checking node against modem_sq.sq_node in ipa_server_bye() and clearing
+modem_sq from a client_handle del_server callback avoids both problems.
+
+[ ... ]
+
+> +static void ipa_server_install_filter_rule(struct qmi_handle *qmi,
+> +					   struct sockaddr_qrtr *sq,
+> +					   struct qmi_txn *txn,
+> +					   const void *decoded)
+> +{
+> +	struct ipa_qmi *ipa_qmi =3D container_of(qmi, struct ipa_qmi, server_ha=
+ndle);
+> +	struct ipa *ipa =3D container_of(ipa_qmi, struct ipa, qmi);
+> +	const struct ipa_install_fltr_rule_req *req =3D decoded;
+> +	struct sockaddr_qrtr modem_sq;
+> +	struct ipa_install_fltr_rule_rsp rsp =3D { };
+
+[Severity: Low]
+Does allocating both struct ipa_install_fltr_rule_rsp (524 bytes) here and
+struct ipa_fltr_installed_notif_req (524 bytes) in ipa_server_filter_notif()
+on the stack exceed the 1024-byte frame warning limit on 32-bit ARM or KASAN
+builds?
+
+ipa_server_filter_notif() is a single-caller static helper, so when inlined
+their combined stack frame exceeds 1100 bytes; heap-allocating them with
+kzalloc() (slab.h was already included above) avoids the warning.
+
+[ ... ]
+
+> +	ret =3D ipa_table_install_filter_rules(ipa, req);
+> +	if (ret) {
+> +		dev_err(ipa->dev, "error %d installing filter rules\n", ret);
+> +		rsp.rsp.result =3D QMI_RESULT_FAILURE_V01;
+> +		rsp.rsp.error =3D QMI_ERR_INTERNAL_V01;
+> +	} else {
+> +		rsp.rsp.result =3D QMI_RESULT_SUCCESS_V01;
+> +		rsp.rsp.error =3D QMI_ERR_NONE_V01;
+> +
+> +		count =3D req->filter_spec_list_valid ?
+> +			req->filter_spec_list_len : 0;
+> +		count =3D min_t(u32, count, IPA_QMI_MAX_FILTERS);
+> +		if (count) {
+> +			rsp.filter_handle_list_valid =3D 1;
+> +			rsp.filter_handle_list_len =3D count;
+> +			for (i =3D 0; i < count; i++) {
+> +				rsp.filter_handle_list[i].filter_spec_identifier =3D
+> +					req->filter_spec_list[i].filter_spec_identifier;
+> +				/* Handles are only meaningful to this driver */
+> +				rsp.filter_handle_list[i].filter_handle =3D i + 1;
+> +			}
+> +		}
+> +	}
+
+[Severity: Medium]
+Should ipa_server_install_filter_rule() report QMI_RESULT_SUCCESS_V01 with
+handles and flat indices for filter specs that
+ipa_table_install_filter_rules() skipped?
+
+ipa_table_install_filter_rules() skips specs with unsupported mux IDs or
+invalid route indices and returns 0 even when zero rules were installed.
+This reply still fabricates handles for every input spec, and
+ipa_server_filter_notif() sends flat sequential filter_index values across
+skipped, IPv4, and IPv6 specs (and sends an empty notification when
+filter_spec_list_len is 0), corrupting modem-side filter tracking.
+
+[ ... ]
+
+> @@ -245,6 +487,27 @@ static const struct qmi_msg_handler ipa_server_msg_h=
+andlers[] =3D {
+>  		.decoded_size	=3D IPA_QMI_DRIVER_INIT_COMPLETE_REQ_SZ,
+>  		.fn		=3D ipa_server_driver_init_complete,
+>  	},
+> +	{
+> +		.type		=3D QMI_REQUEST,
+> +		.msg_id		=3D IPA_QMI_INSTALL_FILTER_RULE,
+> +		.ei		=3D ipa_install_fltr_rule_req_ei,
+> +		.decoded_size	=3D sizeof(struct ipa_install_fltr_rule_req),
+> +		.fn		=3D ipa_server_install_filter_rule,
+> +	},
+> +	{
+> +		.type		=3D QMI_REQUEST,
+> +		.msg_id		=3D IPA_QMI_FILTER_INSTALLED_NOTIF,
+> +		.ei		=3D ipa_fltr_installed_notif_req_ei,
+> +		.decoded_size	=3D sizeof(struct ipa_fltr_installed_notif_req),
+> +		.fn		=3D ipa_server_filter_installed,
+> +	},
+
+[Severity: High]
+Does registering these large VAR_LEN_ARRAY handlers unconditionally expose
+an out-of-bounds read and 16 KB allocation churn to unprivileged local
+users?
+
+Any unprivileged local process in init_net can open an AF_QIPCRTR socket and
+send requests to IPA_HOST_SERVICE_SVC_ID.  qmi_invoke_handler() allocates
+handler->decoded_size (~13.6 KB, order-2) and runs qmi_decode_message()
+before ipa_server_install_filter_rule() checks ipa->version or sq->sq_node.
+
+Because qmi_decode() does not validate the 16-bit wire tlv_len against the
+remaining input buffer before decoding QMI_STRUCT elements, an 11-byte
+IPA_QMI_INSTALL_FILTER_RULE packet with tlv_len =3D 11009 and count =3D 64 =
+reads
+up to ~11 KB sequentially past qmi->recv_buf on all IPA versions (including
+v3.0+).  Minimal 7-byte packets also force order-2 kzalloc/kfree churn on
+the single-threaded server workqueue and flood logs via the unratelimited
+dev_warn() on v2.x, while ipa_server_filter_installed() and
+ipa_server_config() do not validate the sender node at all.
+
+[ ... ]
+
+> diff --git a/drivers/net/ipa/ipa_qmi_msg.h b/drivers/net/ipa/ipa_qmi_msg.h
+> index 1924ac2dfa905..66c4421c8228f 100644
+> --- a/drivers/net/ipa/ipa_qmi_msg.h
+> +++ b/drivers/net/ipa/ipa_qmi_msg.h
+
+[ ... ]
+
+> +#define IPA_QMI_V2_SERVER_MAX_RCV_SZ		16384
+
+[ ... ]
+
+> +#define IPA_QMI_V2_CLIENT_MAX_RCV_SZ		4096
+
+[Severity: Low]
+Do these exact power-of-two buffer sizes overshoot the slab page order once
+qmi_handle_init() adds sizeof(struct qmi_header)?
+
+qmi_handle_init() adds 7 bytes before calling kzalloc(), pushing 16384 to
+16391 (32 KB, order-3) and 4096 to 4103 (8 KB, order-1) and wasting ~20 KB
+of contiguous memory on v2.x devices.  Subtracting sizeof(struct qmi_header)
+keeps them at order-2 and order-0 while still holding the 11012-byte max
+request and 7-byte notification response.
+
+[ ... ]
+
+> diff --git a/drivers/net/ipa/ipa_table.c b/drivers/net/ipa/ipa_table.c
+> index bed0304d71ecd..b015a03ba0a5c 100644
+> --- a/drivers/net/ipa/ipa_table.c
+> +++ b/drivers/net/ipa/ipa_table.c
+
+[ ... ]
+
+> @@ -340,6 +373,51 @@ void ipa_table_reset(struct ipa *ipa, bool modem)
+>  	if (ret)
+>  		dev_err(dev, "error %d resetting route table for %s\n",
+>  				ret, ee_name);
+> +
+> +	/*
+> +	 * On IPA v2.x the reset above cleared the AP-owned default
+> +	 * downlink and route entries, and setup_complete stays true
+> +	 * across an SSR, so restore the defaults here; the modem
+> +	 * reinstalls its own rules via QMI when it comes back.
+> +	 */
+> +	if (ipa->version <=3D IPA_VERSION_2_6L) {
+> +		ret =3D ipa_v2_dl_setup(ipa);
+> +		if (ret)
+> +			dev_err(dev, "error %d restoring v2.x DL defaults\n",
+> +				ret);
+> +
+> +		/*
+> +		 * ipa_v2_dl_setup() only rewrote the DRAM shadow tables;
+> +		 * reload them into hardware, or the modem TX pipe keeps
+> +		 * pointing at the zero rule and downlink traffic is
+> +		 * dropped until the modem reinstalls its rules via QMI.
+> +		 * (The route tables are reloaded below.)
+> +		 */
+> +		if (ipa->filter_table_virt && ipa->filter_table_virt_v6) {
+> +			trans =3D ipa_cmd_trans_alloc(ipa, 6);
+> +			if (!trans) {
+> +				dev_err(dev,
+> +					"no transaction for v2.x filter restore\n");
+> +				ret =3D -EBUSY;
+> +			} else {
+> +				ipa_table_init_add(trans, true, false);
+> +				ipa_table_init_add(trans, true, true);
+> +
+> +				ret =3D ipa_trans_commit_wait(trans);
+> +				if (ret)
+> +					dev_err(dev,
+> +						"error %d restoring v2.x filter table\n",
+> +						ret);
+> +			}
+> +		}
+> +
+> +		ret =3D ipa_ap_route_setup(ipa);
+> +		if (ret)
+> +			dev_err(dev, "error %d restoring v2.x route defaults\n",
+> +				ret);
+> +	}
+
+[Severity: Medium]
+Does ipa_table_reset() reload the crashed modem's stale uplink filter rules
+and immediately undo the modem SSR table reset?
+
+ipa_table_install_filter_rules() overwrites ul_slot in the shadow filter
+tables with modem_flt_rule_addr[0..1], and ipa_v2_dl_setup() never restores
+ap_filter_rule_addr, so ipa_table_init_add() reloads the crashed modem's
+rules back into IPA SRAM.  ipa_ap_route_setup() then refills all route
+entries=E2=80=94including modem-owned 0..modem_route_count - 1 just cleared=
+ by
+ipa_route_reset()=E2=80=94with active match-all rules targeting
+IPA_ENDPOINT_MODEM_LAN_RX before modem endpoints are unpaused and
+ipa_modem_stop() completes.
+
+[ ... ]
+
+> +		ipa->proc_ctx_virt =3D dma_alloc_coherent(ipa->dev, PAGE_SIZE,
+> +							&ipa->proc_ctx_addr,
+> +							GFP_KERNEL);
+> +		if (!ipa->proc_ctx_virt) {
+> +			dma_free_coherent(ipa->dev, ipa->hdr_table_size,
+> +					  ipa->hdr_table_virt,
+> +					  ipa->hdr_table_addr);
+> +			ipa->hdr_table_virt =3D NULL;
+> +			return -ENOMEM;
+> +		}
+> +		ipa->proc_ctx_size =3D PAGE_SIZE;
+> +		memset(ipa->proc_ctx_virt, 0, ipa->proc_ctx_size);
+> +	}
+> +
+> +	ipa_cmd_hdr_init_system_add(trans, ipa->hdr_table_addr);
+> +
+> +	/*
+> +	 * The proc-ctx hardware and its base register exist only on IPA
+> +	 * v2.5 among the v2.x versions (see ipa_mem.c); program the
+> +	 * context table and the base register there only.
+> +	 */
+> +	if (ipa->version =3D=3D IPA_VERSION_2_5) {
+
+[Severity: Low]
+Why does ipa_hdr_proc_ctx_setup() allocate a 4 KB proc_ctx_virt DMA buffer
+on all IPA v2.x versions when no route rule uses a processing context?
+
+Both ipa_v2_dl_setup() and ipa_table_install_filter_rules() pass proc_ctx =
+=3D
+false to ipa_rt_rule_write_match_all(), and the comment in
+ipa_table_install_filter_rules() states the WAN route uses a plain
+header-table entry rather than a processing context, contradicting the
+commit message and ipa_hdr_proc_ctx_setup() comment.  On IPA v2.0 and v2.6L,
+proc_ctx_virt is never even initialized or programmed into hardware.
+
+[ ... ]
+
+> +	mutex_lock(&ipa->cmd_lock);
+
+[Severity: Medium]
+Can a concurrent INSTALL_FILTER_RULE request acquire cmd_lock right after
+ipa_table_reset() unlocks and re-install the dying modem's rules during SSR?
+
+SSR notifier                      server_handle.wq
+ipa_modem_crashed()
+  ipa_table_reset(ipa, true)
+    mutex_lock(&ipa->cmd_lock)
+    ...
+    mutex_unlock(&ipa->cmd_lock)
+                                  ipa_server_install_filter_rule()
+                                    ipa_table_install_filter_rules()
+                                      mutex_lock(&ipa->cmd_lock)
+                                      (re-installs dying modem's rules)
+  ipa_modem_stop(ipa)
+
+Because ipa_table_install_filter_rules() does not check whether SSR teardown
+is underway or whether ipa->modem_state is still running, an in-flight
+request from the dying modem can undo the SSR table reset and leave stale
+uplink rules referencing reset modem route entries.
+
+[ ... ]
+
+> +		ptr =3D ipa_flt_rule_write_match_all(ptr, 2);
+> +		put_unaligned_le32(0, ptr);
+
+[Severity: Medium]
+Should this catch-all uplink filter rule use ipa->modem_route_count instead
+of hardcoded route table index 2?
+
+On IPA v2.5 and v2.6L, modem_route_count is 7, so entry 2 belongs to the
+modem and can be overwritten by modem route updates or cleared by
+ipa_route_reset(ipa, true), misrouting or dropping unmatched AP uplink
+traffic (ipa_table_init() and ipa_ap_route_setup() both use
+ipa->modem_route_count).  Similarly, the WAN route rule above hardcodes pipe
+5 instead of ipa->name_map[IPA_ENDPOINT_AP_MODEM_RX]->endpoint_id.
+
+[ ... ]
+
+> +	trans =3D ipa_cmd_trans_alloc(ipa, 8);
+> +	if (!trans) {
+> +		dev_err(ipa->dev, "no transaction for filter table update\n");
+> +		ret =3D -EBUSY;
+> +		goto err_free;
+> +	}
+> +
+> +	ret =3D ipa_hdr_proc_ctx_setup(ipa, trans);
+> +	if (ret) {
+> +		ipa_trans_free(trans);
+> +		goto err_free;
+> +	}
+
+[Severity: Medium]
+Can calling ipa_trans_free() on an unused command transaction here race with
+NAPI and permanently wedge the command TX channel?
+
+If an earlier command transaction T0 timed out in ipa_trans_commit_wait()
+and remains pending in BAM/NAPI, and ipa_hdr_proc_ctx_setup() then fails
+with -ENOMEM, ipa_trans_free(T1) enters the !trans->used_count branch in
+process context and performs unlocked increments on trans_info indices:
+
+Process (QMI server wq)           NAPI softirq
+(T0 timed out, still pending)
+ipa_table_install_filter_rules()
+  T1 =3D ipa_cmd_trans_alloc()
+  ipa_hdr_proc_ctx_setup() -> -ENOMEM
+  ipa_trans_free(T1)
+    pending_id++                  bam_channel_update()
+    completed_id++                  reads pending_id / committed_id  <-- ra=
+ce
+    polled_id++                     (pending_id now points at T1, stalls)
+
+Even without concurrent overlap, advancing pending_id skips T0 (leaking its
+TREs) and leaves pending_id pointing at the never-submitted T1 whose
+dma_done and cancelled flags are both false, so bam_channel_update() stalls
+permanently.  Allocating hdr_table_virt and proc_ctx_virt before
+ipa_cmd_trans_alloc() avoids calling ipa_trans_free() on an unused
+transaction.
+
+[ ... ]
+
+> +	ret =3D ipa_trans_commit_wait(trans);
+> +	if (ret)
+> +		goto out_power_put;
+
+[Severity: Medium]
+Does jumping to out_power_put on commit failure permanently leak the
+replaced coherent DMA rule buffers (old_virt[0..1] and dl_old_virt)?
+
+The struct ipa pointers were already overwritten with the newly allocated
+buffers, so returning here drops the only references to the old buffers.
+Contrary to the comment below, neither the next successful installation nor
+ipa_table_exit() can free them; tracking retired buffers on a deferred-free
+list in struct ipa avoids both hardware use-after-free and the leak.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-qcom-ipa2-=
-support-v3-0-1f3397d83fa1@mainlining.org?part=3D7
+support-v3-0-1f3397d83fa1@mainlining.org?part=3D8
