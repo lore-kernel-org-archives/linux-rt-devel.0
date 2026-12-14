@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259129;
-	b=ib/Njw2YMdilL/iJH/1c5hYayB6MRoj+mRdNKKxZKPRi0R49t7GH/6SksaJ3tJ/1ZksH
-	 8WgskmGgqYuovUtwtbcazGo4iIarC2ZEiQ87l6AB3owevkkaNITaHhP+BnpzTaeFFXUea
-	 uluyq4MJQAWMIxBTeXBlQLA08C7qUiDqbO1Nyga1NNe/KMfS5JW797c5t8tmYFVTIIZjF
-	 +vXfPds2zP97Sg0yTlZsry28IsiBKHpwDvw6rOYoLBWRDq5RSOEfmJrWl+mmg4aQ8k+aW
-	 Qk5tB6sLkTvxXXSGEiL8ZV8rpCDkWOsQ3YzODiLbiFSucAlQb5fHxxrtFhq7UXdzxGg==
+	t=1797259126;
+	b=Xwh73gLwJMKQgkW3TriELAuhfZIKlwsO2186uhglBUZImvu2rvTf1spdi5NqqhexcRyF
+	 nzKNCOEJrsJ1AHpffbj3xU0bNiLx7y/i49iNHrGETg5WalWEG5BFBM5lMfEwDRR2ofYfz
+	 ZOY6vEWjtdrQiXBDdWBasBsLwGAsU+lBOI/YtHcm9c9wiUd43aSUFuKrZrb7PLTk2U4d1
+	 QaebZfQ/70hIaWB8KlfdZS8o+S2ntD3ITto6xWO0DlUX/6eJuI/0nWWaDkF9BL6LI5F+M
+	 +tfpP6lwGAULKhNMq1zqHdZ8Hc/cHBsr/1ho2kh+k3tYhbHXCnnBm6WssXW/INTy6Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259126;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PWiNnPckB5sfsu7GGwCemZhVGSgxP/iy0Kxv7f0BRqw=;
-	b=bwXh0s4GRvlpSuw+scFYuoBlaFLavQi6HCoAxLyB5/GXqHPiF4JhBIHvVqzxFYLVtxSo
-	 SQejPuUP9OksI9ogJbvLXYVQ8/Mm9F3Dz9XdysSHGfSEhIlj7w76iHAkmFNPvhWXBhRY2
-	 n51TI/k/iTaFubOvEgAa46eK91qmtAaMkRqqHt+Xsz+wkYrKCtMwg04LufjxY498Oc9Ok
-	 H83PYubRSIjRs4vF9jxevoPBSHIzSpvIolg1s/QFkcTsUdUUOZqT+OiFJrsSdSeLa7JZp
-	 bfIbvPnCzM/e9dU98erK5OoXLcsQA4fMMEwGcntMCVg6KRFkh3+JLt85b1jGLFby4hQ==
+	bh=VdjBoq7so3tWo9Vz0veVEx5mWry21ZjynzRgllPG8iM=;
+	b=rRiiI52s+q7V5UCSV6CZNju3nFolYjNWhdQbFj3X8CnRfMmMm71Hs9gsRADf7l0F2Hyg
+	 tpGZM7mCunw9WnUkJcEzSI+o9qhevOGX/iF4E2eEMdPlKPQfhoQWMJ/NYYnoUg8LomuXk
+	 kJnzcAR8CJQ9SxrboSd/5uC15cTFTx41Ds+Vc3k1gST3pdyVUHAbdmB/ZSlq6FzCWWtz1
+	 SoRO91754kyKSKS1RYNBBLTb8RGk/iyuG4ud9Nj8qWUvD3LVajSpWLVPvm7ai6NHXmUC0
+	 G1JJyv9DAuaQFj5UStkNvNY+xuGIMhFOHhgObQHSGh5JmzPKjDoKTHisr1rZTtmNrtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="h/k55KBd";
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=En7QAv5K;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB38360A261A;
-	Mon, 14 Dec 2026 14:38:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB38360A261A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20147606A334;
+	Mon, 14 Dec 2026 14:38:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20147606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=h/k55KBd
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=En7QAv5K
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797259121;
-	bh=PWiNnPckB5sfsu7GGwCemZhVGSgxP/iy0Kxv7f0BRqw=;
+	s=smtpout1; t=1797259119;
+	bh=VdjBoq7so3tWo9Vz0veVEx5mWry21ZjynzRgllPG8iM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=h/k55KBdhzWVlQ4uZ1U2Elh0yYq1EY93+dXURKnAPnVcCAhE8GKeh4s01dSiKGiuA
-	 S1nRwrFRyVaQpzsrnO7ypn+reaSS48XNEIOEe6WbxlX5p1TOmNArZzefGO3eyd6+nK
-	 UPUwe4HA3nY92mvTvmr3NXBkI1e01Y9HFfa4J0fp2NE10Vz3lMAQPYnSlCjCNH5ja1
-	 1J0Bx57AWjRKbG2R/kV+ASTczScQGFsXMoh6ykW2S+UsTXUhjUVQpsyyqEPIskNBBj
-	 g98S6OUCecj8qRJcLSaOLiRQs823MKrdMTUbHKDcmyQza9DzKrloHd1+x2DQnomTj+
-	 73RcrL49abaiQ==
+	b=En7QAv5KMo/Kn9yxFOIrfELgABih+8okrlA/4eqiDbhe7SqKBTUOscv0Z0BY2d76Z
+	 rXNsf6U1R7eYxQaRguGD4hNRfp4C0j2NRfNnRi+unOF8QRoUz2f+UzyHKwGRJm8hbG
+	 a6PZG3lDeNnJ09OM8DPbMmFxJtxunkjeoZ6oj6RzsaemN1g9Wr5FBTzspSfsaZpDew
+	 iJcNHdU9h8gMDKpfvLr9Gaf0CK6KGXyRv4bwMbfsvqGDZCnpUc5OsZHZLgXEd4jq2B
+	 tSkDM6usu9rV1uxMz+qvXoGT5rz5wh9sthYdD4qRbjnf/0YKEh234mF56xQYgqmLQt
+	 wCTG+XB7SihLg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qP2rPjzgND;
-	Mon, 14 Dec 2026 09:38:41 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qL6jtpzfQS;
+	Mon, 14 Dec 2026 09:38:38 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v15 39/58] selftests/sched: Test the root domain of a task in deadline_bw_test
-Date: Mon, 14 Dec 2026 09:38:25 -0500
-Message-ID: <20261214143837.763930-24-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v15 03/58] sched/deadline: Replenish a throttled task boosted while asleep
+Date: Mon, 14 Dec 2026 09:38:04 -0500
+Message-ID: <20261214143837.763930-3-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-264199@kernel.org>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <83d38f03e3187414b938c8270f799ac72033abae.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264199@kernel.org>
+In-Reply-To: <sashiko-outbox-264117@kernel.org>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <7dc9934e315c844659d5e53c301795679248670b.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264117@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -71,62 +71,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Does this turn a probe() error into KSFT_SKIP?
+> Can falling through to replenish_dl_entity() here push a boosted
+> task's deadline far into the future when repaying its pre-boost
+> overrun with a smaller donor's parameters?
 
-Yes. In v16, hotplug_server_refused() will fail when probe() returns an
-error, before it checks for room.
+Yes, as tip does for a boosted throttled task that is queued.
+rt_mutex_setprio() enqueues such a task with ENQUEUE_REPLENISH.
+replenish_dl_entity() then repays the overrun in steps of the donor's
+dl_runtime, and moves the deadline by the donor's dl_period at each
+step. This patch makes a sleeping boosted task take the same path. The
+number of steps has the same bound as on tip.
 
-> Can fallback_case() reuse cs_setup(), cs_make(), and cs_cleanup()
-> instead of open-coding the same cpuset setup and teardown for
-> deadline_bw_b, deadline_bw_b/c, and deadline_bw_q?
-
-It could, with those helpers moved above it. This is a cleanup: what the
-case checks stays the same. v16 keeps it.
-
-> Is 90% runtime too tight for SP_ISO_WAKING when only two isolated CPUs
-> are present?
-
-Yes. With the default limits, one CPU holds the 90% task with almost no
-room to spare. Three setups leave less room: a lower
-sched_rt_runtime_us, a larger fair server, and CPUs of different
-capacity. There, the offline of the second isolated CPU is refused with
-EBUSY. The case then fails on a correct kernel. v16 does not change
-this. The v16 cover letter will list it under Known limits: the test
-assumes the default limits.
-
-> Does this pattern suppress the diagnostic message whenever a partition
-> becomes invalid?
-
-Yes. partition_has() finds "isolated" in "isolated invalid (...)", so an
-invalid partition prints no reason. The results stay right: the second
-call finds "invalid". Only the message is lost. In v16, partition_has()
-will match "root", "isolated" or "member" only when the file holds that
-word alone. The helper comes with patch 29.
-
-> Will this return KSFT_SKIP without printing a reason if the isolated
-> CPU list overflows iso[]?
-
-Yes. These paths skip without a message. They need a very long isolated
-CPU list, a cut path name, or a failed read of total_bw. In v16, each
-of them will print a reason.
-
-> Does gives_back_case() omit the live total_bw check after waking the
-> task?
-
-Yes. The comment promises the check, and the code did not do it. In v16,
-gives_back_case() will read the totals after the move into B, and check
-them after the wakeup.
-
-The two smaller points are real. They change only the messages:
-- In v16, child_up() will get the name of the case.
-- cs_make() returns -1 and prints its own error. In v16,
-  gives_back_case() and partition_root_swap_gives_back_refused() will
-  not print a second one after it.
-
-> Is is_isol() duplicating in_cpu_list(isolated, cpu), which is already
-> used in other cases?
-
-Yes, it gives the same answer. This is a cleanup only. v16 keeps it.
+v16 keeps it.
 
 Thanks,
 
