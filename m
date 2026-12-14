@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.23
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.21
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797218426;
-	b=0J8oMVXuAmVFQEAzREupytwRnyokaheMufURyS/Xn1d1EkKts8/IyGFl2HxWkMNTPj3L
-	 9MSfR8upxPoMNGHN77vdvkkW8eK/EgveS763rV6Xut+QMFDs64Tu/GKwoPJ8+FKJKX1sr
-	 UDxGYgURYLcleEpiqudVOAEgN5MN/44MXz+vvOj5GRhzdvD2kwRE1iGVuMFemLMNiHTVm
-	 xhyaILOQqNEF7eA8TnlfO6p0xk26NLSQHkxiz/k534/exTXBRbkcuoLSBD4YBR86OMVSX
-	 T9dcWY5dGkwNpNyrWC/OSK75CQQlcBZDrWgtDRgynu9yKJxKKW1BQ5726bLJqXfh1bg==
+	t=1797221727;
+	b=DdK0Vc1NNGWGgLXomWNIfM5ZGSMbrIiRC2VrBN8hvranXh7MuMXBkjzqnhKyDTX03ZT/
+	 ErYwGySR76UyvQnquG6icAQP5ApA9kPFhudqKi0bf2hkasfLRClNzOCEcsMUzBj94DO90
+	 kvjbTaL9Dr653cgzgXpIImmgxnAKSPMWAwNDHhm9IvnnZQjP94eROGoQ1Rf3Q0+roBVkh
+	 NSm8zy24T0Iv1rdMqaqVV4AjO9mi/Eq9GVrvk95sPNbSX2BMX0vl8VpkPGZjbhPsyhiLt
+	 gimLq07AgIlMRsYFRk/YUPTUN6tN9MveXvsZDebuSqwfrY4B7h8XcvlbmLYSEAGb2/w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797221727;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
 	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
 	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
@@ -26,49 +26,49 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
 	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=oBBOIXSz9msJp/x8mWAsTFNjXs2m229kPjMOLEdEoZA=;
-	b=oSYuOb8RNMqwskdfCs0dEceOfhH+jtwTl1JtRdj7EhWdkUYX/CXekwqOkZtjzteCXSe0
-	 z3gSTVK3imuUDPuEEx1vWIc6ZUmKROtYdzZudCmMF+9cTdMIloXrT3V7vFamvXH87y6z4
-	 MT4mv/yww+bNAZNW7kbFW/gPz8MDy9SLIJvGJ+fuEQF8elW0gOx9rVzRbmoVncl3FdzNa
-	 V7r4V/MtvpbaMlgmeueXiyjGz9ED1OE3m77zKFRnLGUZ/G0eDGVv3Lc2Tk6S3UbZql0lM
-	 QHRW4W34cmHd/sPvapVjJIqmypCYx+2MI7J+aJLMolG6CzvlG9sAxbnIEjZPmOw+acg==
+	bh=HuB5upYilhxQsYPN0e6EB44K8olAfY0HXy830eAqvjc=;
+	b=sc9DfArySk6YmxCa8v/OFPG7mVgDAkj2r7kIZCQYNy6norYVXI8UgN2GTHpNRT0nTRtX
+	 5L3PSnYZdKi3AjxRanyURHunOg5oA/wecv692ac//oPpMyfyCebUi4vYvGLo6xB6Y1pt1
+	 BO1MlnDPCPhUhaL/JZBcajhiPax0N0Jh9Cybl/QlJoZkrjcc2/QgMHLeQqXLuW2jW+F2h
+	 8HIh9Tp2YHd6yvZtpE5gktNXqYC1y71c1VoTpxM/9lN2KbWooHo/hzTVuen/+x4pDNX0w
+	 hntkOIgGsTdhNcoClSCxYaFWqQunIKWqx7FuRKAyCk87NhiqBxzd0lp+htDS5KL4XnA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=rUP2EYTC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.23
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010023.outbound.protection.outlook.com [52.101.84.23])
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=ixQkWSge;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.21
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011021.outbound.protection.outlook.com [52.101.70.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C242606A327;
-	Mon, 14 Dec 2026 03:20:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C242606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E7A606A31D;
+	Mon, 14 Dec 2026 04:15:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E7A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=rUP2EYTC
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=ixQkWSge
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Z6BpKz/rkk0xbBb0ytBIgcjL1yNKL1u/uePMtyASpyyFUkO4YEXA2EFkyYN818ifFxjgUaE38Ti37bvoo8J3R6E1TXFjHpZoTSejHRxkYTYpBUfNs86dZUF/mOKzmHTiGpC8XRNQXKmZ0yfa/QQB1qm+EF523nzmWNa7Rcb/PiNFc4Mrl4x4RdMVPbAslNLTSs7YEGCwJm93M4hAElEScOP2U4HnLH4vT0Vo38nTtNrJREzktg9ox9dNUoC7uPNhtLmYnPJ8RTfXT8y8BSPUcI8a17AN7504tRzWjX0ITJPN9ayXCh/7gP7Uhwby0bMK7KqnmD9OdosgY2kt0DW9lg==
+ b=CBkzN59V1lFl9nF0ts7l+836k5wOh2ffmSOXHq82ao4O18KjFlUe2z8oWrZgf1htLLUHyAH1JJlPy+QID3dteQoWGTonYJ8SZ2YG31lqcQWgop0WKcjrMIRiFOoCcoDbZSjLi/YuK7QUkv1e+qji3xJWNuVxGEvJiGmC/nFarXqm+NnxEzcnJO6ZIfCbdBB6iZKsrkPtp1vwBzYcT3YG+YI1T//2u6+bJNXUnMEpVJAHZf91mpcw3Fpk6oc2VbDdmkZ85jnqPtlqxHXKbapLx4Maf507IkiyQZ3COiWfCme/ePT+CSzOf+xPJAMSlmakzw4psZsJcsxReJ/uIDz2FQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=oBBOIXSz9msJp/x8mWAsTFNjXs2m229kPjMOLEdEoZA=;
- b=EXg9vzkXgQ4aYF/Y0cdX2RRwbKxc5wl3tFk8d4xyaBUW4i4pt+uCl+9VH7S8yMalMRwuvP1/caWlmMccqZNX5ExRZF3umo0tulRxa6WhW6GcZsJSLgWgC7VOqlCjUeJV78mnBG0+Xu5TkMLhvizdXLABmIZ0zdXydkbnu2e+nui5ufpjcbg1w2Z9V6zbgh7wlqY6TKV0eefZF+TnoeprxBVNVzTvIeiMIkqLBQZFIayWYgFVMWbKIApZ3hDkKpZlcFcnxoA+KBipPybbct6b77j9I2ZYgHrEV1fLk6DV17G13W2C4dt2yvYa5RD5A6PmsFuF9hA1RmVs0aFmoOh9gw==
+ bh=HuB5upYilhxQsYPN0e6EB44K8olAfY0HXy830eAqvjc=;
+ b=e/1Q2k1ApaOkNv1tfcN94dPnMZJx2Ui1wNhjPrwnBvpkvttLeigvNg2l2viq+pW5sZ9ctjIMoM4k0u87mzGgyYG+P+jNWzB5j/GRlIB65PgvkE7BRBoEHBYRyyMFQZ/KiFbEisFy9j3FATfDF+Ya88ieNmE9a8hUKRRim5onpHAxocmMWDAIsWiOUp6ENStLcza40acuur34TYqY/01bhUV+omInNjsSk8H6woGeVXiiHHEGhN3/LKNi59BLt1H0jN20RNImcYPy+FabLSM7nhIz7CGs92r2PXfDsB2tEUt95xec40GA8g6RHRyECdQP8YfT6roLR9hpgWZx/kPQ3Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
  header.d=arm.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=oBBOIXSz9msJp/x8mWAsTFNjXs2m229kPjMOLEdEoZA=;
- b=rUP2EYTC1E09ibcGgmpRtt2A3dbcsKpMPqgaOQyj8Ol2BbimOeT3rWO947QM+MI02GJLUiVrcHK3eW0eUSoc64sgPNFjzAzjdp8/fogMWGtwRPysgNlL+2ObvIWURRQ9XF/ph7Ba5f02lv/TlOVMG3LaVUHGs4DErGetowD+CPQ=
+ bh=HuB5upYilhxQsYPN0e6EB44K8olAfY0HXy830eAqvjc=;
+ b=ixQkWSge8HtqwEPLhqqLmgZT6h39NWHHao9CAoUIYJXyFEvaR9koZ46C8ab3H8erLtjG15M1assD17LhDYVzdiHHn/gu2JDOwllLCshpd8qlPXjc6jKzELy33YHS0mwl71p5HLXGwTNpc18eG7RhTtrwkywmfMuNdaahDErWlK4=
 Received: from AS2PR08MB9786.eurprd08.prod.outlook.com (2603:10a6:20b:605::22)
- by AM7PR08MB5462.eurprd08.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 03:20:21 +0000
+ by DU5PR08MB10679.eurprd08.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 04:15:23 +0000
 Received: from AS2PR08MB9786.eurprd08.prod.outlook.com
  ([fe80::d721:dfdb:2f83:155]) by AS2PR08MB9786.eurprd08.prod.outlook.com
  ([fe80::d721:dfdb:2f83:155%6]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 03:20:21 +0000
+ 04:15:23 +0000
 From: Justin He <Justin.He@arm.com>
 To: Marc Zyngier <maz@kernel.org>
 CC: Oliver Upton <oupton@kernel.org>, nd <nd@arm.com>, Sascha Bischoff
@@ -81,70 +81,70 @@ CC: Oliver Upton <oupton@kernel.org>, nd <nd@arm.com>, Sascha Bischoff
 	<kvmarm@lists.linux.dev>, "linux-kernel@vger.kernel.org"
 	<linux-kernel@vger.kernel.org>, "linux-rt-devel@lists.linux.dev"
 	<linux-rt-devel@lists.linux.dev>
-Subject: RE: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a
- separate lockdep class
-Thread-Topic: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a
- separate lockdep class
-Thread-Index: AQHdiulcvCoTgiFMnEqQXKb1OSbIw7dbGfoAgAC3vzA=
-Date: Mon, 14 Dec 2026 03:20:21 +0000
+Subject: RE: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload
+ request
+Thread-Topic: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload
+ request
+Thread-Index: AQHdiulg6R9no447EEGvJlNvLa/mx7dbGwwAgADDUqA=
+Date: Mon, 14 Dec 2026 04:15:23 +0000
 Message-ID:
- <AS2PR08MB9786959E3B6B9B8D24187B4FF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
+ <AS2PR08MB9786F4DD05C54129615C33EDF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
 References: <20261213100043.741587-1-justin.he@arm.com>
-	<20261213100043.741587-2-justin.he@arm.com> <878q1tnqd1.wl-maz@kernel.org>
-In-Reply-To: <878q1tnqd1.wl-maz@kernel.org>
+	<20261213100043.741587-3-justin.he@arm.com> <877bhdnq6n.wl-maz@kernel.org>
+In-Reply-To: <877bhdnq6n.wl-maz@kernel.org>
 Accept-Language: en-US, zh-CN
 Content-Language: en-US
 X-MS-Has-Attach:
 X-MS-TNEF-Correlator:
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=arm.com;
-x-ms-traffictypediagnostic: AS2PR08MB9786:EE_|AM7PR08MB5462:EE_
+x-ms-traffictypediagnostic: AS2PR08MB9786:EE_|DU5PR08MB10679:EE_
 x-ms-publictraffictype: Email
-client-request-id: ff17b1a3-3f6e-43c1-8c8c-4f63a827f0dc
-request-id: 690bb830-a3a3-4127-08b0-08df59912f79
-x-ms-office365-filtering-correlation-id: 690bb830-a3a3-4127-08b0-08df59912f79
+client-request-id: 0a6fba09-9295-4e97-8d45-c0f50fdb5218
+request-id: 03c2599b-53ca-4e92-0c91-08df5998dfe8
+x-ms-office365-filtering-correlation-id: 03c2599b-53ca-4e92-0c91-08df5998dfe8
 nodisclaimer: true
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam:
- BCL:0;ARA:13230040|7416014|376014|1800799024|10070799003|366016|23010399003|18002099003|22082099003|38070700021|10067099003|56012099006|261028144727099003|261102123227099003|261026121527099003|261021121427099003|261026140227099003|261022105027099003|261022075727099003|6133799003|11063799006|4143699003;
+ BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|10070799003|22082099003|18002099003|38070700021|10067099003|261028144727099003|261102123227099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|11063799006|56012099006|4143699003;
 x-microsoft-antispam-message-info:
- FZj7sY8OJdt13wOpWUa7hx6uX1lR7mbDV0qy8G4YO6LePRHNIzMQpYdbFNgen51QggGAaW31libVOfM6kroWV0iDRNacWJeeQcQUi3s9RyPaKORFcsJNfK5d+INuJcNkPElTCfj4Duo2neFOmXsgEBFRIf2gm/E4cmw65hb6iq3v3zKds0n3/SIl2s5esIS7PZqz0BzJm4z2rs+/nu4JeKVndpbqK1EZVPscLiw14sFZzRERkHPVrMVVcyqcKouH37Sw/97cv27W8dgZ7A7BsK+4S256fRliuMM3m7XvSnEqnYdb6M6rwhe8qyJWg5Tsr/puowS6MAY/Lr+VTFf5feVlKlAhKqBRYUAmGgdlqqtyVhROEVioxd8Dr6TwYZ4c5xabr+1QlENGnVVyQw/lMEIByipOvIxo8i/RM1tybRLxHfsracf1rVDu5t6i3uqOOLCYWlzR1fVaOsJf90M+dsoy5oW9d4ALG0aRTs8AnVED2hpZVLQJhH0VqcSiHwBKAgIgHP1gkUT+nm23liZU+IV9J/BhTdyINkQ404ypdiMvGt93GgNPtmBQuNz/Mzf5AQQ4Xe/pAEgIj4nIWdqcqfnow8TqiEDZIPIaV/WNxD4CRm4tfWSV5+mtLSr5YEZJNpr5IeVZ1j5FcaWEVFopo6xoJUTcokddWfRiOUH/GIiaj/vszogQp+bTsBMbUlXCvvyD/DXWF57iH8NWTv9GuBpIQx5jFlwsZUqec5Df6KM=
+ asWEf+1FhDOzVnOhP3hsbSmF5OPxePh1wk1ogV9qU1ijGSJR0rel8I8wJyav7+FD/ZVN//MZLwSaBRPxD4xoT2J46OvdEy/ByC/Qaox/MiLlFwsRC+F1ryaVqmsdUQ3UPcSwPi+2AEjYfQe+hQaZDgfEC+UuIU9jmtU5c+ZLZlbsons/OBRGyk8O+15BhVqbI98kiIlLiYw5EIxdLaZubCKlVZqSFwTe+J9+27r9yOMG5zOsd/N58p3rGWpctF0kgd5G1dKnq0bdzScytMX6bRM62hI4xqS7CJDhalbmieI2X7R525KJxRTnZIeJQb5XOm1XjAEWg3gkaRJMtYR1vyMvj2vqJZlMvEGeusw/ggHLbyQXZyIBpG07lLSH0EIlg5QOl9rL7bEUGbJopRx1QuBnjy244U0B59QCx/nia1hyjHKynq8H0h3NrrM4WFsKZhKV9n0s5lBD5sU5OORcGvFU/whrgePGWty0jdXTlsMS61y4b9Wlr2Twww5YrBoLF3sp3vwMl5SstmOuNURFZXElw3K9pI8yGFk5jWomnmBLBQ3vvOlThtQGEiiqflN+onzhmhKszrALcvXMojWjH/El+MTJKpvKcVsXUTf75LrxBCFelN4rHrvuICE6n7hfqlrHUatqovtrRCnlH6RwXLfVzRWnIWkoErpiEoLJ5DM0XOLTVb5OOEaJzbYWLSci6vH6UPWKakFwDmMxiC+4nUhgl6Um+6cmr12p76ZZVrc=
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(10070799003)(366016)(23010399003)(18002099003)(22082099003)(38070700021)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026121527099003)(261021121427099003)(261026140227099003)(261022105027099003)(261022075727099003)(6133799003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(10070799003)(22082099003)(18002099003)(38070700021)(10067099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?nXWaPBU3SGWrKFdP8H8Jrqj9kHl8Z7EryQGA4FI2DBxF1aVabbswZK/g/d?=
- =?iso-8859-1?Q?BmSarsMHUspGOPkzdq7uW9foUKhj/yOPii474zZDAR5804OBBuizKj4PZY?=
- =?iso-8859-1?Q?4qCPXpUpB8DhUR2Pa2ZlTEVEGb09QuF2vHODhKPheWUe9zoRnLrYYXBsn0?=
- =?iso-8859-1?Q?mVvYOyOB5DIlFKyCRFJ/LeSD5ZY3BWaUa2E4pJSXX1QBiLoKFcdroxYlyR?=
- =?iso-8859-1?Q?Dj5dlgRUJ33TiuXO8KZzw7XC+dZ362RzukgB9lht2CoQzWvRGhlhBpFy1q?=
- =?iso-8859-1?Q?L0RxbWThBoChNgCn1MS5GgLXdAC1LQUdeB7qj9T35l1q+4+EtQ1WZ18CzJ?=
- =?iso-8859-1?Q?YwkGGpHkZFyduGhPUnlh/Vf7Gz7+MFZpoRG1v9cmY9eehbi8cFgHMJ7saD?=
- =?iso-8859-1?Q?hsvMc6ZLmyWZPiDS1+QTyOtFLx006NK2YQsh01CK5RKEaDzwukBmCYBCcZ?=
- =?iso-8859-1?Q?aMBTY8Prnu54A5HQrvAFeihNgqU/x1PioVI/rUKYS1LxtdQZdDVrXjZaNK?=
- =?iso-8859-1?Q?0bl3617wNJHTwFkzcBjioRVWXj3u3KoUumSg1RwoprqYDja9nosuS308M/?=
- =?iso-8859-1?Q?Xtme0DnwRlWhv20cS85hEtZaq3kHIZA+EylXcMmEo9FQk0gyKsNhvpPkJ4?=
- =?iso-8859-1?Q?Acijin2Qwsb97bZxkGq9wuuudHaNnwZRvnXbHpiwqpJ9c9ed6fum4/kuh3?=
- =?iso-8859-1?Q?6lrLCjDofSQgcMBVBd5r8YJBBxjp+L4W8m1vciv8k3+Xo8DQVE7oZwhFs4?=
- =?iso-8859-1?Q?hGrshAUrHooPvPsiLw1mqoRydTEw+D9lp7QLa0IWS3jw+UJbTrA4nPm5ei?=
- =?iso-8859-1?Q?hwtaWKPTavxyPLW6kcEBm4lJAXtqP9/F9cBZNULpbICiHPtQV3YoyrKw42?=
- =?iso-8859-1?Q?1VvcwskTD3vKJ+/7aMGpRsmUi7UZmDkBZI06LVO+MiJkLoIwY152EazKU0?=
- =?iso-8859-1?Q?Jcexf2ZpV5Xswb7IYOtvcDf5INhX2//PzFeaje+HL11HF8PuBPyGEWc0uh?=
- =?iso-8859-1?Q?CMa5F0tZHQH7SBgTyHpcYugnaZv9pxOZXZ8wc7QFOftCwbmSyBI7y0Upha?=
- =?iso-8859-1?Q?k+o3qqrRJHKnCz1CHKxfz9oondB0hZm1DKP0/R8LrnlVsZlEFZ8psEE1ho?=
- =?iso-8859-1?Q?zd4xBUKIO1WLSGrn54JXelG/8M6ZzTkD/m62QpuDTvvEeglaTDGhm0FxMA?=
- =?iso-8859-1?Q?O80eR4h87wq4xo6I14QgOyCM1eA1WO4E+IEGrobLB5xENLph98d42tJiB7?=
- =?iso-8859-1?Q?jkNlCw53p/ewaD0i9T11vM+BzrHxqhXMYwUSYqvG6BxZCjRuUD3btDX/GQ?=
- =?iso-8859-1?Q?P3j+s7vdc6qrBsAXzcge0/r90tLKXmGhZI1gMgfNgHpTyLz5r3hznFz3S/?=
- =?iso-8859-1?Q?vXUQrIfJ3F/bxcxj+yBgbUbEtVQV4Ou0oTzzoQcS8FAA12I9zofXWp2FyX?=
- =?iso-8859-1?Q?K6mQJu9LPUR6jbsyw5ChCCYeKx/9bwEcLSalt6TkrcWn6Max8Shno2Ku/Y?=
- =?iso-8859-1?Q?1j3xF9anOULdhK1RR3WT2fJDum1r3XKU2C692pqRcHu10cPdDgAaiztTNq?=
- =?iso-8859-1?Q?ee8a/910ZXI1rhMnt82/cxZFl1vOVos/QgoeeiAvcgTt8KwKlRtoN7H62i?=
- =?iso-8859-1?Q?NZV0SQn/EXF/w44ifbmJ58O+Ty6QDCDrHz2qyYBcJtuGTBc5izKXZMXg0u?=
- =?iso-8859-1?Q?AsAb30kBbZ/vBgGOavK/pMwYTUM5S3VHymR1Bpl+WSITJlNkYpG0/vhGgE?=
- =?iso-8859-1?Q?J0LRuRdIHMUaNoEjdia1sLXo+m/6j8IQPI8svXHIWulWgQeWFTOJHcOICY?=
- =?iso-8859-1?Q?c0t4LQ6kAgSPpPtYE7PqibSJducrYxmTliSCEjUfrjgT7/pGphzG?=
+ =?iso-8859-1?Q?X4wxdZ+ms+oxLxmrqNdIkcjI5N3wXELH6SATFtV9vcYJEzE7E2K5VMpTUh?=
+ =?iso-8859-1?Q?SEhkMj/nL0HPoGUsHjzUQRGwv9AebypJSvKetnRBDxh9awpFIT9CrEPNnK?=
+ =?iso-8859-1?Q?gAo9JEsW6pCigBX/oH1tptBxsOBZnrFBUQYlo0ZvZMTqQjHHEmkTXWl2UL?=
+ =?iso-8859-1?Q?6J5LR+T16W11f9w4uikt6Xq3AN5RdsLpZvsB42YPMN1ExUW5QkC5T0aCV9?=
+ =?iso-8859-1?Q?vEI9sS+BbpPmPWYzC/l/NFSKg3rPXMGm2oPnjaRa4+9B3n/OyDvWE8Wu7c?=
+ =?iso-8859-1?Q?33kUiWovHEMoUGpIPvtxqr9bUR5aGnG9Gp34YmW5+NYVP1yLqtyq/BEbbX?=
+ =?iso-8859-1?Q?D92rpCx4bcUii89GyveLg4+5uMX9VgJszNVt/M/m5rx2ClsY4FZGurZN7X?=
+ =?iso-8859-1?Q?a06gB2NhJQdwfQU7rl5LdAR1G9ptZQTOyArlY0OjYgjeIOmVvRc9zotoVH?=
+ =?iso-8859-1?Q?3oeprWJNcRnhMnNfR/I2uu8MBCzmvbZGZHyFwEQA8TdxkOzhq8GoERsgUE?=
+ =?iso-8859-1?Q?YVHUtdEV0ZknG374orv8FY60yT3QMhKGGmn3fFbx6tWCbGwGJW6N6/Q40d?=
+ =?iso-8859-1?Q?nrBFVeo659m4znuQc4o3FwXgIKu+Glc/xuLXqqCak85pVJJPsqnLwk4i51?=
+ =?iso-8859-1?Q?tppsR/u/wU8HwZyv9MsoCbHvhlTk0aW13vMkGPkXKC6m65aMLF60qKgFid?=
+ =?iso-8859-1?Q?W/n3gYptiOy/OT5kb4UMuD2BnDoqOyHOFAIh2EPhLNHZ7+o8Ql8w6met/4?=
+ =?iso-8859-1?Q?RrPgO72vx4G2kBE54YlW0uOoGg5pcIGmmslhmqJh5qGU3Y1oUBlDYMdOJP?=
+ =?iso-8859-1?Q?Hub2jeLHknM1s2SibURSBl5osaxyYDXuma2Kj/4++2G6hNOsAbeiNh+Uuf?=
+ =?iso-8859-1?Q?OBYziRJgb/gvg2vPQQc+T9GtypesG7yGmgOZDZ1MAsc/csMX7QpbXtUPuL?=
+ =?iso-8859-1?Q?JLKRrSCmURNZusa5B1Ib5OqtYMb+EIIYNS0Nikrday9BYbhy8Xxz9PtDth?=
+ =?iso-8859-1?Q?EVQx46kz4F9Pth2ZN8H9iYC6lntsJsoJInoANSrHYLbqyr0AaSMBFpVdk/?=
+ =?iso-8859-1?Q?cp9CzP5Rwjo+550nxpqSC5b4wxu1mBRO9TC+HPm04WCDU/3wqZa7R2ebwH?=
+ =?iso-8859-1?Q?ThNnkJ/1lK8a0ZZqYyYIRBhxbON3ZHK0f0CsVKWo8y+Ql0O4qQSrDW5MYA?=
+ =?iso-8859-1?Q?sdG6u6yx2yH1P/4E1IX42aLj7vXSC84x16v5n6qX7Nod5uudRTYY1J0Th2?=
+ =?iso-8859-1?Q?NMGrac4o7Kgoqz7VZtAR34i6HxqAL3MAT640QAMK27wb2hyPOsr0SnEWg2?=
+ =?iso-8859-1?Q?ZZCBNtrxH4jrN4igLLpc8ruAHWUFp3oCYMpgxtgAvgjTgvkCaPCv/o1xpv?=
+ =?iso-8859-1?Q?wPehev3po4rEmcjnF7ylQsleRxlL16ptpBQjjgL4QYS+BYLT68H27E29jK?=
+ =?iso-8859-1?Q?I6iP01HylD8j4XE046INcPgUwi5iERVoxr12JQpSQFVASq3iJyYoP+k7Ah?=
+ =?iso-8859-1?Q?ktMLzQsizdk1c4YQGBqYvm1LLHNmFW3hdtVkxrn+FOoYHbIEQdEk8U6qRk?=
+ =?iso-8859-1?Q?Ip4Fsft/rW2kxmsL2Rj04qIu/Akv83vTwj0GBGSuQrF8yWuZ5h3Q2lrQtE?=
+ =?iso-8859-1?Q?QRVUaBGgYwx0szBsOfYXWZdFarkFvF1tNzoBI5E2vIBKRfyAT3OlJUY4BD?=
+ =?iso-8859-1?Q?W2sY4zQ3l1Qng39s/jQ+D3mc/vHmFUJ9G9Yh7WMJYcFU5b2tuZFzcQ7scK?=
+ =?iso-8859-1?Q?RP1+fBp5aJ2Quvi+t4iJaKfG96pDO29aWopsjdJuA/imAhoAe5leIGD3GX?=
+ =?iso-8859-1?Q?6lC/bgCGxgUxNdoMkWY7JL9LPQBKaIeJHi2dtkTuCcW2xf294rEk?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -159,71 +159,66 @@ MIME-Version: 1.0
 X-OriginatorOrg: arm.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: AS2PR08MB9786.eurprd08.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 690bb830-a3a3-4127-08b0-08df59912f79
-X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 03:20:21.1431
+X-MS-Exchange-CrossTenant-Network-Message-Id: 03c2599b-53ca-4e92-0c91-08df5998dfe8
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 04:15:23.5581
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: f34e5979-57d9-4aaa-ad4d-b122a662184d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: n7k3xs5NHeq9PyVr6DtWA0eHlyxMTyffCMEPWY0zpgAISAL9JcNgzVUwkrfMZymJ/jCHw+v6o8P2bbiV7/oD0Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM7PR08MB5462
+X-MS-Exchange-CrossTenant-userprincipalname: qXYUViRkPl25C3ny0ZwvQAcDPY3XgiqROviV6urXZa3SamBDA9qYI2PRlmuQv0Rgdj6tjsGSe1RY4oSeZaGObw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU5PR08MB10679
 
 Hi Marc,
 
 > -----Original Message-----
 > From: Marc Zyngier <maz@kernel.org>
 [...]
-> > For a GICv5 guest, kvm_timer_vcpu_put() takes the host timer IRQ's
-> > descriptor lock under the runqueue lock. The descriptor shares a lockde=
-p
-> > class with device IRQs. An affinity change on a bnxt IRQ can queue
->=20
-> What is a "bnxt IRQ"?
->=20
-
-I used the Broadcom bnxt driver as an example because it registers
-an IRQ affinity notifier. In my reproducer, I registered a notifier
-on a UART IRQ.
-
-> > notifier work under its descriptor lock, closing this cycle in lockdep:
+> > diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> > index a148e80d0aef..6b5587330ae7 100644
+> > --- a/arch/arm64/kvm/arm.c
+> > +++ b/arch/arm64/kvm/arm.c
+> > @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu *v)
+> >  {
+> >  	bool irq_lines =3D *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF |
+> HCR_EL2_VSE);
 > >
-> >   rq->__lock -> desc->lock -> pool->lock -> p->pi_lock -> rq->__lock
-> >
-> > The timer PPIs have fixed affinity and no IRQ thread to wake. Give them
-> > their own lockdep class in kvm_irq_init().
+> > +	/* Leave WFI to reload the vPE after an IRS enable change. */
+> > +	if (vcpu_get_flag(v, IN_WFI) &&
+> kvm_test_request(KVM_REQ_RELOAD_GICv5, v))
+> > +		return vcpu_can_run(v);
+> > +
+> >  	irq_lines |=3D (!irqchip_in_kernel(v->kvm) &&
+> >  		      (kvm_timer_should_notify_user(v) ||
+> >  		       kvm_pmu_should_notify_user(v)));
 >=20
-> Honestly, this commit message makes no sense. What is the relationship
-> between taking the PPI desc_lock to clear the active state and some
-> random device IRQ changing affinity?=20
-
-On sched-out, KVM takes the timer PPI's desc->lock while holding
-rq->__lock. When the UART IRQ changes affinity, the IRQ core queues
-notifier work while holding the UART IRQ's desc->lock. Queuing the
-work can wake a worker and take p->pi_lock.
-
-The two descriptor locks share the same class (irq_desc_lock_class).
-So lockdep combines the two paths and sees a cycle through
-p->pi_lock back to rq->__lock. The timer PPI has fixed affinity,
-so it can't trigger that notifier.
-
-> Why is it something that needs to
-> change in the KVM subsystem? Why aren't other GIC implementations
-> affected?
+> Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
+> doesn't seem to require this stuff. Or does it?
 >=20
 
-Only the GICv5 path clears the host timer PPIs' active state in
-kvm_timer_vcpu_put(). At that point the scheduler still holds
-rq->__lock. On earlier GICs, KVM updates the active state on
-sched-in, after finish_lock_switch() drops rq->__lock.
+> Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
+> doesn't seem to require this stuff. Or does it?
 
-KVM already knows which PPIs it uses for the timers. Giving them
-a separate lock class in kvm_irq_init() leaves all other per-CPU
-IRQs alone.
+GICv4.1 needs this too. I reproduced it on a GICv4.1 host with
+WFI trapping forced and halt_poll_ns=3D0. A Group 1 vSGI failed to
+wake the target vCPU in all 10 runs.
 
-I'll explain this in the commit message.
+The target enters WFI with VGrp1En clear. Another vCPU enables
+Group 1 and wakes the target thread. But vgic_v4_load() returns
+early while IN_WFI is set. The thread can go back to sleep with
+KVM_REQ_RELOAD_GICv4 still pending.
+
+We do request a doorbell on GICv4.1. But the GIC may use the group
+enables from the last time the vPE was scheduled (IHI 0069H.b,
+section 8.5.2). If it does, it still sees VGrp1En clear and may
+skip the default doorbell for the vSGI.
+
+On GICv5, vgic_v5_put() doesn't request a doorbell at all if the
+IRS is disabled.
+
+I'll handle both reload requests in v4. I'll also fix the race on
+v->arch.sflags that Sashiko pointed out.
 
 
 ___=A0
 Best Regards,
 Jia He (Justin)
-
