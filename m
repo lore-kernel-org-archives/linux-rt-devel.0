@@ -1,123 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189294;
-	b=GLlNRfQ7U/1UuUtkV5ICk1NPtB39Vo9m7q576XDvjs1HU4sMZMznHr38d+7Sri4c5gsP
-	 U8mrsZ9dtp1YgpT5sJ8lki5EGn/GSXkfRwKEI9SkvIXck6H22kHuI5p5UpbZvW9CQnL4k
-	 Iu1ZVfcY78g3zomWcUiHUOLBpPUn5lUJNWyUkeLKE81eYPpuEGFhMav3A5kIeLrub/Xqi
-	 eZs+GFWQv2qJHvS2BLwozbomJLBSS+JzGMdDUa4lV6aH3rdvW3hDVboTLbuahdAsh6mTd
-	 n8KpVUusOliNS2n/H9fCZzjJ3X01u0WKg1iIDwKQrTfwxjukZJf/cmHyrxvPaCtvqGA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189294;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=lACw7kqwVxMDWdLwpdtOZU6riBTKX/4F4YSL2AIn3ng=;
-	b=QsHKewdUC+Tjkpi9MiWMXzgYWPX9ZR5KsvLHUKRGR+gRs+wGOCLOBz9da7MrGijadr/B
-	 eg2gc0A8zMfb+90LubR7IlYtabOLc6TmUj0aPobCoSO12dhQa83flYfMjLK4go3KD2Hf5
-	 VD8SvzHr2+uXiEG8dwhpPcj399oJKjiAE9GryuAZWC5xC6HFbyPj4i+74ubKsdSOOyEQK
-	 95thcKF4w++tWQI3bnn1XAXM7jhi5kQjbnAuSrGwNIB2iJINOtDIKlS8a4VNdq9QrRlyh
-	 yfxKqBZX+qvdsDTPkbODi2+PqoRRqzr1Q4bkvm4RGnikLDLleYp9zmBl8/QDHc+Ptqw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=KJMlhBzC;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=Ff+LsjFa;
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797218058;
+	b=H/NUP2PQ67mqN6YuqgdqxEoXZESPKvqSa45hDZuoGhcxQ4pdfF1Rs3Ecr5cyVG+zU4sY
+	 lfvWV5x2JUWVT+3b2O8448hXMHJej3oTIP9lqDh1G25DJUSjUuQZgVLBZReJC/Iea1VKT
+	 5MqgJaFE6BWGtGWR/NoQRTB4ABnyz1eyFVybyW1z+/H68xwtOuMAsPRaPsCxi38AbTJsn
+	 ZgdvEuJZjJt4Bbhmcej1N2BgRhTco5quJdNLuwgtXd9eHZFMo711JZkb240qlHaXqvfaq
+	 L1X+iKmGNYqD+dbzq4rtTIbkKgM8qisDu5h4oE2sLCWteKeOtbL9GTvt0Cy+tGEBn7g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218058;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=jvlKUono23jKK8C+TMEfUNEFTkPCnyOMxJNzlAD0FEI=;
+	b=rabdQGEn4vaJkRNFlvP9iYPfLxurIvD6C/wV/iy80bG+z4JP83pIZnq6HIM1lk5BfpFI
+	 JSnFaIScHI9NheszF1ds5YvmbOZiPK7hobI0TIB02Fcg8kynxlKRfZ+ZVddkyB5riS+dN
+	 IQYTKK4w+VlUg9nsCTWKzn1Qlp/g4Myc6h479R9iYQvMUvFdRFVv5GbypLWrbd4R/7svP
+	 aX+UnAc0y6lPk0n6LXWyLBJp1pp4h/6rK02AmDHRNURMR0lFnDlBPUVIAHCOscvSsiZwb
+	 mqPDYCKefY7sUjtIHe995uc4rh3r/bw/rW4yr+6ySMC4rKzgO9wpLPAdGa1xHS9CKwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l1rm9Obf;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LieyvfyD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CCEB606A6B2
-	for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 19:14:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CCEB606A6B2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 182E7606A327
+	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 03:14:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 182E7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=KJMlhBzC;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=Ff+LsjFa
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797189264; bh=lACw7kqwVxMDWdLwpdtOZU6
-	riBTKX/4F4YSL2AIn3ng=; b=KJMlhBzCDpmisqskRQ8cjIwtDvc1IoijaHLXY+Mc56QuW5RgT1
-	J3ilwBc284VBfcHwXfm3pICeGKW3kJraciBw==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797189264; bh=lACw7kqwVxMDWdLwpdtOZU6
-	riBTKX/4F4YSL2AIn3ng=; b=Ff+LsjFagYrPskxAZHugM5/5NJR9Qc0Ecl9jOio5c1eyw2ELxf
-	FwHVrOMiRD7LS/Xt0PeL//6xoKW/9DFuYk1Emv/eD/SJV4QiwKrz2WV+99H4xKiVKK75mUhE3Xp
-	fAadXfnYhvT3C84cAX6Vh2O/0D56c5NXtXAXvKPxvWcOQaSTOKpMmxB0zGZkPvIwDYMLW7IXbup
-	/i5TkmycKj64WgWg1AV3AqvdekyRzYDetlR9wH9F/FUSIUiP8+qK5QZdGYrL5PcSYhlzzbFkGUj
-	mR73HrEqzOl1GPRovG1HfRrQqKSTTf2obZ7RA+DupUaJXvGoATpyEGI0+R/xpcuHlAQ==;
-Message-Instance: m=1; h=sha256:DDhJ55unzf4eUNAziI/4hy0517ol7jytXFPx26w2
-	5SM=:9VAx9RRgWKvph4Rvt0uVGACe1dsxLdSr2O8ugw0nvjA=;
-DKIM2-Signature: i=1; m=1; t=1797189264; d=mainlining.org; mf=PHNldG90YXVA
-	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
-	QGdtYWlsLmNvbT4=,PHJvc3RlZHRAZ29vZG1pcy5vcmc+,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,
-	PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNscmt3bGxt
-	c0BrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5v
-	cmc+,PGVsZGVyQGtlcm5lbC5vcmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lv
-	QGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJv
-	YmhAa2VybmVsLm9yZz4=,PHZrb3VsQGtlcm5lbC5vcmc+,PGJpZ2Vhc3lAbGludXRyb25peC5k
-	ZT4=,PGxpbnV4LXJ0LWRldmVsQGxpc3RzLmxpbnV4LmRldj4=,PGFuZHJldytuZXRkZXZAbHVu
-	bi5jaD4=,PHNldG90YXVAbWFpbmxpbmluZy5vcmc+,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRl
-	dmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,
-	PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtl
-	cm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:
-	ed25519-sha256:AqbnYt3BgaDPzDG7YM4QjbVuMzRcm9f6jMSjhxuMi73oJqBujuuzAowl5Xhf
-	8opIqr/pQ2KmAMWX8ko65tWhCQ==|v2-mldsa44-20261206:mldsa44:LEe0qbmZfWHVhH/o
-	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|v2-rsa-20261206:rsa-sha256:
-	jdxI69uHSZ+oAmYfuwWUdfi82IcV36koN4hVq2DLUp6znvh3ouZHlFI+oqShPt8/VsDAYjUp
-	3Vpw1U6zwfzD4tIkzgHYLLWBmZDY+2k7ZFzvQhoOj+YgkPQ/WdwjudNPQmr8HTUNPVwHHoh+
-	aWkYR1fDz1BvoDtYuAMSfIvFlZzK18KxSJiEQRqLutcPdVSu/t7Tnqo4edH6NOxAGOP5gALl
-	y8zbCLMdkBOmZCzc7lLcgrUuFmruZJ8+/lCdF1oWgMuaKtrxg6WINCYWFpD1MzECYK8RcsOZ
-	8oZOqY7IeePJamTuVUllKfwY8LtxX3KI6bITxUdnZJneMCmqFo4jcQ==;
-From: Nickolay Goppen <setotau@mainlining.org>
-Date: Sun, 13 Dec 2026 22:14:18 +0300
-Subject: [PATCH v3 07/16] net: ipa: add support for using BAM as a DMA
- transport
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l1rm9Obf;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LieyvfyD
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE01O9f1853404
+	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 03:14:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	jvlKUono23jKK8C+TMEfUNEFTkPCnyOMxJNzlAD0FEI=; b=l1rm9Obf6nhPmkkb
+	cw9hriSnzhpQCNtBv74bVSrXKkYA1qUel5DfmXDCosj0oV0AvAMBZIDtCG5Xu7WG
+	FnDSHSgOCZcyW4SeVr5ghR1n0kZ66ikIaug+k3CQ2ddQaMurYMlEGDl7gi8zpyxy
+	BQMoizbP9EkF/fCayLxjuQAmYdFuG6oGSjm0dcdbB0abOAMsdwv3q7sFNCp1HMN8
+	b24jmQIMNjQ6sjGPSeBkMlq+a7qVSajBBzYiBu0t1g//sSom5QcsoXm5k7ezuDRd
+	G61e3phqZ7i7v+5CW6gkxung5ztvx7tBFrehkISpntz0m26slSTjqoa4ea1Zhw5F
+	GH8/Sg==
+Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com [74.125.224.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfrm60h-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 03:14:15 +0000 (GMT)
+Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-67dabc6d5dfso4917355d50.2
+        for <linux-rt-devel@lists.linux.dev>; Sun, 13 Dec 2026 19:14:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797218055; cv=none;
+        d=google.com; s=arc-20260327;
+        b=k5g95SbJEt+l0bBVjQJQqa7/guEd1y5BMalYPpPOZziQqbwVYcAZCz20d8fiUUhw62
+         uWyOVACz3nYw6mLKs6brWkHConGYEZSvr2tsspncXKUBORPH2AWCBTtqjs54r5TG4e25
+         z6hiwtence31Xp7s/Icho7BNylY2mB2i9WkYvShUIk5nSY2CfQ6/HueR5H0dYlugETPZ
+         wLE1/9S7WkeyqG9XANuLVyN8guKzEpClvkdKEApxM6RkGmEk56b3yAxqE6EdPgYyoM/V
+         r1r8Ow8ebKQrguPfnKmOchSs2xblJFVmYk42st/YFRmIFesohCZuxLqq4ZTtTFrHF/Z6
+         mcYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=jvlKUono23jKK8C+TMEfUNEFTkPCnyOMxJNzlAD0FEI=;
+        fh=xLMIvr/pz7G9CQ2ZglJuqJ3UVqzLRcz1lQUUc1vwAR4=;
+        b=bY4EOhxAycpn5PDjz1MNacrFpHAgIeFhL2a2wIiinnM6Cdqs7WHSW9QWlj1SXhhu8I
+         JZ+jBiTC76v7iP8LR+mjtvrRv7H7Ro+/x8qQyuE4+L0swWr4myd5V7R1MAN4GXx/1RuD
+         amNWQQc56FHPMWGj/L8WIagurWt0iHXJn08WSUylLKYLyiKH3UL8V5Pxl196f3HdGOp1
+         uUzvUXFA5wae2H0x25w9aECl6FTV3r8hb9d+HLK9RjJOJlp28+5A/m3kKj73TiQ3jS+b
+         fudxpxyMm+xrkJiejwvebcR8hFMKW4sOB48O2FIb/Sb0PCnrNnyWxnRW+MDtllBwgtVe
+         QY0A==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797218055; x=1797822855; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jvlKUono23jKK8C+TMEfUNEFTkPCnyOMxJNzlAD0FEI=;
+        b=LieyvfyDbiTa+HPUqZbxxcdWrp1zMd6812vvoj42A3V7F95GkwPctv/jwslZyXwbB0
+         KVFNBMziWc/G2Pf7cttJqD8MAh/Q1EhPjtZupoRjk+uY0L2eQ/h69RtXoC8Ik/i90rqJ
+         exTn+XFzxAb+nk050WXJjprByF0PAwOia4/JBrbNaOXDbnb0ki+hxOpjMCy/jrTE4Wos
+         3bPOtOkg8h7Lp7Hz796zTqlDHDRMqnyoWeezhKdIDMtn+nC9c5GwQnzoSiPmyoyL97mJ
+         EQdQ+20hEQdam0EKph0higbWjOPI7vPijaUjQzJAifRmoi6faR6ccTefB1SK8OAZkUZL
+         1E3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797218055; x=1797822855;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jvlKUono23jKK8C+TMEfUNEFTkPCnyOMxJNzlAD0FEI=;
+        b=pqvR61mnXvF9+yoHtgs7+cBH6631+nCGFYi5zJFTR2juvP8QcY7UgsjiEe07WFV5QN
+         FOuxmxyfgEpCR+WI1pJJEomqkJVWBpcLXCwf3utthdnkgPo58nIJ90BRNt42zXNSUsRA
+         7i+1VMI7OLainngxUsEh3RD8HGznFSvcWT0sOty7rt85RoKmahx4ZxISXD+0NpgLkqTp
+         mmssLPUZiqMJOSCg02Eyrl2RnJrgUxiwRGMyG1VlEVzTKu+TTLG2hPhK2zS4btn+aXmK
+         OwD9avz7pNNI04ps0zE5l+gTxkFiJzD2bYTevWy075xYqU9IQWOHFvt6Q5GhSKgLZfiq
+         XcRA==
+X-Gm-Message-State: AB4q+uF2Rjt/YSDVbZp3bnZwCdmjJwqNYSObNK2Yez/xKrkyW5W+Vpqf
+	I49LuNf33n9ro5edS2r1SDZ3jbf/TuHSPx/DKA3Om3HSN3Gs7juHuDrWNQFD2lNF2SkiDUn5KEx
+	c5ANfN43u3oqbLscGV0kmjWexa9u/Hg7d4C6mHh88e0zBReWsTi7NM6oZAcs+DoIPwVaUXn/CKB
+	DeizDRfeDm/8Nn5idq+AOHmg3K97wdWv3lwSnHjkSENhVY
+X-Gm-Gg: AZFdTZcP4X8g7vs9daHQQoDKwbXLzNagZO9cog5jjUBIKWnFMvFpnQYvufT2eddeGJD
+	cW/gu+D6oOmdcQN5IC2blB69YHS5yxYKvGpCd3maKi+RiKLnNy3ruNRnEy3TMhatN8nlkTW3LNe
+	c08tTSDii2YsDL0uZ5Vd5isldn2r7esTkV45zJUlRQXV//rMgAoJv5vxR5nQ==
+X-Received: by 2002:a05:690e:1907:b0:67d:e499:b287 with SMTP id 956f58d0204a3-68067dc8439mr2129258d50.22.1797218055241;
+        Sun, 13 Dec 2026 19:14:15 -0800 (PST)
+X-Received: by 2002:a05:690e:1907:b0:67d:e499:b287 with SMTP id
+ 956f58d0204a3-68067dc8439mr2129242d50.22.1797218054555; Sun, 13 Dec 2026
+ 19:14:14 -0800 (PST)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -127,1115 +126,127 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-qcom-ipa2-support-v3-7-1f3397d83fa1@mainlining.org>
-References: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
-In-Reply-To: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
-To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
- devicetree@vger.kernel.org, Nickolay Goppen <setotau@mainlining.org>, 
- linux-rt-devel@lists.linux.dev, Sireesh Kodali <sireeshkodali1@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189253; l=34322;
- i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=9VAx9RRgWKvph4Rvt0uVGACe1dsxLdSr2O8ugw0nvjA=;
- b=h7FudivdojgdAEuD0SYZ7UhGQSn5RNwhmY0ZH8JCtUw5XklOKZj1Wo35967RGTV1AKLIu7gY8
- 8A1RoNDfsTRCymFKYEL4B6NlBT0dhqvOOXuCWONwB3JqmekN+kSPq2N
-X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
- pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
+References: <20261211-safety_fix-v3-0-b083bfdba935@oss.qualcomm.com>
+ <20261211-safety_fix-v3-1-b083bfdba935@oss.qualcomm.com> <sashiko-outbox-265207@kernel.org>
+In-Reply-To: <sashiko-outbox-265207@kernel.org>
+From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 11:14:03 +0800
+X-Gm-Features: Aa3M54ro8H2zQdydLgiuvcPOSCiwViaWZYHYQtiqJUvjiVqYBftcLoB6mG2F774
+Message-ID: <CAPTcHHQN6JGqsBzUo+WTsCCTBDQY4FnkQJmePpCHnu6+uX8JUw@mail.gmail.com>
+Subject: Re: [PATCH net v3 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA reset
+ timeout after safety error
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAxMSBTYWx0ZWRfX9xReaJyucTVp
+ WLfHjtLuHGxhy6yWT/XUEC9n1w62IJzfvH9aMpY8O6irpvZzPggK9OkCnd9/Ocy4+F16MVildAE
+ azuKnzCfqzjDGKJYj67tYBKA8Nk0J4qoXkvefe708JTbRt4HXPE4JAWKOdbcE6q+lqiHQDOukSb
+ Kx0Nt2u/zU1idyevdVwLFTjUI/1QW68d2dM+LSbU072mDotS/ommgjLbeezsVJ51e4ePU7gsRbf
+ 7fqnF0361Hk9nP55/ubnfpeLGDu/9mmIBxeSaB4yBrXDE6JzDgkZpnWLNq6eK9pwh76i10WQ7Zd
+ VoOLh3zaKVUHPLifc8QbWWaPF4dzXDu5GDQqLncv3W3p66aJELl1LX10k8vdDkvszsNxgVpXnxY
+ Cx1SiJsfQ7ZFg6CO6ayYADo6KUnrfZ2dC5yR8L1koKxSMSZ7P6kOFSrYOtx10V+W5CgLQXDxjDv
+ v8muHVxs1wjyKnRoZnQ==
+X-Authority-Analysis: v=2.4 cv=AMzCycPh c=1 sm=1 tr=0 ts=6b1f5f07 cx=c_pps
+ a=S/uc88zpIJVNbziUnJ6G4Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=bAGYG0Omf3XJt7FE5RYA:9 a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10
+ a=nd2WpGr1bMy9NW-iytEl:22
+X-Proofpoint-GUID: 31lYYbbXS4j8rN75iFfXnqrifAKOoxbj
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAxMSBTYWx0ZWRfXxkkx2P9Yi4Wq
+ KF4fTIrkS9vj+Sli4OBGNQyik5RV/zC63cVK6PkM/J4itc32IWC2A9ocGPThOBAd8ul6/C1efWO
+ g4ls+/Y/9Owni+MdFaTPW6rdFJT89V0=
+X-Proofpoint-ORIG-GUID: 31lYYbbXS4j8rN75iFfXnqrifAKOoxbj
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-13_01,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 priorityscore=1501 impostorscore=0 bulkscore=0
+ lowpriorityscore=0 spamscore=0 clxscore=1015 phishscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140011
 
-BAM is used on IPA v2.x.  Since BAM already has a nice dmaengine
-driver, the IPA driver only makes calls to the dmaengine API.  Also
-add BAM transaction support to IPA's transaction abstraction layer.
+On Sat, Dec 12, 2026 at 4:21=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] stmmac: qcom-ethqos misuses fix_soc_reset and internal
+>   stmmac_do_callback()
+> --
+>
+> commit d337172e9daa426033673cdc74d549e8354838ac
+> Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+>
+> net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety error
+>
+> This commit registers a fix_soc_reset callback in dwmac-qcom-ethqos that
+> enables SGMII TX-to-RX loopback and the functional clock before invoking
+> the DMA soft reset.
+>
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/=
+drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> > index d24509a4b4d7f..dbd3b53b31c88 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> > @@ -632,6 +632,22 @@ static void ethqos_fix_mac_speed_sgmii(void *bsp_p=
+riv,
+> >       ethqos_pcs_set_inband(ethqos, interface =3D=3D PHY_INTERFACE_MODE=
+_SGMII);
+> >  }
+> >
+> > +/* QCOM GMAC4 DMA soft reset requires an internal clock reference (SGM=
+II
+> > + * TX-to-RX loopback) when the external PHY clock is unavailable (e.g.=
+ after
+> > + * a safety error brings the link down). Without this loopback, the DM=
+A
+> > + * reset bit never auto-clears and the reset times out.
+> > + */
+> > +static int qcom_ethqos_dma_reset(struct stmmac_priv *priv)
+> > +{
+> > +     struct plat_stmmacenet_data *plat =3D priv->plat;
+> > +     struct qcom_ethqos *ethqos =3D plat->bsp_priv;
+> > +
+> > +     qcom_ethqos_set_sgmii_loopback(ethqos, true);
+> > +     ethqos_set_func_clk_en(ethqos);
+> > +
+> > +     return stmmac_do_callback(priv, dma, reset, priv->ioaddr);
+> > +}
+>
+> [Severity: Low]
+> As reported by Mohd Ayaan Anwar on v1 [1], should a glue driver override
+> plat_dat->fix_soc_reset and invoke the core-internal stmmac_do_callback()
+> macro here?
+>
+> No other stmmac glue driver calls stmmac_do_callback() or reaches into
+> priv->hw->dma.  The existing fix_soc_reset users (imx_dwmac_mx93_reset()
+> and loongson_dwmac_fix_reset()) replace the DMA reset sequence itself for
+> custom delays or register writes, whereas qcom_ethqos_dma_reset() only ru=
+ns
+> pre-reset helpers before delegating back to the default reset.
+>
+> Instead of repurposing fix_soc_reset, could this use a dedicated pre-rese=
+t
+> hook in stmmac core or another agreed callback?  Note that moving loopbac=
+k
+> setup strictly into qcom_ethqos_serdes_powerup() would miss paths like
+> stmmac_change_mtu() that call stmmac_reset() without serdes_powerup().
+>
+Previously I replied in version 2: the fix_soc_reset is aimed to be
+used when SoC has its specific dma reset sequence, same for qcom
+DWMAC4 SoC, this can be considered as the specific DMA reset sequenc
+as well, so reusing fix_soc_reset is reasonable as well per my
+understanding.
+Here I have a double think for this comment, this suggestion is also
+fine, define a pre-reset hook in plat_stmmacenet_data struct, and
+assign a callback in glue driver (based on needs), then in
+stmmac_reset(), check and call this pre-reset before doing
+fix_soc_reset or dma_reset(). This avoids reusing the fix_soc_reset()
+hook which is defined dedicated for replace the DMA reset sequence
+itself for custom delays or register writes.
 
-Each IPA channel maps to a BAM pipe operating in system mode, with the
-descriptor FIFO in memory owned by the AP.  Several v2.x integration
-details need handling that GSI does not:
+pw-bot: cr
 
-- The IPA BAM does not raise its completion interrupt on all SoCs, so
-  completed descriptors are retired by a 2 ms polling workqueue calling
-  the bam_dma_poll() interface added to the BAM DMA driver.
-- Immediate commands are each a complete BAM transfer, so the command
-  channel is issued per command rather than in batches.  A command
-  transaction is accounted for, and marked pending, before any of its
-  descriptors is issued, so a completion can never be observed before
-  the transaction counters cover it.
-- RX byte counts come from the DMA residue: the BAM reports how much of
-  each buffer it did not receive, which is subtracted from the expected
-  total.  On a DMA error the residue is undefined and the transaction
-  is cancelled, so the endpoint layer drops the buffer.
-
-BAM transactions use NAPI just like GSI transactions: the DMA
-completion callbacks run in the BAM DMA driver's tasklet and schedule
-NAPI, which retires transactions in order and hands them to the
-endpoint layer.  A transaction is retired only once its completion
-callbacks have run - the DMA engine marks descriptors complete before
-its tasklet runs the callbacks, and the callbacks finalize the RX byte
-count - so the endpoint layer never sees a transaction whose data is
-not yet final.
-
-Channel stop drains in-flight transactions and then pauses the DMA
-channel, mirroring the GSI transport's stop: posted RX descriptors
-survive the pause, so an interface down/up cycle leaks no transaction,
-DMA mapping, or TRE credit, and an idle RX channel is not stalled
-waiting for buffers that no traffic will ever complete.  Channel reset
-instead terminates the channel and cancels its pending transactions;
-cancellation now only marks transactions, and each transport's update
-path retires them in order, so the channel counters have a single
-writer.  A commit failure is cleaned up (terminate, then cancel) from
-the polling workqueue, because that may sleep and a commit can fail in
-softirq.  ipa_trans_commit_wait() reports -ECANCELED when the
-transaction it waited for was cancelled rather than completed by
-hardware.
-
-The IPA-specific BAM instance configuration (workaround bits and fixed
-thresholds, RX interrupt descriptors) is applied by the driver through
-the bam_dma_set_config() runtime API added to the BAM DMA driver.
-
-Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
----
- drivers/net/ipa/Makefile    |   2 +-
- drivers/net/ipa/bam.c       | 834 ++++++++++++++++++++++++++++++++++++++++++++
- drivers/net/ipa/gsi.c       |  23 ++
- drivers/net/ipa/ipa_data.h  |   2 +
- drivers/net/ipa/ipa_dma.h   |   2 +
- drivers/net/ipa/ipa_trans.c |  27 +-
- drivers/net/ipa/ipa_trans.h |   9 +-
- 7 files changed, 890 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/net/ipa/Makefile b/drivers/net/ipa/Makefile
-index 681f9fb1e71b..f644dbe9242e 100644
---- a/drivers/net/ipa/Makefile
-+++ b/drivers/net/ipa/Makefile
-@@ -14,7 +14,7 @@ obj-$(CONFIG_QCOM_IPA)	+=	ipa.o
- ipa-y			:=	ipa_main.o ipa_power.o ipa_reg.o ipa_mem.o \
- 				ipa_table.o ipa_interrupt.o gsi.o gsi_reg.o \
- 				ipa_trans.o ipa_gsi.o ipa_smp2p.o ipa_uc.o \
--				ipa_endpoint.o ipa_cmd.o ipa_modem.o \
-+				ipa_endpoint.o ipa_cmd.o ipa_modem.o bam.o \
- 				ipa_resource.o ipa_qmi.o ipa_qmi_msg.o \
- 				ipa_sysfs.o
- 
-diff --git a/drivers/net/ipa/bam.c b/drivers/net/ipa/bam.c
-new file mode 100644
-index 000000000000..b9ffe12c1921
---- /dev/null
-+++ b/drivers/net/ipa/bam.c
-@@ -0,0 +1,834 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+/* Copyright (c) 2020, The Linux Foundation. All rights reserved.
-+ * Copyright (C) 2019-2024 Linaro Ltd.
-+ */
-+
-+#include <linux/dma-mapping.h>
-+#include <linux/dma/qcom_bam_dma.h>
-+#include <linux/dmaengine.h>
-+#include <linux/mutex.h>
-+#include <linux/netdevice.h>
-+#include <linux/platform_device.h>
-+#include <linux/refcount.h>
-+#include <linux/types.h>
-+
-+#include "ipa.h"
-+#include "ipa_cmd.h"
-+#include "ipa_data.h"
-+#include "ipa_dma.h"
-+
-+/* The IPA BAM does not raise its completion interrupt on all SoCs, so
-+ * retire completed descriptors by polling instead.
-+ */
-+#define BAM_POLL_MS	2
-+
-+#include "ipa_dma_private.h"
-+#include "ipa_endpoint.h"
-+#include "ipa_gsi.h"
-+#include "ipa_trans.h"
-+
-+/*
-+ * IPA v2.x uses BAM rather than GSI as its DMA transport; each channel
-+ * is one BAM pipe in system mode, with the descriptor FIFO in memory
-+ * owned by the AP.
-+ */
-+
-+/*
-+ * IPA-specific BAM configuration (workaround bits, thresholds, RX
-+ * interrupt descriptors), applied via bam_dma_set_config().
-+ */
-+static const struct bam_dma_config ipa_bam_config = {
-+	.ctrl_clr = BAM_DMA_CTRL_LOCAL_CLK_GATING |
-+		    BAM_DMA_CTRL_CACHE_MISS_ERR_RESP |
-+		    BAM_DMA_CTRL_MESS_ONLY_CANCEL_WB,
-+	.cnfg_bits = 0xfffff7ff,
-+	.desc_threshold = 0x10,
-+	.event_threshold = 0x10,
-+	.rx_int_desc = true,
-+};
-+
-+/* Retire transactions whose DMA completion callbacks have run */
-+static void bam_channel_update(struct ipa_channel *channel)
-+{
-+	struct ipa_trans_info *trans_info = &channel->trans_info;
-+	struct ipa_trans *trans;
-+	u16 trans_id;
-+
-+	/* Nothing to do if there are no pending transactions */
-+	if (trans_info->pending_id == trans_info->committed_id)
-+		return;
-+
-+	trans_id = trans_info->pending_id % channel->tre_count;
-+	trans = &trans_info->trans[trans_id];
-+
-+	/*
-+	 * Retire in order, and only once the DMA completion callbacks
-+	 * have run (they finalize the RX residue and cancellation
-+	 * status; the engine marks a descriptor complete before the
-+	 * tasklet runs the callbacks).  Cancelled transactions are
-+	 * retired without waiting: no callbacks will run for them.
-+	 */
-+	if (!smp_load_acquire(&trans->dma_done) &&
-+	    !smp_load_acquire(&trans->cancelled)) /* pairs with release stores */
-+		return;
-+
-+	/* For TX channels report what this completion represents up the
-+	 * network stack before marking the transaction complete.  (For RX
-+	 * channels the received byte count has already been recorded in
-+	 * trans->len by the DMA completion callbacks.)
-+	 */
-+	if (channel->toward_ipa)
-+		gsi_trans_tx_completed(trans);
-+
-+	ipa_trans_move_complete(trans);
-+}
-+
-+static struct ipa_trans *bam_channel_poll_one(struct ipa_channel *channel)
-+{
-+	struct ipa_trans *trans;
-+
-+	/* Get the first completed transaction */
-+	trans = ipa_channel_trans_complete(channel);
-+	if (trans)
-+		ipa_trans_move_polled(trans);
-+
-+	return trans;
-+}
-+
-+static int bam_channel_poll(struct napi_struct *napi, int budget)
-+{
-+	struct ipa_channel *channel;
-+	int count;
-+
-+	channel = container_of(napi, struct ipa_channel, napi);
-+	for (count = 0; count < budget; count++) {
-+		struct ipa_trans *trans;
-+
-+		trans = bam_channel_poll_one(channel);
-+		if (!trans)
-+			break;
-+		ipa_trans_complete(trans);
-+	}
-+
-+	if (count < budget)
-+		napi_complete(napi);
-+
-+	return count;
-+}
-+
-+/* Get and configure the BAM DMA channel */
-+static int bam_channel_init_one(struct ipa_dma *bam,
-+				const struct ipa_gsi_endpoint_data *data,
-+				bool command)
-+{
-+	struct dma_slave_config bam_config = { };
-+	u32 channel_id = data->channel_id;
-+	struct ipa_channel *channel = &bam->channel[channel_id];
-+	u32 tre_max;
-+	int ret;
-+
-+	channel->dma_subsys = bam;
-+	channel->dma_chan = dma_request_chan(bam->dev, data->channel_name);
-+	if (IS_ERR(channel->dma_chan)) {
-+		ret = PTR_ERR(channel->dma_chan);
-+		dev_err(bam->dev, "failed to request BAM channel %s: %d\n",
-+			data->channel_name, ret);
-+		goto err_clear_bam;
-+	}
-+	channel->toward_ipa = data->toward_ipa;
-+	channel->command = command;
-+	channel->trans_tre_max = data->channel.tlv_count;
-+	channel->tre_count = data->channel.tre_count;
-+
-+	ret = ipa_channel_trans_init(bam, channel_id);
-+	if (ret)
-+		goto err_dma_chan_free;
-+
-+	if (data->toward_ipa) {
-+		bam_config.direction = DMA_MEM_TO_DEV;
-+		bam_config.dst_maxburst = channel->trans_tre_max;
-+	} else {
-+		bam_config.direction = DMA_DEV_TO_MEM;
-+		bam_config.src_maxburst = channel->trans_tre_max;
-+	}
-+
-+	ret = dmaengine_slave_config(channel->dma_chan, &bam_config);
-+	if (ret) {
-+		dev_err(bam->dev, "error %d configuring BAM channel %s\n",
-+			ret, data->channel_name);
-+		goto err_trans_exit;
-+	}
-+
-+	if (command) {
-+		tre_max = ipa_channel_tre_max(bam, channel_id);
-+
-+		ret = ipa_cmd_pool_init(channel, tre_max);
-+		if (ret)
-+			goto err_trans_exit;
-+	}
-+
-+	return 0;
-+
-+err_trans_exit:
-+	ipa_channel_trans_exit(channel);
-+err_dma_chan_free:
-+	dma_release_channel(channel->dma_chan);
-+err_clear_bam:
-+	channel->dma_chan = NULL;
-+	channel->dma_subsys = NULL;	/* Mark it not (fully) initialized */
-+
-+	return ret;
-+}
-+
-+/* Inverse of bam_channel_init_one() */
-+static void bam_channel_exit_one(struct ipa_channel *channel)
-+{
-+	if (!channel->dma_subsys)
-+		return;
-+
-+	/*
-+	 * Terminate and release before freeing the pools: termination
-+	 * drains queued descriptors and - through device_synchronize -
-+	 * waits for completion callbacks, so nothing can touch the
-+	 * pools afterwards.
-+	 */
-+	dmaengine_terminate_sync(channel->dma_chan);
-+	dma_release_channel(channel->dma_chan);
-+	channel->dma_chan = NULL;
-+
-+	if (channel->command)
-+		ipa_cmd_pool_exit(channel);
-+
-+	ipa_channel_trans_exit(channel);
-+	channel->dma_subsys = NULL;
-+}
-+
-+/* Get channels from BAM_DMA */
-+static int bam_channel_init(struct ipa_dma *bam, u32 count,
-+			    const struct ipa_gsi_endpoint_data *data)
-+{
-+	int ret = 0;
-+	u32 i;
-+
-+	for (i = 0; i < count; ++i) {
-+		bool command = i == IPA_ENDPOINT_AP_COMMAND_TX;
-+
-+		if (ipa_gsi_endpoint_data_empty(&data[i]) ||
-+		    data[i].ee_id == GSI_EE_MODEM)
-+			continue;
-+
-+		ret = bam_channel_init_one(bam, &data[i], command);
-+		if (ret)
-+			goto err_unwind;
-+	}
-+
-+	return ret;
-+
-+err_unwind:
-+	while (i--) {
-+		if (ipa_gsi_endpoint_data_empty(&data[i]) ||
-+		    data[i].ee_id == GSI_EE_MODEM)
-+			continue;
-+
-+		bam_channel_exit_one(&bam->channel[data[i].channel_id]);
-+	}
-+
-+	return ret;
-+}
-+
-+/* Inverse of bam_channel_init() */
-+static void bam_channel_exit(struct ipa_dma *bam)
-+{
-+	u32 channel_id = BAM_CHANNEL_COUNT_MAX - 1;
-+
-+	do
-+		bam_channel_exit_one(&bam->channel[channel_id]);
-+	while (channel_id--);
-+}
-+
-+/* Inverse of bam_init() */
-+static void bam_exit(struct ipa_dma *bam)
-+{
-+	mutex_destroy(&bam->mutex);
-+	bam_channel_exit(bam);
-+	free_netdev(bam->dummy_dev);
-+}
-+
-+/* Setup function for a single channel */
-+static void bam_channel_setup_one(struct ipa_dma *bam, u32 channel_id)
-+{
-+	struct ipa_channel *channel = &bam->channel[channel_id];
-+
-+	if (!channel->dma_subsys)
-+		return;		/* Ignore uninitialized channels */
-+
-+	if (channel->toward_ipa)
-+		netif_napi_add_tx(bam->dummy_dev, &channel->napi,
-+				  bam_channel_poll);
-+	else
-+		netif_napi_add(bam->dummy_dev, &channel->napi,
-+			       bam_channel_poll);
-+	napi_enable(&channel->napi);
-+}
-+
-+static void bam_channel_teardown_one(struct ipa_dma *bam, u32 channel_id)
-+{
-+	struct ipa_channel *channel = &bam->channel[channel_id];
-+
-+	if (!channel->dma_subsys)
-+		return;		/* Ignore uninitialized channels */
-+
-+	napi_disable(&channel->napi);
-+	netif_napi_del(&channel->napi);
-+}
-+
-+/* Setup function for channels */
-+static int bam_channel_setup(struct ipa_dma *bam)
-+{
-+	u32 channel_id = 0;
-+
-+	mutex_lock(&bam->mutex);
-+
-+	do
-+		bam_channel_setup_one(bam, channel_id);
-+	while (++channel_id < BAM_CHANNEL_COUNT_MAX);
-+
-+	mutex_unlock(&bam->mutex);
-+
-+	return 0;
-+}
-+
-+/* Inverse of bam_channel_setup() */
-+static void bam_channel_teardown(struct ipa_dma *bam)
-+{
-+	u32 channel_id;
-+
-+	mutex_lock(&bam->mutex);
-+
-+	channel_id = BAM_CHANNEL_COUNT_MAX;
-+	while (channel_id--)
-+		bam_channel_teardown_one(bam, channel_id);
-+
-+	mutex_unlock(&bam->mutex);
-+}
-+
-+static void bam_channel_trans_cancel(struct ipa_dma *bam,
-+				     struct ipa_channel *channel);
-+
-+static void bam_poll_work(struct work_struct *work)
-+{
-+	struct ipa_dma *bam = container_of(to_delayed_work(work),
-+					   struct ipa_dma, poll_work);
-+	u32 channel_id;
-+
-+	for (channel_id = 0; channel_id < bam->channel_count; channel_id++) {
-+		struct ipa_channel *channel = &bam->channel[channel_id];
-+
-+		if (!channel->dma_chan)
-+			continue;
-+
-+		/*
-+		 * A commit failed on this channel (flagged from
-+		 * softirq): terminate and retire in-flight transactions
-+		 * as cancelled.  Must run in process context -
-+		 * terminating may sleep, and the cancel takes the
-+		 * mutex.
-+		 */
-+		if (channel->err_pending) {
-+			channel->err_pending = false;
-+
-+			dmaengine_terminate_sync(channel->dma_chan);
-+			bam_channel_trans_cancel(bam, channel);
-+		}
-+
-+		bam_dma_poll(channel->dma_chan);
-+	}
-+
-+	/*
-+	 * Re-arm under the mutex: suspend/teardown set poll_disabled
-+	 * under the mutex before cancelling, so a racing arming cannot
-+	 * survive the cancel.
-+	 */
-+	mutex_lock(&bam->mutex);
-+	if (!bam->poll_disabled)
-+		schedule_delayed_work(&bam->poll_work,
-+				      msecs_to_jiffies(BAM_POLL_MS));
-+	mutex_unlock(&bam->mutex);
-+}
-+
-+static int bam_setup(struct ipa_dma *bam)
-+{
-+	int ret = bam_channel_setup(bam);
-+
-+	if (ret)
-+		return ret;
-+
-+	schedule_delayed_work(&bam->poll_work, msecs_to_jiffies(BAM_POLL_MS));
-+
-+	return 0;
-+}
-+
-+static void bam_teardown(struct ipa_dma *bam)
-+{
-+	mutex_lock(&bam->mutex);
-+	bam->poll_disabled = true;
-+	mutex_unlock(&bam->mutex);
-+
-+	cancel_delayed_work_sync(&bam->poll_work);
-+	bam_channel_teardown(bam);
-+}
-+
-+static u32 bam_channel_tre_max(struct ipa_dma *bam, u32 channel_id)
-+{
-+	struct ipa_channel *channel = &bam->channel[channel_id];
-+
-+	/* Hardware limit is channel->tre_count - 1 */
-+	return channel->tre_count - (channel->trans_tre_max - 1);
-+}
-+
-+static int bam_channel_start(struct ipa_dma *bam, u32 channel_id)
-+{
-+	struct ipa_channel *channel = &bam->channel[channel_id];
-+
-+	/* Channel stop pauses the DMA channel; restart it here.
-+	 * Resuming a channel that is not paused is harmless.
-+	 */
-+	return dmaengine_resume(channel->dma_chan);
-+}
-+
-+/* Wait for transaction activity on a channel to complete.  The wait is
-+ * bounded; the caller terminates the channel if the modem is gone.
-+ */
-+static void bam_channel_trans_quiesce(struct ipa_channel *channel)
-+{
-+	struct ipa_trans_info *trans_info = &channel->trans_info;
-+	struct ipa_trans *trans;
-+	u16 trans_id;
-+
-+	/*
-+	 * TX and command channels retire in order: waiting for the last
-+	 * un-retired transaction covers everything before it (all
-+	 * issued by this point).  RX channels are different: posted
-+	 * buffers complete only when the peer sends data, so an idle RX
-+	 * channel must wait only for completed-but-unretired
-+	 * transactions.
-+	 */
-+	if (channel->toward_ipa) {
-+		if (trans_info->pending_id == trans_info->free_id)
-+			return;
-+
-+		trans_id = trans_info->free_id - 1;
-+	} else {
-+		if (trans_info->polled_id == trans_info->pending_id)
-+			return;
-+
-+		trans_id = trans_info->pending_id - 1;
-+	}
-+
-+	trans = &trans_info->trans[trans_id % channel->tre_count];
-+
-+	/*
-+	 * Take a reference for the caller's wait, unless the transaction
-+	 * was concurrently retired and released (a timed-out
-+	 * commit_wait() can leave one in flight); inc_not_zero avoids
-+	 * resurrecting it and double-freeing its TREs.
-+	 */
-+	if (!refcount_inc_not_zero(&trans->refcount))
-+		return;
-+
-+	if (!wait_for_completion_timeout(&trans->completion,
-+					 msecs_to_jiffies(1000)))
-+		dev_warn(channel->dma_subsys->dev,
-+			 "channel %u transaction %u not completed\n",
-+			 trans->channel_id, trans_id);
-+
-+	ipa_trans_free(trans);
-+}
-+
-+/*
-+ * Retire all of a channel's transactions as cancelled.  Batching-
-+ * committed transactions were never issued; mark them pending so
-+ * cancel_pending() covers them too.  No completion callbacks will run
-+ * for any of them (descriptors terminated or never issued).
-+ */
-+static void bam_channel_trans_cancel(struct ipa_dma *bam,
-+				     struct ipa_channel *channel)
-+{
-+	struct ipa_trans_info *trans_info = &channel->trans_info;
-+
-+	if (trans_info->committed_id != trans_info->free_id) {
-+		struct ipa_trans *trans;
-+
-+		trans = &trans_info->trans[(trans_info->free_id - 1) %
-+					   channel->tre_count];
-+		ipa_trans_move_pending(trans);
-+	}
-+
-+	mutex_lock(&bam->mutex);
-+	ipa_channel_trans_cancel_pending(channel);
-+	mutex_unlock(&bam->mutex);
-+}
-+
-+static int bam_channel_stop(struct ipa_dma *bam, u32 channel_id)
-+{
-+	struct ipa_channel *channel = &bam->channel[channel_id];
-+	struct ipa_trans_info *trans_info = &channel->trans_info;
-+
-+	/*
-+	 * Issue transactions committed for batching (not yet in
-+	 * hardware) so the quiesce below can wait for them.
-+	 */
-+	if (trans_info->committed_id != trans_info->free_id) {
-+		struct ipa_trans *trans;
-+
-+		trans = &trans_info->trans[(trans_info->free_id - 1) %
-+					   channel->tre_count];
-+
-+		if (channel->toward_ipa)
-+			gsi_trans_tx_queued(trans);
-+
-+		ipa_trans_move_pending(trans);
-+		dma_async_issue_pending(channel->dma_chan);
-+	}
-+
-+	/*
-+	 * Drain, then pause.  Pausing (rather than terminating) keeps
-+	 * posted RX descriptors alive across an interface down/up
-+	 * cycle - no transaction, DMA mapping, or TRE credit leaks -
-+	 * and bam_channel_start() resumes the pipe.
-+	 */
-+	bam_channel_trans_quiesce(channel);
-+
-+	return dmaengine_pause(channel->dma_chan);
-+}
-+
-+static void bam_channel_reset(struct ipa_dma *bam, u32 channel_id, bool doorbell)
-+{
-+	struct ipa_channel *channel = &bam->channel[channel_id];
-+
-+	dmaengine_terminate_sync(channel->dma_chan);
-+	bam_channel_trans_cancel(bam, channel);
-+}
-+
-+static int bam_channel_suspend(struct ipa_dma *bam, u32 channel_id)
-+{
-+	struct ipa_channel *channel = &bam->channel[channel_id];
-+	int ret;
-+
-+	/*
-+	 * Drain, pause, then wait for NAPI: after ipa_power_disable()
-+	 * turns the IPA clocks off, no code may write to the IPA or BAM
-+	 * registers or hand packets to the endpoint layer.
-+	 */
-+	bam_channel_trans_quiesce(channel);
-+
-+	ret = dmaengine_pause(channel->dma_chan);
-+
-+	napi_synchronize(&channel->napi);
-+
-+	return ret;
-+}
-+
-+static int bam_channel_resume(struct ipa_dma *bam, u32 channel_id)
-+{
-+	struct ipa_channel *channel = &bam->channel[channel_id];
-+
-+	return dmaengine_resume(channel->dma_chan);
-+}
-+
-+static void bam_suspend(struct ipa_dma *bam)
-+{
-+	/*
-+	 * Stop polling: the clock and power are going away; retiring
-+	 * descriptors after the clocks are off would hand transactions
-+	 * to the endpoint layer.
-+	 */
-+	mutex_lock(&bam->mutex);
-+	bam->poll_disabled = true;
-+	mutex_unlock(&bam->mutex);
-+
-+	cancel_delayed_work_sync(&bam->poll_work);
-+}
-+
-+static void bam_resume(struct ipa_dma *bam)
-+{
-+	mutex_lock(&bam->mutex);
-+	bam->poll_disabled = false;
-+	mutex_unlock(&bam->mutex);
-+
-+	schedule_delayed_work(&bam->poll_work, msecs_to_jiffies(BAM_POLL_MS));
-+}
-+
-+static void bam_trans_callback(void *arg)
-+{
-+	struct ipa_trans *trans = arg;
-+	struct ipa_channel *channel =
-+		&trans->dma_subsys->channel[trans->channel_id];
-+
-+	/*
-+	 * The transaction's DMA data is final; let NAPI retire it
-+	 * (see bam_channel_update()).
-+	 */
-+	smp_store_release(&trans->dma_done, true);
-+	napi_schedule(&channel->napi);
-+}
-+
-+/* RX: subtract the DMA residue (bytes not received) from trans->len;
-+ * on failure the residue is undefined, so mark cancelled and let the
-+ * endpoint layer drop the uninitialized buffer.
-+ */
-+static void bam_rx_result_callback(void *arg,
-+				   const struct dmaengine_result *result)
-+{
-+	struct ipa_trans *trans = arg;
-+
-+	if (result->result == DMA_TRANS_NOERROR)
-+		trans->len -= result->residue;
-+	else
-+		trans->cancelled = true;
-+}
-+
-+/* RX, last descriptor: account for the residue and mark the DMA data
-+ * final (intermediate descriptors complete first, so trans->len is
-+ * final here); let NAPI retire it.
-+ */
-+static void bam_rx_last_result_callback(void *arg,
-+					const struct dmaengine_result *result)
-+{
-+	struct ipa_trans *trans = arg;
-+	struct ipa_channel *channel =
-+		&trans->dma_subsys->channel[trans->channel_id];
-+
-+	bam_rx_result_callback(arg, result);
-+	/* Pair with the acquire loads in bam_channel_update() */
-+	smp_store_release(&trans->dma_done, true);
-+	napi_schedule(&channel->napi);
-+}
-+
-+static void bam_trans_commit(struct ipa_trans *trans, bool ring_db)
-+{
-+	struct ipa_channel *channel =
-+		&trans->dma_subsys->channel[trans->channel_id];
-+	enum ipa_cmd_opcode opcode = IPA_CMD_NONE;
-+	enum dma_transfer_direction direction;
-+	struct scatterlist *sg;
-+	u32 byte_count = 0;
-+	u8 *cmd_opcode;
-+	u32 i;
-+
-+	if (channel->toward_ipa)
-+		direction = DMA_MEM_TO_DEV;
-+	else
-+		direction = DMA_DEV_TO_MEM;
-+
-+	/* A command channel's transaction supplies a command opcode in the
-+	 * transfer length field, and requires the immediate command flag.
-+	 */
-+	cmd_opcode = channel->command ? &trans->cmd_opcode[0] : NULL;
-+
-+	/*
-+	 * Command channels are issued one command at a time below, so a
-+	 * transaction can complete before the loop submits its last
-+	 * descriptor.  Account for it and mark it pending first, so a
-+	 * completion is never observed before the counters cover it.
-+	 */
-+	if (channel->command) {
-+		struct scatterlist *s;
-+		u32 cmd_byte_count = 0;
-+
-+		for_each_sg(trans->sgl, s, trans->used_count, i)
-+			cmd_byte_count += sg_dma_len(s);
-+
-+		trans->len = cmd_byte_count;
-+		if (channel->toward_ipa) {
-+			gsi_trans_tx_committed(trans);
-+			gsi_trans_tx_queued(trans);
-+		}
-+
-+		ipa_trans_move_pending(trans);
-+	}
-+
-+	for_each_sg(trans->sgl, sg, trans->used_count, i) {
-+		bool last_tre = i == trans->used_count - 1;
-+		dma_addr_t addr = sg_dma_address(sg);
-+		u32 len = sg_dma_len(sg);
-+		unsigned long dma_flags = 0;
-+		struct dma_async_tx_descriptor *desc;
-+
-+		if (upper_32_bits(addr))
-+			dev_err_ratelimited(trans->dma_subsys->dev,
-+					    "BAM address 0x%llx exceeds 32 bits (channel %u)\n",
-+					    (u64)addr, trans->channel_id);
-+
-+		byte_count += len;
-+		if (cmd_opcode)
-+			opcode = *cmd_opcode++;
-+
-+		if (opcode != IPA_CMD_NONE) {
-+			len = opcode;
-+			dma_flags |= BAM_DMA_PREP_IMM_CMD;
-+		}
-+
-+		/*
-+		 * Immediate commands are each a complete BAM transfer (never
-+		 * batched), so mark every command descriptor end-of-transfer;
-+		 * only the last one carries the callback.
-+		 */
-+		if (last_tre || channel->command)
-+			dma_flags |= DMA_PREP_INTERRUPT;
-+
-+		desc = dmaengine_prep_slave_single(channel->dma_chan, addr, len,
-+						   direction, dma_flags);
-+		if (!desc) {
-+			dev_err_ratelimited(trans->dma_subsys->dev,
-+					    "BAM prep failed: channel %u, %u bytes, flags 0x%lx\n",
-+					    trans->channel_id, len, dma_flags);
-+			goto err;
-+		}
-+
-+		if (direction == DMA_DEV_TO_MEM) {
-+			/* RX: the result callbacks account for the residue */
-+			desc->callback_result = last_tre ?
-+				bam_rx_last_result_callback :
-+				bam_rx_result_callback;
-+			desc->callback_param = trans;
-+		} else if (last_tre) {
-+			desc->callback = bam_trans_callback;
-+			desc->callback_param = trans;
-+		}
-+
-+		desc->cookie = dmaengine_submit(desc);
-+		if (dma_submit_error(desc->cookie)) {
-+			dev_err_ratelimited(trans->dma_subsys->dev,
-+					    "BAM submit failed: channel %u, error %d\n",
-+					    trans->channel_id, desc->cookie);
-+			goto err;
-+		}
-+
-+		if (last_tre)
-+			trans->cookie = desc->cookie;
-+
-+		/* Ring the command channel for every immediate command. */
-+		if (channel->command)
-+			dma_async_issue_pending(channel->dma_chan);
-+	}
-+
-+	/*
-+	 * TX: trans->len is the bytes submitted.  RX: start from the
-+	 * total; each completion callback subtracts the DMA residue, so
-+	 * trans->len is the bytes received when the last descriptor
-+	 * completes.  Command channels were accounted for above.
-+	 */
-+	if (!channel->command) {
-+		trans->len = byte_count;
-+		if (channel->toward_ipa)
-+			gsi_trans_tx_committed(trans);
-+	}
-+
-+	/*
-+	 * Mark pending and issue the queued descriptors.  Like the GSI
-+	 * transport, batching-committed transactions are issued with the
-+	 * batch's last transaction or when TRE credits run out.
-+	 */
-+	if (!channel->command &&
-+	    (ring_db || !atomic_read(&channel->trans_info.tre_avail))) {
-+		if (channel->toward_ipa)
-+			gsi_trans_tx_queued(trans);
-+
-+		ipa_trans_move_pending(trans);
-+		dma_async_issue_pending(channel->dma_chan);
-+	}
-+
-+	return;
-+
-+err:
-+	/*
-+	 * Descriptors submitted before the failure are orphaned.
-+	 * Cleanup (terminate + retire as cancelled) may sleep and takes
-+	 * the mutex, and a commit can fail in softirq, so flag the
-+	 * channel and let the polling work clean up; the transaction
-+	 * stays pending until then.
-+	 */
-+	channel->err_pending = true;
-+	schedule_delayed_work(&channel->dma_subsys->poll_work, 0);
-+}
-+
-+/* BAM transport operations */
-+static const struct ipa_dma_ops bam_dma_ops = {
-+	.setup			= bam_setup,
-+	.teardown		= bam_teardown,
-+	.exit			= bam_exit,
-+	.suspend		= bam_suspend,
-+	.resume			= bam_resume,
-+	.channel_tre_max	= bam_channel_tre_max,
-+	.channel_start		= bam_channel_start,
-+	.channel_stop		= bam_channel_stop,
-+	.channel_reset		= bam_channel_reset,
-+	.channel_suspend	= bam_channel_suspend,
-+	.channel_resume	= bam_channel_resume,
-+	.channel_update		= bam_channel_update,
-+	.trans_commit		= bam_trans_commit,
-+};
-+
-+/* Initialize the BAM DMA channels.
-+ * Actual hardware initialization is handled by the BAM_DMA driver.
-+ */
-+int bam_init(struct ipa_dma *bam, struct platform_device *pdev,
-+	     enum ipa_version version, u32 count,
-+	     const struct ipa_gsi_endpoint_data *data)
-+{
-+	struct device *dev = &pdev->dev;
-+	u32 i;
-+	int ret;
-+
-+	bam->dev = dev;
-+	bam->version = version;
-+	bam->channel_count = BAM_CHANNEL_COUNT_MAX;
-+
-+	/* Assign the ops first: bam_channel_init() below dispatches
-+	 * through them (via ipa_channel_trans_init()).
-+	 */
-+	bam->ops = &bam_dma_ops;
-+
-+	/* Dummy netdev for the channel NAPI contexts. */
-+	bam->dummy_dev = alloc_netdev_dummy(0);
-+	if (!bam->dummy_dev)
-+		return -ENOMEM;
-+
-+	ret = bam_channel_init(bam, count, data);
-+	if (ret)
-+		goto err_free_netdev;
-+
-+	/*
-+	 * Hand the IPA-specific config to the BAM_DMA driver; any
-+	 * channel's dma_device reaches the shared BAM instance.
-+	 */
-+	ret = -ENODEV;
-+	for (i = 0; i < bam->channel_count; i++) {
-+		struct dma_chan *dma_chan = bam->channel[i].dma_chan;
-+
-+		if (dma_chan) {
-+			struct dma_device *dma_dev = dma_chan->device;
-+
-+			ret = bam_dma_set_config(dma_dev, &ipa_bam_config);
-+			break;
-+		}
-+	}
-+
-+	if (ret) {
-+		dev_err(dev, "failed to configure BAM: %d\n", ret);
-+		bam_channel_exit(bam);
-+		goto err_free_netdev;
-+	}
-+
-+	mutex_init(&bam->mutex);
-+	INIT_DELAYED_WORK(&bam->poll_work, bam_poll_work);
-+
-+	return 0;
-+
-+err_free_netdev:
-+	free_netdev(bam->dummy_dev);
-+
-+	return ret;
-+}
-diff --git a/drivers/net/ipa/gsi.c b/drivers/net/ipa/gsi.c
-index 589c52d05911..a2b7092a172f 100644
---- a/drivers/net/ipa/gsi.c
-+++ b/drivers/net/ipa/gsi.c
-@@ -1619,6 +1619,7 @@ void gsi_channel_doorbell(struct ipa_channel *channel)
- /* Consult hardware, move newly completed transactions to completed state */
- static void gsi_channel_update(struct ipa_channel *channel)
- {
-+	struct ipa_trans_info *trans_info = &channel->trans_info;
- 	u32 evt_ring_id = channel->evt_ring_id;
- 	struct ipa_dma *gsi = channel->dma_subsys;
- 	struct gsi_evt_ring *evt_ring;
-@@ -1628,6 +1629,28 @@ static void gsi_channel_update(struct ipa_channel *channel)
- 	u32 offset;
- 	u32 index;
- 
-+	/*
-+	 * Retire cancelled transactions first: their hardware events
-+	 * will never arrive (the channel was reset), so they cannot
-+	 * wait for the event ring.  Transactions retire in order, one
-+	 * per call; the NAPI poll loop drains the rest.  (Cancelled
-+	 * transactions are marked by ipa_channel_trans_cancel_pending(),
-+	 * which no longer advances the counters itself.)
-+	 */
-+	if (trans_info->pending_id != trans_info->committed_id) {
-+		trans = &trans_info->trans[trans_info->pending_id %
-+					   channel->tre_count];
-+
-+		/* Pair with the release stores in cancel_pending() */
-+		if (smp_load_acquire(&trans->cancelled)) {
-+			if (channel->toward_ipa)
-+				gsi_trans_tx_completed(trans);
-+
-+			ipa_trans_move_complete(trans);
-+			return;
-+		}
-+	}
-+
- 	evt_ring = &gsi->evt_ring[evt_ring_id];
- 	ring = &evt_ring->ring;
- 
-diff --git a/drivers/net/ipa/ipa_data.h b/drivers/net/ipa/ipa_data.h
-index 3eb9dc2ce339..dc744d46d31a 100644
---- a/drivers/net/ipa/ipa_data.h
-+++ b/drivers/net/ipa/ipa_data.h
-@@ -120,6 +120,7 @@ struct ipa_endpoint_data {
-  * @channel_id:	GSI channel ID
-  * @endpoint_id: IPA endpoint ID
-  * @toward_ipa:	direction of data transfer
-+ * @channel_name:	Name of the DMA channel, for BAM-based transports
-  * @channel:	GSI channel configuration data (see above)
-  * @endpoint:	IPA endpoint configuration data (see above)
-  */
-@@ -128,6 +129,7 @@ struct ipa_gsi_endpoint_data {
- 	u8 channel_id;
- 	u8 endpoint_id;
- 	bool toward_ipa;
-+	const char *channel_name;	/* used only for BAM DMA channels */
- 
- 	struct gsi_channel_data channel;
- 	struct ipa_endpoint_data endpoint;
-diff --git a/drivers/net/ipa/ipa_dma.h b/drivers/net/ipa/ipa_dma.h
-index 9772dcaad38d..93a72018b03e 100644
---- a/drivers/net/ipa/ipa_dma.h
-+++ b/drivers/net/ipa/ipa_dma.h
-@@ -102,6 +102,7 @@ struct ipa_channel {
- 	struct ipa_dma *dma_subsys;
- 	bool toward_ipa;
- 	bool command;			/* AP command TX channel or not */
-+	bool err_pending;		/* BAM: deferred descriptor cleanup */
- 
- 	u8 trans_tre_max;		/* max TREs in a transaction */
- 	u16 tre_count;
-@@ -183,6 +184,7 @@ struct ipa_dma {
- 
- 	/* BAM channels may not deliver their completion interrupt; poll */
- 	struct delayed_work poll_work;
-+	bool poll_disabled;	/* Stop polling (set while suspended) */
- };
- 
- /**
-diff --git a/drivers/net/ipa/ipa_trans.c b/drivers/net/ipa/ipa_trans.c
-index 32f51ba211cd..3e02268092ee 100644
---- a/drivers/net/ipa/ipa_trans.c
-+++ b/drivers/net/ipa/ipa_trans.c
-@@ -628,6 +628,15 @@ int ipa_trans_commit_wait(struct ipa_trans *trans)
- 		dev_err(dev, "transaction timeout (ch%u, %u TREs)\n",
- 			trans->channel_id, trans->used_count);
- 		ret = -ETIMEDOUT;
-+	} else if (trans->cancelled) {
-+		/*
-+		 * The transaction was cancelled - e.g. its descriptors
-+		 * were terminated - rather than completed by hardware.
-+		 * Report the failure so that callers do not proceed as
-+		 * if the transaction reached the device.  (The completion
-+		 * wait provides the ordering for reading the flag.)
-+		 */
-+		ret = -ECANCELED;
- 	}
- 
- out_trans_free:
-@@ -664,18 +673,24 @@ void ipa_channel_trans_cancel_pending(struct ipa_channel *channel)
- 	if (trans_id == trans_info->committed_id)
- 		return;
- 
--	/* Mark all pending transactions cancelled */
-+	/*
-+	 * Mark all pending transactions cancelled.  They retire in
-+	 * order through the transport's channel_update() operation,
-+	 * which retires cancelled transactions without waiting for DMA
-+	 * completion.  The counters must not be advanced here as well:
-+	 * a concurrent update() would then compute deltas against a
-+	 * pending_id that moved underneath it.
-+	 */
- 	do {
- 		struct ipa_trans *trans;
- 
- 		trans = &trans_info->trans[trans_id % channel->tre_count];
--		trans->cancelled = true;
--	} while (++trans_id != trans_info->committed_id);
- 
--	/* All pending transactions are now completed */
--	trans_info->pending_id = trans_info->committed_id;
-+		/* Pair with the acquire loads in the update operations */
-+		smp_store_release(&trans->cancelled, true);
-+	} while (++trans_id != trans_info->committed_id);
- 
--	/* Schedule NAPI polling to complete the cancelled transactions */
-+	/* Schedule NAPI polling to retire the cancelled transactions */
- 	napi_schedule(&channel->napi);
- }
- 
-diff --git a/drivers/net/ipa/ipa_trans.h b/drivers/net/ipa/ipa_trans.h
-index 96a6f12c8eae..4a63d042850c 100644
---- a/drivers/net/ipa/ipa_trans.h
-+++ b/drivers/net/ipa/ipa_trans.h
-@@ -32,6 +32,9 @@ struct ipa_trans_pool;
-  * @dma_subsys: DMA subsystem pointer
-  * @channel_id: Channel number transaction is associated with
-  * @cancelled:	If set by the core code, transaction was cancelled
-+ * @dma_done:	Set by the DMA transport once the transaction's
-+ *		completion callbacks have run and its data is final
-+ *		(BAM transport)
-  * @rsvd_count:	Number of TREs reserved for this transaction
-  * @used_count:	Number of TREs *used* (could be less than rsvd_count)
-  * @len:	Number of bytes sent or received by the transaction
-@@ -54,6 +57,7 @@ struct ipa_trans {
- 	u8 channel_id;
- 
- 	bool cancelled;			/* true if transaction was cancelled */
-+	bool dma_done;			/* transport callbacks have run */
- 
- 	u8 rsvd_count;			/* # TREs requested */
- 	u8 used_count;			/* # entries used in sgl[] */
-@@ -214,8 +218,9 @@ void ipa_trans_commit(struct ipa_trans *trans, bool ring_db);
-  *			     to complete
-  * @trans:	Transaction to commit
-  *
-- * Return:	0 if the transaction completed, or -ETIMEDOUT if it did
-- *		not complete within the timeout window
-+ * Return:	0 if the transaction completed, -ETIMEDOUT if it did not
-+ *		complete within the timeout window, or -ECANCELED if the
-+ *		transaction was cancelled rather than completed
-  */
- int ipa_trans_commit_wait(struct ipa_trans *trans);
- 
-
--- 
-2.56.1
-
+Best Regards,
+Hongmei Xu
