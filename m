@@ -1,101 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797288932;
-	b=l3o826yl/Sa4SxjGN0eoyn38DZGlNL4L939FtcjU/CqR6X8/VvZoSkzEMnXC/zZQ6nmT
-	 WibXAd6gpIHGh61wPpu7FogzPD+zfDzBgKSIyI9QmhirNl0lePcNIspXfDcG0Kj/FtDC1
-	 vI1TbeFVF2Rn/YX9LkUxQoxA/qQsvsN7F8eg/B0naB8XP3eorKD1G0j/lWrMiaxpsV8Y6
-	 s5t9V7hUtvUp0HDpqVpPpJlKKBgvRoVJfIetrAnIlYXMgZGvLP689O3q1uIp0lBFHd5FU
-	 dn4Fi4UUhH/31haBkW+HMOJtkmWM9sfzpDcfepKCH6XDV3asCuTVa10ida0Y6WZ4l/g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288932;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797289756;
+	b=hFH+atc6RAvIslV7OIIXqzExkErVXECFoLOK6RMf+7rijofWsRNnNW7ORIHSlw2a/Lng
+	 hJDm/x4agqOaj6Rt3eUVPRT7PlJPs/0aRa5l8a4MhvRBHJcGuW0SGDS2I8LMO88jkE40c
+	 3HaE0LCAal1C62hbpWeO8tng8wpFxG5s7INMNgPwH3XBNnEneY7q787LT/ixVdcosC5zc
+	 24yA2KDEJzP5FkgHqtv8MWq5fu/ql1p1EpYTl6WsQKEUMC/50HeTfbrU8/BZsaBPwEjoO
+	 61YqM0TY1+Uvga8wPWAzluCM/5348lSfHA/ZybIwrjrYHWl9JSUuxBeDre+2Sn4JHww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289756;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uU/PPDoVKbNH1BujyfHZhsxO9Y61czn0THX2wZ6KqsE=;
-	b=344fK1dI+lBmBFr8KVwBwUf+ap1KlnwrJ8Pvb9sR0Djf4L2q+w85nxIqi5CWg1UiWrlG
-	 VUX7o+30P8XOI7mVh4t1hHnb+tGcNtI6w09I4/Gtt9PZxnYbb7XtUqNO14HOrmnbo5Ukf
-	 qHFRMZOswg54X5xRwLpTW19g7MbBYRWSd/pBHfiG+5QZlu5941SPRNO4hWFy2a5JvkPJ2
-	 mrUTxFWp5FDV3pUVOjd6fwWBGW+ryx9G899jbePpVit+4k8rbiFx4Oz8g3v8fMGbYAoZx
-	 lX8pWhWEbzHnRby4i1HIirxcz9MjmFQdG8VN6iehYqjHQbTonTpwaK+BsJEo66yBglQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=etsalapatis.com;
-	spf=pass smtp.mailfrom=etsalapatis.com;
-	dkim=pass header.d=etsalapatis.com header.i=@etsalapatis.com header.a=rsa-sha256 header.s=google header.b=wgNzguBY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	bh=y9vbM/xGR3d07mmQandtqwykeaPqAPwykANF27ZFwo0=;
+	b=dMByqc4mxTYiObuw9lprSF5IJ2qEAT+RTWGDJvpWuXkySZE7LNM+9dKsIs2SXNVRGFbH
+	 8L6FGCFcRr0e7m92fzop6ovWYI8se/r6kyfb09rkgvDQa+dZR+FkWmMeso8xkCyNNlhG2
+	 wkKQSsOlEXhRTrCoTdKMR+eOX2ntwVrdvTe32OE7Ud/Y+9FICcBah6VpoKRMKDfc5xIc3
+	 QDfxiBppwxxSSUY+tKcH4Ye5iIfonDOa4MJjAg5duvzXLgWFDGsTh5HJrkvoSlwk1vYvH
+	 qTJghjYBt+kweAm4mGX94pGCYCR27EaRdIxIHIB9+UfEExbyseGXXb38D/2dSAuHW/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=ZfquBThO;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DDF7606A321
-	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 22:55:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DDF7606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=etsalapatis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=etsalapatis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C11C7606A321
+	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 23:09:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C11C7606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=etsalapatis.com header.i=@etsalapatis.com header.a=rsa-sha256 header.s=google header.b=wgNzguBY
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94958650b09so15621085a.1
-        for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 14:55:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797288926; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hoS19QpRnmJpqw7yZ2remBw2VlZuSK7ekgprffemhN1MyWpzZ9usEdhR5IhEp74Sfd
-         bhMppjuUSkRJv+J1LQ/puSz+0nObsXpeC6xdsP06QvTgiFRQ4RrvvuXwrbF31U+BJsr0
-         uqWf4XkDsC01eDQcuGVzJX2p3sWyhAOXyXnMo750KFfgxDH6ixjyJ2R+69TmOwKQm9oi
-         TR9HctR8dGSy3EYkHN0HvjnN4J0Df5cGfb0+ITKFqDglz2Oi02v5zC8FU2NsKrYO14vM
-         VUVV7cxP7aZfPUSkkrsZQacpAH7GBgLEiHGVWAMPqjpRVY8LAgmDEW8o7TGtv8k6RGqZ
-         Zgrw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=uU/PPDoVKbNH1BujyfHZhsxO9Y61czn0THX2wZ6KqsE=;
-        fh=K8TyMUmYeVUdhwJ7llJm0UXYYNzOWjkNPhXtKa724wM=;
-        b=JDUASV/saf+up0KZLSSFIt2KM6dwXvUq06r0WC0zwy0NXf22E8j/s4UBKft1PDyQFq
-         n2b/FA7YLhdzYIXojUOyjqLeCCCTroTdYdC7X1MYCBLyvWZH0Eboqodq8C55XdUipdLU
-         c9BbcEtPMFJUJg1EgfFGctn7nzSGsntQWsrRN2JRXixC3JsozPPS/UQUus2MWB5TZW6A
-         yEQGMxyLtutmZVnbt+ptGIvBfBVTGWv21UsyBV9KrPPI+PZ8LMA4tZV3MzTVtL1EuZJN
-         Cwu/eXMU8wrySLPvAhIOq0wxYTEDMtPo9PSmFrdSg/HV6BJ1qOIuRP8w0RQX6z081hA9
-         4zjg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=ZfquBThO
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c527383d51eso30030266b.0
+        for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 15:09:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=etsalapatis.com; s=google; t=1797288926; x=1797893726; darn=lists.linux.dev;
+        d=linux-foundation.org; s=google; t=1797289754; x=1797894554; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=uU/PPDoVKbNH1BujyfHZhsxO9Y61czn0THX2wZ6KqsE=;
-        b=wgNzguBYYjLjfR3dmYxQAUFZUku+Kt0wM8FfHpX1Z4OfYZDJokGOJ7sz1HYD5F1t/7
-         7kIxVHsrGDmYm1bbeKEM9uh66nv70iSA167MPI3X0o2erdAiXxsZ76y8EBd0SgQyGFCF
-         rzhEWymukbyTrNMc9RTLptw9XTUSi6HrbmShbw/jBGazMGIysDoZqGgjWxJSh7+Dr1b2
-         dDLGi5YjbdmHK7CvnNENOayvY5MSOg6uhT67u2H+330MzArlAcSbZ1SrH0TCia8tCE7K
-         qKflzMGm+BHP2Q1ho1Grpa9tBWy8Jt/1e8iJqG7MRbFh2axz4Sof+N4lhZVTQq7sDGu9
-         zNRQ==
+        bh=y9vbM/xGR3d07mmQandtqwykeaPqAPwykANF27ZFwo0=;
+        b=ZfquBThOUXSiM4dZQx6bV4I+oC28d5Ubb6zFBPm9yasj2y+2l3Jp74aTJmwyReVd5H
+         awG2aJuIxz6mDLd5W46pC4jZ3e5SblP7k9X+IOkxVNsbmIm3YSi5Kry09AL41lO1k27l
+         ikjFB9mw3Dh1n+T017uf1KNPCXGZsHMRTIGGk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797288926; x=1797893726;
+        d=1e100.net; s=20260707; t=1797289754; x=1797894554;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uU/PPDoVKbNH1BujyfHZhsxO9Y61czn0THX2wZ6KqsE=;
-        b=aYzd5L+3/2H/C4tggor9r6FXMR6fC3z4hnvRVb2R5iP/hzuacF4p+zCHst1fHa6weG
-         /Y1fnPClKejsxh8PqIvC3SEq5f8xFs0qIBWHLg8Yv9dvR69m8k37n2UuXk/5FsMUMOiE
-         4srAeoRIB4+s/9vaIOpCmfTjDKGkof4pldYR7+LrY4wECqS6+QLUq4Ae6y4gzHT+a74x
-         hxARjjee/A/qU6j8Ued9UKl0B8BR6l12gGFjbIOQWP5NYBsk3mBxY/GO+Fn6wgLsrn1p
-         ppPPmuFEhkr1FTmRSi5v90JswjBjhphNpzlDb2KesyJH3eDrF4zGKryC62TYX1WdxH1m
-         2AwA==
-X-Forwarded-Encrypted: i=1; AL+hErGYgiSQblNJYx7dYOjCsOfDJDb0ow19kDGBZg0C6CXNHyF09KbKyBl1+wGm7IIXO62vmhfc6dsR9v1NQq7+Cg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHtOYLLsJSibU7TfmV3YdQp/Fh1iu+GnqcHrx2xPAepF/6NTo7v
-	OdnV060TPPk+aW2jVJ+TCusEdmLWdIKnJSDVwRQsDw0xbjGYXj/jO6Mi2Uv66NXoaduuR+6CaGk
-	srIvGG0YU36i3I0yjGPzOTo5F3PX2ZctCuJpp65sAjQ==
-X-Gm-Gg: AZFdTZeZP0X9FHJP2kANMr7v/oahu6GVQ9i7Jj9++zE8myWKcmfVPZ8eH7wbvwobIn2
-	IsKV8IpGHMWvE9Vpj8CnCcCM80uyG1OPrNodV1097oeFaevzG0YwUmMVO2+ELO8+dkTOok0SYjg
-	p1Wcl3h/0hKKJS0pec8KBiP3/CbWOsgT1SukbPDUZlgwBpw/Bw669LhrCMx37uFKpjnyZZUdihH
-	JMp6/K9zS34G/61ge8dg5bWR/vUcCi2z2LJGVj1DgM6e0JqAbUbq3giN9LENBvjbVsFLPnQUXIM
-	VWi2L045qU71GDqs3+x+KwmzYZflzOSeY15Ok+9dgiRj8ssa6caNwcuYzDblkTtIIvNuF7jBZO2
-	KA9BlEwQYCvOnu7gT1rYwTTv1pUOUF/C3Kz2pdaLbo0uWSmyH5Hz8Bjk+dgJvb9vRBpQi5t/ogY
-	iqP3rTUFL5lM1w/i+TIdVXd6cWJv8SYaB2iA==
-X-Received: by 2002:ad4:5aad:0:b0:921:e08e:e215 with SMTP id
- 6a1803df08f44-92423bef566mr5404416d6.41.1797288926014; Mon, 14 Dec 2026
- 14:55:26 -0800 (PST)
+        bh=y9vbM/xGR3d07mmQandtqwykeaPqAPwykANF27ZFwo0=;
+        b=e2spbAgpVo91s7yXzpS3iXh0/UIB1EHCbFUiCK40lohGijc1GWBbIRUxzO8K+QrdWn
+         h9apZScdGf/lzIlvdF0AU4UUJzCZdvjaaK0W70TxD5NIeFt6xSF3NaXxieL0BHTsod5y
+         lTf5WKvgwj4RCFxaCpgyBoWw/QPvNJsowncOufxzVgaKKOIxx+xD4OTp8LdOeNdicvFn
+         xPRH1cfkHhRZj6g/f5MD9c9QFTyDRhplriQBS9hAAVGWGZs8v5vcUEke1SpTq99/CBth
+         grGqyql8Af6W2VPKNB7sJ81zA1ia1SzTWGm+lGM73sysruP9188bRm7gGemV5i4heEUm
+         Z+9Q==
+X-Forwarded-Encrypted: i=1; AL+hErEQcgpfIEr8QUvv5MNZX5sW25rhpFYUg+auA3SDd8vcGfqwZIpj9iQ69R6BDvWoOQA4FVUGgQMVaoTsnSvZuw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHfzk4x8SrTo80j/arb48eAz74LdYY8sCXh0mxsRqfMHpUBNIu4
+	ICOBBVvt2nXH2Xd9LV64Gm9zxT5c6oJEUvVyqE4wFHZHSf7OIqpGkHu/cdys3sN426G/Dfk6kET
+	Du/NlIoU=
+X-Gm-Gg: AZFdTZfv+gxQVMD6c5SN0KgX1TCjRU6WYU4hD/CAxvpoREep/hu/YwE4XMCNLttiUL8
+	PJQay1JXHSbpyc4LjAWEwX8ruOAOjrRE4DnJfctPHeXTvVZ6PEgZKQAvbErgpSrlKS6y0oy7ogv
+	mxEMfeDjfbnymD9dDen/MYdaJRh96Gy78sb4r0+iG2gQHfZwW7SfBnVNwkCuo0zF7FFyf9FDmn/
+	8C4U+dgufPsHnCjamVOKMrh/AdaEdrISNS+Iwj4wCk9YjTqUNq6DeUnI6PnQcb8MVs03dBwV9Ry
+	cS75Wbo5OpUb0DE/0L4JqTOVFqHHTiDgKVvVdprq3zSVstALVRuvctVHzZp13I8gcmm2BHsj49J
+	RFH27nXJWM+9cEJQrasFyytregCQmnfQu0mjmuiDFFSSg5D3J8J5IM13cBk9qND8P2/MXb3qRwm
+	fGFQYxdRYVP7vJVv+DHOg0C233AUocHNlHpzOMA2ZiuX/JF6mft5yGc0aXckTV6l5mmO47ehbaJ
+	GbTMkaLK9zhouQm8ARBRf7/yn7uZy1JszkTLLAOSlYzlYYjPin2ZFjY4hekqslVmKFEV4/8gVvH
+	80Q2/2kl71lr0X1M8xN212pIVvjat2i+vioDtEiF7P/TeEVSMRbhjLlpZGtUXD4ic7CTXwBy550
+	RFc4=
+X-Received: by 2002:a17:907:86ac:b0:c4c:9abd:7373 with SMTP id a640c23a62f3a-c564b3f0009mr36006266b.33.1797289754342;
+        Mon, 14 Dec 2026 15:09:14 -0800 (PST)
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com. [209.85.208.51])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56510900e2sm4205366b.40.2026.12.14.15.09.13
+        for <linux-rt-devel@lists.linux.dev>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 15:09:13 -0800 (PST)
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso994721a12.1
+        for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 15:09:13 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHZF57GuKm5PyLP2GXwYZ6IKiDLlP3Diw0l+e8SOmPudW7An6dAz5PRFrgApF9r0lAfKDyeBrV6G2lrv4pE4Q==@lists.linux.dev
+X-Received: by 2002:a05:6402:c742:b0:6bb:82a:eb9 with SMTP id
+ 4fb4d7f45d1cf-6c7c5fdb4c5mr292523a12.5.1797289753457; Mon, 14 Dec 2026
+ 15:09:13 -0800 (PST)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -105,123 +95,103 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124060357.11700-1-emil@etsalapatis.com> <20261124060357.11700-2-emil@etsalapatis.com>
- <DN38HGVL8JHQ.2ZVZQCKFXVA9T@gmail.com> <awWRZ9xCzWLnj_R6@thinkstation>
- <20261125140902.GE2668804@noisy.programming.kicks-ass.net>
- <DN4QLI2XAGO1.2DDIFJ49PNRPS@gmail.com> <20261126094403.GA49833@noisy.programming.kicks-ass.net>
- <aecebb39-47c9-4b0f-a076-ac0ddc7724d9@kernel.org> <DN5FM9P3X2P0.2IFD5DFBRELP1@gmail.com>
- <3a44dbfb-265f-4749-b411-9491a0bcf8c0@kernel.org> <DN5G409Y1VV6.FWWRMP1I8IB1@gmail.com>
- <CABFh=a5qr40EZaUrkdAVohffRebTEJfzTX-1PB=OBSv9csJDUg@mail.gmail.com> <7c53269d-c576-45d6-a43e-2ce489bf9c30@kernel.org>
-In-Reply-To: <7c53269d-c576-45d6-a43e-2ce489bf9c30@kernel.org>
-From: Emil Tsalapatis <emil@etsalapatis.com>
-Date: Mon, 14 Dec 2026 22:55:13 +0000
-X-Gm-Features: Aa3M54oCyD8vgAzPu1Ob67fCGvt-JVs41Rmvd0CfFCH-G6m6QeTm2WGah6SamBQ
-Message-ID: <CABFh=a6izEGZiQP=d2KC9AWBVPzq7HGeachEZ9L4jxtOuUNCbw@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v1 1/4] bpf: Add call for selecting kmalloc or
- kmalloc_nolock at call time
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Harry Yoo <harry@kernel.org>, 
-	bpf@vger.kernel.org, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, 
-	daniel@iogearbox.net, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	linux-rt-devel@lists.linux.dev, Hao Li <hao.li@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org, 
-	Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Waiman Long <longman@redhat.com>, linux-kernel@vger.kernel.org
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
+ <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner> <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
+ <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
+In-Reply-To: <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Mon, 14 Dec 2026 15:08:56 -0800
+X-Gmail-Original-Message-ID: <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
+X-Gm-Features: Aa3M54rrlXzloHepkaK1TiTCyOO6FWyUhzuCTx_wc7LfB3WdzqoVKydby9lXH1k
+Message-ID: <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
+Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked locks
+To: Christian Brauner <brauner@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
+	linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 2:00=E2=80=AFPM Vlastimil Babka (SUSE)
-<vbabka@kernel.org> wrote:
+On Mon, 14 Dec 2026 at 14:45, Christian Brauner <brauner@kernel.org> wrote:
 >
-> On 12/9/26 21:30, Emil Tsalapatis wrote:
-> > On Thu, Nov 26, 2026 at 9:04=E2=80=AFPM Alexei Starovoitov
-> > <alexei.starovoitov@gmail.com> wrote:
-> >>
-> >> On Thu, Nov 26, 2026 at 12:45 PM David Hildenbrand (Arm) <david@kernel=
-.org> wrote:
-> >> >> Which part?
-> >> >
-> >> > kmalloc_nolock :)
-> >>
-> >> lol. Agree. I guess it is in some ways :)
-> >>
-> >> >> I don't see any new concepts of failure modes vs existing code.
-> >> >
-> >> > I hope we can sort out the rough edges.
-> >>
-> >> 100%
-> >> That's the goal of this diff. It removes one of this rough edges
-> >> for user's of kmalloc_nolock().
-> >> Today it can return NULL when another CPU holds zone->lock
-> >> or n->list_lock. It took long time to debug in production,
-> >> since it didn't look like lock contention at all.
-> >> With this short diff that rouge edge/corner case goes away
-> >> and spurious NULL returns disappear.
-> >
-> > Following up on this, should we take in the initial BPF-side
-> > adjustments and look into modifying
-> > kmalloc_nolock later? Avoiding kmalloc_nolock calls whenever possible
->
-> Are these BPF-side adjustments as in the original patch here, or differen=
-t?
->
-> While tracking the context (including being under raw_spin_lock or pi->lo=
-ck)
-> would be expensive by the kernel code, could bpf figure that out dependin=
-g
-> on where the given hook is attached, and provide that information from
-> there? Or would that still require annotating all kinds of stuff in the c=
-ode
-> and risk missing something?
->
+> Great, if you're doing this I'm all here for it.
 
-Sorry for the late reply. Yes, I mean the changes in the original patch I p=
-osted
-that does exactly that: If the context is sleepable it calls
-kmalloc(GFP_KERNEL),
-otherwise it calls kmalloc(GFP_NOWAIT) if possible and only resorts to
-kmalloc_nolock
-when necessary. The logic is completely in kernel/bpf/syscall, with no
-changes to the
-alloc logic.
+So the first prototype was a fairly simple python script that scans
+the whole kernel from the git tree - so you can scan different
+versions without checking things out - and caches things by git blob
+ID so that it doesn't have to re-do all the work every time.
 
-From the original patch:
+It takes under a minute to scan the whole tree (ok, my git tree is
+always in memory, so no IO) to generate the cscope-like list of calls,
+and then a few minutes to analyze it. Part of that is scanning can be
+done in parallel, the analysis is single-threaded.
 
-+void *bpf_map_kmalloc_maylock(const struct bpf_map *map, size_t size,
-gfp_t flags)
-+{
-+ const gfp_t nolock_flags =3D __GFP_ACCOUNT | __GFP_ZERO |
-+   __GFP_NOWARN | __GFP_NOMEMALLOC;
-+ struct mem_cgroup *memcg, *old_memcg;
-+ void *ptr =3D NULL;
-+
-+ bpf_map_memcg_enter(map, &old_memcg, &memcg);
-+ if (IS_ENABLED(CONFIG_MEMCG))
-+ flags |=3D __GFP_ACCOUNT;
-+
-+ /* Only try the spinning allocation when preemption disables are tracked.=
- */
-+ if (IS_ENABLED(CONFIG_PREEMPT_COUNT) && can_spin_in_alloc() &&
-+    size <=3D KMALLOC_MAX_CACHE_SIZE && !(flags & ~nolock_flags))
-+ ptr =3D kmalloc(size, flags | GFP_NOWAIT | __GFP_NOMEMALLOC);
-+ /* Allocation failed or kmalloc_nolock()-only context. */
-+ if (!ptr)
-+ ptr =3D kmalloc_nolock(size, flags, NUMA_NO_NODE);
-+
-+ bpf_map_memcg_exit(old_memcg, memcg);
-+ return ptr;
-+}
+It took your known bugs that you had mentioned, and verified that the
+tool found the bug before the commit, and didn't mark it afterwards.
 
-The patch as it is solves the issue for most users since they allocate from=
- a
-context that is sleepable or where can_spin_in_alloc() is true.
+It follows the known operation structures, and also knows about the
+special seq_operations rules.
 
-> > and making kmalloc_nolock
-> > more robust are orthogonal. It makes sense to use the least demanding
-> > alloc call possible for a
-> > given BPF call site imo.
->
+Let my try to make it a bit more generic - right now it was *only*
+looking for that namespace_sem -> user access pattern. And as you
+already thought, it didn't find any remaining ones, at least with the
+normal call sequence rules.
+
+(Note: that tool does not find stranger patterns like the ones we have
+where we do token pasting to generate the function names - things that
+tracing and bpf etc do, for example)
+
+But I already made it find a few other global locks, notably RTNL:
+
+ - getsockopt(IP_MSFILTER / MCAST_MSFILTER): do_ip_getsockopt() takes
+rtnl_lock() and then does copy_from_sockptr()/copy_to_sockptr() on the
+user buffer. This dates from 87e9f0315952 (2015, a fix for a
+lock-order deadlock). IPv6's MCAST_MSFILTER takes only the socket
+lock.
+
+ - ioctl(SIOCGIFCONF): dev_ifconf() =E2=86=92 rtnl_net_lock() (which is
+rtnl_lock() plus a per-netns lock) =E2=86=92 inet_gifconf() does a
+copy_to_user per address.
+
+ - ioctl(SIOCGIFBR, BRCTL_GET_BRIDGES): br_ioctl_stub() takes
+rtnl_lock(), then copies the arguments in and the index list out.
+There's no capability check, and the bridge module is autoloaded.
+
+ - With ns_capable(CAP_NET_ADMIN): the SIOCADDRT device-name copy and
+the ethtool setters. The capability is per-namespace, but RTNL is
+still global.
+
+So honestly, I think that tool is *already* better than hacking up
+some random lockdep test and then running things to try to find them.
+It found exactly the kinds of things I mentioned: random ioctl calls
+(or getsockopt) that may or may not be things that then get run in
+testing.
+
+This is why I like a static approach: it may miss call sequences that
+it doesn't undserstand when the code is written to be too grotty, but
+for the kinds of things it finds it doesn't require you to know to run
+them.
+
+Look what it also points out based on reading your notes:
+
+ - exec_update_lock: proc_ns_readlink() copies the name out with
+readlink_copy() while holding the target's exec_update_lock. name[] is
+already a stack buffer, so the fix is to move one line after
+up_read(). Christian's planned lockdep marking of this lock would
+splat here first, so he should know.
+
+ - cred_guard_mutex, a regression from this year: 4a9b16541ad3 ("lsm:
+hold cred_guard_mutex for lsm_set_self_attr()", May 2026, Cc stable)
+wraps security_setselfattr() in the mutex "just as
+proc_pid_attr_write() already does". But security_setselfattr() does
+memdup_user() internally, while proc_pid_attr_write() copies before
+taking the mutex. So the locking was copied but not the order. This is
+exactly the "people keep reintroducing these" problem.
+
+Let me see if I can make it something that would be usable in general.
+
+               Linus
