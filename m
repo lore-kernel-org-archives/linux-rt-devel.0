@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797259128;
-	b=BRmtg6JrONvwL1FqUUDmaxAD6Be7yc78M9CmyCi3QlAkX8ZJHpVyqnH4oNiWlGfF3qSw
-	 jPQytXZRtGLNaXqa4K/yZUn31rDHNwIUC4TA/d4cQKHC0Yyur1oAEvYb+zbpZ2AMD3TwQ
-	 FevJGLs55wMH3OBR8WJD65RYDlsx29ggpcDHQWCiJilB2wFrR9RqM5LSt+7KBtUfjk6ds
-	 YTk2DrF1hWvzGcqemzEq43P/nYx3UeWdZH6/F2cOcE5HEdpev089vmE+mAXGUdotKdtMC
-	 pbS8j3zAZwpWhM/k9y+pAr7FIyOMO7znA4z9Dml8mw8yD7/N/0PXF+m5Dm4TiBajl+Q==
+	b=snCq8s5B6wK3mfQ/JdOuCXZu5sPAjW8/SlGfFuSGDGSyrhrgB6Nt7vUDEQFvR0GCgT6e
+	 R6jiHgerx5RHynFC13d9NHt+WqEVaAqpfHe2Wfo7IRee+TR05cGJe3Iw5JpPhu/oRJ5T1
+	 TRcjvHtr+lDBBsyy+mKcw6N6HBxuXIvMFpwU8GD5rbZedgGG9Cj7V1oE1y+T+Xb9ap+3m
+	 Hd4E9j2SB3Twi2pq0ljHbYGbu2DjVcotBWUZnKijVuBpJLgB3KyVlsq12Os6c6PZtIdl3
+	 WjyQlQ0NMw7al3NhrOj5d6TF9gl7GXR3bIlkkbY5qt2iolw009QHlEm/eygoD5qcoHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797259128;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bQqTzToGOT0zy6IDu+peTWaFH7hrjsKf9fXGTIafG7Q=;
-	b=sGTCTCV2A124BsOVsGjK6pwoWKibKMLbXS6G/UE2dmL41rOzLOeFfpIPMxuGTm64k8XS
-	 CVZsKUJL3/P9w+tJKChs0g8ZD1UYFDFasi3WbXSHn9tb/MAC9N/tKQ9I6d+zFQYIQKLaf
-	 h8SA+SicYPCb8D5XzvbAnUpMWc2T27wrUIoFMDmtyA2IiXvZ6EX3bCQQFXR7wNl8Iw2+r
-	 knNPCktDsaYnOU7YQgGoG9/SIJFvMNHkrROt8rgmHNmZ8IpYgsVvhR0Z0IUETIX3yo/MK
-	 LXAYLRmuyLdv/qHGdqN778ZEEyHE+x06sphbpdC3mR1JWa0GXlnLMNgMbqO8qDcKGbQ==
+	bh=J220Kpe6jy6RGWXwVXKheq18joTAAORVyfTyNd+XDa8=;
+	b=P0VHYWfMn4e0j8JirROjsye4u0ojsEnyEvi9SIl/slEv4rST8mko9NA9M7Ly0FL1GFJ1
+	 QInYFECShna7Ga+YUSWswm96SIjI8qg6qe97nEyqcNPRsyWNolPrq2ysSycqKJAdZ6+J4
+	 2lETVrLCvd/2ZE0O0KtVLaPAJKtbkBd+uC9IaGLr8HCrNRf1vdBuWv6Qz/1qjkhTsOQ/e
+	 wub/foABdH93nz2RrBzuUsEDY5aVb9ibhQGLeEC0ho4kVwIGBNpjj2yzIau+P79NhdBDV
+	 OOs3bRD2fZTNEJVM1t+GW0rl+gAGDFMOfrkIhDbppxzXtnnw4/mjF0t4a3BBKVWKz4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=JCQ9nCVX;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=SNc+xHvG;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75275606A6A6;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7512B606A6A0;
 	Mon, 14 Dec 2026 14:38:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75275606A6A6
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7512B606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=JCQ9nCVX
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=SNc+xHvG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797259119;
-	bh=bQqTzToGOT0zy6IDu+peTWaFH7hrjsKf9fXGTIafG7Q=;
+	s=smtpout1; t=1797259120;
+	bh=J220Kpe6jy6RGWXwVXKheq18joTAAORVyfTyNd+XDa8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=JCQ9nCVX9ODE2FjHtAoJXStPHtuP5zLCn4ApwWduQWMfsW9ucLL/CZfRdgOrLa3T9
-	 fYwU5wmPaF13UQg2COgL8lvNbLi+Fzs8NXrtw+8pDHgo1mB+E7YZsAC1Gqd18D7YYa
-	 KNh+SLCrgvERSI213EFabVkF0syILPsnwLp44vrTXdKGSN+m76eBu5wvEQhXu15kLA
-	 Seyv6TderdYpC/XISw3TFOcS2cM0QAfo9OeQmsEBuDArW8zO9SQOvVSYuiuX02iNe8
-	 H3uyw/ixzJBzAz4TLHzR3V9Kxe6h1tQhm9ZbiBH0MXRRpRq/GIVTzmqpf4A5fX4ja6
-	 Qe5fLIZwWvObw==
+	b=SNc+xHvG1BSljVU+4aOWq2qz0acOxTaDHefOsS087tKDIBz+V1uUITHGubNBgTSQX
+	 NJOqiAN2PlD6ULZHI0lTk4PVpwcYjzPng5FPEVK11hNZfokE9/q16vIAHqpA+J9WhB
+	 9Ae94/qignqON/vzqKSJ7o8Tmj7ZZo32NtVGMtQjZWX8+tF+CAV/1W5isUeeCoCorF
+	 g93ekTCWglssX6WzcgQUWjc6rYyef9sqtBaTRPKJNahacdnC1SfhfjR3YCoFmhH9S2
+	 btvMaGsK+i5LdHUG5goFS26xQHmzw7P1c28HIUco28ZiqpCv+iKqYUBH5H5BO2k1nH
+	 Y5eSXvLIUvsHg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qM4QXVzfvR;
-	Mon, 14 Dec 2026 09:38:39 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qN2GRfzgLR;
+	Mon, 14 Dec 2026 09:38:40 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v15 20/58] selftests/sched: Test the root domain rebuild in deadline_bw_test
-Date: Mon, 14 Dec 2026 09:38:10 -0500
-Message-ID: <20261214143837.763930-9-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v15 30/58] sched/deadline: Use HK_TYPE_DOMAIN_BOOT for the isolated CPUs of a rebuild
+Date: Mon, 14 Dec 2026 09:38:16 -0500
+Message-ID: <20261214143837.763930-15-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-264149@kernel.org>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <e7a77c8aa46dd62491e0c0fc071b5eb0ebc4abf4.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264149@kernel.org>
+In-Reply-To: <sashiko-outbox-264166@kernel.org>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <c7b3b13197a6600a6f4de738dab7aa4d72e848c5.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264166@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -71,29 +71,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Will fixed-size cpu_set_t masks fail here when nr_cpu_ids > 1024?
+> Can this miscount a SCHED_DEADLINE per-CPU kthread pinned to a
+> cpuset-isolated CPU when no boot isolcpus=domain option is set?
 
-Yes. With nr_cpu_ids above 1024, sched_getaffinity() with a cpu_set_t
-fails with EINVAL. CPU_SET() also ignores CPUs above 1023. These cases
-then fail on such a system. In v16, deadline_bw_test will skip with a
-message when a possible CPU is CPU_SETSIZE or above.
-
-> Can these early returns leave departing bandwidth counted for the next
-> test case?
-
-Yes. reap() kills the sleeper, which wakes up to exit. If the exit takes
-long enough, the task keeps its bandwidth until its 0-lag time, and the
-next case can count it. In v16, both early returns will sleep 3 * PERIOD
-after reap(), as the normal path does.
-
-> Will comparing after against base_off falsely fail on asymmetric CPU
-> capacity systems?
-
-Yes. The case assumes that any one CPU offline leaves the same room. A
-comment in the case says so. On a system with CPUs of different
-capacity, this does not hold, and the case can fail on a correct kernel.
-In v16, hotplug_departed() will take its reference with the same CPU
-offline as the case: the CPU of the task.
+Not at the end of this series. Patch 31 fixes the active case: the
+rebuild counts the task on the active CPU of its mask, in
+def_root_domain. For the offline case, patch 35 refuses the offline. The
+top cpuset would give the task CPUs outside def_root_domain, so
+dl_task_leaves_span() returns true. That check is skipped during a
+suspend and with admission control off. The cover letter lists this
+under Known limits (35).
 
 Thanks,
 
