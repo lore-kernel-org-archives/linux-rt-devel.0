@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262166;
-	b=YKUACUTE8niYwYaUzJg7Fgrp2/LqKUkvMtdpjbxLW6eR2Eo9iz6AY10h/yhZVsDIEJf6
-	 YBJVjMKDvaT1WfHUfiS6fLJkvjBdprgDECkxVFRPlrNLFb2ASeQ6T8eR8V4fX70K4bfOr
-	 o1rmkufvBoiu16wjZ0hQC9gK4LydlVDGPd5ReJ7lRmC8Pb1DFmjv4BYRYsxqECQylqmtn
-	 hQGlbheJ3xJpzrVTXfg6bLi2lCK9FOMnXzEH65Y1+zr0//Hed0S7Zw9AJbUfBUcULPyrn
-	 NXcvIfBPM95PAKUvOMWnQ5dUSzsYKW0279xcPz3bJDNFZT3kiDVfbeNtecoCCr0pxyA==
+	t=1797262182;
+	b=RND4mvLW+0+iwoX6lh90a6u19ScE+IUekRvP8OyAyrEUqWXAdcdNiQ6diQc7YNoBI51Y
+	 qNM5aiQq5Da1REEZd14NptrocTZjB74K3tN9VBLpjZTJSR9TBxGwLATtD9hb3AMR4+2zY
+	 h31wdR/xqdxe+u/0COEXuOCv4zg68x47ZAb7Ym1YpohXFRYN4Tt3lOIUsctp1EyUZn3WS
+	 8C/1lLon70jk7449v2YjiBVcWjOT/7s37lcL/60gzGbmvzMcMHt/p/yndbYUOeKYG9vHh
+	 TYyJUhrBgrI9j+6TL/Z8ep1AuYW0Q11IfdIe3grzHrcPKAkUXY9jqctt/6GT+jayIKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262182;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0uCLBXpPcguJCAbh9ay5HZzyWJJW0mjoJkxNYJTXWsE=;
-	b=3+VXVTtUZuJ+cnHEhtrbWzmpDRVf6lr562/uqv34fwHHO76NzyNp1/3uIXY8t3PtFCLE
-	 Gu0yV+0sAC2LRVrkUIith9NDO5AIvUd6TgaJUxvh0ktYuOd8tFx95wXLUXfpqApA2yBtX
-	 PERjOiaP/R1G+Cd4tm6PKlj6fy5Cqi5jIYXvaGEXtgBYlZ5/Ftx7WDh/QuFLXq+q2gGKN
-	 2akugrgBudbOndC5htcHLsLKbaIc5zPwwVLl/sFdhxPxbN/VQUs/acoh/zOTxSJvQ8qml
-	 bbPmEb01uMaHrixqK7seKwaQ+oEHL0EHrGUT99aXSJR2h5xHkWPcz36oByR7NjKpe1Q==
+	bh=K53G7hoI228rlxfeukYIEM+/BNTMgHeuzQRyXyWseP0=;
+	b=wUX8903wgocnpGppZR3N6apatxdh+PUcAIE45sa7B6SsiQrBYk1Uap07/vO8HyVUIGDT
+	 el3LnF4kQP1aPhkMrCN9B8gXUs9LWHUtr1bZC0j88qmazDSLFT2RgRQfWqiKbCfYM3ISa
+	 KHwY2087+bZlUBaAMVH2hiQ0LqXZhWuHC8tI+NW7Q7jsRqWsm3LI8MUxDy49BtO4D42an
+	 m6IWEbSnFnfUu5d4AiD6o8zKFoxDakaBjo7CmeO/4xcWzlZ0G5Z999rtVqX4X2y5FfFFr
+	 1ypZj81EwhgvWVvfakkBhC8CHdUrOG+nMy1ubX6cD7EMhyCc9bFWyAVZzugMAVs8KQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DL+EZ2ka;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e05IC39+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB21606A31D;
-	Mon, 14 Dec 2026 15:29:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB4E606A31D;
+	Mon, 14 Dec 2026 15:29:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DL+EZ2ka
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CC841F00936;
-	Mon, 14 Dec 2026 15:29:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e05IC39+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA0D71F00936;
+	Mon, 14 Dec 2026 15:29:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262166;
-	bh=0uCLBXpPcguJCAbh9ay5HZzyWJJW0mjoJkxNYJTXWsE=;
+	s=k20260515; t=1797262182;
+	bh=K53G7hoI228rlxfeukYIEM+/BNTMgHeuzQRyXyWseP0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DL+EZ2kaH/Cs05B8DP9hu2khPYmR3rV1QtJAIlur1EVk+Rbh3apjlAJkRVwhFFbkZ
-	 mZF0+pSI5GpRB9WxcT/SrsNBM6zfKjh0nenGB3P0oHV70Q/h5gF3Dt+TCSKexDbkzU
-	 X8oGxgfB9nov/vhHCLvTuBuhFN6celCoa0Y3ieaV10TRinEBxPhlz+u/lKS619xuOE
-	 QNh+1rjWEcpjyK7pjfEDCbWWM5xl++yUvkOvhdbHQC75gNOOm+dqIQ06UdyRYeFbwx
-	 AgoU2pBMbrAbVcAXXNAvCQ7F8TN0AZOH+1NMW/Zhxh1uB0BE3m5uPFzzM/sNygsQ5O
-	 gJIEDwizXASqw==
-Message-ID: <sashiko-outbox-268872@kernel.org>
+	b=e05IC39+/PtkoNKLZbWIauL8f8NSs0T8335A96QlZrHvriyMAmWG7p5dAWjdTxYZS
+	 Cqfh2Ickcpk9jAFM9D9XKtvHWq3Qx6ZhUVNodnVY0HRUgZCuUee2a1AN7E5hJ+kqsc
+	 TgkOsFKnqE0J0RP3ojUkt12eS0J2XStI7BnwAYh6cz/ebzo3o5mxekanoGPC8rQJrF
+	 mE2whXbRu6qNlIlrjfuQ6906tmymCklICRW9x9mef32yW6VbJ+qVC9fn4lQRc/CfGw
+	 +/aadBnAwJMk+1Aw8pAZdc6vz4OwdzfuhMy+rjGjNG4RWUhOw/+Wrk2pw9IrS0OF23
+	 9rxh6SROYPaQQ==
+Message-ID: <sashiko-outbox-268874@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 12/58] sched/deadline: Keep departing bandwidth
- across a root domain rebuild
+Subject: Re: [PATCH v16 15/58] sched/deadline: Record the root domain
+ holding a task's bandwidth
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <b17e8d7a15d804119148d5e04c7a7401db5f3150.1797258820.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <4e05b077c46f449b7d7cc219e67aa080284b8d94.1797258820.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <b17e8d7a15d804119148d5e04c7a7401db5f3150.1797258820.git.mathieu.desnoyers@efficios.com>
+ <4e05b077c46f449b7d7cc219e67aa080284b8d94.1797258820.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,152 +61,75 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:29:25 +0000
+Date: Mon, 14 Dec 2026 15:29:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] sched/deadline: global IRQ-off dl_departed_lock held across
-  rebuild clear
-- [Medium] sched/deadline: global dl_departed_lock wraps dl_b->lock and
-  __dl_update()
-- [Medium] sched/deadline: dl_clear_root_domains() misattributes
-  departed bw on split
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] sched/deadline: unlocked plain read of dl_bw_gen in
+  sched_dl_overflow()
 --
 
-commit f81c16fe3133083d0be46c1717ce910d5c3625e8
+commit 75b53620d707266449c49e73825da7a09da6c63d
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-sched/deadline: Keep departing bandwidth across a root domain rebuild
+sched/deadline: Record the root domain holding a task's bandwidth
 
-This commit tracks departing SCHED_DEADLINE tasks on a global
-dl_departed_list with a recorded CPU and rebuild generation counter so their
-bandwidth is preserved across root domain rebuilds and released from the
-original root domain at 0-lag time.
+This patch replaces dl_departed_cpu with dl_bw_cpu to record a CPU of the
+root domain currently accounting for a deadline task's bandwidth, and
+updates bandwidth moves, releases, rebuilds, and sched_dl_overflow() to use
+it.
+
+Link: https://lore.kernel.org/all/20261103-b4-sched-dl-bw-fixes-v1-1-dd761f=
+e005b4@redhat.com/
 
 > diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index be113278fdb79..5805a30492b4d 100644
+> index 137a8509cfe1e..0f57169bf5143 100644
 > --- a/kernel/sched/deadline.c
 > +++ b/kernel/sched/deadline.c
-[ ... ]
-> @@ -209,6 +215,166 @@ __dl_overflow(struct dl_bw *dl_b, unsigned long cap=
-, u64 old_bw, u64 new_bw)
-[ ... ]
-> +static LIST_HEAD(dl_departed_list);
-> +static DEFINE_RAW_SPINLOCK(dl_departed_lock);
-> +static unsigned int dl_bw_gen;
-[ ... ]
-> +static void dl_task_release_bw(struct task_struct *p, int cpu)
-> +{
-> +	struct sched_dl_entity *dl_se =3D &p->dl;
-> +	struct dl_bw *dl_b;
-> +
-> +	lockdep_assert_irqs_disabled();
-> +	guard(raw_spinlock)(&dl_departed_lock);
-> +	if (dl_se->dl_departed_cpu >=3D 0) {
-> +		cpu =3D dl_se->dl_departed_cpu;
-> +		WRITE_ONCE(dl_se->dl_departed_cpu, -1);
-> +		list_del_init(&dl_se->dl_departed_node);
-> +	}
-> +	if (dl_se->dl_bw_gen =3D=3D dl_bw_gen) {
-> +		dl_b =3D dl_bw_of(cpu);
-> +		raw_spin_lock(&dl_b->lock);
-> +		__dl_sub(dl_b, dl_se->dl_bw, dl_bw_cpus(cpu));
-> +		raw_spin_unlock(&dl_b->lock);
-> +	}
-> +	WRITE_ONCE(dl_se->dl_bw_gen, dl_bw_gen);
-> +}
-
-[Severity: Medium]
-Does nesting the global raw_spinlock dl_departed_lock outside every
-per-root-domain dl_b->lock break lock isolation between independent cpuset
-partitions?
-
-In dl_task_release_bw(), dl_add_task_root_domain(), and sched_dl_overflow(),
-dl_departed_lock is held across dl_b->lock and __dl_sub()/__dl_add() ->
-__dl_update(), which updates remote rq->dl.extra_bw cachelines across all
-active CPUs in rd->span.
-
-In sched_dl_overflow(), dl_departed_lock is held across that work even when
-old_bw is 0 and then re-acquired in dl_task_release_bw().  dl_task_depart()
-and dl_task_undepart() also take it under rq->__lock with interrupts off
-where no bandwidth lock was taken before.
-
-Because inactive_task_timer() calls dl_task_release_bw() in hardirq context
-with task_rq_lock() held, churn of short-lived or policy-switching
-SCHED_DEADLINE tasks on a large housekeeping root domain can stall unrelated
-isolated RT partitions.
 
 [ ... ]
 
-> @@ -3679,20 +3889,58 @@ void dl_clear_root_domain(struct root_domain *rd)
-[ ... ]
-> +void dl_clear_root_domains(void)
-> +{
-> +	struct sched_dl_entity *dl_se;
-> +	u64 cookie =3D ++dl_cookie;
-> +	struct dl_bw *dl_b;
-> +	int cpu;
-> +
-> +	guard(raw_spinlock_irqsave)(&dl_departed_lock);
-> +	dl_bw_gen++;
-> +	for_each_possible_cpu(cpu) {
-> +		if (!dl_bw_visited(cpu, cookie))
-> +			dl_clear_root_domain(rcu_dereference_root_domain(cpu_rq(cpu)->rd));
-> +	}
+> @@ -4365,20 +4424,33 @@ int sched_dl_overflow(struct task_struct *p, int =
+policy,
+>  	if (new_bw =3D=3D p->dl.dl_bw && task_has_dl_policy(p))
+>  		return 0;
+> =20
 > +	/*
-> +	 * Clear def_root_domain if this rebuild found no CPU in it. The
-> +	 * rebuild attaches CPUs to it for a while, and rq_attach_root()
-> +	 * leaves the bandwidth of their servers there.
+> +	 * counted tells that @p is a deadline task now, and that the root
+> +	 * domain of the CPU recorded with it counts its bandwidth. It is
+> +	 * false when no CPU is recorded, or when a rebuild dropped that
+> +	 * bandwidth. A task that enters the class is handled below. The new
+> +	 * bandwidth goes to the root domain of the CPU that dl_task_admit_cpu()
+> +	 * returns. That is the recorded CPU when a bandwidth is counted there.
 > +	 */
->  	if (def_root_domain.visit_cookie !=3D cookie)
->  		dl_clear_root_domain(&def_root_domain);
+> +	counted =3D task_has_dl_policy(p) && p->dl.dl_bw_cpu >=3D 0 &&
+> +		  p->dl.dl_bw_gen =3D=3D dl_bw_gen;
+> +	cpu =3D dl_task_admit_cpu(p);
+> +	dl_b =3D dl_bw_of(cpu);
 
-[Severity: Medium]
-Can holding dl_departed_lock with interrupts disabled across all of
-dl_clear_root_domains() cause long IRQ-off stalls on isolated RT partitions?
+[Severity: Low]
+Can these unlocked plain reads of dl_bw_gen race with
+dl_clear_root_domains()?
 
-Each dl_clear_root_domain() calls dl_server_add_bw() per CPU in rd->span,
-and each __dl_add() runs __dl_update() across all active CPUs in rd->span.
-That causes O(|rd->span|^2) remote rq->dl.extra_bw writes per root domain,
-plus a sweep per departed task, all under one raw_spinlock_irqsave section.
+normalize_rt_tasks() (via SysRq-N) calls __sched_setscheduler(p, &attr,
+false, false) with policy =3D SCHED_NORMAL.  Because pi is false,
+__sched_setscheduler() skips cpuset_lock() and dl_accounting_lock(), yet
+still calls sched_dl_overflow() for SCHED_DEADLINE tasks.
 
-dl_bw_rebuild_begin() also adds a global IRQ-off walk over dl_departed_list.
-During a housekeeping cpuset rebuild or CPU hotplug, hardirq
-inactive_task_timer() on an unrelated isolated partition spins on
-dl_departed_lock with task_rq_lock() held, risking deadline misses.
+CPU0                                   CPU1
+normalize_rt_tasks()                   dl_rebuild_rd_accounting()
+  __sched_setscheduler(..., false)       dl_clear_root_domains()
+    sched_dl_overflow()                    lock(&dl_departed_lock)
+      p->dl.dl_bw_gen =3D=3D dl_bw_gen         dl_bw_gen++;  <-- data race
+      dl_task_admit_cpu(p)
 
-> +	list_for_each_entry(dl_se, &dl_departed_list, dl_departed_node) {
-> +		cpu =3D dl_se->dl_departed_cpu;
-[ ... ]
-> +		if (!cpu_active(cpu))
-> +			continue;
-> +		dl_b =3D dl_bw_of(cpu);
-> +		raw_spin_lock(&dl_b->lock);
-> +		__dl_add(dl_b, dl_se->dl_bw, dl_bw_cpus(cpu));
-> +		raw_spin_unlock(&dl_b->lock);
-> +		WRITE_ONCE(dl_se->dl_bw_gen, dl_bw_gen);
-> +	}
->  }
-
-[Severity: Medium]
-Does unconditionally charging dl_se->dl_bw to dl_bw_of(dl_departed_cpu)
-misattribute departed bandwidth and underflow rq->dl.extra_bw when that CPU
-is split into a new cpuset partition?
-
-Suppose two 60% tasks depart on CPU 2 of a 3-CPU root domain, and CPU 2 is
-then split into a new 1-CPU partition root before their inactive timers
-fire.  dl_bw_rebuild_begin() leaves dl_departed_cpu at 2 because CPU 2 is
-active, and dl_clear_root_domains() charges 120% to the new 1-CPU partition.
-
-Until the inactive timers expire, the parent root domain loses that
-bandwidth and can over-admit deadline tasks, while the child partition
-rejects valid admissions with -EBUSY.
-
-In addition, __dl_update() subtracts the excess from unsigned u64
-rq->dl.extra_bw without clamping, wrapping it near U64_MAX so grub_reclaim()
-grants maximum GRUB reclamation to SCHED_FLAG_RECLAIM tasks on an
-overcommitted CPU.
+On this path sched_dl_overflow() takes the !dl_policy(policy) &&
+task_has_dl_policy(p) branch and never uses counted or cpu, so this
+manifests as a KCSAN data race rather than accounting corruption.  Returning
+0 early when !dl_policy(policy) && task_has_dl_policy(p), or using
+READ_ONCE(dl_bw_gen) paired with WRITE_ONCE() in dl_clear_root_domains(),
+avoids the race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
-t.mathieu.desnoyers@efficios.com?part=3D12
+t.mathieu.desnoyers@efficios.com?part=3D15
