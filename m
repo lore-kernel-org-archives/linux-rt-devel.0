@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259513;
-	b=SEGCfObmNvy1pmEEgW429JPiXXfeZLM/IYC6PvnpoyQ6ODZXPGO4FIUD9ttFya6TXx2A
-	 Hdb7sH+Xn6tIjTnuKXi63ERSzEbiIpd8CXDZRWhFSOIwvpt3sXQE41jYEFJ5uQefxmws6
-	 IjKF0/+vhjwQ59aEZWYSPU8TqU36PBZO2gvmEwbNKhlIOUwN4TyQSCv5Lb/xuKlSqcf14
-	 spN3osRpb+2NIduOEcH6FWoPABOtdFEmOhvojz6f8DnZy11DoToyB8SuXMYh7luXgMHt9
-	 aj98f9FavmbIWakRRjl5oPBqJyP0StDmznAtC7ibcMqHblzf3W81RGtbPrpfPYm1tMQ==
+	t=1797259514;
+	b=mNtMjv7QqjumRC8GEMMTbWc+X1TtogAueET3ORWS4lQgGU/r3nmLew4Vl9xIeIzeejPE
+	 WaHCUnbjLQh4mSG9bsaHwtIA/d73l3y1xUFO6HQB4vycfQLAywQQC/iW0GigEulPgAfUn
+	 l21QZIsQ6esXm4Hok3R8Dx/h4D1LIm+c6q1cSql6SWhy8RmPaarmK2iVNQqxV6YWIbuQd
+	 +v33c4vJyaPy1U0azyNj8clF4wvm+li/eFiDeNzorbuFmEJwIKsscC1PMW+ImCANYXjVR
+	 G/BR5TJ9ndz7z2gnKSxSc247ZT6Dpb8qz0e6ln4Dj0tz1ciGbUTSNIQIn8ij2NEVCnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259514;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KXjlHEfPtB/zm6DszlPiMFhdg3H15Lv8q66+6dgz4Qw=;
-	b=v/fMR7NyV0BUv0ZzA7WOCNthUd/ajgz8mCvT0VnmOJbvVpQk9z4021Drwym16Em1JhqM
-	 B/zqCM9fOv4KjMDRbpkhHRzDVbSzxoLmygN6TQmKupe9IjPsXhxOf3AS3bRFCTHxHef9Q
-	 Jb7i4N22WSnhvSbD5ZEM6l/vQtBJf+eXDUUq4s0qjJU7QsY0X62L0WEjfd4BJ4Bqhh/ns
-	 3xn3il2QZGnXcqaIJRYem8UYyvz0JPTFLb0HhmaiYMpKxOkzqCEAgAio0fs2O8OMuDW59
-	 vx1Tgp8e/H5d0GtYA9wgvt5UopeKSc8v8ebiul5xn5qvagd+LAGumKqHU6xu83SGY2Q==
+	bh=7HIxoBX6pkNBar4bPTQlGJ2P3PCewL6N2LgTjw8Cvjo=;
+	b=IC5gADzrXENToUR4RxSDMwvuM1EIa/7mo1aFi+SMhdVwH9pFAiUHo4bxD/+H1uAB9aRF
+	 ILQN2LYF3MFf8bUJ/wb/LMIeN0jlT+GaNfqPno1FCdSa904KyqfYwIJybIbHomprOmXVV
+	 9W12yv/foAEv4jbnd+CuCH5DTMp/JP1rAihoLa72OlH3hdgvKEKX0m3L50FxV0eS4pCYK
+	 pmyF16RGLxULb7toaUT9TIcXlg7FmV8tzNd8CmB8PViCiAvW/x/8v+NJ6BunK5pi/5qFb
+	 DLT5R8sZhIbs75VmHi6WUgpegHQZk/Y6is9g64UZ80LbRd6MJn+oMZBwPaFYYRf/Jtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="nx4/Q3HK";
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DuRHcjC2;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 671B9606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFD3606A69E
 	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 14:45:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 671B9606A330
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DFD3606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=nx4/Q3HK
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DuRHcjC2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797259512;
-	bh=KXjlHEfPtB/zm6DszlPiMFhdg3H15Lv8q66+6dgz4Qw=;
+	bh=7HIxoBX6pkNBar4bPTQlGJ2P3PCewL6N2LgTjw8Cvjo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=nx4/Q3HK/2rlY3f8b8KOP/GgN+CJwqSJKV1Pxo6cKuFuKJ9K60OSIecLKLKpBItes
-	 xAvYpNrsD1I2nQutCk4cWVeDPwFy/I+507MwEscNQJW3Iy0yR2BnpJv2mSXCWDH4GQ
-	 pTmBSBRSlZvP+z6XcnuaaREwJH9IuAiD8FJBnPw8eURYta6bsJoU5E7eHKkV5SzKov
-	 Udfew9qDDt5VcxdRXUYwVAGGm8iBxwIDSwpfvWUbKxHwz1UluEWDPRhZIFP1iy0Wd2
-	 F/z35vIiZZ4zqHF7YC6i/v/du7/WbsH5kenqtAhXng5WkXYcGAsHQ4bx89hXG1b57I
-	 +8mXFzrK5JlFg==
+	b=DuRHcjC2q8Zpk0CRU13yEENj4aL8EquJAmid2zccZnkEvL2xB5qvifaBwWo531HL4
+	 8o2uN77yuBzNkHvxKyOSadkgtfK2y5XoX0BbmgLrZ6VtuUPCHfc7Fx48nqdA5CQPdh
+	 quQiVtLUKAVH7IY0rVz4dxqC2Up9ZEWQWD+TwyiNhOGBqPMCdhH+A9LDEkiqRFuJCS
+	 e5GtUlBm/4qaLQTYhKRdp7iSw52kGp/HowpAAE3YI/DgbdQMmIy0HOSxyfGkyADQOP
+	 A/5QcICjzdMOBTgKryLG+paKdCrNccLaV5MwgfAyrqzEPkHosCTvWwRtlzVXkCcHak
+	 IJtRyj//GDF8g==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2yv74ygzgWN;
-	Mon, 14 Dec 2026 09:45:11 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2yw2XCDzgTh;
+	Mon, 14 Dec 2026 09:45:12 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v16 06/58] sched/deadline: Clear dl_overrun under the rq lock
-Date: Mon, 14 Dec 2026 09:44:17 -0500
-Message-ID: <5524d68937b5f9c27e71d1e7b3079e1c2d43d178.1797258820.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v16 08/58] sched/deadline: Leave an active task alone in the inactive timer
+Date: Mon, 14 Dec 2026 09:44:19 -0500
+Message-ID: <bd04d1f3cd84ae3cf40d49944e1edfbdeac1eb87.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
@@ -101,95 +101,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-check_dl_overrun() clears dl_overrun without the rq lock. dl_overrun is
-a bit field. It shares a word with other flags of the deadline entity,
-such as dl_throttled, dl_non_contending and dl_bw_oncpu. These change
-under the rq lock. The clear loads the whole word and stores it back.
-If another CPU changes one of these flags in between, the store undoes
-that change, and leaves the state of the task wrong.
+inactive_task_timer() runs at the 0-lag time of a deadline task that
+blocked. A wakeup cannot cancel the timer once its handler runs. So
+task_contending() clears dl_non_contending. The comment there says that
+the handler then sees the flag clear, and leaves the active utilization
+alone.
 
-check_dl_overrun() runs under the siglock. Without PREEMPT_RT, the
-siglock disables interrupts, so the window is a few instructions. With
-PREEMPT_RT, the siglock is a sleeping lock and interrupts stay on. The
-task can be preempted between the load and the store, so the window
-can be long. This was found by reading.
+But the handler first checks whether the task left the class or is
+dying. It checks dl_non_contending after that. For a dying task, this
+first branch releases total_bw and clears the parameters, even if the
+task woke up in between. switched_to_dl() cannot cancel a running
+handler either, so a task that comes back into the class and then dies
+takes the same branch.
 
-Fix this by clearing dl_overrun under task_rq_lock(), in a new helper,
-dl_task_clear_overrun(). The caller holds the siglock.
-signal_wake_up_state() takes the same lock order: the siglock, then
-pi_lock and the rq lock.
+T is a SCHED_DEADLINE task on CPU 1. It blocked before its 0-lag time,
+so dl_non_contending is set and its inactive timer is armed. The timer
+fires on CPU 0. CPU 0 is then delayed, for example by a preempted vCPU,
+and gets the rq lock of T only after T has exited:
 
-Fixes: 34be39305a77 ("sched/deadline: Implement "runtime overrun signal" support")
-Reported-by: Juri Lelli <juri.lelli@redhat.com>
-Closes: https://lore.kernel.org/all/axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.remote.csb/
+  CPU 0                            CPU 1
+  inactive_task_timer() runs
+    task_rq_lock(T) waits
+                                   T wakes up
+                                     task_contending():
+                                       dl_non_contending = 0
+                                       cannot cancel the timer
+                                   T exits
+                                     do_task_dead():
+                                       T->__state = TASK_DEAD
+    gets the lock
+    T is TASK_DEAD:
+      releases total_bw
+      __dl_clear_params()
+                                     __schedule()
+                                       dequeue_task_dl(T)
+                                         task_non_contending():
+                                           dl_runtime == 0, returns
+
+The last dequeue of T then leaves its bandwidth in running_bw and in
+this_bw of CPU 1. schedutil reads running_bw, so CPU 1 would keep a
+raised minimum frequency. GRUB would also reclaim less runtime there.
+
+Fix this by leaving the task alone when it is in the class and
+dl_non_contending is clear. Its last dequeue then removes its
+bandwidth, as for any task that dies.
+
+The Sashiko AI review of this series found this case by reading. It was
+not reproduced.
+
+Fixes: 209a0cbda7a0 ("sched/deadline: Improve the tracking of active utilization")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- include/linux/sched/deadline.h |  2 ++
- kernel/sched/deadline.c        | 20 ++++++++++++++++++++
- kernel/time/posix-cpu-timers.c |  4 +---
- 3 files changed, 23 insertions(+), 3 deletions(-)
+ kernel/sched/deadline.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/include/linux/sched/deadline.h b/include/linux/sched/deadline.h
-index 273538200a44..47c8be0ca14a 100644
---- a/include/linux/sched/deadline.h
-+++ b/include/linux/sched/deadline.h
-@@ -43,6 +43,8 @@ extern void dl_clear_root_domain_cpu(int cpu);
- extern bool dl_task_needs_bw_move(struct task_struct *p,
- 				  const struct cpumask *new_mask);
- 
-+extern bool dl_task_clear_overrun(struct task_struct *p);
-+
- extern u64 dl_cookie;
- extern bool dl_bw_visited(int cpu, u64 cookie);
- 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 8c4bd99fd30b..b2b57db2eeb6 100644
+index 83817d707958..c698afb57ea5 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -4161,6 +4161,26 @@ void init_dl_entity(struct sched_dl_entity *dl_se)
- #endif
- }
+@@ -2327,6 +2327,14 @@ static enum hrtimer_restart inactive_task_timer(struct hrtimer *timer)
+ 	if (dl_server(dl_se))
+ 		goto no_task;
  
-+/*
-+ * Clear the runtime overrun flag of @p. Return true if it was set.
-+ *
-+ * dl_overrun shares a word with other flags, such as dl_throttled,
-+ * which change under the rq lock. Clear it under that lock too, or the
-+ * store could undo a change to another flag.
-+ *
-+ * The caller holds the siglock of @p. signal_wake_up_state() takes the
-+ * same lock order: siglock, then pi_lock and the rq lock.
-+ */
-+bool dl_task_clear_overrun(struct task_struct *p)
-+{
-+	guard(task_rq_lock)(p);
++	/*
++	 * The task woke up, or came back into the class, while this handler
++	 * waited for the rq lock. Leave it alone, even if it is dying: its
++	 * last dequeue needs its parameters to remove its bandwidth.
++	 */
++	if (dl_task(p) && !dl_se->dl_non_contending)
++		goto unlock;
 +
-+	if (!p->dl.dl_overrun)
-+		return false;
-+	p->dl.dl_overrun = 0;
-+	return true;
-+}
-+
- bool dl_param_changed(struct task_struct *p, const struct sched_attr *attr)
- {
- 	struct sched_dl_entity *dl_se = &p->dl;
-diff --git a/kernel/time/posix-cpu-timers.c b/kernel/time/posix-cpu-timers.c
-index 2f23d62ad446..b37a38041170 100644
---- a/kernel/time/posix-cpu-timers.c
-+++ b/kernel/time/posix-cpu-timers.c
-@@ -976,10 +976,8 @@ static void collect_posix_cputimers(struct posix_cputimers *pct, u64 *samples,
+ 	if (!dl_task(p) || READ_ONCE(p->__state) == TASK_DEAD) {
+ 		struct dl_bw *dl_b = dl_bw_of(task_cpu(p));
  
- static inline void check_dl_overrun(struct task_struct *tsk)
- {
--	if (tsk->dl.dl_overrun) {
--		tsk->dl.dl_overrun = 0;
-+	if (tsk->dl.dl_overrun && dl_task_clear_overrun(tsk))
- 		send_signal_locked(SIGXCPU, SEND_SIG_PRIV, tsk, PIDTYPE_TGID);
--	}
- }
- 
- static bool check_rlimit(u64 time, u64 limit, int signo, bool rt, bool hard)
 -- 
 2.47.3
 
