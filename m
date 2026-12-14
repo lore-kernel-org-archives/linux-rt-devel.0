@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797259127;
-	b=f9iwTNxaHwoBhAaY6jvwjR6Sx/+gUMbn06mNB48s5XukY2Pjv00O4OCfGDWVbyW/XL1j
-	 U4aWdPHYUvgm1AMEjR8SfXS+5Qjtv9uKUrbkwR6qB67sdJ4vujIj7dEZgST7lCya7PNEN
-	 kpBYi8JblTHdFhC1iVvi4Xi2Qiq9rahtNmIIHhetVSkVy9aLxNBrjltRb1epjhR2rwNAH
-	 qJ0Um1unJo0Z88sJakOwBFBObdAk6GJg7kx5Pe3YGnXkhhpuMhOGWUeVERiqaNMiYpsMC
-	 3FC7IPQLSYwjnE8WQ3ZRKawuHux05th4s1AUHJK2xp3YB5/Ka8ldZxyaO+QaKuhWd9w==
+	b=WaxbNBNgw1evFR/hUkjWTgim/v4ZUKl/Zd+s2LEfmG6zeD0lHeqEqYND8NekP3FT/1VX
+	 pfQsifCuBSvkxfUMYSL3NDLH8hdTB+RXfLI17oePk+YDZRIOelRY8YpxFWM6g6ae2t2u4
+	 I/F6X3WNa4LVddUbkjG3iKHxcEcWH5icRO87vYeZdCYT6IS3w+VkMFh82cwT+twSFH31s
+	 5r2B6Xa4M/IK52rN6d1TF+YI2GPXDU0NND4LqFpwzf4P6Czkt+0IJ9nPSP7IyWikHZeHf
+	 rg5WKc7b8BI817ePMo4nUH480gCYf+PLR7LXSPyZigiPstKeF+bP88k073nSxF7IsRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797259127;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=btJZoqyjjvnu9TTzmllpVxC6X+4wLqZBwl0SnoFwGp0=;
-	b=okUr6oacfAlRrrFuufvFi11kXqdvlgd/2/Y8g0T67unycvizJhoFP+upluaUv6lsbKhi
-	 QwPydODPD9k/I8ZM6yJcVFI/A02tM0r5XZBis5SJ1ny10e4R0oWd9d8PnHa8Wer+88sV0
-	 K7V9guGGK/6HVT3BXeOOBENsNCV47xajanbleV+kdA01DerbZJF2GKEZa3q4Oj7K97gv0
-	 OR/A9wDa/RSM87r9uevXWWOpyxxSXN5hVq9tmM+sSp5dPI5+vq7Hnt8LSMMquLxaF8PqK
-	 FKIbSx+uQIkAcz6GI9u/jR3ZdFmAP2HqcSCM+1F3cpwa/rHORkKYdTl8tzOELF/3RLA==
+	bh=zXSXjBkX0urx4l1dO7RbpKupZyqG6CD8b+2KNqIHlnA=;
+	b=knzD5zmenAGlml12WZGTGUZKqJJg052tVTEksz5e71thEI6nMrLdCJ34atz13TGrnNZK
+	 W9VmzyqUYaYVeBrYZYJz8dCaUwzp2RfihCplU+9FD2nHLMEI0Nao3FSMjfulF/onFq/Ac
+	 m+f5Ie6LoxjcVl36wzFo66BpeJfKt48xW2ozedjESAv3nnuPLreCKczeVPZK/uhcBfhLH
+	 nv1joopGG+g7o3nV0XUH9sPtTD7R+qFnpsboiKq3PolfEryqhoWmiwwsINjrFG+f84ioo
+	 OCjJHF1ro5rGPe79n+HNojS4yhKE7GsxShiO2yOtjftkpq87tSiweGCbZpHx1FKTYGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=ORupQKzw;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DHyELNR8;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752FB606A6A9;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75241606A6A5;
 	Mon, 14 Dec 2026 14:38:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 752FB606A6A9
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75241606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=ORupQKzw
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DHyELNR8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797259119;
-	bh=btJZoqyjjvnu9TTzmllpVxC6X+4wLqZBwl0SnoFwGp0=;
+	s=smtpout1; t=1797259120;
+	bh=zXSXjBkX0urx4l1dO7RbpKupZyqG6CD8b+2KNqIHlnA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ORupQKzwLIb5zrgREVNPVbThGUx5bbwUYkVZCUbQtW1Z6uhGgO0TypAhJ8wYqiiwy
-	 CXZ+VwXdCiL7Vx1KnNJezSQl6+wtQCGhYQdnfTJ6BrtrkitlUxBOj6k2hzgJD12WFg
-	 xrZxbN7UM/vcmHMrdsmzZfsV7NZJmn3K1QFO5kS1ZhX2tsS36yYNiT8AF6UpVwp8vp
-	 GsyFf4OoWpITNvMzEs/pn1OT+TzmatKZSiNtCnm/pxpWThXIwB9exeLJKseLAmgDY+
-	 v2J0B2G4SMk85/O6AYlgmyZtoMZmvgoKR95r+vUXNUV13ypLHNUXTDaMpdkhxyzLGH
-	 8UM7FNzuwDOyw==
+	b=DHyELNR8tBOcMT+SPrgGdqEw09RVPDXPY0g8x04aJ3X4mluimpqk1dH0CFvz70zmG
+	 UBcMuIGeeCnZ6XZAaEj1DB5MN46d4KH7WJAXdUk6cDHGR4MrmANQdXBEdEfz+VNINu
+	 qjaXh5SNDq479EG5JF79mIANcJ0l4VVCVTEM1SclN71y9cLWd8mlP7yBc5L9u+1S6r
+	 Ff02kj+5Uae0MYmJCq6RiUaAKoNseIgOYvHI2gYZC+HV8KqVlzT2xSNX8v9/tyzYTS
+	 qZ4jJlfU5ojFzGulVXg2pm8yEqaO+nenOfAOiZokf4Rt2dv+3aicoTqEBO4lxHjxok
+	 NN19YrDJ8ZG8A==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qM5FgPzfZD;
-	Mon, 14 Dec 2026 09:38:39 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qN0gwTzgLP;
+	Mon, 14 Dec 2026 09:38:40 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v15 22/58] cgroup/cpuset: Wait for an attach before rebuilding the sched domains
-Date: Mon, 14 Dec 2026 09:38:11 -0500
-Message-ID: <20261214143837.763930-10-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v15 28/58] cgroup/cpuset: Reserve the bandwidth in the root domain a task moves to
+Date: Mon, 14 Dec 2026 09:38:14 -0500
+Message-ID: <20261214143837.763930-13-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-264150@kernel.org>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <816f204b3d3491943873c081697d2a23504bb7f6.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264150@kernel.org>
+In-Reply-To: <sashiko-outbox-264175@kernel.org>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <9e26024fba22db761acd8f6bfe8167b0abbfaa4e.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264175@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -71,15 +71,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Should cpuset_full_lock() carry __acquires(&cpuset_top_mutex) and
-> __acquires(&cpuset_mutex), with matching __releases() annotations on
-> cpuset_full_unlock()?
+> Can reading task->dl.dl_bw here without task_rq_lock() or READ_ONCE()
+> race with __dl_clear_params() and trigger a spurious -EBUSY?
 
-Yes. Before this patch, the two callers took cpuset_mutex through
-wait_attach_done_lock(), which carries __acquires(). cpuset_full_lock()
-carries none, so the analysis now sees these callers release locks they
-did not take. cpuset.c does not opt in to the analysis. The warnings
-show only with WARN_CONTEXT_ANALYSIS_ALL. v16 does not change this.
+No spurious -EBUSY. The read can race with the release, and KCSAN can
+report it. dl_bw_alloc(cpu, 0) fails only in a root domain that already
+counts more than its capacity. There, the sum read before the release
+fails too. v16 keeps it.
+
+> Does this else branch allow a PI-boosted task carrying deadline
+> bandwidth to be migrated across root domains without admission
+> control?
+
+Yes. A task that left SCHED_DEADLINE and was boosted back keeps its
+bandwidth. But dl_task_bw_rd() tests its policy, so dl_task_bw_span()
+returns NULL for it. Nothing then keeps the task in the root domain that
+counts it, and its next migration moves the bandwidth with no test for
+room. In v16, dl_task_bw_rd() will test dl_task(p), not the policy (in
+patch 33). Such a task then stays in its root domain, as any deadline
+task does.
+
+> Does this unconditional taskset walk defeat the cgroup v2 fast path in
+> cpuset_attach()?
+
+It adds a walk of the taskset. For a task with no saved CPU, it reads
+one field and takes no lock. cpuset_can_attach() already walks the same
+taskset at each attach. This is a control path, so v16 keeps it.
+
+> Can affine_move_task() skip migrating the task to ctx->dl_bw_cpu's
+> root domain even after set_cpus_allowed_dl() moves its bandwidth
+> there?
+
+Yes, on arm64 with mismatched 32-bit EL0. sched_setaffinity() waits for
+a cpuset attach, but force_compatible_cpus_allowed_ptr() does not. After
+cpuset_can_attach() picked the CPU, force_compatible_cpus_allowed_ptr()
+can move the task to a CPU of the new cpuset in another root domain.
+affine_move_task() then leaves the task there, and the bandwidth goes to
+the root domain of the reserved CPU. The task runs in one root domain
+while the other one counts it, until its next wakeup or migration. v16
+does not change this. The v16 cover letter will list it under Known
+limits.
+
+> Can sched_setaffinity() race with a cpuset attach for a PI-boosted
+> task that still carries deadline bandwidth?
+
+Yes. The wait in sched_setaffinity() and the SCA_DL_NOWAIT test check
+the policy. cpuset_can_attach() reserves for any task in the class with
+a bandwidth. So a task that left SCHED_DEADLINE and was boosted back
+before its 0-lag time does not wait. Its affinity can change between
+cpuset_can_attach() and cpuset_attach_task(), with the outcome of the
+previous question. The change to dl_task_bw_rd() above does not cover
+this case. v16 does not change this. The v16 cover letter will list it
+under Known limits.
 
 Thanks,
 
