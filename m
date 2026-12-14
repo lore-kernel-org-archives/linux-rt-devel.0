@@ -1,87 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276242;
-	b=GOzAlQkdgbMUjL1wBdQPGytfi/HFFbReNzG6huCLE9ioJ+FttOqDlJ9UBKpxiBYEfr6j
-	 xBk8LRdCe0fLZwZcVjNKygmnWov/E/t0Bw9X6ADBQNhMvLDfQ2uOo74u59D1NMHFxsCik
-	 KpAW/MyRjKFvxCN/+dk0iJLSRZ/9HAZUr01xtLj/JaODsJ7EdEtsDVkhNO2G8HM3CSleG
-	 BHby0Kh8E9Vd1mmrmrcid4CDfziPJGx/Nylxjjk9AvSFt+KB4lZFiQydd01/trHCwSW9+
-	 xnB0gmlZFmRyj+2TxYwK0dWGaKurs9VoMQcNJwzIG0HROMIfmGHH79k07sZf/kbLLDg==
+	t=1797278675;
+	b=3nFEdFFFp6YBz1dcn2OG8UHfyDUlhX2zmlXi33vdmFVVyxzOuj/veuNtmxUSurp5m39L
+	 KLld42Hbg/a4PsHidkSIBWcAOC1rUolohale9giHQIKRDQYFNOFvtmnpYpwaCEBFNRCWh
+	 Hl7XycQItr/UxtxJzVpgx0Kh48uNuA2uEVo6nOYqiF3ox4ZTyq2hnjGVJpiLLCEIvU1qA
+	 MukC6jR1+/qu3BLqqFMLr1VhcEesMKk6mQa3KpNdGy2h4YdlqCUMGHdecw/o0fQMEX0Ao
+	 1ivuacQKpDVtCFGGW0FMtQNe5apt+EF5rd2eNiQTN16KOshQJZK2b0OOFG/bW1Uwbew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276242;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=cGYSfVVcJcCSOaCEvonGxmiJfyIAfWc0noSg1bIJgxQ=;
-	b=cQJ/LGiYfv3glQ6Tndulzodkxtw8Qf/2eIpPctAJC/VnlBbow6nqo3tSk5q/ONwM/RAg
-	 oMWQHW3y/gkjcxi4u15ICHxXENX9T21oiNPUKWMScfWlsEGBxT7BjM9WirHAJoM4QChTE
-	 Hgrscwf3ag28edK/9rszZL0vjswdKn2djx9yVjYpFLsyjcnz8KBGB+nmeygPDvLRtmdFo
-	 1K3p3IyUXieMpB25zdeU/sXXeqrQOXwez2pHzvrVp2ar7kJtphrk/Fh4JZCDmc61SYUvC
-	 bpqAAeyp3rcyRKifeiwCA18Ei3K4Y3Tsk+5u0zOcBc1q5wkrGd01x8qDpah7fbxT9/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278675;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=fZghGsueidqBYMLTM759kcJPjHCFGpEs0gKa0b/9uts=;
+	b=17GJcj2BJD5IfY8R3IPpqQFngpjRXLK8TUhZj0pKQ6nEqRF8j8k88aHOxqIE62ILrBld
+	 fyzGPn0EyH1fhJdW0lw7VzuwMcvzhT7G6oUzW4Cd09Y3fEguVuEX3KJytm/riOA4a/q0W
+	 IOys5V53dwwmAa2kQlgolGcyNrBuEXpPjZeezail5EZjKS2I0wnc7Sh94wxrDyWEXO/Qw
+	 EXqCG7lXw00vF4hovPrYRCUEwwRDIU/AOmtl5oLuI5lq6MmbAV2bctHZDg7ej5zNC9s3V
+	 9WgplRUj4sv54vtgWDwOJfsDsBqIzVsMHF0PPa8OzAHFZ7bPBCyj+LGYLZi3tXgqSTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba1gv77h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bdPNWjuS;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BwvkSO7O;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B53606A31D;
-	Mon, 14 Dec 2026 19:24:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11391606A31D;
+	Mon, 14 Dec 2026 20:04:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11391606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba1gv77h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77ED31F00936;
-	Mon, 14 Dec 2026 19:24:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797276242;
-	bh=cGYSfVVcJcCSOaCEvonGxmiJfyIAfWc0noSg1bIJgxQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Ba1gv77hCgvgwc9uCi3Z7VOBhaXI/mjg8jdLB0tvEEkeAWdlynsfghaZFXn1ARGAV
-	 Y+R74OOCqKQKQ0+HCUe5M0Zk+4iSWqXv/+N894vEgrEA9JMX/iHMZjFXW6cv558EH3
-	 NbO9TOYzen4mxJdGLQ7cL1VPp3Ao/tkMElwYo2yqq1Hk5/feezD8xd0BQKQb0JY3Pg
-	 i4Fe9OZMDpkIY/KEap9nQibbeJhlgcpD3Bp11WUNSm/6BlrlgCN/kdU0K5CNVq1xfR
-	 gP67SuJzPrXpoEIqvBUkkWtbjpp6tEw3n3dr5fEZgFJZBbStDMDvmEZGfQd8Omme/p
-	 hze1s38AyaX2A==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xdBeS-0000000BMR7-2QKd;
-	Mon, 14 Dec 2026 19:24:00 +0000
-Date: Mon, 14 Dec 2026 19:24:00 +0000
-Message-ID: <86ecbjvf73.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Justin He <Justin.He@arm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	nd <nd@arm.com>,
-	Sascha Bischoff
-	<Sascha.Bischoff@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Joey
- Gouly <Joey.Gouly@arm.com>,
-	Suzuki Poulose <Suzuki.Poulose@arm.com>,
-	Zenghui
- Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Steffen Eiden
-	<seiden@linux.ibm.com>,
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bdPNWjuS;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BwvkSO7O
+Date: Mon, 14 Dec 2026 21:04:30 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797278672;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fZghGsueidqBYMLTM759kcJPjHCFGpEs0gKa0b/9uts=;
+	b=bdPNWjuSY/RTbs0/2guXsO+cMC2SLXrhHOq7TixnWG04JdCeSNOfJP4PPO9F1yfsJDd1+7
+	NMOwHZd3hFdIvoTuIZgpXKvFmUnzgMbXULv8dhGONh8C5bzPmYOp9uxMTmmFy89DCgsp6a
+	d6UUEAVuv/csbxUwcyv9LW1Vl9qr80I+Fpgqwb0TIDg5f5Ezoi2tBjrCu7St11RQ8jxrH6
+	y8fbpUnWGAQfM95+cat0UQZBvOkNrhC6+uvEuYl4QPw4gPkxs+ZTZoAZhr2DnB1uaVMkGH
+	23JmKhZVvdp+tdKuBlvh5whqL1GtGMgIOc2oiDHUriJmYcz17H7+4UWyfagwnw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797278672;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fZghGsueidqBYMLTM759kcJPjHCFGpEs0gKa0b/9uts=;
+	b=BwvkSO7O1duwa+pVR1Y5JB+dYMPJrzJaTM+y+PRft1rTmuN41yN6FeEZAcq8gH335q+NRh
+	qfpwTpXqHtiGWoBg==
+From: "Ahmed S. Darwish" <darwi@linutronix.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
+	Emanuele Rocca <ema@debian.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ingo Molnar <mingo@redhat.com>,
 	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>,
-	"kvmarm@lists.linux.dev"
-	<kvmarm@lists.linux.dev>,
-	"linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>,
-	"linux-rt-devel@lists.linux.dev"
-	<linux-rt-devel@lists.linux.dev>
-Subject: Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request
-In-Reply-To: <AS2PR08MB9786F4DD05C54129615C33EDF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References: <20261213100043.741587-1-justin.he@arm.com>
-	<20261213100043.741587-3-justin.he@arm.com>
-	<877bhdnq6n.wl-maz@kernel.org>
-	<AS2PR08MB9786F4DD05C54129615C33EDF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Frederic Weisbecker <frederic@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Derek Barbosa <debarbos@redhat.com>,
+	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
+	Daan De Meyer <daan.j.demeyer@gmail.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 03/11] kconfig-audit: Add the configuration checker
+ code
+Message-ID: <ayBLzl6zyYe1uLR6@lx-t490>
+References: <20261203224916.118064-1-darwi@linutronix.de>
+ <20261203224916.118064-4-darwi@linutronix.de>
+ <sashiko-outbox-250775@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -90,82 +86,79 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: Justin.He@arm.com, oupton@kernel.org, nd@arm.com, Sascha.Bischoff@arm.com, lpieralisi@kernel.org, Joey.Gouly@arm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, fuad.tabba@linux.dev, seiden@linux.ibm.com, bigeasy@linutronix.de, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-250775@kernel.org>
 
-On Mon, 14 Dec 2026 04:15:23 +0000,
-Justin He <Justin.He@arm.com> wrote:
-> 
-> Hi Marc,
-> 
-> > -----Original Message-----
-> > From: Marc Zyngier <maz@kernel.org>
-> [...]
-> > > diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> > > index a148e80d0aef..6b5587330ae7 100644
-> > > --- a/arch/arm64/kvm/arm.c
-> > > +++ b/arch/arm64/kvm/arm.c
-> > > @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu *v)
-> > >  {
-> > >  	bool irq_lines = *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF |
-> > HCR_EL2_VSE);
-> > >
-> > > +	/* Leave WFI to reload the vPE after an IRS enable change. */
-> > > +	if (vcpu_get_flag(v, IN_WFI) &&
-> > kvm_test_request(KVM_REQ_RELOAD_GICv5, v))
-> > > +		return vcpu_can_run(v);
-> > > +
-> > >  	irq_lines |= (!irqchip_in_kernel(v->kvm) &&
-> > >  		      (kvm_timer_should_notify_user(v) ||
-> > >  		       kvm_pmu_should_notify_user(v)));
-> > 
-> > Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
-> > doesn't seem to require this stuff. Or does it?
-> > 
-> 
-> > Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
-> > doesn't seem to require this stuff. Or does it?
-> 
-> GICv4.1 needs this too. I reproduced it on a GICv4.1 host with
-> WFI trapping forced and halt_poll_ns=0. A Group 1 vSGI failed to
-> wake the target vCPU in all 10 runs.
-> 
-> The target enters WFI with VGrp1En clear. Another vCPU enables
-> Group 1 and wakes the target thread. But vgic_v4_load() returns
-> early while IN_WFI is set. The thread can go back to sleep with
-> KVM_REQ_RELOAD_GICv4 still pending.
+On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
+>
+> [Severity: Medium]
+> Does KernelConfigFile.parse() reject valid Kconfig hex values that omit the
+> 0x prefix?
+>
 
-This write-up makes no sense. VGrp1En is a host concept, which means
-that the guest doesn't know about that. Please describe the guest
-behaviour, map that onto the host expected and actual behaviours, and
-let's work out how we move from one to the other.
+The kconfig-audit tool just cares about whether the symbol is boolean or
+not, so the current parsing code was doing more than needed.
 
-But so far, you are just dumping AI gunk in your emails, and that's
-not acceptable.
+I've simplified the .config symbol parsing into either BooleanSymbol or
+OtherSymbol.  This avoids all the hex/int parsing landmines.
 
-> 
-> We do request a doorbell on GICv4.1. But the GIC may use the group
-> enables from the last time the vPE was scheduled (IHI 0069H.b,
-> section 8.5.2). If it does, it still sees VGrp1En clear and may
-> skip the default doorbell for the vSGI.
-> 
-> On GICv5, vgic_v5_put() doesn't request a doorbell at all if the
-> IRS is disabled.
-> 
-> I'll handle both reload requests in v4. I'll also fix the race on
-> v->arch.sflags that Sashiko pointed out.
+>
+> [Severity: Medium]
+> Should _map_pattern_rules() skip symbols that already have an exact
+> SymbolRule?
+>
 
-No.
+You're correct here. For below policy:
 
-Please stop responding to sashiko, and fix the issue at hand. Please
-stop posting patches until we have come to an agreed solution. This
-trend of just sending a new series every day has to stop *now*.
+  rules:
+    - name_pattern: CONFIG_FOO.*
+      expected: disabled
+      severity: high
 
-	M.
+    - name_pattern: CONFIG_FOO
+      expected: enabled
+      severity: low
 
--- 
-Without deviation from the norm, progress is not possible.
+    - name: CONFIG_FOO
+      expected: neutral
+      severity: low
+
+with CONFIG_FOO=y, both pattern rules matches the symbol, and
+_map_pattern_rules() will report a conflict and exit with os.EX_DATAERR.
+
+That's the case even with the exact rule override above.
+
+I've modified _map_pattern_rules() to exit early if an exact rule exist for
+the symbol in question.  This fixes everything cleanly.
+
+>
+> [Severity: Medium]
+> Can _find_pattern_rule_issues() silently pass an expected: enabled
+> PatternRule when zero matching symbols are enabled in .config?
+>
+> matched_symbols is set to True before skipping symbols overridden by an
+> exact SymbolRule or a higher-priority PatternRule.
+>
+
+That is by design, to let exact rules override patterns with expected
+enabled.
+
+>
+> [Severity: Low]
+> Will args.config.resolve() break piped inputs such as /dev/stdin or shell
+> process substitution like <(zcat /proc/config.gz)?
+>
+
+You're correct.
+
+I was using args.config.resolve() to show the _absolute_ .config file path
+in error messages. Thus, making the report clear from Yocto or Debian
+packaging scripts logs.
+
+I've now used args.config.absolute() instead, and it shows the absolute
+.config path without breking estoeric inputs like /dev/stdin or shell <().
+
+Thanks!
+Ahmed
