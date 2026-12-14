@@ -1,81 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280950;
-	b=24Mxuc8uM4DNuonk3xCcpfzL1mBt5B+qMscGtZlWF/DjeAv8Wkx4l+Qk2SZ2aaL5wH8/
-	 AJQJHk43uHSP2XTjzJX/fxS/ejWJItn6pLpWkfCVmHpcwR90ZNHzO+bocdh1hry1bNvMd
-	 qS3hyt9Eykxiq6eXJKp3SjplWL4sYfD58H4dTbqgRNtjCb7+6SG1GHGbf2bhFdHQEzScJ
-	 blbKAT7EUG3eUZSA3TAOmEctYlg+YuUroTbCc89gEGyt5Xn9zsIHcx7j0exMrle2b+J+w
-	 z762YGjnwkJG+c6RKQWUnFGiq2qSkV2XWiql0eFgJYuyRTWmJ6BhzGxdtKb08Wpmzxw==
+	t=1797281029;
+	b=j02BTyv1qdz4X6zK+5eu/n9ibQH5vNe4C7E8rrkrh8CAEbj+6w+p0GaXxsEOAHf2nljU
+	 L7NMGX61usgTrT8udUWLRAJsMS03hEB73VAs3L/awlTeqiZl4Pbmqa5nl2Mg4oOysjzES
+	 dT6YliaWIIJgpVv3DiwPo11OopcSu7b2Owz+M7dwEqBxwQAPikvdvlFyOcTqLL4uXgTWJ
+	 TAr/ewpE0I6yN1KSBTpR1IpFmho2rU/Ph9ce0kcyCF2UxzOUVEP9JFen5x1WzMZ6Rnia0
+	 uMwyPgEFjA2OSX+WtmpwHrSHEyhteyCqQTHwhL/V5Uw6YQLd2Tsa62vQPaK0b7XnxVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280950;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=Yyd7EZUHmH6cHhOG/cnir0kmNHBnxYBUQkR9GmxzGOA=;
-	b=L4mRcRFVZbQ0y1Yi294A5gd/6KVrdkvRYs2ozN0cPFgvXah53C4yhZYOx5xQCty8ksY/
-	 9Ybg+7kHwiSN0Aw+AlTzxeid5+2s1ADGxBT8CQ1S7T2pmIlLwfqSElhsW5kIWA8KyGSU8
-	 UkBw0aesQW9xsubDwslyjmAPtffFXBGKI7dW0BPxQ/QBmsWqp1BShHT1vMz0o60TCIObU
-	 5IjzaNBXawkTawzXZ8GEl4dzqjZy6GrfJCDBBzkME/lhJ8TPTgbQ1ye18YMTPjaFGKjtc
-	 WXOsXRP/VNI+0NpKeNwc2b4tSLRtUHI8vC2qzYwq/9dH/8Pz2beh3vTSgPUB7LEaYEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281029;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=oIRO5YWhFNXf/Iif2Yp/RmT636FkpiJ353LO5mSZJfg=;
+	b=vT5nvrWi1CjPDaIxxeroCUWE8OrwavF2uj6hU489Y5/MA0GT5FAjSoZvegQpc2VM5yje
+	 k5jse0hI8IeaQ6VRkBdb5BtxRJYfKDxKHSci1ZJZYmTfKapcG/irWRde7xjZi13W4gCsg
+	 Cdp4GRuJeoUpvp8+XN1nJXrrEFy8SNTQOhWbgXQeqsZFN/1gR82eGOecdihgWxi8A/HuJ
+	 Llw9hH6pNAwhMnVz917XIYhDqwoTLnZzxgVlOhWjk54k/sVFLwwDqaSRTQTd+SrJRqHPh
+	 Msm0BXRVIAjLYrcj6CKoUByZ+KjQN23GsJzWuCl7Y8/vIqOE86rbPsg1HRsi/G6FMSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pLFNmnte;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sXef1Lug;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YtMJbGHL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 801A2606A32D
-	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 20:42:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 801A2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB65606A31F
+	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 20:43:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pLFNmnte;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sXef1Lug
-Date: Mon, 14 Dec 2026 21:42:25 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797280947;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Yyd7EZUHmH6cHhOG/cnir0kmNHBnxYBUQkR9GmxzGOA=;
-	b=pLFNmnteCW/DQpv9vvD/R7gM5U+ugxcVcs7vSax8LLLy9nONa7NeORnA7hquUEkxhxZDF7
-	nd2kdXKP3a/ajwgoGvfUSh9irTUehv297734mwRfXfa8E6pnhDLkN+5MDrjcuIZfBrGXC+
-	3A3N/u7xuM2LdxxTAedCUsY1m2QYhU53m3YxDgEtkQsQurUpXZNCIHlGBSo1w6w5APkDis
-	mlbq34TSVw9HE4xnHxczk3Qd8hpLqk6tNosjCx0cqjkdcz228QptBcNbANNKqy6RK+hgCG
-	RqQlGSYhrcyReCn3QJVtU6abwqE5sMstfjaO/hIcq7wuiGNf3VB4sg4UjrA/Mg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797280947;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Yyd7EZUHmH6cHhOG/cnir0kmNHBnxYBUQkR9GmxzGOA=;
-	b=sXef1Lugm5xX1UPbOx9t6c6VdhkXfIjE+FX7UJUl1S7x4qylC4b0DyASLxhuA7obOm7FhR
-	q4pFiWgM9tEX01Ag==
-From: "Ahmed S. Darwish" <darwi@linutronix.de>
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: Julian Braha <julianbraha@gmail.com>, Emanuele Rocca <ema@debian.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Derek Barbosa <debarbos@redhat.com>,
-	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
-	Daan De Meyer <daan.j.demeyer@gmail.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
-	linux-kbuild@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 10/11] kconfig: Introduce auditconfig target
-Message-ID: <ayBUsSVrw2_sr34f@lx-t490>
-References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-11-darwi@linutronix.de>
- <20261207-glaring-apricot-spider-d2bbc5@l-nschier-aarch64>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YtMJbGHL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 819911F0156A
+	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 20:43:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797281029;
+	bh=oIRO5YWhFNXf/Iif2Yp/RmT636FkpiJ353LO5mSZJfg=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=YtMJbGHLDAfv0XRgtSwYAd3whzL2bvLQ2Tx8qlXGsegdUHlGoSpf4oufeNQjZTOw2
+	 KqyT8fJFn0LZEn9+NyKCcEx4TuqyUV7ry1rdsyu+/IiF/QfOxNAH2PydKhupemBJrh
+	 pwjZYWQupDualPb4Zjyu5WNAdpVMV1gpargDqLvNCijl4G1u6zb+tj1xp2KRSRGfs4
+	 l1rQ674NpuNXXD6ieqPehouRW/U9Tfuyk2GmXzP1f+EC1DPpjVu16T+Fhsotu7feav
+	 ym6daf42HB5jTBeSCIxgX1SwUx94YON+z1v4rYjFpDDRjy2qgwGYixeuuZYqHT+aS1
+	 R6wci+aYF0djw==
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so4058158e87.1
+        for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 12:43:49 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHjVph9qzcX2oABYQytCCJwwSiD334+BddEOHXKW9xe2b78V5py0XcclWbcyAX4UkPz8osgl5JW4GHkLKW59w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHfxicpWBhz/z6KE+B0Lbppz6c/Mm3LIcqiwfeVdCDIfk+H4+O8
+	T1+SNk8vWsvHvobA4ZBw8Qm/fW85a7ifmYZeglKYSD4Zqy0hr5x23chqZM5WvDYyS4NyzEpAFEo
+	rxZHklAhr4734xB3779/FsK1wsG0rDJM=
+X-Received: by 2002:a05:6512:1192:b0:5c3:384d:e2c4 with SMTP id
+ 2adb3069b0e04-5c5189d8f2fmr1989787e87.61.1797281028306; Mon, 14 Dec 2026
+ 12:43:48 -0800 (PST)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -85,36 +59,67 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-glaring-apricot-spider-d2bbc5@l-nschier-aarch64>
+References: <20261213093103.176418-1-shanshanzhang711@gmail.com>
+In-Reply-To: <20261213093103.176418-1-shanshanzhang711@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Mon, 14 Dec 2026 21:43:35 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnGKRRcsR7JRXGT6A0G=BRc9-GTenYv_9AGM345z+3=fw@mail.gmail.com>
+X-Gm-Features: Aa3M54qCRp2G05fI0uQCmnLuO35LZbCDbYt5d_AWtFrChGk1opK7kgW5aWeOh9U
+Message-ID: <CAD++jLnGKRRcsR7JRXGT6A0G=BRc9-GTenYv_9AGM345z+3=fw@mail.gmail.com>
+Subject: Re: [PATCH] gpio: uniphier: Use raw spinlock for register updates
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: brgl@kernel.org, hayashi.kunihiko@socionext.com, mhiramat@kernel.org, 
+	bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org, 
+	yamada.masahiro@socionext.com, linux-gpio@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, baijiaju1990@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 07 Dec 2026, Nicolas Schier wrote:
+Hi ShanShan,
+
+thanks for your patch!
+
+On Sun, Dec 13, 2026 at 10:31=E2=80=AFAM ShanShanZhang
+<shanshanzhang711@gmail.com> wrote:
+
+> The UniPhier GPIO IRQ chip implements .irq_mask(), .irq_unmask(), and
+> .irq_set_type(). These callbacks run with the IRQ descriptor raw spin
+> lock held. uniphier_gpio_reg_update() then takes priv->lock with
+> spin_lock_irqsave(), which is a sleeping lock on PREEMPT_RT and causes
+> an invalid wait context.
 >
-> Personally, I still don't like turning kconfig-audit into a make target.
+> Protect register updates with a raw spinlock. The lock only protects
+> short MMIO read-modify-write operations, so it is safe in atomic
+> context.
+
+Makes sense.
+
+> Fixes: dbe776c2ca54 ("gpio: uniphier: add UniPhier GPIO controller driver=
+")
 >
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
 
-Yeah, that's why I moved the build target patches to the very end ;)
+Weird newline?
 
-> But if it shall come: Wouldn't it be possible to have a seperate
-> make-entry into kconfig-audit, that handles these cases from the python
-> code itself?
+> @@ -62,12 +62,12 @@ static void uniphier_gpio_reg_update(struct uniphier_=
+gpio_priv *priv,
+>         unsigned long flags;
+>         u32 tmp;
+>
+> -       spin_lock_irqsave(&priv->lock, flags);
+> +       raw_spin_lock_irqsave(&priv->lock, flags);
+>         tmp =3D readl(priv->regs + reg);
+>         tmp &=3D ~mask;
+>         tmp |=3D mask & val;
+>         writel(tmp, priv->regs + reg);
+> -       spin_unlock_irqrestore(&priv->lock, flags);
+> +       raw_spin_unlock_irqrestore(&priv->lock, flags);
+>  }
 
-The Python tool already handles all errors through Python's argparse.
+Take this opportunity to convert this to a
+guard(raw_spinlock_irqsave)(&priv->lock);
+using <linux/cleanup.h>.
 
-The extra Makefile error handling was there to make build target errors
-more oriented to the make invocation, instead of to the Python tool itself.
-
-Nonetheless, in v3, I'll just let the Makefile code be:
-
-  auditconfig := $(PYTHON3) -B $(srctree)/tools/kconfig-audit/audit.py
-  auditconfig_overlay = $(addprefix -o ,$(OVERLAY))
-
-  PHONY += auditconfig
-  auditconfig:
-   	$(Q)$(auditconfig) check -c $(KCONFIG_CONFIG) -p $(POLICY) $(auditconfig_overlay)
-
-This will hopefully make this patch much more pallatable.
-
-Thanks!
-Ahmed
+Yours,
+Linus Walleij
