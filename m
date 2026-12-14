@@ -1,83 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269371;
-	b=Zmy6h5JIp6mM3zMKGQMdKRx/pw67/2UF+Kl5X1xwlOv54o2ERcTY814l0dspcEhyWPpX
-	 55CuQma2wJ1gFWp0g10MaWpkNHyZQQvqptrfAar+try9XE7rLmsNKCEWJQeHa6CIvpJrs
-	 ICRZ7Dpvsif2cwc8N8EcFAoxTvJlJkSQFsdNHz6DFY6sB7oP7ryj3T1T7pRIkugyAGU2q
-	 hUcnfosS8TM/O7ctHyo09u0N8DjQfjo/WZnEhSIb9u+J33Y0LDaBwkWIgwdJrEHiOoQ5X
-	 AmX9yj1I1grdxUD+EPzZj1qzZ4mWp4KdVjKEfoFlUQLybbZ7YOjpl9cMfdmMBpMXBeA==
+	t=1797269384;
+	b=PXXpm5CLynL1A0ShzFMI3y32g1VqWj+Vsg8Sef0LlJXTlSWRK2Xaf73BadyZCVJAkDlt
+	 oKCuNB4A39o/BSy9RPz3aCdvV+0RzF5w3K3jUQXIi+NHCDFJUT5q+u1OB8WRWv2pjCdGI
+	 oGqiUVhBu83QCLQ/s8va275dtS/nk/gbiYZfbzDLJvvywNZOnS4FQHiCLVpGu/Di3+dLy
+	 ts+fQ+zg1O0nE9hQ8xiEtBkxSxde05+zYZB8d0LPa+QCPnvrreQFGO6vdqS72zg39a4AR
+	 sszAihEdUDDr2J+r+pBWw60cHzd/StkfoRTS1Pjd7BF+i/Ji3V74JKB0y8FvwYS/wbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269371;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=ZFvlVmldTYQfF+dMg/KYIBedurOVhc5C3Yok86QgLgk=;
-	b=DQ03zYxY1pDKKX5+ebvvhakGhcx9Ww2RraZcEA6OVqn/fib0gWdVX/kqC1fUKXifxFAm
-	 5IbbzIGYGws6/+DyLngvRZnAunW5/aCAuJySEoUfkggQiq16WgYcSOitgl0aniezoGBKt
-	 0jygtqZ4hQ2fCLInDdIyYjVeU7Gddhk//kO0himlloSkim0sJHE5bliKANwTt77aCNVPc
-	 QBYlvva6anuuTqpHHuGfk/IRbWmlrc7HKaY+WXLXezQBZP/HQgj1dMCDVHPcdpKQ6mRxs
-	 WE0N+osU2gSaxeITllMYJhT2zX/xAuGXnlY9OL08jYhqSBWjEsNHjS3t/4w06vS2wWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269384;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=i6OvAUbt/w/AofwkXirpAPaJ+x8xsr/3IMMEOABuB0w=;
+	b=2M82aqtupvJPsurSkr4OZ/nzdjdDe9G8ajzxYxBroUz9aelWnnqFp6Jv+9s+owr4bZNz
+	 FlM416yj1jLK7Et9bJ00SNP1IYs+jcXUaqZXp+bRO+daTHzZs+gpZBNa2xvL3LBjA6TxH
+	 +CI8naCWAdEi61PjaMgEMniojK/Gqd/zIAl4rP1TI5nNC3TRZ5kQos44xnGpdHCgZ+Yxx
+	 ItmXAlNpKNDQzFxpwOpcgPlDja9z3yGsovg+uJQ/QrCEdEX598q3Zqd3HFpOFYsRWjnat
+	 Hhkg8q85plVxTB+EIG6gmBW2T2c9AowaPPtUX6ul4yMoBhO0l8/fDLGfL2X2wEx/Aiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ULakAvHN;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xEwUPGfE;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qr7a2dF4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7794F606A327;
-	Mon, 14 Dec 2026 17:29:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7794F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3527A606A31D;
+	Mon, 14 Dec 2026 17:29:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ULakAvHN;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xEwUPGfE
-Date: Mon, 14 Dec 2026 18:29:26 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797269368;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ZFvlVmldTYQfF+dMg/KYIBedurOVhc5C3Yok86QgLgk=;
-	b=ULakAvHNlAs1s6vXK19aGtmNqTw7zlyvs9ajlLn2Ulqya9915IzvEUgWiy6ulWO8RN2aAv
-	hgHL/CKMvyVNZSzWJBNu2YYy81AWnGXDXEOAEOkqMMyMoJ9qIBeKT+xwdks8vBCvd1PJt7
-	T+R+I9FAfB/GQV0VopdVOItV8d7knzS/kuqw83F5dZR0VccFAt4FBwxx8qJdjB/oqBgkgZ
-	ma7ocOFoZcehnTdKzUMPPdSdkVajQNTKrPz3zKrckgVsQyo0MxOmn0VWdhUtJRIrtC+0RB
-	OqT2q+/SRDBLvA/9AyBunlCGshkfoOeevV/IVC3U1BmcqJcPtZphJts2tjtH9g==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797269368;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ZFvlVmldTYQfF+dMg/KYIBedurOVhc5C3Yok86QgLgk=;
-	b=xEwUPGfEoSqv9Cm+Dqv9+MqJ9vT4mhrBPtTMZhRlOheuKEHDL8M/KQ6tsIidMMMDT6fdVu
-	sY/kyLmazYohA+BQ==
-From: "Ahmed S. Darwish" <darwi@linutronix.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
-	Julian Braha <julianbraha@gmail.com>,
-	Emanuele Rocca <ema@debian.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Derek Barbosa <debarbos@redhat.com>,
-	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
-	Daan De Meyer <daan.j.demeyer@gmail.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 02/11] kconfig-audit: Introduce a PREEMPT_RT
- configuration policy
-Message-ID: <ayAndg-6Zbfev4MI@lx-t490>
-References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-3-darwi@linutronix.de>
- <sashiko-outbox-250774@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qr7a2dF4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C53AF1F01564;
+	Mon, 14 Dec 2026 17:29:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797269384;
+	bh=i6OvAUbt/w/AofwkXirpAPaJ+x8xsr/3IMMEOABuB0w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Qr7a2dF4H7TjgvwR3VViHAFrvS9g25tYDR6WupOu4r3xi4cAEzIfl/wcJnlElfKx4
+	 bXmWzpnuZoa/DaLBMLvBkj5AkJgzPAQrxnjrQmiKDImjREYLwGB1o4E9FJKGLx4sRI
+	 YhJSv4SRygxyAveh3g9CVfu1asf1dCKsOO2ag0DFmy7VY5qFfn3unSrQCid+fWRxmG
+	 KneUrmiiCvwJOyyUGYbAiPXufZSSxwSfEjsi/eo2+JI4B3jX6LSXTDDOVhGH9DVbgN
+	 WPBEaNfkeiYLZJQ1NTGBaukJzhUDS6XYPQq61WujWdWeJEKzD2LiseN85RdywwMus/
+	 x8wd1wJie7CUQ==
+Message-ID: <sashiko-outbox-269153@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v16 54/58] sched/deadline: Count a task that departs as
+ its CPU goes offline
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <c16a2707cd7d1ca048663264b1896fd46eed2b28.1797258820.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <c16a2707cd7d1ca048663264b1896fd46eed2b28.1797258820.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -87,47 +61,98 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250774@kernel.org>
+Date: Mon, 14 Dec 2026 17:29:43 +0000
 
-On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
->
-> - [Low] kconfig-audit: dead docs_hint anchor for CONFIG_RCU_NOCB_CPU
->
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] sched/deadline: race miscounts unhashed task dying in
+  dl_clear_root_domains()
+--
 
-There's a patch that will be merged mainline soon which defines a docs
-entry for CONFIG_RCU_NOCB_CPU:
+commit ca4b1d7d64643e17df6a0c3d46c4fcc503b1dd6d
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-    https://msgid.link/axbrtasNDcyFrK6G@lx-t490
+sched/deadline: Count a task that departs as its CPU goes offline
 
-That patch will definitely hit mainline before this kconfig-audit patch
-queue.  So, the docs_hint marker is valid.
+This commit marks deadline tasks that depart during a sched-domain rebuild
+in dl_bw_skip_gen so dl_clear_root_domains() counts them on the CPU the
+task-list walk would pick rather than relying on their recorded dl_bw_cpu.
 
-> - [Low] kconfig-audit: SPDX-License-Identifier placed on line 3 instead
->   of line 1
-> - [Low] kconfig-audit: unanchored CONFIG_NO_HZ regex in preempt_rt.yml
->   over-matches
-> - [Low] kconfig-audit: preempt_rt policy flags CONFIG_SLUB_DEBUG at high
->   severity
+> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+> index 9890d2bb8abd0..a9b8e9f3bcc3e 100644
+> --- a/kernel/sched/deadline.c
+> +++ b/kernel/sched/deadline.c
 
-ACK.
+[ ... ]
 
-> - [Low] kconfig-audit: preempt_rt requires CONFIG_EFI_DISABLE_RUNTIME
->   without EFI
+> @@ -4976,15 +5011,25 @@ static void dl_clear_root_domains(void)
+>  				goto left_out;
+>  			goto count;
+>  		}
+> +		/*
+> +		 * Count a task marked through dl_bw_skip_gen on the CPU the
+> +		 * walk would pick. dl_task_depart() or dl_task_undepart()
+> +		 * marked it while the sched domains were rebuilt. It was in
+> +		 * the class then, so it ran on a CPU of its mask. The mask is
+> +		 * read without the locks of the task, as above.
+> +		 */
+> +		if (dl_se->dl_bw_skip_gen =3D=3D dl_bw_gen) {
+> +			cpu =3D data_race(dl_task_count_cpu(p));
+> +			if (cpu >=3D nr_cpu_ids)
+> +				goto left_out;
+> +			goto count;
+> +		}
+>  		/*
+>  		 * Skip bandwidth that an earlier rebuild dropped. It is not
+>  		 * counted now, and its release removes nothing
+> -		 * (dl_task_release_bw()). Count it anyway if
+> -		 * dl_task_undepart() asked for it through dl_bw_skip_gen: a
+> -		 * boost brought an exited task back into the class.
+> +		 * (dl_task_release_bw()).
+>  		 */
+> -		if (dl_se->dl_bw_gen !=3D dl_bw_gen - 1 &&
+> -		    dl_se->dl_bw_skip_gen !=3D dl_bw_gen)
+> +		if (dl_se->dl_bw_gen !=3D dl_bw_gen - 1)
+>  			goto left_out;
+>  		/*
+>  		 * Drop the bandwidth of a departed task whose CPU is inactive.
 
-We'll need some conditional logic for this. i.e. something like:
+[Severity: Medium]
+Can an exiting deadline task that was unhashed before the rebuild still be
+counted in the wrong root domain here?
 
-  - name: CONFIG_EFI_DISABLE_RUNTIME
-    expected: enabled
-    severity: medium
-    condition:
-      - enabled: CONFIG_EFI
-    docs_hint: config
+Suppose task p has dl_bw_cpu =3D 0 in rd_old, runs on CPU 1, and is unhashed
+onto dl_departed_list before a cpuset rebuild moves active CPU 0 to rd_new:
 
-I'll think of something.
+CPU0 (rebuilding)                 CPU1 (exiting task p)
+                                  exit_notify() -> release_task()
+                                    dl_task_unhash() -> dl_task_depart()
+                                      /* dl_bw_rebuilding() is false */
+                                      adds p to dl_departed_list
+dl_bw_rebuild_begin()
+  /* cpu_active(0), skips p */
+                                  do_task_dead()
+                                    set_special_state(TASK_DEAD)
+dl_clear_root_domains()
+  lock(&dl_departed_lock)
+  dl_bw_gen++
+  /* TASK_DEAD, skip_gen unset */
+  __dl_add(dl_bw_of(0), ...)  <-- charges rd_new, sets dl_bw_gen
+  unlock(&dl_departed_lock)
+                                    __schedule() -> task_non_contending()
+                                      dl_task_depart()
+                                        /* dl_bw_gen already matches */
 
-> - [Low] kconfig-audit: preempt_rt flags DEBUG_ALIGN_RODATA and
->   DEBUG_MEMORY_INIT
+Because dl_clear_root_domains() already updated dl_bw_gen, the late
+dl_task_depart() does not recover.  Until p's 0-lag inactive_timer fires,
+rd_new is charged p's bandwidth (potentially failing admissions with -EBUSY)
+while rd_old is missing it (allowing admissions beyond its capacity).
 
-ACK.
+Would marking already-listed tasks that satisfy data_race(dl_task(p)) &&
+READ_ONCE(p->__state) !=3D TASK_DEAD with dl_bw_skip_gen =3D dl_bw_gen + 1 =
+in
+dl_bw_rebuild_begin() close this window?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
+t.mathieu.desnoyers@efficios.com?part=3D54
