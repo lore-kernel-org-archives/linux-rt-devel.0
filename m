@@ -1,61 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274375;
-	b=QEIZMig0JiJynwgVDjNmYwJ1NLwArvitFE6SH8djuCbM6i2m7aMxzwTdYErt8H1IYYod
-	 V/JzCleOh0fmSOLet85I5fjHyLw+Qs9AEDir4x4+bDcVfGyMS6XxblWxt91U4MTRs2yNy
-	 hRiS4ZYS6zQU9YhrE03qh5GmMZo30ojO6COyXGf1jb4Ep2i2OoOWqGzTEYAWGyGna8z+M
-	 2yvxN6rZ21EeHHR/vevwW2coQwCfSioWFjAf1yIPjMVXUDzH2+6RiNekF+WXLG/WWyo/I
-	 Xi6VrKoAQHrVkMk3IQY4X9Bp+pMenZeZz0CZt4IpSMz2nVdzq7EruhcjcS+8YIoCt0A==
+	t=1797274379;
+	b=3Ri7+hVdyuqJgQOH+aXAboNen3TDuKEZhVQ5qoNjbasnAh7umekQaDFQh/9X/b0bn8xL
+	 x1Oj0XvhhGnXvnz6GUh7gCxk5s3+CPiGkA/GS0sBNbAjYzWWCn4TDbest36C9C+9g7RK6
+	 7dYshmbQvW+c/pYIlSjVl6GQefztjDkT9aYj8Un78DSSydXCzx/HBUw52k+iMGHcReLYq
+	 ohmNrEhwa+blpMULlcxsasxocWruWhPnnbbAXF258CM5EyYjvxeSq7JsK9pNxO7UTSxmH
+	 IC2BVfhBKPVtFOYJKDFO2Batb6jmc0dQOu8DH8Tdaq3u30DmmnKkj2RZ87OjE8iHxCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274375;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HrmYH+Jkp7WP3y8IUEu0Fq0PN1Z1SKQXOekwxSxjrGU=;
-	b=bjTW6OrlzuNdW3T7ZvsaCAXjs+1Z6ceZGcyCIxkg5VdsGCMWNqabX9+1RO478S/OuvSv
-	 1kNnEaV9xkReMYbITbtLZVLVfSWViWGQS2/rS3T+gs7Qm4Y9MX3lx0gqXedv1OeZJCW+M
-	 DBhkAa6tyB/mVyF/tLwOeBwSOM6DmuzSYrE2+xRduoyhV9zBcdDAP04VTV/+/rYHpLqud
-	 4IZcaEUr7mN1TWlLNUJRP8hi01n+faotep5OnwALr1oLhm/xkWVvDsrxzHA66wSTB2nPW
-	 BC5bKKMeRc4VXVFpG78UfsxvE0m9FaYwyO9/UlBtTUpxklc00VRhCgXtAOguvW97pyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274379;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=/wgbGu5oLbk7ijOiXn0oZFE7R5q/ZEiWC2ywU9tz5CE=;
+	b=4UwFy0ThceRIQkRFVDyMNhLYAyZd8i1zDEa/wJ37qNE8JexdHlVCszWMd4+i2HE/A0ih
+	 D8vHGdZ/G/rC/FPV7/il27LoHSVIUtJOgdgfoYEHhAhY2rv6a+nCUghzO1skcCOQzOzde
+	 mYOgL2UYoui2AAyw7j4wUiXfDlhTvlWH+S1YQoDPGXw4xJVd9W/RdTigdYXNFjmv+1plF
+	 +lMoZ2DOgyqsDogQsdOY7e+axgWfff1I5h/wQnGCM9/4+OVM1nm9Q2hm7mYvrr7dTkhZ/
+	 9UeOvX2MA99ee0JiHlTBBU1w9YmDifzqbdJ5jXj4FrF7q0PUrML4v4g8TSIoDmN9pig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oyfl28/l";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=DutPF52M;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA36606A31D;
-	Mon, 14 Dec 2026 18:52:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B415606A321
+	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 18:52:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B415606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oyfl28/l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5DCD1F01564;
-	Mon, 14 Dec 2026 18:52:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797274374;
-	bh=HrmYH+Jkp7WP3y8IUEu0Fq0PN1Z1SKQXOekwxSxjrGU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oyfl28/ljgKi01/Mw6NnN/5AdAW4+r1lzPG8jDwQWU2vqFXxahaPS40b+1SrL5I4Y
-	 9tfjDydTOoKn06JD0I4Ki21XiSp4Kd5ybObeWCYIL+sjxMbufMGKtdtBbmIg4OGrbA
-	 b4DZJspUy5l6lUz/Ask6CB/LUB6nhg01zbebweqXG/tFy9p9qI1Lbyi4pqfdMTQIg7
-	 U5gjtobAalNBPSQ1cim10cafzr91Heb/pwi4jokU/sskMycW+CBupRUNgSfBJMNmMs
-	 9D+0NSgFcqYiJIbIMY8wn20/EbGVtrVEabl0h9akl3h4xMr9bRky/JuHDu5cbuvDQk
-	 2k/T6BpC0B6xA==
-Message-ID: <sashiko-outbox-269305@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 05/10] mm: tell lockdep about page faults in kernel
- mode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Jan
- Kara" <jack@suse.cz>
-Cc: "Josef Bacik" <josef@toxicpanda.com>, "Chris Mason" <mason@kernel.org>, "Thomas
- Gleixner" <tglx@kernel.org>, x86@kernel.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, "David
- Hildenbrand" <david@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, "Linus Torvalds" <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261214-work-lockdep-nofault-v1-5-0c9180dc78a5@kernel.org>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <20261214-work-lockdep-nofault-v1-5-0c9180dc78a5@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=DutPF52M
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c55ee895fc8so312132266b.0
+        for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 10:52:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1797274377; x=1797879177; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/wgbGu5oLbk7ijOiXn0oZFE7R5q/ZEiWC2ywU9tz5CE=;
+        b=DutPF52MAJGRKGo69ihv7ZDUni9RU0F5mc+bQxFq26FD93kjs6ZFWilkOaBZ9SM89y
+         2kxtXqMbBW+s4nWiXEPFGEa1VJUvRuFFqACVSqmfjU/TDU+lCO/GZp4lXG8eV6P9dGd3
+         XEz5vMEqbuxqinJHPV7jt7yhh+t0BM/lHW62M=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797274377; x=1797879177;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/wgbGu5oLbk7ijOiXn0oZFE7R5q/ZEiWC2ywU9tz5CE=;
+        b=iU5SaGB8DX2sAy6i0aI0Jxqi7s5Jm6bxIgSloLjVbQAwsQmdsZN2AkfzFkGixlrNM2
+         Tqs4Y9WoiISF1gJfrqzX00qxpgBBLn59ofvyr0hOb8bwvcvkaWeM0qYOYUxdGH3RHgzf
+         e0ygs1YQ+1BU2sCcTGFJHBBebODkOaOPnZCc3aWOIDAGmD0WkztQBMHtikgavXSqG9cu
+         k/19ekbUc/qouy2xnzAKlsMmZYJO4VX0S9N5iL4tDMfxRwvbAH8stauyauXPmMeSolwX
+         9kkiAw5OcZ23oCc6cQtSQGTYuT8p2v7n90AYZbnh87GuXaat+9SdLynfpqImSiIvpf9g
+         sZ4A==
+X-Forwarded-Encrypted: i=1; AL+hErGOs3t1RYF/wImZGY9wCkl45MvrrLQIzRh/8XQdG7jV0nXHVbTICj4W9JjHVUEUT0yuevPe5WAVkezT1qFClA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/egI+CgWgJwAWMegFe8+b9ar779TEbyeuRNk+KzFaPoe03mcL0
+	v1rXuRXi303SZ4mbFbRg0OWlbblUCAYsep/1He0WioqedyVya1k1ffwy+W04zkQiqFKhoslUS8b
+	1ce6GtdQ=
+X-Gm-Gg: AZFdTZc/Rb/OB2crA8T0rd4EI741vPwDbzuMZIOkFLaosQqBxxIn5Ug27jXPDtPP1+x
+	jr9B6/KK/pFfaLjfAua6OpLxhyuomqbP0C9fenIdLspZtEU75jNhdH3SdXees+/1HtSTXOr4eAe
+	MKGbWMV/PmiqirqaZ7IG86a8flQIaAl3jwaRI8KeKYCJKsvpRs8fej+Cm0vZmJY2J4pBlrGKZl3
+	wyFcOnnC00qhDOcC+jgY8eXhzR95YFODUTcLPnUEoviCmK7e/sIKXvf5kLdI6b115UmT30zsCCO
+	lmPs7b/fPZnbwoXFKY9jI6IXm6Dov3sXAuamYiwdJIQTY7AfKCIWHXM6v+VEM1iE/r96gTjtQu0
+	OSqATqGLBjHRv43v6bhMGG4mHc4RkQXNkK3MjR6pVxXLz7vntNsW8AALa8hVKmjXb8PXSNjQwUQ
+	5PY3fJQhbH8JOZ2S3aUt192rrrkLeU63kR0F2GEpPWV948OlYQEOo4FmKRieT97ashRdSRKGU4L
+	y8h6BtFKO9HIoCwMf0GMZFYX0K+CA2cErJ9+fcSpScUQvnC48cBUqEdaWQkmMZMjtSh/QKPX1LU
+	CYFgBM26lVw0PFE/B26H/TQoKSjsyfaBQH4cT/w7lAwTvDGAS5IPW4P3lQELvPcIWGLZKrP26k9
+	0/UA=
+X-Received: by 2002:a17:907:944c:b0:c55:46d2:ad04 with SMTP id a640c23a62f3a-c55f3982ec0mr426346966b.38.1797274376618;
+        Mon, 14 Dec 2026 10:52:56 -0800 (PST)
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com. [209.85.218.50])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a5a71sm214561866b.47.2026.12.14.10.52.56
+        for <linux-rt-devel@lists.linux.dev>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 10:52:56 -0800 (PST)
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c559930c761so517387666b.2
+        for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 10:52:56 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFsDHmbLnLa90CjWLO1N5YOt57nkdLeSdjbh+809z5gzie/IhkmubdOa6t/xMWRPs/SAUQS5FgXzSOkspxh2A==@lists.linux.dev
+X-Received: by 2002:a17:907:c490:b0:c51:ab6:1c73 with SMTP id
+ a640c23a62f3a-c55f384cea9mr466715266b.23.1797274376076; Mon, 14 Dec 2026
+ 10:52:56 -0800 (PST)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -65,81 +94,57 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 18:52:53 +0000
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+In-Reply-To: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Mon, 14 Dec 2026 10:52:39 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
+X-Gm-Features: Aa3M54rod09SwOamxAWp4bzvJZxeybNbDfk6rOZy_4JsSLVgURuXPOSHPsjFtSA
+Message-ID: <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
+Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked locks
+To: Christian Brauner <brauner@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
+	linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mm: might_lock_read() runs before search_exception_tables()
-  check
-- [Low] mm: get_mmap_lock_carefully() skips might_lock_read() when regs
-  is NULL
-- [Low] mm: arch fault handlers miss might_lock_read() on kernel faults
---
+On Mon, 14 Dec 2026 at 10:39, Christian Brauner <brauner@kernel.org> wrote:
+>
+> I'm not attached to how we solve this. This was the most obvious
+> approach to me but I'm not a lockdep expert. So guidance welcome.
 
-commit a08e750ce21a018937bdbc2143398d50c93367d3
-Author: Christian Brauner <brauner@kernel.org>
+Honestly, I'd prefer something that works on a source code level
+rather than with lockdep.
 
-mm: tell lockdep about page faults in kernel mode
+Don't get me wrong - lockdep has been an integral part to getting our
+lock ordering working at all, but at the same time the whole "test at
+runtime" has always been a source of serious holes in the coverage
+because it only gets those common paths that actually get test
+coverage.
 
-This commit adds a might_lock_read(&mm->mmap_lock) call before
-mmap_read_trylock() in get_mmap_lock_carefully() for kernel-mode faults so
-lockdep records dependencies against mmap_lock even when the trylock
-succeeds.
+So it would be really nice to have some *static* checks that don't
+depend on particular hardware or configurations.
 
-> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> index 83b7d3ded0dc7..9cf9706c872b2 100644
-> --- a/mm/mmap_lock.c
-> +++ b/mm/mmap_lock.c
-> @@ -536,6 +536,10 @@ EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
-> =20
->  static inline bool get_mmap_lock_carefully(struct mm_struct *mm, struct =
-pt_regs *regs)
->  {
-> +	/* A fault in kernel mode sleeps on mmap_lock if the trylock fails. */
-> +	if (regs && !user_mode(regs))
-> +		might_lock_read(&mm->mmap_lock);
-> +
->  	if (likely(mmap_read_trylock(mm)))
->  		return true;
+The whole "lockdep didn't know about X" is just one random example of
+that kind of lack of coverage.
 
-[Severity: Medium]
-Can calling might_lock_read(&mm->mmap_lock) before
-search_exception_tables(exception_ip(regs)) trigger false lockdep warnings
-on unexpected kernel faults?
+I wonder if we could have our automated friend simply build a full map
+of "this functions XYZZY calls functions A, B and C while holdsing
+locks X, Y and Z", and then just generate a complete lock map across
+all architectures (and all drivers).
 
-Non-extable kernel faults return false on trylock failure and never sleep
-in mmap_read_lock_killable(), so faulting while holding mmap_lock does not
-deadlock.  Because might_lock_read() runs blocking deadlock and wait-context
-checks, it can fire a spurious lockdep splat or panic under panic_on_warn.
+And then statically see "look, function Q  does a user access, and it
+was called from P -> R, and P took lock X which you should *not* be
+holding over a user access".
 
-On 64-bit RISC-V, even recoverable KFENCE guard-page faults enter
-handle_page_fault() -> lock_mm_and_find_vma() before reaching no_context()
--> kfence_handle_page_fault().
+It wouldn't have to cover all locks - you wanted to mark the
+particular locks you wanted checked anyway.
 
-Guarding might_lock_read() with IS_ENABLED(CONFIG_PROVE_LOCKING) and
-search_exception_tables(exception_ip(regs)) would limit it to kernel faults
-that can actually sleep on mmap_lock.
+Hmm? Wouldn't it be nice to also catch those random ioctl calls that
+nobody actually tests because they are special cases that are only
+used for some odd thing that isn't run on the test servers?
 
-[Severity: Low]
-Should this also call might_lock_read(&mm->mmap_lock) when regs is NULL?
-
-When regs is NULL, trylock failure skips the exception-table check and
-sleeps in mmap_read_lock_killable().  Callers such as
-copro_handle_mm_fault() on powerpc and force_user_fault() on sparc32 pass
-regs =3D=3D NULL, so lockdep still misses them on the uncontended fast path.
-
-[Severity: Low]
-Do the open-coded fault handlers on sparc64, microblaze, and UML need the
-same might_lock_read(&mm->mmap_lock) annotation?
-
-All three enable CONFIG_LOCKDEP_SUPPORT without selecting
-CONFIG_LOCK_MM_AND_FIND_VMA, so uncontended kernel-mode faults still miss
-lockdep tracking in do_sparc64_fault() (arch/sparc/mm/fault_64.c) and
-do_page_fault() (arch/microblaze/mm/fault.c).
-
-The same applies to get_mmap_lock_carefully() in arch/um/kernel/trap-mmu.c,
-which UML kernel uaccess reaches with is_user set via maybe_map().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-work-lockd=
-ep-nofault-v1-0-0c9180dc78a5@kernel.org?part=3D5
+              Linus
