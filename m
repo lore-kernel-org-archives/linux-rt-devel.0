@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273567;
-	b=3evV5PjPgetY7EeKuWq+FvjNnEsL9ctNl4lHmiUojLaD5fsQ7avUG7GF/l5hSiQaDTP9
-	 O3NReIh6tIVTzTiEzmDICAIg32Vw7AgiNha1Lrmxs1U8asC1a+4VHw0JwVHyDHB2t3mvX
-	 VGmKpuyqe18+S2lMMyEFr6c2vw6U5rY/w4kGOaqP3+qAqnREtl0I31bkeq7P5Dx59t4p6
-	 Z9u68NX5LsFVc+u5M8fZDGQYHQ7hfH4eDgR/3ME3fzctuOHET7xdEMMxqg1IWGLJuCshv
-	 3WKE60hUV/4GyS9ywTtUjZyLiSkH/xWdgtzhMygTk+fGo79zMSPmmdldbC50ww4LA3w==
+	t=1797273577;
+	b=J9gZ/uA1vcus3b5I6cjYhpA+UZrLEY9Gdv00sEnSM4HGWRU8eyRwp1UvhYwgzdRNj7j/
+	 9Uh4sFJ9mT1hgNiMtMaWaZZHSGTFw84MxOfojX8CymQzEjtgImaP3NWMMk/PIhusRG/kl
+	 CY5M09LY5zjssrLUA9ifZ+c74nGOoZpbesygc40hZ+JSYmxzpwHMz1iXiqeRJCCUEOD7V
+	 2N8GDrORvQeMoZFu5MaVotFGQ4nW8qSm5xSU44XM0o+gTjLLmAE+fO1DbMoVM+ITrD0Nf
+	 LesqQVhqbRUn/ToB0jyCQRlhn7dFG0D4VCKkWtSKCohsOg+X9pu1j4i21oDqnZgl9Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273577;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0hdxFK586xvNZbow32L3YGxme9RbYzEBIE+FXiLTdcA=;
-	b=k4Pg9o3DbzHX/OwJ9WJ5JWWSUZ7yhwpZz4MYMuq7QowwKlL04mSHRYQtCARaVlYKZWBr
-	 DLuQOcHr7R+Ua/oWqvVhw82lbM6EE577MBpS53ih1Qo+EC6uE3yBxfZt508FFfr1qcMH6
-	 kwVh7C+Y09CrPfQytvq/nrr4J87U9B6JKwBfrRAC7FIwpt1lzEHz5mNOkZL7SUWcZQkIm
-	 3KJGwbsGIrThKT758fsEHhHQnfJmXRJQZFwtmDlKSUY1O2TiL/73cV+ErJ1TU+SxCrSeN
-	 k8sterQEVxPJMpAd4fcNI31jzKpTPifmQ8wfRTQQEHUKQopI8UYddNMnk6mtPNzGn1w==
+	bh=eoLgawF6+9TCKCq03cFe5BeOw9mayPIUGtHYhMgFFbs=;
+	b=3mXTcOkyqF8RNF3GTD/VcKfF0hm58jyOHJKqlXyxQGId6Tn+mVxmCQ2wI8BHbXtFbHuL
+	 lI8XN22Ms84XTaE0n1XbnyyldF4W4xVlSZxuoM7c49mWXYETkrjAPIJsWgOieQADdyP9O
+	 trg/zPxs5rerA6CB22uoqWyjLNxgYLRIEeLEp1Np01TMrhi/8EZRaF1pwDOxR0FNhq+pO
+	 gwXC+BxWCu6rlMgcb1m5c01mqFnzHAWAST7tgGeckaVH6eKFbVj8KJG12ola0gHVytH9V
+	 Fi3Pb7AoFE9c5qYL4Xqc9fn6dMiHw9jOCz1/6lHNZ4r4FCFRwXlADRNcVAzTBifSh+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jFRnPv/d";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Moio3WQu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7AA5606A31F;
-	Mon, 14 Dec 2026 18:39:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B10606A327;
+	Mon, 14 Dec 2026 18:39:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFRnPv/d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A20DE1F00936;
-	Mon, 14 Dec 2026 18:39:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Moio3WQu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CB121F01569;
+	Mon, 14 Dec 2026 18:39:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797273567;
-	bh=0hdxFK586xvNZbow32L3YGxme9RbYzEBIE+FXiLTdcA=;
+	s=k20260515; t=1797273577;
+	bh=eoLgawF6+9TCKCq03cFe5BeOw9mayPIUGtHYhMgFFbs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=jFRnPv/dCvYdgKlWRpcyv1H0bl5OFWkcDlcMwne4bYpt8B0e1w5Tv9XpKOOqTGBt+
-	 JvFKns3qMjjbjlFUc5KX2i081SAfAydAmwBz0Ehxxcex2k/IDNeQOhx0FvdLkflio5
-	 zHVig9NL7YiMT4b8DQjZJ5QnceE4THK351R63KePqNWyd+uD741qM9xhjo7tlAgPPP
-	 T2uYCdBlFHCk8yyHDEw6EsaQfN5hju819o+18kJUo0lUVJJmjSAIVqsHk/vBklykF5
-	 OKuTW6cgrp9iCgAuJFo4TKFQpIglRf+kNncgLdugFLG9dKRMzquMNaLOzdB1bmPN6V
-	 sh20R7QICr5iQ==
+	b=Moio3WQujCG5jqwZIQTiq7yMn6XQriRzMXZot31x2zC+yiAJ8YeoCFyWccNhLSrVs
+	 nXH4FR4qtZXqwPPkugL2lOV+y4ekG+LUluMARSSOG3+zUIN5AtrdCAds0ADMn8tzzA
+	 2jOPWYUx2ImWGDP4K5BpYauT/LIClBFbN+EZhyGIXJI1/Ql9ebx12IdwotlVSGmHTc
+	 mEPdDtre4FiIIdvVm1CC+hXSqT/7V+oyaDc9/jbcc1eAMxUA3lVrMyLPg0z8sG5bO/
+	 Q8ePJVMzIaeTJXVkY4HSIBPoFxRtpbLBKO1JW8L3vGSE1OQwA0vj67zQrI3IsetmG3
+	 2z/dqXZc38EUQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 14 Dec 2026 19:38:20 +0100
-Subject: [PATCH RFC 07/10] lockdep: add lockdep_set_nofault()
+Date: Mon, 14 Dec 2026 19:38:22 +0100
+Subject: [PATCH RFC 09/10] lockdep/selftests: test the page fault wait type
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-work-lockdep-nofault-v1-7-0c9180dc78a5@kernel.org>
+Message-Id: <20261214-work-lockdep-nofault-v1-9-0c9180dc78a5@kernel.org>
 References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
 In-Reply-To: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
 To: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
@@ -68,155 +68,221 @@ Cc: Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>,
  bpf@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5119; i=brauner@kernel.org;
- h=from:subject:message-id; bh=S800kD6L08/dWcrcO1ZaZD6bsAziHpedhNxTeBlDW0I=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDe0GEumfSBGfkco1BLzkH4VzoJrTXvKiNMo1
- hcNQfnAac+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3tAAKCRCOsFbVPuyx
- LShJD/0bZKs+XaMr5EyWMrBqFjA1H8wE+gjZ4EKE6oLUX69Zr6kSshZh0QOVlKq9LX24UN1kk+V
- VXbGRmxenc5q47DWwS+yjzmIkw+f5gMErnORswrn89DY3IOQz8QRqvb/4Psh8JfG5TcnMB9HkL7
- Wc+yBG+NkF4SptOvPh/U9hfHPC6vwh/ulXAJ6X28bqmCNlSthFoaWIcrdDfNjO6Bo9Km7RTsfbd
- xafIGT7AJnmZcitWd6IUu0IJZeMwDF0o5kT8URD2wEVOvbc8ictygSGDD8qAmUpiEa1/Q7aN3zN
- FHpJ26trGFDRzvJqbmCc4pnnCynKFxJ2qNfHxws/KdlLr47uGHNQF0vwVOwrYpbttO04o2PDEpM
- oRpMilEq5gok7XWs7OS9zsrtlonXWyYDWMIQprSxXnaSJ5jjQn3ac3xtwmdsKQJ937Kd8QXwSP6
- B07mwTcbCINgdsWu85ZXR7BOhjbw3TvWTvVyrP8TbWvzSudvQ8vaQKyi14ws5exIqHNc60cmkW+
- 7a4hEWH5wzZWKnxswjOivRH+aDRxbD2jpS7Oz/0vIeQ0YxhQagyRZBFpK5MGzMU5qBLC7cstrXp
- 1zbGdIHrSDyeo5mQfjypd2kpsQYURF0BjVsh2aOXfQQvnr9LNHC/J66x7p54mI8VRo56XP8eV6O
- YeJaS06vKxgKFuQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5448; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=mwtuXjxR2cY1oCiXWDtyDKLXGNtECM4d4HsJul8SIZ4=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDe3YNw4lFI2uslZY91JYcgsWzQY/XwSYXwT/
+ 20/lJpZWGuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3twAKCRCOsFbVPuyx
+ LQ+OD/4s2tRYmWp4ltPFuVulJktjtA6BJmVuLWDF6jAJ3c3HzeVR1V3rhPeYr5p2Qg57Eg4zy5y
+ tt6VLWT0iOAuyQqvT/ZrVeLuYRJaq30YVbBxOfIHin9wcW5vWGL9mD/NL6KG+xTeR6wsiMgEjPv
+ XPVKfo/jPIh32sn9jKMs8MPcb9IhSf2Qk3LZOZ7LrEDF+5+d4wcLl+iEqf9bo5ei8kdx2HOuGYl
+ 43/dr6AQmFhMXj2jT2+bObm1m3SYdbj6UWCEdZekZWdwnVlpq66QESJz064f5A7CZjE8QozOryj
+ Hq+yhaZaAbeQcPhiasU1mxgCtZP4lJiWdvOA69+ANzIJLnXxahYI++cjydyr2HhKiVE1r9sL2mo
+ 9x+MbFlmsEL+HezqgSDz2Xozu3RO6Wy6c/j5pkJkYUCtTG95thye4o2eKL5wW+Bn3rriYWCk3UT
+ QhqEEZtne9WtoCYuDiLzVWAh2uC1oycLwZKFSbUjok8/NpAULNqy7ezEUNtJnn2cXd5eH/jSU/h
+ Vfh/Ho8vooo9AjrDnbvaQMhjQ1f1VQXK0LGzw/N2sCf45UtL7na7aZ62QAymVkFlN7IUJQExrpu
+ UGqBwT+0kE01AK6fDE/SSe2ltWD7YrYk1hvAKRTl5/0fZ6y2ivdTJK4wuqkL0vhtS1ps7zQzEM8
+ TAKRUMTxDuTppZw==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Add lockdep_set_wait_type() to change the wait type of a lock before
-it is used and lockdep_set_nofault() on top of it. A lock that is
-marked with lockdep_set_nofault() is a sleeping lock that doesn't
-allow page faults while it is held:
+Make sure that a lock marked with lockdep_set_nofault() behaves like a
+sleeping lock that doesn't allow page faults:
 
-	mutex_init(&foo->lock);
-	lockdep_set_nofault(&foo->lock);
+- it can be taken under a mutex but not under a spinlock
+- a mutex and another marked lock can be taken under it
+- a lock that needs LD_WAIT_FAULT can be taken under a mutex
+- but not under the marked lock, not with another mutex in between and
+  not when the marked lock was taken with a trylock
+- a trylock of a lock that needs LD_WAIT_FAULT is fine
+- marking a lock whose class is registered already works
 
-Other sleeping locks can still be taken under it. A lock that needs
-LD_WAIT_FAULT can't and lockdep reports an invalid wait context.
-
-The lock class copies the wait types when it is registered. So
-lockdep_set_wait_type() has to be called before the first lock of the
-class is taken, just like lockdep_set_class(). lockdep_set_nofault()
-also updates the classes that are registered already so that it
-doesn't matter whether a lock of the class was taken or passed to
-lock_set_cmp_fn() before.
+An rwsem with LD_WAIT_FAULT stands in for mmap_lock.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- include/linux/lockdep.h  | 33 +++++++++++++++++++++++++++++++++
- kernel/locking/lockdep.c | 32 ++++++++++++++++++++++++++++++++
- 2 files changed, 65 insertions(+)
+ lib/locking-selftest.c | 162 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 162 insertions(+)
 
-diff --git a/include/linux/lockdep.h b/include/linux/lockdep.h
-index a6451ecbbe9a..82efceabf36b 100644
---- a/include/linux/lockdep.h
-+++ b/include/linux/lockdep.h
-@@ -127,6 +127,7 @@ extern void lockdep_unregister_key(struct lock_class_key *key);
- 
- extern void lockdep_init_map_type(struct lockdep_map *lock, const char *name,
- 	struct lock_class_key *key, int subclass, u8 inner, u8 outer, u8 lock_type);
-+extern void lockdep_set_lock_nofault(struct lockdep_map *lock);
- 
- static inline void
- lockdep_init_map_waits(struct lockdep_map *lock, const char *name,
-@@ -148,6 +149,12 @@ static inline void lockdep_init_map(struct lockdep_map *lock, const char *name,
- 	lockdep_init_map_wait(lock, name, key, subclass, LD_WAIT_INV);
+diff --git a/lib/locking-selftest.c b/lib/locking-selftest.c
+index c3d976c801bb..a84b5b1a3dad 100644
+--- a/lib/locking-selftest.c
++++ b/lib/locking-selftest.c
+@@ -2643,6 +2643,166 @@ static void wait_context_tests(void)
+ 	pr_cont("\n");
  }
  
-+static inline void lockdep_set_lock_wait_type(struct lockdep_map *lock, u8 type)
++/*
++ * A lock marked with lockdep_set_nofault() is a sleeping lock: it can be
++ * taken wherever a mutex can and other sleeping locks can be taken under it.
++ * A lock that needs LD_WAIT_FAULT can't. mutex_A is the marked lock, mutex_B
++ * is a plain mutex and rwsem_A stands in for mmap_lock. reset_locks() resets
++ * all three after each test.
++ */
++static void nofault_locks_init(void)
 +{
-+	lock->wait_type_inner = type;
-+	lock->wait_type_outer = type;
++	lockdep_set_nofault(&mutex_A);
++	lockdep_set_wait_type(&rwsem_A, LD_WAIT_FAULT);
 +}
 +
- /*
-  * Reinitialize a lock key - for cases where there is special locking or
-  * special initialization of locks so that the validator gets the scope
-@@ -199,6 +206,30 @@ static inline void lockdep_init_map(struct lockdep_map *lock, const char *name,
- #define lockdep_set_notrack_class(lock) \
- 	lockdep_set_class_and_name(lock, &__lockdep_no_track__, #lock)
- 
-+/**
-+ * lockdep_set_wait_type: change the wait type of a given lock
-+ * @lock: Lock to mark
-+ * @type: Wait type the lock needs to be taken and has while it is held
-+ *
-+ * The lock class copies the wait type when the first lock of the class is
-+ * taken. Like lockdep_set_class() this has to happen before that.
-+ */
-+#define lockdep_set_wait_type(lock, type) \
-+	lockdep_set_lock_wait_type(&(lock)->dep_map, type)
-+
-+/**
-+ * lockdep_set_nofault: disallow page faults while a given lock is held
-+ * @lock: Lock to mark
-+ *
-+ * A page fault can sleep for as long as userspace wants it to. Mark sleeping
-+ * locks that must not be held for that long. Lockdep will complain when
-+ * mmap_lock is taken or might_fault() is called while the lock is held. Other
-+ * sleeping locks can still be taken under it. Lock classes that are
-+ * registered already are updated too.
-+ */
-+#define lockdep_set_nofault(lock) \
-+	lockdep_set_lock_nofault(&(lock)->dep_map)
-+
- /*
-  * Compare locking classes
-  */
-@@ -360,6 +391,8 @@ static inline void lockdep_set_selftest_task(struct task_struct *task)
- 
- #define lockdep_set_novalidate_class(lock) do { } while (0)
- #define lockdep_set_notrack_class(lock) do { } while (0)
-+#define lockdep_set_wait_type(lock, type) do { } while (0)
-+#define lockdep_set_nofault(lock) do { } while (0)
- 
- /*
-  * We don't define lockdep_match_class() and lockdep_match_key() for !LOCKDEP
-diff --git a/kernel/locking/lockdep.c b/kernel/locking/lockdep.c
-index c3dc84a7cef2..f86768f33666 100644
---- a/kernel/locking/lockdep.c
-+++ b/kernel/locking/lockdep.c
-@@ -5040,6 +5040,38 @@ void lockdep_init_map_type(struct lockdep_map *lock, const char *name,
- }
- EXPORT_SYMBOL_GPL(lockdep_init_map_type);
- 
-+/**
-+ * lockdep_set_lock_nofault - disallow page faults while a lock is held
-+ * @lock: lock to mark
-+ *
-+ * A lock class copies the wait types of the first lock that is taken. Update
-+ * the classes that are registered already so that it doesn't matter whether
-+ * a lock of the class has been used before.
-+ */
-+void lockdep_set_lock_nofault(struct lockdep_map *lock)
++static void nofault_in_mutex(void)
 +{
-+	unsigned long flags;
++	nofault_locks_init();
++	mutex_lock(&mutex_B);
++	mutex_lock(&mutex_A);
++	mutex_unlock(&mutex_A);
++	mutex_unlock(&mutex_B);
++}
 +
-+	lockdep_set_lock_wait_type(lock, LD_WAIT_SLEEP);
++static void mutex_in_nofault(void)
++{
++	nofault_locks_init();
++	mutex_lock(&mutex_A);
++	mutex_lock(&mutex_B);
++	mutex_unlock(&mutex_B);
++	mutex_unlock(&mutex_A);
++}
 +
-+	if (unlikely(!debug_locks))
-+		return;
++static void nofault_in_nofault(void)
++{
++	nofault_locks_init();
++	lockdep_set_nofault(&mutex_B);
++	mutex_lock(&mutex_A);
++	mutex_lock(&mutex_B);
++	mutex_unlock(&mutex_B);
++	mutex_unlock(&mutex_A);
++}
 +
-+	raw_local_irq_save(flags);
-+	lockdep_recursion_inc();
-+	for (int i = 0; i < MAX_LOCKDEP_SUBCLASSES; i++) {
-+		struct lock_class *class = look_up_lock_class(lock, i);
++static void nofault_in_spinlock(void)
++{
++	nofault_locks_init();
++	spin_lock(&lock_A);
++	mutex_lock(&mutex_A);
++	mutex_unlock(&mutex_A);
++	spin_unlock(&lock_A);
++}
 +
-+		if (class) {
-+			class->wait_type_inner = LD_WAIT_SLEEP;
-+			class->wait_type_outer = LD_WAIT_SLEEP;
-+		}
++static void fault_in_mutex(void)
++{
++	nofault_locks_init();
++	mutex_lock(&mutex_B);
++	down_read(&rwsem_A);
++	up_read(&rwsem_A);
++	mutex_unlock(&mutex_B);
++}
++
++static void fault_in_nofault(void)
++{
++	nofault_locks_init();
++	mutex_lock(&mutex_A);
++	down_read(&rwsem_A);
++	up_read(&rwsem_A);
++	mutex_unlock(&mutex_A);
++}
++
++static void fault_in_mutex_in_nofault(void)
++{
++	nofault_locks_init();
++	mutex_lock(&mutex_A);
++	mutex_lock(&mutex_B);
++	down_read(&rwsem_A);
++	up_read(&rwsem_A);
++	mutex_unlock(&mutex_B);
++	mutex_unlock(&mutex_A);
++}
++
++static void fault_in_trylocked_nofault(void)
++{
++	nofault_locks_init();
++	if (mutex_trylock(&mutex_A)) {
++		down_read(&rwsem_A);
++		up_read(&rwsem_A);
++		mutex_unlock(&mutex_A);
 +	}
-+	lockdep_recursion_finish();
-+	raw_local_irq_restore(flags);
 +}
-+EXPORT_SYMBOL_GPL(lockdep_set_lock_nofault);
 +
- struct lock_class_key __lockdep_no_validate__;
- EXPORT_SYMBOL_GPL(__lockdep_no_validate__);
++static void fault_trylock_in_nofault(void)
++{
++	nofault_locks_init();
++	mutex_lock(&mutex_A);
++	if (down_read_trylock(&rwsem_A))
++		up_read(&rwsem_A);
++	mutex_unlock(&mutex_A);
++}
++
++static void nofault_after_use(void)
++{
++	lockdep_set_wait_type(&rwsem_A, LD_WAIT_FAULT);
++
++	/* Register the class before the lock is marked. */
++	mutex_lock(&mutex_A);
++	mutex_unlock(&mutex_A);
++	lockdep_set_nofault(&mutex_A);
++
++	mutex_lock(&mutex_A);
++	down_read(&rwsem_A);
++	up_read(&rwsem_A);
++	mutex_unlock(&mutex_A);
++}
++
++static void nofault_tests(void)
++{
++	printk("  --------------------------------------------------------------------------\n");
++	printk("  | page fault wait type tests |\n");
++	printk("  --------------------------------------------------------------------------\n");
++
++	print_testname("nofault mutex in mutex");
++	dotest(nofault_in_mutex, SUCCESS, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("mutex in nofault mutex");
++	dotest(mutex_in_nofault, SUCCESS, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("nofault mutex in nofault mutex");
++	dotest(nofault_in_nofault, SUCCESS, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("nofault mutex in spinlock");
++	dotest(nofault_in_spinlock, FAILURE, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("fault in mutex");
++	dotest(fault_in_mutex, SUCCESS, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("fault in nofault mutex");
++	dotest(fault_in_nofault, FAILURE, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("fault in mutex in nofault mutex");
++	dotest(fault_in_mutex_in_nofault, FAILURE, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("fault in trylocked nofault mutex");
++	dotest(fault_in_trylocked_nofault, FAILURE, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("fault trylock in nofault mutex");
++	dotest(fault_trylock_in_nofault, SUCCESS, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("fault in mutex marked after use");
++	dotest(nofault_after_use, FAILURE, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++}
++
+ static void local_lock_2(void)
+ {
+ 	local_lock(&local_A);	/* IRQ-ON */
+@@ -2950,6 +3110,8 @@ void locking_selftest(void)
+ 	if (IS_ENABLED(CONFIG_PROVE_RAW_LOCK_NESTING))
+ 		wait_context_tests();
  
++	nofault_tests();
++
+ 	local_lock_tests();
+ 
+ 	print_testname("hardirq_unsafe_softirq_safe");
 
 -- 
 2.53.0
