@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270169;
-	b=n1azuJUAG/LpywGuj3uQHX1+tHiWqw3Ts3VYW99wdnrt11F8anaDKBWGXGD4ZDVpw7QX
-	 MMBgCYHk2jguL8OoNPLiFzIwHra6un5lu6wAFTYIR2k82FnaBfsmcyrLncwUIxoQpKIr2
-	 HzLiwmKKCi/agsBSlAbkfQHcKRk+k7I4ee12hSadG3Op2huEXA6hr9OddMurlzfRqWQUe
-	 nCrzgUH63X0FXC9aleynimecNy6hMu1OnFKKOR7zy9XzRMmkqBx6B2A8gHs+Gkcx3M9aQ
-	 F5BN9ltHUDI87/fd4hXaFOI3lQAoPfQ/VgQhdjnFxdnoJ7T+ty8HwKyNFLbWZbdJlzw==
+	t=1797271005;
+	b=NoVHE7LTd+UNN2JYAbHSf2QSNui7EpaMzU+j9n9RnDGGZL+lnd/W2sMWRPKzAKme0g7r
+	 Ogf1R7zuH0k0jq6Xe6yMxemHhGAHtqB1ppyN1KogWU9Yzgf2Hc3+DdZowcM5dFSkYnTsQ
+	 7F1rLa//ogjtsHZLXN65Oaw8RyhzGVmQfPcKINQRB6IsJDzYbSFk2vEm0jCXmPdn7bGhi
+	 AxLY9J+/l546R5mq9ZJJW9GFia/gDy/2d3KEezl2ub2Kun6mdEj63z4SxcuWlcbiPOyrE
+	 HsyHHdDL4oAul/my/aryr+sVYTCHEH0dAbz9R3XwkD627RQg1pTr3PPtOMp8QTnzSdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270169;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jxgWQT/bNuLMJTIkDpqKMz27RD/eCPlMUoWxWrwh5Ts=;
-	b=a7SyAKhl6qTZZozY1UESEH87m9r2MaAP32sQVzLU/93D+OISbykH4YSXWu973ojNSQxg
-	 6P19Cp5wQ3nmcbUiDYJlX9GGOUYOvXqWAlOFukHfLnw5pZC4a9MgcP4B7DaLqd1xbqNwW
-	 7FRQG7Yg/Or0uWCIV8hQUAsEwtbyGMLAv2fP8sUUVlamPoVctC7ODalZn7mVgdvx5+u/m
-	 lKvDyXCZ0O19Dc+9AQdNzvruKSu7Oko9pYC7WiOPhLEoH9AhsHWyhKbpGfsWfIGt9z0OY
-	 o+3sPUwnoQ9HrQBn8sD4JOUryEeb+bYrWFDAQe+zemjtr/R0bU/5qIoZPYdt4sJ4cRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271005;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=jNia+EQEoOR/lLErPT1N2Y6qDc383FneTxnWvdQWq3c=;
+	b=flIWXghoxta+TvJpXQT9pWpxDb077afJHZ41M9IyJNIbXaA91hedzj2u1eEujR/1HwSA
+	 LCIy1MSffh+xkd6LsQBVUA9NCLfG1GfnSpnBShu3lN8BcBloSaBDV2xOZNeeUHJM+dC4n
+	 jUSlhrXoSOfShs86qRizfOhAtrGIYKz6Bk7FGCI2Kz8h7F1wBxTFapIDqjRS7g0VAQxvR
+	 TvpeAgpRKEsGJLJ+d6gpID7nZzFM9fKoDtAqP8zmsZc6VHnpK0N0knEwisi5rYurm9aHq
+	 uJwZ1Q83dIgzd/B/K8e0c3SfkgxOZohIlXh/cH6Rc4FZiDT3gWW683f9VsBidhPkzZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELUfvxE4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBdaYOUr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2BE9606A31D;
-	Mon, 14 Dec 2026 17:42:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12CD4606A31D;
+	Mon, 14 Dec 2026 17:56:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELUfvxE4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 525A81F01564;
-	Mon, 14 Dec 2026 17:42:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBdaYOUr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0810D1F00936;
+	Mon, 14 Dec 2026 17:56:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797270169;
-	bh=jxgWQT/bNuLMJTIkDpqKMz27RD/eCPlMUoWxWrwh5Ts=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ELUfvxE4Q5ooPVIzooy4EhjjqcrlQo1nhpF1UuCkVIrBKSCvRQUDdp5NLhg+voLlR
-	 SaKjq+1uiAyCIXexGzRnRoY1jjdHKMUqtbrWql+WAOYN3rJXwppIbye50lHUXlEvkg
-	 VEruyBn/PZOo09U254GhMeTDiilQYy63SAA65OHvRlApdXp2cGBAELDuY2KokA/iyw
-	 AA96r7c0ZhxQmZi7C0kQanWRSY70V5ezRUOyghvrJptCauzsEK1pQOxuleCPw424oA
-	 KXSsyDA5ddJ7eYstsQ9anCdV3hhORUc3wwXSe8y5Z6+6rtDjEa5CvygF6tw3ZkduLA
-	 /CRv34pWzmHxA==
-Message-ID: <sashiko-outbox-269184@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 58/58] sched/debug: Keep a dl server write out of a
- root domain rebuild
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <826e1c1143b3d2562a7f73b25bde7a1285a59d59.1797258820.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <826e1c1143b3d2562a7f73b25bde7a1285a59d59.1797258820.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797271004;
+	bh=jNia+EQEoOR/lLErPT1N2Y6qDc383FneTxnWvdQWq3c=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YBdaYOUrtP9AwHsoKm8sCeXc4Q2GpuKR4n95cpVoceh9XVQD+zFf9Apy8IJKQ1aq2
+	 LdsL5Be6q66taDD3gU6d9TdTdxyouIDy6rjpCQm4Xjp2VquffgelQNFlTsrABRKUfd
+	 NV2i986cLTHB5L1hsTNGH1IDqF6Ih6PjTAf/nf7exq6qPyRFxJkj8c3xHRrfjBwRFq
+	 JriusLXEWZjQijk9PS9T8hAxKkERiVR79p4VpdDGuNpz/WJn9gqxbLw6RxeNCYmrWV
+	 iC4p9xGgxXsSmUxXb5pMMIMJZY3JmRhgsxb8BitlwenczWPiF1jJB8St3VmHZH/dSG
+	 RkRa8zTN2CqRw==
+Subject: Re: [PATCH net v3] ipv6: bound VRF-local routing header recursion
+From: netdev-bot+sashiko@kernel.org
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, david.lebrun@uclouvain.be,
+ alex.aring@gmail.com, andrea.mayer@uniroma2.it, mingo@redhat.com,
+ peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org,
+ dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+ mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, linux-kernel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev
+Date: Mon, 14 Dec 2026 17:56:42 +0000
+Message-ID: <179727100253.3136.12573881197632324599@kernel.org>
+In-Reply-To: <20261210-ipv6-rthdr-vrf-v3-1-25e3545c9894@certik.com>
+References: <20261210-ipv6-rthdr-vrf-v3-1-25e3545c9894@certik.com>
+X-sashiko-severity: Critical
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -61,78 +68,185 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 17:42:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] sched_ext: missing Fixes trailer for commit 97e1c7d467d0
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 1 · High: 0 · Medium: 1 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Critical] ipv6: narrow guard in ipv6_rthdr_dst_input() allows stack
+  overflow
+- [Medium] The recursion bound added in ipv6_rthdr_dst_input()
+  (net/ipv6/exthdrs.c) covers only part of the nesting.
+
 --
 
-commit 02791c06715b822dd551bdcda9215cf20270eca7
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+ipv6: bound VRF-local routing header recursion
 
-> sched/debug: Keep a dl server write out of a root domain rebuild
->
-> A write to the runtime or period file of a dl server in debugfs is an
-> admission. dl_server_apply_params() tests the new bandwidth against the
-> total_bw of the root domain. The enable and the disable of sched_ext
-> admit server bandwidth too, when they attach the ext or fair server.
->
-> CPU hotplug and a change of a cpuset partition rebuild the root
-> domains. A rebuild clears their total_bw, then walks the task list to
-> count the deadline tasks again. In between, total_bw lacks the tasks.
-> So the admission of a task takes cpuset_mutex, or dl_accounting_mutex
-> without cpusets, as the rebuild does. The server admissions take
-> neither lock. Inside a rebuild, they can go wrong in two ways:
-> - An admission can pass where it should fail. The root domain then
->   holds more bandwidth than its limit, and its deadline tasks can miss
->   their deadlines.
-> - A CPU passes through def_root_domain during a rebuild. An admission
->   there is tested against the wrong root domain, and can fail. When the
->   disable of sched_ext fails to attach the fair server, an RT task can
->   starve the fair tasks of that CPU.
->
-> A test kept CPUs 6-7 in a partition root. In a loop, it made and
-> unmade a partition root of CPU 7 below it. Meanwhile, it enabled and
-> disabled scx_simple 300 times. Deadline tasks filled the root domain of
-> CPUs 0-5, and the enable attaches a server on each CPU. So no enable
-> should pass. The kernel was tip sched/core with "sched/deadline: Clear
-> the default root domain in a rebuild of the accounting". In 2 guests of 8
-> CPUs, 292 and 295 enables passed. One disable warned "failed to
-> re-attach fair_server on CPU 6". With this patch, no enable passed.
-> With room left in the root domain, all 300 enables and disables passed,
-> with no warning. Lockdep reported nothing.
->
-> Fix this by taking cpuset_lock(), then dl_accounting_lock(), around the
-> server admissions. They do not wait for a cpuset attach, unlike
-> __sched_setscheduler(): an attach moves tasks, not servers.
->
-> The lock order holds:
-> - The debugfs write holds no lock when it takes them.
-> - sched_ext takes them under scx_enable_mutex. Its enable already takes
->   cgroup_mutex there, and cpuset_mutex nests inside cgroup_mutex.
-> - No holder of cpuset_mutex waits for the disable work.
->
-> Older trees need cpuset_lock() only. Before "sched/deadline: Rebuild
-> the root domains' accounting from the task list", only cpusets rebuilt
-> the accounting. Trees without commit e7b63427fdb4 ("sched_ext:
-> Auto-register/unregister dl_server reservations") need only the
-> debugfs part.
->
-> Fixes: d741f297bcea ("sched/fair: Fair server interface")
-> Fixes: e7b63427fdb4 ("sched_ext: Auto-register/unregister dl_server reser=
-vations")
-> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-> Cc: stable@vger.kernel.org
+The patch adds a per-task counter, current->ipv6_rthdr_recursion, which
+limits how deeply the SRH and RPL receivers can re-enter themselves
+through dst_input(). The counter only applies when the next segment
+resolves to a VRF-local route, meaning the dst input is ip6_input and
+the dst device is an L3 master. The limit is 4 levels with KASAN and 8
+otherwise.
 
-[Severity: Low]
-The early fair_server attach loop in scx_root_disable() was introduced
-after e7b63427fdb4 ("sched_ext: Auto-register/unregister dl_server
-reservations").  Should this also include:
+> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+> index 843f78d2c6c08..6756d6783584c 100644
+> --- a/net/ipv6/exthdrs.c
+> +++ b/net/ipv6/exthdrs.c
 
-  Fixes: 97e1c7d467d0 ("sched_ext: Attach fair_server before tasks fall bac=
-k to fair on disable")
+[ ... ]
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
-t.mathieu.desnoyers@efficios.com?part=3D58
+> +static int ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
+> +				struct inet6_dev *idev)
+> +{
+> +	int err;
+> +
+> +	if (READ_ONCE(skb_dst(skb)->input) != ip6_input ||
+> +	    !netif_is_l3_master(skb_dst_dev(skb)))
+> +		return dst_input(skb);
+
+[Severity: Critical]
+Is a VRF master with ip6_input the only way for the next segment to
+come back into ipv6_rthdr_rcv()? The recursion is not specific to VRF.
+It happens whenever the dst picked by ip6_route_input() ends up in
+ip6_input() on a device without IFF_LOOPBACK, and there are at least
+two such cases that never touch current->ipv6_rthdr_recursion here.
+
+The first is a local or anycast route that keeps a regular nexthop
+device. ip6_rt_init_dst() sets rt->dst.input = ip6_input from
+res->fib6_type alone, for RTN_LOCAL and RTN_ANYCAST. However,
+ip6_rt_get_dev_rcu() only moves the dst to loopback_dev or the L3
+master when res->fib6_flags has RTF_LOCAL or RTF_ANYCAST.
+rtm_to_fib6_config() sets RTF_LOCAL for RTN_LOCAL but never sets
+RTF_ANYCAST for RTN_ANYCAST, and rtmsg_to_fib6_config() copies
+rtmsg_flags and rtmsg_type from a SIOCADDRT request as given.
+
+An RTM_NEWROUTE RTN_ANYCAST route, or a SIOCADDRT RTN_LOCAL or
+RTN_ANYCAST route without those flags, on a device such as dummy0
+therefore yields a dst with input == ip6_input whose device is neither
+loopback nor an L3 master. ipv6_srh_rcv() and ipv6_rpl_srh_rcv() skip
+the IFF_LOOPBACK block, and ipv6_rthdr_dst_input() takes its early
+dst_input() return. Every segment then nests another ip6_input() ->
+ip6_protocol_deliver_rcu() -> ipv6_rthdr_rcv() pass, up to 127 deep.
+
+ipv6_chk_rpl_srh_loop() only checks configured addresses, so a
+route-only destination does not stop the RPL case either. With
+CONFIG_NET_VRF=n, netif_is_l3_master() is constant false and the new
+counter is compiled out completely, but this path still exists.
+
+The second is proxy NDP. With forwarding and proxy_ndp enabled and a
+proxy neighbour entry for a segment address on skb->dev, the next
+segment resolves to a dst whose input is ip6_forward. The helper
+again calls dst_input() without accounting it. ip6_forward() then
+calls ip6_forward_proxy_check(), which walks past the routing header
+with ipv6_skip_exthdr() regardless of segments_left. If the payload is
+an ICMPv6 neighbour discovery message it returns 1, and ip6_forward()
+calls ip6_input(skb) directly without decrementing hop_limit. Segments
+can repeat, so one proxied address is enough to stack ip6_forward()
+and ip6_input() frames for every segment.
+
+An unprivileged user inside a user and network namespace can set up
+either configuration. A remote peer can also use them against a host
+that has seg6_enabled or rpl_seg_enabled set and one of these setups.
+The seg6local End path through lwtunnel_input() is another instance of
+the same gap.
+
+Would it be more robust to drop the dst->input and
+netif_is_l3_master() test and account every non-loopback dst_input()
+made by the routing header receivers? An ordinary forwarded packet
+does not re-enter the receive path synchronously, so the depth would
+only build up on paths that really come back into ipv6_rthdr_rcv().
+
+It would also avoid reading dev->priv_flags here. That field sits in
+the net_device_read_tx group, not next to dev->flags, which the
+IFF_LOOPBACK test already touched. Whether the counter should be the
+new task_struct field or the dev_xmit_recursion() helpers that
+lwtunnel_input() already uses is a separate question.
+
+[Severity: Medium]
+Does this bound cover all of the routing header re-entry?
+
+A seg6local SID dst has input == lwtunnel_input, so it takes the plain
+dst_input() path here and the new counter never sees it. Inside
+seg6local, the End-family behaviours call seg6_lookup_nexthop() and
+then dst_input() again:
+
+net/ipv6/seg6_local.c:input_action_end_finish() {
+	seg6_lookup_nexthop(skb, NULL, 0);
+
+	return dst_input(skb);
+}
+
+input_action_end_t() does the same thing.
+
+The local-delivery filter in seg6_lookup_any_nexthop() only drops dsts
+whose device has IFF_LOOPBACK:
+
+	if (!local_delivery)
+		dev_flags |= IFF_LOOPBACK;
+
+	if (dst && (dst_dev(dst)->flags & dev_flags) && !dst->error) {
+
+For a local route on a VRF slave, ip6_rt_get_dev_rcu() makes the VRF
+master the dst device, so a VRF-local next segment is not dropped. That
+hop reaches ip6_input() -> LOCAL_IN -> ipv6_srh_rcv() without changing
+current->ipv6_rthdr_recursion.
+
+Segments in an SRH can repeat. A segment list that alternates between a
+VRF-local address and an End SID is therefore limited only by the
+existing check in lwtunnel_input():
+
+	if (dev_xmit_recursion()) {
+		...
+		goto drop;
+	}
+	...
+		dev_xmit_recursion_inc();
+		ret = ops->input(skb);
+		dev_xmit_recursion_dec();
+
+That check uses XMIT_RECURSION_LIMIT with a '>' test, so it allows
+limit+1 levels. Its budget is separate from the new counter.
+
+Take a list that starts with 8 plain VRF-local hops and then alternates
+through SIDs. Without KASAN it can nest about 8 + 9 = 17 ip6_input
+passes, and with KASAN about 4 + 5 = 9. The commit message describes a
+limit of 8 or 4. The extra levels also carry the heavier frames from
+lwtunnel_input(), seg6_local_input_core(), input_action_*() and the
+struct flowi6 in seg6_lookup_any_nexthop().
+
+The VRF setup in a user namespace that the commit message describes can
+also add seg6local routes to the VRF table.
+
+Could this use dev_xmit_recursion(), dev_xmit_recursion_inc() and
+dev_xmit_recursion_dec() instead of a new task_struct field?
+lwtunnel_input() already uses that counter on the input path. It is
+per-CPU on !PREEMPT_RT, where this code runs with BH disabled, and
+per-task on PREEMPT_RT. Using it would give one shared bound for both
+kinds of re-entry.
+
+> +
+> +	if (unlikely(current->ipv6_rthdr_recursion >= IPV6_RTHDR_RECURSION_LIMIT)) {
+> +		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
+> +		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
+> +		return -1;
+> +	}
+> +
+> +	current->ipv6_rthdr_recursion++;
+> +	err = dst_input(skb);
+> +	current->ipv6_rthdr_recursion--;
+> +
+> +	return err;
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-ipv6-rthdr-vrf-v3-1-25e3545c9894%40certik.com
