@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268762;
-	b=3muSAAYh6Vk3/rWV+Yg0bHzqTQ+Ta+oQsb1NaD84OSJmgTGzH7URYyq3G6B63DoWbEmQ
-	 t9zLZtnOfNq4o3XvPL0t/xUfUca2D6ROoduMcGLTa2jlp8PIq+iWh7l28DSbdabHzbkqu
-	 egIyAcmG2NjwGS1j6QJ1zSRovriliEymdSw65HRJP0Q+00uqmCNcX0duHVYYuq4plCLs7
-	 ya3jkXNRY9b8j09GhaJs+DHT6c2AXV1qg++/bgUTe3fdFdzYZwSRDcmrTaGpuf2zPcyr8
-	 W4kOvCRF4ctIa86sfPOsIB/qrM6JjUtj5V/wo03EKBcOIfGuz1sZkojEK1pNJf2E+dw==
+	t=1797268982;
+	b=WHBjvebobjwnnLcX+92ciLn7Nw4YdkKGn4UUJ5emD2lN7dhvpYlXJekkR9F3/vOapfBz
+	 G4o/FKwVZe0RgtiO68DJ/CECeCfHUDrzV7sD+oF0amPUe+2GOhtKdEDB0oA4Kvav8DpaJ
+	 IF4XJ4xCbHJPOxH3y6raulttF0I+BPmSFSvkWEB27+lCj8gp3sRdgpgfn9gE6V/PFZ0O6
+	 Xe+dau6Chvm+vR1CNNFJTfHZD/Mt1cTmUOoQmnjql1ol3PcD2cpwf6Oul5k7zV6Yj+IId
+	 j9ft6laWnWUEEThZIAWrAdhQqAaeDAfSy/A4H9BahbufYkzlePW/vlmfz18HablZGLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268762;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=o+pHWF3ytXNZbolbeTud48/DsW//mM166dQc6j94bbg=;
-	b=A9a/JTJOMSPFZySNzojznhBTNNKzOL24jGwsHSHBaBh6pJeQsml/oh6W8nYiwXLdpNqf
-	 VwcIRsAUpVXmgFlAFNiOULr+s7N78AGKAKsI/yqigOxuVz4PtoiDNd/UNLFBPVn8/IYT9
-	 BsPNDz09mZHfgEDLHjFcoJtaK8jtr4e63DWVa0f7gX17srU1hV74VdY9XmRHBgJGfg7F1
-	 UeeJOWSu4RmDK86bIzubcPfqwA+xlhmm9js4x18Sd2oZlhjKgibx4Vs4DiydIzLNciddX
-	 9uaPnWo2Wh63Tm8s9QS2fyHO4gWXSF6CN4oVOrjmCyaaKbOJGLUI9HuBu3O1/l8gIdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268982;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9YtXKKATYZkeQFlT7yI708XVgG4qOR8ddXmZPi1JcZ8=;
+	b=rnKUIZ9lSIf2D6CUKEqbpza34b3Pgo3kxCZldYJjHfA4dv1wx2YN5j05n7NTCGJrHZEZ
+	 nuXw/ruD5jh7edT4EY+7Ow4WOdQPQFh6YaUvs5H33VBWmJtyt9mxCN+F0KkecIGHlToqf
+	 WKg4Cepo/jmLx8q18zgbWC4wBOAKlOyh8oeYGfX43d75L53uSZninQHSIPOur5CWRQ9D2
+	 nP/kBcbhjFZjYuBa8pSElUjKziCqxp0Y2hmN7r0xXP7u6za7Rb82lhxbpswriQdZVzz2Q
+	 I+8e8TLpumv80CoYnvYoYAWDr6Y4i//xH7S7HBFX9hnotblRX17q0JY7DxBbjqbGDAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ypddEBNm;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sGgsKEtx;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wb6eFpN+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFA560A3802;
-	Mon, 14 Dec 2026 17:19:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FFA560A3802
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1C0606A684;
+	Mon, 14 Dec 2026 17:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ypddEBNm;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sGgsKEtx
-Date: Mon, 14 Dec 2026 18:19:17 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797268759;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=o+pHWF3ytXNZbolbeTud48/DsW//mM166dQc6j94bbg=;
-	b=ypddEBNmEkjSh+4hgDCaQpS2nVds9tCvyU0D6ISArRwG24BeY8H/gm6U/xvmiQW7lpJXzV
-	U0T10FggUhTiK2NcQubNfbAT28xrKNkMICfAnSXhkKJkjQleiq+c6wKWj2nbqWl2ju7AiE
-	Ls0VdhBO3k6hoNZve2eIR3FprqxYPWP6T59CYolv1JM3VJFlNyq5KHhvr5rlIoJw5QH9Vf
-	qiGw4+V8UFwdbu0JHJuxi5JQYLnmKwQJ6XY2mCKU2VnmwZNjSHg/f6UALab/tijY+oCwGG
-	32tTJPVx4SvBepSWrigWlxS/ignqJhlvxJ1Y9Z7Br68D1QsB9FamP1/zm88//w==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797268759;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=o+pHWF3ytXNZbolbeTud48/DsW//mM166dQc6j94bbg=;
-	b=sGgsKEtx6QlNdiVDbBj4VuS9x5syphblrsFb7+LsEgx6MU/czynAnNsqLPegPlcprWUh5q
-	1Ah4MH5owqsKyjAA==
-From: "Ahmed S. Darwish" <darwi@linutronix.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
-	Julian Braha <julianbraha@gmail.com>,
-	Emanuele Rocca <ema@debian.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Derek Barbosa <debarbos@redhat.com>,
-	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
-	Daan De Meyer <daan.j.demeyer@gmail.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 01/11] kconfig-audit: Add schema for policy files
-Message-ID: <ayAlFQ7_RuJOXPg_@lx-t490>
-References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-2-darwi@linutronix.de>
- <sashiko-outbox-250773@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wb6eFpN+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4D761F00936;
+	Mon, 14 Dec 2026 17:23:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797268982;
+	bh=9YtXKKATYZkeQFlT7yI708XVgG4qOR8ddXmZPi1JcZ8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Wb6eFpN+z+0pHDPTCzJ+4nwwgRp5U9xYohX6uhH3pNkFXUb1KjMJWc+rdVecBKK0x
+	 azOpX6JDBe+9hz2CAOYKkGZX1fV/Oe9qRwK46FsHg7e0P2hFSWuPDRTLk0oJMiNxqF
+	 kAmP8NnpJW2LXQ5fuujn69hQTRJfSGqj0aS6lS4ChewwPJ+NZ6HITC+lpMuNSkdRsS
+	 pn9UozEd2JEM3Bp8MTwo0GUxZ2zYuIh3AGerQSWkyZ60ZVdOz2lFM8+iBoNTxl0k2c
+	 7w6B5mxLhRZCFDxyfhUnX2bClI+Rm5idMMzB2Do/c8v0KzGUYuU4HXheooua/3B3p2
+	 eTjQhbD46s0cA==
+Message-ID: <sashiko-outbox-269140@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v16 52/58] sched/deadline: Count again a departed task
+ that a boost brings back
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <532fa6fdab36b3b7db896ac00e2080fdb815c6fe.1797258820.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <532fa6fdab36b3b7db896ac00e2080fdb815c6fe.1797258820.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -86,17 +61,90 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250773@kernel.org>
+Date: Mon, 14 Dec 2026 17:23:01 +0000
 
-On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
->
-> - [Low] kconfig-audit: policy schema name pattern rejects lowercase
->   Kconfig symbols
-> - [Low] kconfig-audit: non-canonical https:// URI in Draft-07 $schema
-> - [Low] kconfig-audit: docs_hint schema pattern allows # in URI
->   fragments
->
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] sched/deadline: missing acquire/release ordering on dl_bw_gen
+  and dl_bw_cpu
+--
 
-The three points are correct are now fixed in v3.
+commit dfcb3f203ccc745efe3495a7efbad99f278a0c14
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+
+sched/deadline: Count again a departed task that a boost brings back
+
+This commit recounts a departed task's bandwidth in dl_task_undepart() if
+a root domain rebuild dropped it while departed, and marks left-out
+departed tasks in dl_bw_skip_gen so dl_bw_move_blocked() allows the
+recount during the task-list walk.
+
+> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+> index ee59ec923897a..747d98972cbeb 100644
+> --- a/kernel/sched/deadline.c
+> +++ b/kernel/sched/deadline.c
+
+[ ... ]
+
+> @@ -4875,6 +4897,14 @@ static void dl_clear_root_domains(void)
+>  		 */
+>  		dl_record_bw_cpu(dl_se, cpu);
+>  		WRITE_ONCE(dl_se->dl_bw_gen, dl_bw_gen);
+> +		continue;
+> +left_out:
+> +		/*
+> +		 * The walk counts only the tasks in the class. It can pass
+> +		 * this task before a boost brings it back. Mark the task, so
+> +		 * that dl_bw_move_blocked() lets the boost count it at once.
+> +		 */
+> +		WRITE_ONCE(dl_se->dl_bw_skip_gen, dl_bw_gen);
+>  	}
+>  }
+
+[Severity: Medium]
+Can setting dl_bw_skip_gen here expose a torn read of dl_bw_cpu and
+dl_bw_gen in dl_task_bw_elsewhere()?
+
+Marking left-out departed tasks in dl_bw_skip_gen makes
+dl_bw_move_blocked() return false before the rebuild walk reaches them.
+If a boosted departed task has no active CPU in its mask or cpuset,
+dl_task_undepart() leaves dl_bw_gen stale while dl_bw_skip_gen matches.
+
+Because writers publish dl_bw_gen with WRITE_ONCE() and
+dl_task_bw_elsewhere() loads dl_bw_cpu before dl_bw_gen without acquire
+ordering, a remote wakeup can race with dl_add_task_root_domain():
+
+CPU0 (rebuild walk)               CPU1 (remote wakeup)
+dl_add_task_root_domain(p)        sched_ttwu_pending()
+  lock(&p->pi_lock)                 lock(&rq_c2->lock)
+  lock(&dl_departed_lock)           task_woken_dl(rq_c2, p)
+                                      dl_task_bw_elsewhere(p, c2)
+                                        bw_cpu =3D READ_ONCE(dl_bw_cpu)
+                                        /* stale bw_cpu in rd2 */
+  dl_record_bw_cpu(&p->dl, c1)
+  /* c1 is in rd1 */
+  WRITE_ONCE(dl_bw_gen, G)
+                                        dl_bw_move_blocked(p) -> false
+                                        READ_ONCE(dl_bw_gen) =3D=3D G
+                                        rd(bw_cpu) =3D=3D rd(c2)  <-- torn =
+read
+
+dl_task_bw_elsewhere() then returns false and skips dl_task_move_bw(),
+leaving p running in rd2 while its bandwidth is accounted in rd1.  This
+allows temporary bandwidth over-admission or spurious admission
+rejections until a later wakeup, migration, or rebuild.
+
+dl_task_bw_rd() has the same gap under p->pi_lock alone: loading
+dl_bw_cpu before dl_bw_gen and dl_bw_def against dl_task_release_bw() or
+dl_task_move_bw() can return a phantom root domain to
+dl_task_leaves_span(), causing spurious -EBUSY on CPU offline.
+
+Publishing p->dl.dl_bw_gen with smp_store_release() after updating
+dl_bw_cpu and dl_bw_def, and loading p->dl.dl_bw_gen with
+smp_load_acquire() before reading dl_bw_cpu and dl_bw_def in
+dl_task_bw_elsewhere() and dl_task_bw_rd(), would prevent these torn
+reads.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
+t.mathieu.desnoyers@efficios.com?part=3D52
