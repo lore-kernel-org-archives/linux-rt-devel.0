@@ -1,90 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274379;
-	b=3Ri7+hVdyuqJgQOH+aXAboNen3TDuKEZhVQ5qoNjbasnAh7umekQaDFQh/9X/b0bn8xL
-	 x1Oj0XvhhGnXvnz6GUh7gCxk5s3+CPiGkA/GS0sBNbAjYzWWCn4TDbest36C9C+9g7RK6
-	 7dYshmbQvW+c/pYIlSjVl6GQefztjDkT9aYj8Un78DSSydXCzx/HBUw52k+iMGHcReLYq
-	 ohmNrEhwa+blpMULlcxsasxocWruWhPnnbbAXF258CM5EyYjvxeSq7JsK9pNxO7UTSxmH
-	 IC2BVfhBKPVtFOYJKDFO2Batb6jmc0dQOu8DH8Tdaq3u30DmmnKkj2RZ87OjE8iHxCg==
+	t=1797274408;
+	b=gYXlSarLEquOtTjrrlDAAsJa8keQy+fleSxQ8qzbpcG5e0xORMXQd80uLhvjAjYQ4H1B
+	 JcAYcavOoRURahipCmLGxLR0K40gjqu525cUwzMVGCE/zSImA0jjOUDkOZuu2WM6/C9v/
+	 icYFtSpu2K/KKnLYLTpDz+d9q168PBsIWxK6PxgnWVrB2gJAZPu2cyYqhisKMw+oD9zFF
+	 Tgcjp+iXj+W3CoQNzVncoSvNxpmCMIGmvUbxRy3WPuwm/ykai4oyRSsbdcV82/M6vm16g
+	 S8G2tEZmaH7lZpSyjKnK55A6kBQRTf9D/tcF0gclXeVvhZ3VDzwCflo9mVUtoBIL9RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274379;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=/wgbGu5oLbk7ijOiXn0oZFE7R5q/ZEiWC2ywU9tz5CE=;
-	b=4UwFy0ThceRIQkRFVDyMNhLYAyZd8i1zDEa/wJ37qNE8JexdHlVCszWMd4+i2HE/A0ih
-	 D8vHGdZ/G/rC/FPV7/il27LoHSVIUtJOgdgfoYEHhAhY2rv6a+nCUghzO1skcCOQzOzde
-	 mYOgL2UYoui2AAyw7j4wUiXfDlhTvlWH+S1YQoDPGXw4xJVd9W/RdTigdYXNFjmv+1plF
-	 +lMoZ2DOgyqsDogQsdOY7e+axgWfff1I5h/wQnGCM9/4+OVM1nm9Q2hm7mYvrr7dTkhZ/
-	 9UeOvX2MA99ee0JiHlTBBU1w9YmDifzqbdJ5jXj4FrF7q0PUrML4v4g8TSIoDmN9pig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274408;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lWJLrOWVt58Zk1YnM7pbjCQLfR2G2synnUiMksb4dlw=;
+	b=1wA99yIVPsJ2J0tQiocogOujvHFyRB7YG1vAblXbcMeXgPAVLhmMKeT6z6C6bmrV7qPy
+	 qOPjz/2X4qGifS9kT/UvmByedrm5BMxt9OHTTfpLlOJofP2mMOk+euAD0yGaRKnkCbfS5
+	 AWIv1NTiENPRirQJEZR7Pa/cX6K3T9m+pgRDgaRZ3NW02uv/8XSMCu9trT10Az7r8FsFZ
+	 i6NjNOcWthO6rxvA4QLWd7TcoTaBE10B2IL1OUvHZFUXBp2XbmUZfJl/+emK6CO6In9hx
+	 luchzcLl20aNphjIqPGer6+CPvxj/p1dI4rxdTmGhBzZ0oldmGssMHpi0B8pg0tyXfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=DutPF52M;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7y8+xNd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B415606A321
-	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 18:52:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B415606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A8F606A31D;
+	Mon, 14 Dec 2026 18:53:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=DutPF52M
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c55ee895fc8so312132266b.0
-        for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 10:52:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1797274377; x=1797879177; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/wgbGu5oLbk7ijOiXn0oZFE7R5q/ZEiWC2ywU9tz5CE=;
-        b=DutPF52MAJGRKGo69ihv7ZDUni9RU0F5mc+bQxFq26FD93kjs6ZFWilkOaBZ9SM89y
-         2kxtXqMbBW+s4nWiXEPFGEa1VJUvRuFFqACVSqmfjU/TDU+lCO/GZp4lXG8eV6P9dGd3
-         XEz5vMEqbuxqinJHPV7jt7yhh+t0BM/lHW62M=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797274377; x=1797879177;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/wgbGu5oLbk7ijOiXn0oZFE7R5q/ZEiWC2ywU9tz5CE=;
-        b=iU5SaGB8DX2sAy6i0aI0Jxqi7s5Jm6bxIgSloLjVbQAwsQmdsZN2AkfzFkGixlrNM2
-         Tqs4Y9WoiISF1gJfrqzX00qxpgBBLn59ofvyr0hOb8bwvcvkaWeM0qYOYUxdGH3RHgzf
-         e0ygs1YQ+1BU2sCcTGFJHBBebODkOaOPnZCc3aWOIDAGmD0WkztQBMHtikgavXSqG9cu
-         k/19ekbUc/qouy2xnzAKlsMmZYJO4VX0S9N5iL4tDMfxRwvbAH8stauyauXPmMeSolwX
-         9kkiAw5OcZ23oCc6cQtSQGTYuT8p2v7n90AYZbnh87GuXaat+9SdLynfpqImSiIvpf9g
-         sZ4A==
-X-Forwarded-Encrypted: i=1; AL+hErGOs3t1RYF/wImZGY9wCkl45MvrrLQIzRh/8XQdG7jV0nXHVbTICj4W9JjHVUEUT0yuevPe5WAVkezT1qFClA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/egI+CgWgJwAWMegFe8+b9ar779TEbyeuRNk+KzFaPoe03mcL0
-	v1rXuRXi303SZ4mbFbRg0OWlbblUCAYsep/1He0WioqedyVya1k1ffwy+W04zkQiqFKhoslUS8b
-	1ce6GtdQ=
-X-Gm-Gg: AZFdTZc/Rb/OB2crA8T0rd4EI741vPwDbzuMZIOkFLaosQqBxxIn5Ug27jXPDtPP1+x
-	jr9B6/KK/pFfaLjfAua6OpLxhyuomqbP0C9fenIdLspZtEU75jNhdH3SdXees+/1HtSTXOr4eAe
-	MKGbWMV/PmiqirqaZ7IG86a8flQIaAl3jwaRI8KeKYCJKsvpRs8fej+Cm0vZmJY2J4pBlrGKZl3
-	wyFcOnnC00qhDOcC+jgY8eXhzR95YFODUTcLPnUEoviCmK7e/sIKXvf5kLdI6b115UmT30zsCCO
-	lmPs7b/fPZnbwoXFKY9jI6IXm6Dov3sXAuamYiwdJIQTY7AfKCIWHXM6v+VEM1iE/r96gTjtQu0
-	OSqATqGLBjHRv43v6bhMGG4mHc4RkQXNkK3MjR6pVxXLz7vntNsW8AALa8hVKmjXb8PXSNjQwUQ
-	5PY3fJQhbH8JOZ2S3aUt192rrrkLeU63kR0F2GEpPWV948OlYQEOo4FmKRieT97ashRdSRKGU4L
-	y8h6BtFKO9HIoCwMf0GMZFYX0K+CA2cErJ9+fcSpScUQvnC48cBUqEdaWQkmMZMjtSh/QKPX1LU
-	CYFgBM26lVw0PFE/B26H/TQoKSjsyfaBQH4cT/w7lAwTvDGAS5IPW4P3lQELvPcIWGLZKrP26k9
-	0/UA=
-X-Received: by 2002:a17:907:944c:b0:c55:46d2:ad04 with SMTP id a640c23a62f3a-c55f3982ec0mr426346966b.38.1797274376618;
-        Mon, 14 Dec 2026 10:52:56 -0800 (PST)
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com. [209.85.218.50])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a5a71sm214561866b.47.2026.12.14.10.52.56
-        for <linux-rt-devel@lists.linux.dev>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 10:52:56 -0800 (PST)
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c559930c761so517387666b.2
-        for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 10:52:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFsDHmbLnLa90CjWLO1N5YOt57nkdLeSdjbh+809z5gzie/IhkmubdOa6t/xMWRPs/SAUQS5FgXzSOkspxh2A==@lists.linux.dev
-X-Received: by 2002:a17:907:c490:b0:c51:ab6:1c73 with SMTP id
- a640c23a62f3a-c55f384cea9mr466715266b.23.1797274376076; Mon, 14 Dec 2026
- 10:52:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7y8+xNd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF6C61F00936;
+	Mon, 14 Dec 2026 18:53:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797274408;
+	bh=lWJLrOWVt58Zk1YnM7pbjCQLfR2G2synnUiMksb4dlw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=O7y8+xNdwJeKksJNh3x3JkwjMNM4ep9YcCox6VQj9YakxRQKqRjF3urubxcnBntrL
+	 Dl6m+44JLB2LXvllBDdRwTv2oesf32jrMRTHsGJPa+V1el62IukSugINLiiOdmW6XT
+	 trV6mujTaz83GwACaGbpUoPS6fjrneCTWj8soX6fsxsCgOVV8PX/WNr9xuEZ923QMz
+	 WNB6QDtFOlPEITmVTGOd1IDvMw7P0EYuvE8w11ek9E5blZB/ygq212yx3bd7v57skN
+	 G66zZt+AYCAPGcDoYVhDrFAt/pEtGpt+3MxvNfD78i+2ojyKO/4lpDJLpd1kz/fzXl
+	 Mlz8fHM5Dxf0Q==
+Message-ID: <sashiko-outbox-269309@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC 07/10] lockdep: add lockdep_set_nofault()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christian Brauner" <brauner@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Jan
+ Kara" <jack@suse.cz>
+Cc: "Josef Bacik" <josef@toxicpanda.com>, "Chris Mason" <mason@kernel.org>, "Thomas
+ Gleixner" <tglx@kernel.org>, x86@kernel.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, "David
+ Hildenbrand" <david@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, "Linus Torvalds" <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org
+In-Reply-To: <20261214-work-lockdep-nofault-v1-7-0c9180dc78a5@kernel.org>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <20261214-work-lockdep-nofault-v1-7-0c9180dc78a5@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -94,57 +64,110 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
-In-Reply-To: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Mon, 14 Dec 2026 10:52:39 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
-X-Gm-Features: Aa3M54rod09SwOamxAWp4bzvJZxeybNbDfk6rOZy_4JsSLVgURuXPOSHPsjFtSA
-Message-ID: <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
-Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked locks
-To: Christian Brauner <brauner@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
-	Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
-	linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 14 Dec 2026 18:53:26 +0000
 
-On Mon, 14 Dec 2026 at 10:39, Christian Brauner <brauner@kernel.org> wrote:
->
-> I'm not attached to how we solve this. This was the most obvious
-> approach to me but I'm not a lockdep expert. So guidance welcome.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] lockdep: missing graph_lock() in lockdep_set_lock_nofault()
+  loses wait_type
+- [Low] lockdep: unmarked class wait_type writes in
+  lockdep_set_lock_nofault()
+- [Low] lockdep: lockdep_set_lock_nofault() dirties shared lock_class
+  cacheline
+--
 
-Honestly, I'd prefer something that works on a source code level
-rather than with lockdep.
+commit 80caa41abf99e797073db3e2e97d1af356fa0d4f
+Author: Christian Brauner <brauner@kernel.org>
 
-Don't get me wrong - lockdep has been an integral part to getting our
-lock ordering working at all, but at the same time the whole "test at
-runtime" has always been a source of serious holes in the coverage
-because it only gets those common paths that actually get test
-coverage.
+lockdep: add lockdep_set_nofault()
 
-So it would be really nice to have some *static* checks that don't
-depend on particular hardware or configurations.
+This commit adds lockdep_set_wait_type() to change a lock's wait type
+before first use and lockdep_set_nofault() to mark sleeping locks that
+must not allow page faults while held, updating any already-registered
+lock classes for the lock.
 
-The whole "lockdep didn't know about X" is just one random example of
-that kind of lack of coverage.
+> diff --git a/kernel/locking/lockdep.c b/kernel/locking/lockdep.c
+> index c3dc84a7cef26..f86768f33666a 100644
+> --- a/kernel/locking/lockdep.c
+> +++ b/kernel/locking/lockdep.c
+> @@ -5040,6 +5040,38 @@ void lockdep_init_map_type(struct lockdep_map *loc=
+k, const char *name,
 
-I wonder if we could have our automated friend simply build a full map
-of "this functions XYZZY calls functions A, B and C while holdsing
-locks X, Y and Z", and then just generate a complete lock map across
-all architectures (and all drivers).
+[ ... ]
 
-And then statically see "look, function Q  does a user access, and it
-was called from P -> R, and P took lock X which you should *not* be
-holding over a user access".
+> +void lockdep_set_lock_nofault(struct lockdep_map *lock)
+> +{
+> +	unsigned long flags;
+> +
+> +	lockdep_set_lock_wait_type(lock, LD_WAIT_SLEEP);
+> +
+> +	if (unlikely(!debug_locks))
+> +		return;
+> +
+> +	raw_local_irq_save(flags);
+> +	lockdep_recursion_inc();
+> +	for (int i =3D 0; i < MAX_LOCKDEP_SUBCLASSES; i++) {
+> +		struct lock_class *class =3D look_up_lock_class(lock, i);
 
-It wouldn't have to cover all locks - you wanted to mark the
-particular locks you wanted checked anyway.
+[Severity: Low]
+Can this loop miss a lock class that is being registered concurrently on
+another CPU?
 
-Hmm? Wouldn't it be nice to also catch those random ioctl calls that
-nobody actually tests because they are special cases that are only
-used for some odd thing that isn't run on the test servers?
+register_lock_class() copies lock->wait_type_inner and
+lock->wait_type_outer under graph_lock() before hlist_add_head_rcu()
+publishes the class into classhash_table.  Because
+lockdep_set_lock_nofault() walks the hash table without graph_lock(), it
+can race with a concurrent registration:
 
-              Linus
+CPU0                              CPU1
+                                  register_lock_class()
+                                    graph_lock()
+                                    class->wait_type_* =3D LD_WAIT_FAULT
+lockdep_set_lock_nofault()
+  lockdep_set_lock_wait_type(...)
+  look_up_lock_class() -> NULL
+                                    hlist_add_head_rcu(...)
+                                      <-- published with LD_WAIT_FAULT
+                                    graph_unlock()
+
+The newly registered class then stays at LD_WAIT_FAULT, silently defeating
+page-fault wait-context validation for that lock class.  Acquiring
+graph_lock() around the subclass loop, as lockdep_reset_lock_reg() does,
+serializes the update against register_lock_class().
+
+> +
+> +		if (class) {
+> +			class->wait_type_inner =3D LD_WAIT_SLEEP;
+> +			class->wait_type_outer =3D LD_WAIT_SLEEP;
+> +		}
+
+[Severity: Low]
+Are these plain writes to class->wait_type_inner and
+class->wait_type_outer safe against lockless readers?
+
+check_wait_context() and print_lock_name() read both fields locklessly
+without graph_lock(), and print_lock_name() reads wait_type_inner twice.
+Mutating a published struct lock_class with plain stores creates a data
+race that can trigger KCSAN reports or torn output in print_lock_name().
+
+Even with graph_lock() serializing writers, these stores need WRITE_ONCE()
+paired with READ_ONCE() in check_wait_context() and print_lock_name(),
+loading wait_type_inner once in print_lock_name().
+
+[Severity: Low]
+Does writing LD_WAIT_SLEEP unconditionally here dirty the shared
+struct lock_class cacheline on repeated calls?
+
+When dynamic per-object locks call mutex_init() followed by
+lockdep_set_nofault(), every initialization writes to the read-mostly
+struct lock_class that check_wait_context() reads on every acquisition,
+causing avoidable cross-CPU cacheline bouncing.
+
+Checking whether wait_type_inner or wait_type_outer differs from
+LD_WAIT_SLEEP before writing (and before taking graph_lock()), as
+mark_lock() does for usage_mask, avoids dirtying the cacheline once the
+class is updated.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-work-lockd=
+ep-nofault-v1-0-0c9180dc78a5@kernel.org?part=3D7
