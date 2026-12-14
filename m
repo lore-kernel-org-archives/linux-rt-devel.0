@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797259537;
-	b=Sh9XOyun2fFrb78g3yCMS3zKSVhGtivdl0P/SW7+OUI6ipJM7v3xxkmW7/FDUG8blOUo
-	 dLtQffMbTDgBneTPPSjIdWbo8IZTAJ8gW6VwYpCE4F3PvSoHc2KxI774NtwyFiCNXXsXp
-	 gDVGDVEjujvKzV15k3/eRAmK2IYHg4BsZRDnGfIFA6ms3mqL/KWCniOnU32Xj0yLaQ6OI
-	 TmjFTDYrwin08wPehrh1ocEwz2gDiV3Ufb0v0KViJUhd4ueyx+bmapvKIuMe00cykI5MY
-	 3p/ytakGffpgujLqFtZGhKM8388pxNtcKvQ3OkKb/f9Tdwi2K/ECfGu8rc0W0PtnpOg==
+	b=K62B5FsQpoAmiV5FMm5N1HDFXz/NCdto10Esl67V3qmTyn4mV6JKnFvIjw4jdABT0NtA
+	 MsjWK8+YQHsZlY18bG4LwkV5tUmFp36I/+2F5Xwa9u3g0/YffX8kDjzJk5gILjaFpecCN
+	 iORKPU4GrZC/A5VDIW+GfiuVTpeHrJA/VscfQ0q2/YT3XxO1N3h+oNW252rnEg3zREBRA
+	 L09yFzfyG3O9Wqymr0poI5ORxd1iixrJK9srDY9EBZbpwtFl1D1avA8uWBIUpDUDQ8eFU
+	 uGCcaUzwzf+vfOXlIt5ogMG0YIAZDR8i9/eWBK0xQ2s03H4MZr+toKwEVJc/pu31Seg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797259537;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hjzMKtmCzzpUMkVryQxIA1dj0LlHZDFeP7n94RO1YB8=;
-	b=nY4JMy0+UNgp1uZ3EfK3dPUBmnsfsuZ7S5jtmApEosRBYHLd35z6s1BHxXhJYshnKtri
-	 +PstTanefXpgCRhm2r3vtQniEHoZ0kcXAGzxAmSeHqi5TUjs9GwQcITPU+HXyYLFn1Ai9
-	 8lhR/KVYm/grnyrmbqCpi3Nc9b+wH52TfLzikzvz2JXUb7v6285uDGV3qvFyPKfKB+5NO
-	 vRy3O2x3c0zglIzv645b0ApjUZ/49kFlJ7yQE3zQ4FZLbiNvicBW9FLeG5/kNshEgcHEw
-	 9/Tc5ZClINLomF9GiXWlm2FTZaw6IdYnqHfjhwHGS12FPeopTX+A+Gft/4BXX/d97Fw==
+	bh=kP5H9k7xOlPDhkxOSVUBnVDzX28x/2OhxoLNrfHlFn8=;
+	b=KIADP+KTJzna58WkSSBTq73XMDcrWoKTyvQrcVZXFmniBjB4ha7ks5zld1YL0MkZ/qwL
+	 9Q+qULb96a58D1MrOCmstmff5L23n8QzlbBion48uemNH3RvxCQAwhUb4JUhvbc1TwaA7
+	 vtNg56o1Wea2sgXfdEzietBz5CyWEBNL/zxSy9T6mP3/4vCJDqXDJW4MnzzoIhHq6lLer
+	 11StvO5NrlTs43wPRoljvDGc4UspQC4IB+D3/LFoMt55GQKLz0Ubk6IdFrreJ9At9w4nz
+	 1SW+B6fAq925ke/KvUrcszHJsEoxlmz2BdiYsgsupAfcUTy0nirtWQLYj3vof84pZpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=nh37S2ba;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pEfFC1Qe;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EB36076826
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06C460A3816
 	for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 14:45:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57EB36076826
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B06C460A3816
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=nh37S2ba
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pEfFC1Qe
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797259521;
-	bh=hjzMKtmCzzpUMkVryQxIA1dj0LlHZDFeP7n94RO1YB8=;
+	bh=kP5H9k7xOlPDhkxOSVUBnVDzX28x/2OhxoLNrfHlFn8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=nh37S2baXIqA0BPCPaLH/H4kKh0+BVDbeoNGIvefxlXpj5rbRLzXMLVac2aF/UQiG
-	 tEPa7y1xTImanjCZpxw4H8LkfGl0dK6eDOCUsAFGQfd31whUOsZEwQ4nUky7yuCejq
-	 aOKCcNjiPmQb3Lxj6nfMmeiQ9hTS07OEWHQsTW9foayEED13QVUQE/FcIYsJYIiHPA
-	 mFbTIa8Z5XglJSJeqSQZ73XmYvtl1Y86SCc0UKN86dO0AHsEz9PHuZtOZNzc8p8LNL
-	 yYoYJdmWU67adrpCiH29OFZfeIefCOu26etwDL+lOCufr9U59Ld0Fi6eXSrxMsXzbJ
-	 hRjEyuX8K+9oQ==
+	b=pEfFC1Qe+MTQE8elzyv4mZ0mXFYKFl5RnWSOncKZlFyNVEiSQ/SBvbXwST6Vul1/i
+	 pPOBh565bSaGlrPN9FBBOaxP9/UutWcPfWrNWhyS0y6bf1eof0/E05AoM2pgB4coD8
+	 p60sVGPm4v8eYsIV/S13KzKZkTEWFALfI/9kWsMQKqKceShcI/ue7XRfA2Ghr6o5uD
+	 Soi1M6WtWqOtFjrE1m1kU31gZB88nI0R/WPV2w3kGGYpvnFatbLyRo+OJdRyDMdj85
+	 xXfchQON5W2roceggE8lX5YibkpOSIFZiS+pq9BMTW+Hlm8p/8zqCjPW5jRlvZUDGF
+	 UUBIMT0aQgANw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2z52jF3zfvT;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2z53yK2zfQZ;
 	Mon, 14 Dec 2026 09:45:21 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v16 57/58] selftests/sched: Share the helpers of the deadline tests
-Date: Mon, 14 Dec 2026 09:45:08 -0500
-Message-ID: <9eb31a6183cbabceb04643a71b6cb44a92a139a3.1797258820.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v16 58/58] sched/debug: Keep a dl server write out of a root domain rebuild
+Date: Mon, 14 Dec 2026 09:45:09 -0500
+Message-ID: <826e1c1143b3d2562a7f73b25bde7a1285a59d59.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
@@ -101,478 +101,206 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-deadline_bw_test, deadline_rebuild_test and deadline_switch_test each
-have a copy of the same helpers. Move these to deadline_util.h:
-- now_ns(), thread_time_ns() and sleep_ns();
-- report();
-- read_file(), write_file() and enter().
+A write to the runtime or period file of a dl server in debugfs is an
+admission. dl_server_apply_params() tests the new bandwidth against the
+total_bw of the root domain. The enable and the disable of sched_ext
+admit server bandwidth too, when they attach the ext or fair server.
 
-deadline_rebuild_test uses thread_time_ns() in place of its own
-cpu_time_ns(). The helpers that differ from one test to the other stay
-in each test. The Makefile adds the header to LOCAL_HDRS, so that
-lib.mk rebuilds the tests when the header changes.
+CPU hotplug and a change of a cpuset partition rebuild the root
+domains. A rebuild clears their total_bw, then walks the task list to
+count the deadline tasks again. In between, total_bw lacks the tasks.
+So the admission of a task takes cpuset_mutex, or dl_accounting_mutex
+without cpusets, as the rebuild does. The server admissions take
+neither lock. Inside a rebuild, they can go wrong in two ways:
+- An admission can pass where it should fail. The root domain then
+  holds more bandwidth than its limit, and its deadline tasks can miss
+  their deadlines.
+- A CPU passes through def_root_domain during a rebuild. An admission
+  there is tested against the wrong root domain, and can fail. When the
+  disable of sched_ext fails to attach the fair server, an RT task can
+  starve the fair tasks of that CPU.
 
-The Sashiko AI review of this series asked for this. No case changes.
+A test kept CPUs 6-7 in a partition root. In a loop, it made and
+unmade a partition root of CPU 7 below it. Meanwhile, it enabled and
+disabled scx_simple 300 times. Deadline tasks filled the root domain of
+CPUs 0-5, and the enable attaches a server on each CPU. So no enable
+should pass. The kernel was tip sched/core with "sched/deadline: Clear
+the default root domain in a rebuild of the accounting". In 2 guests of 8
+CPUs, 292 and 295 enables passed. One disable warned "failed to
+re-attach fair_server on CPU 6". With this patch, no enable passed.
+With room left in the root domain, all 300 enables and disables passed,
+with no warning. Lockdep reported nothing.
 
+Fix this by taking cpuset_lock(), then dl_accounting_lock(), around the
+server admissions. They do not wait for a cpuset attach, unlike
+__sched_setscheduler(): an attach moves tasks, not servers.
+
+The lock order holds:
+- The debugfs write holds no lock when it takes them.
+- sched_ext takes them under scx_enable_mutex. Its enable already takes
+  cgroup_mutex there, and cpuset_mutex nests inside cgroup_mutex.
+- No holder of cpuset_mutex waits for the disable work.
+
+Older trees need cpuset_lock() only. Before "sched/deadline: Rebuild
+the root domains' accounting from the task list", only cpusets rebuilt
+the accounting. Trees without commit e7b63427fdb4 ("sched_ext:
+Auto-register/unregister dl_server reservations") need only the
+debugfs part.
+
+Fixes: d741f297bcea ("sched/fair: Fair server interface")
+Fixes: e7b63427fdb4 ("sched_ext: Auto-register/unregister dl_server reservations")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: stable@vger.kernel.org
 ---
- .../testing/selftests/sched/deadline/Makefile |   2 +
- .../sched/deadline/deadline_bw_test.c         |  86 +-------------
- .../sched/deadline/deadline_rebuild_test.c    |  94 +---------------
- .../sched/deadline/deadline_switch_test.c     |  36 +-----
- .../selftests/sched/deadline/deadline_util.h  | 106 ++++++++++++++++++
- 5 files changed, 116 insertions(+), 208 deletions(-)
- create mode 100644 tools/testing/selftests/sched/deadline/deadline_util.h
+ kernel/sched/debug.c   | 24 ++++++++++++++++++------
+ kernel/sched/ext/ext.c | 40 +++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 53 insertions(+), 11 deletions(-)
 
-diff --git a/tools/testing/selftests/sched/deadline/Makefile b/tools/testing/selftests/sched/deadline/Makefile
-index 15f1e96a21e6..a81aa97c6cc6 100644
---- a/tools/testing/selftests/sched/deadline/Makefile
-+++ b/tools/testing/selftests/sched/deadline/Makefile
-@@ -5,4 +5,6 @@ LDLIBS += -lpthread
+diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
+index ae221bf214e3..de627e1d087c 100644
+--- a/kernel/sched/debug.c
++++ b/kernel/sched/debug.c
+@@ -377,6 +377,13 @@ static ssize_t sched_server_write_common(struct file *filp, const char __user *u
+ 	if (err)
+ 		return err;
  
- TEST_GEN_PROGS := deadline_switch_test deadline_rebuild_test deadline_bw_test
++	/*
++	 * A change of the server's bandwidth is an admission. Keep it out of
++	 * a rebuild of the root domains' accounting, like the admission of a
++	 * task (see dl_accounting_lock()).
++	 */
++	cpuset_lock();
++	dl_accounting_lock();
+ 	scoped_guard (rq_lock_irqsave, rq) {
+ 		old_runtime = runtime = dl_se->dl_runtime;
+ 		period = dl_se->dl_period;
+@@ -397,7 +404,8 @@ static ssize_t sched_server_write_common(struct file *filp, const char __user *u
+ 		if (runtime > period ||
+ 		    period > dl_server_period_max ||
+ 		    period < dl_server_period_min) {
+-			return  -EINVAL;
++			retval = -EINVAL;
++			break;
+ 		}
  
-+LOCAL_HDRS += deadline_util.h
-+
- include ../../lib.mk
-diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index a0f8dedf6956..70d559c7f9dd 100644
---- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -96,6 +96,8 @@
- #define NSEC_PER_MSEC	1000000ULL
- #define NSEC_PER_SEC	1000000000ULL
+ 		/*
+@@ -409,17 +417,21 @@ static ssize_t sched_server_write_common(struct file *filp, const char __user *u
+ 		 * counts it. cpu_active() is set before that. On the way
+ 		 * down, cpu_active() is cleared first.
+ 		 */
+-		if (!rq->online || !cpu_active(cpu_of(rq)))
+-			return -EBUSY;
++		if (!rq->online || !cpu_active(cpu_of(rq))) {
++			retval = -EBUSY;
++			break;
++		}
  
-+#include "deadline_util.h"
-+
- /* The threads of probe() and hold() do nothing: a small stack will do. */
- #define THREAD_STACK	(64 * 1024 > PTHREAD_STACK_MIN ? 64 * 1024 : PTHREAD_STACK_MIN)
- 
-@@ -126,34 +128,6 @@ static int top_cpu(int n)
- 	return online[ncpus - n];
- }
- 
--/*
-- * clock_gettime() cannot fail in now_ns() and thread_time_ns(). Both
-- * clocks are always supported, and the pointer is valid.
-- */
--static uint64_t now_ns(void)
--{
--	struct timespec ts;
+ 		update_rq_clock(rq);
+ 		dl_server_stop(dl_se);
+ 		retval = dl_server_apply_params(dl_se, runtime, period, 0);
+ 		dl_server_start(dl_se);
 -
--	clock_gettime(CLOCK_MONOTONIC, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
--static uint64_t thread_time_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
--static void sleep_ns(uint64_t ns)
--{
--	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
--
--	while (nanosleep(&ts, &ts) && errno == EINTR)
--		;
--}
--
- static void spin_ns(uint64_t ns)
- {
- 	uint64_t end = thread_time_ns() + ns;
-@@ -307,52 +281,6 @@ static int set_other(pid_t tid)
- 	return syscall(SYS_sched_setattr, tid, &attr, 0) ? -errno : 0;
- }
- 
--static int write_file(const char *dir, const char *name, const char *val)
--{
--	char path[PATH_MAX];
--	int fd, err = 0;
--	ssize_t n;
--
--	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
--		return -ENAMETOOLONG;
--	fd = open(path, O_WRONLY);
--	if (fd < 0)
--		return -errno;
--	n = write(fd, val, strlen(val));
--	if (n < 0)
--		err = -errno;
--	else if (n != (ssize_t)strlen(val))
--		err = -EIO;
--	if (close(fd) && !err)
--		err = -errno;
--	return err;
--}
--
--static int read_file(const char *path, char *buf, size_t len)
--{
--	int fd = open(path, O_RDONLY);
--	ssize_t n;
--
--	if (fd < 0)
--		return -1;
--	do {
--		n = read(fd, buf, len - 1);
--	} while (n < 0 && errno == EINTR);
--	close(fd);
--	if (n < 0)
--		return -1;
--	buf[n] = 0;
--	return 0;
--}
--
--static int enter(const char *cg, pid_t pid)
--{
--	char buf[16];
--
--	snprintf(buf, sizeof(buf), "%d", pid);
--	return write_file(cg, "cgroup.procs", buf);
--}
--
- /* Return whether @list, words separated by blanks, holds the word @w. */
- static int has_word(const char *list, const char *w)
- {
-@@ -13218,16 +13146,6 @@ static int find_cgroup2(void)
- 	return found ? 0 : -1;
- }
- 
--static void report(const char *name, int ret)
--{
--	if (ret == KSFT_PASS)
--		ksft_test_result_pass("%s\n", name);
--	else if (ret == KSFT_SKIP)
--		ksft_test_result_skip("%s\n", name);
--	else
--		ksft_test_result_fail("%s\n", name);
--}
--
- /* sched_setaffinity() against sched_setattr(), with no P */
- 
- /*
-diff --git a/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
-index 3e1f44ba6b63..137cdcb7cfd3 100644
---- a/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
-@@ -53,6 +53,8 @@
- #define NSEC_PER_MSEC	1000000ULL
- #define NSEC_PER_SEC	1000000000ULL
- 
-+#include "deadline_util.h"
-+
- struct dl_attr {
- 	uint32_t size;
- 	uint32_t sched_policy;
-@@ -88,26 +90,6 @@ static int set_other(pid_t pid)
- 	return sched_setscheduler(pid, SCHED_OTHER, &sp) ? -errno : 0;
- }
- 
--/*
-- * Return the CLOCK_MONOTONIC time in ns. clock_gettime() cannot fail: the
-- * clock is always supported, and the pointer is valid.
-- */
--static uint64_t now_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_MONOTONIC, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
--static void sleep_ns(uint64_t ns)
--{
--	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
--
--	while (nanosleep(&ts, &ts) && errno == EINTR)
--		;
--}
--
- static void reap(pid_t pid)
- {
- 	int status;
-@@ -132,52 +114,6 @@ static void reap(pid_t pid)
+-		if (retval < 0)
+-			return retval;
  	}
- }
++	dl_accounting_unlock();
++	cpuset_unlock();
++
++	if (retval < 0)
++		return retval;
  
--static int write_file(const char *dir, const char *name, const char *val)
--{
--	char path[PATH_MAX];
--	int fd, err = 0;
--	ssize_t n;
--
--	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
--		return -ENAMETOOLONG;
--	fd = open(path, O_WRONLY);
--	if (fd < 0)
--		return -errno;
--	n = write(fd, val, strlen(val));
--	if (n < 0)
--		err = -errno;
--	else if (n != (ssize_t)strlen(val))
--		err = -EIO;
--	if (close(fd) && !err)
--		err = -errno;
--	return err;
--}
--
--static int read_file(const char *path, char *buf, size_t len)
--{
--	int fd = open(path, O_RDONLY);
--	ssize_t n;
--
--	if (fd < 0)
--		return -1;
--	do {
--		n = read(fd, buf, len - 1);
--	} while (n < 0 && errno == EINTR);
--	close(fd);
--	if (n < 0)
--		return -1;
--	buf[n] = 0;
--	return 0;
--}
--
--static int enter(const char *cg, pid_t pid)
--{
--	char buf[16];
--
--	snprintf(buf, sizeof(buf), "%d", pid);
--	return write_file(cg, "cgroup.procs", buf);
--}
--
- /* Make @cg a partition root of CPU @cpu alone. Return 0, or -1 on error. */
- static int make_partition(const char *cg, int cpu)
- {
-@@ -214,18 +150,6 @@ static void remove_partition(const char *cg)
+ 	if (!!old_runtime ^ !!runtime) {
+ 		pr_info("%s server %sabled on CPU %d%s.\n",
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index 81018f6fa45c..1fb780ef6b3e 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -7631,8 +7631,13 @@ static void scx_root_disable(struct scx_sched *sch)
+ 	 * Tasks fall back to fair from here on. Attach fair_server now, or an
+ 	 * RT task can starve them while we wait for RCU grace periods below.
+ 	 * If its bandwidth doesn't fit, the swap at the end attaches it.
++	 *
++	 * The attach is an admission: keep it out of a rebuild of the root
++	 * domains' accounting, as the enable path does.
+ 	 */
+ 	if (was_switched_all) {
++		cpuset_lock();
++		dl_accounting_lock();
+ 		for_each_possible_cpu(cpu) {
+ 			struct rq *rq = cpu_rq(cpu);
+ 
+@@ -7640,6 +7645,8 @@ static void scx_root_disable(struct scx_sched *sch)
+ 			update_rq_clock(rq);
+ 			dl_server_attach_bw(&rq->fair_server);
+ 		}
++		dl_accounting_unlock();
++		cpuset_unlock();
  	}
- }
  
--/*
-- * Return the CPU time of the calling thread in ns. clock_gettime() cannot
-- * fail: the clock is always supported, and the pointer is valid.
-- */
--static uint64_t cpu_time_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
- enum depart { DIES, SWITCHED_OUT };
+ 	static_branch_disable(&__scx_switched_all);
+@@ -7702,7 +7709,16 @@ static void scx_root_disable(struct scx_sched *sch)
+ 	 * The swap can still fail with -EBUSY if someone bumped ext_server's
+ 	 * runtime via debugfs between enable and disable; in that narrow case
+ 	 * both servers end up detached and we just WARN.
++	 *
++	 * The swap is an admission too. Take cpuset_lock(), then
++	 * dl_accounting_lock(), as the enable path does. Inside a rebuild,
++	 * the CPU can sit in a root domain it is only passing through, and
++	 * the swap would be tested there. This disable holds
++	 * scx_enable_mutex. Only the enable and disable works take it, and
++	 * no holder of cpuset_mutex waits for them.
+ 	 */
++	cpuset_lock();
++	dl_accounting_lock();
+ 	for_each_possible_cpu(cpu) {
+ 		struct rq *rq = cpu_rq(cpu);
  
- /*
-@@ -269,8 +193,8 @@ static pid_t departing(const char *cg, enum depart how, int fd[2])
- 			_exit(REFUSED);
- 		if (err)
- 			_exit(3);
--		t0 = cpu_time_ns();
--		while (cpu_time_ns() - t0 < 380 * NSEC_PER_MSEC)
-+		t0 = thread_time_ns();
-+		while (thread_time_ns() - t0 < 380 * NSEC_PER_MSEC)
- 			;
- 		if (how == DIES)
- 			_exit(0);
-@@ -629,16 +553,6 @@ static int find_cgroup2(void)
- 	return found ? 0 : -1;
- }
+@@ -7717,6 +7733,8 @@ static void scx_root_disable(struct scx_sched *sch)
+ 			}
+ 		}
+ 	}
++	dl_accounting_unlock();
++	cpuset_unlock();
  
--static void report(const char *name, int ret)
--{
--	if (ret == KSFT_PASS)
--		ksft_test_result_pass("%s\n", name);
--	else if (ret == KSFT_SKIP)
--		ksft_test_result_skip("%s\n", name);
--	else
--		ksft_test_result_fail("%s\n", name);
--}
--
- int main(void)
- {
- 	char buf[256], path[PATH_MAX + 32];
-diff --git a/tools/testing/selftests/sched/deadline/deadline_switch_test.c b/tools/testing/selftests/sched/deadline/deadline_switch_test.c
-index 40c7c6bafc2b..a544bee5af5a 100644
---- a/tools/testing/selftests/sched/deadline/deadline_switch_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_switch_test.c
-@@ -51,6 +51,8 @@
- #define NSEC_PER_MSEC	1000000ULL
- #define NSEC_PER_SEC	1000000000ULL
+ 	scx_ops_cid_sched_updated_disable(sch);
  
-+#include "deadline_util.h"
-+
- struct dl_attr {
- 	uint32_t size;
- 	uint32_t sched_policy;
-@@ -70,22 +72,6 @@ struct shared {
- 	uint64_t sleeps;	/* sleeps begun */
- };
+@@ -8910,7 +8928,15 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+ 	 * On failure, err_disable funnels into scx_root_disable() which
+ 	 * detaches ext_server, so partially-attached state is cleaned up
+ 	 * automatically.
++	 *
++	 * The attach is an admission. Keep it out of a rebuild of the root
++	 * domains' accounting, as a debugfs write to a server does: take
++	 * cpuset_lock(), then dl_accounting_lock(). A rebuild clears total_bw
++	 * before it counts the tasks again, and an attach in between would
++	 * be tested without them.
+ 	 */
++	cpuset_lock();
++	dl_accounting_lock();
+ 	for_each_possible_cpu(cpu) {
+ 		struct rq *rq = cpu_rq(cpu);
  
--static uint64_t now_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_MONOTONIC, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
--static void sleep_ns(uint64_t ns)
--{
--	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
--
--	while (nanosleep(&ts, &ts) && errno == EINTR)
--		;
--}
--
- static void sleep_until(uint64_t t)
- {
- 	struct timespec ts = { .tv_sec = t / NSEC_PER_SEC, .tv_nsec = t % NSEC_PER_SEC };
-@@ -518,14 +504,6 @@ static sem_t owner_locked, owner_go;
- static pid_t owner_tid;
- static int owner_ms;		/* the owner's CPU time in its first period */
+@@ -8918,11 +8944,15 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+ 			update_rq_clock(rq);
+ 			ret = dl_server_attach_bw(&rq->ext_server);
+ 		}
+-		if (ret) {
+-			pr_warn("sched_ext: failed to attach ext_server on CPU %d (%d)\n",
+-				cpu, ret);
+-			goto err_disable;
+-		}
++		if (ret)
++			break;
++	}
++	dl_accounting_unlock();
++	cpuset_unlock();
++	if (ret) {
++		pr_warn("sched_ext: failed to attach ext_server on CPU %d (%d)\n",
++			cpu, ret);
++		goto err_disable;
+ 	}
  
--static uint64_t thread_time_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
- /*
-  * Wait on @s for at most @ms, retrying on signals. Return 0, or -1 on a
-  * timeout or an error.
-@@ -1081,16 +1059,6 @@ static int test_sysrq_running_owner(int normalized)
- 	return ret;
- }
- 
--static void report(const char *name, int ret)
--{
--	if (ret == KSFT_PASS)
--		ksft_test_result_pass("%s\n", name);
--	else if (ret == KSFT_SKIP)
--		ksft_test_result_skip("%s\n", name);
--	else
--		ksft_test_result_fail("%s\n", name);
--}
--
- int main(void)
- {
- 	int ret;
-diff --git a/tools/testing/selftests/sched/deadline/deadline_util.h b/tools/testing/selftests/sched/deadline/deadline_util.h
-new file mode 100644
-index 000000000000..489233a32cbd
---- /dev/null
-+++ b/tools/testing/selftests/sched/deadline/deadline_util.h
-@@ -0,0 +1,106 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/* Helpers that the deadline selftests share. */
-+#ifndef DEADLINE_UTIL_H
-+#define DEADLINE_UTIL_H
-+
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <limits.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <sys/types.h>
-+#include <time.h>
-+#include <unistd.h>
-+
-+#include "../../kselftest.h"
-+
-+#ifndef NSEC_PER_SEC
-+#define NSEC_PER_SEC	1000000000ULL
-+#endif
-+
-+/*
-+ * clock_gettime() cannot fail in now_ns() and thread_time_ns(). Both
-+ * clocks are always supported, and the pointer is valid.
-+ */
-+static inline uint64_t now_ns(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
-+}
-+
-+static inline uint64_t thread_time_ns(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
-+	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
-+}
-+
-+static inline void sleep_ns(uint64_t ns)
-+{
-+	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
-+
-+	while (nanosleep(&ts, &ts) && errno == EINTR)
-+		;
-+}
-+
-+static inline void report(const char *name, int ret)
-+{
-+	if (ret == KSFT_PASS)
-+		ksft_test_result_pass("%s\n", name);
-+	else if (ret == KSFT_SKIP)
-+		ksft_test_result_skip("%s\n", name);
-+	else
-+		ksft_test_result_fail("%s\n", name);
-+}
-+
-+static inline int read_file(const char *path, char *buf, size_t len)
-+{
-+	int fd = open(path, O_RDONLY);
-+	ssize_t n;
-+
-+	if (fd < 0)
-+		return -1;
-+	do {
-+		n = read(fd, buf, len - 1);
-+	} while (n < 0 && errno == EINTR);
-+	close(fd);
-+	if (n < 0)
-+		return -1;
-+	buf[n] = 0;
-+	return 0;
-+}
-+
-+static inline int write_file(const char *dir, const char *name, const char *val)
-+{
-+	char path[PATH_MAX];
-+	int fd, err = 0;
-+	ssize_t n;
-+
-+	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
-+		return -ENAMETOOLONG;
-+	fd = open(path, O_WRONLY);
-+	if (fd < 0)
-+		return -errno;
-+	n = write(fd, val, strlen(val));
-+	if (n < 0)
-+		err = -errno;
-+	else if (n != (ssize_t)strlen(val))
-+		err = -EIO;
-+	if (close(fd) && !err)
-+		err = -errno;
-+	return err;
-+}
-+
-+static inline int enter(const char *cg, pid_t pid)
-+{
-+	char buf[16];
-+
-+	snprintf(buf, sizeof(buf), "%d", pid);
-+	return write_file(cg, "cgroup.procs", buf);
-+}
-+
-+#endif /* DEADLINE_UTIL_H */
+ 	/*
 -- 
 2.47.3
 
