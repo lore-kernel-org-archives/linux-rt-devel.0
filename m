@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259126;
-	b=MJv8tSLbWdDpUfGsgkrdGEkRhZr0HxFFIzfcHDQB+W25iFVFn6/v72Qn6L98D40Hd8ig
-	 G0zt4jpDHVUeksphGVIFSnAdxUUIRqIFbyENVJFvqKnVlGf78rhGBH7nVGk9I9vk6VlI7
-	 oikmUwcwfkTGjNrRnjzIT4Nc8XWVCvwB5wP6Hhuyt4RYV0ObYCbj3CysTBKJY57UFTBJ7
-	 BN6RUoZ7y+PDJk/zy+bt63L6IEb6N1fSBoXj5q+3xUhG92uU/e9dLzbHACEehe+yZSp7L
-	 E/I6rFOi2nZkRfXUHIkw+BsEeuZmlTnduxmo1T/j+dh+Vos8bs9M4dActjHWhdzWDrA==
+	t=1797259127;
+	b=1KtAYwg8pvkKtPtSMxzRkDmOxOz0N8yCAve56CG/g5wc7yGFrHIMRRhMvU41YCgaQmEU
+	 jEdTJn6hraMaaLf6XGHqncDTRqBynAnEWhgwv+FBJrOUXqAVsuMvvtmzxagZDMHVxLeYs
+	 cL71mqtoKa4SIhMHIPKtWfJARzadjHaGlbrdPFJj6ggeWbqmPhefQtQecQ9b/qyVZ05RC
+	 8rq2aolWhTHoZZ0uASh1U2iEsCfe5HTPZZrJgZoRvEuuY0tO0OYO3HQllCVoy2NmhCcHA
+	 a99JOAfMmShWaaRBrELrdZRam62qJ6ve0+gGZp9cdsvTVZYCsRMpnGESd1c1ojwfgOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259127;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7/EbD8rF9Di1tFSIzD3oKOeb9N51KHkLxys52xH6bps=;
-	b=bCZnIsCmiKITDie4917HV1E8ezI9jA6or81KaKaynm9XEeiWcPrHnS3LBFj69u0Bz3+8
-	 KA2fMO/LLlOwOWFOOmXHOzQfe7tW56Xkbg5i5iotS9M9cJ9AXiJIFZbIEzr20nHaZLp3G
-	 km6wH8vyAHC1KoA3Fivnt8msl/fBD+X//s3WPvLHpO7UzkkLforMUVOCnLlbMDrUWaAZy
-	 baSYe1F7cCEfTONVMP7BxW/n9JQS2kKU0ubTkw/4aKHcQrqD/abnfLj7A6pzGJ5YN7qdb
-	 a+oZqaZnZpz2Q5jGXc+QAPVqiay3htsmMDvRtuaU+lFkCtOsEzBqK3DwzxDU4s9qDHA==
+	bh=faV6JP1gHKHN83LhgZUzwV2NDizkctjy+typPDM+13g=;
+	b=476qmv4tgFKYkQNtREvRQLQxqM4shvJw98rZyfOmUvtxjxO7vQCORQjNQPQiFXch014C
+	 oswlMkcntILjLhNDds18/uYKeF5hYJanDGIFUiePHK97Al3dfi7BwmofhsjMV+776CrxC
+	 ECqEgA7tUcxWrABqgFd1SaI515r5fw0/+VI/RlVHl1pML7BEq0iRaNSPyVwzEmzsvMNT9
+	 /GJM8iuco7GOljhAT0oIeAJbCZeOd2eLECnfBVcXqvzlKUmm54jrLDSfiyxJD1cWMbwJC
+	 fXSs0PpNmvVjNMyocP1c0HeERPdexcmQCkUpLODUJvpv71MJa2rJfLqSzz53MUBUm/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=prHfLKkk;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=PVXFB3eY;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF5A606A32E;
-	Mon, 14 Dec 2026 14:38:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FF5A606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC13606A695;
+	Mon, 14 Dec 2026 14:38:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AC13606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=prHfLKkk
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=PVXFB3eY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797259118;
-	bh=7/EbD8rF9Di1tFSIzD3oKOeb9N51KHkLxys52xH6bps=;
+	s=smtpout1; t=1797259120;
+	bh=faV6JP1gHKHN83LhgZUzwV2NDizkctjy+typPDM+13g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=prHfLKkkhatAOstAC9tvn0SLYdoh8nsGhfeKSuAZJW11vfpYM2LS013bQCGVdLDIq
-	 TKY5++QKv5FUmC7J6V0eQ359EyL5hquXuVk87EpGpljVrxOb1BvKbWrZzk1Ub35P7S
-	 qqq6xH1wDMpjjX8kJMyPFke7y+ngAsnn8bbDxOXh4/8Z4nE532hnr+IJ32lHB3tuob
-	 RlkoL4UWM6YG16LfJCrwr8+krKwzqOqrbtObYObdWB+wpLxNC79VO5mHM4Y+WLJS6L
-	 2yNm0dyc6Y0jTXUZqjEc1v+cx4OGrA3OHQVPvCsRth3TZU+RVtJGDWFx4o06Lg8JaO
-	 fA5hFBD05vXhw==
+	b=PVXFB3eY+Vp8pNNH9znjFPDcbrS1WITSOILeHJq7gg7Axr7GYMsDgBb80Xzatgrkj
+	 xiX1CH9lglhUBCQ8bbJIWmFowZ3tqGo/TK1Q1qD9gVyFEbdd2CjHC+saF/mqizz7GJ
+	 5jfCPWcwtAx8rS7bp360hvWgGw5TswoMKnOspwKN/aHk4G8TXz7G3/4YIY7nkr1Xxd
+	 tI8VZbEpza5fMZl5XkECeHB7HqRbsCN5zU4QkBKE+QolIlIZBl8fw74iTCUHauWNBA
+	 9Ojd1tbXknMNVqMsTl9g77EDoWVyAHwDzb/eJrzghNArTovE2Rw+FVgNojoS5RveFw
+	 X+4DLA36sGUqA==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qL5szgzfQR;
-	Mon, 14 Dec 2026 09:38:38 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qN1Vg0zgLQ;
+	Mon, 14 Dec 2026 09:38:40 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v15 02/58] sched/deadline: Hold a reference on the deadline donor of a boosted task
-Date: Mon, 14 Dec 2026 09:38:03 -0500
-Message-ID: <20261214143837.763930-2-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v15 29/58] selftests/sched: Test cpuset moves in deadline_bw_test
+Date: Mon, 14 Dec 2026 09:38:15 -0500
+Message-ID: <20261214143837.763930-14-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-264111@kernel.org>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <76e70e9d1ade105c3d65bce68ac3f2891f58a0fe.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264111@kernel.org>
+In-Reply-To: <sashiko-outbox-264163@kernel.org>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <14545f6a89de5e760658e92838f428dbceef7bf1.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264163@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -71,22 +71,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can dl_set_donor() leave a non-deadline task in dl_sched_class with
-> dl_se->pi_se pointing to itself?
+> Can unchecked negative returns from probe() turn persistent probe
+> failures into silent KSFT_PASS results here?
 
-By reading, the steps hold, under two conditions. First, the fallback
-must make p the donor of O. That needs DL_DONOR_TRIES failed reads in a
-row, each one because another CPU changed the donor of p. Second, O must
-then block on a lock that p holds, while p waits on a lock that O holds.
-That is a deadlock.
+Yes. probe() returns -1 on an error. If it fails both before and after
+the case, the counts match, and the case passes. moves() and the other
+cases named do not check for -1. move_refused() does. In v16, these
+cases will fail when probe() returns an error before the move.
 
-For a PI futex, the chain walk finds the deadlock and returns -EDEADLK.
-remove_waiter() then sets the donor of p again, from its own top waiter.
-So the state does not last. A kernel rt_mutex does not detect the
-deadlock, but the kernel is then deadlocked anyway.
+> Can move_vs_rebuild() silently report KSFT_PASS without triggering any
+> sched domain rebuilds?
 
-So this is a short-lived state, on a deadlock only. v16 does not change
-this.
+Yes. rebuilder() ignored the result of the write, and move_vs_rebuild()
+did not read its exit status. In v16, rebuilder() will exit with 1 when
+a read or a write fails. move_vs_rebuild() will check its exit status,
+and skip with a message.
+
+> Could calling admits_in(root, ...) inside these multi-iteration loops
+> push the suite past the 600-second timeout in settings on high-CPU
+> hosts?
+
+It could. probe(root) costs more with more CPUs: it admits tasks up to
+the limit, then waits three of their periods. The run time was not
+measured on hosts of 128 CPUs or more. v16 keeps it.
+
+> Will setting DEADLINE_TEST_SYSRQ=0 or an empty string still run
+> sysrq-n?
+
+Yes. Any value enabled it. In v16, the case will run sysrq-n only when
+DEADLINE_TEST_SYSRQ is "1", as the message of this patch says.
+
+> Does mix_state = mv_state + 16 alias onto the initialization flag
+> owned by shm_lock_init()?
+
+Yes. mix_state[0] and the flag of shm_lock_init() are the same word. The
+result is right today: random_mix() sets mix_state[0] to 1 when it ends,
+and the lock is set up at that point. No call to shm_lock_init() runs in
+between. In v16, mix_state will start at mv_state + 24, apart from that
+flag and from the lock.
 
 Thanks,
 
