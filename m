@@ -1,112 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353250;
-	b=MH5ztBOREzY8C3gnsCNB6U/VzLy0/yDE/VvuVq2E6+ZddI0EqfIRG1DuxMIQFinONG6i
-	 FJRgofiR2Xuk4gMFzlScz4eLrhAqmI4ynMC7NvE/FY2IqdTW6EP5fYysHq7vA1wSaUaZG
-	 jlG/K8BngHe3kz9+GZlNb8/u0sN061nmxWZrI5wdVSU7Dax7JAUJfaKMMZXDemlUJdfXy
-	 aP3sbUD4Ple2Ee4+LtQ7nTPwXeVRNhi4cfjS/IxOrO0eXhWjWQz4Hl7Ltg3grwPljgdsB
-	 GDAiRss7Zsgn8kFyPfNHbhA2bX1vqqq7drUvzTHD9wlLFuimGuKnoH2Eb27UKWIXirQ==
+	t=1797354512;
+	b=BtXNTRhEkEBm9dEsK3vHRLxyiFS7ulfawkhjxX2jJLc41aFJxJlyC6nUHrwwtB6pnyD5
+	 08+RBrFO/i0SDEOunPoGWBqupfpmCBxQDch1qkmPlV3//qL4j2KnoksxWIDcb8V89CU0W
+	 1X6L7mwqvEU1JMq68g3XRGK8tl4GDEUTc73+zI1sWUC9Yo4MmxJ5PdRrb/WskRmjj8RAZ
+	 430RQWV9sTR8FrRzUctsJtblKIz46HVH4UX+mzuDjTZKk+ELKsuCuW5dBk7JgEjEpu2pN
+	 wCnl+JrLERUMFusbLlUEdAD9Ss/lV9g7TajV3UtLw6ZslijuSRkx0zi/wHg8u1pmpMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353250;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=+YfzhdD8jOxr5VZAc4joV4hPz18KTvEK5qTZocMxNvA=;
-	b=OB1vIajI5Hx09XhpV8vgerwlwwJWvLL07WKI8cse30ugrCoDTJ3iDJtl+k17hlx/1k6/
-	 SxZ98aGU/YqYEGQSzhylVrLfnZfGFXLfmzEDLyptLpCsjThMejAsaMs51Tf2nsQjBNm9M
-	 b7AtyKcAknlWf5iSRFF2dX0yX8u2XjsYyojAP+NUmNp4WpMLDxrufHikoChL/ZLdWG+EA
-	 yEQU8sFU0AO0zkzWigKH9NISeOXCFhL0S/gq9yhqt7xwHZzyWwlLHKoYOUDMrLkjW7u6f
-	 07GrwxzaroTxew4XAKJwaICasDYnBcMzafrNlEIU+4GTxWbhQs4RD37UnsqrTBN0ZEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354512;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=p8Ma/mVCNC/XBC2fFUEqNY68nNCsI4Vo7GsuI1Pyu1Q=;
+	b=1nKA/Ud7eJotLrryNt0u+uiPoFTgqk3gCDh+C1HEitcNR1C+yWWCm9lbzd3q39lhxujT
+	 PF9/KjWtG+AadUg7Mpo1ovuWUTbUY3U7e+jje/dq8GuBukNlFlNXgPCC4Nu6FpgbRaJx1
+	 uE5ZzhDvejgdbOmCQZH5/6vMkPfDGgFJgbE/QLRyclkaClpUvOz2IaGxITDRYD9iVb94z
+	 diOzBiOhYyu2w7aKbD5eGwWLSE66Jq4RGywcQVfhi0mwGQDN2x57UrDzm3Dd9R+dEGEyg
+	 /lM9/rxmfh/0HEMP7eky+ozddLgrkbhgVlMhBQiBW+0wVodJvbSHM6p+z44Mvbl4GIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Ge/DNv1r";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpzHUT45;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03B6606A321
-	for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 16:47:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E03B6606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E4B606A31D;
+	Tue, 15 Dec 2026 17:08:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ge/DNv1r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797353248;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+YfzhdD8jOxr5VZAc4joV4hPz18KTvEK5qTZocMxNvA=;
-	b=Ge/DNv1r5HU29faHRyTqQOoz8Yubyw7hvq2Tg2fu1bQwDYAeWe07nKTU7EYRvRhcDkEa/j
-	+pr3wglAqq6Kx2rh1sd8ibM9M48NKHZH1tp4pa+/wK86KPcYisWZ03Ie2/Qo1rc8fXpE7N
-	+0NQMkg12UVwMkQsYGrU6zLJQHcSTpk=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-550-zbFICepOPfq8Hds3V5WieA-1; Tue, 15 Dec 2026 16:47:25 +0000
-X-MC-Unique: zbFICepOPfq8Hds3V5WieA-1
-X-Mimecast-MFC-AGG-ID: zbFICepOPfq8Hds3V5WieA_1797353244
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-48e0af48c18so785798f8f.2
-        for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 08:47:25 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797353244; x=1797958044;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+YfzhdD8jOxr5VZAc4joV4hPz18KTvEK5qTZocMxNvA=;
-        b=U0+x8PfsUL6jWmcv0CWOUbsQYPML/VT6vFnc1a4gPid8YmuzYgPtv04vV4Oofk8DCb
-         JjU8Md+AvTK8NKNf4roajnxyi4uA3mHiMplAz6983ARu0Re0jZbWYvymJoOtIATBKV0+
-         sK2+VTqcYO451q30nCTWmSnHwBKQqDlFbYCf3dZrddSLHvgMdUeRjCIBooS0BCKgWpzt
-         li2iGfXxAAIxOIXUqcVRm2pM9oFgjEkXzFDAa037Zve/vZ9Qaqk49n/5wt/77LvS3+Ky
-         yy6CJdubPTzRmMIp0IyhhlJIoVOHA66Jojf69VndfScVoighgiVYk4yA2UH37LmQuiKi
-         RhCw==
-X-Forwarded-Encrypted: i=1; AL+hErGSepuM6Cimqr/wcMHBShVsDy1xclEBG7YCEtO7BJD/aUzQVvIYsU6oGkXJ9Bds9uW8iFvOYGv7I7LdnSka5Q==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHlbAd5sGfIjSe5eeZoyDkAwzfbUbsMNYAYf54iun8Oks0GMxsN
-	bfJIGeibSz5urMpe662scZuYnQBQ/PUALiyIblNkuK82I6WZGUJFCv9mRDIhkFMxmbbt6X/fBDg
-	xGGsA9yUYA025WMbJfzegToIj+qhGbNMjhadOrfb4t6Ko35ndQ83eh1BJoI2ozRUy2ifV
-X-Gm-Gg: AZFdTZdyLTF8mINqDcgOW/QdPqoffAiHwUmzArR344JUQhBm1ZHa/6iSSM2hq6R2TrQ
-	mARLnV/M5Fr2gdI6B7cd8Z/LTbvnNKHHmMm68UQrgAI1rduJRbErPDNJ4DI85A/3710L2Nn3W37
-	q3h/7yBuhVU6nPcpoeuN6DS92TElG1ttPytI/1GyZuUW8v4YpsX/kMY8Heo9DnKzdCjGactLUO2
-	kcXg4Zs9C+YpKGs5WfnMwjNMXsNGVUtQHf7j8RZQkNXNwBBwfowDcDsrMdFaeLmKpy/FzBrn/Ii
-	ig+eY6rcuT5Vs/LvNPwzZDqiP5lgvirCictG/TZdeU7WSwaifT84dWYp0iEJszCVf/gbhEurzBj
-	3Z6mHsddFjjrCEqlnAmOHAniIgD8vmMH1XPBPLYngkXVinlgVu2utQAyzcy/8GA5ygeKwwqfDDJ
-	YaB/XsLgdKVi2jzA==
-X-Received: by 2002:a05:6000:22c1:b0:4d1:6718:fe0 with SMTP id ffacd0b85a97d-4e5594a510bmr17186541f8f.12.1797353243852;
-        Tue, 15 Dec 2026 08:47:23 -0800 (PST)
-X-Received: by 2002:a05:6000:22c1:b0:4d1:6718:fe0 with SMTP id ffacd0b85a97d-4e5594a510bmr17186466f8f.12.1797353243409;
-        Tue, 15 Dec 2026 08:47:23 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95edca3b5sm4607706f8f.44.2026.12.15.08.47.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:47:22 -0800 (PST)
-Date: Tue, 15 Dec 2026 17:47:19 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
-	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-	vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
-Subject: Re: [PATCH v16 03/58] sched/deadline: Replenish a throttled task
- boosted while asleep
-Message-ID: <ayFvF3WjBrPnx2mo@jlelli-thinkpadt14gen4.remote.csb>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <c6ffd05c6ca4b6bff30d147de25b0b923be7efa5.1797258820.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpzHUT45
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9CC91F00936;
+	Tue, 15 Dec 2026 17:08:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797354511;
+	bh=p8Ma/mVCNC/XBC2fFUEqNY68nNCsI4Vo7GsuI1Pyu1Q=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=XpzHUT45RwZeKXygQ8E5LL6n26Igpn5LQf/59qrMGpSPloesymEtCa34AYttqpAxJ
+	 Ib9pmDfcz6RcQB4NpFMTaoJeIzgut+JNvejkYqjAgjHlC0RwssJ3WPvoHH43dUnFMZ
+	 Jde2I3enJueVahg+N9mY867wT7mu30k9ucUAH2kw5roBqBw6oi6shjAx832ifpSTcv
+	 M/o6o1jQBcfRhDrUan4uEbATK9uqXg1+yv3kKL8won29P0pzwMSwQDw9WexkmoQxV0
+	 Krj6galHODTokoE41eOEbEpGKtmE7BjrrxAJ/lT650ulwLPieJADR5ulYdewRKqbxF
+	 UBCAwt5hvTGiw==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xdW0r-0000000BlQv-1XYy;
+	Tue, 15 Dec 2026 17:08:29 +0000
+Date: Tue, 15 Dec 2026 17:08:28 +0000
+Message-ID: <865wwuv5df.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd <nd@arm.com>,
+	Sascha Bischoff
+	<Sascha.Bischoff@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Joey
+ Gouly <Joey.Gouly@arm.com>,
+	Suzuki Poulose <Suzuki.Poulose@arm.com>,
+	Zenghui
+ Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden
+	<seiden@linux.ibm.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>,
+	"kvmarm@lists.linux.dev"
+	<kvmarm@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>,
+	"linux-rt-devel@lists.linux.dev"
+	<linux-rt-devel@lists.linux.dev>
+Subject: Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request
+In-Reply-To: <AS2PR08MB978696C532D4561440418313F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261213100043.741587-1-justin.he@arm.com>
+	<20261213100043.741587-3-justin.he@arm.com>
+	<877bhdnq6n.wl-maz@kernel.org>
+	<AS2PR08MB9786F4DD05C54129615C33EDF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
+	<86ecbjvf73.wl-maz@kernel.org>
+	<AS2PR08MB978696C532D4561440418313F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -115,72 +92,120 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-In-Reply-To: <c6ffd05c6ca4b6bff30d147de25b0b923be7efa5.1797258820.git.mathieu.desnoyers@efficios.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: P0Judp43qxST7mUIU4wSeJsQNPIPSWvAw8ix1-TV0d8_1797353244
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: Justin.He@arm.com, oupton@kernel.org, nd@arm.com, Sascha.Bischoff@arm.com, lpieralisi@kernel.org, Joey.Gouly@arm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, fuad.tabba@linux.dev, seiden@linux.ibm.com, bigeasy@linutronix.de, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Hello,
+On Tue, 15 Dec 2026 09:42:44 +0000,
+Justin He <Justin.He@arm.com> wrote:
+> 
+> 
+> 
+> > -----Original Message-----
+> [...]
+> > > > > diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> > > > > index a148e80d0aef..6b5587330ae7 100644
+> > > > > --- a/arch/arm64/kvm/arm.c
+> > > > > +++ b/arch/arm64/kvm/arm.c
+> > > > > @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu
+> > *v)
+> > > > >  {
+> > > > >  	bool irq_lines = *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF |
+> > > > HCR_EL2_VSE);
+> > > > >
+> > > > > +	/* Leave WFI to reload the vPE after an IRS enable change. */
+> > > > > +	if (vcpu_get_flag(v, IN_WFI) &&
+> > > > kvm_test_request(KVM_REQ_RELOAD_GICv5, v))
+> > > > > +		return vcpu_can_run(v);
+> > > > > +
+> > > > >  	irq_lines |= (!irqchip_in_kernel(v->kvm) &&
+> > > > >  		      (kvm_timer_should_notify_user(v) ||
+> > > > >  		       kvm_pmu_should_notify_user(v)));
+> > > >
+> > > > Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
+> > > > doesn't seem to require this stuff. Or does it?
+> > > >
+> > >
+> > > > Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
+> > > > doesn't seem to require this stuff. Or does it?
+> > >
+> > > GICv4.1 needs this too. I reproduced it on a GICv4.1 host with
+> > > WFI trapping forced and halt_poll_ns=0. A Group 1 vSGI failed to
+> > > wake the target vCPU in all 10 runs.
+> > >
+> > > The target enters WFI with VGrp1En clear. Another vCPU enables
+> > > Group 1 and wakes the target thread. But vgic_v4_load() returns
+> > > early while IN_WFI is set. The thread can go back to sleep with
+> > > KVM_REQ_RELOAD_GICv4 still pending.
+> > 
+> > This write-up makes no sense. VGrp1En is a host concept, which means
+> > that the guest doesn't know about that. Please describe the guest
+> > behaviour, map that onto the host expected and actual behaviours, and
+> > let's work out how we move from one to the other.
+> > 
+> > But so far, you are just dumping AI gunk in your emails, and that's
+> > not acceptable.
+> > 
+> > >
+> > > We do request a doorbell on GICv4.1. But the GIC may use the group
+> > > enables from the last time the vPE was scheduled (IHI 0069H.b,
+> > > section 8.5.2). If it does, it still sees VGrp1En clear and may
+> > > skip the default doorbell for the vSGI.
+> > >
+> > > On GICv5, vgic_v5_put() doesn't request a doorbell at all if the
+> > > IRS is disabled.
+> > >
+> > > I'll handle both reload requests in v4. I'll also fix the race on
+> > > v->arch.sflags that Sashiko pointed out.
+> > 
+> > No.
+> > 
+> > Please stop responding to sashiko, and fix the issue at hand. Please
+> > stop posting patches until we have come to an agreed solution. This
+> > trend of just sending a new series every day has to stop *now*.
+> 
+> Hi Marc,
+> 
+> Sorry for mixing up guest and host state. I'll hold off on sending
+> patches until we agree on the approach.
+> 
+> Guest scenario: vCPU 0 enables a Group 1 SGI, vCPU 1 disables Group 1
+> at the distributor (with nASSGIreq set), and vCPU 0 enters WFI; vCPU 1
+> then re-enables GICD_CTLR.EnableGrp1 and sends that SGI. vCPU 0 should
+> wake from WFI and acknowledge it.
+> 
+> On GICv4.1 (WFI trapping forced, halt_poll_ns=0), vCPU 0 stays asleep:
+> 
+>   vCPU 0                              vCPU 1
+>   ------                              ------
+>   WFI trap -> kvm_vcpu_wfi()
+>     set IN_WFI, vgic_v4_put(DB=1)
+>     (vPE still has VGrp1En=0)
+>     blocks in kvm_vcpu_halt()
+>                                       GICD_CTLR.EnableGrp1 = 1
+>                                         raises KVM_REQ_RELOAD_GICv4
+>                                         wakes vCPU 0 thread
+>   sched-in -> vgic_v4_load()
+>     IN_WFI set -> returns early
+>   kvm_arch_vcpu_runnable() == 0
+>   sleeps again (reload still pending)
+>                                       sends Group 1 SGI to vCPU 0
+>                                       (no doorbell: VGrp1En still 0)
+>   stuck in WFI
 
-On 14/12/26 09:44, Mathieu Desnoyers wrote:
-
-...
-
-> @@ -1346,6 +1346,14 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
->  	p = dl_task_of(dl_se);
->  	rq = task_rq_lock(p, &rf);
->  
-> +	/*
-> +	 * The timer was armed again while this handler waited for the rq
-> +	 * lock: the task ran and was throttled again. A refill now would come
-> +	 * before its next period. Leave the task to the new expiry.
-> +	 */
-> +	if (hrtimer_is_queued(timer))
-> +		goto unlock;
-> +
-
-This looks right, but the race seems possible on tip already: a
-boosted wakeup lifts the throttle while the handler waits for the rq
-lock, then a deboost and a new throttle re-arm the timer, and the
-handler refills the task early. Maybe a separate patch with its own
-Fixes?
-
-...
-
-> @@ -1363,10 +1371,12 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
->  	}
->  
->  	/*
-> -	 * The task might have been boosted by someone else and might be in the
-> -	 * boosting/deboosting path, its not throttled.
-> +	 * A boost overrides the throttle. enqueue_task_dl() lifts it when a
-> +	 * boosted task is enqueued, so a queued task needs nothing here. A
-> +	 * sleeping task can be boosted and deboosted before it wakes up.
-> +	 * Nothing would lift its throttle then, so replenish it below.
->  	 */
-> -	if (is_dl_boosted(dl_se))
-> +	if (is_dl_boosted(dl_se) && task_on_rq_queued(p))
->  		goto unlock;
-
-I wonder if we need a refill here. For a queued task, enqueue_task_dl()
-handles the boost by lifting the throttle, nothing else. Could we do the
-same for a sleeping one?
-
-	if (is_dl_boosted(dl_se)) {
-		if (!task_on_rq_queued(p))
-			dl_se->dl_throttled = 0;
-		goto unlock;
-	}
-
-The timer fires at the start of the next period, so the deadline has
-passed by then. Whenever the task wakes up, boosted or not,
-update_dl_entity() starts a new period with the right parameters, as
-for any late wakeup. No refill from the donor's parameters while
-asleep, so it would also take care of the overrun point already raised
-on this patch?
+The first thing to fix here is the total nightmare that our WFI
+handling is. I have a small series at [1] that I have very lightly
+tested. Can you please try that and work out what is needed on top of
+it?
 
 Thanks,
-Juri
+
+	M.
+
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/maz/arm-platforms.git/log/?h=kvm-arm64/simplify-wfi
+
+-- 
+Without deviation from the norm, progress is not possible.
