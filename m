@@ -1,76 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350151;
-	b=DFX1Enf5rYgEL+U7fdAslJcRtcEy7bVJAzmrhRFH8CPa5chU7741s47isSllSFTojLk9
-	 P5dCmSn/rJd6Abpk9APvXI2rihQCN9xM7QqHe4RrPISULVKqB38nIFI/xqk+ZHJKYzp9v
-	 tDSgi69AH7aO3UcwvgOQR76QmQMjop4YXPxwoMYTwQYQcrY7zp1TM6PSNMVscq+TVrCtj
-	 LbYBInrPdM7QGRynJtbPFcdngW6HxKwtEnQHLWKMoiOU9ehljU71M3cYi1WX+L1o3XMiY
-	 lslfQD22MQBoVcslZhiIEVnh+pqYkihMVbjtAHnZ6Xl4pSQRgmUk+LEwvqR5xSO5yjg==
+	t=1797352670;
+	b=H14X0zA47HPYC7HCiV48FOqHmvvEYql8W0f88zbIlAi8Fo0e3uTxMKxS383DaENGctDn
+	 P6BOdlwtFVGkWt4JxtK+zt1ISHKG/Wuta/5UiURMJ82rTnyFw8NER1CtcBF/ZYm7WdBCT
+	 fD2DkntuVPZijXphcqYKnaceDxwvPiD4bKBOCzyoN3jraxJCRQ3Au/Vk6aiVNEtdv7dE7
+	 LHUWPPbBFgRbWnsn3o+YqNt+KCpJI+rXyn7gyDgmLrEuKkfO6YbomdX/dZO2hR7cDj2BU
+	 IWorJSvJeo49dcR+tolJK4IfhSyPsVssiylLu0aNGCZ76/fe1MA3hyrJBv0GcBKE3ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350151;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=yu/ML+ikq2ovRR2BabRiex64rbobJN3a/Yji77DMPts=;
-	b=h3OqcK2/UmK8nNd4kxkN0SQydlaX6+P7WtnhWQ4guZ1x+VHDAfV/5GdAtfUTBpT0ZVpK
-	 yAfUNhjxenghI2of8pKx8xt2fH/13n4xj6rIbf2Uds8wCJ8ONSvqinpjCJUQ5AnEIhzJL
-	 kbSQqMNRy1AJLrcdLrPr9OkYZwnD803qhnFcj8+IsJQBFB/QtM8CM6llyxMCLGQ+7INg7
-	 OENm2WD9yyZ1WL3t2HQOJV7z7EA6xGLB54eVwuGwfQ8R0PPtMvoPHuFVqR+GuxrfMronl
-	 /4AZNaUOqm4aHHyYIor23ecM2Cg5ffNqGmOZmFQMWJ/xcGGm53EHC57PfWlXpAV1PyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352670;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5lxRM6mHepPCoE3cJRvQsjOS9jw53hLD5pJRrBm/K6o=;
+	b=eGmBwQs3ij5YWla4QmQpUbQGGJFuZ8HoMKalZUSf4NXBWo80cc4y4y7nhIPPVc2TUP4I
+	 UD9PCemLdApWoFU8EGGLpqwm4x7YTVdQWrau8upoHndQz5GEkOIFl551d97eqycu40oJz
+	 Mvnan1IbaxOpNU36FwBGhP/8mspyT9Gqmh+PrrME8tRZtb9r/aigqZC7q7yQ0CSsRYrlt
+	 EgrvTID2Qb/jAmSv7u/rsw27TAzD3Na/JUh84VxiBnvzrH4QIpHR6izkzAJYWzcz3AtLg
+	 0bK+8nfKEk11qMUe/1jbL+KynAIpsXUHVxoN80YG3m0o8HZMBXu8XNlOPTfxilkHaCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="m1b/tm07";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=aTTR9eYE;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNNpNBbh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E9EC606A321
-	for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 15:55:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E9EC606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 075CA606A322
+	for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 16:37:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=m1b/tm07;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=aTTR9eYE
-Date: Tue, 15 Dec 2026 16:55:46 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797350148;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yu/ML+ikq2ovRR2BabRiex64rbobJN3a/Yji77DMPts=;
-	b=m1b/tm07noC1k0t0Aq1BpyIPKWLLTA8bEFuFGs2Dd0cb9kGhAtw04cPs8WoNOJWtyxNgnq
-	s73sh1mdQUMiii4ij9rC30jguAfAfPWCEPLTrMg/4eXelx1PdVxrPHqZRz1qW4hx0JuTM5
-	3u5ZpCO/MRG5NWblRsRLGF+MLumglkZZQ57j03LWTxWU95hjDDCDmHAPEP2SCDladAz7L4
-	4pt01biGsvbeB9fSRbnpRCMy7hCwQKQWkB87pBgPPKB2X2UPghuKds2eZBwZ4XyTBZ4l7t
-	LGhk0iT7gpLcKKNkpJ5WN8A2zprnl+dk9SO3ruhlUJQxX/w3ydSaiCEV/69Rdg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797350148;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yu/ML+ikq2ovRR2BabRiex64rbobJN3a/Yji77DMPts=;
-	b=aTTR9eYEdVjQtt9Ow0aF5mno/J1KQxr1NEugKIDQpBNbU2FIBolC7rvHs/bUUdQHhs804D
-	olCajtBvTwLzvDCA==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com,
-	will@kernel.org, boqun@kernel.org, longman@redhat.com,
-	rostedt@goodmis.org, clrkwllms@kernel.org, dvhart@infradead.org,
-	dave@stgolabs.net, andrealmeid@igalia.com, shuah@kernel.org,
-	juri.lelli@redhat.com, linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, linux-kselftest@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 4/8] locking/rtmutex: Do not stop the chain walk at an
- owner whose top waiter changed
-Message-ID: <20261215155546.yHxHp2Vi@linutronix.de>
-References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
- <20261209165638.570115-5-mathieu.desnoyers@efficios.com>
- <20261210182550.HZ-V5c4C@linutronix.de>
- <6859a50f-a66b-444c-9d3b-5c534ecb8889@efficios.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNNpNBbh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B67651F01566
+	for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 16:37:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797352669;
+	bh=5lxRM6mHepPCoE3cJRvQsjOS9jw53hLD5pJRrBm/K6o=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=oNNpNBbhSSWQLz/Fvjv7d143Ki/bxD8FOMC1wldXtSQ9NZnoCn8Pg2WwzYwjfc8kG
+	 6IKEeBtIpoguPZQHv1ujKKsQWf7M9hcxLqV3RaLOX1wC3kFQ+K5Mp6nTXnFHjp3QNY
+	 5pQmXNLNLtRZxKRFgXCRo93ol/rd1+XDylv/oylkmqd/4t1bCZMIhxMLbKtc+sAIFw
+	 CgDl8c6GoBNmM3UdfTiIfSmi/dKBaLF9Ijni2IFAHmsK8EHUW8P7x0Q2XUiMRLhLzz
+	 D85tpnwA6c7Dng/yN1tSzSdW8GJeZfa818KUPuhZbE/J/M+J/qJxdjGZqEVbslgKNm
+	 1UzkMraNP+7SA==
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c39f13dde3so603160e87.1
+        for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 08:37:49 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG0TqJ18isvouZswtS+DLceF6yCgUItf11BMvuLGnvUH1udXAoukuqe4qusxJ85OQCvS/Wne/vGgqbxIAaolA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uESOiRD8NR14GCY2OxfgaeRK0ZNlTyYRfFpEmSkAGqvkgdVY2ox
+	JRt9zTG6gR7apXB/2vWKsbyyGGR5IaMedj9N7npwEasmeySEJAATbK9mtqVRNknEEas/N72vUw0
+	DqtUWPTc5OMINTkPzHkBHxsT/EO+FEdY=
+X-Received: by 2002:a05:6512:3b93:b0:5c3:a0f1:c37 with SMTP id
+ 2adb3069b0e04-5c53f096f9emr1078727e87.50.1797352668016; Tue, 15 Dec 2026
+ 08:37:48 -0800 (PST)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -80,60 +59,176 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <6859a50f-a66b-444c-9d3b-5c534ecb8889@efficios.com>
+References: <2026121513-creative-circus-9015@gregkh> <20261215145612.1295861-1-neelx@suse.com>
+In-Reply-To: <20261215145612.1295861-1-neelx@suse.com>
+From: Filipe Manana <fdmanana@kernel.org>
+Date: Tue, 15 Dec 2026 16:37:11 +0000
+X-Gmail-Original-Message-ID: <CAL3q7H5H3gwB8LGTBUkW8Z44Bj_pk6AYzFhqipfJPO9DF=2ojA@mail.gmail.com>
+X-Gm-Features: Aa3M54qJeGq65xhJvtK6V6zisSiq7eDTk4UXi3FPGXsodHBjqGIvI5EBxl_nzEw
+Message-ID: <CAL3q7H5H3gwB8LGTBUkW8Z44Bj_pk6AYzFhqipfJPO9DF=2ojA@mail.gmail.com>
+Subject: Re: [PATCH] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT
+To: Daniel Vacek <neelx@suse.com>
+Cc: gregkh@linuxfoundation.org, Chris Mason <clm@fb.com>, 
+	Josef Bacik <josef@toxicpanda.com>, David Sterba <dsterba@suse.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Filipe Manana <fdmanana@suse.com>, Omar Sandoval <osandov@fb.com>, 
+	PeterNaulls@eaton.com, stable@vger.kernel.org, wqu@suse.com, 
+	linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-12-11 08:59:19 [-0500], Mathieu Desnoyers wrote:
-> The next version will add this case as top_waiter_moves_timeout. It
-> fails without this patch and passes with it, with and without
-> PREEMPT_RT. The changelog of this patch will also say that a timeout
-> can hit the check.
+On Tue, Dec 15, 2026 at 2:56=E2=80=AFPM Daniel Vacek <neelx@suse.com> wrote=
+:
+>
+> Peter reported [1] that running multiple RR tasks doing sync() on fully
+> preemptible kernel may starve other/normal sync() tasks due to
+> fs_info::trans_lock turned into rt_mutex.
+>
+> This is caused by RR tasks contending over the mutex with priority over
+> other tasks, which in turn lack progress and they are no longer able to
+> remove TRANS_STATE_COMPLETED transactions from the fs_info::trans_list.
+>
+> The offenders start looping in wait_for_commit() expecting the completed
+> transactions to get off the trans_list but since they're bouncing the
+> trans_lock the tasks with other/normal priority which are about to delist
+> such transactions never get a chance to do so due to lower priority.
+>
+> A simple reproducer can be found in the mentioned email thread [1].
+>
+> The situation can be resolved by boosting the priority of the starved
+> tasks or dropping priority of the offenders. Thought this fix prevents
+> the situation from happening in the first place. We simply delist the
+> transactions before changing them to completed state. That breaks the
+> loop condition.
+>
+> [1] https://lore.kernel.org/linux-btrfs/SJ0PR17MB4288C46458DCE2C015839D0F=
+BB9E2@SJ0PR17MB4288.namprd17.prod.outlook.com/
+>
+> Reported-by: Naulls, Peter <PeterNaulls@eaton.com>
+> Fixes: 5fd76bf31ccfe ("btrfs: fix relocation crash due to premature retur=
+n from btrfs_commit_transaction()")
+> CC: stable@vger.kernel.org # 5.15+
+> Tested-by: Naulls, Peter <PeterNaulls@eaton.com>
+> Reviewed-by: Qu Wenruo <wqu@suse.com>
+> Signed-off-by: Daniel Vacek <neelx@suse.com>
+> Signed-off-by: David Sterba <dsterba@suse.com>
+> (cherry picked from commit 6b456f4640f5319f1f3223cba5faddb5970ae809)
+> Signed-off-by: Daniel Vacek <neelx@suse.com>
 
-I *think* signal/ timeout cancellation is more likely in real world than
-priority change but overall rare. I'm not trying to downgrade it, just
-why impressed that nobody run into this :)
+Why are you sending this again?
 
-> > The important part is that the priority of O and M should drop to 20.
-> >
-> >> the priority of Z, 20, and stops at M. O keeps running at 50 until it
-> >> releases L2.
-> >
-> > So why does it stop at M?
-> > It stops because it is no longer the highest one in the chain and as
-> > such it makes no sense to traverse further as it would make no change
-> > _or_ did not make change which would have to be reverted now. Therefore
-> > it makes no sense to continue and this is considered an optimisation. In
-> > this case however the priority changed and therefore we are no longer
-> > highest one.
-> > Is this the only case that causes this? I'm wondering if adding and
-> > removing is not effected by this, couldn't we just make the whole walk
-> > in this priority-change case and on every boost?
-> 
-> Yes, it is an optimisation. 67792e2cabad gives its reason: once the
-> waiter is not the top pi waiter, "there is no change at all". That
-> holds when the walk raises a priority. The top pi waiter of the owner
-> then has at least the same priority. It does not hold when the walk
-> lowers a priority. The new top pi waiter of the owner can then be on
-> another lock, like Z on L1, and the priority of the owner drops.
-> 
-> So adding a waiter is not affected, because it only raises priorities.
-> A priority change and a removal are.
-> 
-> The patch removes the check for all walks. The next check still stops
-> the walk when the waiter of the owner on the next lock already has the
-> priority of the owner. Where the old check was right, the priority of
-> the owner did not change, so the next check stops at the same owner. A
-> full walk would requeue at every lock, even when no priority changes.
+It's in v7.4-rc5+, with the stable tag and so on.
+There's also a repeated Signed-off-by tag in this submission.
 
-Oki. I would like to preserve an optimisation here if possible which it
-looks like. A boost and an additional boost (by adding another waiter
-with a higher priority somewhere in the chain) happens more often than a
-removal. So if we can avoid a full chain walk if not needed for
-correctness that would be win.
+Or is this meant to be sent to a specific stable branch where the
+original patch does not apply?
 
-> Thanks,
-> 
-> Mathieu
-
-Sebastian
+> ---
+> cherry-pick: A simple prototype change:
+>
+> --      btrfs_cleanup_one_transaction(trans->transaction);
+> +-      btrfs_cleanup_one_transaction(trans->transaction, fs_info);
+> -+      btrfs_cleanup_one_transaction(cur_trans);
+> ++      btrfs_cleanup_one_transaction(cur_trans, fs_info);
+>
+> ---
+>  fs/btrfs/disk-io.c     | 18 +++++++-----------
+>  fs/btrfs/transaction.c | 15 +++++----------
+>  2 files changed, 12 insertions(+), 21 deletions(-)
+>
+> diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+> index c6b43e61460f..b5781ff4c813 100644
+> --- a/fs/btrfs/disk-io.c
+> +++ b/fs/btrfs/disk-io.c
+> @@ -4178,10 +4178,6 @@ static void warn_about_uncommitted_trans(struct bt=
+rfs_fs_info *fs_info)
+>                            trans->transid, dirty_bytes);
+>                 btrfs_cleanup_one_transaction(trans, fs_info);
+>
+> -               if (trans =3D=3D fs_info->running_transaction)
+> -                       fs_info->running_transaction =3D NULL;
+> -               list_del_init(&trans->list);
+> -
+>                 btrfs_put_transaction(trans);
+>                 trace_btrfs_transaction_commit(fs_info);
+>         }
+> @@ -4848,7 +4844,13 @@ void btrfs_cleanup_one_transaction(struct btrfs_tr=
+ansaction *cur_trans,
+>                                      EXTENT_DIRTY);
+>         btrfs_destroy_pinned_extent(fs_info, &cur_trans->pinned_extents);
+>
+> -       cur_trans->state =3DTRANS_STATE_COMPLETED;
+> +       spin_lock(&fs_info->trans_lock);
+> +       if (cur_trans =3D=3D fs_info->running_transaction)
+> +               fs_info->running_transaction =3D NULL;
+> +       list_del_init(&cur_trans->list);
+> +       spin_unlock(&fs_info->trans_lock);
+> +
+> +       cur_trans->state =3D TRANS_STATE_COMPLETED;
+>         wake_up(&cur_trans->commit_wait);
+>  }
+>
+> @@ -4884,12 +4886,6 @@ static int btrfs_cleanup_transaction(struct btrfs_=
+fs_info *fs_info)
+>                 }
+>                 btrfs_cleanup_one_transaction(t, fs_info);
+>
+> -               spin_lock(&fs_info->trans_lock);
+> -               if (t =3D=3D fs_info->running_transaction)
+> -                       fs_info->running_transaction =3D NULL;
+> -               list_del_init(&t->list);
+> -               spin_unlock(&fs_info->trans_lock);
+> -
+>                 btrfs_put_transaction(t);
+>                 trace_btrfs_transaction_commit(fs_info);
+>                 spin_lock(&fs_info->trans_lock);
+> diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
+> index ea0382b1a8b3..c430f70799f6 100644
+> --- a/fs/btrfs/transaction.c
+> +++ b/fs/btrfs/transaction.c
+> @@ -2091,12 +2091,7 @@ static void cleanup_transaction(struct btrfs_trans=
+_handle *trans, int err)
+>
+>         spin_unlock(&fs_info->trans_lock);
+>
+> -       btrfs_cleanup_one_transaction(trans->transaction, fs_info);
+> -
+> -       spin_lock(&fs_info->trans_lock);
+> -       if (cur_trans =3D=3D fs_info->running_transaction)
+> -               fs_info->running_transaction =3D NULL;
+> -       spin_unlock(&fs_info->trans_lock);
+> +       btrfs_cleanup_one_transaction(cur_trans, fs_info);
+>
+>         if (trans->type & __TRANS_FREEZABLE)
+>                 sb_end_intwrite(fs_info->sb);
+> @@ -2588,6 +2583,10 @@ int btrfs_commit_transaction(struct btrfs_trans_ha=
+ndle *trans)
+>                 btrfs_clear_space_info_full(fs_info);
+>
+>         btrfs_set_last_trans_committed(fs_info, cur_trans->transid);
+> +
+> +       spin_lock(&fs_info->trans_lock);
+> +       list_del_init(&cur_trans->list);
+> +       spin_unlock(&fs_info->trans_lock);
+>         /*
+>          * We needn't acquire the lock here because there is no other tas=
+k
+>          * which can change it.
+> @@ -2596,10 +2595,6 @@ int btrfs_commit_transaction(struct btrfs_trans_ha=
+ndle *trans)
+>         wake_up(&cur_trans->commit_wait);
+>         btrfs_trans_state_lockdep_release(fs_info, BTRFS_LOCKDEP_TRANS_CO=
+MPLETED);
+>
+> -       spin_lock(&fs_info->trans_lock);
+> -       list_del_init(&cur_trans->list);
+> -       spin_unlock(&fs_info->trans_lock);
+> -
+>         btrfs_put_transaction(cur_trans);
+>         btrfs_put_transaction(cur_trans);
+>
+> --
+> 2.53.0
+>
+>
