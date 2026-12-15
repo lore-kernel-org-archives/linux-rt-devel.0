@@ -1,59 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.226.244.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339299;
-	b=kKKvi0qRBWAi44ozucV/T9bnsYZBBCHXfh9LoCfL4g0XPO/Oam0nTAkgYMNLDP9IuzLp
-	 PNkr+oSsJku50lQU015S87W6RS4WyEMLYjC3z9jBJvnuIB7bXS7m21U0lTe/ma5Dj9F7u
-	 612pmgp7KT1zWcso8Hoi+L/zPCHhPcW6XzpPICR7YIhaevh16+a2eutIqAAlGjemqEdTb
-	 JBm8LRnodqe9JfLlqXN647F7smkUiVDRCoHbjz/jBHgeDH+PDhiNfqHk0DLjbibFHdQ6u
-	 EkaL4DlYeHLFp8UvigXvwKZDHXPqCosIYk6yFjDhB2KMNeBb+i8OcE9HsKUkf1GGdIQ==
+	t=1797340179;
+	b=i8Kks1CA7jun9XsAyqxQ8jMQGHV4HTiF/zc8dR05pKOFhSJrpPeMQuKqXBLfJYkf+alX
+	 r08sQhn6mCyQte2+oEPHnKkQVtMYqRfaiWRvIlss51gs36eTFoTXQU4O+2bvAF1b1VWGv
+	 F9G4vWEOApx3D1ZW3dy8lYKQMZMP4mVA3/TllLMmVhfWXiIzxGJNzE2Wo8rT+9I8HAWK5
+	 1T+U8l5Qy/29DbJbPuaWiq/NLkW4QuAxN8ymkw7qqLCQLRC1pgqVeH3vDrfdcTzCUPJPK
+	 TIJZhBPnN6cHSL/i3qONXS3M0Q5hfhoKzGwAg480pz+KUhatCpSx3Hz5d/WEg+D5Qtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339299;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kqJNAiJDuQo1wV6GtnI8apa76VkjEWpq9aPwURZeSNY=;
-	b=akNbOolyJPoCU4k8/w4qOPmZdQf90df8i6RIQ2sm1jKm6MjzaA6xk6qbfb4aOo/34BFd
-	 R9JDFdP/yn809f3BIQT1Knoo1H9ePQe91GqUSe5EBqX6MueCqx9CMujk4JNVe+9u/ookQ
-	 ravmy7YkguInT4bB1UqMiTRAPsXi1EmHHLM0m+mfe+ubNGT02l7sISKOmBYpB0lHpg9qD
-	 eWG7iN42Qe+Ii0nJTnKqC9L9qtMC2MN7Vb8nU6rX/mS7kRkALiibiFKAVXcHqUobrq0Y5
-	 cW4ROzzlnbFBInuwOaQb9OXD4GH++pzMlsgX3kA+89heHD+ty5Dl7ezzqnAsU4X3VKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340179;
+	h=DMARC-Filter:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:From:
+	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=cKfyTEqs8qVFU+q9AbjEUUEX2D8+lhxVMdxyfxTGhGE=;
+	b=OPF822/2HQX/P/6/bCAOqHRj9XLaCP6ku1eAOIQbufMcpEjoTnBL8D3ZoqLsA4aR4joj
+	 kF9SYDBMk0r88BW8py8coImgk2aOHVqOugTmjd7pFJAxRgB/wnoM0KwPKh+roGPrsIetM
+	 TJ+QhsPm0sLmVLjIxQMz9a2C+LuS/b1aYrdspPpHOrhNt3VE3BbqLzymdpbzHI2lZn/ny
+	 J0qVQPeYqshWU1/2udVRgTaAdJvO9JO7fS/S9R32gWGqX0FMxVw5cnyislTbv9cyCC4W/
+	 C/iZlEvpO5P24yufcjppcWPHdzcA5nhT2nohWAuJfFeVo2DrfIrVlr9gqYNMjYaml3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoYhAGHf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7577606A31D;
-	Tue, 15 Dec 2026 12:54:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoYhAGHf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DB051F00936;
-	Tue, 15 Dec 2026 12:54:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797339298;
-	bh=kqJNAiJDuQo1wV6GtnI8apa76VkjEWpq9aPwURZeSNY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eoYhAGHfjZ9avCIelh4rB+heZpWb3zwY0XGKSCJy+8pp/pkng36FKfkPjt1/V9K9u
-	 DAb/kjaeuBeNUzpJL/BcuSLI+gmWn4tMSW8fbkKu3NZfm5KQJgYj7ZVIPtE2+72UxP
-	 QNo1wfCRb4JbyQCIEP2Vbp1c5WCtEEofuz9VeJn/pM8wfjVAVMCy1SVCtoPe96vJr2
-	 nI2sRJLymsM9cmWlLDxCMbwyXcR9zQXPzn6/J1uFMCS9JNe5WYzF74VGOkFJjqq4s8
-	 h/KhnSvkiqng0RSAZ78wVCGm90qg0kNpZMQaukWG36Kfj3gZhofNLvzFV1J+CRlhNI
-	 4K5Vv1NNtR50Q==
-Date: Tue, 15 Dec 2026 12:54:50 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
-	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
-	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, 
-	Linus Torvalds <torvalds@linux-foundation.org>
-Subject: Re: [PATCH RFC 08/10] mm: give mmap_lock the page fault wait type
-Message-ID: <ayE141yVBHzTEt52@gremlin>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <20261214-work-lockdep-nofault-v1-8-0c9180dc78a5@kernel.org>
+	dmarc=pass header.from=xiaomi.com;
+	spf=pass smtp.mailfrom=xiaomi.com;
+	arc=none smtp.remote-ip=207.226.244.123
+Received: from outboundhk.mxmail.xiaomi.com (outboundhk.mxmail.xiaomi.com [207.226.244.123])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 344BD606A321;
+	Tue, 15 Dec 2026 13:09:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 344BD606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=xiaomi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaomi.com
+X-CSE-ConnectionGUID: n+FubUSxTuuX/b2oSKJlqA==
+X-CSE-MsgGUID: 41fc/bctQge4A+y3UFWExQ==
+X-IronPort-AV: E=Sophos;i="6.29,103,1794844800"; 
+   d="scan'208";a="199215118"
+From: Hui Dong <donghui@xiaomi.com>
+To: <linux-rt-devel@lists.linux.dev>, Matthew Wilcox <willy@infradead.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+CC: <linux-mm@kvack.org>, Andrew Morton <akpm@linux-foundation.org>,
+	<linux-kernel@vger.kernel.org>, <sashiko-bot@kernel.org>,
+	<sashiko-reviews@lists.linux.dev>, <tianxiaobin@xiaomi.com>,
+	<xiaoyaoli@xiaomi.com>, <ningzuobin@xiaomi.com>, <ningbo1@xiaomi.com>
+Subject: [RFC PATCH v4 0/1] mm/filemap: wait for the xarray lock instead of spinning on a frozen folio on PREEMPT_RT
+Date: Tue, 15 Dec 2026 21:09:26 +0800
+Message-ID: <20261215130927.1586-1-donghui@xiaomi.com>
+X-Mailer: git-send-email 2.53.0.windows.2
+In-Reply-To: <sashiko-outbox-263293@kernel.org>
+References: <20261210114352.2936-1-donghui@xiaomi.com> <sashiko-outbox-263293@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -63,68 +54,108 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-work-lockdep-nofault-v1-8-0c9180dc78a5@kernel.org>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: bj-mbx09.mioffice.cn (10.237.8.129) To YZ-MBX13.mioffice.cn
+ (10.237.88.133)
 
-On Mon, Dec 14, 2026 at 07:38:21PM +0100, Christian Brauner wrote:
-> might_fault() takes mmap_lock for lockdep and so does everything else
-> that may fault in user memory, e.g., gup. And whoever waits for
+This is v4, a single patch.  A review of v3 raised three issues with the
+locking approach; I verified each against the tree and they are real.
+They all come from the v3 shape, which dropped the preemptible() wrapper
+and made might_lock() unconditional: that assumes a lookup loop is never
+reached from a non-preemptible context, and the in-tree BPF page cache
+readers prove otherwise.  v4 fixes the three points and is posted below.
+Here is what changed, why, and what I deliberately left alone.
 
-I think 'takes mmap_lock for lockdep' isn't really quite accurate, and you
-_really_ have to mention VMA locks here, as it's what most modern systems are
-using for userland page faults now.
+1) Sleep / self-deadlock in atomic callers (High)
 
-might_fault() -> __might_fault() does:
+Confirmed.  Two in-tree paths reach filemap_get_entry() in atomic context.
+bpf_dynptr_from_file() calls make_file_dynptr() with may_sleep=false, so the
+later bpf_dynptr_read()/bpf_dynptr_data() of that dynptr runs in the same
+non-sleepable context; build_id_parse_nofault() is called from the BPF
+stackmap (bpf_get_stackid) in NMI/IRQ.  Both end up in freader_get_folio()
+-> filemap_get_folio() -> filemap_get_entry().
 
-	if (current->mm)
-		might_lock_read(&current->mm->mmap_lock);
+Fixed by gating the wait on exactly the condition that makes sleeping legal:
 
-Which all the userland faulting should call ahead of taking _either_ the VMA
-lock or mmap lock.
+	static inline void filemap_lock_xa_lock(struct xa_state *xas)
+	{
+		if (IS_ENABLED(CONFIG_PREEMPT_RT) && preemptible()) {
+			xas_lock_irq(xas);
+			xas_unlock_irq(xas);
+		}
+	}
 
-And slow GUP fallback for GUP-fast in gup_fast_fallback() does:
+An atomic caller therefore keeps retrying, exactly as it does without this
+patch.  I did not make that retry bounded and return NULL on failure: a
+frozen folio is either on its way out or about to be replaced by migration,
+so returning NULL would turn a transient freeze into a spurious page cache
+miss, and sleeping is not an option.  So the atomic case is intentionally
+unchanged from the unpatched kernel; only callers that may sleep take the
+wait path.
 
-	if (!(gup_flags & FOLL_FAST_ONLY))
-		might_lock_read(&current->mm->mmap_lock);
+One point I left out of this patch: the tracepoint re-entry self-deadlock (a
+probe on mm_filemap_delete_from_page_cache doing another page cache lookup on
+the same mapping while xa_lock is held).  On PREEMPT_RT the rt_mutex does not
+raise preempt_count, so preemptible() cannot see that the lock is already
+held, and there is no cheap "am I holding this lock" test to branch on.  This
+is already a self-livelock without this patch -- the probe spins on the same
+frozen folio -- so it is not a regression.  My instinct is that it is the probe
+author's to avoid rather than something to handle here, and for the same reason
+the unconditional might_lock() of v3 could still report recursive locking
+there.  But if you think it belongs in this patch, or know of a cheap way to
+detect the re-entrancy, I would like to hear your view.
 
-So really just needs clarifying that the mmap_lock covers both cases :)
+2) IRQ-state splat on non-RT (Medium)
 
-Actually VMA locks do some lockdep stuff themselves, but the read locks are
-all trylocks (and the canonical way of ENSURING a VMA read lock is to take
-an mmap read lock first then drop it after acquiring the VMA lock, and VMA
-write locks require mmap write lock, so I think the VMA lock-specific
-lockdep stuff can be left alone here.
+Confirmed: __folio_end_writeback() takes the same xarray lock from bio
+completion with interrupts off, so a might_lock() from process context marks
+the class used with interrupts enabled and trips the inconsistent-lock-state
+check.
 
-> mmap_lock may wait for as long as a page fault of another task takes.
->
-> Give mmap_lock LD_WAIT_FAULT as its wait type. Lockdep now complains
-> when mmap_lock is taken or might_fault() is called under a lock that
-> was marked with lockdep_set_nofault().
->
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-> ---
->  kernel/fork.c | 2 ++
->  1 file changed, 2 insertions(+)
->
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> index 8b108ed37152..4ddea7118c6e 100644
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
-> @@ -1083,6 +1083,8 @@ static void mm_init_uprobes_state(struct mm_struct *mm)
->  static void mmap_init_lock(struct mm_struct *mm)
->  {
->  	init_rwsem(&mm->mmap_lock);
-> +	/* Waiting for mmap_lock can take as long as a page fault. */
-> +	lockdep_set_wait_type(&mm->mmap_lock, LD_WAIT_FAULT);
->  	mm_lock_seqcount_init(mm);
->  	rcuwait_init(&mm->vma_writer_wait);
->  }
->
-> --
-> 2.53.0
->
->
+Fixed by firing the annotation under exactly the same condition as the lock
+above: CONFIG_PREEMPT_RT and preemptible().  On non-RT the lock is compiled
+out entirely, so the lookup never takes it and there is no ordering to prove
+-- an annotation there would assert a dependency the code never creates, and
+as the review shows it would not be harmless either.
 
---
-Cheers, Lorenzo
+I did not take the lock_map_sync() suggestion.  lock_sync() is documented as
+an annotation for synchronize_{s,}rcu()-like APIs, used to wait for one or
+more existing critical sections; it says "I wait for those sections", not "I
+may acquire this lock".  might_lock() (acquire+release) is the right
+annotation for the latter, and gating it to when the acquisition actually
+happens solves the IRQ-state problem without lying to lockdep about what the
+code does.  For comparison, mnt_get_write_access() does use an unconditional
+might_lock() on mount_lock, and it does not splat -- because mount_lock is
+never taken in IRQ context.  Our xarray lock is.
+
+3) might_lock() per entry inside rcu_read_lock() (Low)
+
+Confirmed and fixed: the annotation moved out of find_get_entry() to its five
+callers (find_get_entries(), find_lock_entries(), filemap_get_folios_tag(),
+filemap_get_folios_dirty(), mapping_seek_hole_data()), once each and ahead of
+rcu_read_lock(), which is also where the other three lookup loops put theirs.
+
+Both helpers fire only where the lock is actually taken -- an atomic caller
+never sleeps, and a non-RT build takes no lock and claims none.
+
+v4 in short: two helpers, filemap_lock_xa_lock() for the wait and
+filemap_lock_annotate_xa_lock() for the lockdep annotation, both gated on
+CONFIG_PREEMPT_RT and preemptible(); four call sites of the wait on the
+folio_try_get() failure path; eight call sites of the annotation (three loops
+directly plus the five find_get_entry() callers).  Tested with a
+deterministic in-kernel reproducer: all four loops take the wait path with no
+reader spinning, longest wait 100 us; a 7.4 hour run under continuous reclaim
+with no stall and no warning; and a PROVE_LOCKING kernel that took the wait
+path several hundred thousand times with no lock-order report.
+
+Hui Dong (1):
+  mm/filemap: wait for the xarray lock instead of spinning on a frozen
+    folio on PREEMPT_RT
+
+ mm/filemap.c | 64 ++++++++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 60 insertions(+), 4 deletions(-)
+
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+-- 
+2.25.1
