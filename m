@@ -1,170 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.84.68
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797314575;
-	b=XtITjEMHi/2c6Kes5nST865MVkfpETm2XPPPofaeuXzKSC1vWRFa0l7goTVblspuqFBZ
-	 9sLhn1DFe4PHqPcWDSM+dH8DEbscaARWcuF8q5MDH8rXWBoK3pKZe4bV8d2gS5PrNRyDB
-	 ST3ZGj+7B5ZPQ2NERrSDvCZp6szc1b8Ca2oWeG125mSHH73TNxl2vukFh2KmB2qpaaDLh
-	 VPzyHgmPDwVmhV0ftSbZPDnj5FI3gDEtBH/2Rl9jTAPzg5eU/BIlpZRFcBYcBhFJapz5C
-	 gn+vWf7vzx4OdWpebRvSoZcKv+mNDUkM6SBOt572XIISTv87iUb6JTzFwjIVhLXcvdQ==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314575;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 Authentication-Results-Original:x-ms-traffictypediagnostic:
-	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 x-checkrecipientrouted:nodisclaimer:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
-	 X-Microsoft-Antispam-Message-Info-Original:
-	 X-Forefront-Antispam-Report-Untrusted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-EOPAttributedMessage:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
-	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=msOsuMQgVoP2rd7hZ0qRUf084qIMeBUnQO9bkkGyWto=;
-	b=EeEocvFL1ob0N+WsMyl1UdOOXbgnFOp1SujsDHqz9/+cl2pMkGxAVwLbx9zuKwRBX/MM
-	 B1D/xsXZ+JNJ4f6QFSKjjHzrr5OfD9pUGcd4fpkSR3LBcS+3VikfVz2qXsPi8Fs6AXRYI
-	 2GK80pVsRr5zpmgDaprRTDf8vE+ss+uTj895KPXiY5AVbp0Lio+O60s3hHNcdlA3D+ysm
-	 cG8HV2nxusMt1fbzfx3pRVEa+/551u8+7jQmyhBWCAhoKFvziX61JFQSgyddap7ql3Upz
-	 xFKT66sa/+/aFlcB196fB8wVHmsSCNqnq3GPSnJQQNXDF72ruvVqe88cifQIE+/J06w==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b="b8/1At5J";
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b="b8/1At5J";
-	arc=fail smtp.remote-ip=52.101.84.68
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010068.outbound.protection.outlook.com [52.101.84.68])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797318284;
+	b=wZvfCDZzOHkpC47rapF8kPlLG/pX06hdu4UAIokq4BC0MI6zKKxD1SkmHg5Qd90rJhZs
+	 H2NO9tcebQJ1mYxr6abML9yRtl1qEd08adbDNnwu1l3njkyqCG6ilS0GnrGFo9tlWlzWW
+	 hL7lMlp7+gmV28GKyRf9eNPNHJHSkYfjzGPe30L/BOzIu24+mSvPnjmY4ShrsVwY7Zzl0
+	 RtkGpCSzhLRfvKYla0GuYxM0ZSR6r9DCvj2ox8kXhVhGnPMpEDcP8OxS1hWp1qlzbgcQY
+	 TTPQShAhWHR1U9QDZ3dFvm701FRUi3roXVTwuzSOkB12yN67Psa+hj54m4nOaV+Gi5w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797318284;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=DZsMXfm0NXzkn4JspsjyI7OEz0DyXOUOBIbuWNpRuYA=;
+	b=4gfFrNEUvWWvlsJ78U6eaKhuo6MUR3SF5sACik3lyL6lv5B/LIxp4NDz08t4X8pbHjzA
+	 bzAQM6tNO6/KZ4i9VnAzZBQ1r70PDnpu8O7IysytflYnu6Hhgjf9blP4Feg9xyHFEPEAH
+	 qZLcQjMeOtuOMZBkKGCcqvgiAEmX12msA9A9wEILshFpV0O2dZRoq5vS891t1oHi1Zne3
+	 9y1R4w9eCxrISQIQCRGUUVw92u11VgbIVvxp0nJiKqwk7B3v6KU9PedG3wJcC7uBW/TGz
+	 3Mavk8JDlIjg2+RjlkngvDKHdwZZqjV8Rar7FEKJ0/vA2q+hAooLwoUN2bnrlCXT0Uw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LI2v4mTh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E73606A31F;
-	Tue, 15 Dec 2026 06:02:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32E73606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F04E606A31D;
+	Tue, 15 Dec 2026 07:04:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=b8/1At5J;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=b8/1At5J
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=k8yeVKJp3PVCn7EGHg1z48U4znrKfVNQIneo0tGl3L+ERy/YDDZqRzzXG9nqB/C7dH1r8MNCE4W5EKouGzwgFaF6EszZ7LSLgdWaOtD30DKB1jIMY3+kYmKDh9l8aBPycsQY+FW/NeDowDzgT9mjvL0SJq3YBx8QJ5XbPX0usGHjs2s/NCnO0siLyPjiupsuOk7vP8CZVQ3oKmhX0QxyNpFMQIAbaSi2B2askcMz1zNNdD6tNoVi5QqCj/SJVZS+tCzCNCz3LJGvqM5uPmO6gT9wj0VRfRGGTxOBYDY5+U7kYII/FZYQoVNMQEh+65EIWbgLjGov8y+6q/ehSbOYHg==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=msOsuMQgVoP2rd7hZ0qRUf084qIMeBUnQO9bkkGyWto=;
- b=bFbfqyV0aWcrF0heIIrC1FE4NSoeU7u14o/NtvRVB8PYtOlgPqgij1WEuKlf1rhRefM3ICCGAwQ4WoXCwFZ9wp0qTI55mCe13gAfH+bOm/Fg4gabaSP9d5vxk4iF7aE0g7nKepyoeSwsK4qVWniAkWEorVHIgkpmofUZobaODDwAH5bSeed+MMQRkdik/0tKNCtPPUe6hEhudCJ3CCMPhIb+MQvn6aDZVSz68NkP5S2cLqZ0viYcj9Htlf1s03k5oMuYdGwdz/v6CdvimghowrsH7PrZyWTUrtgqPui6hoUOBw0llKbMsq9eiNNQaFZDrsKIHZCl15f2RCwJ7UTEEQ==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=kernel.org smtp.mailfrom=arm.com; dmarc=pass
- (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
- (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
- dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=msOsuMQgVoP2rd7hZ0qRUf084qIMeBUnQO9bkkGyWto=;
- b=b8/1At5J5WnXYnlXGrh0CMatpfnPVrPiAIpoRPsykd12I/rpV/t0yz2B+onEpzCJ+Iekp3vs/R42gvX0150cLv5FpuCdmhVTzMwR5P1P93jLq+hiBJejd3g5pEY/Pp06miKbm4YRfC2dM8wK0K6pocJR084L6C4GiZSxPZ0pYFE=
-Received: from DU7P189CA0001.EURP189.PROD.OUTLOOK.COM (2603:10a6:10:552::27)
- by AS2PR08MB8880.eurprd08.prod.outlook.com (2603:10a6:20b:5f7::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 06:02:45 +0000
-Received: from DB1PEPF000509E4.eurprd03.prod.outlook.com
- (2603:10a6:10:552:cafe::3a) by DU7P189CA0001.outlook.office365.com
- (2603:10a6:10:552::27) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 06:02:45 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- DB1PEPF000509E4.mail.protection.outlook.com (10.167.242.54) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Tue, 15 Dec 2026 06:02:44 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=czpufPfku77HAqNUnWfeKQdi92kjvzi2LrW6puZJdKO7A2uG9rEMZWY6IjjSON+jWhXmdYEL4M8Con0xcyTRoIlQ1FoQ9d/lBOJ2JtpLcY98lfGJ8pdbUU+aH5harZ+VxHs74ZDHHSPyBoxds63AUbKonT/2RWLXsVrKsbriW+3Hy3lcYDMqIZTpsYUpdioqu5Blo5gxp+oYD8U2GmEHumTuux/txocS1YznPFyp+bykzNOdqnVVIGCq7oxX9w3Poi47O+kGNWT23Ti0syYgX1Zt8QYHoE9HWxPXov64sBD8cjuljN6RSyBfOVx8MEs+SIKHcU8l5BS/R1EHokL9Hg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=msOsuMQgVoP2rd7hZ0qRUf084qIMeBUnQO9bkkGyWto=;
- b=wV92JJLNLIYW98sVyTUgTYlKRIZ/WwCQ6em1pB4gEzQ4omSWrBnzvRiVN00Aw39D39serUYFhaL5M2spbxH4RD9qMfKvIgqiOFOhY41tTbUjr6uVu2EvR0maZLb8rR7EGt5TNE4wuSNMrgnhpvIXUczfYWeAQd95549TQqhpCkOkkLFUkjtNT9Ij/YYlfpTHtnmnojLOzsvAH9JUJhv3uydX7Uhom3fOiUREk6uaN8F7x6Xw5RcslEJ5YZgl0TkVI6+exxjXUQai5EA7OredMitnorUBPwWMDbk8cKyIvYy6aynLoHcB6NxfbWKclhnQgf50Fa97eIrbjdLfBFXh3Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=msOsuMQgVoP2rd7hZ0qRUf084qIMeBUnQO9bkkGyWto=;
- b=b8/1At5J5WnXYnlXGrh0CMatpfnPVrPiAIpoRPsykd12I/rpV/t0yz2B+onEpzCJ+Iekp3vs/R42gvX0150cLv5FpuCdmhVTzMwR5P1P93jLq+hiBJejd3g5pEY/Pp06miKbm4YRfC2dM8wK0K6pocJR084L6C4GiZSxPZ0pYFE=
-Received: from AS2PR08MB9786.eurprd08.prod.outlook.com (2603:10a6:20b:605::22)
- by PAWPR08MB8815.eurprd08.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 06:02:07 +0000
-Received: from AS2PR08MB9786.eurprd08.prod.outlook.com
- ([fe80::d721:dfdb:2f83:155]) by AS2PR08MB9786.eurprd08.prod.outlook.com
- ([fe80::d721:dfdb:2f83:155%6]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 06:02:07 +0000
-From: Justin He <Justin.He@arm.com>
-To: Marc Zyngier <maz@kernel.org>
-CC: Oliver Upton <oupton@kernel.org>, nd <nd@arm.com>, Sascha Bischoff
-	<Sascha.Bischoff@arm.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, Joey
- Gouly <Joey.Gouly@arm.com>, Suzuki Poulose <Suzuki.Poulose@arm.com>, Zenghui
- Yu <yuzenghui@huawei.com>, Fuad Tabba <fuad.tabba@linux.dev>, Steffen Eiden
-	<seiden@linux.ibm.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "kvmarm@lists.linux.dev"
-	<kvmarm@lists.linux.dev>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-rt-devel@lists.linux.dev"
-	<linux-rt-devel@lists.linux.dev>
-Subject: RE: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a
- separate lockdep class
-Thread-Topic: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a
- separate lockdep class
-Thread-Index: AQHdiulcvCoTgiFMnEqQXKb1OSbIw7dbGfoAgAC3vzCAARfhgIAAsKQA
-Date: Tue, 15 Dec 2026 06:02:07 +0000
-Message-ID:
- <AS2PR08MB97869EA200D80B59F3939235F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References: <20261213100043.741587-1-justin.he@arm.com>
-	<20261213100043.741587-2-justin.he@arm.com>	<878q1tnqd1.wl-maz@kernel.org>
-	<AS2PR08MB9786959E3B6B9B8D24187B4FF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
- <86fqvzvfii.wl-maz@kernel.org>
-In-Reply-To: <86fqvzvfii.wl-maz@kernel.org>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-x-ms-traffictypediagnostic:
-	AS2PR08MB9786:EE_|PAWPR08MB8815:EE_|DB1PEPF000509E4:EE_|AS2PR08MB8880:EE_
-client-request-id: 83887283-fb48-45cb-b0f0-f042aee4f02f
-request-id: 514a11b7-bd33-4884-91a1-08df5a70f317
-X-MS-Office365-Filtering-Correlation-Id: 744e37b5-cdf9-4de0-01c1-08df5a7109ac
-x-checkrecipientrouted: true
-nodisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|366016|23010399003|376014|7416014|1800799024|56012099006|11063799006|4143699003|261009223027099003|6133799003|38070700021|22082099003|18002099003|261026121527099003|261028144727099003|261026140227099003|261102123227099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info-Original:
- jJ8opvUsA/mgnIZjRvjC4kYOWLmtIuo3RhUVRqHckaHCPiZtcBNlvmAgj97+PUcndTwbBsHT3xlPoX7fazvqpXb0AOpLUmDYvgcVf0M0LOmJqt1ktsDXYdIURTZsdZcDz8KTl5ixGRdpWAjNg7xu11jbGuZlxw08kDh8V6KLePz6YqpqLjaZaJY0bbAEufO4ezFqRHbxBTyjaPTE/00CGPNvx+gxQPOHL0X8TruLEv8RVGy8oeeZkpeTUjLzMlU99SlQEvdEFuHOURkegRkgcN+NzUDhbXdA/lhfLCEwYNRoHa9/DFWMH9zOkfUtWoafbg6CC7QAKsz21kJ6asXZYKwbsRwmiiOasWORdy36ECq63WbmtF+GwMsfy/gGNhdy9hfggaYtSsQNlwi0D3s88b04jlCT07NtAgbY2ie7vSOXyUej9FpUtzzmquftoIGnkxnddvDh44BFyUFXDjinOJiVhfUQpWkSVHzNJpie098skk8Hin+9HHW37X3Vn7Z8GKqhocJpHu9WozqQWDRwQtJ1XU+SGGcsuHG+zrIp1vqUdd1XWBrVpCkQTuiCq2cXBd3jzLtFlXYx0cKvxSXteE5++C0ZgMXNg/dlGmTkinkgYPOuaSvZotnfK5pmYtzY0fvQxV3Cvf6kH5XmnaRC/s3CY9X3xI9fly52DXxS4W6WGMXwy4CKtsIkr5Yyi9pzY4Jhvr5L6mX1jUNqp4Wj3cbutTYinZXhvF4jV0UlUfY=
-X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(7416014)(1800799024)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(38070700021)(22082099003)(18002099003)(261026121527099003)(261028144727099003)(261026140227099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-Content-Type: text/plain; charset="iso-8859-1"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LI2v4mTh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7979C1F00936;
+	Tue, 15 Dec 2026 07:04:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797318283;
+	bh=DZsMXfm0NXzkn4JspsjyI7OEz0DyXOUOBIbuWNpRuYA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LI2v4mThBPHkGQbh71TwpXzb9VlN6Mppx6V6Hy7PhxCbvpL++Ux7+9fN2wsI7e/8X
+	 TlrKlUO2qE/p1dsGRp5oaOnfZfWD2jHGyZ2UR1UEFRd5OE+S54pgIrS0GOpc+B7YKR
+	 GGBVpw6UNv8SfJcrmicf67YcPJ82khubRempCR7ovmDtm/EpgOoBBYtVVYcCKtfdqW
+	 jsIZr5OLmG5+AJ/RZtS0ffe2bx1JGq1OPKyZXz57I8KHvx54AqUShmuZX8EDAos9NK
+	 M09u1s6uV+0iAK43V84230HDiDjj5eZD5rcvu1Vc7GVQtDXKefZ2vgQoXNQD4+Bu8W
+	 cYfQ5HgGaYvUg==
+Message-ID: <sashiko-outbox-270098@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: PREEMPT_RT: packets from RT tasks wait for a preempted qdisc
+ runner
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Austin Schuh" <austin.linux@gmail.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261214070425.3558039-1-austin.linux@gmail.com>
+References: <20261214070425.3558039-1-austin.linux@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
@@ -175,185 +60,512 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
- OFKZCGFH2jaALLBa5+KGAmiJeqe/kwGooe5QNxWxvsHSB4E0rl2pjerk56upO7Z96qNtD5FtJ9YUEKHaHRklV0SB1aCltNTYFzRd3kHszf//5gTMbxnQhtwkcS621M+2wUDuIheK91xL4K0ChM7Rp+Y4ygrTFe1hPTnX0No2KudAVS4sv1X8ND/VhrUndATd2JIMXzVOIyaWDAfcBsOn0r+Z+kqp562uHKhS3nJcqsYFZKu5cUUXk+8C8qD5Dl7+lL2OcvUdZIgVEgJHOo4ugDTOW2VfrlylCYqxXZE1K+cuHnNwpOFWBGVBPZ/vUhjs9MFF1IKeoSB39No+cQ9Qwg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR08MB8815
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- DB1PEPF000509E4.eurprd03.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	514a11b7-bd33-4884-91a1-08df5a70f317
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|35042699022|82310400026|36860700016|14060799003|23010399003|1800799024|56012099006|11063799006|4143699003|261009223027099003|6133799003|22082099003|18002099003|261028144727099003|261026121527099003|261022075727099003|261102123227099003|261026140227099003|261021123027099003|261022105027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	OriRlPvt9V0APdIvv1I1BoBfOsbbCgP1q4ZcX2X/YlRgqr74dPYAAnpkWh1SQuBf6ZI3i0l1x+RNSe8OqNi1mcNd7NBzM/i8hwFVJPVL14nWjOg8uDEjuiURWyk+h9sT+lQTDCvGq73NoigoZJtQLrZg/ErWXOl0UYfZkTbFJGslRxHrs8c4NmxsQkb8V+tXnzuKk38PyIpXfT7EtskuxGTMdB8JljzMQLNvj0D7TbMR89y/IxibNtRVJKlS4mGeqcJ6It1oCZ1huJQe0yWjlE4DwfZY13qFPy1JGGfNRAoeHrotzNVY0RpQtVvH2xmV46NU1c4dKbEOlBfOEVC7nbgkLbeAkxeFRmh/BejL0R25tp9jPr5xAeyW97RkFXShr7C+KhNQ649k+B9O9zcYOzUgw/bian+R9hubxxbWHBFqXKdbKf7W1/IjGqWtTm7XTWhpcLjz+wMYJTcszhe3xM4c8t8435XpS9JHXw7AihZtHlvuEjhgToWL90AJfTQZ0sS7BK99UJrAY2RWptt/y5J9oFPbP+EDk2TAbIIKmJoWHiTDJ1jts1I5ktR47fK4JX6J08iCKN/tudvzwYqViF8xv4+BlwtqtG4+Jnli8Cltte6/bM7/DouBf9KCjQ6zJEXRBty2fVUDShC65iN3+jMm5BFCuxOk8LbNVv9246T0A9p4qyXKZMBltx9d0cGeWFh+vF4YKxVh/BiqUsfK7w==
-X-Forefront-Antispam-Report:
-	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(35042699022)(82310400026)(36860700016)(14060799003)(23010399003)(1800799024)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(22082099003)(18002099003)(261028144727099003)(261026121527099003)(261022075727099003)(261102123227099003)(261026140227099003)(261021123027099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	8mPBSV9nGAnMSqMkvfhElg9A/0wnvrpT5NG1NHFp2QH54fzyYNV5wwlu4UUnr7dRaS3FXs7a/hhCEnZ67c7xtCpCYy1nA8OPCELvVRK0Nhh2MmO5Falj+zk0lE/pYYhyz3IabWDMuLGFs7TmKirUPqkpz9qkUJWJ8mEFjAjdU+Lk7b7d9qR9m5w4lr4RgTcAfyZLRSO2erB6gNOowVlMuuLFcQ5t/8YUzwGCKhj6owY5MU+XGJHLAA9HsZcq5+cQcE+T7qqrP0cSUJtEF7TCTxvgeyYwecLUl3FeAa9pa4ISxqpDtzYShQwqibIKVpk78hrOPkgMI/FihP55XrCjQFt2fGBoQdPuMcUhkl48iEFd5HR2LA8wBWh+qzfBJwBWJvUyBHQpQMvDwhRbX+Jpktlmwth8TiFvBf7FHi9yF9FqfpKoeMpl3usHD0W7TpmV
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 06:02:44.8833
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 744e37b5-cdf9-4de0-01c1-08df5a7109ac
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DB1PEPF000509E4.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS2PR08MB8880
+Date: Tue, 15 Dec 2026 07:04:43 +0000
 
-Hi Marc,
+Thank you for your contribution! Sashiko AI review found 13 potential
+issues to consider:
+- [Critical] net: self-deadlock and AB-BA deadlock on q->seqlock across
+  ndo_start_xmit()
+- [High] net: sched: missing mandatory Signed-off-by trailer in commit
+  message
+- [High] net: sched: stale txq passed to sch_direct_xmit() after skb
+  substitution
+- [High] net: sched: blocking seqlock in qdisc_run_begin() deadlocks
+  cyclic xmit
+- [High] net: sched: qdisc_rt_waiter() matches RT IRQ threads and stalls
+  RX-TX
+- [Medium] net: sched: RT senders enqueue before seqlock on contended
+  NOLOCK qdiscs
+- [Medium] net: sched: RT waiters append behind SCHED_OTHER skbs on
+  defer_list
+- [Medium] net: sched: RT waiters burst-drop own skb without draining
+  defer_list
+- [Medium] net: sched: shared seqlock lockdep class splats on
+  stacked/mirrored devs
+- [Medium] net: sched: false sharing between seqlock and defer_list in
+  struct Qdisc
+- [Medium] net: misattributed xmit return status across senders in
+  __dev_xmit_skb()
+- [Medium] net: holding seqlock across qdisc_run() blocks enqueuers and
+  bulk dequeue
+- [Medium] net: blocking on seqlock in net_tx_action() stalls softirqs
+  and qdiscs
+--
 
-> -----Original Message-----
-> From: Marc Zyngier <maz@kernel.org>
-[...]
-> Which reproducer? I can't see any. If this is something that can be
-> triggered easily, please share such reproducer.
->=20
+commit 5f7c44faff8ccbd0089080127c205b3a6e194c98
+Author: Austin Schuh <austin.linux@gmail.com>
 
-Sure, here it is (on a GICv5 FVP with CONFIG_PROVE_LOCKING=3Dy):
+> PREEMPT_RT: packets from RT tasks wait for a preempted qdisc runner
+>
+> Hi Sebastian,
+>
+> On PREEMPT_RT, a packet sent by an RT task can wait for a preempted
+> SCHED_OTHER task that is running the same qdisc. The RT task queues the
+> packet, sees that the qdisc is running and returns. Nothing boosts the
+> runner, so the packet goes out only when the runner gets its CPU back,
+> even with other CPUs idle.
+>
+> We hit this on arm64 robot controllers with a prio qdisc: control
+> traffic from SCHED_FIFO tasks was held for as long as RT work on another
+> CPU kept a background sender off its CPU.
+>
+> As far as I can tell, this is RT specific. Without PREEMPT_RT the runner
+> has BH disabled for the whole transmit, so it can't be preempted while
+> it owns the qdisc. The same test on a non-RT net-next kernel with
+> full preemption had no probes over 5 ms; the worst was about 1 ms.
+>
+> History, as far as I can reconstruct it:
+>   - 64445dda9d83 ("net: dev: Always serialize on Qdisc::busylock in
+>     __dev_xmit_skb() on PREEMPT_RT.") looks like it was meant to cover
+>     this. But the runner releases busylock once it owns the qdisc, so a
+>     runner preempted during the transmit still holds up everyone queued
+>     behind it. v6.18 stalls in the test below.
+>   - 100dfa74cad9 ("net: dev_queue_xmit() llist adoption") removed
+>     busylock in v6.19, along with the RT special case. The behaviour on
+>     net-next is about the same as on v6.18.
+>   - NOLOCK qdiscs (pfifo_fast) have the same problem through the
+>     seqlock trylock.
+>
+> Reproducer
+> ----------
+>
+> The attached qdisc_rt.c needs no kernel changes. It uses a veth pair
+> into a netns, with prio or pfifo_fast on the sending side:
+>   - SCHED_OTHER bulk UDP sender on CPU 1, usually the qdisc runner
+>   - SCHED_FIFO 6 hog on CPU 1, 10 ms bursts every 5-40 ms
+>   - SCHED_FIFO 20 probe on CPU 0, UDP ping every 200 us through the
+>     same qdisc, to an echo server on CPU 3
+>
+> Setup:
+>   ip netns add peer
+>   ip link add v0 type veth peer name v1 netns peer
+>   ip addr add 10.68.0.1/24 dev v0; ip link set v0 up
+>   ip -n peer addr add 10.68.0.2/24 dev v1; ip -n peer link set v1 up
+>   tc qdisc replace dev v0 root prio
+>   ip netns exec peer ./qdisc_rt echo 10.68.0.2 &
+>   ./qdisc_rt run 20 10.68.0.2
+>
+> x86_64 VM, 4 CPUs, 20 s runs. Probes with an RTT over 5 ms, three runs
+> each:
+>
+>   kernel                          prio            pfifo_fast
+>   v6.18.67, PREEMPT_RT            101, 119,  97   -
+>   net-next a53bed0517b2, RT       127, 116, 131    53, 56, 70
+>   net-next a53bed0517b2, PREEMPT    0,   0,   0     0,  0,  0
+>
+> Each stall is a probe waiting out a whole hog burst.
+>
+> To help understand the mechanism, I had Claude write a prototype. It is
+> below, against net-next. It is there to illustrate the problem rather
+> than as a proposed fix.
+>
+> The idea is to give RT senders something to block on, so that priority
+> inheritance boosts a preempted runner:
+>
+>   - On PREEMPT_RT, whoever runs the qdisc also holds q->seqlock, which
+>     is an rt_mutex there. That covers __dev_xmit_skb() and
+>     net_tx_action() for locked qdiscs, and already holds for NOLOCK
+>     ones.
+>
+>   - RT and DL senders (rt_or_dl_task(current)) take seqlock before they
+>     queue their packet. If the runner was preempted, they block, boost
+>     it, and once it finishes they run the qdisc and send their own
+>     packet. For NOLOCK qdiscs, they take seqlock in qdisc_run_begin()
+>     instead of trying it.
+>
+>   - Everybody else keeps Eric's defer_list path: queue and leave if
+>     someone else is already there. Only the task that queues the first
+>     packet waits for seqlock.
+>
+> With the prototype, the same runs give 0 stalls on both qdiscs, and
+> lockdep is clean.
+>
+> Two things came up along the way:
+>
+>   - The RT sender has to take the lock before it queues its packet. In
+>     a first attempt it queued first and then waited. The boosted runner
+>     then sent the RT packet itself, which on veth put it in the runner's
+>     own CPU backlog. The runner lost its boost and was preempted before
+>     that backlog was processed, so about 12 stalls per run remained.
+>
+>   - Making every sender take the lock, which is roughly what
+>     64445dda9d83 intended, also fixes the stalls, but throughput
+>     collapses with several senders. 64-byte UDP, N SCHED_OTHER senders
+>     one per CPU, no hog, prio, one 10 s run each, kpps:
+>
+>       kernel                  1 sender   2 senders   4 senders
+>       net-next                  1721       2849        3780
+>       + prototype               1766       2933        6211
+>       every sender locks        1748       3048         507
+>
+>     pfifo_fast with 4 senders: 3798, 3818 and 597 kpps. These are
+>     single runs; I wouldn't read the 6211 as a gain.
+>
+> Things I'm not sure about in the prototype:
+>   - Whether rt_or_dl_task(current) is an acceptable way to decide who
+>     waits.
+>   - On NOLOCK qdiscs, an RT sender still queues before it blocks in
+>     qdisc_run_begin(), so the runner can carry its packet. That didn't
+>     show up in these tests.
+>   - The runner now holds seqlock across ndo_start_xmit(). A device that
+>     transmits back into its own qdisc from there would deadlock on RT.
+>     I don't know of one that does.
+>
+> Where would you like to take this from here? Is boosting the runner the
+> right direction, or would you rather solve it another way? I'm happy to
+> turn this into a proper patch, or to test whatever you prefer, on the VM
+> and on our arm64 boards.
+>
+> The reproducer and the tests were also done with Claude, and I
+> reviewed all of it.
+>
+> Thanks,
+> Austin
 
-1. Loaded the module below against a movable SPI (e.g. the pl011 UART IRQ)
-   to register an affinity notifier and toggle its affinity between CPUs
-   0 and 1, recording irq_desc_lock_class -> p->pi_lock -> rq->__lock.
-2. Ran the KVM vgic_v5 selftest pinned to CPU 0 alongside a busy loop
-   (e.g. `taskset 1 sh -c 'while :; do :; done' & taskset 1 ./vgic_v5`)
-   so kvm_sched_out() -> kvm_timer_vcpu_put() close the cycle.
+[Severity: High]
+This commit is missing a Signed-off-by trailer, which is required for all
+Linux kernel patches.
 
---- affnotify_test.c ---
-// SPDX-License-Identifier: GPL-2.0
-#include <linux/cpumask.h>
-#include <linux/interrupt.h>
-#include <linux/module.h>
+> diff --git a/include/net/sch_generic.h b/include/net/sch_generic.h
+> index 1acaadb3e2cf0..8578c889ce8df 100644
+> --- a/include/net/sch_generic.h
+> +++ b/include/net/sch_generic.h
 
-#include <linux/workqueue.h>
+[ ... ]
 
-static int irq =3D -1;
-module_param(irq, int, 0444);
+> @@ -197,12 +198,28 @@ static inline bool qdisc_is_empty(const struct Qdis=
+c *qdisc)
+>  	return !READ_ONCE(qdisc->q.qlen);
+>  }
+> =20
+> +/* On PREEMPT_RT the task running a qdisc can be preempted, and nothing
+> + * queued behind it is sent until it runs again.  The runner therefore h=
+olds
+> + * q->seqlock, and RT and DL senders that would otherwise leave their pa=
+ckets
+> + * behind wait for it there instead, so that priority inheritance boosts=
+ it.
+> + * Other senders keep the lockless paths.
+> + */
+> +static inline bool qdisc_rt_waiter(void)
+> +{
+> +	return IS_ENABLED(CONFIG_PREEMPT_RT) && rt_or_dl_task(current);
+> +}
 
-static void affnotify_notify(struct irq_affinity_notify *n, const cpumask_t=
- *m)
-{
-}
+[Severity: High]
+Does qdisc_rt_waiter() match every forced-threaded IRQ kthread on
+CONFIG_PREEMPT_RT?
 
-static void affnotify_release(struct kref *ref)
-{
-}
+irq_thread() sets SCHED_FIFO on forced-threaded IRQ handlers, and
+irq_forced_thread_fn() runs softirqs (including NET_RX_SOFTIRQ / NAPI
+poll) via local_bh_enable() -> __do_softirq() in that thread context.
+Every RX-driven transmit (forwarding, NAT, TCP ACKs) therefore takes the
+blocking seqlock path, serializing multi-queue RX threads on q->seqlock
+and stalling NAPI RX polling while waiting for another CPU's qdisc_run().
 
-static struct irq_affinity_notify affnotify =3D {
-	.notify =3D affnotify_notify,
-	.release =3D affnotify_release,
-};
+>  /* For !TCQ_F_NOLOCK qdisc, qdisc_run_begin/end() must be invoked with
+>   * the qdisc root lock acquired.
+>   */
+>  static inline bool qdisc_run_begin(struct Qdisc *qdisc)
+>  {
+>  	if (qdisc->flags & TCQ_F_NOLOCK) {
+> +		if (qdisc_rt_waiter()) {
+> +			spin_lock(&qdisc->seqlock);
+> +			return true;
+> +		}
+> +
+>  		if (spin_trylock(&qdisc->seqlock))
+>  			return true;
 
-static int __init affnotify_init(void)
-{
-	int i, ret;
+[Severity: High]
+Can replacing spin_trylock() with a blocking spin_lock(&qdisc->seqlock)
+here self-deadlock on cyclic TCQ_F_NOLOCK transmit paths?
 
-	if (irq < 0)
-		return -EINVAL;
+ip_tunnel_xmit() only rejects 1-hop loops (rt->dst.dev =3D=3D dev), so a
+2-hop tunnel cycle (tunA -> tunB -> tunA) with pfifo_fast re-enters tunA
+synchronously via iptunnel_xmit() -> ip_local_out() -> dev_queue_xmit():
 
-	ret =3D irq_set_affinity_notifier(irq, &affnotify);
-	if (ret)
-		return ret;
+__dev_xmit_skb(tunA)
+  qdisc_run_begin(qA)
+    spin_lock(&qA->seqlock)
+  ...
+    iptunnel_xmit() -> dev_queue_xmit(tunB) -> ... -> dev_queue_xmit(tunA)
+      qdisc_run_begin(qA)
+        spin_lock(&qA->seqlock)  <-- self-deadlock in TASK_RTLOCK_WAIT
 
-	for (i =3D 0; i < 4; i++) {
-		irq_set_affinity(irq, cpumask_of(i % 2));
-		flush_work(&affnotify.work);
-	}
-	return 0;
-}
+Previously spin_trylock() returned false and set __QDISC_STATE_MISSED.
+With blocking spin_lock(), any RT task or forced-threaded NIC RX IRQ
+thread sleeps forever in rtlock_slowlock_locked() while holding
+rcu_read_lock_bh(), stalling RCU globally.
 
-static void __exit affnotify_exit(void)
-{
-	irq_set_affinity_notifier(irq, NULL);
-}
+[Severity: Medium]
+On a contended TCQ_F_NOLOCK qdisc, does an RT sender still enqueue its
+packet before blocking on q->seqlock?
 
-module_init(affnotify_init);
-module_exit(affnotify_exit);
-MODULE_LICENSE("GPL");
----
+In __dev_xmit_skb(), the TCQ_F_NOLOCK branch only calls qdisc_run_begin()
+before enqueueing when TCQ_F_CAN_BYPASS and nolock_qdisc_is_empty() both
+hold.  When the qdisc is already non-empty, dev_qdisc_enqueue() runs
+first and qdisc_run() -> qdisc_run_begin() blocks on q->seqlock
+afterward, allowing the boosted SCHED_OTHER runner to dequeue the RT
+packet onto its own CPU's backlog (for example via veth_forward_skb() ->
+__netif_rx()) where it can still stall once the runner loses PI boost.
 
-> >
-> > > > notifier work under its descriptor lock, closing this cycle in lock=
-dep:
-> > > >
-> > > >   rq->__lock -> desc->lock -> pool->lock -> p->pi_lock -> rq->__loc=
-k
-> > > >
-> > > > The timer PPIs have fixed affinity and no IRQ thread to wake. Give =
-them
-> > > > their own lockdep class in kvm_irq_init().
-> > >
-> > > Honestly, this commit message makes no sense. What is the relationshi=
-p
-> > > between taking the PPI desc_lock to clear the active state and some
-> > > random device IRQ changing affinity?
-> >
-> > On sched-out, KVM takes the timer PPI's desc->lock while holding
-> > rq->__lock. When the UART IRQ changes affinity, the IRQ core queues
-> > notifier work while holding the UART IRQ's desc->lock. Queuing the
-> > work can wake a worker and take p->pi_lock.
->=20
-> Again: how are the two related? Why is the pi_lock problematic here?
->=20
+> diff --git a/net/core/dev.c b/net/core/dev.c
+> index 9d08c3a33600e..2adb46a8e44ca 100644
+> --- a/net/core/dev.c
+> +++ b/net/core/dev.c
 
-Both descriptors share irq_desc_lock_class. Changing the UART IRQ's
-affinity queues notifier work under desc->lock, and __queue_work() ->
-try_to_wake_up() takes p->pi_lock (which already nests above rq->__lock
-from wake_up_new_task()). KVM taking the timer PPI's desc->lock under
-rq->__lock on sched-out closes the cycle in lockdep.
+[ ... ]
 
-> >
-> > The two descriptor locks share the same class (irq_desc_lock_class).
-> > So lockdep combines the two paths and sees a cycle through
-> > p->pi_lock back to rq->__lock. The timer PPI has fixed affinity,
-> > so it can't trigger that notifier.
-> >
-> > > Why is it something that needs to
-> > > change in the KVM subsystem? Why aren't other GIC implementations
-> > > affected?
-> > >
-> >
-> > Only the GICv5 path clears the host timer PPIs' active state in
-> > kvm_timer_vcpu_put(). At that point the scheduler still holds
-> > rq->__lock. On earlier GICs, KVM updates the active state on
-> > sched-in, after finish_lock_switch() drops rq->__lock.
->=20
-> Why can't GICv5 be moved to the exact same model?
+> @@ -4444,6 +4445,16 @@ static inline int __dev_xmit_skb(struct sk_buff *s=
+kb, struct Qdisc *q,
+>  		goto free_skbs;
+>  	}
+> =20
+> +	/* On PREEMPT_RT whoever runs the qdisc holds seqlock, see
+> +	 * qdisc_rt_waiter().  RT senders take it before queueing, so that
+> +	 * they wait for (and boost) a preempted runner and then send their
+> +	 * own skb.  Left to the runner, it could end up in that CPU's
+> +	 * backlog, e.g. on veth, until the runner gets the CPU back.
+> +	 */
+> +	rt_waiter =3D qdisc_rt_waiter();
+> +	if (rt_waiter)
+> +		spin_lock(&q->seqlock);
 
-It can. I'll drop the lockdep class patch.
+[Severity: Medium]
+Does using q->seqlock on !TCQ_F_NOLOCK qdiscs introduce cacheline false
+sharing with q->defer_count and q->defer_list?
 
-Host timer PPIs are not used by the host itself, and timer_save_state()
-already disables the timers on put, so we can drop the two
-set_timer_irq_phys_active(..., false) calls from kvm_timer_vcpu_put().
+In struct Qdisc, defer_count is ____cacheline_aligned_in_smp, followed
+immediately by defer_list and seqlock.  On 64-bit CONFIG_PREEMPT_RT, all
+three fit within the first 48 bytes of the same 64-byte cacheline, so
+lockless SCHED_OTHER producers updating defer_list and defer_count bounce
+that cacheline against runners and RT waiters acquiring or releasing
+q->seqlock.
 
-The only path that relies on them being unmasked is switching to a
-GICv3-on-GICv5 guest: timer_irq_set_irqchip_state() passes
-IRQCHIP_STATE_ACTIVE through to the parent, which updates the active
-bit but leaves the PPI masked. Calling irq_chip_unmask_parent() on that
-passthrough path after restoring the active state handles it.
+[ ... ]
 
->=20
-> >
-> > KVM already knows which PPIs it uses for the timers. Giving them
-> > a separate lock class in kvm_irq_init() leaves all other per-CPU
-> > IRQs alone.
->=20
-> To me, this looks like papering over a more fundamental problem. What
-> if we have interrupts that are not PPIs that need affinity update,
-> such as (oh wait!) the doorbells?
+> @@ -4455,6 +4466,8 @@ static inline int __dev_xmit_skb(struct sk_buff *sk=
+b, struct Qdisc *q,
+>  		if (first_n && !defer_count) {
+>  			defer_count =3D atomic_long_inc_return(&q->defer_count);
+>  			if (unlikely(defer_count > READ_ONCE(net_hotdata.qdisc_max_burst))) {
+> +				if (rt_waiter)
+> +					spin_unlock(&q->seqlock);
+>  				kfree_skb_reason(skb, SKB_DROP_REASON_QDISC_BURST_DROP);
+>  				return NET_XMIT_DROP;
+>  			}
 
-That's what patch 3 is for: keeping the vPE non-resident while IN_WFI
-is set preserves the doorbell request across preemption, so a sched-out
-after migration during WFI returns early without calling
-irq_set_affinity() under rq->__lock.
+[Severity: Medium]
+Should an RT waiter that already holds q->seqlock drop its own packet on
+qdisc_max_burst without draining q->defer_list?
 
-What do you think?
+If a non-RT first-enqueuer is preempted before acquiring q->seqlock while
+other SCHED_OTHER senders push q->defer_count past qdisc_max_burst, an RT
+sender takes q->seqlock, drops its own skb with
+SKB_DROP_REASON_QDISC_BURST_DROP, and unlocks without draining defer_list
+or resetting defer_count.  Nothing boosts the preempted non-RT
+first-enqueuer, so every subsequent RT packet keeps hitting the same drop
+until that SCHED_OTHER task runs again.
 
+[ ... ]
 
-___=A0
-Best Regards,
-Jia He (Justin)
+> @@ -4465,9 +4478,14 @@ static inline int __dev_xmit_skb(struct sk_buff *s=
+kb, struct Qdisc *q,
+>  	/* If defer_list was not empty, we know the cpu which queued
+>  	 * the first skb will process the whole list for us.
+>  	 */
+> -	if (first_n)
+> +	if (first_n && !rt_waiter)
+>  		return NET_XMIT_SUCCESS;
+
+[Severity: Medium]
+Why does an RT waiter still append its skb behind queued SCHED_OTHER
+packets on q->defer_list when it already owns q->seqlock?
+
+After llist_reverse_order(), up to qdisc_max_burst (1000) SCHED_OTHER
+packets precede the RT skb, so the RT task enqueues all of them in RT
+context first; on a bounded qdisc they can tail-drop the RT skb while
+count !=3D 1 masks the drop as NET_XMIT_SUCCESS.  If __qdisc_run() then
+exhausts its dev_tx_weight (64) quota before reaching the RT skb and a
+concurrent SCHED_OTHER sender has pushed to defer_list, __netif_schedule()
+returns early, leaving the RT skb stranded behind a preemptible
+SCHED_OTHER task.
+
+> +	/* An RT sender may take the list before the task that queued its
+> +	 * first skb gets here; that task then finds defer_list empty.
+> +	 */
+> +	if (IS_ENABLED(CONFIG_PREEMPT_RT) && !rt_waiter)
+> +		spin_lock(&q->seqlock);
+>  	spin_lock(root_lock);
+
+[Severity: Critical]
+Can holding q->seqlock across sch_direct_xmit() and qdisc_run() ->
+ndo_start_xmit() cause a self-deadlock or ABBA deadlock on
+CONFIG_PREEMPT_RT?
+
+Previously sch_direct_xmit() dropped root_lock before ndo_start_xmit().
+With q->seqlock held across transmit in __dev_xmit_skb() and
+net_tx_action(), any synchronous cyclic topology=E2=80=94such as two ipip/g=
+re
+tunnels routed over each other (tunA -> tunB -> tunA, allowed up to
+IP_TUNNEL_RECURSION_LIMIT) with a !TCQ_F_NOLOCK qdisc=E2=80=94self-deadlocks
+when a single SCHED_OTHER packet re-enters tunA and hits
+spin_lock(&qA->seqlock), and deadlocks across two CPUs on concurrent
+opposite traffic:
+
+CPU0                              CPU1
+----                              ----
+lock(&qA->seqlock)
+                                  lock(&qB->seqlock)
+lock(&qB->seqlock)
+                                  lock(&qA->seqlock)
+
+ *** DEADLOCK ***
+
+CPU0: __dev_xmit_skb(tunA) -> iptunnel_xmit() -> __dev_xmit_skb(tunB)
+CPU1: __dev_xmit_skb(tunB) -> iptunnel_xmit() -> __dev_xmit_skb(tunA)
+
+On PREEMPT_RT, rtlock_slowlock_locked() sleeps permanently in unkillable
+TASK_RTLOCK_WAIT while holding rcu_read_lock_bh(), stalling RCU
+host-wide.  Because an unprivileged user can create this topology inside
+a user and network namespace, this is triggerable without host
+privileges.
+
+[Severity: Medium]
+Will holding blocking spin_lock(&q->seqlock) across q->enqueue() and
+ndo_start_xmit() trigger lockdep splats on legitimate stacked or mirrored
+devices?
+
+qdisc_alloc() assigns sch->seqlock to dev->qdisc_tx_busylock ?:
+&qdisc_tx_busylock rather than a per-qdisc dynamic key like
+sch->root_lock_key.  Drivers that do not call
+netdev_lockdep_set_classes() (such as DSA user ports calling
+dev_queue_xmit() on their conduit NIC in dsa_enqueue_skb(), or two NICs
+linked via TC act_mirred in tcf_mirred_forward()) share
+&qdisc_tx_busylock, and same-driver stacks like QinQ vlan-over-vlan share
+one static per-driver key, triggering false recursive-locking splats
+under CONFIG_PROVE_LOCKING.
+
+[ ... ]
+
+> @@ -4477,6 +4495,16 @@ static inline int __dev_xmit_skb(struct sk_buff *s=
+kb, struct Qdisc *q,
+>  	 */
+>  	atomic_long_set(&q->defer_count, 0);
+> =20
+> +	if (unlikely(!ll_list)) {
+> +		/* PREEMPT_RT only: an RT sender took our skb.  It may have
+> +		 * stopped early, see __qdisc_run(), so run what is left.
+> +		 */
+> +		rc =3D NET_XMIT_SUCCESS;
+> +		if (!test_bit(__QDISC_STATE_DEACTIVATED, &q->state))
+> +			to_free2 =3D qdisc_run(q);
+> +		goto unlock;
+> +	}
+
+[Severity: Medium]
+Can __dev_xmit_skb() now return another sender's NET_XMIT_DROP or
+NET_XMIT_CN status to the wrong caller on CONFIG_PREEMPT_RT?
+
+Once an RT sender can drain defer_list ahead of a waiting non-RT task,
+ll_list may contain only a third sender's single skb (count =3D=3D 1).  If
+dev_qdisc_enqueue() returns NET_XMIT_DROP or NET_XMIT_CN for that skb (or
+the qdisc is deactivated), the waiting task returns that error to its own
+caller=E2=80=94triggering spurious tcp_enter_cwr() in __tcp_transmit_skb() =
+or
+-ENOBUFS in ip_send_skb()=E2=80=94while the sender whose skb was actually d=
+ropped
+hits !ll_list here and receives NET_XMIT_SUCCESS.
+
+[ ... ]
+
+> @@ -4493,9 +4521,12 @@ static inline int __dev_xmit_skb(struct sk_buff *s=
+kb, struct Qdisc *q,
+>  		 * xmit the skb directly.
+>  		 */
+> =20
+> -		DEBUG_NET_WARN_ON_ONCE(skb !=3D llist_entry(ll_list,
+> +		/* On PREEMPT_RT this can be another sender's skb. */
+> +		DEBUG_NET_WARN_ON_ONCE(!IS_ENABLED(CONFIG_PREEMPT_RT) &&
+> +				       skb !=3D llist_entry(ll_list,
+>  							  struct sk_buff,
+>  							  ll_node));
+> +		skb =3D llist_entry(ll_list, struct sk_buff, ll_node);
+>  		qdisc_bstats_update(q, skb);
+>  		if (sch_direct_xmit(skb, q, dev, txq, root_lock, true))
+>  			__qdisc_run(q);
+
+[Severity: High]
+Does substituting skb here pass a stale txq to sch_direct_xmit() on
+multiqueue devices sharing a TCQ_F_CAN_BYPASS root qdisc?
+
+When a single root qdisc (such as fq_codel or pfifo) is attached across
+all TX queues of a multiqueue device, callers on different queues share
+q->defer_list:
+
+CPU0 (non-RT, txq0)       CPU1 (RT)                 CPU2 (non-RT, txq1)
+push skbA (first_n=3DNULL)
+spin_lock(&q->seqlock)    [holds q->seqlock]
+                          drain [skbA], unlock
+                                                    push skbC (first_n=3DNU=
+LL)
+lock(&q->seqlock)
+ll_list =3D [skbC]
+skb =3D skbC
+sch_direct_xmit(skbC, ..., txq0)  <-- locks txq0, transmits on txq1
+
+sch_direct_xmit() then acquires HARD_TX_LOCK and checks stopped/frozen
+state on txq0 while ndo_start_xmit() accesses txq1 via
+skb_get_queue_mapping(skbC) without txq1's lock or queue_mapping capping,
+risking TX ring corruption.  Recomputing txq with skb_get_tx_queue(dev,
+skb) (and capping queue_mapping) before sch_direct_xmit() avoids this.
+
+[ ... ]
+
+> @@ -4519,6 +4550,8 @@ static inline int __dev_xmit_skb(struct sk_buff *sk=
+b, struct Qdisc *q,
+>  	}
+>  unlock:
+>  	spin_unlock(root_lock);
+> +	if (IS_ENABLED(CONFIG_PREEMPT_RT))
+> +		spin_unlock(&q->seqlock);
+
+[Severity: Medium]
+Does holding q->seqlock across the entire sch_direct_xmit() and
+qdisc_run() loop serialize defer_list draining behind packet
+transmission?
+
+Previously, sch_direct_xmit() released root_lock during skb validation
+and ndo_start_xmit() so the next first-enqueuer could drain defer_list
+into q, reset defer_count, and feed try_bulk_dequeue_skb() concurrently.
+With q->seqlock held until unlock, that first-enqueuer sleeps for up to a
+full dev_tx_weight (64-packet) TX burst, starving bulk dequeue batching
+and letting defer_count hit qdisc_max_burst for spurious
+SKB_DROP_REASON_QDISC_BURST_DROP drops.
+
+[ ... ]
+
+> @@ -6124,6 +6157,9 @@ static __latent_entropy void net_tx_action(void)
+> =20
+>  			if (!(q->flags & TCQ_F_NOLOCK)) {
+>  				root_lock =3D qdisc_lock(q);
+> +				/* See qdisc_rt_waiter(). */
+> +				if (IS_ENABLED(CONFIG_PREEMPT_RT))
+> +					spin_lock(&q->seqlock);
+>  				spin_lock(root_lock);
+
+[Severity: Medium]
+Can blocking unconditionally on q->seqlock in net_tx_action() stall
+unrelated qdiscs and NET_RX_SOFTIRQ on that CPU?
+
+net_tx_action() has already detached the entire per-CPU sd->output_queue
+into head, and NET_TX_SOFTIRQ runs before NET_RX_SOFTIRQ in
+__do_softirq().  Sleeping on a contended q->seqlock across another CPU's
+full qdisc_run() therefore head-of-line stalls every remaining qdisc in
+head, xfrm_dev_backlog(), and subsequent RX softirq processing on that
+CPU.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214070425.3558=
+039-1-austin.linux@gmail.com?part=3D1
