@@ -1,89 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354512;
-	b=BtXNTRhEkEBm9dEsK3vHRLxyiFS7ulfawkhjxX2jJLc41aFJxJlyC6nUHrwwtB6pnyD5
-	 08+RBrFO/i0SDEOunPoGWBqupfpmCBxQDch1qkmPlV3//qL4j2KnoksxWIDcb8V89CU0W
-	 1X6L7mwqvEU1JMq68g3XRGK8tl4GDEUTc73+zI1sWUC9Yo4MmxJ5PdRrb/WskRmjj8RAZ
-	 430RQWV9sTR8FrRzUctsJtblKIz46HVH4UX+mzuDjTZKk+ELKsuCuW5dBk7JgEjEpu2pN
-	 wCnl+JrLERUMFusbLlUEdAD9Ss/lV9g7TajV3UtLw6ZslijuSRkx0zi/wHg8u1pmpMg==
+	t=1797355209;
+	b=3vs79B4mAzneNrM6ivoKAR3hDmSh7/aerhHuTrRLgCWM0tqTiC5y113C6EnfU1mvIWuB
+	 h/a8xavnjOAUPQ3DJgu+bDxFrGJ/ve2+20/RL6gNTmt5TXckxjI9iIWzFLNCfpLed+KjC
+	 HDCzCvXYiQ0gEMHP+SRI7PucWppfdT2JjX9a61EALM1zwEwd58dhWIoEEE5ZktvzFRXJz
+	 vUFzWzK+vmMNbk2vFUD1C0YafK5lwkB6vQe+6UogLKlPvfh3uLISmSB0f05yv/nH9/uAf
+	 SyWPXVfNdjznHBYMnM/UaZTbUF6mDHIRFhkTjzw++rf82i4SUF0c3H0T7FPUleqK/iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354512;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=p8Ma/mVCNC/XBC2fFUEqNY68nNCsI4Vo7GsuI1Pyu1Q=;
-	b=1nKA/Ud7eJotLrryNt0u+uiPoFTgqk3gCDh+C1HEitcNR1C+yWWCm9lbzd3q39lhxujT
-	 PF9/KjWtG+AadUg7Mpo1ovuWUTbUY3U7e+jje/dq8GuBukNlFlNXgPCC4Nu6FpgbRaJx1
-	 uE5ZzhDvejgdbOmCQZH5/6vMkPfDGgFJgbE/QLRyclkaClpUvOz2IaGxITDRYD9iVb94z
-	 diOzBiOhYyu2w7aKbD5eGwWLSE66Jq4RGywcQVfhi0mwGQDN2x57UrDzm3Dd9R+dEGEyg
-	 /lM9/rxmfh/0HEMP7eky+ozddLgrkbhgVlMhBQiBW+0wVodJvbSHM6p+z44Mvbl4GIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355209;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=1DvVvoR4YMmA4LJ35tWSj1ANG2evutDTyta/7p6Io7k=;
+	b=d/iqtLjBPUWnPwG6TblzNB9ONscBx4Rt8MNBX5yI7qdzEbaf/BK0kb9ZujjhuO+5Wn1k
+	 dzthM/5Q5oU7FGbv7KKgGUwBPV5z0H5VNcl6He6JV3TPbZKzPxobasNB6nrIJ//vXlt3j
+	 OQO8udW+Y+6imBSrmLnfXe4+rT7wluKbA2l3AQ8m5iIAThZKeQhzi1KNnMoDGMUK9LWwo
+	 k87I+GA5W4PcR/0Qh/sPoEgldxUEWa6T7AYnpnLi/9q+5isAL8UAnDaTr/2DqsIgQSoZI
+	 A6D4bWCKH42LU10bFoxyLdwRNXfthmGahpCGQLu7+Ygnt1JGMgGRlmlJFi6C/M2gHMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpzHUT45;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZVwYgsU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E4B606A31D;
-	Tue, 15 Dec 2026 17:08:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF18606A32F;
+	Tue, 15 Dec 2026 17:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpzHUT45
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9CC91F00936;
-	Tue, 15 Dec 2026 17:08:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZVwYgsU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F27D71F01570;
+	Tue, 15 Dec 2026 17:20:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797354511;
-	bh=p8Ma/mVCNC/XBC2fFUEqNY68nNCsI4Vo7GsuI1Pyu1Q=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=XpzHUT45RwZeKXygQ8E5LL6n26Igpn5LQf/59qrMGpSPloesymEtCa34AYttqpAxJ
-	 Ib9pmDfcz6RcQB4NpFMTaoJeIzgut+JNvejkYqjAgjHlC0RwssJ3WPvoHH43dUnFMZ
-	 Jde2I3enJueVahg+N9mY867wT7mu30k9ucUAH2kw5roBqBw6oi6shjAx832ifpSTcv
-	 M/o6o1jQBcfRhDrUan4uEbATK9uqXg1+yv3kKL8won29P0pzwMSwQDw9WexkmoQxV0
-	 Krj6galHODTokoE41eOEbEpGKtmE7BjrrxAJ/lT650ulwLPieJADR5ulYdewRKqbxF
-	 UBCAwt5hvTGiw==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xdW0r-0000000BlQv-1XYy;
-	Tue, 15 Dec 2026 17:08:29 +0000
-Date: Tue, 15 Dec 2026 17:08:28 +0000
-Message-ID: <865wwuv5df.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Justin He <Justin.He@arm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	nd <nd@arm.com>,
-	Sascha Bischoff
-	<Sascha.Bischoff@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Joey
- Gouly <Joey.Gouly@arm.com>,
-	Suzuki Poulose <Suzuki.Poulose@arm.com>,
-	Zenghui
- Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Steffen Eiden
-	<seiden@linux.ibm.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>,
-	"kvmarm@lists.linux.dev"
-	<kvmarm@lists.linux.dev>,
-	"linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>,
-	"linux-rt-devel@lists.linux.dev"
-	<linux-rt-devel@lists.linux.dev>
-Subject: Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request
-In-Reply-To: <AS2PR08MB978696C532D4561440418313F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References: <20261213100043.741587-1-justin.he@arm.com>
-	<20261213100043.741587-3-justin.he@arm.com>
-	<877bhdnq6n.wl-maz@kernel.org>
-	<AS2PR08MB9786F4DD05C54129615C33EDF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
-	<86ecbjvf73.wl-maz@kernel.org>
-	<AS2PR08MB978696C532D4561440418313F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1797355208;
+	bh=1DvVvoR4YMmA4LJ35tWSj1ANG2evutDTyta/7p6Io7k=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IZVwYgsUuteBsNwsw3zkrza3/z+moZ0KDDrOYnip5d9Y9H+28qp/KJ54HhRNJ6Fg2
+	 nNWIQ+bh9YEgcBt+p9/D+jN7ydmYKRqDO/gUvvwq0iYn4j+/ppzwcQPX/zcrUHsXEO
+	 eF5sYfhKmjT1lg8WGGGPxKQlyYpIsgkF64H8T1WMmU1kT7yBNjVp9o2N7JncCm4Hyf
+	 mKyenawET2xumUglbspFNoOAR9yJ2UaPIPNREl1eii/1mae7MAvzpwx/sCZDeqzJZF
+	 l9Cc+jaCSHK4quWVmGBdxfl1AihT6ioRsJRh4XuZk5Z2cpiVSfx/jIaSnbllM3nOaN
+	 u3crIM5a4IU4A==
+Subject: Re: [PATCH net v4] ipv6: bound routing header recursion
+From: netdev-bot+sashiko@kernel.org
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, david.lebrun@uclouvain.be,
+ alex.aring@gmail.com, andrea.mayer@uniroma2.it, rostedt@goodmis.org,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, linux-kernel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev
+Date: Tue, 15 Dec 2026 17:20:07 +0000
+Message-ID: <179735520752.3136.7988930761694782830@kernel.org>
+In-Reply-To: <20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff@certik.com>
+References: <20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff@certik.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -92,120 +64,182 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: Justin.He@arm.com, oupton@kernel.org, nd@arm.com, Sascha.Bischoff@arm.com, lpieralisi@kernel.org, Joey.Gouly@arm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, fuad.tabba@linux.dev, seiden@linux.ibm.com, bigeasy@linutronix.de, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
 
-On Tue, 15 Dec 2026 09:42:44 +0000,
-Justin He <Justin.He@arm.com> wrote:
-> 
-> 
-> 
-> > -----Original Message-----
-> [...]
-> > > > > diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> > > > > index a148e80d0aef..6b5587330ae7 100644
-> > > > > --- a/arch/arm64/kvm/arm.c
-> > > > > +++ b/arch/arm64/kvm/arm.c
-> > > > > @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu
-> > *v)
-> > > > >  {
-> > > > >  	bool irq_lines = *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF |
-> > > > HCR_EL2_VSE);
-> > > > >
-> > > > > +	/* Leave WFI to reload the vPE after an IRS enable change. */
-> > > > > +	if (vcpu_get_flag(v, IN_WFI) &&
-> > > > kvm_test_request(KVM_REQ_RELOAD_GICv5, v))
-> > > > > +		return vcpu_can_run(v);
-> > > > > +
-> > > > >  	irq_lines |= (!irqchip_in_kernel(v->kvm) &&
-> > > > >  		      (kvm_timer_should_notify_user(v) ||
-> > > > >  		       kvm_pmu_should_notify_user(v)));
-> > > >
-> > > > Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
-> > > > doesn't seem to require this stuff. Or does it?
-> > > >
-> > >
-> > > > Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
-> > > > doesn't seem to require this stuff. Or does it?
-> > >
-> > > GICv4.1 needs this too. I reproduced it on a GICv4.1 host with
-> > > WFI trapping forced and halt_poll_ns=0. A Group 1 vSGI failed to
-> > > wake the target vCPU in all 10 runs.
-> > >
-> > > The target enters WFI with VGrp1En clear. Another vCPU enables
-> > > Group 1 and wakes the target thread. But vgic_v4_load() returns
-> > > early while IN_WFI is set. The thread can go back to sleep with
-> > > KVM_REQ_RELOAD_GICv4 still pending.
-> > 
-> > This write-up makes no sense. VGrp1En is a host concept, which means
-> > that the guest doesn't know about that. Please describe the guest
-> > behaviour, map that onto the host expected and actual behaviours, and
-> > let's work out how we move from one to the other.
-> > 
-> > But so far, you are just dumping AI gunk in your emails, and that's
-> > not acceptable.
-> > 
-> > >
-> > > We do request a doorbell on GICv4.1. But the GIC may use the group
-> > > enables from the last time the vPE was scheduled (IHI 0069H.b,
-> > > section 8.5.2). If it does, it still sees VGrp1En clear and may
-> > > skip the default doorbell for the vSGI.
-> > >
-> > > On GICv5, vgic_v5_put() doesn't request a doorbell at all if the
-> > > IRS is disabled.
-> > >
-> > > I'll handle both reload requests in v4. I'll also fix the race on
-> > > v->arch.sflags that Sashiko pointed out.
-> > 
-> > No.
-> > 
-> > Please stop responding to sashiko, and fix the issue at hand. Please
-> > stop posting patches until we have come to an agreed solution. This
-> > trend of just sending a new series every day has to stop *now*.
-> 
-> Hi Marc,
-> 
-> Sorry for mixing up guest and host state. I'll hold off on sending
-> patches until we agree on the approach.
-> 
-> Guest scenario: vCPU 0 enables a Group 1 SGI, vCPU 1 disables Group 1
-> at the distributor (with nASSGIreq set), and vCPU 0 enters WFI; vCPU 1
-> then re-enables GICD_CTLR.EnableGrp1 and sends that SGI. vCPU 0 should
-> wake from WFI and acknowledge it.
-> 
-> On GICv4.1 (WFI trapping forced, halt_poll_ns=0), vCPU 0 stays asleep:
-> 
->   vCPU 0                              vCPU 1
->   ------                              ------
->   WFI trap -> kvm_vcpu_wfi()
->     set IN_WFI, vgic_v4_put(DB=1)
->     (vPE still has VGrp1En=0)
->     blocks in kvm_vcpu_halt()
->                                       GICD_CTLR.EnableGrp1 = 1
->                                         raises KVM_REQ_RELOAD_GICv4
->                                         wakes vCPU 0 thread
->   sched-in -> vgic_v4_load()
->     IN_WFI set -> returns early
->   kvm_arch_vcpu_runnable() == 0
->   sleeps again (reload still pending)
->                                       sends Group 1 SGI to vCPU 0
->                                       (no doorbell: VGrp1En still 0)
->   stuck in WFI
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-The first thing to fix here is the total nightmare that our WFI
-handling is. I have a small series at [1] that I have very lightly
-tested. Can you please try that and work out what is needed on top of
-it?
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-Thanks,
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-	M.
+- [Medium] ipv6_rthdr_dst_input() in net/ipv6/exthdrs.c uses the shared
+  transmit recursion counter as an input-side budget.
+- [Low] ipv6_rthdr_dst_input() (net/ipv6/exthdrs.c:376) reports
+  SKB_DROP_REASON_RECURSION_LIMIT when an SRH/RPL packet has too many…
+- [Low] ipv6_rthdr_dst_input() raises the transmit recursion level around
+  the whole synchronous dst_input() subtree.
 
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/maz/arm-platforms.git/log/?h=kvm-arm64/simplify-wfi
+--
+
+ipv6: bound routing header recursion
+
+This patch adds ipv6_rthdr_dst_input(), which wraps the non-loopback
+dst_input() calls in ipv6_srh_rcv() and ipv6_rpl_srh_rcv() with the shared
+dev_xmit_recursion() counter. Deeply nested SRH/RPL segments that re-enter
+ip6_input() through non-loopback dsts are then dropped with
+SKB_DROP_REASON_RECURSION_LIMIT instead of overflowing the kernel stack.
+
+> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+> index 843f78d2c6c08..2c3516f9a181b 100644
+> --- a/net/ipv6/exthdrs.c
+> +++ b/net/ipv6/exthdrs.c
+> @@ -368,6 +368,20 @@ static void seg6_update_csum(struct sk_buff *skb)
+>  			   (__be32 *)addr);
+>  }
+>  
+> +static void ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
+> +				 struct inet6_dev *idev)
+> +{
+> +	if (dev_xmit_recursion()) {
+> +		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
+> +		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
+
+[Severity: Low]
+
+This isn't a functional bug, but the kernel-doc for this drop reason in
+include/net/dropreason-core.h only covers virtual device dead loops:
+
+	 * @SKB_DROP_REASON_RECURSION_LIMIT: Dead loop on virtual device, e.g. a
+	 * tunnel whose route to its remote end goes out of the tunnel device
+	 * itself.
+
+Here it is used for a routing header nesting limit. That limit can trip
+on a plain physical ingress device, for example with an
+RTN_ANYCAST/RTN_LOCAL route without RTF_LOCAL, with proxy NDP, or with
+CONFIG_NET_VRF=n. The VLAN priority tag depth drop in
+__netif_receive_skb_core() already uses this reason more broadly than
+documented.
+
+Should the kernel-doc be widened to cover generic nesting depth limits,
+or would a more specific drop reason fit better here?
+
+> +		return;
+> +	}
+> +
+> +	dev_xmit_recursion_inc();
+> +	dst_input(skb);
+> +	dev_xmit_recursion_dec();
+
+[Severity: Medium]
+
+This is the same counter the transmit side checks. It stays raised for
+the whole synchronous dst_input() subtree, and that subtree can run all
+the way to egress:
+
+ipv6_rthdr_dst_input()
+  dst_input()
+    ip6_forward()
+      dst_output()
+        ip6_finish_output2()
+          __dev_queue_xmit() / iptunnel_xmit() / ip6tunnel_xmit()
+
+The check here runs before the increment. So the deepest admitted
+dst_input() runs with the counter at XMIT_RECURSION_LIMIT + 1 (9, or 5
+under KASAN).
+
+Suppose the final segment then forwards out a noqueue device such as
+veth, VRF or a tunnel. Won't __dev_queue_xmit() hit this check?
+
+net/core/dev.c:__dev_queue_xmit() {
+    ...
+		if (dev_xmit_recursion())
+			goto recursion_alert;
+    ...
+}
+
+If so, it logs "Dead loop on virtual device ... fix it urgently!" at
+net_crit, bumps tx_dropped, and drops a packet that the rthdr check has
+just admitted.
+
+The tunnel transmit paths have a tighter bound:
+
+include/net/ip_tunnels.h:
+#define IP_TUNNEL_RECURSION_LIMIT	5
+
+net/ipv4/ip_tunnel_core.c:iptunnel_xmit() {
+    ...
+	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT)) {
+    ...
+}
+
+ip6tunnel_xmit() has the same check.
+
+Consider a packet with 6 to 9 nested non-loopback local SRH/RPL segments
+(VRF-local, anycast/local routes without RTF_LOCAL, or proxy NDP) whose
+final hop leaves through an ip, ip6 or UDP tunnel. It would pass the
+check here, then be dropped as a tunnel dead loop and counted in
+tx_errors on the tunnel device. Before this patch such a packet was
+delivered.
+
+Ordinary SRH transit also reaches egress with the counter at 1 now, so it
+has one less level of tunnel nesting budget.
+
+The comment above IP_TUNNEL_RECURSION_LIMIT describes this counter as
+tunnel transmit nesting used for routing loop detection.
+
+Should these receive-side increments count against that budget? The
+drops would then be reported against the egress virtual device instead
+of the routing header depth.
+
+[Severity: Low]
+
+Raising the transmit recursion level around the whole dst_input()
+subtree also affects code that treats dev_recursion_level() != 0 as
+"nested inside a virtual device transmit":
+
+net/core/sock.c:sk_mc_loop() {
+    ...
+	if (dev_recursion_level())
+		return false;
+    ...
+}
+
+include/net/ip6_route.h:ip6_skb_dst_mtu() {
+	const struct ipv6_pinfo *np = skb->sk && !dev_recursion_level() ?
+				inet6_sk(skb->sk) : NULL;
+    ...
+}
+
+ip6_fragment() has the same test before it uses np->frag_size.
+
+Take an SRH whose next segment resolves to a VRF-local address:
+
+ipv6_srh_rcv()
+  ipv6_rthdr_dst_input()    <- counter is now 1
+    ip6_input()
+      ... segments_left == 0, L4 delivery
+
+Any reply that TCP or ICMPv6 sends inline from softirq would now see
+dev_recursion_level() == 1. The local socket's pmtudisc and frag_size
+settings would then be skipped.
+
+A multicast next segment would be affected too. If it is routed through
+ip6_mc_input() -> ip6_mr_input() -> ip6_finish_output2(),
+sk_mc_loop(NULL) would return false instead of true. That suppresses the
+looped-back copy for local listeners on the outgoing interface.
+
+lwtunnel_input() already has this side effect for seg6local. Is it
+intended to extend it to plain SRH/RPL non-loopback processing?
+
+> +}
+> +
+
+[ ... ]
 
 -- 
-Without deviation from the norm, progress is not possible.
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff%40certik.com
