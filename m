@@ -1,99 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.210.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797364680;
-	b=Rm2v7Zkcdcuzd2Z9MhfauOW2Q5FO/cynsLJVkQc3zUP2g3cmC8SVNv/pq4IFStEfi/3B
-	 X3t0f8Jcu7v12hYCpkfO14SAdQ5NQHeTyzKlCTdwAmmiHHDdV+Zk7C8Qwd1symZUmEHia
-	 wFYUI5LVOfASQVjT6boRf2LuFawL9VfCELbR1R8fxks460LzebLv94PwTTEZQ34gbqx36
-	 6H/dgmK3CIo0pm881vEb8wem4N52/G1d96QqChyJyfD+k+JNumxpeqTyXWVzoCmauYqKl
-	 ISK71bPCcl5lm2X679d3U5WoHcMJ5eXF8NKaO8XEn+EW4vUAtFEOPCKBzQFhJCwrWyg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364680;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=oysot4U2RoevpNhNwpFn69oFEieXgrgFnMiUIMDYOlc=;
-	b=UgUJHVaHYcUbSMUkDdrFEEKfOGNwOFrMY1e9pOhFgE2wNUO0NyDZwxe167riSrkCVPL1
-	 x6sh0wNbSpSRMh9cYik0aTYjwTdRQu/cqza3m5GueFKnXDAKx1IWQv7VyyT/AIUXGkIQm
-	 CBCunUFwCs2qKSImmm2LG4gNCIBNjG+jSci8OKbK7pWHJBhxrxWqWhy7jD2pjXuBBUyey
-	 BOXInRAVYbsaK10x5x+zb3jFBNF0xR2Gdz4FkfqRUOEse9aqmT9nm+pYQA1gtB6Fiq5fr
-	 TUK/6doL/JIP/zG9TJj4MG2fJW5IXAwI1KuHKQ14C/PlyknNWDqCfmthy1WeTGuV9Tg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=CmiKNyzp;
-	arc=fail smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797364736;
+	b=Ea07d8f7UaMLIf9L0to7IFxtfLpJ6rARQthMjN7NZfVer3iXWwyaDdvF1KSwJVYf8+cF
+	 Y5xqxMh36bNi/Z+B0ofpB6ZXe7BUJ8FC3XAg3Q2c1v3baAl5K8rnm+NQgG51/ndSmaFXN
+	 8+7yjiyKXe4c8L6mWzYbRzXCbgmqH3ywsKIdUM4BOmQqpE/J2YFUe7hc+TMyHiZJeB7he
+	 bqYY2GOyAX/uL4CuptV0aC5a2k1ik19PqFqfy68wu/Wj0pcCzHPAIPxxewMs1Hh4xlNN9
+	 nuNseyyOegqIzNLDHyDVLy8t5rvhvjZVXR5hOvu1HaIyFQUcNjfBVSMOIrY3s0QWc8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364736;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=f9wHJRTL2cWJRozkSGyhTTvxp4Mo5l13ASzsV2YwGzM=;
+	b=GAjAVSNntiRc56y4DcT5q1RH/yeSMd/NEaT6zXjVB1Kg3Wez5nORo09QgQDq5M220EVg
+	 ZuVHyAEMq25+J/Shx7vtbKKUaq/dtiBazfCsG6J5/REyRfwHsmd9onwCMhKFEoZ6deZ8s
+	 LOHheo5nHI2yY9/KREu1kMHktdrob1pPQDYgSx6gsYNcIzpCkR45q5iwsWarRQCjYh23e
+	 4Ov8VTw3v9nRassPkiarSuBrc6d+ZWcZzp1JBbRFL8mxzTPMzofgywSXdBTUxmlcWbrSF
+	 de3hS9Q5qNHlUv+0MNQtl5gEq1VszbWk9jVPuziuz3h7ewthMWGX+6ZROp5Js5VSFYA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=iZnn58Ls;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OmRN6Gs6;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A2C0606A31D
-	for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 19:57:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A2C0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC137606A31F;
+	Tue, 15 Dec 2026 19:58:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC137606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=CmiKNyzp
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e060f22dc2so667708b3a.0
-        for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 11:57:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797364679; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ENIzSj2XeN4RR0UJOdIT+LuMq4H0TSy54Im/i9+kfLYHYU9c5hntzdndBFOKaa0CM2
-         nEykeVT91QXOMyXhO/sFv6HEXwUMM4dzVWSQ0esClpYtxpfFRynpQmBPPxJM0Z+N6ji6
-         zTm3nY24/sBwJspYvBvKSZ0L7xzolDXh4ToKMvGfqdeIRzuzLPfluy4ajaJfm69z6+Rt
-         BR8sCjvnyy7lwPs3LPJT9CSVKy8Athk750u5b88ujK743qQ8UEv/bArUyMvzO9lNJgy/
-         gLJb768iwhfmaRNwaruRurfzzrIWuyrmwhGKNZ9TOK9knAfwQR4iIPrqOjYnKP4+kZdJ
-         7Fhg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=oysot4U2RoevpNhNwpFn69oFEieXgrgFnMiUIMDYOlc=;
-        fh=J0CT40ZHY0M5/i5dcEGqrWizgKM7GuVcp6lzCyCzOnI=;
-        b=ZGqVBmnh2759pfVVc5NawTALFpS8cFlSmmKcNtdIWFHXUYTx/x+uqr2+OOFFDFk8gf
-         yfghvddQiUfVRtm8I/SB5yCp5AURPTxqilpnN+L84KaIop6oRjG/jJEz/6J/bBwVs65a
-         48lnG9czw5aATGMEoNrj1+NEkYYOQ1tPQbzW6VoMUFnWAGf11LnwDFr00enCuSjWWND0
-         kTOfY8cyhMx0FuII4tan6X4nVcLIFj5Ju506seIKHZQi5qx/jCEqADqOumqcdlvtGppB
-         6Gdtv35YiZh6PhiO6i+QRqAy4Rl4A82r6KwPYXgncDPnDBmN5VGzF5tSykffFEpvcplD
-         T1hQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797364679; x=1797969479; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oysot4U2RoevpNhNwpFn69oFEieXgrgFnMiUIMDYOlc=;
-        b=CmiKNyzpOFs0NXaNMi5CJnX9jlN/piMzm/+0LjICpeajsyDRzykK37jbQJcOPpVZeG
-         uPEO4lgzMjeXbiA/vf+cuqKgPLHGuE9FbxRZwsrxuTxemzQvzT4P2VCLdKwfSRXYZnMv
-         N4TIg8gZ8NYMjT3GvxMVqnILipVX+bof04cCU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797364679; x=1797969479;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oysot4U2RoevpNhNwpFn69oFEieXgrgFnMiUIMDYOlc=;
-        b=Jvfh5ARoCLIEPwYTCS/eLMzalmi0SsF0BZijNSqvQZebXph+3XZ0U8VZGLbgF4ii/E
-         jEjBsuLUXUn4xAlWVmcrAr+1Q9v4FPB1cBnj1nUdGMklZFZGpzxx3KVLNk3HFTYqpf0V
-         EPzvGS/lyRYZpyabOITMasZ1/AULpeH9xKX0X5bMexAKRTJBx7lZJsuULsaiMfpYz8Ls
-         BL8zLl6yz8tWpjDu92wa++bVGN0HrqJciXQZn6a1m2fBG4lhBgNwOJ27KYtfFvpIuyT+
-         7jV3Xb+3cm4AhzL3xT5EBGjMZxtwiX5DoJ0NGny3zez+g23m0nsP36a1w1BMF+2wVInp
-         RxlQ==
-X-Forwarded-Encrypted: i=1; AL+hErHBcHo+pi9c6IVzV9j23SXZK4bepkbB2BZfH5Q6YgbskPpf61THVXBgKy4vqPPppcea0nObyA/HxY37Y8sFYA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEiE0LIxjnzJQaB0iKG40cCPqZcXZIT0SlP/xT1XWWFOx47y4dJ
-	a8xUVQlfYoH38zPi7m8pyIUjO+0eIeXM78nTbUR6Yz1j4oBuPTFzvvi4f/qcubDHni3OdReegfD
-	JdXalyGteHJwReKPM6HLiIkTPIa+4oYUO7ZeZu87ZdjKAD5KKiRGaTAr2
-X-Gm-Gg: AZFdTZeKrjh7A1TUBZM0M8o+BCN+GGrPqVYAIIihHn+hbPrLoUT7/fs0iVlvjbn5NKW
-	Ju9mr0sj7qygeBEmyQz0Utm3i4T913FDAKFKuI0uFCze3oCEgjFc5JcwaLg+bBgl18ylKT0n+ST
-	YyCb2NNbGpnAeQKiL4VuJuiyZ3sKTHCSv8nfd6qeX7f3gvOBAhvUDc7qGbvEs0BSd5aF0ONcju8
-	9VaWofRzvqM8tG5yLxF7nqt8J+XYcnjxY47Y0EbjY0iNScbtC7Jh1qB1Ds9yXN2lmwUqGZhGVtK
-	TdVjGo9QprqVOAPEJ+bKQumECRVelHgrecR9/PtovbnG2OQy2LWDDKxwKB5hat4FVzeuM5jwhsH
-	NyRNmoHmLmUsuaEwe8+XmtwPk9i1XuT0Q6wLfYB3xxrnbktkwCjV3X37jvSuueKrBZzEQY70MI7
-	sYt79x0KURiSZGMiox0A351pHNE2FYl6oW5PmdsdiMb2q0zreO/icRLM5ZjH0vS2kd06dQ6d8MM
-	4gq92A=
-X-Received: by 2002:a05:6a00:9084:b0:881:8b53:f64 with SMTP id
- d2e1a72fcca58-8f08e0786cdmr84973b3a.59.1797364679395; Tue, 15 Dec 2026
- 11:57:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=iZnn58Ls;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OmRN6Gs6
+Date: Tue, 15 Dec 2026 20:58:51 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797364733;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=f9wHJRTL2cWJRozkSGyhTTvxp4Mo5l13ASzsV2YwGzM=;
+	b=iZnn58LswyewfUuJpwilTEKXzIqW9dwGwyMAjqosUYNEbdj+jeqTrCo74PVg0UDeKtpTrM
+	uvVrn1ShJxQEUVC7/JvKgGs3EyTruOiuZreloRPWcPz7MOTRwxnnyARXucnOmfF8YgmaI/
+	Tit5l6Fvy9TAf/0zOLJU/5d2Crw5JWhtcGjywtfRDNJWVmCrwBQEjgrDSvMquS4VKGA6Qn
+	kyZuAa11x63lGRL/gJbGxtwybgoUqDy3Ly5BNxASvCOeIABVgrC3hNUH78Wt5MwhVBCnML
+	N/3TGQMU8sEBcv4E43vPwao+/scFrqSMASvbFFWf4QxFBMTy7dl/9nWUcPx49Q==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797364733;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=f9wHJRTL2cWJRozkSGyhTTvxp4Mo5l13ASzsV2YwGzM=;
+	b=OmRN6Gs6XBf/xGAusnGvp4KiMTJVWTgobjg9+GITdcIxQR2vkGa16Ty2EwujmL7hKHVwVc
+	t0GpBpKcaAj3qvCg==
+From: "Ahmed S. Darwish" <darwi@linutronix.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
+	Emanuele Rocca <ema@debian.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Derek Barbosa <debarbos@redhat.com>,
+	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
+	Daan De Meyer <daan.j.demeyer@gmail.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 04/11] Documentation: Describe kconfig-audit usage and
+ design
+Message-ID: <ayGb-9riIZ-gNrzj@lx-t490>
+References: <20261203224916.118064-1-darwi@linutronix.de>
+ <20261203224916.118064-5-darwi@linutronix.de>
+ <sashiko-outbox-250776@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -103,70 +87,41 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
- <20261215180733.ntXzcWsr@linutronix.de> <CAM0EoM=ftT_3kgc3ju7G3kDweckbncciG00UbXnVted31qaLow@mail.gmail.com>
- <20261215192719.FnJszyqC@linutronix.de>
-In-Reply-To: <20261215192719.FnJszyqC@linutronix.de>
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Tue, 15 Dec 2026 14:57:46 -0500
-X-Gm-Features: Aa3M54oCbt__hgBCCskI_9q9YQQYiLVX_wJgKwtN-JyKB0YPnWnkpqTiTPoQCwY
-Message-ID: <CAM0EoMkjgj6vii56BTSh8SOSKxr=NNXG4P9Uh6SA+Of3cA+q3A@mail.gmail.com>
-Subject: Re: [PATCH net v3] net/sched: sch_frag: keep the fragment state off
- the per-CPU lock
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: netdev@vger.kernel.org, Jiri Pirko <jiri@resnulli.us>, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	linux-rt-devel@lists.linux.dev, stable@vger.kernel.org, 
-	Victor Nogueira <victor@mojatatu.com>, Sashiko <sashiko-bot@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-250776@kernel.org>
 
-On Tue, Dec 15, 2026 at 2:27=E2=80=AFPM Sebastian Andrzej Siewior
-<bigeasy@linutronix.de> wrote:
+On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
 >
-> On 2026-12-15 14:07:55 [-0500], Jamal Hadi Salim wrote:
-> > On Tue, Dec 15, 2026 at 1:07=E2=80=AFPM Sebastian Andrzej Siewior
-> > <bigeasy@linutronix.de> wrote:
-> > >
-> > > On 2026-12-14 12:33:14 [-0500], Jamal Hadi Salim wrote:
-> > > =E2=80=A6
-> > > > across ip_do_fragment()/ip6_fragment(). Their sch_frag_xmit() callb=
-ack
-> > > > calls data->xmit(), which is dev_queue_xmit() for a cascaded act_mi=
-rred
-> > > > redirect and can re-enter TC egress on the same CPU:
-> > > =E2=80=A6
-> > > > - on non-RT the nested call overwrites the shared state, so the out=
-er
-> > > >   fragment loop resumes with the inner call's dst, cb and L2 header=
-.
-> > >
-> > > Is this also an issue for non-RT? It overwrites the shared state, so
-> > > matters or no?
-> >
-> > It is real on non-RT too, but the ordering decides whether it bites =E2=
-=80=A6
-> > v3 removes the shared slot, so both cases are gone; i.e it was never
-> > an RT-only concern.
->
-> Okay. I was double checking because Fixes said
-> | Fixes: 20d677d389e7 ("net/sched: Use nested-BH locking for sch_frag_dat=
-a_storage")
->
-> Which is the commit where I introduced the RT-locking. If it is not
-> RT-only then it existed before that commit so Fixes should point
-> somewhere earlier.
->
+> - [Low] docs: kconfig-audit exact-rule precedence contradicts
+>   _map_pattern_rules()
 
-True, c129412f74e9 introduced the feature, but re-entrancy into that
-path was never safe; the shared scratch was clobbered from the start.
-20d677d389e7 is where re-entry became fatal (RT deadlock, non-RT
-recursive-lock splat) and where the bh_lock/root_lock inversion
-enters, so that's the regression that earns "net" designation. The
-Some context: paragraph tries to explain this.
+In draft v3, for correctness, _map_pattern_rules() skips symbols covered by
+exact rules.  Thus, the documentation is OK as is.
 
-cheers,
-jamal
+> - [Low] docs: kconfig-audit enabled pattern rule misses zero-match
+>   failure
+
+Nice catch. The docs in v3 now mention that an enabled pattern rule also
+fails if it matches no symbols, unless an exact rule in the policy matches
+the pattern.
+
+> - [Low] docs: kconfig-audit Invocation section omits -P / --policy-file
+>   option
+
+The -P / --policy-file allows passing an explicit file system path for
+policy.  This is mostly for tests rather than everyday usage by users.
+Thus, it's omitted on purpose from the document.
+
+Interested users can stil find this option through --help.
+
+> - [Low] docs: kconfig-audit omits duplicate name_pattern rule rejection
+> --
+
+That's on purpose as well.  If a kconfig symbol matches multiple pattern
+rules with the same priority, the tool will generate an error.  That's also
+documented elsewhere, so there's no need to make the manual unnecessarily
+verbose.
+
+Thanks!
+Ahmed
