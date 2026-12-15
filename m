@@ -1,84 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.248.49.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797301820;
-	b=uJkY5kYnytOMDCjOfwncsEWZ15keH7Irs8FTflRkwKK39QMijfM4XPiLh+/Q8wAi7u2L
-	 xqz18Ty3Tt6/ERYaUK/0tT40SdKZmbXyrwrFN2aQpJ1roGPl0kwH385K1dGxUhfCICgRv
-	 PnwArTGnqAwM9EAQdYuqXwvLmd30RDRKj0KmJ5gqAMl0RS/QA2pZZ5QeGuTB05Au7kOMw
-	 IslXzPnvBqb16snExU4htLlhOVKews++pesxKAOJHaUTl7BiOE/h+UfrzUQG/36GAEggK
-	 8QW+ju9ReGIyKDdYHE4f+3bHF0k0PA5ghL09Ybb7GL5khfl+XXVF4cD59zKEeaDdVDg==
+	t=1797302399;
+	b=D218F2g0NAZPAdbpvycpKcmlzt4etwnmrKsH1z1i43FqemDDdR6nKBT72AQ6NQm3ucQs
+	 0tCY/jsrPAdc/1R31XQF72hqBj948rkvbE5YEtbZvRL6UlxrTCNk3fn+JIplZUohfDJEy
+	 tbYFj9OoxwOjxYM1cL5kXAb0CuVAJ519NX5mcwnK+8y1QIkkWdtyGV+iqWEUbCX7ngnTb
+	 kioJoHtzYp9G94K96wC4e/qf5nJu1DGMIXVS2OwnPD2kKrO/CJlWD3+SPKqvqZvfldoQl
+	 hxkp8uVUVZjmfq3T676yoaW9sH4KW5GiVgc7Uwh68HpH947pQ49wyGw7RGAo6S4iv3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797301820;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
-	 Date:Message-ID;
-	bh=3Xbqi4jQ/Rjr7TzIK81u7HxRmandQ5f7RzEoaUHfl9I=;
-	b=KOacJP5SRhebYgUvR4REPFHW84nJeAKAqb/fZqpkcSi1a6nesy8RWMisQFkbUgkHV7Hg
-	 1CN6jMyiI5MGCjG7MAx2FX0zxLFZwdFxV7Tg/vlyODx6dutf05hcIFo3BEyaFpq8DnMv3
-	 2qG7JVDGw9gIgFTYhINpt1Sp9X1uk4oF/TM+q67m0+l5XOhzwrrkncZNZwcwSV9mYK/Oo
-	 dwmr1B2vUfwLKXVZtCB13kSaicO2tGVA/HlvWHUrYI4HpE5vkgLBavnZPtpRwkc9c0YY4
-	 XYDXg3J5t/mIY0x79u+mZwSS8k8tXKqu5ioZm+o0RMyKF/eVouGdQ7EGj57+/WJiO5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302399;
+	h=DMARC-Filter:X-CSE-ConnectionGUID:X-CSE-MsgGUID:Received:Received:
+	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PfRADejE/L1mmzJa/QBar5Rh3f8+vwl9HyyLVPZWvTI=;
+	b=cIbNwNwwMqgy3UGAEPiyfbHZ4D4MKSwC0iRz0OHrf19k2hzabxel910jZ7ZUZQrcNHce
+	 l1/rSMkMl+CPh7btEK+8WFAdMaT43sru1BKvwPAUAUrnY6K+ggsw3SK8eOj5n3GZyzEbd
+	 tS8UQQaUbjLWwnhpSR8AVdQWiq/nNAxSoSLSvD4st/258ohE/3q2sRt3wWAGSyEK3vLWJ
+	 EZzDMqJVq/helz4MmusSqIy1itOfMlR7S5CoBr+RtGS7Dc8Nj3nHNS2yVZBfGJc4JkL+N
+	 RJ0aiyfuZwk4gUokgCek6mllzw1yW/BNWs+lmXg7uhQ9P5wVjGaTJLP5b/YOuSAQhYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelci.org;
-	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=c98iB53+;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F68606A31D
-	for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 02:30:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F68606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=c98iB53+
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a18d15c4cso295635eec.1
-        for <linux-rt-devel@lists.linux.dev>; Mon, 14 Dec 2026 18:30:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1797301819; x=1797906619; darn=lists.linux.dev;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3Xbqi4jQ/Rjr7TzIK81u7HxRmandQ5f7RzEoaUHfl9I=;
-        b=c98iB53+WJgGnhuB4/3cFKhLfMB7nGA0ftuVtbivLZcGxNbde9sOCzFWuXJmbtRri1
-         rhAl5p5sJfp4Fls+mjSflL5U5beGlWpkgQNwJalZbu6kaO3MJZQfhFmC1rofgM5798dm
-         XKpcvxHEuccpVkYTWxf6sLqMvLaen4+vr6sXFgvJ8ZbaJkQbYQmW2BzRhXz/I+yS27r2
-         9xS6lSi1XzENveKEGrV9rsL1DYs+aDbQCunZ+8a5uArDpoUOqv5lGxFXPDwTvh2Qdzgl
-         R3VA33uJk7/IMASGqf0CrhmQ+OdmcWC6GrYPON7VgTD3bNyrmSpBvPg12ZNLgRUEAZjH
-         e4Hg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797301819; x=1797906619;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3Xbqi4jQ/Rjr7TzIK81u7HxRmandQ5f7RzEoaUHfl9I=;
-        b=FHpvIi+m4FGNpH6A4HGBgSmXCKu40+PGwLMAxY3EhD2NG/m7ra+clYUehMR049PUhA
-         c/+ndd5RuIKAqXumpDQ4KL9czXVhE8IYNa0KZKzQtzqgmfIy9xT5z6Tyx1BJTsCpNhUo
-         UZ1I18Ovo4MNp+vm3OEA5AnEe4NXDp97sLTIgU3E66Lt9FEjX8VsdnwRN0t5aOfWcwWp
-         OYFzY2BViugPcHFv79Nqkfd4wCyHmP1yvRaPoSb3kqmzXmk7d1E2823fF6d8ItIs2EWD
-         o9ZhnOZAcRSkRiXXJxByWhNyqhFCsHUJ8zud7QFxSK9quoVn4ciHyWepRPohNH7wWw4T
-         XH/A==
-X-Gm-Message-State: AB4q+uFYX9dE1AAXIXCtbUO7vmWToVqwOM73r9j0Kbga2icGUcfBlS4l
-	JywgTui70XhxbeqjH/cWScOeUblI+PvPU78H/94CGhT+Umvsw5j5yOBYf3hE5KC3CfY=
-X-Gm-Gg: AZFdTZcPeIezAYiOuY1b5kSmWFTkL0ZJOATZaMzRPlyMfJYnBYomZX4jNOwis/eIAI2
-	m2fEdzQJ5T9b6dOXF0GmlMyP/vom/fW1D03iXMG1QUKEJ+6EgP50+/o4Rk4pDUuUq4QrNb31mWG
-	OAY5sr7YtYSBqoh50WlpkpA76CxFfY2hokErS71ImQ4uKqeqYVeuOikCGvBG5o9+WG1v6a+TESt
-	adjCAjMzoeSlnaiwW/+XHZ5mz1H43Kq4X/oKk5Dp3/YeYLv/AjQPmgDl6daiJlAgbMm3B4Fs3KA
-	1Snrgc3mEC4akoVh5P2jB/BQjDDpz+TPxRZNFouUnuhO7T9nF+urTbTlybtuYsd34MNMZXijGPW
-	kj+kd80MLXUNmitIZF6Fy4r+mjtHxMGn6ItryF5RRv3MNQSj9bvgtUYx7HgFBF0V2MvnvkRy99R
-	SGxW2jskXmFHuWJ1DfQAX1eFDzK+KHCbOGFqLZOu5K+uUbJ6pq10dpsuKe8aNhTHwS1kJ0FoGm2
-	8cHy8aDXtrKqw0hm574zyBGY09XOxadTnCcO2PklhS8fM5vOihjYbqdkeZ4mqcREXW6FJzOZiwd
-	EtiTQwP31EKWx+PmEfpYL9FNNLZBcVH8ikDhCy7syoo=
-X-Received: by 2002:a05:7300:2146:b0:387:2fe5:907b with SMTP id 5a478bee46e88-38a40b6a3d7mr902338eec.21.1797301819238;
-        Mon, 14 Dec 2026 18:30:19 -0800 (PST)
-Received: from 9d4d863af3b0 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm1342464eec.9.2026.12.14.18.30.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 18:30:18 -0800 (PST)
-Content-Type: text/plain; charset="utf-8"
+	dmarc=pass header.from=socionext.com;
+	spf=pass smtp.mailfrom=socionext.com;
+	arc=none smtp.remote-ip=202.248.49.38
+Received: from mx.socionext.com (mx.socionext.com [202.248.49.38])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B3A9B606A31F
+	for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 02:39:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3A9B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=socionext.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=socionext.com
+X-CSE-ConnectionGUID: Y3LzNG+VRlS28P7vUkfQog==
+X-CSE-MsgGUID: 21nCrz+WRfygMBFBM8xYdg==
+Received: from unknown (HELO kinkan3-ex.css.socionext.com) ([172.31.9.52])
+  by mx.socionext.com with ESMTP; 15 Dec 2026 11:39:50 +0900
+Received: from mail.mfilter.local (mail-arc02.css.socionext.com [10.213.46.40])
+	by kinkan3-ex.css.socionext.com (Postfix) with ESMTP id 221E42069E4E;
+	Tue, 15 Dec 2026 11:39:50 +0900 (JST)
+Received: from iyokan3.css.socionext.com ([172.31.9.53]) by m-FILTER with ESMTP; Tue, 15 Dec 2026 11:39:50 +0900
+Received: from [10.212.247.167] (unknown [10.212.247.167])
+	by iyokan3.css.socionext.com (Postfix) with ESMTP id 575ED10A09A;
+	Tue, 15 Dec 2026 11:39:49 +0900 (JST)
+Message-ID: <a709d882-e6bf-4d05-be68-f9bef3f3365f@socionext.com>
+Date: Tue, 15 Dec 2026 11:39:52 +0900
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -88,65 +50,104 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: [STATUS] stable-rt/v5.10-rt -
- 64d7a2edab0e232661d9941db3f16aa3f49cae63
-From: KernelCI bot <bot@kernelci.org>
-To: kernelci-results@groups.io
-Cc: linux-rt-devel@lists.linux.dev
-Reply-To: kernelci@lists.linux.dev
-Date: Tue, 15 Dec 2026 02:30:18 -0000
-Message-ID: <179730181817.229305.1064269342325451223@9d4d863af3b0>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] irqchip/uniphier-aidet: Use raw spinlock for register
+ update
+To: ShanShanZhang <shanshanzhang711@gmail.com>,
+ Thomas Gleixner <tglx@kernel.org>, Marc Zyngier <maz@kernel.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+Cc: Radu Rendec <radu@rendec.net>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Rob Herring <robh@kernel.org>, linux-rt-devel@lists.linux.dev,
+ baijiaju1990@gmail.com
+References: <20261213090520.163639-1-shanshanzhang711@gmail.com>
+Content-Language: en-US
+From: Kunihiko Hayashi <hayashi.kunihiko@socionext.com>
+In-Reply-To: <20261213090520.163639-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+Hi,
 
+Thanks for the patch.
 
-Hello,
+On 2026/12/13 18:05, ShanShanZhang wrote:
+> The AIDET interrupt chip implements .irq_set_type(). The callback is
+> reached from irq_set_irq_type() via __irq_set_trigger(), or from
+> __setup_irq() while configuring IRQF_TRIGGER_* flags. In both cases the
+> IRQ core holds the raw desc->lock while calling the chip callback.
+> 
+> uniphier_aidet_irq_set_type() -> uniphier_aidet_detconf_update() ->
+> uniphier_aidet_reg_update() then acquires priv->lock with
+> spin_lock_irqsave(). On PREEMPT_RT, spinlock_t is a sleeping lock, so
+> this is an invalid wait context.
+> 
+> Protect the DETCONF register update with a raw spinlock. The critical
+> section only performs relaxed MMIO accesses, so it is safe to keep it
+> in atomic context.
 
-Status summary for stable-rt/v5.10-rt
+The change looks reasonable to me.
+The lock only protects MMIO register updates, so using a raw spinlock should be safe.
 
-Dashboard:
-https://d.kernelci.org/c/stable-rt/v5.10-rt/64d7a2edab0e232661d9941db3f16aa3f49cae63/
+Acked-by: Kunihiko Hayashi <hayashi.kunihiko@socionext.com>
 
-giturl: https://git.kernel.org/pub/scm/linux/kernel/git/rt/linux-stable-rt.git
-branch: v5.10-rt
-commit hash: 64d7a2edab0e232661d9941db3f16aa3f49cae63
-origin: maestro
-test start time: 2026-12-14 18:13:30.684000+00:00
+> 
+> Fixes: 5ed34d3a4387 ("irqchip: Add UniPhier AIDET irqchip driver")
+> 
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
 
-Builds:	   25 ✅    0 ❌    0 ⚠️
-Boots: 	   23 ✅    0 ❌    0 ⚠️
-Tests: 	 1911 ✅  120 ❌  324 ⚠️
+Weird blank line will be fixed.
 
-### POSSIBLE REGRESSIONS
-    
-Hardware: rk3399-rock-pi-4b
-  > Config: defconfig+preempt_rt
-    - Architecture/compiler: arm64/gcc-14
-      - rt-tests.rt-migrate-test
-      last run: https://d.kernelci.org/test/maestro:6b206eb61849c4b8721c370d
-      history:  > ✅  > ❌  > ❌  
-            
-      - rt-tests.rt-migrate-test.rt-migrate-test
-      last run: https://d.kernelci.org/test/maestro:6b2074341849c4b8721c86a7
-      history:  > ✅  > ❌  > ❌  
-            
+> ---
+>   drivers/irqchip/irq-uniphier-aidet.c | 8 ++++----
+>   1 file changed, 4 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/irqchip/irq-uniphier-aidet.c
+> b/drivers/irqchip/irq-uniphier-aidet.c
+> index dca3c6003539..a96221a0f23b 100644
+> --- a/drivers/irqchip/irq-uniphier-aidet.c
+> +++ b/drivers/irqchip/irq-uniphier-aidet.c
+> @@ -23,7 +23,7 @@
+>   struct uniphier_aidet_priv {
+>   	struct irq_domain *domain;
+>   	void __iomem *reg_base;
+> -	spinlock_t lock;
+> +	raw_spinlock_t lock;
+>   	u32 saved_vals[UNIPHIER_AIDET_NR_IRQS / 32];
+>   };
+>   
+> @@ -33,12 +33,12 @@ static void uniphier_aidet_reg_update(struct
+> uniphier_aidet_priv *priv,
+>   	unsigned long flags;
+>   	u32 tmp;
+>   
+> -	spin_lock_irqsave(&priv->lock, flags);
+> +	raw_spin_lock_irqsave(&priv->lock, flags);
+>   	tmp = readl_relaxed(priv->reg_base + reg);
+>   	tmp &= ~mask;
+>   	tmp |= mask & val;
+>   	writel_relaxed(tmp, priv->reg_base + reg);
+> -	spin_unlock_irqrestore(&priv->lock, flags);
+> +	raw_spin_unlock_irqrestore(&priv->lock, flags);
+>   }
+>   
+>   static void uniphier_aidet_detconf_update(struct uniphier_aidet_priv
+> *priv,
+> @@ -183,7 +183,7 @@ static int uniphier_aidet_probe(struct platform_device
+> *pdev)
+>   	if (IS_ERR(priv->reg_base))
+>   		return PTR_ERR(priv->reg_base);
+>   
+> -	spin_lock_init(&priv->lock);
+> +	raw_spin_lock_init(&priv->lock);
+>   
+>   	priv->domain = irq_domain_create_hierarchy(
+>   					parent_domain, 0,
 
+Thank you,
 
-### FIXED REGRESSIONS
-
-  No fixed regressions observed.
-
-
-### UNSTABLE TESTS
-
-  No unstable tests observed.
-
-
-Sent every day if there were changes in the past 24 hours.
-Legend: ✅ PASS   ❌ FAIL  ⚠️ INCONCLUSIVE
-
---
-This is an experimental report format. Please send feedback in!
-Talk to us at kernelci@lists.linux.dev
-
-Made with love by the KernelCI team - https://kernelci.org
+---
+Best Regards
+Kunihiko Hayashi
