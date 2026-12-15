@@ -1,172 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.70.56
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797344150;
-	b=w637of8n8LEG9bP41yjBmtrqrs4oEyuDgO8QKmBoBEmjGHxCtwIDaT1cc1s6q1GMMQ7z
-	 8l+aLqZKnr8PEziopEnkJ8UTFH/EbegHNsCSmYJluJHEiiLqRTWH9yF1r3OI4XH/N+abn
-	 b5tPL8Fgqi87b9XQuVAkKehoZFfKQnSUOGiFZ87jPAWtTBlsU6kkafsDrfv5Nj23xgMFc
-	 H1T5LTB0EnflEHuDliVtNhMynESFnFYVQ4pE2NCcdrx6hsFgX9A0oy5Xh/eA/BilF7B8Q
-	 T1XNa63fXFouIczwsFt9XQXJ++II11mbGEzdtiNtaQhMeK8bCR1oy9guH0e1No57OXw==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344150;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 Authentication-Results-Original:x-ms-traffictypediagnostic:
-	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 x-checkrecipientrouted:nodisclaimer:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
-	 X-Microsoft-Antispam-Message-Info-Original:
-	 X-Forefront-Antispam-Report-Untrusted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-EOPAttributedMessage:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
-	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=XLhO/jU1Wl0mst85Yd3SkC+lG2KUPlwgngIkv15CcFw=;
-	b=uXm+/f2a/+2w20CKnW0xkoWkLiTAYFc4LuOkFnQwIcZvRoCQ4/itiNCKuudcm+evfrzc
-	 k1J+Hxz705tdXPupbj7dr/+t+hJFRkoD8TB7weOFihslekqEvRycmnzjXLIs2rwZhH574
-	 tQE446+4GDXCXFnjIbPCsAaTALLayASrt5oppvP0nnlvggDRlCFKbOso9SUIN4tykmu6I
-	 aPp980/rbs6yAArXQcDF8g8w9k4Tkj16VXfsV+rOrxYJgzsbIsnJnpE1iWmLL5LHBN5Nl
-	 SWHpYml8ZbYqHZqupCfnn77uzCy9wc9iz2Q8jYylqrkohpD4JFg3bwFMX195M+jHBOA==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=BoBoPD8f;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=BoBoPD8f;
-	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.70.56
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011056.outbound.protection.outlook.com [52.101.70.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797345682;
+	b=npKxkrAyiLol30V0EpXQ8iAjJGV7mfR7BnZWUkDok91+VldSOoIfgwJEDNhutTb4EGs6
+	 Hzr6sEA7Uil9p8jSUO2chJ1UpjomzsVcQu4aMr9R/lQQy65vFCRPDweMyplZ+CGDwRVr/
+	 NByf8XkIY9miVdjEEwgrPgFH1t+xf6PA18ob8m9yl8uuumy8pASeadprjZt/CFhIHycyU
+	 i3hbf+NHlwb95yUxUkR3qPShOdOPYhIDVKA/Xal79ScSvlK8vDkBJkMbOaGNeTTV4AV57
+	 Yf3lzCPPzfZxJ2mlJDyR7MTeVRKP9aS8JtPWr0Kzf7p2QHUsgWrxUHYGatBOkJekpGw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345682;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=VqlXxP+OspdZOQ2R0ClqEm2iknXapB9Ao6y9FhiKTUQ=;
+	b=g7tOZ6Ye05G0TxoWSch1ralapVbdLu5N5rz0hgAmtVjFy8XyIHQMccmFLXyVnixRP7RT
+	 51Am8d8+68KZkeFyvw73F15z+64Ztz0EXeStTb+1slo9E0BFSJ9DourE1mLk6pzEdYIqn
+	 IhzEWm/kkqzL0OARQRV23iJKbihjyOmhgM3B9qabbHBEgmxe8HOJ6qADyyoAWexE2Ogle
+	 OpghTxGKKzTAf4Clr2RLa+MeNj+IlWph9jS5irs6SEX7rfzd9ParlfxXAdRGa07K87zJ3
+	 YK++6Tff131VGt5isuGv46yC1PLX3fhtuvgXh9hAEuaL1Y3bvfTnGSuU4wHgl43axVg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AZAd6taC;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D928606A32C;
-	Tue, 15 Dec 2026 14:15:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D928606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 786DE606A32D
+	for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 14:41:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 786DE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=BoBoPD8f;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=BoBoPD8f
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=ozGnVRdw843ViMONbslPJqPt1rLF++hmgO7RuzdizEdJAahzUtSIuixUl8UGnVjKXzo3P6D9Gsd2E8blmMwZCaFLBJmTz1c2+s3agGep/750kfcIk1xAjR4FWcRR3wXDRDAlO4dxpX1O8x2xQFWcJMP5Y3Meene/7qqBWhsV3f6YiECbl7S2LdrTlJQsmy7B/Xd8EG48P06FSMATMfwnRPYMGzRUrH8BA4wp5eeOfpvms5NEKDPF1PhbOU/wlZYx3Hf8KkDDNu+9XLxrMCiha9B8P/GluaErqOu/JPc0+fwiUlnjUUsg1RvSA3H+fiwIPLj3gb9FhzeHfazwJPE10A==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XLhO/jU1Wl0mst85Yd3SkC+lG2KUPlwgngIkv15CcFw=;
- b=jNZPJyTOry82UhlLYJA3KePDn1euWBxnaZEShOcZhdpLX98pi0xKPL3B5zlGVHxr54uDTFj6D8YFeFqxoDAxpzKADd9s7cTqBmc1dYQfmxUuEOWcYNxBAEqZEvxy4g0oO9JNxY6XIzu8sQjJZIiTfy+lP7YXtOMuxCHIzLv8ZHKNNbQUy0fTMFilxk1rf5ju4rdvDYXJUi53XU4Vw4f253XhZVihqxCObBrU26RP2qfSrYiOqxAGkytQBbPMrD30Xd7lEbq2G2igooD6M3zwrFbPw8wN5VuhtPovE/lH3wR4Az06TTH4DYzi30Uys7AzXK/fG3P3o0jRDerV4Ek/cQ==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=kernel.org smtp.mailfrom=arm.com; dmarc=pass
- (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
- (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
- dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XLhO/jU1Wl0mst85Yd3SkC+lG2KUPlwgngIkv15CcFw=;
- b=BoBoPD8fRsHW7nP2JPqjNktgHopAlv5jW+pyTUxQfEKUX6c/DlQ7EAvBpQmpp87PFDWQml+qLZ0W7WAhh5x2LWLKDT03PWRQTfueigoGSbnnOHjNKlfbEJRYXtVCZD8NAjVuNWHdvT55dBWYJLaPa9Eou2eSIlXOL8ZjiWv8c7M=
-Received: from WA1PEPF00005B9C.POLP291.PROD.OUTLOOK.COM (2603:10a6:1d8::634)
- by AS8PR08MB6151.eurprd08.prod.outlook.com (2603:10a6:20b:290::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 14:15:44 +0000
-Received: from WA1PEPF000099CC.eurprd04.prod.outlook.com (2603:10a6:1d8::164)
- by WA1PEPF00005B9C.outlook.office365.com (2603:10a6:1d8::634) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11
- via Frontend Transport; Tue, 15 Dec 2026 14:15:44 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- WA1PEPF000099CC.mail.protection.outlook.com (10.167.242.20) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Tue, 15 Dec 2026 14:15:42 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PyjeaVor/MqaDJYNG1j2v64v8Y0NRJYlzWY46oTutxg/9pVjhz4H4JGzbYJ4fr4Ux5/FVV8GgYDF4YBKJzyQCBRk7QhNSPGZ0zuzxcdRh41cFL5g+8/NX+UKyo017Lkuko1lEWeku3dSlaqt+JrU2lnKujY5tsJqn2S139v6t5jUT3bmi08Yw1y0sQzAQXPFJbgsUHUN7ixwQ9SuDt6rGVlQZZMS0gxi7WNv5EHgKZ8prsm+ijbWupH3+MWNznd3PkPCceYJI88DJ0+VtLsohmtQjjRzxJ5jLYPsMNxomMQwaGhS25BjXlnRfEvxLZwm1kciuJhEfmm+vBSZTYJ5oQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XLhO/jU1Wl0mst85Yd3SkC+lG2KUPlwgngIkv15CcFw=;
- b=xi9PGvoHjCNDTHfRia/qHGNPyl7HUtNFY2yXeDTCHmMO34hsijkMEbWWDLWiRbuUgTE+8gIIyxcnsfZZj9HUYpBAWVGB9buoFmg/MP4/kfNNFcGt1XvQbSWh6Azc9o3z+d7VCm2vXxUKdyfQYgA44d89saYdCgSr2l4PPagf32F/i0FZmcY1EP5N1sIGMlTtFPcOFq/CfY/k10n+piiKiRSqse496/3r6UawP1WLwXo1MAqrR560N5l2n/rHZXiy6QNwmBzPvTHoyOOHgPy2AAZNxIAVqAAN6m+AZmsWC7tkMCxX5TPbY4ZnQVAwsG2S4xRtOXtGdwX/3IWjg6GRNQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XLhO/jU1Wl0mst85Yd3SkC+lG2KUPlwgngIkv15CcFw=;
- b=BoBoPD8fRsHW7nP2JPqjNktgHopAlv5jW+pyTUxQfEKUX6c/DlQ7EAvBpQmpp87PFDWQml+qLZ0W7WAhh5x2LWLKDT03PWRQTfueigoGSbnnOHjNKlfbEJRYXtVCZD8NAjVuNWHdvT55dBWYJLaPa9Eou2eSIlXOL8ZjiWv8c7M=
-Received: from AS2PR08MB9786.eurprd08.prod.outlook.com (2603:10a6:20b:605::22)
- by AS5PR08MB394146.eurprd08.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 14:15:08 +0000
-Received: from AS2PR08MB9786.eurprd08.prod.outlook.com
- ([fe80::d721:dfdb:2f83:155]) by AS2PR08MB9786.eurprd08.prod.outlook.com
- ([fe80::d721:dfdb:2f83:155%6]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 14:15:08 +0000
-From: Justin He <Justin.He@arm.com>
-To: Sascha Bischoff <Sascha.Bischoff@arm.com>
-CC: Sascha Bischoff <Sascha.Bischoff@arm.com>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>, nd <nd@arm.com>, Lorenzo Pieralisi
-	<lpieralisi@kernel.org>, Joey Gouly <Joey.Gouly@arm.com>, Suzuki Poulose
-	<Suzuki.Poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, Fuad Tabba
-	<fuad.tabba@linux.dev>, Steffen Eiden <seiden@linux.ibm.com>, Sebastian
- Andrzej Siewior <bigeasy@linutronix.de>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "kvmarm@lists.linux.dev"
-	<kvmarm@lists.linux.dev>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-rt-devel@lists.linux.dev"
-	<linux-rt-devel@lists.linux.dev>
-Subject: RE: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a
- separate lockdep class
-Thread-Topic: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a
- separate lockdep class
-Thread-Index:
- AQHdiulcvCoTgiFMnEqQXKb1OSbIw7dbGfoAgAC3vzCAARfhgIAAsKQAgAB1HoCAABfAUA==
-Date: Tue, 15 Dec 2026 14:15:08 +0000
-Message-ID:
- <AS2PR08MB9786A7C9AE9CBD9DA3D3EE19F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References:
- <AS2PR08MB97869EA200D80B59F3939235F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com>
- <00913b13cb5a2f610df799b247c70d7dbe787204.1797334282.git.sascha.bischoff@arm.com>
-In-Reply-To:
- <00913b13cb5a2f610df799b247c70d7dbe787204.1797334282.git.sascha.bischoff@arm.com>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-x-ms-traffictypediagnostic:
-	AS2PR08MB9786:EE_|AS5PR08MB394146:EE_|WA1PEPF000099CC:EE_|AS8PR08MB6151:EE_
-client-request-id: 9249da30-ac37-4e3e-93eb-989ef9958100
-request-id: ded4b8ae-f885-4d33-fb53-08df5ab5d2cd
-X-MS-Office365-Filtering-Correlation-Id: eb12de62-7995-4f64-5f8f-08df5ab5e796
-x-checkrecipientrouted: true
-nodisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|18002099003|22082099003|38070700021|10067099003|261022075727099003|261026121527099003|4143699003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info-Original:
- 4c9jMvbMw5lMIqlr+cYZQZE2h1q+S/X1//YAHTShx9BfJ4FuoqIycNk2lv4yWjlukA2AlvrQ9E78LAe/IPzLmdsDGwImAPk36dHGH1gWMz9WZkmxrFZJi0HMh5glX4/FDXBRmHjvU6w7DOu5hGUtqMLnIFuKuuHejacIQ16kqgqMwcoFHrSWmRhnObFOo7xpTfzzrCCh/BhG/H9wXNKXuM+681ZJcIkDbRO8zpKMIkTLTutTnRzNlGgerAh3nvNZE3+2rRkd9eoohHcvmxlpPOWEKZDSl203tO6amFHJlq/xG1rp2yZR4v8KCz01zn5ku7mSsLhD3NgWVChbsVrEbdIqYvyIyCK5fbMjQy1xMF7hatjSiSn4nrRDV6nF5G8vhSRatRTxI1sfvRl2GIIRbBdwKQSoaGitx4s/rHQSMGuseMSFAi4PO0CSLyMX9/V6r82KkUwtCi2JPrcNWSs6Gb4LTpDgeqFJxBA9snJWRPnkURabcuYcRUZu/JQQcU/zblPErUgugg3gLkdqftJEykoOFU3qdhXnEYsRHhjhF8z8HBcwSfDg8QCYKnVhb4RBFrXOKONwTz2Dc5FhZSmQNI779EyuyL08pI+0HmCvFoPePI7/f5JfqF12dSHTXJ/r2VQwigxanbAl0f/+2ck+oezMo2HwKsiv2UX9qnAZdynsilsl/8J3rrPviDilYU5pUEpk53fTtzJM0u4qFPq6MFn0I58W6kXtf4UaPWuhYEE=
-X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(18002099003)(22082099003)(38070700021)(10067099003)(261022075727099003)(261026121527099003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AZAd6taC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797345680;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=VqlXxP+OspdZOQ2R0ClqEm2iknXapB9Ao6y9FhiKTUQ=;
+	b=AZAd6taC9qVMhasNal7KyZdvwlI8tA2WqfYUnrCeoxMPOCTVQOnT3Ci7UzwdCwW+ckQPUP
+	PimKAiib3YLrhEPvS3xzx0Tb1sdT4T91zo6gG7/Y/FRuoKcRg5RohQaPJXLSX8I2HbrrrQ
+	/nfxiEXSfF291xgjnxW+yqAW+63MnSg=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-12-NnRMPOZwOrqPQiumK5vDLg-1; Tue, 15 Dec 2026 14:41:15 +0000
+X-MC-Unique: NnRMPOZwOrqPQiumK5vDLg-1
+X-Mimecast-MFC-AGG-ID: NnRMPOZwOrqPQiumK5vDLg_1797345673
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4e8c2910d1cso543052f8f.2
+        for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 06:41:13 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797345673; x=1797950473;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VqlXxP+OspdZOQ2R0ClqEm2iknXapB9Ao6y9FhiKTUQ=;
+        b=OAbSI3Xmrp2c6bgP5P+3+cQbkwgrcvyHEBWBdZq9cH3XKOMpUiuHzUIzTfzSIF0V4o
+         5DrMzNZ63oDwv/3u71eATRmeqsn3d3Gls6UO4AvatlHYDG1RoZK0DehUmLXEIplP3Q5B
+         kRrhh9U1E3ldfaEig0jw7/F5vFF1A0vu5hXntXt5CALhLkDR1NWapkkUrevA56LH2bAm
+         uG43bWQvLyVX/7V05WigIsaBWH8H5iNj5thUMk4+FyvENEL7L6PIKoX2eDx/TlCztO6q
+         IdAqQoh+nZbn7TAWqi3YrCvS92XGOb9G2NovWULBVVychxu9NPMtBNBvtDnSiNgLL7am
+         D2Gw==
+X-Forwarded-Encrypted: i=1; AL+hErEvNuKLSe6yajQ4FqdPOzlez3opNwQjktJte0eU2pkzzo3z0kLnKcFdN2GfGQPAV9Jf70A3ygOHuCEV0aP4Sg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uH/8UnjoDaSkAs6loe/QaXEKPlbqDvthH634YVPddHmjXItxhNt
+	T2XmoBxOcw26GhVFBCTyQ6FT1c9+kWyb6vn4GyNs0bNHSkNA9mxzuQoRMVuwYfg/6m6gTbe+ny5
+	rO8CqZ+Qsw3meYQ4UjFBEX6WXJGXxheW148hi6bYZUW6PlflxcrkfqVzMEBtNiqTUsQjN
+X-Gm-Gg: AZFdTZcM9t8vxn67bZtzT5Oq1Y/3HdAm5qiXf5oloP7w3ELmAzLgeaSi2D4CI9CTjls
+	7asolqkmPFOGSWjsuaaC9Ksma/VRs0BGEnZmd8OS78SFOuj9txJILPZkXTqqZL3JzWOtIEOIeNc
+	/SYKwDn8hHV+1X6d8gh0im12hVMierkSLd7P6ZUL0ImPeHUPpfnrI4y51GMHl8efi/k77+mXQuF
+	zJVvABYUpwh13ZuoSU5ZJL99YR+2J9i8R9xrvqSKfVAN6q+kRTm0OGNCtxIfLfUYvE5GbfZ58Ac
+	afLX1ypR4DlH8RyNH3dB8L8BNzRDEJ5TZyqSFYP0kpCij3onVScWJT27dzS7zd6tcm9eJM3NGYO
+	aCn1L9190u/CTmK/zoq5J3yK5H9cm/zjNTRmDM6QTABtVDah3u4aCcvDHZqot3oUozJMQX5SQ1I
+	cFnnYfBM/LVmEyZg==
+X-Received: by 2002:adf:e006:0:20b0:4e4:203:5ab2 with SMTP id ffacd0b85a97d-4e55aca4e03mr12885158f8f.51.1797345672688;
+        Tue, 15 Dec 2026 06:41:12 -0800 (PST)
+X-Received: by 2002:adf:e006:0:20b0:4e4:203:5ab2 with SMTP id ffacd0b85a97d-4e55aca4e03mr12885105f8f.51.1797345672176;
+        Tue, 15 Dec 2026 06:41:12 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95ae5fde7sm4123274f8f.7.2026.12.15.06.41.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 06:41:11 -0800 (PST)
+Date: Tue, 15 Dec 2026 15:41:08 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
+Subject: Re: [PATCH v16 02/58] sched/deadline: Hold a reference on the
+ deadline donor of a boosted task
+Message-ID: <ayFRhPKS_LTS0dRm@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <bc7a9cfb2d6661aac7873435e2377f0f8096603c.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -176,64 +116,125 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
- V5mOU8FuFfPrXonnUS0MFOsTsm7ygePFuSgBi06X8VmCuJ+5Sg5wUpc7hxX1WWCBOo0jcQhhUa7F+OPbbVzrDmH7t6+FHixwNQnRcRWYOOB9xsPsQodWXrEc+pgsjb6N4jHZRd3f4P6LPZU7jdeZHSZ7NM6ZRdOj2D6TkZ3i/lyCag9aL1NiMzcy94CnSXwuMKRxP8n5a9g7cdG+AGyDYOMH2150fx7ax+eDTTAwXrjtE0fTOMsXh8lSvZY2bzN/VlPb9j2Th+xrBtg+V4QkEAJmIfekAiNhjOTGAD+/RiS3BHV8ktdDGaNLgdOUQPu0JyMgLRmvRxW5/f4ixAA4CQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS5PR08MB394146
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- WA1PEPF000099CC.eurprd04.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	ded4b8ae-f885-4d33-fb53-08df5ab5d2cd
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|14060799003|82310400026|36860700016|23010399003|1800799024|35042699022|376014|4143699003|11063799006|18002099003|22082099003|261026121527099003|56012099006|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	MYaLofq2jH83sUxyNeCFSfGrVwRb1gDpfHAD7YKy7T6M1xrd7bK0pqMLjYma2433cMJBH4xRSJPb49S1Z66fm+mJ+lB9pzAkBxRtYd8CSWCZKfxr8WDnAe5ueDiYwlIbuEJDjvt8CIiDveqncpZpYmOX1J2x6atS81MiBKbQh+X+KXuBTm9W6lOmhAa+LpCHKv3OwDnYWc7foEkyZuaLkuixyeRtp8aO6KGHkNG2VudBcTEJPqQB231SuCO2ZQGZOYSy0IFAnF4kx/xYJo0fp2sAWKdJlC7X4gjrQ8IV2/gAPtkkAmEEReG9a9nfhor2pNEMFy37zI0dzPmbe6cqFsdxTJD1n6ymuQ7jLGSXiPrK8bJdSYihK9gFwhM7cIewz0MfckRG2kd/CBczURARTmeoW2jbyDM5yBxDKskwq9Y7M/4pfiueMUOTh9SYqfQw2wsgX8/DqDfiMdnA6UW3z7S4GKHBbP+hjUu2QRdC0z6u6/ZyH+5EzfQx1sZZTzBdD0cg+OUWL96SFqkTaTn4XfB75lcsRUqQBHIAMa5j62mvY5yY5PhCEzdyBz5tNxQO7/FLd84BDGXfACX0DkPljNURIcgMVD+1LocyUYluuNAp2uiO7a8EzUp+E2LlEsYduROVCa0HlAE/INgkC1nuk093cOuMpReI4vy8V5iEewx+iWLeGTAMa8UwHR5nnDYqMg4wJFZcAcxnAdgEyKScvw==
-X-Forefront-Antispam-Report:
-	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(14060799003)(82310400026)(36860700016)(23010399003)(1800799024)(35042699022)(376014)(4143699003)(11063799006)(18002099003)(22082099003)(261026121527099003)(56012099006)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	yJGKO8QmyKn7KhnU7Kt5oY6nLxlLpec9v9R6dT3oBMJODNi2fXSTmnKSz++IPwL9Iqj967+In9XCmQJzdMMHeXBt0y9K9pcYySGqjgfU/NCQdWRNicv+jtFmvnfP1hHxmsSYZmv281xgZt3olf8+/8t7CytjyxTswaYKK2p5JP1kEct9C1TwNY2zbv8b+PFwlPWTw1l88RMXJ87ilXscDv8X4KikXOy1Smue74q8wvf9390ZxEXhxl+kMXNawWda5bbGgLw2e6+0sq6a1k4kAmqrlJmUzUigNTWAj13UevJpeoQ9uZCL5OMl51cY6D+56ThOOT1ClJ3hVX8nAdMJTfacye5OQiSrHUbSbNSEAYM2aoaNPXD9s1C4VupcxiTu0kSWSByowuO3pvtMHRR/jNg6fmlXYiid3z3fqmnQ1n+R/CAPy/4RYgFD0PwZeya0
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 14:15:42.9063
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: eb12de62-7995-4f64-5f8f-08df5ab5e796
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	WA1PEPF000099CC.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR08MB6151
+In-Reply-To: <bc7a9cfb2d6661aac7873435e2377f0f8096603c.1797258820.git.mathieu.desnoyers@efficios.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: CfMgg_pIw9DCCdimOmDLlAzx3freMNKsFSljtivK4EA_1797345673
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Hi Sascha,
+Hello,
 
-> -----Original Message-----
-[...]
-> Subject: Re: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a
-> separate lockdep class
->=20
-> Hi Justin,
->=20
-> I've taken a look at moving the timer PPI unmask to vGICv3 load. I
-> tried it on the GICv5 FVP with mixed, concurrent GICv3 and GICv5
-> timer unit tests. All 40 guests received both timer interrupts.
->=20
-> I also booted 16-vCPU Linux guests with GICv5 first, then GICv3.
-> Both guests brought all 16 CPUs online and worked reliably.
->=20
-> I'm happy for you to carry this patch in your series. I hope this
-> helps!
+On 14/12/26 09:44, Mathieu Desnoyers wrote:
+> A task boosted by a SCHED_DEADLINE waiter runs on the parameters of a
+> donor, dl.pi_se. The top waiter can be a boosted SCHED_OTHER task,
+> with no deadline parameters of its own. So
+> commit 2279f540ea7d ("sched/deadline: Fix priority inheritance with
+> multiple scheduling classes") made rt_mutex_setprio() copy the donor
+> of the top waiter to the owner. Each owner along a chain then points
+> at the deadline task at its head.
+> 
+> rt_mutex_setprio() keeps the top waiter as a plain pointer, because a
+> blocked task cannot exit. The donor further up the chain can exit. An
+> owner keeps its donor until a chain walk reaches it, and that walk can
+> be preempted.
+> 
+> M, O and P are SCHED_OTHER tasks. W is a SCHED_DEADLINE task. L1, L2
+> and L3 are rt_mutexes, such as PI futexes. A task points to the lock
+> it waits on, and a lock points to its owner. At the start, M, O and P
+> run on the parameters of W:
+> 
+>     W --> L1 --> M --> L2 --> O --> L3 --> P
+> 
+> Then:
+> 
+>   P                   M                         W
+> 
+>                       times out on L2
+>                         O deboosted
+>                         walk from O: preempted
+>                                                 times out on L1
+>                                                   M not blocked: no walk
+>                                                 exits
+>   runs out of runtime
+>     replenish_dl_entity() reads P->dl.pi_se:
+>       W's freed task_struct
+> 
+> P would read freed memory until the walk of M reaches it. If the memory
+> was reused, P would run on whatever values it holds. By reading, it
+> could run before every deadline task of its CPU, with no limit. Only W
+> needs CAP_SYS_NICE. The FUTEX_LOCK_PI calls with a timeout need no
+> privilege.
+> 
+> KASAN reported this use after free through the case which "rtmutex:
+> Pass a deadline donor change down the chain" fixes. The preempted walk
+> was found by reading. No test covers it.
+> 
+> Fix this by holding a reference on the donor, for each task whose
+> donor is another task. P can still run on the parameters of an exited
+> W, but they stay readable. Once they are cleared, replenish_dl_entity()
+> gives P a deadline of now and no runtime. It already does so for a
+> donor which left the class.
+> 
+> The comment of dl_set_donor() explains its lockless read of the donor,
+> its bound of 8 tries, and its fallback when they all fail. In that
+> fallback, a task can run with a deadline of now, ahead of the deadline
+> tasks of its CPU. This lasts until the walk of the CPU which changed
+> the donor reaches the task.
+> 
+> Stable trees need these with this patch:
+> - "rtmutex: Pass a deadline donor change down the chain".
+> - Before v6.17: 8671bad873eb, named in the Cc: stable tag. From it on,
+>   put_task_struct() frees every task through call_rcu(), and
+>   dl_set_donor() relies on it.
+> - Before v6.12: tryget_task_struct(), added by
+>   commit a8532fac7b5d ("sched_ext: TASK_DEAD tasks must be switched
+>   into SCX on ops_enable"). Only that helper is needed.
+> 
+> Fixes: 2279f540ea7d ("sched/deadline: Fix priority inheritance with multiple scheduling classes")
+> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+> Cc: stable@vger.kernel.org # 6.16.x and older: 8671bad873eb: sched: Do not call __put_task_struct() on rt if pi_blocked_on is set
+> ---
 
-Thanks a lot!
+The changes since v13 look good to me: no WARN after DL_DONOR_TRIES
+(as Peter asked), the narrower fallback, and the old donor now put
+after the rq lock is released.
 
-This is much cleaner than adding a separate lockdep class, as it avoids
-taking the IRQ descriptor lock on schedule-out altogether.
+Nit, not blocking: I found the comment above dl_set_donor() hard to
+follow. Maybe start from the big picture and then go into the details?
+Something like:
 
-I'll drop my original patch 1 and carry yours in the next version of the
-series once the WFI/doorbell part is settled with Marc.
+/*
+ * Make the deadline donor of @pi_task the donor of @dl_se, and hold a
+ * reference on it: a preempted chain walk can reach @dl_se after the
+ * donor stopped waiting and exited.
+ *
+ * pi_task->dl.pi_se is read without @pi_task's locks, so another CPU
+ * can replace it and put the last reference on the old donor. That CPU
+ * stores the new donor first, so if tryget_task_struct() fails, read
+ * pi_se again. The rq lock holds off the RCU grace period, so the old
+ * task_struct stays readable meanwhile.
+ *
+ * Interrupts are off, so give up after DL_DONOR_TRIES reads. This is
+ * safe: the CPU that changed the donor also walks the chain, and that
+ * walk will set the donor of @dl_se.
+ *
+ * Until then, if @dl_se is already boosted, it keeps its old donor.
+ * If it is not, it needs one now (enqueue_task_dl() would not queue a
+ * non-deadline task without it), so use @pi_task: it is blocked on the
+ * lock and cannot exit.
+ *
+ * That gives @dl_se the parameters of @pi_task itself, not those of its
+ * donor. If @pi_task is not a deadline task (it is only boosted), they
+ * are all zero, and replenish_dl_entity() handles it as a donor that
+ * left the class: the task of @dl_se gets a deadline of now, and runs
+ * ahead of the deadline tasks on its CPU until the walk fixes it.
+ *
+ * Called with the rq lock and the task's pi_lock held. Returns the old
+ * donor, to be put after the rq lock is released.
+ */
 
-___=A0
-Best Regards,
-Jia He (Justin)
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 
+Thanks,
+Juri
