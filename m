@@ -1,106 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.192.142
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797357407;
-	b=SwcUwICFDWdrJhFHkzmcoAPsJ2AEU4NmSFD+r6EWHwm9LsqWJfEUH7vwE+8uIXmsCi0u
-	 ASrzIprYBnNBqIyXPSpLgLyuzV7FbBwxLOTa26qNibIRNKOuRDZORWPc1layfGiMIZccQ
-	 wmtUQvjPSWjYSzWLCSeS5F9p5uGws+KGpPU6/QSIOAGZHwDzFAVtwvXSSHh9WlrEiERnd
-	 0fGdwQ20ux4WcWKMKwP0zQeLgurxCafmWrNxn5BzqfyvkaLkPctPDyHL6YEzfIkh8j1OH
-	 bG6dEhnJsawX334H+C8sueSyr7P5CSZgDI12AL9SlrvGnX2efWtAJngFHrgoV0oviNg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357407;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=WZKkK7y03oBjB++MXdjDdM7fCHyX71naPHxWdvPtqwc=;
-	b=tHGP0NcPTdhcnvSCpHCYGjyzUyAX5737PCpB9Ft4HBS8utqYWSfyHIeO99Wsf4t6lOXv
-	 f0SMreqAxOIE+sMTovTPXFVX9jVkIv8biBa4cmgnYuj7gy+WPa09MCPfB3gyHjCCfWOGh
-	 8R8UL+sYnFEVjGdX8yS54rowrWM8BkAJ/KM3T4d5ZamdiqVWGiGco1Sk2FzVUfC90t6FW
-	 YjNFBlcrAI2ZjQIbHWT3RvMt1uv+bcg26H7htc27bisojp+/nnh1789+ChJmzTeu4f+j7
-	 zeCJEMzWL4gXKy0LxQdUIk8EuVXaLmo3/YaLr9iq4LlPbNuJ4ZlN6FgmHOyFutYL92Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=db8y6uiF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.192.142
-Received: from YT5PR01CU002.outbound.protection.outlook.com (mail-canadacentralazon11021142.outbound.protection.outlook.com [40.107.192.142])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797358057;
+	b=1yTNcc96nBEZSpJ5S3kw+NFtv6puQ0R7cW7lRNSidbMvSjvan0u7i8gCVtxxWkhDc6la
+	 f4ff95YSgozSp+F8ojEkcPmPJSN54vtpl1PN3lscK+2y95AbQihBe4BMYWdTvIKkCnkkj
+	 cpdaKPK2U94lmA2BnwrfY1nCyE67f5fISaOI1myoHFC5IDWqnKCsCNogr/x9DLEhFtgu4
+	 U9NDbCkGEuG1o4YorizgJpN2mVkcWChPSyQXKYLTldO77Xbdwt83lG5OhD0WytPYy6V6t
+	 ef+khGbQ1qXkn7MhJID8pr5rrmTChgjGVCLKK1IRqb0bfNXt3XUlT4pJDI5qJea6lBA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358057;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=esMgLPMyL5jGzR/JnvTnFqGvonFOeJ80GQ3zuVnxvjM=;
+	b=zUrQxzboo0o2h6ldmoLi17vnVKyUoNSOMTIUslqLj3PoC4oU5grru0d5pnEevOBhMFhT
+	 JwSGgW6szceask67aee2XGmj9JqcNYXUX4cXMvSwk2qQdz1VR53L+0gGZt9Hx6bnk2n6h
+	 eF4FUwUc9bOWCzIpJ4S4U/6h5nmutbn49afsKraKnJZ2HPNLv6+iyJTEgzuhTMn9kTp9Y
+	 /0042GH9EsIoaK7k6euH8ZvsVj7ZBtVJY1cojTxCzWiY250wESj3CatfbfRZZO8vmD7xB
+	 9ioCSDS12DYE9LAp9IKfvg64AVuBSa0nR3XwTOFm0hNfZWHNnooHSBFJHJAW5Dpz1/w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=yC58auZ4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xeVD2Wo2;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA47606A31F
-	for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 17:56:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EA47606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C1E606A329
+	for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 18:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35C1E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=db8y6uiF
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xX7DyZXZHdyx5RZ2VYtWO/6+BwV5i0vQFrg0psJIzckMay+GauU8qtUKdSSsJPjquVy+yOEnavyzAAAxtRKEyDk8a0FENV7GtNLygHFs8rxGUujHRgwIxrS8RGMMkTHfLutlc8cNequGxMIlG8zYi9kriOePPHAu+30ZHsKASXmqY8aFWvMQxec1/kURPhZW2rW8TZISfAQBTGuyzljbAPiUnsU8XreI1V6nXoOTpAaNxt9H6wuq+R1Q86OW8Hm7mizWVmynpFBHDNoNJI8izwVLfLPqbL4AW5ZZ+DPuCVYBUICWTIjtWabDc8u6VP1w0wgSEboxj3QoET+I/2IPtg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=WZKkK7y03oBjB++MXdjDdM7fCHyX71naPHxWdvPtqwc=;
- b=ppMBCxKdvF934VkwIGD+2ObBQF6DgeOxzWT6hR2BZ71rS0mfHsK0qGfMTxv9oUCA8MAY7fmBoZuwCvIw9Wv5i8AlAchKOVF2B9Hpenb1YvoXFmLThTE/+BnMo29CckMVwbftZtp6jbF05LmrhgBwCa49Q09XZYcLXUX3i9WgwQtIEp3IuQC84ejphrMSprRRyNAZOTmu2mcW+BunIzCiuYZ2QJxm7/Ekh+zVvBGFQ8R6JwRrrMLPNNpfJ/wlgyhLzSsx907QG0nBab4wRpWuL/nJefPmcfKbA/TUgdLhSlH6h6BTxfsDrVfTvSXUIJyL5iqXiGYwYlq96whm+biTqw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=WZKkK7y03oBjB++MXdjDdM7fCHyX71naPHxWdvPtqwc=;
- b=db8y6uiF23RT6mgP+K56+M89roFxmjC+pPSl7HX9SPbl+POqGYh9GsURUajJ00yrRbq83UlE5DjL3SGzmkMyBZkFiYTwQGWvDCvWeugeU39xUmWPYYXOC5733RdyvygvnUHLZGZgEywxRXTc+n5cznH6/m7oavdZJH++Zph/FfX1Z2tcDJEcxWQbTeSdRgpHdNEWW7BwHXrVdmQT/spZ07L1tgUX2TAAYizjhHBzUmYl0ZMh9JCN25wgqWT4pk6X8ir3DtM/Siz55Vt7e+plyYayW+ptecoE8xJm7wjsE6cA/B99P5xWkSgHjuKZMOxRRh7I/+jOpUBBwrPn+c+bZA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by YT6PR01MB894647.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1bd::7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
- 2026 17:56:44 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 17:56:44 +0000
-Message-ID: <9f2e480e-8ae4-4c3d-bfb3-fc4c102f827c@efficios.com>
-Date: Tue, 15 Dec 2026 12:56:43 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v16 02/58] sched/deadline: Hold a reference on the
- deadline donor of a boosted task
-To: Juri Lelli <juri.lelli@redhat.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
- tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
- will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
- rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
- vschneid@redhat.com, kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
- tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org, longman@redhat.com,
- ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
- shuah@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
- parri.andrea@gmail.com, m.szyprowski@samsung.com, kayracizmeci@gmail.com,
- weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
- cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <bc7a9cfb2d6661aac7873435e2377f0f8096603c.1797258820.git.mathieu.desnoyers@efficios.com>
- <ayFRhPKS_LTS0dRm@jlelli-thinkpadt14gen4.remote.csb>
-Content-Language: en-US
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-In-Reply-To: <ayFRhPKS_LTS0dRm@jlelli-thinkpadt14gen4.remote.csb>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YT1PR01CA0116.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:2c::25) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=yC58auZ4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xeVD2Wo2
+Date: Tue, 15 Dec 2026 19:07:33 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797358055;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=esMgLPMyL5jGzR/JnvTnFqGvonFOeJ80GQ3zuVnxvjM=;
+	b=yC58auZ49U0GYtEI5mWCE/EQh41xvJOoOydXLACToWo3AOI6yDuPyALS1u+ddlyYxTBBWa
+	cl74hSATbB00FuSwvfPsRP8ZsYf1YkGhKrJ68HHWA//NFhrSrw9sALHTqQEKutq5hP8U1I
+	oUob6TzqjN7bMvTIOT5EZ7pfG7kdnxHwowIvsoXhBbeaegf6xvy5aMP4UGEFkpvsBpQL8L
+	gqGzQKt0yL/XTJzWqWPRKcZ/ZSGHAZDzgBOYKmYkdX+XmSmctUEng/PZU6v4R2I+iUBA8m
+	QlUXpxpWLAnGS9JmFAm6/hz2jTJwT0WKCZgZCgTNjfK3W1BpHMXdgnirpKJFEQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797358055;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=esMgLPMyL5jGzR/JnvTnFqGvonFOeJ80GQ3zuVnxvjM=;
+	b=xeVD2Wo2aZX0GIr+kzoBqZjdzgGG4yxMbfLy2enO5nVR6H2cJ4+eMeZxNx7tP+lai9aPM6
+	s4R1RwIMp/YTr9Aw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Jamal Hadi Salim <jhs@mojatatu.com>
+Cc: netdev@vger.kernel.org, Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev, stable@vger.kernel.org,
+	Victor Nogueira <victor@mojatatu.com>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH net v3] net/sched: sch_frag: keep the fragment state off
+ the per-CPU lock
+Message-ID: <20261215180733.ntXzcWsr@linutronix.de>
+References: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -110,89 +83,168 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT6PR01MB894647:EE_
-X-MS-Office365-Filtering-Correlation-Id: 08dded3c-c4e9-4353-58c2-08df5ad4c814
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|18002099003|22082099003|10067099003|261102123227099003|261022105027099003|261026140227099003|261026121527099003|261021121427099003|261028144727099003|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	IXJg8fP6Y8EmDx4pNFLbECAnL6qVLf0hkvDR9BHamyHfBvk8wMGP0wGETLzox8f3yIt1iEsCg8zDbTOh7is0nunlEvg4axwzSrPtZJj+j3+uS7dFKRh371tL7RX6a93lSslTIgCFIPt0/KxVyCICNey+CsvB6b0tcI4It76qMH0xpTm/jasj5abtbjFfUNk2vdJyWmGW2aR7SeTvg/7Z8MuXN/O+D9WO5sQrAyeaojl3Fz1J5OMzF4uFV5/UyWo+0GMt+6XAU3ZLexcjO+2LIFX9H1lPgKaAJaBlQOLA5kxte7ucMGvNLSyGimfmURBOY75swHNA2Krbbqb6vkBtzndjCH6ZJAUOYo/lO6oJMHHck1k/K85Aav1QioVhaCjpesE7gJ/WbnrIL9wugz706+WBLJsu0aQ5hmM++MqMgDTD8TdnaHPekmFOOG42K5nHb2DTtuvrhcVSCW+F8uZrPUPHJj/aIc7IIaHeJPLo7wFWOikhljLM0L6n5LpEdG4Zg8EmC8aZXskC0VFqeCRiVeJawqVE9CS9y7VhPKtf3p6RI2F41WG3lwgKdYd2728Qkoa3/gxt2NPZwZzPiPfYnzNykvmDRg00X4UsHmVfJx4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261102123227099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021121427099003)(261028144727099003)(4143699003)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?c05yQUpZOGhWWTB3QWRPSjVtQXh5M3R5aytSNW1YNFVyUlhxS3dtLzVBMjRY?=
- =?utf-8?B?a2duZ24xM3FNRVpFR2w1UXNYMzZPdFFNY1BXRzFTdTUrUDZQakxqL0VoaGp1?=
- =?utf-8?B?cEYyNTlIMm4ySlk3MkFGeS9xRFdYRkx5aVpQTEh1cTFhQjF1dFJBYWFtS252?=
- =?utf-8?B?czloYmY2c2krYTBTQjVnbEN2REZzR2ZpVzBIbndxQ29kZi9INUltSitmMGVn?=
- =?utf-8?B?VkpDTXlpWmdtSTllTjE2RTloZ0JRNlBlbFAzLytZK3AxaUNzdWpPRkV2ZEJ3?=
- =?utf-8?B?R0VsbkQzWmNVRVVmdWhvb3JZQWxmeTA5czlleENuT2xOVlM0aVJYS0RKT2Rp?=
- =?utf-8?B?ajMwNDNid1A2MW1PNXgzdmplRVNMeDdkc05hUCtEWTQwaFBoa1BsRU5CTndK?=
- =?utf-8?B?VWh6WjRMcDFUOVVPV0ZXbGZmc0hjMTNwVXRBOGhSa0Q5QUtpNVBMcXY1ZjRw?=
- =?utf-8?B?eWQ3UDRyRU4zOHB6M2tSUll5QXZjZGR5ejFFNkYySjNsR1ZDSE1DT1YvOTlE?=
- =?utf-8?B?MnJJR1V6MnQrOUpINy9ZajJrZVZqOXYzcmt4akdWb0lKRlpaSGF3aFJ2bFEz?=
- =?utf-8?B?c1hUcXRka2pzWW1VWUV4dkcrRmhqS3M0eUhmaVBqT3VIUUNYMndsTDZHdzdy?=
- =?utf-8?B?SkpoWnJkQnJZWmF6UXl5TEhmemp2ai9JY3ljcC9HdVFxbjhNQ2I0WmxDUk1p?=
- =?utf-8?B?aUZlUWJmdW9ZNnBOOFhEdlhZVWpPOElTSUszWFdyd3Nza2JiOHB3T2UrbU0r?=
- =?utf-8?B?eGRMSXZOd3dJb1hrRncvTE9lUWNQOWJkSUttcFY0TjlYcXFZQzBiSHA2NytU?=
- =?utf-8?B?UXorR1JLd1RmYW9YWWFTQUVRU1dxWUltNXAvaEZUbTI3Y0Rnd1hwTVNzRU9P?=
- =?utf-8?B?UzYwSllBWGM0V0Npa0dCVkhhZVgyV0xxaEtFdkoveWQ2NVpzVTNkUW5uQmdL?=
- =?utf-8?B?TE04Nm1NTFpjajhMa0Z0VnUzYkV5dkRlOFpYYnRmaHlhNVFSM0J6MllYSTRU?=
- =?utf-8?B?TDJ2THZ6cU92ZEhCbnhIWTlaSWoyd2c3K2pFRVlMYUNMUWhqZWZmMFZSc29J?=
- =?utf-8?B?NTJtS0dPcFpzY3d4VXpuWWNrai8yM0dTenh1aGtlVFNlcSt5ZE5lbVJMWHRS?=
- =?utf-8?B?c05NbDZKZ2NBbHo1ZzRxcWRxSFBsSFF2YnZFRnc3Y3pJOGo3Zll4ckRGSWZB?=
- =?utf-8?B?MW5jbjdPQ084dlBBNGFsdVNuTXNyL0NRT3N5VWIrL0xBRFRQb3g4S2hvMmVX?=
- =?utf-8?B?UFh0NjZvOFRNbGlabUFFdk5CdENMSGtQSkZocXZNUzN1R0ZvV09vaDBMNDV4?=
- =?utf-8?B?cUs0ZDRkejl1SnkrVk5RR1FkUG5MQkdkdTVULzQ0M0RoekxwNlVJVFh6U25Q?=
- =?utf-8?B?WlhTUjdaNnQ4SHVwZGllaFRJM3VOTUNBQStSaSthckhKMC9sa0dEUm1WTXdU?=
- =?utf-8?B?THVvZ05PazRveGJPTzJ3MzcyMTlDNjl5ZWZFWXNZUm5CSGV5cFFJTTVYcHdI?=
- =?utf-8?B?M0lFb1Ywd0RkTjJqNmpPODRKSWtmbU9YTUZpTnRhNGorOHMvdmJHMGZ0RlNW?=
- =?utf-8?B?a2d4UVV4L05hbUl0N2hZbzg5VkRmTDMzVG43VmJHSFF6U3ljYnpyNk05eFEx?=
- =?utf-8?B?K25IbS9oLys0elA0NGVXeTg0UjJWM05lM2UxOWdWdnhaNmJhRHNxTWNZQVlU?=
- =?utf-8?B?Z1R3S0RxN000UXZCckRTM2U0Rjl0QVdmdm15bXhoQlZKWTA3WXVyWXRrc0J3?=
- =?utf-8?B?aEdyMWludHljWjZiNWFBaFhKYTdqa1ZjY1lpcFlwMm85OUQyTDBvNW9LOFI2?=
- =?utf-8?B?M1A3K2g4d2FDNzFENVl0SFNHYnRXQThMTkM1b3FzNnpMdnhRVUZNYUR0QVJB?=
- =?utf-8?B?RkV2UGdNWUdHQ3BCZ25QeVhBc1UyM2wwYzBhM0wvMUZPREh4S2FycDB5bVY0?=
- =?utf-8?B?NkFBUkN0Q1Fwc3RWUG5kNWFJcjlNNVozUGJzMHM0YmJwcmdXZlRCNDByUGlq?=
- =?utf-8?B?Znlqb1o1anF6QVJGUFIvQm13V3ZaUjJpb2lsaUpvbFpISnp3MkRkN243OEtM?=
- =?utf-8?B?YXJLdThyanp2dlVpZzN4NVRMaWQyT2xTU3owenlSa05heGcvVGdFYUtlRXha?=
- =?utf-8?B?NnRFazJxSTJXaGtsc05Ga0R0NUFlcng4bmZQb3BIZXhhQ1VGNlVUaStsT0Zp?=
- =?utf-8?B?dy9SSUJsR0JlZnd1OTlJSGlldXJvaUNGUFp1TkRZRGZVV01ha3FNVlgzb2gx?=
- =?utf-8?B?K0l2NVlQem85VEpJNThLU21sRjBMZVZlOFUrVTJMd1RmSVRoNkt4aU1SSmhP?=
- =?utf-8?B?UWRoUGxIYkY2K2MyK1ZTZjFwTk9PZnBrYXdySkRUeXdtVlVoMC9aN3JRbzRK?=
- =?utf-8?Q?4q2oXUHYEcqcIHzU=3D?=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 08dded3c-c4e9-4353-58c2-08df5ad4c814
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:56:44.7087
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lsYJswdmaRE5Ik8DIeuJI67Y0Gtb+4a1ITkXcC3r6ONZWpPEMyGWTkuRB/cjPh3bXtVykqRmGwN0ccPAnXsotrjWu6QpCTM/UStwlAcLuX8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT6PR01MB894647
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
 
-Hi Juri,
+On 2026-12-14 12:33:14 [-0500], Jamal Hadi Salim wrote:
+=E2=80=A6
+> across ip_do_fragment()/ip6_fragment(). Their sch_frag_xmit() callback
+> calls data->xmit(), which is dev_queue_xmit() for a cascaded act_mirred
+> redirect and can re-enter TC egress on the same CPU:
+=E2=80=A6
+> - on non-RT the nested call overwrites the shared state, so the outer
+>   fragment loop resumes with the inner call's dst, cb and L2 header.
 
-> Nit, not blocking: I found the comment above dl_set_donor() hard to
-> follow. Maybe start from the big picture and then go into the details?
-> Something like:
-[...]
+Is this also an issue for non-RT? It overwrites the shared state, so
+matters or no?
 
-Yes, your order reads better: the purpose first, then one point per
-paragraph. The next version takes your comment as is.
+> The Fix:
+> Keep the state with the skb: sch_fragment() puts a sch_frag_state on its
+> own stack, installs its embedded dst as the fake dst the fragment loop
+> already uses, and sch_frag_xmit() recovers it from skb_dst() with
+> container_of().  Nothing is shared, so re-entry and another task on the
+> same CPU both work, and no lock is held across dev_queue_xmit().
 
-> Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+So you move everything on-stack. Given that the largest part are the rt*
+structs which are already on-stack, these few bytes aren't that much.
 
-Thanks!
+=E2=80=A6
+> Fixes: 20d677d389e7 ("net/sched: Use nested-BH locking for sch_frag_data_=
+storage")
+> Reported-by: Sashiko (gemini) <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/patchset/20260827092345.2301937-1-fouriezha=
+ng@tencent.com
+> Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
+> Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-R0QC.v2=
+=2Er0.20261210030600-1%40mojatatu.com
+> Link: https://lore.kernel.org/netdev/20260827092345.2301937-1-fouriezhang=
+@tencent.com/
+> Link: https://lore.kernel.org/netdev/179724002276.3136.131362760413530522=
+47@kernel.org/
+> Reviewed-by: Victor Nogueira <victor@mojatatu.com>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
 
-Mathieu
+With the reproduction notes before I was able reproduce the splat on RT.
+
+Tested-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+=E2=80=A6
+> --- a/net/sched/sch_frag.c
+> +++ b/net/sched/sch_frag.c
+> @@ -8,68 +8,77 @@
+>  #include <net/ip6_fib.h>
+>  #include <net/ip6_route.h>
+
+The following isn't much, it is mostly micro optimisation
+
+> -struct sch_frag_data {
+> -	unsigned long dst;
+> +/* The state is embedded with the fake dst installed on the skb, so
+> + * sch_frag_xmit() can recover it from skb_dst().  The dst sits in a full
+> + * rtable or rt6_info because the fragment code casts it to one; dst_ent=
+ry is
+> + * first in both, and the union is the first member.
+> + */
+> +struct sch_frag_state {
+> +	union {
+> +		struct rt6_info rt6;
+> +		struct rtable rt;
+> +	} u;
+> +	int (*xmit)(struct sk_buff *skb);
+> +	u8 l2_data[VLAN_ETH_HLEN];
+>  	struct qdisc_skb_cb cb;
+> +	unsigned long orig_dst;
+>  	__be16 inner_protocol;
+> -	u16 vlan_tci;
+> -	__be16 vlan_proto;
+>  	unsigned int l2_len;
+> -	u8 l2_data[VLAN_ETH_HLEN];
+> -	int (*xmit)(struct sk_buff *skb);
+> -	local_lock_t bh_lock;
+> +	__be16 vlan_proto;
+> +	u16 vlan_tci;
+>  };
+
+on a x86-64 allmodconfig, if you re-order it slightly,
+
+--- a/net/sched/sch_frag.c
++++ b/net/sched/sch_frag.c
+@@ -20,12 +20,12 @@ struct sch_frag_state {
+ 	} u;
+ 	int (*xmit)(struct sk_buff *skb);
+ 	u8 l2_data[VLAN_ETH_HLEN];
+-	struct qdisc_skb_cb cb;
+-	unsigned long orig_dst;
+ 	__be16 inner_protocol;
+ 	unsigned int l2_len;
+ 	__be16 vlan_proto;
+ 	u16 vlan_tci;
++	unsigned long orig_dst;
++	struct qdisc_skb_cb cb;
+ };
+=20
+you fill gaps and save 8 bytes. As I said, it isn't much.
+
+=E2=80=A6
+> @@ -97,40 +106,33 @@ static int sch_fragment(struct net *net, struct sk_b=
+uff *skb,
+>  	}
+> =20
+>  	if (skb_protocol(skb, true) =3D=3D htons(ETH_P_IP)) {
+> -		struct rtable sch_frag_rt =3D { 0 };
+> -		unsigned long orig_dst;
+> +		struct sch_frag_state st =3D { };
+> +		struct dst_entry *dst =3D &st.u.rt.dst;
+=E2=80=A6
+>  	} else if (skb_protocol(skb, true) =3D=3D htons(ETH_P_IPV6)) {
+> -		unsigned long orig_dst;
+> -		struct rt6_info sch_frag_rt;
+> +		struct sch_frag_state st =3D { };
+> +		struct dst_entry *dst =3D &st.u.rt6.dst;
+=E2=80=A6
+
+The original (before the patch) stack consumption for sch_fragment() is
+304 bytes. With this patch it is 368. If you move st
+
+diff --git a/net/sched/sch_frag.c b/net/sched/sch_frag.c
+index d4ce1e4961e3a..f53190a57eac4 100644
+--- a/net/sched/sch_frag.c
++++ b/net/sched/sch_frag.c
+@@ -98,6 +98,7 @@ static struct dst_ops sch_frag_dst_ops =3D {
+ static int sch_fragment(struct net *net, struct sk_buff *skb,
+ 			u16 mru, int (*xmit)(struct sk_buff *skb))
+ {
++	struct sch_frag_state st =3D { };
+ 	int ret =3D -1;
+=20
+ 	if (skb_network_offset(skb) > VLAN_ETH_HLEN) {
+@@ -106,7 +107,6 @@ static int sch_fragment(struct net *net, struct sk_buff=
+ *skb,
+ 	}
+=20
+ 	if (skb_protocol(skb, true) =3D=3D htons(ETH_P_IP)) {
+-		struct sch_frag_state st =3D { };
+ 		struct dst_entry *dst =3D &st.u.rt.dst;
+=20
+ 		sch_frag_prepare_frag(skb, &st, xmit);
+@@ -120,7 +120,6 @@ static int sch_fragment(struct net *net, struct sk_buff=
+ *skb,
+ 		ret =3D ip_do_fragment(net, skb->sk, skb, sch_frag_xmit);
+ 		refdst_drop(st.orig_dst);
+ 	} else if (skb_protocol(skb, true) =3D=3D htons(ETH_P_IPV6)) {
+-		struct sch_frag_state st =3D { };
+ 		struct dst_entry *dst =3D &st.u.rt6.dst;
+=20
+ 		sch_frag_prepare_frag(skb, &st, xmit);
 
 
--- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+you get down to 336 bytes (don't ask me why) plus you have now one
+memset() at the top instead one in each inner-if (so two in total) which
+makes the code a tiny bit more compact.
+Together with re-order it is 328 bytes stack usage which is +24 compared
+to before the patch.
+=20
+Sebastian
