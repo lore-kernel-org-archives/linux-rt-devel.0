@@ -1,70 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338929;
-	b=Acxa13Xz3zBUkXFwV0fUlGUhu2JsDv74KHCmZdSqfay8jF/9cwuVECU8+3dr/lLW7gdR
-	 v4JdSOVRgAnNuI7vzu6/oeWGgSoEhbRtu9CUiV4Wzpr1QzxbUqEhdMs3hAI7XejznRQQR
-	 +GpSuLbjXiTbRXzyS7fZRn2N2k2bX5xQRjbwOyeB7cDkTLH54zfdvBYCYyZsthdyj9wjS
-	 OmTCT1gzLlziq/J7cNToEB++3tA0XQ2KdI34w0lFNzQ1Xty1OQPbG0C6XW7FnXR60RWKK
-	 /sDkAQ233f1HGn1TCIqNAxgJ/NyRWuYrZXacqMedDXxzsCeKXR0rmuigId0xr8xtFjw==
+	t=1797339299;
+	b=kKKvi0qRBWAi44ozucV/T9bnsYZBBCHXfh9LoCfL4g0XPO/Oam0nTAkgYMNLDP9IuzLp
+	 PNkr+oSsJku50lQU015S87W6RS4WyEMLYjC3z9jBJvnuIB7bXS7m21U0lTe/ma5Dj9F7u
+	 612pmgp7KT1zWcso8Hoi+L/zPCHhPcW6XzpPICR7YIhaevh16+a2eutIqAAlGjemqEdTb
+	 JBm8LRnodqe9JfLlqXN647F7smkUiVDRCoHbjz/jBHgeDH+PDhiNfqHk0DLjbibFHdQ6u
+	 EkaL4DlYeHLFp8UvigXvwKZDHXPqCosIYk6yFjDhB2KMNeBb+i8OcE9HsKUkf1GGdIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338929;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5h624RKMFe6ejhghkDUCNc5HGMkoCiX3erChdVLebZ4=;
-	b=sv6wOCjKPfT+wjuqaW/Ud3K03iu96RSfrQ/jCSdqm90bU7RTVAlD8oCaMzjQ/95/NfEh
-	 CglI2o7RIKlc3KZutmAmPdrr+uw0EBNry/X/nlZq4gb2gy7vfhMw82NsmiNfQEOl+uKpK
-	 +elfPdbAlxd3cU6nNzUkaz48XK1BAfO6vTppJyOaLYk6qwjEDC9AIrq2cg+P6Wol7Bb+3
-	 Ukf6CYIxPGTaoKeYKw+g6u8sjBIBydQjtbAy/3FQfGvyCk1ou394CwIyx9ymXOWssN79f
-	 SrgJADWJ8JY8yRS5mPm+zvmoCORdrqt/gtjW6ZSilf8P5ctE5qPI39Zclb5tv4C98vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339299;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kqJNAiJDuQo1wV6GtnI8apa76VkjEWpq9aPwURZeSNY=;
+	b=akNbOolyJPoCU4k8/w4qOPmZdQf90df8i6RIQ2sm1jKm6MjzaA6xk6qbfb4aOo/34BFd
+	 R9JDFdP/yn809f3BIQT1Knoo1H9ePQe91GqUSe5EBqX6MueCqx9CMujk4JNVe+9u/ookQ
+	 ravmy7YkguInT4bB1UqMiTRAPsXi1EmHHLM0m+mfe+ubNGT02l7sISKOmBYpB0lHpg9qD
+	 eWG7iN42Qe+Ii0nJTnKqC9L9qtMC2MN7Vb8nU6rX/mS7kRkALiibiFKAVXcHqUobrq0Y5
+	 cW4ROzzlnbFBInuwOaQb9OXD4GH++pzMlsgX3kA+89heHD+ty5Dl7ezzqnAsU4X3VKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="Wcya/5ka";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B430D606A31F;
-	Tue, 15 Dec 2026 12:48:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B430D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoYhAGHf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7577606A31D;
+	Tue, 15 Dec 2026 12:54:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Wcya/5ka
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6CEFF143D;
-	Tue, 15 Dec 2026 04:48:45 -0800 (PST)
-Received: from e133894.cambridge.arm.com (e133894.arm.com [10.2.80.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 101F03F86F;
-	Tue, 15 Dec 2026 04:48:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797338928; bh=aGHsThqBF9YAC66pYyMSra+Ytw9Jx+2Q5fTQ2ez3d8M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Wcya/5kabUyjh3oziVrtzpvvNbAZUMlBbZR4Xa5mjsSUy2G7q6wM6SxM6QVkxhLg5
-	 8xucAWccJVQN1ddr90kqCkrRZYhl976YYk5WpUYH46T8IrBS1lH4rk78nlYMiFoCLZ
-	 yPsf7tjhHIZ02BGyRZCOE/mKQdg3k8NPsCMAYDLw=
-From: Sascha Bischoff <sascha.bischoff@arm.com>
-To: Jia He <justin.he@arm.com>
-Cc: Sascha Bischoff <sascha.bischoff@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	nd <nd@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a separate lockdep class
-Date: Tue, 15 Dec 2026 12:48:33 +0000
-Message-Id: <00913b13cb5a2f610df799b247c70d7dbe787204.1797334282.git.sascha.bischoff@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <AS2PR08MB97869EA200D80B59F3939235F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References: <AS2PR08MB97869EA200D80B59F3939235F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoYhAGHf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DB051F00936;
+	Tue, 15 Dec 2026 12:54:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797339298;
+	bh=kqJNAiJDuQo1wV6GtnI8apa76VkjEWpq9aPwURZeSNY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eoYhAGHfjZ9avCIelh4rB+heZpWb3zwY0XGKSCJy+8pp/pkng36FKfkPjt1/V9K9u
+	 DAb/kjaeuBeNUzpJL/BcuSLI+gmWn4tMSW8fbkKu3NZfm5KQJgYj7ZVIPtE2+72UxP
+	 QNo1wfCRb4JbyQCIEP2Vbp1c5WCtEEofuz9VeJn/pM8wfjVAVMCy1SVCtoPe96vJr2
+	 nI2sRJLymsM9cmWlLDxCMbwyXcR9zQXPzn6/J1uFMCS9JNe5WYzF74VGOkFJjqq4s8
+	 h/KhnSvkiqng0RSAZ78wVCGm90qg0kNpZMQaukWG36Kfj3gZhofNLvzFV1J+CRlhNI
+	 4K5Vv1NNtR50Q==
+Date: Tue, 15 Dec 2026 12:54:50 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
+	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
+	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, 
+	Linus Torvalds <torvalds@linux-foundation.org>
+Subject: Re: [PATCH RFC 08/10] mm: give mmap_lock the page fault wait type
+Message-ID: <ayE141yVBHzTEt52@gremlin>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <20261214-work-lockdep-nofault-v1-8-0c9180dc78a5@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -74,109 +63,68 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-work-lockdep-nofault-v1-8-0c9180dc78a5@kernel.org>
 
-Hi Justin,
+On Mon, Dec 14, 2026 at 07:38:21PM +0100, Christian Brauner wrote:
+> might_fault() takes mmap_lock for lockdep and so does everything else
+> that may fault in user memory, e.g., gup. And whoever waits for
 
-I've taken a look at moving the timer PPI unmask to vGICv3 load. I
-tried it on the GICv5 FVP with mixed, concurrent GICv3 and GICv5
-timer unit tests. All 40 guests received both timer interrupts.
+I think 'takes mmap_lock for lockdep' isn't really quite accurate, and you
+_really_ have to mention VMA locks here, as it's what most modern systems are
+using for userland page faults now.
 
-I also booted 16-vCPU Linux guests with GICv5 first, then GICv3.
-Both guests brought all 16 CPUs online and worked reliably.
+might_fault() -> __might_fault() does:
 
-I'm happy for you to carry this patch in your series. I hope this
-helps!
+	if (current->mm)
+		might_lock_read(&current->mm->mmap_lock);
 
-See the patch below.
+Which all the userland faulting should call ahead of taking _either_ the VMA
+lock or mmap lock.
 
-Sascha
+And slow GUP fallback for GUP-fast in gup_fast_fallback() does:
 
------------------------- >8 ------------------------
+	if (!(gup_flags & FOLL_FAST_ONLY))
+		might_lock_read(&current->mm->mmap_lock);
 
-Subject: [PATCH] KVM: arm64: Move timer PPI unmasking to GICv3 load on GICv5 hosts
+So really just needs clarifying that the mmap_lock covers both cases :)
 
-KVM masks host delivery of the timer PPIs when it loads a vCPU on a
-vGICv5 platform so that the timers can signal the guest directly using
-DVI. It unmasks the PPIs when putting the vCPU, which can take the IRQ
-descriptor lock while the scheduler holds the runqueue lock. Lockdep
-can combine this with the opposite dependency from a device IRQ's
-affinity notifier because the two descriptors share a lock class.
+Actually VMA locks do some lockdep stuff themselves, but the read locks are
+all trylocks (and the canonical way of ENSURING a VMA read lock is to take
+an mmap read lock first then drop it after acquiring the VMA lock, and VMA
+write locks require mmap write lock, so I think the VMA lock-specific
+lockdep stuff can be left alone here.
 
-The guest's hardware timers are already disabled in timer_save_state()
-and the host uses a separate PPI for its timer. Therefore, we can
-leave the guest timer PPIs masked on vGICv5 put.
+> mmap_lock may wait for as long as a page fault of another task takes.
+>
+> Give mmap_lock LD_WAIT_FAULT as its wait type. Lockdep now complains
+> when mmap_lock is taken or might_fault() is called under a lock that
+> was marked with lockdep_set_nofault().
+>
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> ---
+>  kernel/fork.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>
+> diff --git a/kernel/fork.c b/kernel/fork.c
+> index 8b108ed37152..4ddea7118c6e 100644
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
+> @@ -1083,6 +1083,8 @@ static void mm_init_uprobes_state(struct mm_struct *mm)
+>  static void mmap_init_lock(struct mm_struct *mm)
+>  {
+>  	init_rwsem(&mm->mmap_lock);
+> +	/* Waiting for mmap_lock can take as long as a page fault. */
+> +	lockdep_set_wait_type(&mm->mmap_lock, LD_WAIT_FAULT);
+>  	mm_lock_seqcount_init(mm);
+>  	rcuwait_init(&mm->vma_writer_wait);
+>  }
+>
+> --
+> 2.53.0
+>
+>
 
-A GICv3 guest on the same host needs its timer PPIs enabled for host
-delivery, and thus we unmask them again when entering a vGICv3-based
-guest. The existing Active update leaves the Enable bit alone, so
-unmask each PPI after restoring its Active state on GICv3 vCPU load.
-This removes the timer descriptor lock acquisition from schedule-out.
-
-Fixes: 9491c63b6cd7 ("KVM: arm64: gic-v5: Enlighten arch timer for GICv5")
-Reported-by: Jia He <justin.he@arm.com>
-Link: https://lore.kernel.org/all/AS2PR08MB97869EA200D80B59F3939235F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com/
-Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
----
- arch/arm64/kvm/arch_timer.c | 36 ++++++++++++++++++++++++------------
- 1 file changed, 24 insertions(+), 12 deletions(-)
-
-diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-index b2c5ba499aa5a..93111161b7d39 100644
---- a/arch/arm64/kvm/arch_timer.c
-+++ b/arch/arm64/kvm/arch_timer.c
-@@ -948,12 +948,6 @@ void kvm_timer_vcpu_put(struct kvm_vcpu *vcpu)
- 
- 	if (kvm_vcpu_is_blocking(vcpu))
- 		kvm_timer_blocking(vcpu);
--
--	if (vgic_is_v5(vcpu->kvm)) {
--		set_timer_irq_phys_active(map.direct_vtimer, false);
--		if (map.direct_ptimer)
--			set_timer_irq_phys_active(map.direct_ptimer, false);
--	}
- }
- 
- void kvm_timer_sync_nested(struct kvm_vcpu *vcpu)
-@@ -1293,14 +1287,32 @@ static int timer_irq_set_vcpu_affinity(struct irq_data *d, void *vcpu)
- static int timer_irq_set_irqchip_state(struct irq_data *d,
- 				       enum irqchip_irq_state which, bool val)
- {
--	bool passthrough = which != IRQCHIP_STATE_ACTIVE ||
--		!irqd_is_forwarded_to_vcpu(d) ||
--		(kvm_vgic_global_state.type == VGIC_V5 &&
--		 vgic_is_v3(kvm_get_running_vcpu()->kvm));
--
--	if (passthrough)
-+	if (which != IRQCHIP_STATE_ACTIVE || !irqd_is_forwarded_to_vcpu(d))
- 		return irq_chip_set_parent_state(d, which, val);
- 
-+	if (kvm_vgic_global_state.type == VGIC_V5 &&
-+	    vgic_is_v3(kvm_get_running_vcpu()->kvm)) {
-+		int ret;
-+
-+		/*
-+		 * A GICv5 guest may have left the PPI disabled on
-+		 * this CPU. Set its Active bit to val before setting
-+		 * the enable bit (unmask) so the host can receive
-+		 * timer interrupts for the GICv3 guest.
-+		 */
-+		ret = irq_chip_set_parent_state(d, which, val);
-+		if (ret)
-+			return ret;
-+
-+		irq_chip_unmask_parent(d);
-+		return 0;
-+	}
-+
-+	/*
-+	 * Use the IRQ mask to emulate Active for the remaining
-+	 * forwarded timers. This also suppresses host delivery for
-+	 * timers using DVI on GICv5.
-+	 */
- 	if (val)
- 		irq_chip_mask_parent(d);
- 	else
--- 
-2.34.1
-
+--
+Cheers, Lorenzo
