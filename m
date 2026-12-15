@@ -1,61 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355209;
-	b=3vs79B4mAzneNrM6ivoKAR3hDmSh7/aerhHuTrRLgCWM0tqTiC5y113C6EnfU1mvIWuB
-	 h/a8xavnjOAUPQ3DJgu+bDxFrGJ/ve2+20/RL6gNTmt5TXckxjI9iIWzFLNCfpLed+KjC
-	 HDCzCvXYiQ0gEMHP+SRI7PucWppfdT2JjX9a61EALM1zwEwd58dhWIoEEE5ZktvzFRXJz
-	 vUFzWzK+vmMNbk2vFUD1C0YafK5lwkB6vQe+6UogLKlPvfh3uLISmSB0f05yv/nH9/uAf
-	 SyWPXVfNdjznHBYMnM/UaZTbUF6mDHIRFhkTjzw++rf82i4SUF0c3H0T7FPUleqK/iA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355209;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1DvVvoR4YMmA4LJ35tWSj1ANG2evutDTyta/7p6Io7k=;
-	b=d/iqtLjBPUWnPwG6TblzNB9ONscBx4Rt8MNBX5yI7qdzEbaf/BK0kb9ZujjhuO+5Wn1k
-	 dzthM/5Q5oU7FGbv7KKgGUwBPV5z0H5VNcl6He6JV3TPbZKzPxobasNB6nrIJ//vXlt3j
-	 OQO8udW+Y+6imBSrmLnfXe4+rT7wluKbA2l3AQ8m5iIAThZKeQhzi1KNnMoDGMUK9LWwo
-	 k87I+GA5W4PcR/0Qh/sPoEgldxUEWa6T7AYnpnLi/9q+5isAL8UAnDaTr/2DqsIgQSoZI
-	 A6D4bWCKH42LU10bFoxyLdwRNXfthmGahpCGQLu7+Ygnt1JGMgGRlmlJFi6C/M2gHMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZVwYgsU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.77
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797357382;
+	b=LEF7dv5khAeK//rmqpyyji9loUQqABhbWtlfkzD0qe3mRBR7Uf59iIPe+hq636eCpjUT
+	 vhijUiVDPNvXbEmH7PRKETLgzcQvdqDP5tgNiz3r9F7xN6XgfZpiJ8Y0Ff5C1F2SMUSiD
+	 Ed/sdXjEwLXz9FU8/9rxsZzY13Rv4r48i+nVIETabV+zB5+T4LBpG5TiQxCFX+LCZQTW5
+	 cu1tQT7eZW6K9XTbAAU/eGIRXkRnswh2zOOICGrbJVyPUverPpoz7PmEymHIexAE002/A
+	 OZP0WTQO7qhMZhk1KIdnmkBQALxNmSdCmigFU5g6tVTeZfJ/3CmLmY3PtyZNzgnAtLQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357382;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=A8x/haA1B2AzmnRAsMFO7i2JUX8bKtXaNbe+Ma6ZcKE=;
+	b=feUm7WKrO35NfF5xg+5CewmRknYh4ocdsqtNN9ldfXvgQ391T+m63l3GCieEdLqp1fzE
+	 SghzgiR+n/qdsEGhCwRqKHznB1LgGs8CHUeye+EfbscVFJTdduaKT2x30jjg3NwKecGll
+	 ezCIPgR9s6z0TAOxlvTlidg0Bzj/9CEQRB/6lzS7NyO8uDecXmy+W0XcHv0oYgImRS5Zk
+	 GkPbbz0rJT/vbjdORgJy96Bls0iWG8h6vZWdEVa1WDtZfHU30x3VpCu21Nk+3f/79u6Ct
+	 hkoaGAgi3myilbngACR7ocTIqooOFtqf+UE/OikX52PVp5XmodBjtsjNDUM0QsnrCew==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=GoKSyD3n;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.77
+Received: from YT3PR01CU008.outbound.protection.outlook.com (mail-canadacentralazon11020077.outbound.protection.outlook.com [52.101.189.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF18606A32F;
-	Tue, 15 Dec 2026 17:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22266606A31F
+	for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 17:56:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22266606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZVwYgsU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F27D71F01570;
-	Tue, 15 Dec 2026 17:20:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797355208;
-	bh=1DvVvoR4YMmA4LJ35tWSj1ANG2evutDTyta/7p6Io7k=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IZVwYgsUuteBsNwsw3zkrza3/z+moZ0KDDrOYnip5d9Y9H+28qp/KJ54HhRNJ6Fg2
-	 nNWIQ+bh9YEgcBt+p9/D+jN7ydmYKRqDO/gUvvwq0iYn4j+/ppzwcQPX/zcrUHsXEO
-	 eF5sYfhKmjT1lg8WGGGPxKQlyYpIsgkF64H8T1WMmU1kT7yBNjVp9o2N7JncCm4Hyf
-	 mKyenawET2xumUglbspFNoOAR9yJ2UaPIPNREl1eii/1mae7MAvzpwx/sCZDeqzJZF
-	 l9Cc+jaCSHK4quWVmGBdxfl1AihT6ioRsJRh4XuZk5Z2cpiVSfx/jIaSnbllM3nOaN
-	 u3crIM5a4IU4A==
-Subject: Re: [PATCH net v4] ipv6: bound routing header recursion
-From: netdev-bot+sashiko@kernel.org
-To: dickson.wu@certik.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, david.lebrun@uclouvain.be,
- alex.aring@gmail.com, andrea.mayer@uniroma2.it, rostedt@goodmis.org,
- bigeasy@linutronix.de, clrkwllms@kernel.org, linux-kernel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev
-Date: Tue, 15 Dec 2026 17:20:07 +0000
-Message-ID: <179735520752.3136.7988930761694782830@kernel.org>
-In-Reply-To: <20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff@certik.com>
-References: <20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff@certik.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=GoKSyD3n
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bg8ny3ZgEg0FgjjHz6Dt/vM/qk/YjdA+js1EDfSu6Q6iDqKPfgsJZ80tFuTSIFcmUOlJ1FfP0d0hmTOLejz3M+q0gEfFI6qYyRQJOdF1rbIlVjJw5t8XwvkbOfmjpEPelvEvvxDSrkdkQq+AYVqbd5VeBvw6o+aYemiWNwQxMJJ6DRLa4UIVZ+J+z6wmraoTKVCPHP+ZdeeIos2muGMnJc/AHkwhDQRyT6Pn3F1uELx3p+f12j8665ucF3LnHjiOnOT4JeAcQcYlzSSkktjjV7HCPKQLJnkadvIoADU9DoGlQu2Qj4yrzPC7RmiRTw593srHRXf1QY5UVHejdiWbQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=A8x/haA1B2AzmnRAsMFO7i2JUX8bKtXaNbe+Ma6ZcKE=;
+ b=UDGd2zk5fwmJ7G+9TpKK8PhCXjpeEV5JUXd3+XMhf9fy8ZOBw3Esp8ToqPk4jCOArzhWXtsLfsAEk+Q1lauxjfA88q/uIWPWLhhEsmLut4Fr72WiFAhZk060Iy1J5smb5N2GIFyX73cTN6jRXzh8k3Yyar2dfo7WDaV3+qORUXmnFx13onUOGMOQnk4X1oZpJf7DW2BHfGo0KJCAu4I72upJgcFaM6n+DYWsHSlE0eBifD/1lYFPHcoEH2YR5DBSCFMVXSGZMzZ3db6KzPDq9HeMiAa7mat1pr2F9JmgHMLm1m6AwkswYseBG0EL3m4BI6v283+IP5ghul/xrj10Kg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=A8x/haA1B2AzmnRAsMFO7i2JUX8bKtXaNbe+Ma6ZcKE=;
+ b=GoKSyD3nqDpTRE8Ny3va6tzER71YI+ZtkDXSl8FLgMEjCGozTwefE/rAr8P6jUJ1gWtfqCjii63sncH5TXkgL/GYvxWREoUc/yrcARBqXhJkCs5JcuNvBGeO0IL8mpXluimKQ79AeH/UfmkBn57uLwpS3AeLmDm5IBRZG/25XGwDVJu8WkbnO24pOOSgy2L3GmTQ4C1/OHGngK/0ria4lf9GsAGe6JIBYqn5DQUZJ7l7HEcgIHFU60OfM/9f1ws+SZKRdIUi57p7nkCKT5liXIhM6dudF02U+4ckMdwv26GmS7LinWFnwEbmN28HFqkqo99Alfkm4UWzT3+wd7/64Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YT6PR01MB894647.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1bd::7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
+ 2026 17:56:17 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
+ 17:56:17 +0000
+Message-ID: <104b061e-4d0c-451d-9ce7-a76c42c9be14@efficios.com>
+Date: Tue, 15 Dec 2026 12:56:16 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v16 03/58] sched/deadline: Replenish a throttled task
+ boosted while asleep
+To: Juri Lelli <juri.lelli@redhat.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+ tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+ will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+ rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
+ tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org, longman@redhat.com,
+ ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
+ shuah@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ parri.andrea@gmail.com, m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+ weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+ cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <c6ffd05c6ca4b6bff30d147de25b0b923be7efa5.1797258820.git.mathieu.desnoyers@efficios.com>
+ <ayFvF3WjBrPnx2mo@jlelli-thinkpadt14gen4.remote.csb>
+Content-Language: en-US
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+In-Reply-To: <ayFvF3WjBrPnx2mo@jlelli-thinkpadt14gen4.remote.csb>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT1PR01CA0115.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:2c::24) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -65,181 +110,112 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT6PR01MB894647:EE_
+X-MS-Office365-Filtering-Correlation-Id: 57773573-2fd1-4b8b-038e-08df5ad4b7f4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|18002099003|22082099003|10067099003|261102123227099003|261022105027099003|261026140227099003|261026121527099003|261021121427099003|261022075727099003|261028144727099003|4143699003|56012099006|5023799004|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	Wx8R6LQUiwsGF7PnY8uEmYjstODfASKMdodJR0oCHciGf/gEQ9Nsscd1qZC1+jQLVH1PRwRBJcINBPdHprd2tVwTvVc2bFd5EzkapR5fpBC1+GpoGnz1M1VLhaWDhNyWHI/tny+LVPQz5pdxEqYU9t8d1Bd2SNIk/3Xr0LGGN3+eXIWJrPortbdS5k1KN3d7B4rBorr8wirebAShAIJH1uWmL2ZTn2ZRO7Miw/F1DLDPooOUQRo//i9nr1li6aQs1aT62R48g1hjb9U05X+9oHNmOjVUj1Pk9odf2l1AaVcAww4W8YmBFhDpjTiPekNBZRMfu+Df1Af9du6bCoetCt6iBppds6P5aBxJaWZDm/AaIMzcAWLyDkEh8HyCBDir/eRaiJHx6QpZFks6uGrqIH2TxCvTZKkKcZM2gg6hra/Wfj496g/6nPCjuDW8zmCpp7lzxTQFkiR0kOr3nuVHHqVShuQHgTLQahMSQ2u7SymqfWk7Q7mJrgjtF/Da7HJPIe5B89wzU6w5VlK8IHgELJ3ieQLJEBQ7fE9IJo66KKDvi3CoiyZA2vATIyhSlm5qXeR1myVaSbh1TH506dAT3RIzmpXyXiUEvd/1wjHmpcE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261102123227099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021121427099003)(261022075727099003)(261028144727099003)(4143699003)(56012099006)(5023799004)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?S1JSM1RPMmpmQnFJcUtnUFZuK1NibjBGcTduZ2FaNGQ4T0szRkMwUVExY1hR?=
+ =?utf-8?B?ZE9QSE5OTWhhZEJEd0s2eHdiWEJZRUg1NVc3SVBIdHNlSm96TkxFNzdtQ1R5?=
+ =?utf-8?B?aG8rY2R5RHdmbklGZmhPajg4KzA3Nmw1UGZjcTRqZkIwdXlpNFd3NnJaT2N0?=
+ =?utf-8?B?bXBTemhwWW1GK1UyNzVjZk1oWTRCUDluYU1mQ3lVVEFjczJnREdJeldDcS8r?=
+ =?utf-8?B?b09mQmFKMElVUXhYNHBSL0hOR0hkKzlLMjIvRlk0all0Y2tCZVhqV1lrT1ZT?=
+ =?utf-8?B?OW1pQ2ZQbFRWZWljblNwOVMxcHlhWnptQWU1WGNyQk5UcXB1QlowNDlNdlBX?=
+ =?utf-8?B?VXdpOFErTlNJY25RVXpPZXBIU0Yxem5BZFJBeEtJTjdlckJ5VVByTWt0T1Uw?=
+ =?utf-8?B?ZUwwRjJUeGk5UzZmYjlnVXBYRFcwUTJyZW1qOGI2amVSOU5Qam5kUWlWQnQy?=
+ =?utf-8?B?OUYycGMrQUIySUtoWVQwVVFBR1VMeFVGeHpZSk1PMWsrcm4rS29RY1h1Tm85?=
+ =?utf-8?B?MnZoZFdPSW1sQnI3TzRkSy9xV05QdmxkL2pEcWxMeFo1WmsrYmh5T1JZNE9R?=
+ =?utf-8?B?SlNYQlo0WWwrQUdjakRoRjl5OHRBSXExclp2ZFEveXN4U2V6UG40ZW5ZS2Fy?=
+ =?utf-8?B?b3ZOaFVuNDFSNUVmZlJEMEh6RTZjU0pQd29NaDI4ZEdkaGVDRjh3SFFPQk9m?=
+ =?utf-8?B?YVFaQS9iOTFqRENzTXMwU3Q5dDc0SmpiMENjQm40MmZpV0xZVjFCbVhkOUFQ?=
+ =?utf-8?B?blQ3Qll5VGhQbzFWd3p4U29iMHQ3YVhSM2tGNkdCdzNoNy80ck9rK3UrRGYv?=
+ =?utf-8?B?cUhFZW5KT21YZVVsN0dXV1dCc1R1SEJ3RHU4K1pVQTk0czhwM081a2Z4WHpF?=
+ =?utf-8?B?ZjZ2bldsKzhMbTJYYTRRQjE1NlJJVVVTYjVjT2lBbHRtWHAySXpadDlSS1pk?=
+ =?utf-8?B?aGJEZ2NrdldpWUltdDVkMFNlcVA5RkNNaDFVMUJqbytWTnhZMFBWWFMxRDJG?=
+ =?utf-8?B?YjB5RG5jUzJPZkswR0xRTEc5L01LRUhibzU2bDdISXV5YXZTTm5GRHEzbHE1?=
+ =?utf-8?B?NXlIVGZXbjdvT1FpaDBUV3BJSGExN0w2STBmRllXRnRRZEF3Um1zSVluSzht?=
+ =?utf-8?B?U3lFNERIcXFncUhxVGh3eTRGVUpPZHk4c1gya3hSVld3RW8vQVJxUXlRcjV3?=
+ =?utf-8?B?dnZKMW4yckNDNG1WaE5NUWxYWjVGcWw4dTFYMWRDbUUrVHN1RlFwczM4VnVm?=
+ =?utf-8?B?T3MvbTVEYXgvckp0dDF2MCs2ZTNsSGhkT0dYdEhha3h3YVU0Qk1uK0IxTjBq?=
+ =?utf-8?B?KzdNZ0d3QXJjWFRDS3lhOWZiMzJCeFlvUVFienNSdHVCcEJlYVE5R0NjaFhQ?=
+ =?utf-8?B?aHZwRTRQMVFSa0VEM1BiaVZPU2pKZGQ4V1JqbUV5d0d1blREN1lkN0VsbnpW?=
+ =?utf-8?B?eXlJODNnWVdWb2VwNWgvRUFkNThUc2UwZmtLS2tDWFh6UzdIcFlISVF6NVVx?=
+ =?utf-8?B?VXNLaE1UN0xXSStnTzFWR21zQm9vMnBvVXZ4ZTdnTjFCWDRsb2VtNGc5V3lZ?=
+ =?utf-8?B?M2NITHFsY3pON3N2clBXOGllY1ExcEd2Vmt0L21Pd29rNUtHSy9lNlc1YllL?=
+ =?utf-8?B?Z2lDTDVvdi9aLyswY0hUdjMvWFI3Sjl3SkVFOXBZQU51WTV6bnRISnl0WFNx?=
+ =?utf-8?B?eWVGa1JCOHdYUzl1ZnVjOFBHYmlWRVc4U0hoTm83UFk1Z2c3UnBhNWs1N2Vq?=
+ =?utf-8?B?ck5DY1I1YWJJeVN1SXJoNWdMd0kzZDE2SVh0alhxT0hsMHVGdEFvcWpTUGZn?=
+ =?utf-8?B?aWMvNytnQ3YzR1RDT2FraUczU3I0UkpTN1Y2K0pNSndEVTZDZGFGdjRSVmZ6?=
+ =?utf-8?B?QmRpSnR1M3FUZWpOQlNoQjVXdlJ2OXA2MHZtRDFLSmRoeEpPa3V4YXBmVURu?=
+ =?utf-8?B?WXIyTlZqWWtlTmRZRHNSSXJieE9hQks1SzhIZ1NORG5MK211YXlTR21qNmlD?=
+ =?utf-8?B?Q244bUgyOWxOUTk4bHlsNFF0SnBWS0FUbzZHaDlZMklZK05Ydnh2c3NFL1BR?=
+ =?utf-8?B?N29xN3N3VTQrZEVnbUs4a0srMGMzcmRKWE0zQkdpZlFtakxNd0dkaHNzT3c4?=
+ =?utf-8?B?bTd1VkozaU5xMU8zT1RWZU9aTWlBRnArQXNFMmpTTXlyd1A2K3JRM0tDQmxT?=
+ =?utf-8?B?bzM5VFp1TGN5YTdnaURGMy9obUFpY2RoTjhweUlsVTF2N01ZM1N5d1U2MWpr?=
+ =?utf-8?B?L1pjRU1DTENQOTJGVmZsS25FNGdpSEJIS3l6V3RkdmVCWjkzR29NbHV1eUQv?=
+ =?utf-8?B?SHZDWE95VytmWFE5SllkYU4wcUZNbDd2MitnRG1IUmYwNHlxZVRudS9zZyta?=
+ =?utf-8?Q?kebOOjdlVr3w2sM86vQUCwyaBmbrawOX9OQ+P?=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 57773573-2fd1-4b8b-038e-08df5ad4b7f4
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:56:17.6546
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: lCUZ8Pm+Ct2UZn+KGs/RbdwNEgkPFnt8M4vRUyIpTx5/rLx8y2l6d6bCc4jElZepy8ksjaCEPIzMmZFoAIwElLRE5o8t+hjl+x0XQIBPuow=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT6PR01MB894647
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Hi Juri,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+> This looks right, but the race seems possible on tip already: a
+> boosted wakeup lifts the throttle while the handler waits for the rq
+> lock, then a deboost and a new throttle re-arm the timer, and the
+> handler refills the task early. Maybe a separate patch with its own
+> Fixes?
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Yes, by reading, the race is there on tip too. The check does not
+depend on the rest of the patch. The next version gives it a patch of
+its own, with its own Fixes: tag.
 
-- [Medium] ipv6_rthdr_dst_input() in net/ipv6/exthdrs.c uses the shared
-  transmit recursion counter as an input-side budget.
-- [Low] ipv6_rthdr_dst_input() (net/ipv6/exthdrs.c:376) reports
-  SKB_DROP_REASON_RECURSION_LIMIT when an SRH/RPL packet has too many…
-- [Low] ipv6_rthdr_dst_input() raises the transmit recursion level around
-  the whole synchronous dst_input() subtree.
+> I wonder if we need a refill here. For a queued task, enqueue_task_dl()
+> handles the boost by lifting the throttle, nothing else. Could we do the
+> same for a sleeping one?
+[...]
+> No refill from the donor's parameters while asleep, so it would also
+> take care of the overrun point already raised on this patch?
 
---
+Agreed, the refill is not needed. When the timer fires, the deadline of
+the task has passed. So its wakeup starts a new period: with the
+parameters of its donor if it is still boosted, with its own otherwise.
+This also settles the overrun point, by reading. With no refill from
+the parameters of the donor, a donor with a small runtime cannot push
+the deadline of the task out.
 
-ipv6: bound routing header recursion
+I tested your change with a reproducer of the diagram in the changelog.
+On tip, T never ran again, in all 8 runs. With your change, T ran on
+time in every run. I ran it under KASAN on tip with patches 1 to 3 of
+the series, and on top of the whole series: with and without proxy
+execution, and on PREEMPT_RT. The patch as posted passes too. The
+deadline selftests pass with your change on top of the series.
 
-This patch adds ipv6_rthdr_dst_input(), which wraps the non-loopback
-dst_input() calls in ipv6_srh_rcv() and ipv6_rpl_srh_rcv() with the shared
-dev_xmit_recursion() counter. Deeply nested SRH/RPL segments that re-enter
-ip6_input() through non-loopback dsts are then dropped with
-SKB_DROP_REASON_RECURSION_LIMIT instead of overflowing the kernel stack.
+The next version takes your change.
 
-> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-> index 843f78d2c6c08..2c3516f9a181b 100644
-> --- a/net/ipv6/exthdrs.c
-> +++ b/net/ipv6/exthdrs.c
-> @@ -368,6 +368,20 @@ static void seg6_update_csum(struct sk_buff *skb)
->  			   (__be32 *)addr);
->  }
->  
-> +static void ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
-> +				 struct inet6_dev *idev)
-> +{
-> +	if (dev_xmit_recursion()) {
-> +		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
-> +		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
+Thanks,
 
-[Severity: Low]
+Mathieu
 
-This isn't a functional bug, but the kernel-doc for this drop reason in
-include/net/dropreason-core.h only covers virtual device dead loops:
-
-	 * @SKB_DROP_REASON_RECURSION_LIMIT: Dead loop on virtual device, e.g. a
-	 * tunnel whose route to its remote end goes out of the tunnel device
-	 * itself.
-
-Here it is used for a routing header nesting limit. That limit can trip
-on a plain physical ingress device, for example with an
-RTN_ANYCAST/RTN_LOCAL route without RTF_LOCAL, with proxy NDP, or with
-CONFIG_NET_VRF=n. The VLAN priority tag depth drop in
-__netif_receive_skb_core() already uses this reason more broadly than
-documented.
-
-Should the kernel-doc be widened to cover generic nesting depth limits,
-or would a more specific drop reason fit better here?
-
-> +		return;
-> +	}
-> +
-> +	dev_xmit_recursion_inc();
-> +	dst_input(skb);
-> +	dev_xmit_recursion_dec();
-
-[Severity: Medium]
-
-This is the same counter the transmit side checks. It stays raised for
-the whole synchronous dst_input() subtree, and that subtree can run all
-the way to egress:
-
-ipv6_rthdr_dst_input()
-  dst_input()
-    ip6_forward()
-      dst_output()
-        ip6_finish_output2()
-          __dev_queue_xmit() / iptunnel_xmit() / ip6tunnel_xmit()
-
-The check here runs before the increment. So the deepest admitted
-dst_input() runs with the counter at XMIT_RECURSION_LIMIT + 1 (9, or 5
-under KASAN).
-
-Suppose the final segment then forwards out a noqueue device such as
-veth, VRF or a tunnel. Won't __dev_queue_xmit() hit this check?
-
-net/core/dev.c:__dev_queue_xmit() {
-    ...
-		if (dev_xmit_recursion())
-			goto recursion_alert;
-    ...
-}
-
-If so, it logs "Dead loop on virtual device ... fix it urgently!" at
-net_crit, bumps tx_dropped, and drops a packet that the rthdr check has
-just admitted.
-
-The tunnel transmit paths have a tighter bound:
-
-include/net/ip_tunnels.h:
-#define IP_TUNNEL_RECURSION_LIMIT	5
-
-net/ipv4/ip_tunnel_core.c:iptunnel_xmit() {
-    ...
-	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT)) {
-    ...
-}
-
-ip6tunnel_xmit() has the same check.
-
-Consider a packet with 6 to 9 nested non-loopback local SRH/RPL segments
-(VRF-local, anycast/local routes without RTF_LOCAL, or proxy NDP) whose
-final hop leaves through an ip, ip6 or UDP tunnel. It would pass the
-check here, then be dropped as a tunnel dead loop and counted in
-tx_errors on the tunnel device. Before this patch such a packet was
-delivered.
-
-Ordinary SRH transit also reaches egress with the counter at 1 now, so it
-has one less level of tunnel nesting budget.
-
-The comment above IP_TUNNEL_RECURSION_LIMIT describes this counter as
-tunnel transmit nesting used for routing loop detection.
-
-Should these receive-side increments count against that budget? The
-drops would then be reported against the egress virtual device instead
-of the routing header depth.
-
-[Severity: Low]
-
-Raising the transmit recursion level around the whole dst_input()
-subtree also affects code that treats dev_recursion_level() != 0 as
-"nested inside a virtual device transmit":
-
-net/core/sock.c:sk_mc_loop() {
-    ...
-	if (dev_recursion_level())
-		return false;
-    ...
-}
-
-include/net/ip6_route.h:ip6_skb_dst_mtu() {
-	const struct ipv6_pinfo *np = skb->sk && !dev_recursion_level() ?
-				inet6_sk(skb->sk) : NULL;
-    ...
-}
-
-ip6_fragment() has the same test before it uses np->frag_size.
-
-Take an SRH whose next segment resolves to a VRF-local address:
-
-ipv6_srh_rcv()
-  ipv6_rthdr_dst_input()    <- counter is now 1
-    ip6_input()
-      ... segments_left == 0, L4 delivery
-
-Any reply that TCP or ICMPv6 sends inline from softirq would now see
-dev_recursion_level() == 1. The local socket's pmtudisc and frag_size
-settings would then be skipped.
-
-A multicast next segment would be affected too. If it is routed through
-ip6_mc_input() -> ip6_mr_input() -> ip6_finish_output2(),
-sk_mc_loop(NULL) would return false instead of true. That suppresses the
-looped-back copy for local listeners on the outgoing interface.
-
-lwtunnel_input() already has this side effect for seg6local. Is it
-intended to extend it to plain SRH/RPL non-loopback processing?
-
-> +}
-> +
-
-[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff%40certik.com
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
