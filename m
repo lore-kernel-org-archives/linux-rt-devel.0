@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.36
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797326224;
-	b=Hzo0Zbp+OQi4jVOH/1LZFIYjiXnfIzGI1/S7dhe6XoYNhSdllGI9xKvLNeknelcCYTDG
-	 qO0P0IW6EZk8KzyB52QViuJ+cfLAIcjL0zxGy5EnimeJCIpwXuwwF1pFXtS0e0el603bj
-	 fC6yjLFlI7FMbpakPYpC3Xs85BrORiPt+xiLCw5/vWM42/Dn1kn3kDz9z16DS0v5GRegQ
-	 7x35jNpZcgsmCpxtCi+RPUyLkrAbT9wJzzKfpvIM4BKic1etBWKQ4tMKgsJXbgJP1cHiJ
-	 h61SfAjYpKeuDbpdQlWyefZp+0NzEDwGYbymcJoLbuxMIUjcS2CeocJK7Ls/saa2HNw==
+	t=1797327620;
+	b=J0U5l+FmGwf7GBNYGiD2hMrZD6xLd0N0uPS2IiNhlNc0SF3REXmBKZjTQJUG270tLAcY
+	 ZNxW5Ax/a+K9K32iNSVl1B/e3RMlZxPmsjyvg75UrHMpDODIOrsC96k56ccZrbfewsXlo
+	 G+FeNszu7dSgzXVOBn1R4G9nQpBci363U8b8fbULqzjqZrWoce5JVQIrBrq5W7Jczg5xa
+	 lWfP+f3c+DSv70E0ZD5qrt+26q1dGn3J1i1hzo0U8OTVb8k9fX18KZrgp2fZRK+zE2jAX
+	 9KrSejInUrs3thxVJJA/RthsMvC3CgwmgGpymYK39bXUFXaXVbqJKNQ6Dyw227oXCbA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797327620;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
@@ -25,57 +25,57 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=6hr446joEFBlPq6q4UFiN6kmlbtXlt7jzYzXMNkEwjY=;
-	b=v0CqLDl91s5CVvYEou9lFZdVUR7RUz+bj2+QYpYytB3oWdlXl/sigFStpo0lUxsRLrPy
-	 KdHlgr3iBJ8ogyMCYlSf7FX4hx+CpRVNxLP/e2XYSPSN7cPWDkF8Iqp+AwK2T2OGARMOc
-	 yeISXHChXnyJ+RFDqLZNRKSm0e481Dal6JnWarsl5RWLVYiQuu2wKa4g/Aj46/Bznl7gW
-	 9o9sifFS7kSK/BKWTgAgJxuhY/AaxdkkpOnF1u3+uJ6kiyKPIjLD5Z4NwBJsMlDZxSXCD
-	 2hOp9vGYqOGuz7gmfWjmU7MdXsJjk6h7vhEb6ls2swRZVfinfsjGThDQZT624LMPv4g==
+	bh=t+pXX75RfPoqHCOgDebB9Q8v3ftGQB+L7ZVkchNr5fo=;
+	b=ycshS7Usm5EJ3rmmBI2x5ewYeB4jKb5QCF5Fo16bV0HPtMrjqAaHqvf4Aea8LvRrcqFI
+	 XgicWbs+RDNewRN4NMvICbGqs+CTPTnVs5aa9eOBgWQuifwypo6GqfHXFYJMk0PWFzDOj
+	 HWGUdm2CTpqH1aRJ7ffsY8JnwfO473K0hnpLbvJPjOxeDom/1m2nJVEXcWBrJmajlqRjK
+	 VHYZyEdx6+mgpakHpC+cSJT3Je/0t1dxrZClPVZHclxdVvqYQwZpukLUld/FICDCIdG8p
+	 EfVMxOsU5+hBQcuO31Qo2NiByiVZqJBVPgKICzWjBBXZkIFgH6n6S3fi2XhymtQe+0Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=FK+0+NfE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.46
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010046.outbound.protection.outlook.com [52.101.61.46])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NcUTzQhD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.36
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013036.outbound.protection.outlook.com [40.93.196.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23674606A6A6
-	for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 09:17:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23674606A6A6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F166606A31F
+	for <linux-rt-devel@lists.linux.dev>; Tue, 15 Dec 2026 09:40:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F166606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=FK+0+NfE
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NcUTzQhD
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=D4BrZPM+hvIJ6IgEFbklaoVC8ywuIHs6h6OpuFVanQIwFER7CCt5kYy6b3VzmVQOJUOtyLUPfXjAshT6kwFGQwCRoszyIgglubBvleUDGX5hxkYxWajWGhFl+joxt5LCfDDRjPC+/D1NDzF5KT7KoBEJD3bg4DR6YaXSrd9sob63CO0QeKCq/WParOaXney9ow3f1hSzHwLP3kg4LOVaI84k0PhhpWGySNYoQ3wvwYghqIXoZFf+f4FYYbMR0jlx68FVOinDnjY/pJbgNZ/RWlVYf9bvfYwDpYadbaxXVwE5V3bLCXwfYBe/xnMAjh0Q9+8NnWJFQZYcefzrNWLphA==
+ b=ysCljEVsDF6Dd6Igp2Z5c/e577SlWtLyVsVpPd15+H9nHZkZB53S92J/Dxk0vcURCsIMAB9qBZ+BjzQPzp6gMaUOHRH4zMrQWlXao67UnzkBT/PGs1zn5UUrdRTow2xrTmrFH+CEDtquAB1rZwakljEc2waysbTbvDaNWkr9TkPRKj5RKbZfxbJRgskfxKsyh4UynQS6Ur/kPfk7BcgEASzSjE9TzmR6uwya91gQ5ZTQECm/hfzqdnjv1U37/2jBOwRcqNTpurHRAy9Lrd+C31Mn7R1/QqBKDXdxbgpm4uQrvgypjpFigG73A0DRVmm6kvc/ZoySjtrldusIyMEJcg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6hr446joEFBlPq6q4UFiN6kmlbtXlt7jzYzXMNkEwjY=;
- b=Zdl/Lq+XIIUtQJsriMvnY/hZefpmim3dOvJmlIUfqJBbyJcFtf9GWrZX/UyKulgeSwOy7N8h+TSoo2CclP9wW9BXT2I9T54JxXkl2SdHXooPxgc88Ds5R1ZOMsi4s6Y7SS3qY7AL+p4lgOH6zcqjtVd96BEyuVpaojVPeM1db6XbPW4e1IbMzjchkT/TDTMfvH7JxC0kUDfbKCjh9nVf8qGD+/RSyjHCOMirisCLCvAurKr45ZsjjYD/jA8qEX8RWoFzE8mynU66IJcP88CxAxBv5+MioN3wIYLeMMUOV2tYLTPaIw40F1tiKFVo55KJjsC7IvY7zydLDVV2FBYjSQ==
+ bh=t+pXX75RfPoqHCOgDebB9Q8v3ftGQB+L7ZVkchNr5fo=;
+ b=QoBh6Unrv6pEGyzkOxylJXJibjsxU8QDeUR1vlOje+urvnnYgZmWqIvOhGyyEi70srqFAhfbSixUo9oUd7URK4nDFL2x/D+ZjHmW5hYOcWnhLzfySMEo+ouReAKoQp56vleQo8fw2Y0BX7W7OrLZAKb/v35/hOM5NtUqRp30roYRJhYMMf79QQH/jlSAQy4O/gB7BYhSDD5Vf8OqSnpSAwazFoF8TapzXiarriKRbK/wbOevOTyWcREhifORyvrBmvXbn6Ws+/GI6Zhhm/iDmlzyORkthpuuT5WXQUhMYY4VCfmIQwbzyQZVLZ8IuOMmFbGhpmmT1VoiX1biPqwZag==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6hr446joEFBlPq6q4UFiN6kmlbtXlt7jzYzXMNkEwjY=;
- b=FK+0+NfEDldxu9F1+dB5qFoTjql4TsSaKVlH7hQPzrqzgdN2ZGqkfSQKWzC4viU+ITK4+wuguFLjJoEl7wba2CssbpBF7Q/AJPhbZl4p6Ji3o2tCKvkvGnSG7jp0EbVBj6CWk31xRltFeinqjxrA+biV/Dtn/Wuju23JPzOU5/A=
+ bh=t+pXX75RfPoqHCOgDebB9Q8v3ftGQB+L7ZVkchNr5fo=;
+ b=NcUTzQhD+qvufz04oA025L38nqDzCrS+RA8J7uoSQwfNLalAPV8d9RjGKZkYQylQSiSDlF6hkTZtyRjpGImz6jNIdz5zOkd/9a0tXqtAWuoI3WzIUqw4Mjrlu4tU7pX39QZQmMfSIQE28rSbuoXBibH8VWgC0TnC5QAZUIwkf2s=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from DS4PR12MB740486.namprd12.prod.outlook.com (2603:10b6:8:4be::21)
- by BY5PR12MB4324.namprd12.prod.outlook.com (2603:10b6:a03:209::10) with
+ by CH4PR12MB840224.namprd12.prod.outlook.com (2603:10b6:610:51a::24) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
- 2026 09:16:57 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Tue, 15 Dec
+ 2026 09:40:11 +0000
 Received: from DS4PR12MB740486.namprd12.prod.outlook.com
  ([fe80::7c61:8be6:5f57:543]) by DS4PR12MB740486.namprd12.prod.outlook.com
  ([fe80::7c61:8be6:5f57:543%2]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 09:16:56 +0000
-Message-ID: <07804812-02c7-4ca5-9e16-a3119c5d1848@amd.com>
-Date: Tue, 15 Dec 2026 14:46:45 +0530
+ 09:40:10 +0000
+Message-ID: <0703e3e2-e20f-4eb4-83cd-70fc2cd7e7a7@amd.com>
+Date: Tue, 15 Dec 2026 15:10:00 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v4 6/8] net: xilinx: tsn: add the endpoint RX
+Subject: Re: [PATCH net-next v4 7/8] net: xilinx: tsn: add the endpoint TX
  data path
 To: netdev-bot+sashiko@kernel.org, srinivas.neeli@amd.com
 Cc: nagadheeraj.rottela@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -85,15 +85,15 @@ Cc: nagadheeraj.rottela@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-rt-devel@lists.linux.dev, git@amd.com, neelisrinivas18@gmail.com
-References: <20261113-patches_v2_external-v4-6-56bb26f042a4@amd.com>
- <179492128674.3136.6421836248333363912@kernel.org>
+References: <20261113-patches_v2_external-v4-7-56bb26f042a4@amd.com>
+ <179492128844.3136.901676801121295751@kernel.org>
 Content-Language: en-US
 From: "Neeli, Srinivas" <srneeli@amd.com>
-In-Reply-To: <179492128674.3136.6421836248333363912@kernel.org>
+In-Reply-To: <179492128844.3136.901676801121295751@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5PR01CA0004.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:174::6) To DS4PR12MB740486.namprd12.prod.outlook.com
+X-ClientProxiedBy: MA5PR01CA0104.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:1d1::13) To DS4PR12MB740486.namprd12.prod.outlook.com
  (2603:10b6:8:4be::21)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
@@ -105,77 +105,77 @@ List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PR12MB740486:EE_|BY5PR12MB4324:EE_
-X-MS-Office365-Filtering-Correlation-Id: 949967e6-e05e-4231-85c3-08df5a8c2a98
+X-MS-TrafficTypeDiagnostic: DS4PR12MB740486:EE_|CH4PR12MB840224:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8239c90e-8c78-4390-e1d1-08df5a8f6990
 X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|4143699003|5023799004|11063799006|261009223027099003|261021121427099003|261021123027099003|3023799007|261102123227099003|22082099003|18002099003|56012099006|261026140227099003|261022105027099003|261022113327099003|261026121527099003|261028144727099003|261022075727099003|10067099003;
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|5023799004|56012099006|11063799006|4143699003|261009223027099003|3023799007|13003099007|18002099003|22082099003|261022075727099003|261022105027099003|261026121527099003|261102123227099003|261028144727099003|261026140227099003|261021121427099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	o+y4/21akPm+mgPeiFYoqs26rfelXq0dqPHLqX9Ib+g5Hu5//cMjV70pz2eFDDlN3poo6MRldBB1LmN26t3INMGWHUBskVe1KUfB16Ct6WIfhZBFbtLgoh/RU6zvrfYkAnAFrH+x6KDznTDPTTOFTc1NCB+AFPdG7hjcnXd6foj02gAHoccettv7kp5+MBcikjhz+dHkjfBxhCa5bjTiKxRQtXmzeZg5mGKhKQx4m9XDtj9fWEeEz8efh43SS1H4eNmma6tzubr/O74Qz9lF/BMdEfLkBcLOd5cZxEASysg4D7Snl6MfIHRW1/jOauXtzg9n5FYaDeoOOuJkoc8Y/buUGx4H5KMqb7AXDOeZrJnshl3OU+jCOuuEoPpCj7B/2bv7VtOxcxXiweb5eKSIVXTO/w4xSso5vq2zBL8foMYSqxB4veYrPo+WUNk8Y3i6jGVcn3R3cUrSFl/gz2IPyPqd9iSZO6FPFaVjdOeokSfACHCJoeXnrOH1kL1Q3lUYT1DuSsDvClkCVrYP3+jvXsjompNS6X5B6i/6ALRdUM+rQzk+iQzu6w8BiRzlhCNDluKhyTgMQUJzRGRU4cvJOgmi/MEyQ0+dQdDJBdg8pw/BCXV/BSI5bOX5Qr5OA2l+HCCZkrecj4k1e7Acr/dssI3kL+XhglX4U6B3vSS32o8=
+	9ueTW5aRNhAw7bcY99qGZECplnnoNhSFu++D+yk8NvifomGJmbB+Y0ji9u4TTc+iydgwflsZ3WxyBUrBtG8FehNBt/EdHnjZ68FT7Z0fwRLheAOfq75iy2fqAPXEd9cLXVqdIUMG/c/kUT8F2TN/ULGK+8oZ47XcyjMsPNz13L01D86fs1W4rfbYyDPzOD6gcHJsK05eSQwzoX/b+A2L/MTiftG8KkHL0JuBtoA1FU6kFnk5dMVMMH21ezTStu8iElE9ePeRsQkdFKwydGpVEn6d2vZOniqNf+2kn9w9yNtM8ydJRciTOTvhYkRlHgi5RCm66CTgSKlY5rDqIYWblBeHffZFbVWDwrLOpLuy/PxoYOAR/obiiO71SWZX4BqITPp5aK13vQEbEtreCv3KCkVgLBHdRGu58H4zobdeIVwlQdYChv9lFC27AguutnYL8dnzpxYam3mKzK477qeAE3cVzJJbpk7cBbxTualSVReZautkrlU45FJyfGhw4S6Cz/E1BKprsVxdCXd0cis4k78tvchFz9f/mF2b2pUUkgDkDN3x/kvCvvO8xAVtApY10/nBOTjE5T6j66DWQKzA4EF6aymTa1Adk0GSOUR5/xd62Evk1Ea2sAOXwKIUMSvT
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB740486.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(4143699003)(5023799004)(11063799006)(261009223027099003)(261021121427099003)(261021123027099003)(3023799007)(261102123227099003)(22082099003)(18002099003)(56012099006)(261026140227099003)(261022105027099003)(261022113327099003)(261026121527099003)(261028144727099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB740486.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(5023799004)(56012099006)(11063799006)(4143699003)(261009223027099003)(3023799007)(13003099007)(18002099003)(22082099003)(261022075727099003)(261022105027099003)(261026121527099003)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cnNUUnlGZjBBOUh5dFEza2J1SHU3aDJpTStEMEtUMjU2bjBSbS9ETldoK1JF?=
- =?utf-8?B?S1R3ZUREWlJVcHpsV1NiVm9XVkszbHNSU3JhcVFZRlBwdFE3bXppUzdVN1o1?=
- =?utf-8?B?VmNHdG42c0dUUXBoYzdJbDZnS2t6ZUFNSlJSV1Z5RG5kRGtTUFZzcDNZSzhN?=
- =?utf-8?B?dVFZd29BVGpGaHBibWVYUzI2U2FRZVcxMnBKaWh0K096S2c3QXhibm5pRTJl?=
- =?utf-8?B?NndHWFFIUkRPVVRjTVY2bXkvYjVYdFR4RzZjR0VpaWplOERpb2NQOUdtMTA5?=
- =?utf-8?B?VzV1RGtSNFcwSTZ0UlpaVmV4L3I3YWFDa2ovWHJIWE1kWFkwSk5UeEo2ZHh5?=
- =?utf-8?B?d29Ka3ltQUdTSkQ1VDJxb05KZjQ3WHVWQ0FoNGdUalIrcWVoL3BaVHd4ZHZW?=
- =?utf-8?B?UU00dlJCOVhzRW9sdmtVQm05ZHJjYnhPQVAyZzhBcCtpb0RrbUpwdEtucVVB?=
- =?utf-8?B?RjBERWxKSlN5ZFk4ZXNRMC83enRlTTNYTnI0ck1FWW00dkgxa1Y4MUF4bkF3?=
- =?utf-8?B?eHBpYS9VUnJuRkxncG9NZ1Z3ZDlSVFNKSFlielBSNkp2djRIQ3pBQ296SHBZ?=
- =?utf-8?B?SWtGeHN5SGZNM2xzRmJ2OTk3dVN5dFVhQ0Z5VVZ2VHZEaVk5WGNCeHpPRG1Y?=
- =?utf-8?B?cVo3MjVDSGJXVnk3OTlzbVZRNmN3WFRDdExWaldMdTZTTHY5dzJVRXAxRzZ2?=
- =?utf-8?B?VlZNT3kycmhmVFhiL3ZFTXJSK0MwWXl2K2I4K2QvOWkyM3BXSkQ0Y2Q5T2RS?=
- =?utf-8?B?VVRncXByREpJOFhkaUJ2WWw3b0tucFRPVmxnU2pnc1o4bVRoZzRxZ0VxcHp1?=
- =?utf-8?B?TXpydVVyL0VsUy9pZjZPVlJROFJqVjgwVHV0MEgvTDlMcFYyVC9zYndmUjFk?=
- =?utf-8?B?MFUzNk9Dd0ZrMUV2TDJFNjB5NTg5cjB0UUtTTXl2d1ZEcERGa0c5blU4TWxX?=
- =?utf-8?B?R2hNZFE1TkdLWGdSR0ljRE4vZnM4S0VXSFdKakZPaHRYL2U4b2hvbWxiV0tz?=
- =?utf-8?B?ZWRRT2Fxb1BoS2E3dFZNLzVNMVV5R25TYkhTanpxa2ZublhTcHhxZ1FsaVZv?=
- =?utf-8?B?VW5WU0Z6MFRNWFJ4L3FwanQ3K0x5ekcwUFcwRTlYby9ialRYM1dQa1EwWFlE?=
- =?utf-8?B?N3pqeXF4em54OUFTU0VPOTQrRVhIVXcxZGdlQVh0TVRjdnZ5Yzd6cC9aM0xG?=
- =?utf-8?B?OHBmT3pQQzBWMTNzUFpIakRPdjRvV1NuUTc1OHJ4MU9mRW4zNi83WnI3S2g0?=
- =?utf-8?B?Q1N0RU5sSTg1dnRBcUpvTkp2WjlXamFMaGhOejhxY0xIQk9jSy9LSGUrbEtB?=
- =?utf-8?B?eFcvNWVNWmsyZlJlVTdZT0JFOWZMTW10Zllvd0c2ZkF3c1pVTHVmMzQvNldK?=
- =?utf-8?B?Q3VZbWVONVdiK0FVMzFrZUthSStzdWRyTEJqRmwxUzZrb1lySU5LVFR1OXVL?=
- =?utf-8?B?VTVCOW9lNUZ3bzYzYzlrQm1ablVuWk85K1BJUStiMEJhdmpUL0o5OWZZa0xI?=
- =?utf-8?B?Nkw2RjZkb3ZNa3BUcHN5RGUxRnVhZDFCckp3NWEraUxmWjBIckVWdUFDSml6?=
- =?utf-8?B?Q2E4bFhrTUVQUFdlN3ViYUF2VDJXV2Z2eVBVa1k0R2JCZGk1ZUJlL0JnbTYw?=
- =?utf-8?B?QUJyQlNKUTlsZkpUK096OTlXUmpwMzVOVUR5YXdKRXlvMFZWbHNMZExRQXBa?=
- =?utf-8?B?ejd0NFB2cWRrWGhobytRcHZ3T2RsNzU5b2x1QVg3c2VZdzNEWmtxcG5WRkJT?=
- =?utf-8?B?WmtsTWMzQVNHNXFWNzM0UmJMeG1CN0sxMmI3T1VlTXBtaHJzbitEejF3WlF6?=
- =?utf-8?B?VXN2dWozdzh1ME5mMUV5djJuZHFLazJGYmphb2JpaUc0OUpIT0NSdkxHWGNG?=
- =?utf-8?B?VzNwaC96S0ZWZGFnaXFVMG00Uk5LSVpKeEpkWEtEU0dEUk0zelA1bElZSTdP?=
- =?utf-8?B?MGNTbDhPNCsrem5kYk9EVS9obEJVWG8xMitKeVIwdUpqaUYyR1VwZFd1UVFU?=
- =?utf-8?B?RDV3OWVva3FpNmNvM2dyd0JjOU1QenZqQWxNa21aUS9meXdiNG5ITjRTTjBO?=
- =?utf-8?B?QzNNRnNmNHF4cENEUGJ3b3pwTWRzQ3BlY2o3Ylg4dkRnbjNtTjJOUms2Z0ZM?=
- =?utf-8?B?OXpYbytXa2JCWmEzdHVqZS9UdWJLQjA3WE1PcXVLYXE4cGtjVjkwZW1VTHh4?=
- =?utf-8?B?WnpSRWFIUHJvbWMycmxmQklSRDMwL1laZzZOSVZIZ0ZCWnJod0ZNUTdrYWwr?=
- =?utf-8?B?UHc4UUNQeXQxNk8wd2UreDU4bXg5RHVUQnhGR3dLQmNzNHpDYXhNTHVzZU1Y?=
- =?utf-8?Q?doxgp7hPPqa8wEd4kq?=
+	=?utf-8?B?MTIreFJHNjFMcGw5OGZDUUxKRjRRV1B3eHRUNjlBVm9uV3h2NWJKKy85SXBT?=
+ =?utf-8?B?MFJOUE13NzZDRGFKTHFOanAvL3JmSWhGelFVQUVOVUpDRjFBblNrT2RhTzJ1?=
+ =?utf-8?B?SWlTSGNvYmdHaGovcGJWOUt3blRCbkVRRGQ1Y0taK3h4a0JpK0pwL0JFNFNL?=
+ =?utf-8?B?SnJHcndBM3h4dEYwczVnRWorVDJsTGVlcHNScmdiMmsvdFAzUkRsdS9DMXRj?=
+ =?utf-8?B?dVRBRWNqa1hNK2JsQlE0YjVBZGNoNEdUUmtEZzVxYXpPSEFPNitIUm95RExw?=
+ =?utf-8?B?VkI1ZGdwWnNRdUhGOEpKU1RMTHlTV2VvNTl3RGMzY0ZXQlEydlVwZkN3c2xK?=
+ =?utf-8?B?WmJvNkIyOW5LQ0NOSTZ5TExJcnlIZlM4MFllWjNvaVBKRUtMUWZOcnBabzFi?=
+ =?utf-8?B?b3BnamMvZjUxZ040M3pWRk5Lcy85Y1pOTUQweGgvVlN0VlFoSXF1U2gzcnp3?=
+ =?utf-8?B?bTh5MzJrYjJncUd4UTlmSHhTYlRXcnUxd3BiMTNFZW5CaFhabDJhMXc0cWFZ?=
+ =?utf-8?B?ZnBUTVJFTS9Nd00yalNmOHo3VTJuTE02VDRhMzhZeER5bm5IT2RFSXlVRy8r?=
+ =?utf-8?B?ZHpJanpVdUlHUFIvSGg1QlFYaG5FWUpQNlpYbkxtRUw2VTlyNEFPZ3JJT2hQ?=
+ =?utf-8?B?Z1JwLzM5d29KdDk1aVFLc0NILzFyRXRMQXRHRmxXcVAwa05SZWt6ZVVpS05B?=
+ =?utf-8?B?Mis4WkZmRGhGZGhuS01iekRPdkw1Qlh2K2tEd0RObWY0bUU4QXVDbEpPUk4z?=
+ =?utf-8?B?SDY4MGRqREJXSkRBQVNqS1BqVDlTaTJzQnVvOXRaejBIZU15NWVKaHZ5MlEr?=
+ =?utf-8?B?WFNlV1k0VlMyeWVndGtjOTBwMTRsbU9JZ0x1c0RHK2pvQ0ZVNHYzMFdXVUdJ?=
+ =?utf-8?B?dVJadHJ6ZGd6bzl1KzltRlJ4L3VMKzZxTCtPNkFURW1lbXRPM1FzVHB2cVMr?=
+ =?utf-8?B?MEU4b1VSazloa3YrWmNvMjdoNW5oTmxBYWZ3bzMrOG9FMUQzdFRnb3I1ZVZJ?=
+ =?utf-8?B?VERyYURJSW1uTGNUcVROdXpCbElIWjJyZ1l0RGVjcURQYU1tcTBreXM4bGU4?=
+ =?utf-8?B?dTYyMTFyd3hBTFBDN3F1YlltWXFQRUZkbFhYS0ltdE1vcDdzTEpaU1pCNjhG?=
+ =?utf-8?B?U2RlcVpXYmdWeU9tSW80R2Z1ZXJFdUVnZ25ZdlhqVmVDbE11cjZqWmExaWl0?=
+ =?utf-8?B?c3EwekNjc0VqVUpUbzBhWG13TWRXWklBNWRJdWN5UlRXUm5KdkFQQ1VldlNm?=
+ =?utf-8?B?Mkg0bmRaUkxyQThOZlpIZ2hpa1NKbEVuT0NDM0pISnFYeHNwK1p5NExDOU5o?=
+ =?utf-8?B?YmNZcUd1SndaekxSTVBOaW9HTUI1aFNWMFhjc2pMbDdUZ0o3TnJpMEdyazZz?=
+ =?utf-8?B?OC84QW1Ld2lLVnVwWlM5QmpiOGNIanRCaWlGR1Zyd2J0L21zQUYrWjhYSFR0?=
+ =?utf-8?B?cjY1cnFEcWNrWjN5Y3E1YUpXamszcEdjbGdkTjdvSlZTNHNIMkVyTnJWeW5E?=
+ =?utf-8?B?ZnFGMk1RaXBZZ0xFU3Q5U0ppZ2V3LzU3ZTRiZDhFM09qdC90NHdxN3JJY2Rn?=
+ =?utf-8?B?TDY4aFYwcDlTcFQ3V21qSEtXM0ROTDFhZCtlNGM2Y1p6bHFMN3BGay9jRFdZ?=
+ =?utf-8?B?WTFDZFV6SGxSY29ldEdpSGRxL3VlOXpzN0NIVDRHcEFRQlBLb1pLUXdBaXpz?=
+ =?utf-8?B?SHdPVzIxcEhpUG5QVWNEcmZTUkNXNjVqOXRuamRzSnFkSDVMajBJNEFGdHE4?=
+ =?utf-8?B?QlVlRHdSa0c0UXNMdDF5SEgxRTFCREsycEJ3YnM1MGw3MDlXcjlxWlppc3Ba?=
+ =?utf-8?B?U0ZWYm12TW12eFJXQ21KZWxPY3ZIUkoyZFRSTHZiZW16RHRkaVM0TmdhZUs4?=
+ =?utf-8?B?dWVvbkpmOUpEVGVpQW55ajRZQzZOQWV1M05uMmRFbis2VFFVZmNiQ1BkSTB0?=
+ =?utf-8?B?bkJQeGpqLzRiWXlvQ3NrelNHZThFSzVYSkQrMG1oSnhyN3ExTG5ZZi9pdmdY?=
+ =?utf-8?B?SEYxWlM4elNTbzBmcHFlSWZ3dTJQa3hVRDBPSGlQbm9yWWh2VUk1aU42RTNo?=
+ =?utf-8?B?VWhHY1JaRGc0S0dneU9qdi9SUENJTldpZWVHMzA2RjIyTWRRNllDM1JVdEpo?=
+ =?utf-8?B?a3JKSFZUb2JYR0xCZDJZUEVDb1lXOExJK0NEaytic1BmWFJtWU9Wd3AvRnJE?=
+ =?utf-8?B?K0JaQnNxYjBXT09PT1EyanVTM0ZxMVhMRWg0bGJKU29oN3gyQ1hUeDlrUDZl?=
+ =?utf-8?B?SmlzL1RmSjN4aVNKUFBnSnFjVHBVSE1PR2h2UXlXek9sc1lNd0ZTekgrcTBR?=
+ =?utf-8?Q?QibtGggh7rWUohdBnr?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 949967e6-e05e-4231-85c3-08df5a8c2a98
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8239c90e-8c78-4390-e1d1-08df5a8f6990
 X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB740486.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:16:56.7399
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:40:10.8680
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /U3xk9qf9RfiTHtPwp2WJ3EVpjpPBaHvZLKQCDrq6Gg/CCI/rti+bl3YiIexM2T0
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4324
+X-MS-Exchange-CrossTenant-UserPrincipalName: VDSHpurCJaeSbNXBKe4dq1QupuOfom8ZCQTTHxT6+WA8gi6mvnD+ZFgI46F088gB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR12MB840224
 
-Hi bot,
+Hi,
 
 On 11/17/2026 6:44 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
+> Thank you for your contribution! Sashiko AI review found 6 potential
 > issue(s) to consider.
 >
-> Critical: 0 · High: 0 · Medium: 2 · Low: 2
+> Critical: 0 · High: 1 · Medium: 3 · Low: 2
 >
 > If you believe none of the issues are legitimate, please reply to each
 > issue of Medium severity or higher and explain why the AI is wrong.
@@ -183,378 +183,453 @@ On 11/17/2026 6:44 PM, netdev-bot+sashiko@kernel.org wrote:
 > know by including "pw-bot: cr" as a separate line at the end of your reply
 > (one such reply per series is enough).
 >
-> - [Medium] In drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c,
->    ep_dma_rx_cb() gets the MCDMA S2MM metadata block (metadata[0] = S2MM…
-> - [Medium] net: xilinx: tsn: RX stall from MCDMA IRQ coalescing in
->    ep_rx_refill()
-> - [Low] The RX path needs the dmaengine provider to support
->    DESC_METADATA_ENGINE, and nothing checks for it.
-> - [Low] The commit message says that refilling from the completion
->    callback "keeps the ring full without a separate refill worker".
+> - [High] ep_start_xmit() takes and releases xchan->tx_lock with
+>    spin_lock_bh()/spin_unlock_bh() at lines 396/404/413/416 and…
+> - [Medium] The TX path assumes every submitted MCDMA descriptor comes
+>    back through exactly one in-order completion callback, with a per-…
+> - [Medium] ep_stop() sets ep->closing and calls
+>    dmaengine_terminate_sync() on every TX channel (line 498) before…
+> - [Medium] net: xilinx: tsn: ep_start_xmit() TX flow control ignores DMA
+>    segment limit
+> - [Low] The commit body covers only TX channel selection, map/submit and
+>    queue stop/wake.
+> - [Low] Several hot-path checks in ep_start_xmit() can never fire, and
+>    the commit message ('The driver consults tx_dma_chan_map[] only to…
 >
 > --
 >
-> net: xilinx: tsn: add the endpoint RX data path
+> net: xilinx: tsn: add the endpoint TX data path
 >
-> This commit adds the RX data path for the Xilinx TSN endpoint driver. RX
-> buffers are posted to every MCDMA RX channel on open and reaped from the
-> dmaengine completion callback, which passes MAC1/MAC2 frames up the stack
-> with __netif_rx() and refills the ring. A per-channel lock and a closing
-> flag keep the refill from racing with teardown.
+> This commit adds the transmit path for the Xilinx TSN endpoint driver.
+> Frames are mapped into a scatterlist and submitted to the MCDMA TX channel
+> for their logical queue, and BQL drives queue stop/wake from the
+> completion callback. It also adds software TX timestamping and reorders
+> ep_stop() so the TX channels are terminated before the queues are
+> disabled.
 >
->> Refill each slot from the completion callback unless the interface is
->> closing, which keeps the ring full without a separate refill worker.
+>> Add the transmit path so the endpoint can send frames.
+>>
+>> Select the TX channel by indexing tx_chans[] with the frame's logical
+>> queue. ep_init_dmaengine() fills that array in logical-queue order, so the
+>> index maps to the channel that queue's descriptors were set up on. The
+>> driver consults tx_dma_chan_map[] only to reject a queue with no mapping.
+>> Map the frame and submit it to that channel. Stop the queue when the ring
+>> runs out of space, and wake it from the completion callback once a slot
+>> opens.
 > [Severity: Low]
-> Is this description accurate? The patch also adds rx_refill_timer.
-> ep_rx_refill() arms it with mod_timer() when a refill leaves the ring
-> empty. ep_rx_refill_timer() then submits descriptors from timer softirq
-> context.
+> This isn't a bug, but the commit message only covers channel selection,
+> map/submit and queue stop/wake. Should it also mention these other changes
+> in the patch?
 >
-> The commit body never introduces the timer or says when it is armed. The
-> teardown paragraph mentions "the timer" as if it had already been
-> described.
+>    - software TX timestamping through skb_tx_timestamp(), plus the new
+>      .get_ts_info = ethtool_op_get_ts_info, which changes ethtool -T output
+>    - BQL accounting through netdev_tx_sent_queue(),
+>      __netif_txq_completed_wake() and netdev_tx_reset_subqueue()
+>    - the reordered ep_stop(), where dmaengine_terminate_sync() now runs on
+>      each TX channel before netif_tx_disable()
 >
-> The timer is only explained in the v2 changelog below the '---', which is
-> dropped when the patch is applied. Could the commit message describe the
-> timer-based retry after an allocation failure?
+> The reasons for the ep_stop() ordering and for the timestamping are only
+> in the v3/v4 changelog below the --- line. That text does not end up in
+> the git history.
 >
 >> diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
->> index 52d2da04a5d88..f179062c7d148 100644
+>> index f179062c7d148..6e2721a74f287 100644
 >> --- a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
 >> +++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
 > [ ... ]
 >
->> @@ -113,6 +136,181 @@ ep_get_desc(struct xlnx_tsn_ep_dma_chan *xchan, int idx)
-> [ ... ]
->
->> +static void ep_dma_rx_cb(void *data, const struct dmaengine_result *result)
->> +{
-> [ ... ]
->
->> +	/* MCDMA metadata: [0] = status, [1] = sideband (TID/TDEST/TUSER), [2..] = app */
->> +	tuser = metadata[1] & TSN_TUSER_MASK;
->> +	rx_len = ep->max_frm_size - result->residue;
-> [Severity: Medium]
-> Should metadata[0] be checked here too? The comment says it holds the S2MM
-> BD status. Only the sideband word in metadata[1] is read, so the
-> RXSOF/RXEOF bits are never checked.
->
-> ep_rx_submit_desc() posts each RX slot as a single buffer of
-> ep->max_frm_size (TSN_MAX_VLAN_FRAME_SIZE, 1522) bytes:
->
->      sg_dma_len(skbuf_dma->sgl) = ep->max_frm_size;
->
-> If a frame longer than that reaches the S2MM channel, the MCDMA continues
-> it into the next BD. That BD completes as a separate dmaengine descriptor.
->
-> On the provider side, xilinx_dma_complete_descriptor() only tests the
-> Cmplt bit and copies the channel-wide chan->err into desc->err. So
-> result->result is DMA_TRANS_NOERROR for both parts. That gives two cases:
->
->    - The head BD has residue 0, so rx_len is 1522. It passes the length
->      check and goes up the stack truncated.
->    - The tail BD starts mid-payload. If rx_len >= ETH_HLEN and its sideband
->      carries port_id 1 or 2, eth_type_trans() reads sender-controlled
->      payload bytes as the MAC header, and then __netif_rx() delivers it.
->
-> Could a remote sender use this to inject an L2 frame built from the payload
-> of an oversized outer frame? That frame would be credited to the port_id
-> of a BD that is not the start of the packet.
->
-> The driver has no ndo_change_mtu, and nothing in the tree sets the
-> MAC/switch maximum frame size. So what stops a frame over 1522 bytes (QinQ,
-> or an 802.1CB R-TAG plus VLAN) from reaching the DMA? This depends on
-> hardware behaviour that can't be confirmed from the tree.
->
-> The commit message also says:
->
->      Drop and count frames with bad descriptor status, an invalid length or
->      no metadata pointer.
->
-> However, the only status check is result->result. That is the channel-level
-> error, not the per-BD status word.
->
-> The later patch "net: xilinx: tsn: deliver endpoint RX frames to DSA user
-> ports" uses this same port_id to pick the DSA user port. So the issue is
-> still there at the end of the series.
->
-> [ ... ]
-   Thanks. I agree that a frame longer than the RX buffer would continue
-   into the next descriptor, and that the driver should drop both parts
-   instead of delivering them as separate frames. The designs this driver
-   supports are built with the MAC maximum frame size matching the MTU,
-   so the hardware does not pass a frame larger than the RX buffer to the
-   DMA, and this case does not occur as long as the two limits are kept
-   the same. We will address the per-descriptor status handling, together
-   with the MCDMA error reporting, in the separate MCDMA dmaengine series
-
-Thanks
-Neeli Srinivas
-
-pw-bot: cr
->
->> @@ -306,9 +524,19 @@ static int ep_init_dmaengine(struct xlnx_tsn_ep *ep)
->>   		rx_allocated++;
->>   	}
->>   
->> +	for (i = 0; i < ep->num_rx_queues; i++) {
->> +		if (!ep_rx_refill(ep->rx_chans[i], false)) {
->> +			dev_err(ep->dev, "RX channel %d: no descriptors armed\n",
->> +				i);
->> +			ret = -ENOMEM;
->> +			goto err_free_chans;
->> +		}
->> +	}
->> +
->>   	return 0;
-> [Severity: Low]
-> Should ep_init_dmaengine() check that the RX channels support
-> DESC_METADATA_ENGINE before arming them?
->
-> xilinx_dma_probe() only sets DESC_METADATA_ENGINE when the DMA node has the
-> optional xlnx,axistream-connected property:
->
->      if (xdev->has_axistream_connected)
->          xdev->common.desc_metadata_modes = DESC_METADATA_ENGINE;
->
-> Without that property, desc_check_and_set_metadata_mode() returns
-> -ENOTSUPP. Then dmaengine_desc_get_metadata_ptr() in ep_dma_rx_cb() fails
-> for every descriptor, so every frame is dropped and counted in rx_errors.
->
-> ep_rx_refill() still returns true in this case, so ndo_open() succeeds.
-> The only sign of the problem is a rate-limited "Failed to get RX metadata
-> pointer" warning.
->
-> Would it be worth adding a dmaengine_is_metadata_mode_supported() check at
-> open or probe time? The new xlnx,tsn-endpoint-ethernet-mac.yaml binding
-> also doesn't say that the MCDMA node needs this property.
->
-> [ ... ]
->
->> @@ -113,6 +136,181 @@ ep_get_desc(struct xlnx_tsn_ep_dma_chan *xchan, int idx)
->>   	return xchan->skb_ring[idx];
+>> @@ -311,8 +316,151 @@ static void ep_dma_rx_cb(void *data, const struct dmaengine_result *result)
+>>   	ep_rx_refill(xchan, true);
 >>   }
 >>   
->> +static void ep_dma_rx_cb(void *data, const struct dmaengine_result *result);
->> +
->> +static int ep_rx_submit_desc(struct xlnx_tsn_ep_dma_chan *xchan)
+>> +static void ep_dma_tx_cb(void *data, const struct dmaengine_result *result)
 >> +{
->> +	struct dma_async_tx_descriptor *dma_rx_desc;
->> +	struct skbuf_dma_descriptor *skbuf_dma;
->> +	struct xlnx_tsn_ep *ep = xchan->ep;
->> +	struct sk_buff *skb;
->> +	dma_cookie_t cookie;
->> +	dma_addr_t addr;
->> +
->> +	skbuf_dma = ep_get_desc(xchan, xchan->ring_head & (xchan->ring_size - 1));
->> +	if (!skbuf_dma)
->> +		return -ENOSPC;
->> +
->> +	skb = dev_alloc_skb(ep->max_frm_size);
->> +	if (!skb)
->> +		return -ENOMEM;
->> +
->> +	sg_init_table(skbuf_dma->sgl, 1);
->> +	addr = dma_map_single(xchan->dma_dev, skb->data, ep->max_frm_size,
->> +			      DMA_FROM_DEVICE);
->> +	if (unlikely(dma_mapping_error(xchan->dma_dev, addr))) {
+> [ ... ]
+>
+>> +	scoped_guard(spinlock_bh, &xchan->tx_lock) {
+>> +		skbuf_dma = ep_get_desc(xchan,
+>> +					xchan->ring_tail & (xchan->ring_size - 1));
+>> +		if (!skbuf_dma || !skbuf_dma->skb)
+>> +			return;
+> [ ... ]
+>
+>> +	if (unlikely(result->result != DMA_TRANS_NOERROR)) {
+>> +		DEV_STATS_INC(ndev, tx_errors);
+>> +		dev_kfree_skb_any(skb);
+>> +	} else {
+> [Severity: Medium]
+> What happens to the TX ring after an MM2S DMA error?
+>
+> In the xilinx_dma provider, xilinx_mcdma_irq_handler() only sets
+> chan->err when it sees XILINX_MCDMA_IRQ_ERR_MASK. Descriptors only
+> complete when IOC is set. xilinx_dma_complete_descriptor() stops at the
+> first descriptor whose last segment lacks XILINX_DMA_BD_COMP_MASK.
+>
+> So the descriptors that did complete in that IRQ are the ones reported
+> with an error result. An error IRQ without IOC produces no callbacks at
+> all.
+>
+> ep_start_xmit() sets callback_param to xchan rather than to the per-slot
+> skbuf_dma, so this callback always consumes the ring_tail slot. If one
+> callback never arrives, does every later completion land on the wrong
+> slot? That would unmap and free the wrong skb, and report the wrong length
+> to BQL and tx_bytes.
+>
+> Also, xilinx_mcdma_start_transfer() returns early while chan->err is set,
+> so the channel stays halted. It only recovers when the next
+> xilinx_dma_tx_submit() calls xilinx_dma_chan_reset(). That reset is
+> controller-wide, so it can disturb the RX channels too, and stale entries
+> are left on active_list.
+>
+> Nothing in the driver terminates or resyncs the channel after an error.
+> ep_netdev_ops has no .ndo_tx_timeout, so the TX watchdog is never armed.
+>
+> Once the ring fills, can this queue stay stopped until the interface is
+> taken down and up again?
+>
+> [ ... ]
+   This is the same MCDMA error-path limitation as on the RX side and as
+   replied on v3 [1]. The provider sets chan->err but does not report the
+   error to the client, and it resets the channel only on a new
+   submission, so the TX ring cannot be resynchronised from the endpoint.
+   We will address MCDMA error notification and recovery in a separate
+   MCDMA dmaengine series. Since an MCDMA reset affects the whole core,
+   recovery has to rebuild both the TX and RX rings, and is not handled
+   in this series.
+[1] 
+https://lore.kernel.org/all/0193d8c8-5902-41fc-8469-1f9617a0098f@amd.com/
+
+>
+>>   static netdev_tx_t ep_start_xmit(struct sk_buff *skb, struct net_device *ndev)
+>>   {
+> [ ... ]
+>
+>> +	if (ep->tx_dma_chan_map[queue] == TSN_DMA_CH_INVALID) {
 >> +		if (net_ratelimit())
->> +			dev_warn(ep->dev, "DMA mapping error on RX submit\n");
->> +
->> +		goto err_free_skb;
+>> +			netdev_warn(ndev, "Logical TX queue %d has invalid DMA mapping\n",
+>> +				    queue);
+>> +		goto err_drop_skb;
 >> +	}
->> +	sg_dma_address(skbuf_dma->sgl) = addr;
->> +	sg_dma_len(skbuf_dma->sgl) = ep->max_frm_size;
->> +	dma_rx_desc = dmaengine_prep_slave_sg(xchan->chan, skbuf_dma->sgl,
->> +					      1, DMA_DEV_TO_MEM,
->> +					      DMA_PREP_INTERRUPT);
->> +	if (!dma_rx_desc)
->> +		goto err_unmap_skb;
+> [Severity: Low]
+> This isn't a bug, but can this check ever fire?
+>
+> ep_parse_tx_queue_config() does all of the following:
+>
+>    - rejects queue indices >= num_tx_queues
+>    - rejects duplicate queues through queue_seen
+>    - requires each node to name a valid channel listed in dma-names
+>    - requires count == num_tx_queues
+>
+> So either every logical queue in [0, num_tx_queues) gets a valid mapping,
+> or probe fails.
+>
+> The queue >= ep->num_tx_queues check above looks unreachable too. The
+> netdev has one TX queue per TX DMA channel, and the core caps
+> queue_mapping.
+>
+> The !skbuf_dma branch below looks dead as well. ep_alloc_dma_chan()
+> either allocates every skb_ring[] entry or fails.
+>
+> The commit message says:
+>
+>    The driver consults tx_dma_chan_map[] only to reject a queue with no
+>    mapping.
+>
+> That wording suggests an unmapped queue can show up at runtime. Should
+> these checks be dropped, or the commit message reworded?
+>
 >> +
->> +	skbuf_dma->dma_address = sg_dma_address(skbuf_dma->sgl);
->> +	skbuf_dma->desc = dma_rx_desc;
->> +	dma_rx_desc->callback_param = xchan;
->> +	dma_rx_desc->callback_result = ep_dma_rx_cb;
+>> +	xchan = ep->tx_chans[queue];
 >> +
->> +	skbuf_dma->skb = skb;
->> +	cookie = dmaengine_submit(dma_rx_desc);
->> +	if (dma_submit_error(cookie)) {
->> +		skbuf_dma->skb = NULL;
->> +		goto err_unmap_skb;
->> +	}
->> +	xchan->ring_head++;
+>> +	sg_len = skb_shinfo(skb)->nr_frags + 1;
+>> +	txq = netdev_get_tx_queue(ndev, queue);
 >> +
->> +	return 0;
+>> +	spin_lock_bh(&xchan->tx_lock);
+> [Severity: High]
+> Is spin_lock_bh() safe in ndo_start_xmit here?
+>
+> Documentation/networking/netdevices.rst says ndo_start_xmit may be called
+> with interrupts disabled by netconsole:
+>
+> netpoll_send_skb()
+>    local_irq_save(flags);
+>    __netpoll_send_skb()
+>      HARD_TX_TRYLOCK()
+>      netpoll_start_xmit()
+>        ep_start_xmit()
+>          spin_unlock_bh(&xchan->tx_lock)
+>            __local_bh_enable_ip()
+>              lockdep_assert_irqs_enabled();
+>
+> The driver does not set IFF_DISABLE_NETPOLL, so netconsole can bind to
+> this netdev directly. It can also get here through a DSA user port,
+> because dsa_user_netpoll_setup() sets up netpoll on the conduit, and a
+> later patch in the series makes this device a conduit.
+>
+> With lockdep enabled, this splats on every netconsole transmit.
+>
+> Without lockdep, a pending softirq is still a problem. spin_unlock_bh()
+> can then call do_softirq(), which runs softirq handlers with interrupts
+> re-enabled. That happens inside netpoll's irq-off section, while this CPU
+> still holds the txq _xmit_lock.
+>
+> If NET_TX then runs qdisc_run()->sch_direct_xmit() on the same txq,
+> wouldn't HARD_TX_LOCK spin on a lock its own CPU already holds?
+>
+> The normal xmit path already runs with BH disabled, and the TX completion
+> runs from the DMA tasklet. Would plain spin_lock() (or spin_lock_irqsave())
+> be enough here? The same question applies to the second spin_lock_bh()
+> section around dmaengine_submit().
+>
+> [ ... ]
+>
+>> @@ -343,10 +491,16 @@ static int ep_open(struct net_device *ndev)
+>>   static int ep_stop(struct net_device *ndev)
+>>   {
+>>   	struct xlnx_tsn_ep *ep = netdev_priv(ndev);
+>> +	unsigned int i;
+>>   
+>> -	netif_tx_disable(ndev);
+>>   	WRITE_ONCE(ep->closing, true);
+>> +	for (i = 0; i < ep->num_tx_queues; i++)
+>> +		dmaengine_terminate_sync(ep->tx_chans[i]->chan);
 >> +
->> +err_unmap_skb:
->> +	dma_unmap_single(xchan->dma_dev, addr, ep->max_frm_size, DMA_FROM_DEVICE);
->> +err_free_skb:
->> +	dev_kfree_skb(skb);
->> +	return -ENOMEM;
->> +}
->> +
->> +static bool ep_rx_refill(struct xlnx_tsn_ep_dma_chan *xchan, bool arm_timer)
->> +{
->> +	int avail, i;
->> +
->> +	scoped_guard(spinlock_bh, &xchan->rx_lock) {
->> +		if (READ_ONCE(xchan->ep->closing))
->> +			return false;
->> +
->> +		avail = CIRC_SPACE(xchan->ring_head, READ_ONCE(xchan->ring_tail),
->> +				   xchan->ring_size);
->> +		for (i = 0; i < avail; i++) {
->> +			if (ep_rx_submit_desc(xchan))
->> +				break;
->> +		}
->> +		dma_async_issue_pending(xchan->chan);
->> +
->> +		if (i > 0 || xchan->ring_head != READ_ONCE(xchan->ring_tail))
->> +			return true;
->> +
->> +		if (arm_timer)
->> +			mod_timer(&xchan->rx_refill_timer,
->> +				  jiffies + EP_RX_REFILL_RETRY);
->> +	}
->> +
->> +	return false;
->> +}
->> +
->> +static void ep_rx_refill_timer(struct timer_list *t)
->> +{
->> +	struct xlnx_tsn_ep_dma_chan *xchan = timer_container_of(xchan, t,
->> +							       rx_refill_timer);
->> +
->> +	ep_rx_refill(xchan, true);
->> +}
->> +
->> +static void ep_dma_rx_cb(void *data, const struct dmaengine_result *result)
+>> +	netif_tx_disable(ndev);
+> [Severity: Medium]
+> Can ep_start_xmit() still run while this loop terminates the TX channels?
+>
+> The TX queues are still enabled at this point. __dev_close_many() has
+> called dev_deactivate_many(), but that only quiesces the qdisc paths.
+>
+> __dev_direct_xmit() is used by PACKET_QDISC_BYPASS and by AF_XDP generic
+> xmit. It checks netif_running() before taking HARD_TX_LOCK. After that it
+> only checks netif_xmit_frozen_or_drv_stopped(txq).
+>
+> So a sender that passed the running check can reach ep_start_xmit() and
+> call dmaengine_submit() and dma_async_issue_pending() on a channel that is
+> being terminated. Documentation/driver-api/dmaengine/client.rst calls
+> that undefined. Also, xilinx_dma_terminate_all() resets the channel and
+> sets chan->idle without holding chan->lock.
+>
+> xilinx_dma_free_descriptors() drops the queued descriptors for the
+> [ring_tail, ring_head) slots without running callbacks, so ring_tail does
+> not move.
+>
+> When the newly submitted frame completes, ep_dma_tx_cb() would consume
+> the oldest terminated slot. It would unmap and consume the wrong skb, and
+> charge tx_packets, tx_bytes and BQL with that frame's length.
+>
+> Moving netif_tx_disable() back to the front would reopen the race from
+> the v4 changelog: a callback that read closing as false could wake the
+> queue after netif_tx_disable(). Would it work to check closing and do the
+> wake both under tx_lock, or to disable the queues both before and after
+> the terminate loop?
+>
+>>   	ep_exit_dmaengine(ep);
+>> +	for (i = 0; i < ndev->num_tx_queues; i++)
+>> +		netdev_tx_reset_subqueue(ndev, i);
+>>   
+>>   	return 0;
+>>   }
+> [ ... ]
+>
+>> @@ -311,8 +316,151 @@ static void ep_dma_rx_cb(void *data, const struct dmaengine_result *result)
+>>   	ep_rx_refill(xchan, true);
+>>   }
+>>   
+>> +static void ep_dma_tx_cb(void *data, const struct dmaengine_result *result)
 >> +{
 >> +	struct xlnx_tsn_ep_dma_chan *xchan = data;
 >> +	struct skbuf_dma_descriptor *skbuf_dma;
->> +	size_t meta_len, meta_max_len, rx_len;
->> +	struct xlnx_tsn_ep *ep = xchan->ep;
->> +	struct net_device *ndev = ep->ndev;
+>> +	struct netdev_queue *txq;
+>> +	struct net_device *ndev;
+>> +	struct scatterlist *sgl;
 >> +	struct sk_buff *skb;
->> +	u32 port_id, tuser;
->> +	u32 *metadata;
+>> +	int sg_len;
+>> +	int len;
 >> +
->> +	skbuf_dma = ep_get_desc(xchan, xchan->ring_tail & (xchan->ring_size - 1));
->> +	WRITE_ONCE(xchan->ring_tail, xchan->ring_tail + 1);
->> +	skb = skbuf_dma->skb;
->> +	skbuf_dma->skb = NULL;
+>> +	scoped_guard(spinlock_bh, &xchan->tx_lock) {
+>> +		skbuf_dma = ep_get_desc(xchan,
+>> +					xchan->ring_tail & (xchan->ring_size - 1));
+>> +		if (!skbuf_dma || !skbuf_dma->skb)
+>> +			return;
 >> +
->> +	dma_unmap_single(xchan->dma_dev, skbuf_dma->dma_address,
->> +			 ep->max_frm_size, DMA_FROM_DEVICE);
+>> +		skb = skbuf_dma->skb;
+>> +		sgl = skbuf_dma->sgl;
+>> +		sg_len = skbuf_dma->sg_len;
 >> +
->> +	if (result->result != DMA_TRANS_NOERROR) {
->> +		if (net_ratelimit())
->> +			dev_warn(ep->dev, "RX DMA transfer error %d\n",
->> +				 result->result);
+>> +		dma_unmap_sg(xchan->dma_dev, sgl, sg_len, DMA_TO_DEVICE);
 >> +
->> +		dev_kfree_skb_any(skb);
->> +		DEV_STATS_INC(ndev, rx_dropped);
->> +		DEV_STATS_INC(ndev, rx_errors);
->> +		goto submit_new;
+>> +		skbuf_dma->skb = NULL;
+>> +		WRITE_ONCE(xchan->ring_tail, xchan->ring_tail + 1);
 >> +	}
 >> +
->> +	metadata = dmaengine_desc_get_metadata_ptr(skbuf_dma->desc,
->> +						   &meta_len,
->> +						   &meta_max_len);
->> +	if (IS_ERR_OR_NULL(metadata)) {
->> +		if (net_ratelimit())
->> +			dev_warn(ep->dev, "Failed to get RX metadata pointer\n");
+>> +	ndev = skb->dev;
+>> +	txq = netdev_get_tx_queue(ndev, skb_get_queue_mapping(skb));
+>> +	len = skb->len;
 >> +
+>> +	if (unlikely(result->result != DMA_TRANS_NOERROR)) {
+>> +		DEV_STATS_INC(ndev, tx_errors);
 >> +		dev_kfree_skb_any(skb);
->> +		DEV_STATS_INC(ndev, rx_dropped);
->> +		DEV_STATS_INC(ndev, rx_errors);
->> +		goto submit_new;
+>> +	} else {
+>> +		DEV_STATS_INC(ndev, tx_packets);
+>> +		DEV_STATS_ADD(ndev, tx_bytes, len);
+>> +		dev_consume_skb_any(skb);
 >> +	}
 >> +
->> +	/* MCDMA metadata: [0] = status, [1] = sideband (TID/TDEST/TUSER), [2..] = app */
->> +	tuser = metadata[1] & TSN_TUSER_MASK;
->> +	rx_len = ep->max_frm_size - result->residue;
->> +
->> +	if (rx_len > ep->max_frm_size || rx_len < ETH_HLEN) {
->> +		if (net_ratelimit())
->> +			dev_warn(ep->dev, "Invalid RX length %zu (max=%u, min=%u)\n",
->> +				 rx_len, ep->max_frm_size, ETH_HLEN);
->> +
->> +		dev_kfree_skb_any(skb);
->> +		DEV_STATS_INC(ndev, rx_dropped);
->> +		DEV_STATS_INC(ndev, rx_errors);
->> +		goto submit_new;
->> +	}
->> +
->> +	port_id = FIELD_GET(TSN_TUSER_PORT_ID_MASK, tuser);
->> +	if (port_id != TSN_TUSER_PORT_MAC1 && port_id != TSN_TUSER_PORT_MAC2) {
->> +		dev_dbg_ratelimited(ep->dev,
->> +				    "RX dropping unexpected TUSER port_id=%u\n",
->> +				    port_id);
->> +
->> +		dev_kfree_skb_any(skb);
->> +		DEV_STATS_INC(ndev, rx_dropped);
->> +		goto submit_new;
->> +	}
->> +
->> +	skb_put(skb, rx_len);
->> +	skb->dev = ndev;
->> +	skb->protocol = eth_type_trans(skb, ndev);
->> +	skb_checksum_none_assert(skb);
->> +	__netif_rx(skb);
->> +
->> +	DEV_STATS_INC(ndev, rx_packets);
->> +	DEV_STATS_ADD(ndev, rx_bytes, rx_len);
->> +
->> +submit_new:
->> +	ep_rx_refill(xchan, true);
+>> +	__netif_txq_completed_wake(txq, 1, len,
+>> +				   CIRC_SPACE(READ_ONCE(xchan->ring_head),
+>> +					      READ_ONCE(xchan->ring_tail),
+>> +					      xchan->ring_size), 2,
+>> +				   READ_ONCE(xchan->ep->closing));
 >> +}
 >> +
 >>   static netdev_tx_t ep_start_xmit(struct sk_buff *skb, struct net_device *ndev)
 >>   {
+>> +	struct dma_async_tx_descriptor *dma_tx_desc;
+>> +	struct xlnx_tsn_ep *ep = netdev_priv(ndev);
+>> +	struct skbuf_dma_descriptor *skbuf_dma;
+>> +	int queue = skb_get_queue_mapping(skb);
+>> +	struct xlnx_tsn_ep_dma_chan *xchan;
+>> +	struct netdev_queue *txq;
+>> +	int sg_len, nents, ret;
+>> +	dma_cookie_t cookie;
+>> +
+>> +	if (unlikely(queue >= ep->num_tx_queues)) {
+>> +		if (net_ratelimit())
+>> +			netdev_warn(ndev, "Invalid TX queue %d (max %u)\n",
+>> +				    queue, ep->num_tx_queues);
+>> +		goto err_drop_skb;
+>> +	}
+>> +
+>> +	if (ep->tx_dma_chan_map[queue] == TSN_DMA_CH_INVALID) {
+>> +		if (net_ratelimit())
+>> +			netdev_warn(ndev, "Logical TX queue %d has invalid DMA mapping\n",
+>> +				    queue);
+>> +		goto err_drop_skb;
+>> +	}
+>> +
+>> +	xchan = ep->tx_chans[queue];
+>> +
+>> +	sg_len = skb_shinfo(skb)->nr_frags + 1;
+>> +	txq = netdev_get_tx_queue(ndev, queue);
+>> +
+>> +	spin_lock_bh(&xchan->tx_lock);
+>> +	if (CIRC_SPACE(xchan->ring_head, READ_ONCE(xchan->ring_tail),
+>> +		       xchan->ring_size) <= 1) {
+>> +		netif_txq_try_stop(txq,
+>> +				   CIRC_SPACE(xchan->ring_head,
+>> +					      READ_ONCE(xchan->ring_tail),
+>> +					      xchan->ring_size),
+>> +				   2);
+>> +		spin_unlock_bh(&xchan->tx_lock);
+>> +		if (net_ratelimit())
+>> +			netdev_warn(ndev, "TSN TX ring full\n");
+>> +
+>> +		return NETDEV_TX_BUSY;
+>> +	}
+>> +
+>> +	skbuf_dma = ep_get_desc(xchan, xchan->ring_head & (xchan->ring_size - 1));
+>> +	if (!skbuf_dma) {
+>> +		spin_unlock_bh(&xchan->tx_lock);
+>> +		goto err_drop_skb;
+>> +	}
+>> +	spin_unlock_bh(&xchan->tx_lock);
+>> +
+>> +	sg_init_table(skbuf_dma->sgl, sg_len);
+>> +	ret = skb_to_sgvec(skb, skbuf_dma->sgl, 0, skb->len);
+>> +	if (ret < 0)
+>> +		goto err_drop_skb;
+>> +	sg_len = ret;
+>> +
+>> +	nents = dma_map_sg(xchan->dma_dev, skbuf_dma->sgl, sg_len, DMA_TO_DEVICE);
+>> +	if (!nents)
+>> +		goto err_drop_skb;
+>> +
+>> +	dma_tx_desc = dmaengine_prep_slave_sg(xchan->chan, skbuf_dma->sgl,
+>> +					      nents, DMA_MEM_TO_DEV,
+>> +					      DMA_PREP_INTERRUPT);
+>> +	if (!dma_tx_desc)
+>> +		goto err_unmap_sg;
+>> +
+>> +	skbuf_dma->skb = skb;
+>> +	skbuf_dma->sg_len = sg_len;
+>> +	dma_tx_desc->callback_param = xchan;
+>> +	dma_tx_desc->callback_result = ep_dma_tx_cb;
+>> +
+>> +	skb_tx_timestamp(skb);
+>> +
+>> +	spin_lock_bh(&xchan->tx_lock);
+>> +	cookie = dmaengine_submit(dma_tx_desc);
+>> +	if (dma_submit_error(cookie)) {
+>> +		spin_unlock_bh(&xchan->tx_lock);
+>> +		skbuf_dma->skb = NULL;
+>> +		goto err_unmap_sg;
+>> +	}
+>> +	WRITE_ONCE(xchan->ring_head, xchan->ring_head + 1);
+>> +	netdev_tx_sent_queue(txq, skb->len);
+>> +	netif_txq_maybe_stop(txq,
+>> +			     CIRC_SPACE(xchan->ring_head,
+>> +					READ_ONCE(xchan->ring_tail),
+>> +					xchan->ring_size),
+>> +			     2, 2);
+>> +	spin_unlock_bh(&xchan->tx_lock);
+>> +
+>> +	dma_async_issue_pending(xchan->chan);
+>> +
+>> +	return NETDEV_TX_OK;
+>> +
+>> +err_unmap_sg:
+>> +	dma_unmap_sg(xchan->dma_dev, skbuf_dma->sgl, sg_len, DMA_TO_DEVICE);
+>> +err_drop_skb:
 >>   	dev_kfree_skb_any(skb);
+>>   	DEV_STATS_INC(ndev, tx_dropped);
+>>   	return NETDEV_TX_OK;
 > [Severity: Medium]
-> Can this leave received frames stranded when RX traffic is sparse?
+> What happens when the MCDMA segment pool runs out before this ring
+> does?
 >
-> ep_rx_refill() queues up to avail descriptors with ep_rx_submit_desc()
-> and then calls dma_async_issue_pending() once for the whole batch. On
-> the provider side, xilinx_mcdma_start_transfer() sets the channel IRQ
-> coalescing threshold in XILINX_MCDMA_CHAN_CR_OFFSET(chan->tdest) to
-> chan->desc_pendingcount whenever that count is at most
-> XILINX_MCDMA_COALESCE_MAX (24).
+> The driver sets NETIF_F_SG, and skbuf_dma->sgl has room for
+> MAX_SKB_FRAGS + 1 entries. But the stop and wake decisions in
+> ep_start_xmit() and ep_dma_tx_cb() only look at CIRC_SPACE() on the
+> TX_BD_NUM_DEFAULT (64) slot frame ring. That allows up to 62 frames in
+> flight per channel, however many segments each one uses.
 >
-> A refill that queues between 2 and 24 descriptors therefore sets the
-> threshold to that batch size. That happens when several RX
-> completions are reaped before the next refill runs. It also happens
-> when dev_alloc_skb() or dmaengine_prep_slave_sg() fails partway
-> through a batch and a later refill tops up the rest.
+> In the xilinx_dma provider, each channel has a fixed pool of
+> XILINX_DMA_NUM_DESCS (512) segments on chan->free_seg_list.
+> xilinx_mcdma_prep_slave_sg() takes at least one segment per
+> scatterlist entry. With fully fragmented skbs at 18 entries each,
+> 28 frames in flight leave too few segments for the next one. At that
+> point the frame ring is still less than half full.
 >
-> Batches larger than 24 skip the reprogramming. The initial fill of a
-> 128-entry ring is one example. In that case a threshold left over
-> from an earlier small batch stays in the control register.
+> dmaengine_prep_slave_sg() then returns NULL. The frame is unmapped
+> and freed through err_unmap_sg and err_drop_skb, and it is counted as
+> tx_dropped. The queue is never stopped, so the stack keeps handing
+> over frames that fail the same way until completions return segments
+> to the pool.
 >
-> With a threshold of N > 1, the MCDMA only raises the IOC interrupt
-> after N frames have completed. xilinx_mcdma_irq_handler() only logs
-> XILINX_MCDMA_IRQ_DELAY_MASK and does not call
-> xilinx_dma_complete_descriptor(). No delay timeout appears to be
-> programmed either.
+> Nothing leaks and the queue does not stall. But sustained SG traffic,
+> such as zerocopy senders or forwarded paged skbs, sees packet loss
+> where it should see backpressure.
 >
-> If fewer than N frames arrive, they sit in the RX buffers and
-> ep_dma_rx_cb() does not run for them until enough further traffic
-> arrives.
+> Should the flow control account for segments as well as frames? For
+> example, the TX ring could be sized so that ring_size *
+> (MAX_SKB_FRAGS + 1) fits in the provider's pool. Or the stop
+> threshold could reserve the worst-case segment count per frame.
 >
-> The refill timer does not cover this case. ep_rx_refill() returns
-> true because descriptors are still outstanding, so rx_refill_timer is
-> never armed.
->
-> Much of the traffic on a TSN endpoint is low rate: ARP, PTP and other
-> control frames. That can mean unbounded RX latency or a queue that
-> looks stalled.
->
-> Should ep_rx_refill() issue pending after each submitted descriptor?
-> Or does the fix belong in xilinx_dma, for example by completing
-> descriptors on the delay interrupt or programming the coalesce delay
-> timer? This depends on how the MCDMA coalescing behaves, so could you
-> confirm what the hardware does here?
->
+> Alternatively, should a prep failure with frames still in flight stop
+> the queue and return NETDEV_TX_BUSY, and rely on ep_dma_tx_cb() to
+> wake it?
+   Same as raised on v3 [1]. Exhausting the 512-segment pool needs the up
+   to 62 in-flight frames to average more than 8 scatterlist entries
+   each, while typical frames at the endpoint MTU use one to three. If it
+   does happen, the frame is dropped and counted in tx_dropped, no buffer
+   is leaked, and transmission continues as completions return segments.
+   I would prefer to keep the current behavior.
+
+   [1] 
+https://lore.kernel.org/all/0193d8c8-5902-41fc-8469-1f9617a0098f@amd.com/
+
+Thanks
+Neeli Srinivas
 
