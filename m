@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797310349;
-	b=3rv5i6uvUjRohSJDt1ai1UqBD0sRztOErMvdUdRnhllgL7Om0/JJuX/PkcRaDhJtqJDb
-	 YXe1VQqRYp9gLl33siI64QnqD+c3gsaw2ZBmGdzHB4Y8ouKRP5XTnsg+CcHKfZ1mcfoq1
-	 yqrtxXxCLP5JYvhT2R29+pGAHL3bSWRt3vjutBd/xbsmZ74Mva65nkQFQLuP0zU/tMgcn
-	 tsLj6/ILMYZIEy3VuM8+zg+s7+a+raFH1vAgj0lEP41EEl2fdirZcU+EPOzYNbatbV11c
-	 iQ1bbqYefYe/HquVK31c4+RP3jPj1hU9gtHVB7qujTcQ3VTFn+jKVpk+OqoIhJEiU8w==
+	t=1797313343;
+	b=3PecyfyQ2dOqBVU6drA+NzwUx2aUkLTcn0LFLaqNJIl242yUV6ofhIsw82t57hDLno10
+	 tsf1QBdA/Byz2ZaKvhQ8wtmdOvx52WiSQc+sb4Dc8R19Ulu9pFizOFNlvnx6Pg1IBlVnV
+	 ZCW2cTG+24wa1AnFN2HnH2aJggtqirEAA0kTvwfZfQEENLZBfvcZVztQH2yGzGCcll1AV
+	 onRbsi7XtDfzPk2gFflMykYENcjv5t5vclWqg/g5AG9Fboy/fj7xl4nvU/2O2uPJDwTck
+	 Sa2jf25a/VygfH8pXofQiMMLmjGB4HtTdMyROGil+yw6/AI7VwKSW5lSgWcBKWMtt4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797310349;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=8+Qilv/h8bwxvQaJJx0EYb3Hgc0ze+Lrmsin2eKfpTc=;
-	b=hrmgLNRsuRybMYeW8cQakLSdfC4aRPopVmXhCuXCL2ok0MjKFuPCSzgCGLbO0sML87Lj
-	 v15yVFF/nINv0F64mB8RIbKHtcc996x+ZU8407X3LvMlB0swQLK9Gg+30cBJ/PElReB9y
-	 1zTmotwj3nM7OW2g+Z9z9CjWY1MORx36qFwFs9fXR2Ndn6Y+WALPXFK47zlfAKEHAjRuR
-	 feR47+5YnDsjejEkfWccrMrZmkER3PaIcO9Aff6uiFllbqPTPjuhd1H+I6Y0l2iXf8ZDo
-	 eVAtMY/kF0G7Yev2asKcpztK8UCw/38BhM0u6H8cma6WJDOWMfJYMASKXsEupOug/Qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313343;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bSIfD8NcpVPZgF46tkqyqqMT+HHU2GoT+GlXb3CfenE=;
+	b=PgfEqwH1v1G0qCm6vMRdr1BN/Tgh07pL5xPYRNQZvWqzZY1K4wEyH4vVYtstkwo6xQ5k
+	 sHe3HGmYOee+B26tKuyqQiItmDHih4htUYLozfS8QZ8i43vc5Nb7ZiwpWbXlSkk0XWByu
+	 OvbcSqjind4O5wjxbZdTA16j1xWsGtcCsjDyLWWf9RF28gSIYhlgpzozV7uQJqo2irTD4
+	 kcO4k4xuRuorsF5wQVgYvJuyM9DLZ1ga7W4lixy9+QnObv/O21V+gwqLBXrYh1eRuQ8/U
+	 AZu7Im/xZ2WAYQnDwP4HR/cS3o/j67OAq3gHQCyi1OeFyHTrezIFY4vVa9nODbfOiOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TLFYtD6S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kr3YTN7R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E491606A338;
-	Tue, 15 Dec 2026 04:52:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6635606A31D;
+	Tue, 15 Dec 2026 05:42:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TLFYtD6S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C86D1F00936;
-	Tue, 15 Dec 2026 04:52:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kr3YTN7R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BCC71F00936;
+	Tue, 15 Dec 2026 05:42:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797310348;
-	bh=8+Qilv/h8bwxvQaJJx0EYb3Hgc0ze+Lrmsin2eKfpTc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TLFYtD6SbTrHgTifz9lCkFqoGqm8HiFlpaSjgoOOE/m0ix83sE9hHwlrI1rrb+Pay
-	 qimXdrJLcs5tVuEf2/P6ckK5EvJbIyiT43GsLpKfXxO58Q43Es0mZAxUuRimmNUsmy
-	 yh5TRXMvQnwNXF1tD3U69oHusWvQwy9I88/0ZszgRC0c4ZEK7KjuE5Qkhe3UN3cSJt
-	 1xIJzmAYwyA8BLIc+y6pNVdWyosNg4CpnVtN3zDQN7YhJ1KB9IsE/3EC26bQBheCBo
-	 Ml8fhRJmjcW3WgWKfCQei2b2smgm7YCIuZMMhhfMKQjRggnAkJtMxuFt88GFpVW0N4
-	 UxECYiQuqmhsw==
-Date: Mon, 14 Dec 2026 20:52:27 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Lukas Beckmann <lbckmnn@mailbox.org>
-Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Ard Biesheuvel <ardb@kernel.org>, linux-crypto@vger.kernel.org,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-rt-devel@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH 0/2] lib/crypto: x86/sha2: Limit FPU sections to 4 KiB
-Message-ID: <20261215045227.GD2830@sol>
-References: <20261213-b4-x86-sha-fpu-chunking-v1-0-2e5de73b7e92@mailbox.org>
- <20261213184619.GA2106@sol>
- <ax-nJgz1ks7sE82U@lukas-arch>
+	s=k20260515; t=1797313342;
+	bh=bSIfD8NcpVPZgF46tkqyqqMT+HHU2GoT+GlXb3CfenE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kr3YTN7RXL6Ba7ejyBdj1jpYi3/ZJdplCtyB9F7xJ6fPSBNY/ZBbZUPDOohVbjBHR
+	 /ipYEVzp/LYaJ+kh37FX3Zemj0fP/HPO82g1EH6FCGMqff31Uhge4NMe3jsB9eOgKh
+	 +LYcz8v6lccGT0gbAT34NfZFHIZbv2/uqFz+XE3Op6OC54UOuLJWfc3PSeHG7sgSgp
+	 FIF3Tr2eyOrIWJ5s35pHM24QXj6oPw4lDyOc0zNqELtrKLvXtjkjvOe5PUHVgkLznB
+	 nhMPNQE0nu5/ncebW+CM2CLYEFHo+GPm7ncaB0SbZEGtD1fTrJDZqHrRHK1gfYstsi
+	 9H1mUmyUu9wWA==
+Message-ID: <sashiko-outbox-270022@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v4 2/2] net: stmmac: fix MAC safety IRQ storm before
+ handler registration
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261214-safety_fix-v4-2-46e0555123c9@oss.qualcomm.com>
+References: <20261214-safety_fix-v4-0-46e0555123c9@oss.qualcomm.com>
+ <20261214-safety_fix-v4-2-46e0555123c9@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -61,129 +61,237 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ax-nJgz1ks7sE82U@lukas-arch>
+Date: Tue, 15 Dec 2026 05:42:21 +0000
 
-On Mon, Dec 14, 2026 at 09:26:57AM +0100, Lukas Beckmann wrote:
-> On Sun, Dec 13, 2026 at 10:46:19AM -0800, Eric Biggers wrote:
-> > [ +Cc x86@kernel.org ]
-> > 
-> > On Sun, Dec 13, 2026 at 06:59:21PM +0100, Lukas Beckmann wrote:
-> ...
-> > > 
-> > > Throughput was tested on a (PREEMPT_RT) system with an Intel Atom
-> > > x7425E. Since the existing benchmark is capped at 16KiB (only 4 chunks),
-> > > the 1MiB length was added locally. The CPU frequency was fixed to 2 GHz.
-> > > In general there seems to be a slight performance decrease.
-> > > 
-> > > Throughput (median of 9 runs) in MB/s: 
-> > > 
-> > >        SHA-256 (SHA-NI)    SHA-256 (AVX2)   SHA-256 (SSSE3)
-> > >     len   before  after     before  after     before  after
-> > >      64      307    305         93     93         80     79
-> > >     128      496    495        136    136        112    112
-> > >     256      718    718        174    174        140    140
-> > >      4K     1235   1235        235    235        184    184
-> > >      1M     1297   1294        239    238        187    187
-> > > 
-> > >         SHA-512 (AVX2)  SHA-512 (SSSE3)
-> > >     len  before  after    before  after
-> > >      64     139    138       117    115
-> > >     128     157    156       129    129    
-> > >     256     223    223       181    180
-> > >      4K     370    370       291    291
-> > >      1M     382    381       303    303
-> > > 
-> > 
-> > Thanks.  It's annoying that x86 kernel-mode FPU is non-preemptible
-> > (compared to arm64 where it's preemptible), even on PREEMPT_RT.  And of
-> > course the vast majority of users of hashing in the kernel don't pass
-> > lengths that run into this.  But sure, I guess we do need to limit
-> > these, due to the use cases you mentioned.  It's been done for some of
-> > the algorithms already, but others including SHA-* have never had it.
-> >
-> Yes, adding the chunking here felt a bit "wrong" to be honest. At least
-> for the SHA-256 and SHA-512 functions, I think realtime workloads are
-> able to isolate themselfes from the existing callers with CPU isolation,
-> but there probably should be some upper limit.
-> 
-> > Do you think 4 KiB is the right number (3.1 μs at 1235 MB/s SHA-256, or
-> > 11.0 μs at 370 MB/s SHA-256)?  Some of the existing code uses 4 KiB, but
-> > I think it was fairly arbitrary, and it doesn't really account for how
-> > fast these algorithms actually are when acceleration is available.
-> > 
-> > You cited gf128hash_blocks_x86() using 4 KiB, but I'm actually bumping
-> > that up to 32 KiB in
-> > https://lore.kernel.org/linux-crypto/20261129200245.146503-1-ebiggers@kernel.org/
-> > 
-> Ah sorry, I started working on this a month ago and missed that during
-> rebasing.
-> 
-> > However, GHASH is typically over 10x faster than SHA-256, and on my
-> > system it will be 39348 MB/s which is only 0.8 μs per 32 KiB (granted,
-> > that's with a desktop CPU with AVX-512; elsewhere it's slower).  So
-> > maybe because of the speed difference, 32 KiB makes sense for GHASH
-> > whereas 4 KiB makes sense for SHA-256.  But there are speed differences
-> > everywhere else too, and the 4 KiB was a guess in the first place.
-> > 
-> > I'm wondering if you have any sort of specific number for the max μs per
-> > non-preemptible section that would be considered acceptable.  If there
-> > was, we could be a bit more methodical in how we set these.
-> >
-> 
-> Yes, that makes sense.
-> 
-> In [1] (the thread regarding the commit I cited) 20 us was proposed as
-> "ballpark upper bound" for this.
-> 
-> On the Atom x7425E at 2 GHz 4096 results in:
-> 
-> Implementation  Throughput  single FPU section
-> 
-> SHA256 (SHA-NI) 1235 MB/s   3.1 us
-> SHA256 (AVX2)   235 MB/s    16.62 us
-> SHA256 (SSSE3)  184 MB/s    21.23 us
-> 
-> SHA512 (AVX2)   370 MB/s    10.56 us
-> SHA512 (SSSE3)  291 MB/s    13.42 us
-> 
-> So SHA256 (SSSE3) is already aligned with the 20 us on this system.
-> 
-> Would you want to use different numbers (depending on the
-> implementation)? E.g. 4 KiB for AVX2 and SSSE3 and a larger size for
-> SHA-NI? 
-> 
-> Throughput probably varies quite a bit between different CPUs so we
-> would need to decide which CPU is the slowest one we size the chunks
-> for. I can run the benchmarks on the CPUs I have access to and also
-> check how much performance improvement a higher chunk size for e.g.
-> SHA-NI even has. At least in the benchmark above, having no chunk size
-> at all for SHA-NI is only about 0.2% (1297 MB/s vs 1294 MB/s) faster
-> than 4096 which is probably still within the run-to-run noise. 
-> 
-> [1] https://lore.kernel.org/all/CAMj1kXGRNCEkTFPGM03h1N+HtOiLVMcm89UJYMZcuWjyFAp5Ag@mail.gmail.com/
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] net: stmmac: XDP reopen leaves safety IRQs armed and races
+  with link-up
+- [Medium] net: stmmac: NULL safety_cfg skips drain and XGMAC gating is
+  inconsistent
+- [Medium] net: stmmac: safety_lock adds per-IRQ overhead and false
+  sharing with state
+- [Low] net: stmmac: missing RXF AMS/UES entries in
+  dwxgmac3_mtl_errors[]
+--
 
-I'll just apply these patches as-is for now.  The overhead of a
-kernel_fpu_end/begin pair is low relative to 4 KiB even with SHA-NI.  So
-these patches are good enough for SHA-{256,512}.  I'd be more concerned
-about adopting the 4 KiB limit for 10-80 GB/s algorithms like CRCs.
+commit 38e1b9f8e39567868082f15974896227c8e33315
+Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
-Also, taking a closer look at what preemptible kernel-mode FPU on x86
-might involve, it seems quite unlikely to come anytime soon.  The state
-is up to 2.6 KB with AVX-512, so x86 can't "just" store a copy of it on
-the stack for the registers to be saved in if the task is preempted,
-like arm64 does.  Extending task_struct by 2.6 KB just for this would be
-very questionable.  That would leave some quite complex and likely still
-unreliable alternatives.
+net: stmmac: fix MAC safety IRQ storm before handler registration
 
-A trick that the arm64 code used to use (before it became properly
-preemptible) was to have the assembly code check occasionally if
-TIF_NEED_RESCHED was set, then exit early.  It's possible, but it adds
-complexity in every assembly function and it's hard to ensure it gets
-tested properly.
+This commit disables and drains MAC safety interrupts during
+stmmac_hw_setup() before IRQ registration, toggles safety features on
+link up and link down, and adds safety_lock to serialize safety register
+accesses with the interrupt handler.
 
-Anyway, I applied both patches to libcrypto-next.
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/driver=
+s/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> index d5bcbd6dfadf0..0c363fff4f0ab 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
 
-- Eric
+[ ... ]
+
+> @@ -713,7 +715,7 @@ static const struct dwxgmac3_error_desc dwxgmac3_mtl_=
+errors[32]=3D {
+>  	{ true, "RPAMS", "MTL RX Parser Memory Address Mismatch Error" },
+>  	{ true, "RPUES", "MTL RX Parser Memory Error" },
+>  	{ false, "UNKNOWN", "Unknown Error" }, /* 15 */
+> -	{ false, "UNKNOWN", "Unknown Error" }, /* 16 */
+> +	{ true, "RXFCES", "MAC RXF Memory Correctable Error" }, /* 16 */
+>  	{ false, "UNKNOWN", "Unknown Error" }, /* 17 */
+>  	{ false, "UNKNOWN", "Unknown Error" }, /* 18 */
+>  	{ false, "UNKNOWN", "Unknown Error" }, /* 19 */
+
+[Severity: Low]
+Should bits 17 and 18 also be populated for MAC RXF address-mismatch
+and uncorrectable errors (RXFAMS and RXFUES)?  Every other MTL memory
+in dwxgmac3_mtl_errors[] defines the full 3-bit CES/AMS/UES triplet,
+and leaving bits 17 and 18 as invalid UNKNOWN entries causes
+dwxgmac3_handle_mtl_err() to log "UNKNOWN: Unknown Error" and omits
+them from ethtool -S.
+
+[ ... ]
+
+> @@ -841,26 +843,107 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, =
+unsigned int asp,
+>  			    struct stmmac_safety_feature_cfg *safety_cfg,
+>  			    unsigned int csr_clk_mhz)
+>  {
+
+[ ... ]
+
+> +	if (safety_cfg) {
+> +		/* 1. Disable and drain ECC interrupt sources */
+> +		writel(0x0, ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
+> +		writel(0x0, ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
+> +		writel(XGMAC_MTL_ECC_CONTROL_MTXED | XGMAC_MTL_ECC_CONTROL_MRXED |
+> +		       XGMAC_MTL_ECC_CONTROL_MGCLED | XGMAC_MTL_ECC_CONTROL_MRXPED |
+> +		       XGMAC_MTL_ECC_CONTROL_TSOED | XGMAC_MTL_ECC_CONTROL_HDMAED |
+> +		       XGMAC_MTL_ECC_CONTROL_RXFED, ioaddr + XGMAC_MTL_ECC_CONTROL);
+> +
+> +		value =3D readl(ioaddr + XGMAC_MTL_ECC_INT_STATUS);
+> +		writel(value, ioaddr + XGMAC_MTL_ECC_INT_STATUS);
+
+[ ... ]
+
+> +		/* All-zero cfg: disable-only path, return without re-enabling */
+> +		if (!safety_cfg->mrxfee && !safety_cfg->tsoee &&
+> +		    !safety_cfg->mrxpee && !safety_cfg->mestee &&
+> +		    !safety_cfg->mrxee && !safety_cfg->mtxee &&
+> +		    !safety_cfg->prtyen && !safety_cfg->tmouten &&
+> +		    !safety_cfg->edpp && !safety_cfg->epsi)
+> +			return 0;
+> +	} else {
+> +		safety_cfg =3D &all_safety_feats;
+> +	}
+> =20
+> -	/* 2. Enable MTL Safety Interrupts */
+> +	/* 3. Enable ECC control based on safety_cfg */
+> +	value =3D XGMAC_MTL_ECC_CONTROL_MTXED | XGMAC_MTL_ECC_CONTROL_MRXED |
+> +		XGMAC_MTL_ECC_CONTROL_MGCLED | XGMAC_MTL_ECC_CONTROL_MRXPED |
+> +		XGMAC_MTL_ECC_CONTROL_TSOED | XGMAC_MTL_ECC_CONTROL_RXFED;
+
+[ ... ]
+
+> +	/* 5. Enable DMA Safety Interrupts */
+>  	value =3D readl(ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
+>  	value |=3D XGMAC_DCEIE; /* Descriptor Cache Memory Correctable Error */
+> -	value |=3D XGMAC_TCEIE; /* TSO Memory Correctable Error */
+> +	if (safety_cfg->tsoee)
+> +		value |=3D XGMAC_TCEIE; /* TSO Memory Correctable Error */
+>  	writel(value, ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
+
+[ ... ]
+
+> @@ -869,10 +952,12 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, u=
+nsigned int asp,
+>  	if (asp =3D=3D 0x4)
+>  		return 0;
+> =20
+> -	/* 4. Enable Parity and Timeout for FSM */
+> +	/* 6. Enable Parity and Timeout for FSM */
+>  	value =3D readl(ioaddr + XGMAC_MAC_FSM_CONTROL);
+> -	value |=3D XGMAC_PRTYEN; /* FSM Parity Feature */
+> -	value |=3D XGMAC_TMOUTEN; /* FSM Timeout Feature */
+> +	if (safety_cfg->prtyen)
+> +		value |=3D XGMAC_PRTYEN; /* FSM Parity Feature */
+> +	if (safety_cfg->tmouten)
+> +		value |=3D XGMAC_TMOUTEN; /* FSM Timeout Feature */
+>  	writel(value, ioaddr + XGMAC_MAC_FSM_CONTROL);
+
+[Severity: Medium]
+Should the status-register drain also run when safety_cfg is NULL?
+All in-tree XGMAC platforms and DT-based DWMAC5 platforms leave
+priv->plat->safety_feat_cfg as NULL, so stmmac_mac_link_up() skips
+draining stale status registers before enabling safety interrupts in
+both dwxgmac3_safety_feat_config() and dwmac5_safety_feat_config().
+Any fault latched during MAC or clock setup will then immediately fire
+a safety interrupt and trigger stmmac_global_err() on link up.
+
+There are also a few gating inconsistencies in
+dwxgmac3_safety_feat_config() for non-NULL partial configs:
+
+- The enable path overwrites XGMAC_MTL_ECC_CONTROL without
+  XGMAC_MTL_ECC_CONTROL_HDMAED and unconditionally sets XGMAC_DCEIE in
+  XGMAC_DMA_ECC_INT_ENABLE, enabling HDMA and descriptor-cache ECC on
+  any non-zero safety_cfg.
+- XGMAC_MAC_FSM_ACT_TIMER is programmed whenever csr_clk_mhz is
+  non-zero without checking safety_cfg->tmouten, unlike
+  dwmac5_safety_feat_config().
+- The all-zero guard checks !safety_cfg->epsi even though epsi is
+  unused in this function, so a config with only epsi set bypasses the
+  disable-only return.
+- Adding mrxfee to struct stmmac_safety_feature_cfg leaves it zero in
+  callers that only populate the existing fields, disabling MAC RXF ECC
+  via XGMAC_MTL_ECC_CONTROL_RXFED.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
+net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 15a3fa41879c2..8ee35a3b0c7aa 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+
+[ ... ]
+
+> @@ -1200,6 +1232,8 @@ static void stmmac_mac_link_up(struct phylink_confi=
+g *config,
+> =20
+>  	if (priv->plat->flags & STMMAC_FLAG_HWTSTAMP_CORRECT_LATENCY)
+>  		stmmac_hwtstamp_correct_latency(priv, priv);
+> +
+> +	stmmac_safety_feat_configuration(priv, true);
+>  }
+
+[Severity: Medium]
+Can XDP reconfiguration on a running interface leave safety interrupts
+armed across stmmac_request_irq() and race with stmmac_mac_link_up()?
+
+stmmac_xdp_set_prog() calls stmmac_xdp_release() and stmmac_xdp_open()
+under rtnl_lock without stopping phylink or calling stmmac_hw_setup().
+stmmac_xdp_release() frees IRQs and halts DMA/MAC without calling
+stmmac_safety_feat_configuration(priv, false), and stmmac_xdp_open()
+calls stmmac_request_irq() without draining safety status first (and
+leaves safety hardware armed on error paths).
+
+Because phylink stays active and phylink_resolve() does not hold
+rtnl_lock, link-up can also re-enable safety hardware during the XDP
+reopen window:
+
+CPU0 (rtnl_lock)                  CPU1 (phylink_resolve)
+stmmac_xdp_set_prog()
+  stmmac_xdp_release()
+    stmmac_free_irq()
+    stmmac_stop_all_dma()
+    stmmac_mac_set(..., false)
+                                  stmmac_mac_link_up()
+                                    stmmac_safety_feat_configuration(
+                                      priv, true)
+  stmmac_xdp_open()
+    stmmac_request_irq()          <-- safety IRQ armed and undrained
+
+If a safety status bit latches during teardown or concurrent link-up,
+stmmac_request_irq() in stmmac_xdp_open() triggers the same safety IRQ
+storm (and RCU stall on PREEMPT_RT) fixed for __stmmac_open().
+
+[ ... ]
+
+> @@ -3152,8 +3186,13 @@ static bool stmmac_safety_feat_interrupt(struct st=
+mmac_priv *priv)
+>  {
+>  	int ret;
+> =20
+> +	if (!priv->dma_cap.asp)
+> +		return false;
+> +
+> +	spin_lock(&priv->safety_lock);
+>  	ret =3D stmmac_safety_feat_irq_status(priv, priv->dev,
+>  			priv->ioaddr, priv->dma_cap.asp, &priv->sstats);
+> +	spin_unlock(&priv->safety_lock);
+>  	if (ret && (ret !=3D -EINVAL)) {
+>  		stmmac_global_err(priv);
+>  		return true;
+
+[Severity: Medium]
+Does taking safety_lock here add per-IRQ overhead and cacheline false
+sharing on the datapath in single-IRQ mode?
+
+When no dedicated sfty IRQ is configured (priv->sfty_irq <=3D 0),
+stmmac_interrupt() calls stmmac_safety_feat_interrupt() on every
+RX/TX/DMA interrupt, executing a spin_lock()/spin_unlock() cycle (or
+rt_mutex acquire/release on PREEMPT_RT) around the MMIO reads.  In
+struct stmmac_priv, safety_lock sits on the same cacheline as
+read-mostly sfty_irq and state, so dirtying safety_lock on every
+interrupt causes cross-CPU cacheline bouncing with stmmac_xdp_xmit()
+and stmmac_xsk_wakeup() reading priv->state.
+
+Serializing the cold stmmac_safety_feat_configuration() transitions
+with disable_irq()/synchronize_irq(), or moving safety_lock to its own
+cacheline, would avoid the datapath regression.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-safety_fix=
+-v4-0-46e0555123c9@oss.qualcomm.com?part=3D2
