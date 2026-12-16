@@ -1,91 +1,91 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431297;
-	b=uNtvpPIqQyL4ixTN1o0SU+GzRRsIThkkqbgYxWJH6+4Ig53AGlEk/CMrNWn7zKTNd1KT
-	 8LUqwDUh8MsiTgCyXBxnK1TzVGgD0/sNQ/d9LUbs+dsJF+B/YyXa8wVstdBAIoX3OyVy2
-	 SH2DPdURl+E/+4l7Ovvn+fwBgNT61x0YptgeQH5vEx9eu8E1x/w/bthgFE1dHy5M2ubA0
-	 ghXuOKtGs6k9kfnfVmdzf8Jw4jlkorSAJkcw7CqbaN63W+x/oU+gVP8p3viRQ5JX9fuwB
-	 OefyYNx5BR/m3I26XT/qBMCyxaBw5JfXsHhrbL/ZgoSXDCQWobEomJQEamMos7p5YcQ==
+	t=1797431733;
+	b=JDvUAZ5bexFkO522Qpsjl/LjLlxWjLrpG2KHboq8FGh3Bl/0faJtumN6Ba1rfy6OHyNh
+	 mbVjezazjjwRcjPnN5Lsm1ltwGx6J4bNTAP2kwcMeCDqFCNN+c4MKXpea0QZcB5jk/oUc
+	 eHqsbIakknAYY5me3JWQ0cOGNFaIG0ExY+mycZdTFfyJKNOGRBtGqnKO7Oa0azP2MoCKp
+	 CSGT1rl9wp/Q+hu5SMo04uaCukwlPGHiHYo7E9nt5URwIEUJW3uSssZYXoRp4ShnJbHw8
+	 PfYEw/r5t0kDQxpvRUW7AQWzkFoRSVNtwP57M8EjsV/l4IfAQmovEQUHWJ6ZW3ZnUwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431733;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
 	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=TVyXjcj5pndnDaT1Ewij1QwictlnawIoJYBVOSRqWQw=;
-	b=iF5is0nBZRAQsQbF+bOIX64xQmcHkmYa7/PfpqD5vky6UOfeKAAtVozu5Pc9qCU1moXD
-	 QtxM3QjrdrriFAr5yZ3c4cJGIVKa12aICFbqwK0PhM9AvKomtR1L8/sptoMQmlJBqpvvt
-	 h23oVHT8KOzSsv9J4mdAQS1Rd+edPajm9b56ZjUeRl35w+V1fN0y1bpfnk6ej/ETkIQnP
-	 yzJUeg8gjnNHvnFOc4008JSx63VhlsWYRO2W9EhdlOhZQ+YbQNShf4O8DmiWf1ZfJHS0z
-	 QQvbclmEEDgiY+p8diONsPgeZee1cvgUI1i38phS1OhJVF+0J3U83RhEsKsP0VaNxCQ==
+	bh=C/L2eoKpXMF4/HpsrsSpPl6Fvla4IpV9pUEb30Meo9w=;
+	b=w3mm5/JB5Qn2cq4OWjjQ7glAcW/mUfle47dDxQeA7e8B72a6+CNMGUL6VilnNRdri1CB
+	 VddFgpZ4cvSwewLCceJMMwTUiTVd6BX7jgNPoPsP9QhTmwawGhF9llyOJZ9JkVL8iM7Xq
+	 agiz+Cfhjr894/QUV7bhxiWj2TR2IwooV/W6KAhNUmF3tKKxAQ1rISupDGPa2gk66C5/f
+	 /VwdpDQ6tBZYbGpL+CANmrgOkTsoewnM/4ofDgCq820jk78yKfVDugOQNNvSPw1Ap6+0C
+	 uV1w6hvCw2ljo+0xKRU+AP0ewBoXOVHuhhAOZQR3lyAN777bUe2ZcINZmT67CpJPq3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CbZrXLBQ;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SLpN9eFf;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7008606A685
-	for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 14:28:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7008606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B3C606A32C
+	for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 14:35:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7B3C606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CbZrXLBQ
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SLpN9eFf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797431296;
+	s=mimecast20190719; t=1797431731;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=TVyXjcj5pndnDaT1Ewij1QwictlnawIoJYBVOSRqWQw=;
-	b=CbZrXLBQ7OcwrQoi4xkQTfuGkl8Q2ad1db072CIDYJTYrJwhILdzi4M7dp2mR06ni+sFCq
-	cVdhsLxwsD9jXzjE6RHuRw/W9ipCpc6EDoAlf4TK5qb5ePZF7SS7bHIUhBikumWUr+UeeI
-	ok94JUpLx3bbmGBgi5blhsO86Zaqx5E=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=C/L2eoKpXMF4/HpsrsSpPl6Fvla4IpV9pUEb30Meo9w=;
+	b=SLpN9eFfB3ViiSE0LFigH/BvA3CtNXps5PZka1NgCdVSeflKYpNBSY4g9IGkqD6RCqqQnj
+	KQ725sV1jLE5S2dpf6qkOgVfYIu44UTg2RmlZjMWRpQX8fjgOHqJo9ssd4tFPaoU9P6rpO
+	LrGvLmJCXCOjZOiWG5y3kKzQvmfQzH0=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-621-wL3qjFQFMVOgMLmjvHN-2Q-1; Wed, 16 Dec 2026 14:28:14 +0000
-X-MC-Unique: wL3qjFQFMVOgMLmjvHN-2Q-1
-X-Mimecast-MFC-AGG-ID: wL3qjFQFMVOgMLmjvHN-2Q_1797431293
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bc3915415dso18622635e9.2
-        for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 06:28:14 -0800 (PST)
+ us-mta-197-Zqm3R7fjOrKkeCIB97xsEA-1; Wed, 16 Dec 2026 14:35:29 +0000
+X-MC-Unique: Zqm3R7fjOrKkeCIB97xsEA-1
+X-Mimecast-MFC-AGG-ID: Zqm3R7fjOrKkeCIB97xsEA_1797431728
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-48e011829easo1310622f8f.3
+        for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 06:35:29 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797431293; x=1798036093;
+        d=1e100.net; s=20260707; t=1797431728; x=1798036528;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TVyXjcj5pndnDaT1Ewij1QwictlnawIoJYBVOSRqWQw=;
-        b=lmCl+YNBZO7H1aASJ1oeWYuovKn8Wk1whIHHPy67h4U9MLYZr5LH3qtzbnND7fr35x
-         VKKBjAGVc5dkXbEml8VTNguEcfzsdoJRjWXM9pHx/VbeCvWHl4wnrcfIhM0qHxYvcifB
-         6cBoNrm82cK/Tox78pd339Rd96QS/y4rMT2xViSKG7nAGx8fPBE0RfwrQCY82grATkO3
-         jis1F0s8sxcelXihkkigRAkVIqLUUNYtek95VRgblyWM3WUfTdt7k9QFcfqM3whvN1Bg
-         a4X2pajuVw67tkrwDAA1wscpdjRF4vL9qrQOdPtUhVWuVqQ7P7Fc4y0fSEneDPEUn22q
-         m29g==
-X-Forwarded-Encrypted: i=1; AL+hErHDCFA2HcppBsqmQAXUIjEpT/Yd7FYOwID+X3eLp+W8K7T28BwVF2gTtlNoLUVIPPDBDVDSuzvFzhEYcghjMg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHU19ZS+us3lhHtYIrchUWvt7Nix37vc9Am3S0JQG5bxQ45kSPx
-	g222RUy4cGQrAeVvqIg7umnCXrqgmjDABcv8kqyRM04lHj2sbWWX8kt3/Un5Q9LepHv4Q/XZbpj
-	0nH7NJFnDMrWmE64uOFZJhcdBjeoSCKHQC2b75ZHIiB+2t+S/QBarZiKWfXhDA4gHDLef
-X-Gm-Gg: AZFdTZcfyPthyV76IOAWg2cbdLNxm2Sww2T8BBhxrwg4qkzCUhic3urDBDeG0irwZGx
-	CsXPKfPKk8H/ERVqjWBYUkp31poOI6fFJOGEWrDdHhwlaIjItU8o7atrmm6q+7pTnpWZBiHP3EJ
-	NhmxNFbaX5AjuASW9miQyeas7vO2y4+0g47yxWMLLBTPOoETKLiGwyq1W3BPKyyjz32B2ewHIwe
-	IO6eW2dAc2lTPDYTYwEnYlzwfuQkyOlsZFV5He63UTpqat5aCh9wT67cpGbTE6sAObwx8ckF+gs
-	nRXILq8Dg2G6PXl0yPuV6d4cbC8EmEh7bAoCjtFDWNv9yphPuU4TNJsE/JRKNzzyqflAZIgNuQd
-	b8DMYBUoeKKLuhnUaUWaOhpigwIWAFOoUExxXj4KVTQVeCntBzCA74nNIts4c2WBsDD+UkYDef2
-	w4ItXUYPZSk4c1bg==
-X-Received: by 2002:a05:600c:4e54:b0:4bb:e25c:e9f6 with SMTP id 5b1f17b1804b1-4bd936c1cc2mr50733705e9.30.1797431293082;
-        Wed, 16 Dec 2026 06:28:13 -0800 (PST)
-X-Received: by 2002:a05:600c:4e54:b0:4bb:e25c:e9f6 with SMTP id 5b1f17b1804b1-4bd936c1cc2mr50732805e9.30.1797431292549;
-        Wed, 16 Dec 2026 06:28:12 -0800 (PST)
+        bh=C/L2eoKpXMF4/HpsrsSpPl6Fvla4IpV9pUEb30Meo9w=;
+        b=e2U9vyTTJs4PPdWvphKj6qGPUyvTwbVH6zmNJjHaMigrpyb84Ivf6BH8S3bt9h8S5+
+         AO6DCNlX5Gvi8maw0BOWC/+xA0CEVZICz7OnMqhjIPqctWsv7BkzItwOMPmZIq/rrgY5
+         ErQW3Yp+rTWVZhlLYBZM9zf+h5fvoYRsdqE9ui8sXwOmBTL8kSmTNoK1vpXPYDa3D2Gk
+         fKyi2QPB19deN3PXBx41VyPc7rckOof8U03sLOz1UNN89LVGnXue9/xswTbqi/bHF/66
+         Os/KS4L60jEV3v9yp0tTxsMCVra23RICGNNWNNRd0PxTBHTAKwSFeauG55NAMmZ95Vx0
+         TCww==
+X-Forwarded-Encrypted: i=1; AL+hErHYOh79Px5AKQ6pHWNZKSess9LI9QKC/gwQVgPgRU/lyAWMdkWxAcLzN4nSP8VPC7Ih8q/M17b7+Hkq3XCbeQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEZqDDhGnspnBdDULeMunK6Scmz1TIcJuy/65LfDWjtfc7JDpgp
+	GiiNVwmpCs0mPBl/xme6p0o9cI8SCDql9ledM5bcQLsw9QZoUk2Aly7lUBouXktepIzJ7X0MmQB
+	/YZBYQVeKOAgUWvNO0qepOK6U2ZUa45RQXIUqTYs6ASSuqKNWM4P1GXXYPh8vtuLts7n0
+X-Gm-Gg: AZFdTZfzlnUJRhR6LYoJp8yednUe7QOIxLVmFbTBdwD3qIN5aDmXO5rIHAU2I24/tgj
+	SKHt795j20Mq0MLT46kSLoZCtkWwemcUKcE6ICnU4IY4Q+QRiYZabL2OKJ0T2AVm0TSAv0Bkw13
+	i2jBMdqnPh41WIMzYt/QLymPncEka3Te7HhbeUeo5lyI0V8BT+6wHfM1Qy2S68esqJ/13H7+hg+
+	Xed9xy0ISrOyT9V9XW9DQlGFMdgGLwFDGBk1Tg5VMy7zrc9qWlD1h+3PAtC9Vec/lsWq8OMOW8c
+	l/8mrHH7wQCz9x8XxTyo+FEj6xJMx2OXOa4GomMqumLZjl+QlebbVdxD2g+le12vWjuWrwHO8dV
+	nEuHV033QIIR/r23IbUcq5Hsl4GXWVcSodg6cZAPliJ6Zl1mMZ0lmAyl3+K6QmHIGwig3SnOorX
+	8z8/F6OR6PKRCRRA==
+X-Received: by 2002:a05:600d:8402:b0:4bd:93ee:fd9e with SMTP id 5b1f17b1804b1-4bd93ef2745mr34986845e9.21.1797431728289;
+        Wed, 16 Dec 2026 06:35:28 -0800 (PST)
+X-Received: by 2002:a05:600d:8402:b0:4bd:93ee:fd9e with SMTP id 5b1f17b1804b1-4bd93ef2745mr34986185e9.21.1797431727889;
+        Wed, 16 Dec 2026 06:35:27 -0800 (PST)
 Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327ac1sm6396795f8f.36.2026.12.16.06.28.10
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f261fsm5916370f8f.46.2026.12.16.06.35.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 06:28:12 -0800 (PST)
-Date: Wed, 16 Dec 2026 15:28:09 +0100
+        Wed, 16 Dec 2026 06:35:27 -0800 (PST)
+Date: Wed, 16 Dec 2026 15:35:24 +0100
 From: Juri Lelli <juri.lelli@redhat.com>
 To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
@@ -102,13 +102,11 @@ Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
 	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
 	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
-Subject: Re: [PATCH v16 09/58] sched/deadline: Keep the deadline of a
- departed constrained task
-Message-ID: <ayKf-d1IUUd_-VR_@jlelli-thinkpadt14gen4.remote.csb>
+Subject: Re: [PATCH v16 11/58] sched: Keep the exec_start of a running task
+ in normalize_rt_tasks()
+Message-ID: <ayKhrLn03NahRkNu@jlelli-thinkpadt14gen4.remote.csb>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <9bc3e33d5f205d12642c5f5ee30e646e8a80ef6b.1797258820.git.mathieu.desnoyers@efficios.com>
- <ayKXK7pWudfW_tlR@jlelli-thinkpadt14gen4.remote.csb>
- <075ed31b-9b33-4f15-9bdc-5eace91034c8@efficios.com>
+ <227e733773bb23bf782cd692cd79eebb1c47b4c3.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -118,58 +116,38 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <075ed31b-9b33-4f15-9bdc-5eace91034c8@efficios.com>
+In-Reply-To: <227e733773bb23bf782cd692cd79eebb1c47b4c3.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: hMjc_KW71R828ebgG8yI2qRGwva7VX8JgzA3Azc2l5A_1797431293
+X-Mimecast-MFC-PROC-ID: gib2phdJlwoQgYlQntTaWguENacNiNWgQnC4LzwwxGE_1797431728
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-On 16/12/26 09:10, Mathieu Desnoyers wrote:
-> Hi Juri,
-> 
-> > On your cover letter question (a boost that starts while the departed
-> > task sleeps): yes, I think its wakeup should start a new period from
-> > the donor's parameters.
-> [...]
-> > So I'd drop the kept deadline when a boost starts on a task with no
-> > parameters of its own, sleeping or runnable. Then both cases behave
-> > the same, as for a task that never had a deadline. Fine as a
-> > follow-up, I don't think it needs to hold this patch.
-> 
-> Thanks for the answer. The next version keeps the boost behaviour as
-> is. The comment above dl_release_params() lists the sleeping case.
-> 
-> > Nit: I got a bit lost in the list of limits in the changelog.
-> [...]
-> > Maybe keep one line in the changelog, and put
-> > the ones about the kept deadline in the comment above
-> > dl_release_params(), where whoever touches this next will look?
-> 
-> Done in the next version, with your comment as you wrote it. The
-> changelog keeps one line that points to it. It also lists two limits.
-> One is new: a task that leaves asleep, comes back and leaves again
-> before it runs holds its bandwidth until its kept next period. The
-> other is the stalled inactive timer handler, which you asked to
-> list.
-> 
-> > Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
-> 
-> Thanks! The code of this patch changed since v16. A task with an
-> implicit deadline now keeps its deadline too. Otherwise a constrained
-> task could come back as an implicit task while asleep, then leave
-> again. That second release would clear the deadline, and a return as a
-> constrained task would start a new period at once. The Sashiko AI review
-> of v16 found this. The title drops "constrained", and
-> dl_release_params() now keeps the deadline in every case:
-> 
->     __dl_clear_params(dl_se);
->     dl_se->deadline = deadline;
-> 
-> Could you tell me if your tag still holds?
+Hello,
 
-Since the code changed, I'd rather look at it again in v17 than answer
-now :).
+On 14/12/26 09:44, Mathieu Desnoyers wrote:
+
+..
+
+> @@ -9381,7 +9381,6 @@ void normalize_rt_tasks(void)
+>  		if (p->flags & PF_KTHREAD)
+>  			continue;
+>  
+> -		p->se.exec_start = 0;
+>  		schedstat_set(p->stats.wait_start,  0);
+>  		schedstat_set(p->stats.sleep_start, 0);
+>  		schedstat_set(p->stats.block_start, 0);
+
+Makes sense. A task that isn't running gets exec_start set when it is
+next picked, so the reset only ever hit the running ones. It was also
+written without the rq lock, so dropping it removes a racy write too.
+
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+
+That said, it feels a bit out of place in this series: it fixes sysrq-n
+for every running task, and the deadline effect is one of several. It is
+already 1/7 of your sysrq-n series, where it fits better. Could you drop
+it from v17? Feel free to carry my tag over there.
 
 Thanks,
 Juri
