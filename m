@@ -1,56 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414023;
-	b=e3OE87UYJQ9oYacPZn2Szdsr32ooboFb1tcVYfsQEAYH3SIz/AgF2lLQcqa2Z6aGgi8+
-	 aWEMSmrOLcvxZhnJh6jJ+X3fRvvVOWeWZG21ZYt6lWtNf3H47BEiK63iCnvdlfwyk9BmK
-	 kCXSOiAw7+vWIWdoEZoQVgwOhkW+wxrCy/H3pxKfhIKNgQY3Q+HEG9ae2/JBGsz7woc+A
-	 qqJvgmT2oKwUdkllmf4eJ+K3rmFybg355M6iomFpP/4wJr9EG9mYPtvllKLIAPBXiM+k8
-	 7G1u7cYhuiwq7cSLGP78hIRyV/cAlryT9FpVlDSXi+xDwJsnLLa+6s8MdCOx528nodQ==
+	t=1797414253;
+	b=4K+uI+2WPw1X8/xDm+bKmUliTQu1ZAsEf8W1ITWVS8W/2uQS4tDq8tJQkkM6EIF1Lr43
+	 zhEzXxJljek/T/GE0U8enN2nKa4mx01zyUCl0YTiJ038yiCMJFY8wA8vdXw2PlregU0yq
+	 jeNQQzzM/iDFc+WO6kES9cxwBUMmFox6S6ij2JuCl7TRf5L9KQgu3O2P6fp/L8KtKU+Tx
+	 PGHsPpGNjmQSXoUDRXDTy/rTWDdN+q1vP7CMhkoxpjeo1MI/40SWFCBhZoa+RYDIOMxh0
+	 uaOuQjabi/7qPqcXkSSKPbnnB0Z3gr0AV9++v09jFko5El2mmoQbtEyVp0zEPVZKoag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414023;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=8zmqK4efN1moTAbhp12Z5HaaIVR96yt5ghn85cf03s8=;
-	b=KUjJCBS1kYpvNNpXaSKD+ijs2zLhHMY+YCC2Reu2Xti1L/3uD7ZH8H/3sFBAzAE0v2ke
-	 RvzVwZ1T/6LdE+pAiCLRjGYhUve+VNXkXDL5uGSzLVT5sxhw/cXScdTin9QXGfPt/Zbfz
-	 4w7MMSXCc2ZPjMgEMhr2tLJA3+Ux8la1hVIZpgpQgmpIOL8ry9I4fExbJbKWAaoVcFu8P
-	 61ksTqPhpn0dOWTG919tE2zTqVtIxLWrIN2u5jeti6JUuEow3u8Rwo3MS0IHONx9CLIpv
-	 KcaWkFQ/If+kWAiO4G3W1ez5kjd757FGPc0joUnX0o84lES5Rs00024jDgw3pkvm3yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414253;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ck/eiLHY5KjVFAvbOR84z47x+njaKDmUrAfCb1AAR28=;
+	b=w2lACXqF6VbOtyWjxTd8B8vktEdTc1AV8p2tSngLH6VUKOSbWOjDE7Rzt3qBxOvyZWVc
+	 39XZ54btow85467p6DBYT9fZZQZNU/XB62lj/Lon1rSgLVbog/F/7rKp41XwynfOj871X
+	 L5Om3MV7W8WJwP7OovRUmI/OMoYh8uGBtPRd9/C0HS+D2ylsNv7otXytBKNwK8/SL6tfT
+	 gmQL1e6iEqjcfLL4gXCF33ooX8Ea0lom9PSTfRrKxbcgOSPdb4lxUETQubFB/0S3jn1B4
+	 R3WfqO6LF+fSahiCZ8F+TgohCl50EeTjWUbCEwTAyw+t14muO29B7u/t6vLYb7Wt4dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCmqtdn6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=magtJ+qd;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C8F5606A31F;
-	Wed, 16 Dec 2026 09:40:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85C6606A321
+	for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 09:44:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A85C6606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCmqtdn6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2B7E1F00936;
-	Wed, 16 Dec 2026 09:40:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797414022;
-	bh=8zmqK4efN1moTAbhp12Z5HaaIVR96yt5ghn85cf03s8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BCmqtdn6KPGAUTe0KBvgsGCqyPbA3AQfBMqWcg0DkETH1Lz7FuFGnFuQuaBiLVSCv
-	 4pYdxY25uxlBMsx864h0jI77HHX1alRR7OECXJ4wIOLEHpryN8MvI5sdyTNxoyqKSl
-	 S4Ad9WSWvhF6VOq4BoSp4EBHu2lbLrGs5jURvBPiFsK4JfZWJYP1ww9a+4ABJcQyE4
-	 lnu5gmJh6/kfh3ySy5+8XOQQMDEO+k79lu2+inCwQ75WEXgwwnUokG49s2w4mSUb3x
-	 5uJz3SkFMS5QZVZ1hV4YDQhtWZ5o1tHWqe9vZaDXiIOX1D//zjLERRStyoAT1y3OHl
-	 sgQ5sG0kgDtfg==
-Message-ID: <sashiko-outbox-272656@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] soc: airoha: Add EN7581 GPIO system controller
- provider
-Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261216092222.125513-1-shanshanzhang711@gmail.com>
-References: <20261216092222.125513-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=magtJ+qd
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e44359a6c7so781561b3a.0
+        for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 01:44:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797414252; x=1798019052; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ck/eiLHY5KjVFAvbOR84z47x+njaKDmUrAfCb1AAR28=;
+        b=magtJ+qdwv8Xnme4P9O4AnX/oYOd+Yflen8qeQEILVU+p8E4A6yMk2wwyZVqbZZtr7
+         3vMpgRJDmhnF7QWMYggbPW0eAPXi8hVe2dgCboBee3p6Jvh+L/wrQIwkC2qrUJJZHyeg
+         yYW8XLXuvU+ejb4g0TBHXumh7umIkPsCCYBzxH7fLZVeh7cyZ6DIbe6kdSz5mIektPHH
+         8DkkfVDLmSiuu26rshMu798+8YOAI5vEQE8m7ml3JSY1mPrU7Lsk++VoITYTHYaJhli/
+         cOt9fZtdkyQgNrgRGh7E0Vs6YhGTW57QjKeqJrRm/N0mMJV9C06r6/bkmrsr0xS3D+6Z
+         nHhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797414252; x=1798019052;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ck/eiLHY5KjVFAvbOR84z47x+njaKDmUrAfCb1AAR28=;
+        b=BjuXSWXVBfEDinSoqnbIydvx6sgplJm5wizFjovQYsLXIftPk/jQ3PyHGVaxcz0lV5
+         mf0aVmbMmwHZiCc6Ui5B27IMfgqBBzSX6q66R3KrH8+OGhGZmXUH3+Cc/af4PDWdYIuI
+         PKMydXpe1VJ7IOTImLM233fH459a8k/eY6hUabtt/OuUFn1Wps2/NuH0zfnVJ+yFKRhx
+         B5mWmlNGNO+rfzx/oLrouEXx01rTTGFFtN4QFvglTZobWRyFer93+yX2An7li2j2GSEP
+         1cwOE13DbNq2ith9QvhFWz6JuTfZjQpo803oPUWT0IyTNo7xTohWs0BQoYLa/84i+UhH
+         onjA==
+X-Forwarded-Encrypted: i=1; AL+hErFX3PtV3VnV/W8rclRJfiyjejFk3g9n31eK9xnvLTSKxwRRfdigcSoQUMS3KOx3aplZRw7pvxfIOf9Xj8Fk3w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFNTbUAPWn7H0RPpGp56PSiG7bbCpeCpsh0tP03+aY1GZastc4j
+	0o9RpGVSvmB9GMY7//hAL43PhFjLtRGUvgpqTr7pR3xjPclfqn/1piE7
+X-Gm-Gg: AZFdTZdWAg9YYpyKfpwZlPUUYZYZDf0o1U0PSm12bbLL4QHDyx7BjD8lIWHqeqKDY9U
+	aQ9F6LCDd3hLs/BfKM423sPdz3BekA9ltkVfNT0Kuo/AXWwLKmcUvcrXODvFn+kkEq+Y3wcbq3V
+	LIjUEC9GsE/l7cGDNJxQNx6u/iVJv+GhuKk9U3nURlnEjL2IUiI1wZtClSUa7dgx65pptf23MVI
+	04KF49uCSP1cXdjSnJ1we33v9RA33c5QMyT80Mgze2kVdK652BMdLFp/ZMO3jlj97edntY6oaPL
+	qALZKyRlYfmPLppG/JbCV1ApxpwZfDgdFilE8goa5GSVxWGDtf7mzDHrKrFfFyOoK6t5yuay5PN
+	tJ33DBxk6RE2zyLDCC/dZ7oo4mLyS48xnnbddc3M7NyPEqPUg7Xq1LfAXXi9bViRq6dJLnp51gd
+	3JeyrQJH1HscmaOOr2oSblM8KR9BvupYA2BnU6G+jDrX4KpwyHB/RNUDqC0TuZskA1fbWpVZqpH
+	t1njsL19HsPQaFNizNzPn0AWhsVY/j8eT3gCpMUZRI389Fpe3ALLrKnx5C9u4a8SeWKB4t1ZECb
+	gjR8FV0DtoiiyoIpfc5DBZRhfpmj44S0RClp/xvK4nqm9E77IFAetfmcDGhRQaipZHBvIPjCzmC
+	+jsDbeoM=
+X-Received: by 2002:a17:90b:4c86:b0:3b9:579d:40bc with SMTP id 98e67ed59e1d1-3b9579d4306mr346494a91.53.1797414251926;
+        Wed, 16 Dec 2026 01:44:11 -0800 (PST)
+Received: from shan-YTG-XXX.. ([209.33.166.175])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9b4bbsm42539625ad.44.2026.12.16.01.43.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 01:44:11 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Thomas Gleixner <tglx@kernel.org>,
+	Radu Rendec <radu@rendec.net>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Cristian Birsan <cristian.birsan@microchip.com>,
+	Joshua Henderson <joshua.henderson@microchip.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Brian Masney <bmasney@redhat.com>,
+	Andrei Pistirica <andrei.pistirica@microchip.com>,
+	Alan Cox <alan@linux.intel.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev,
+	baijiaju1990@gmail.com
+Subject: [PATCH v3 0/3] irqchip/serial: Prepare PIC32 UART for threaded IRQs
+Date: Wed, 16 Dec 2026 17:43:49 +0800
+Message-ID: <20261216094352.137749-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -60,94 +110,60 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 09:40:22 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] soc: airoha: Kconfig allows disabling AIROHA_EN7581_SYSCTL
-  with pinctrl
-- [Medium] soc: airoha: missing airoha,an7589-gpio-sysctl match and
-  Kconfig doc mismatch
---
+The PIC32 UART registers its RX and TX handlers with IRQF_NO_THREAD.
+Their handlers take struct uart_port's spinlock_t, which is a sleeping
+lock on PREEMPT_RT.  The first version only removed IRQF_NO_THREAD so
+PREEMPT_RT could force-thread the handlers.
 
-commit c2b08fc907fc91ea917c4fdc756f5b3ffdd0de95
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+Review pointed out that this change alone is incomplete.  PIC32 UART
+interrupts are persistent level interrupts handled by the EVIC, so a
+threaded handler needs IRQCHIP_EOI_THREADED; the RX close path can
+otherwise deadlock in pic32_uart_stop_rx(); and shutdown can disable
+the UART clock while an IRQ handler is still active.
 
-soc: airoha: Add EN7581 GPIO system controller provider
+Split the fix into three parts:
 
-This commit adds a built-in subsys_platform_driver for the Airoha EN7581
-GPIO system controller to register a raw-spinlock regmap before the
-pinctrl and PWM children probe, and makes PINCTRL_AIROHA default to y on
-ARM64 ARCH_AIROHA.
+1. Set IRQCHIP_EOI_THREADED for EVIC level interrupts so a threaded
+   handler completes before the level interrupt is acked and unmasked.
 
-[ ... ]
+2. Free the UART IRQs before clk_disable_unprepare() so free_irq()
+   synchronizes outstanding handlers while the peripheral clock is
+   still enabled.
 
-> diff --git a/drivers/soc/airoha/Kconfig b/drivers/soc/airoha/Kconfig
-> new file mode 100644
-> index 0000000000000..587f805026faa
-> --- /dev/null
-> +++ b/drivers/soc/airoha/Kconfig
-> @@ -0,0 +1,13 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +
-> +config AIROHA_EN7581_SYSCTL
-> +	bool "Airoha EN7581 GPIO system controller"
-> +	depends on OF && HAS_IOMEM && ((ARM64 && ARCH_AIROHA) || COMPILE_TEST)
-> +	select MFD_SYSCON
-> +	select REGMAP_MMIO
-> +	default ARM64 && ARCH_AIROHA
+3. Remove IRQF_NO_THREAD from the RX and TX handlers and use
+   disable_irq_nosync() in pic32_uart_stop_rx() to avoid waiting for
+   the RX thread while holding the port lock.
 
-[Severity: Medium]
-Can AIROHA_EN7581_SYSCTL be disabled on ARM64 ARCH_AIROHA while
-PINCTRL_AIROHA_AN7581 is enabled?
+The fault interrupt remains non-threaded because its handler is a
+no-op.
 
-Because the option has an unconditional prompt and PINCTRL_AIROHA_AN7581
-does not depend on it, a custom config can set AIROHA_EN7581_SYSCTL=3Dn.
-airoha_pinctrl_probe() then falls back through device_node_to_regmap() to
-of_syscon_register(), creating a regmap with a regular spinlock_t.
+This was found by static analysis; no runtime trace is available and
+no PIC32 hardware was available for runtime testing.  The
+irq-pic32-evic and pic32_uart objects were built with COMPILE_TEST=y
+and CONFIG_PREEMPT_RT=y under W=1 without warnings, and
+checkpatch.pl --strict is clean.
 
-When GPIO interrupts run, airoha_irq_unmask(), airoha_irq_mask(), and
-airoha_irq_ack() acquire that spinlock_t under raw desc->lock, causing
-CONFIG_PROVE_RAW_LOCK_NESTING splats and sleeping-in-atomic bugs on
-PREEMPT_RT.
+Changes in v2:
+- Add the EVIC IRQCHIP_EOI_THREADED prerequisite (patch 1).
+- Free IRQs before disabling the UART clock in shutdown (patch 2).
+- Remove RX/TX IRQF_NO_THREAD and use disable_irq_nosync() in
+  pic32_uart_stop_rx() (patch 3).
 
-Restricting the prompt to "if COMPILE_TEST" (or enforcing a dependency
-from PINCTRL_AIROHA_AN7581) would prevent disabling the provider on native
-builds.
+Link: https://lore.kernel.org/all/sashiko-outbox-266387@kernel.org/
+Link: https://lore.kernel.org/all/20261213132605.233568-1-shanshanzhang711@gmail.com/
 
-[ ... ]
 
-> diff --git a/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c b/drivers/soc=
-/airoha/airoha-en7581-gpio-sysctl.c
-> new file mode 100644
-> index 0000000000000..ca062244aab82
-> --- /dev/null
-> +++ b/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
+ShanShanZhang (3):
+  irqchip/irq-pic32-evic: Set IRQCHIP_EOI_THREADED for level IRQs
+  serial: pic32: Free IRQs before disabling clock
+  serial: pic32: Allow RX and TX IRQ handlers to be threaded
 
-[ ... ]
+ drivers/irqchip/irq-pic32-evic.c |  3 ++-
+ drivers/tty/serial/pic32_uart.c  | 15 ++++++++++-----
+ 2 files changed, 12 insertions(+), 6 deletions(-)
 
-> +static const struct of_device_id airoha_en7581_gpio_sysctl_of_match[] =
-=3D {
-> +	{ .compatible =3D "airoha,en7581-gpio-sysctl" },
-> +	{ }
-> +};
+-- 
+2.43.0
 
-[Severity: Medium]
-Should this match table also include "airoha,an7589-gpio-sysctl"?
-
-The in-tree airoha,an7589-gpio-sysctl.yaml binding defines that compatible
-as a syscon/simple-mfd parent for an7589_pinctrl_driver, which probes via
-airoha_pinctrl_probe() and fetches the parent regmap the same way.
-
-Without a match entry here, AN7589 falls back to of_syscon_register() with
-a regular spinlock_t and hits the same raw-lock nesting bug in the GPIO
-irq_chip callbacks on PREEMPT_RT.  Because probe already derives
-max_register from the resource size, it can handle AN7589's 0x100 window.
-
-Also, the commit message lists only AN7581/AN7563/AN7583 as defaulting to
-y on arm64, omitting PINCTRL_AIROHA_AN7589, which is also implied by
-PINCTRL_AIROHA and now defaults to y on ARM64 ARCH_AIROHA.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216092222.1255=
-13-1-shanshanzhang711@gmail.com?part=3D1
