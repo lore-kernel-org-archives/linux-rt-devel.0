@@ -1,81 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427953;
-	b=RymVD7ip4oB9fes289kklYbeoPcfjk2Xelu+OsEQrwVun+iCSRy+R7rS2Ukhdc0H4mri
-	 6DBHOprBrLgOCSahDnLZjY+jvidQJxoTDadFnqzYJvdUOgAiXCewfZbT6xkgUr/cZ9SwR
-	 98glZdhtMPUIdglqyPxqO+iCdglyoSVFJP6kOUMdYfAelbK2Sm9b2yaWv7YWpKx1nYIqO
-	 TPQ/IXQtGjS7fnRUngyZXlN0bcmXuGgQtd3M+L9I0tK84kepKHhNn/XEw6mehI6H39afB
-	 4WFWh7njqcdhzRgpr0p+i2vxfbMjcTpLl1gWhn5QRQAfNRWfyI5DhZLoYN8CTvfvHIg==
+	t=1797428037;
+	b=lgnZA3lKySnwp6DCM1b1RAcY3TmQUQpckxwLfSg10hWHACm17QvIxoiBE36/vPTQ4HdW
+	 uDgJhtr6GfQmHWw8czuk+ZzN8l4SByCvFy+a4x3kEFdZk7807O/cOsPdZx3W2cxswaulf
+	 /KE6KeP4rzlamltG2uN2xqLbo8LHx1OcZKKqzsLBfcUn/be1PDBzEIkjBWBv0IipE2wQW
+	 APxlhSw8w+UlngBI3mwIAJkXguPf5iIJOsWucafVd2zV1Ws9By4EDG6iErs3iQINKzgiv
+	 a3UsMA5odS6V/z3SgFZ5IXLXO9kETWSymJ6NbHP9ZnWzwtyWv1lTmDpdkkV7VuGyD2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428037;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=1DA2LWz5Cuxd+ftAzBKn25maXq2JyNM10WnAj4WVLcI=;
-	b=qHC7lGENsDg7tp+LswaVS0Xl2YXd0Qg75PZnS56k1Wnm13yIqm7qN0eSk0j8FBqIMRCH
-	 Mm1pmY7b4H3IfxWQ3rTaLddlRijhw790X5c1zNYSFC4sPHl9FHB0kFeGun0p/lAx98R6N
-	 Uht+/XG2jtgTaWxHOOEuTzPs11kthrOPKO80kxcFxTS5w4qMkH6ljSuRvk2slj73S2FTT
-	 5lrIDm4DHbQda7rRQj7ovoMKw9FHxd4GmxwIZa8FFr6l3olkJz9K+TNh1GihDizZPsnx8
-	 LJkG3z6+ql8SXXqVZfMsrH+aIOEL8ertYX41T0pAwk/cOGdip5uvGSa+xnRW2KOcwpg==
+	bh=JH/cBTKByKFoBlcjJe956eEFLJZNNxFWmJlen55plw4=;
+	b=qPdF7jf1joR8z0jyJf4BXBEHN5O583d1WMBs6yaXJcvac1Lbls0Jti6Z/GXifcZEfP5H
+	 UAnfpSsANBT8J/Ehxnr9DF1Ube7Ons0+AbiiVAT9sJA2ifY1K/R8s5tRWdxf7bguc8lPd
+	 ixm4tYGJAWFoYhJhKfSwNX0iIyfWZPtkYajDcsQkZqtHdJMUXPVNGXm9Qb5FbJheqeXJL
+	 UqOVFDzVIuu7qiT5vCv5D10cEc8aNkgZ3wu4U9t5VDfiUqQ+7693Z2Bzej22b/0LiJNvB
+	 D/RCRfaGCAWZFGZ+K0cXDhm/1EkisCo1sIW3L4cQh04rsP+kD+IEg16bzVURXpZ2beg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=EmbuPmZq;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ojilt3pN;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=giv0DUyk;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=UHrFEG+Q;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00476606A321
-	for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 13:32:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00476606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F60C606A31D
+	for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 13:33:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F60C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=EmbuPmZq;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ojilt3pN
-Date: Wed, 16 Dec 2026 14:32:28 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=giv0DUyk;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=UHrFEG+Q
+Date: Wed, 16 Dec 2026 14:33:49 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797427950;
+	s=2020; t=1797428031;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=1DA2LWz5Cuxd+ftAzBKn25maXq2JyNM10WnAj4WVLcI=;
-	b=EmbuPmZqmSIae1r0Znjbc9w/3S78hRlEzoAmYwEb+Jq4L5BSYHo8BZozGF38U3Rcdjusov
-	xSf3LFbBv/uxSX+MqoX/uTdQO0Gn9EUCesANXUEoMpsnkJ+qeTKPOKbChRsA0y63SzKB2i
-	i1ffdk76y6gotwMIrjDSZ905FrGspTYO6DMuCsPtVKFNYrf9o7IlKcszzfr/0w+DnGcSiV
-	RUSAgBF4VEGg3Azwd+4S54kuRP5AfpdlmDyerpARgvDQd5tUXQiNlDosGDVlPVLQjg/VXV
-	QZi1Y6t7N4YlWS4NeEfbgCWR5ELYuRY95YTzaSI08VazKvf69jX2nRaivZmTlA==
+	bh=JH/cBTKByKFoBlcjJe956eEFLJZNNxFWmJlen55plw4=;
+	b=giv0DUyk5I6If/HTRxrwLDOcgepq8CUEsrX2ZhS+R63N+jgK0hkNpk983kk7H2K2Y98oL7
+	IXfjAiTVLtiIKRnq/obl9349csVWuROB2LzJY+e4ShViq5+cQAxgBTUt418QX7DP8KSxZ1
+	IfigQZk/qraLRjuFLUN0fMm+xrSzYczNXtUSgm/b3W1zMwIctuJUYMqn8C743kOE8m5/gm
+	6Z50jBKr8aBv6ZIhyqHwMs4YTgTOHNHUogly4tNU0yk77NZy+emPHX+YHe/Ky0Xx1CA872
+	EzESPZfyAc3qlLpic0TgoGfDzt6Ha9DkVfQ+Ozx6WNNfM5YOnDswrG/ZTdimrw==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797427950;
+	s=2020e; t=1797428031;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=1DA2LWz5Cuxd+ftAzBKn25maXq2JyNM10WnAj4WVLcI=;
-	b=ojilt3pNdfvkZEL1Tdo/f6Kjk/u184bqnDtdtkddmKsFA3fACVYdhWkFUvusYS80Vi0RTW
-	kVKrjL1rr7c4FAAw==
+	bh=JH/cBTKByKFoBlcjJe956eEFLJZNNxFWmJlen55plw4=;
+	b=UHrFEG+QljXGjp5oqhEVxCB1g/MOMk3sUdtvTzoJrg2Zl6sfPQp7Ob2+wDvlrLNEG5VgdE
+	bQRwLyMQw1N1BQAg==
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Cristian Birsan <cristian.birsan@microchip.com>,
-	Joshua Henderson <joshua.henderson@microchip.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Brian Masney <bmasney@redhat.com>,
-	Andrei Pistirica <andrei.pistirica@microchip.com>,
-	Alan Cox <alan@linux.intel.com>,
-	Clark Williams <clrkwllms@kernel.org>,
+To: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Michael Schanne <mschanne@kns.com>,
+	Thomas Gleixner <tglx@linutronix.de>,
 	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
-Subject: Re: [PATCH v3 1/3] irqchip/irq-pic32-evic: Set IRQCHIP_EOI_THREADED
- for level IRQs
-Message-ID: <20261216133228.oFIdlLnp@linutronix.de>
-References: <20261216094352.137749-1-shanshanzhang711@gmail.com>
- <20261216094352.137749-2-shanshanzhang711@gmail.com>
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Todd Leitzel <tleitzel@kns.com>
+Subject: Re: [PATCH v4] Revert "uio: use threaded interrupts"
+Message-ID: <20261216133349.kNtmYUYV@linutronix.de>
+References: <20261125163554.aO63UBKf@linutronix.de>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -87,28 +77,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261216094352.137749-2-shanshanzhang711@gmail.com>
+In-Reply-To: <20261125163554.aO63UBKf@linutronix.de>
 
-On 2026-12-16 17:43:50 [+0800], ShanShanZhang wrote:
-> PIC32 EVIC level/persistent interrupts require the peripheral condition
-> to be cleared before the IFS bit can be acked.  The ->irq_eoi callback
-> writes IFSCLR for that purpose.
+On 2026-11-25 17:35:55 [+0100], To linux-rt-devel@lists.linux.dev wrote:
+> From: Michael Schanne <mschanne@kns.com>
+> 
+> This reverts commit f8a27dfa4b82d442af1c0645a5acc70cc97c67f6.
+> 
+> The patch claims to fix the issue with nested interrupts by using
+> request_threaded_irq(). Should an IRQ be nested, then __setup_irq() will
+> overwrite the primary handler, and the submitted uio_interrupt_handler()
+> will not be called (only the threaded handler).
+> On non-nested interrupts, both handlers are installed and work
+> properly. In forced threaded environments, such as PREEMPT_RT, it
+> results in two threads, adding additional overhead.
+> 
+> Therefore revert the change.
+> 
+> Fixes: f8a27dfa4b82d ("uio: use threaded interrupts")
+> Signed-off-by: Michael Schanne <mschanne@kns.com>
+> Acked-by: Chris Packham <chris.packham@alliedtelesis.co.nz>
+> Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+> Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-This information is based on the comment in pic32_of_init().
-
-> When such an interrupt is handled by a threaded handler,
-
-forced-threaded handler or ONESHOT mode. If it is voluntary threaded
-then it is different.
-
-> handle_fasteoi_irq() masks the interrupt and wakes the thread.  Without
-> IRQCHIP_EOI_THREADED, cond_unmask_eoi_irq() calls ->irq_eoi before the
-> threaded handler has cleared the peripheral condition.  Unmasking the
-> interrupt after the thread completes can therefore retrigger the same
-> level interrupt.
-
-This makes me wonder why this behaviour is not default.
-
-You might want to combine this with IRQCHIP_EOI_IF_HANDLED.
+Greg, could you please apply this one?
 
 Sebastian
