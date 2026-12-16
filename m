@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797460001;
-	b=PNGXxG4bh1Z35UfdN+6FpsBOApGxh57+vhZwd4WUqog6l92ocb1rB0hAjkX7fxo7QrIN
-	 IINw0RvFo1pfiOzzkIWRrk8Dm2jvPFzUOQOTDJDoyeTfeNXElZF9rMb8wzJ6vQygQSfUQ
-	 I1NUnGDS+RIvlELdxQRRrZXnEU0odCRUL7maRhrvmsF8VFFIKFE/vyrBmxFvUVZBxpeLu
-	 4GyEg/vD0RmCjduJHh9ldoxrCAwGwADwDj2AjuCwpaTwXgua1uNzKgN1hskDhgclzkw8i
-	 KpLZs3FRH8F7i587g2Nf/w6unG4DEUJSuu551TiUUFTn0ATtfRadZX6wJkLtoes+2/g==
+	b=CLayPD/j0W8TCg8YZmjFAh8262YmUvd1KYF7gGlMtiwbsr2S7Y54EG/iqKu/zH/bQ8Al
+	 zmN/V85LbHnL1+QShIABMFrdDXUrfmngB80YDk6DYrjPQBsZz/GGKPpdtHoP5XEnYYpGx
+	 O+5a72XJasABD5hHMxXWXIO663JbhYDxGYLaYDWE8wmonGYyq5VTqJjJgxjZbytdcJSiP
+	 VN9SCORX1t0kb5+evUH7kcBAfFYjHqsQhbAYKPZWSgFD+UCkLVevu1PhL1RJNzOj5FEsJ
+	 AzqruB64k+jsN0tzJGfGegyqzvaTnHBH3kY4Q6eOlKb1BgHTVbOtt+Lx/gNv1qb0Nmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797460001;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=F954RB6llHIUWuB3lTC+qCfqNrpwynsZPXha8T99VmI=;
-	b=OafnCF58PXOr8IiaUcporm25xBCORc857fm3RkzVzV4o2/FIzav8GffgpOlsv8qFY4l9
-	 NtJhwdHFA1ECq/EQEG2fMVxnLGV2kg5GKb7R/zHeFGJasDINnnlrAR5lGwYof4WT1EpPq
-	 H2MmV2imO50pP1feyezsf+FFvlfxbAJyUPyzniE8QtreSrUOr45E5+q2CiS279e9WoO6m
-	 FfAHncSYJsQGo0Y0xIuf4XH/affVZBdqtiLWWgbbPuu4fcynTTF2obgbU6YQfMeyiSmrV
-	 lAfNEGgblTNJ/WS9w8WPLLUZmbgHTQC/qGehcDc8yX7/cfnXsEChSd21SYsIrPMSldA==
+	bh=tSd7h/UCA348EoNldr0+sBpWOHHMdclG9QbP03GBM+w=;
+	b=Px/33QD8CK3YfjeTCSh6hyFsFEKAo9b1YlNzTsPsvDKRXZ9/XAVbawBcboh9SSv1Bp0b
+	 VFgY6+rQHxYdTLrVrHMrqo9MMc2trpUK1P3mx4hfsmi3VG4NIFxIDzZlKy9i8+m2wh1tU
+	 s3NKm8ddfh21maW+njNPfE812TUNiuw1gHQ0xf+yRnBMueLossH7cT/6t5DzjrRUURLqs
+	 G87/dF/6JbOjMItHzOSqhYhApRXMRCj0HXF1+3PgniidBiqp4txKcYq2PGfQg1is37txM
+	 pPWAraIQUyUeNER16BzLDOAKLBMLEuxWnbaPer/nmZyTI7+r04ttVl9TpAEATOr8+Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pLiW+x5e;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=GNntAXcW;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F700606A321;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F8DA606A324;
 	Wed, 16 Dec 2026 22:26:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F700606A321
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F8DA606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pLiW+x5e
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=GNntAXcW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797459993;
-	bh=F954RB6llHIUWuB3lTC+qCfqNrpwynsZPXha8T99VmI=;
+	s=smtpout1; t=1797459994;
+	bh=tSd7h/UCA348EoNldr0+sBpWOHHMdclG9QbP03GBM+w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=pLiW+x5esZ/pxG2HeEBbNZZUm5ncrlvyovclE6lFVEV5dhE4hOdGdaxk/gFlj2qst
-	 WxsFy94yPNm6RvAoay4Ls2vzEZwwxmsuQH46Mr9Pm/xbAPrzI+SbLJ8ZJ9SdzooeKm
-	 4Dl8G0mH2bV4Q5sHlbsM7XLYQ+tPg4/4NJ3hovB6nYKnY+U1ogF6My8SXuvHXQKsb1
-	 Sr7AASPDkifQ+rOGBQaeJOJFqePdlZOvtiL/Hr4u/lvumAgzFZ2BfT7lA2GpcCHQr8
-	 neaweinfuxgVNjPV36pwtbWhOjJtqEEyo3cfjZ8b9/QnhqPBaHClxb+hoXCqGcNDMz
-	 BC9tL16Ow17Ug==
+	b=GNntAXcWye+BDd6NlFDLwE6VRVy1g6zgv3qDmiDnXtymgBqHJ9mXMqd7mb/+2j9R+
+	 sC/oaIGcZJ7EbEgnO15Gpy9TwNgly6qVEf6LVqIxiYbKfHRFx9NNSoLYLvTpr5zLDI
+	 6HToq1CuB6MJwfbRfbmh+0ilgy38qji1CtpLUoq5mHLIq32GtxMrGFwblEaUIWMK0x
+	 HJ7C9nLcnGJNX0+IzFbRR2X8Yy64XcIaFgC5eJRzVz6s08jhrS5e0mmSyq4LSEBF3r
+	 JCZoGfkUZrk7jiASwg5G2Fob3JQoKumIQZ+4E/kpOGwbKxrWv06Y0KjvkhUk31uMay
+	 n25TlOppAmTEw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6K5CyNzhRJ;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6K6qwNzhWn;
 	Wed, 16 Dec 2026 17:26:33 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v16 01/58] rtmutex: Pass a deadline donor change down the chain
-Date: Wed, 16 Dec 2026 17:25:55 -0500
-Message-ID: <20261216222630.904622-1-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v16 03/58] sched/deadline: Replenish a throttled task boosted while asleep
+Date: Wed, 16 Dec 2026 17:25:57 -0500
+Message-ID: <20261216222630.904622-3-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-268803@kernel.org>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <fa8684fcfdd77cf35bdf3feb86ac5687a76535e3.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-268803@kernel.org>
+In-Reply-To: <sashiko-outbox-268802@kernel.org>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <c6ffd05c6ca4b6bff30d147de25b0b923be7efa5.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-268802@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -71,23 +71,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can walking the chain unconditionally for any dl_prio() task
-> repeatedly postpone a runnable lock owner's deadline and refill its
-> CBS runtime?
+> Can falling through to replenish_dl_entity() here repay a sleeping
+> task's pre-boost overrun using the donor's parameters and postpone its
+> deadline?
 
-The reply to this question on v15 still holds. The walk refills O from
-its donor: a deadline of now plus the dl_deadline of the donor, and its
-full runtime. On tip, a no-op sched_setscheduler() already does this to
-the boosted task M itself, through __setscheduler_dl_pi(). The caller
-needs the right to change the scheduling of M.
+Yes. v16 refilled the sleeping task from the parameters of its donor.
+Each step of the repayment moved the deadline by the period of the
+donor, in the timer handler.
 
-The next version replaces this patch with "rtmutex: Do not stop the
-chain walk early at a deadline task". That patch keeps this test in
-rt_mutex_adjust_pi(). It does not pass the change of donor down from
-__sched_setscheduler(). Its message gives the reason: proxy execution
-should replace the donor. The code added to the chain walk would then be
-removed again. With equal deadlines, the walk stays bounded by the
-chain, as any walk.
+As Juri suggested, the next version will no longer refill the task
+there. For a boosted task that sleeps, dl_task_timer() will only lift
+the throttle. The timer fires at the start of the next period, so the
+deadline has passed. The wakeup then starts a new period, from the
+parameters of the donor if the task is still boosted, from its own
+otherwise.
 
 Thanks,
 
