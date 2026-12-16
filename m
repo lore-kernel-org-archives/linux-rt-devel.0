@@ -1,81 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420234;
-	b=1AV2GOku+rzDxIQBchY4KM91JabLhdPq2gjQjmfz4lIyKaoxnz/ET1+jlJXnrYvGnSRo
-	 diWwR4WrwTqqtTseIO3E4OO2ZpsuNbO35mpWvjhSXDWdBBpGG+oQy2FLXJXauoEQUaNd4
-	 3+Q8VPcUoqH4m3XM8Au6jWz5QtV9JWMZf7R8h/Ar+gB+Ipkoe9i4vzZsysnnpM3RXEUDz
-	 hI/lH380udqW77P6NJ0T+tIlNxIvykTFSbKLiDsDyBtsSE8/4qdwYjLt/Me2IDXHJntpU
-	 t5lX6QPN30U6lnWYJxa4phoJbLlgJIWwkyMrAXHd0xIB8r8JjbEeOgW0ZVXjohP22Aw==
+	t=1797423455;
+	b=PG6KeBV3qaRvscncVMua+P+355SVvMxApIJOsA8IdACiN4wN2ecNOXZcKUU6dIDaGbKQ
+	 En1X/aZkEtcF5HJ8KWvdzjav9u8dvyGC7TpYqRIMu5q9nW+TlW3iw0HXKu/7ZcrNcY3Jh
+	 sO0+NLGtuzdLbZdP77BFROHyIuCIQUtUfZ7iYhPvrJplTGkcWa9Q7CwIJCRUXh+kxV3uK
+	 Rb5OsMsCgsZgDcsICumeTLpEqbmkp04iCyHUtg4maR6Iy/xHSvUR7wSG39sdhkMSFE7+D
+	 4XPhb3sIVruoBn73eolo05oVXOXruDjKWNr5TD52PcQschW8mOn9KXGeFFj9ZbvDZOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420234;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=/o505xYF/mj+i9AcE0uwFRjrAybCHcA4icnMn0/u2ZE=;
-	b=26L2SAY2kaDQTY5aHH6CBEO9OBWCc3lgmVWiSOs0CnKFRCM/isdjSpwy9mOLlyZQwoe6
-	 GQqweE2csmyOHxlsCv9/y6Cg0m//NXPjuwRjVM1aIkR2SJG10ZT36PeCll3ovfBeoOkSl
-	 6OwpoTUtYQOLcQS0Kw6/CgsU9xq0D+6GMTY2wCFeisuBIr7QnVMRZ0LniD/pkLt6kVfyu
-	 z5RGnUaCWRlwoAh9bEOkJG/vPt7DgDcma1HnBS8hWYXyEp2ojlgj0z6RbBll2gFhJQGjN
-	 0hxUbp1PCHDj5V2fHXyMkuiuDd78C/C+n3Hoi07w6dtriwRQXhCpkgncn90ELnzkXtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423455;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=RZQQgGXUsXodFZSzRSJfXNZ3URSEwfU4m6JfcljyOs4=;
+	b=XLJOrr3iW+pIIDLYd6eHuMThc4ZxIfFPy4jwoeyrYvsk5PG1VCKQDN5b/TqrHbIkwfF3
+	 yovvezn0lJG9tT/qNgm4f0Lu4t4ZomySMNwyzYT+pWRdGbVgalC7Ev0VjTsJmy2lY5bOo
+	 9NQu/moqU7UnNkwnNKN6h6Xa6BiEyR4vLNI0y2Z+XDlNs2NaeVAa3LyKhDg69e3OVy5Ry
+	 30f5HPhHPoB7SRMzlWTIkek+a//HCNSIymwEsyJtzyPZdCigi1tlGxdjsJnbG+jIMjVw7
+	 xct5apaCLNPN7sG+yyFWWEWnJMkvq6uT3kOJMVtpNOo66N4qQToM9PWWyaxJ450CjYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=eGJz7Ylv;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=4Hch6sZ7;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZAyGXEeo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00FC1606A329
-	for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 11:23:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00FC1606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18962606A31D;
+	Wed, 16 Dec 2026 12:17:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=eGJz7Ylv;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=4Hch6sZ7
-Date: Wed, 16 Dec 2026 12:23:50 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797420232;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/o505xYF/mj+i9AcE0uwFRjrAybCHcA4icnMn0/u2ZE=;
-	b=eGJz7YlvW6AXQCG/elef9kEJUOSIbDrrQlOhu0Q7qsccl7vik6xFBkqzIjROP+cvWJdyhR
-	VzjByLxxqnefdAvdr4cpoZqokgaCmuiJfcuIPgAKDpWdetTZJYlupZXARza3wX+29lUkG2
-	XtT87t2VlA3lG2maIJbw0klMNHxk75fUnifyg+bIbgEcFz83VMFCcfhzUjXVM9kb5ybumg
-	IdzqqOrxdZMBY7qavjUAhrYPk9cdaFS/GUFabOklLcUZL3CiWAarQH3YCpnKClzBj889ct
-	Y5RvTfKF5CTQJW98GShWgtuztYppb5kEuUnBc3a6pVclgy+0okWncNZrjMqQKg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797420232;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/o505xYF/mj+i9AcE0uwFRjrAybCHcA4icnMn0/u2ZE=;
-	b=4Hch6sZ7+/qg+Rhwne84wr2aAmOLS3CYc8METrHkYX+RFNuyIkSRd9F45uHKupiSum02RI
-	+PpjQabpFp5LO/Cw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Cristian Birsan <cristian.birsan@microchip.com>,
-	Joshua Henderson <joshua.henderson@microchip.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Brian Masney <bmasney@redhat.com>,
-	Andrei Pistirica <andrei.pistirica@microchip.com>,
-	Alan Cox <alan@linux.intel.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
-Subject: Re: [PATCH v3 3/3] serial: pic32: Allow RX and TX IRQ handlers to be
- threaded
-Message-ID: <20261216112350.vTfif23I@linutronix.de>
-References: <20261216094352.137749-1-shanshanzhang711@gmail.com>
- <20261216094352.137749-4-shanshanzhang711@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZAyGXEeo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB7BC1F00936;
+	Wed, 16 Dec 2026 12:17:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797423454;
+	bh=RZQQgGXUsXodFZSzRSJfXNZ3URSEwfU4m6JfcljyOs4=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ZAyGXEeouHem/FpBU0Qm9N3YZYkfiQMos5dxyN/OPqFj19fZsFhvpaB6WsNGlL5QI
+	 oTxLVyGYLA8MiMFB68xN0RHZBpzYOS+qTW69TZklXOAe2i9qRGCAYBqF/Z7kxIkUmT
+	 dWcWIvnCo4sEX/3endB2keW5aHz/WS5zCqfmLNSm+0oBfFN8cr0u4k86LpSNQXH2cQ
+	 VduP7dltNd5ab08vSpINNtzQKbd5YSqe1TD5/k6jgFcnnLa1dyO6DMtI6jUyPhq4Hz
+	 PiRT70aoDYZeT0givnIugUUV9rZL5bLRnV76uUrqFoQv+wJK99ZpXBXEM+2JlHjeCO
+	 MRAhy1H3hVkNQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org, ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+ bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org, 
+ quic_adharmap@quicinc.com, sameo@linux.intel.com, baijiaju1990@gmail.com
+In-Reply-To: <20261209030106.222878-1-shanshanzhang711@gmail.com>
+References: <20261209030106.222878-1-shanshanzhang711@gmail.com>
+Subject: Re: (subset) [PATCH v3] mfd: qcom-pm8xxx: Use raw spinlock for
+ SSBI regmap
+Message-Id: <179742345094.55413.8557374367637246438.b4-ty@b4>
+Date: Wed, 16 Dec 2026 12:17:30 +0000
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -85,28 +61,25 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216094352.137749-4-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-On 2026-12-16 17:43:52 [+0800], ShanShanZhang wrote:
-> --- a/drivers/tty/serial/pic32_uart.c
-> +++ b/drivers/tty/serial/pic32_uart.c
-> @@ -228,8 +228,12 @@ static void pic32_uart_stop_rx(struct uart_port *port)
->  {
->  	struct pic32_sport *sport = to_pic32_sport(port);
->  
-> -	/* disable rx interrupts */
-> -	disable_irq(sport->irq_rx);
-> +	/*
-> +	 * The serial core may call this callback with the port lock held.
-> +	 * Use disable_irq_nosync() because disable_irq() would wait for a
-> +	 * threaded RX handler that may be waiting for the same port lock.
-> +	 */
-> +	disable_irq_nosync(sport->irq_rx);
+On Wed, 09 Dec 2026 11:01:06 +0800, ShanShanZhang wrote:
+> The PM8xxx PMIC interrupt controller is a regmap whose .reg_read and
+> .reg_write callbacks go through the Qualcomm SSBI bus.  The regmap is
+> created with .fast_io = true and without .use_raw_spinlock, so it is
+> protected by a spinlock_t; the SSBI bus serialises ssbi_read() and
+> ssbi_write() with another spinlock_t; and pm8xxx_config_irq() takes a
+> third spinlock_t, chip->pm_irq_lock.
+> 
+> [...]
 
-This looks wrong. Why not mask the interrupt source instead doing this?
-And this is independent of the IRQ_F flag removal. It can also happen on
-!PREEMPT_RT.
+Applied, thanks!
 
-Sebastian
+[1/1] mfd: qcom-pm8xxx: Use raw spinlock for SSBI regmap
+      https://git.kernel.org/lee/mfd/c/a20150947504
+
+--
+Lee Jones [李琼斯]
+
