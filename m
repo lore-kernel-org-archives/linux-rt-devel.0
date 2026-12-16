@@ -1,81 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414343;
-	b=shT3VMQ5E14ylrZreesmcIe4zqSAjPQzFVbfl8tUSeNETQ65ZaGX6nUEMbIkvD4n6I3y
-	 nuJydDQ0TImLwIJz4n09b0Pv5u7g5lgOYwbr94oHbR4GEQpT2QgAUA9nj/IMA3D8QVlw7
-	 Zzb+tt9ab+5k+a4Pvve3QqtdG1AknZjywyDM4s9jq6/eGxvfZ5kSPERnY4uoTHx1My30i
-	 TkMSLKBM6AIWKaeENM1/Xb6qdaspzTqBVQMqMKILUp2/N6AbBNeXdxYpWhPBeFLj+Fr8m
-	 +fJao1VjwTTvXNDoTGaCDRhUOSeLtEzAAiRrilaso17txxlixqJiUb6JFG+oCfiPkWw==
+	t=1797414367;
+	b=f/S6+znC6xbpGjc6afqrJUnQeW9IynnxQdErb+/h8516mmTLvbgcKQGgPfNbHACQ+J8x
+	 ie6G+Fp54dH4VBdzDOKbRCmsOHI754BtBgsEsSgSPg47lSd4jJNiUneIEki+2tS9odZli
+	 VQswY8AJ91M37JN5EFxTDnh/HCMdnl38Fw1pilE6jlNwmrbYeQsuK+zCm1o3WNAr0HMT0
+	 DGd47CNEHo0FC7z3uRMzNhn53eNT7paNZQMJMyHFT37Q/AEN4COoWR43q54hGid0/gaXO
+	 Z+GinCTgZ9+ub++vh25eputE4lvLGHVB/i/6Mpu41ElnZN24vZHoap5llvxKBgBudnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414343;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=f7ND7Of3HrtUAmIh/jqAD4NP1lJ8BZTC4N3+LZ+XMRY=;
-	b=TYQnveSmzBWruv31ctkt0BS//74xznOxqoqGRh3tpCPS8EXNMs+POZEPkrJJB1wfQS2U
-	 5/K/UmYYildUO6KfMlA5euWPDarVjnuBAIiasJqcs9WF5f0kHPHM2eVm2MDU3bauonXF1
-	 hcFWTJ8TFKbEeWecWlO4OW2+xU0HglznnzIypYTUiaU7NZcxWIEn/WrtjKG0vYQPrufI3
-	 OeodEs+5t5T2xNLtDu5PaA53VfwbyF4KT3c0nuJBgBf9K6gami7UnkZLhkpSUywuz6Ha/
-	 2SFZiv1I91XEIzR1jPLC3ucAkuWYlRl7QTlJ283poCQOzNQzfTHs8Lq+42o+dwKR/wA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414367;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=PhAWtVVdlb0XdfU5IfV6MWcnGUriVh0KCAPGSTFJ+dQ=;
+	b=ce/dGm18SLbCw7639EZ9LEFrfPerNB5h1wbuCNPXyyAhDNg8fPsoRVf6k+Crj52RyOJM
+	 QCbEB0/c5YEZZNZ78Bl8WTa5dpj8bwHLNDPfdZHN/YscG7xyG1Ce+PG78TNBjXcBinjDw
+	 xfnyZFIEmgJqtQkGnzOjMtQUaZC3VEFO8A1WbCT+Kq8qQ5/VyQyzIJ7EUNUBMAtFQSnmm
+	 mV+MYLD12TZuDjw73DON3WYbXV7O60fLwwwOCxYxIcB9jDtnuozcS4V+0Ydkmf2GhXPEk
+	 CZh4S6Zj3ti2Ffv0Ge41hyguehhUZek7cAd/UYqInNVYKAy0U8amCC6MFm+j4ENS5Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1mMIOTPv;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=C3npRWy7;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mg8VW62w;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C43606A31F
-	for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 09:45:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11C43606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D008606A321
+	for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 09:46:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D008606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1mMIOTPv;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=C3npRWy7
-Date: Wed, 16 Dec 2026 10:45:39 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797414341;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=f7ND7Of3HrtUAmIh/jqAD4NP1lJ8BZTC4N3+LZ+XMRY=;
-	b=1mMIOTPvLK0DIkohz714r4xBWq5RYkYBiQKA3S26E5tvZ8CIP30aAV1AQXH8UROqlwnefq
-	4lt0cDxEf6esZWNLcxkDs+zXAHsqbKMCkXzATkOEEeEXnlp+rfQKLFpHeg8s+lsGE9nOTp
-	wIMd2lQfIloczK2C3DbxZWSaDzbQnGmOay65RdrTy0gRzcpAgsqxgiO5n79Hqz2GFkGrMy
-	q2PkeXeNeoOkTH/J0CCoPQz8ursEBFZluUejt83sHf9U6SFFAjKfUzIXBWpinq6AHuMWC9
-	kPyL+eTt9MusS0laFivt3nCr5EWABOY8I/c1xh83qWVveHD4od86fjBHDRk3Kg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797414341;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=f7ND7Of3HrtUAmIh/jqAD4NP1lJ8BZTC4N3+LZ+XMRY=;
-	b=C3npRWy7WaBGJmpBv46lrTjZWDnCNV+Qk54fE7WlySrZ9NO4zPC9YRnSX0fZKvyeTNvfjO
-	h5C7QldUcgP8gkBw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Thomas Gleixner <tglx@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mg8VW62w
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so787509a12.0
+        for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 01:46:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797414367; x=1798019167; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PhAWtVVdlb0XdfU5IfV6MWcnGUriVh0KCAPGSTFJ+dQ=;
+        b=Mg8VW62w8u46xYMiBIf8j+58oU3hieRykxw1q5pPJlVGMgRvXqdeAFEsp8k19dKP2X
+         Nur2qqq+LxrcRCgdIdhsuRCqOdoKRPRkoHIDPoa1qn1X9thiNjNKNd1ThyT/snUPcw8Y
+         zji1eQ3MFs8/hvirTSmRYtP6h6e5HlWJyz7ajKNJyuoqi/zgU/eunheuMgnATjUmF6WJ
+         FyIdq0cYw3TNvD3Bes101hYLCVoWo6k+fkL6xPaQUdoSOeKEiHDXbSd9oIVzn9TrD0Mn
+         X6xm0bbPFuG8HuJdf0v1P5wdfvbumks8PY1uI5qTIpAESVTou94c3Gif5SpjqdZXMdZR
+         cSxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797414367; x=1798019167;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PhAWtVVdlb0XdfU5IfV6MWcnGUriVh0KCAPGSTFJ+dQ=;
+        b=Svh5BCGepmOo87REDadtC2kCs3ss9/RUJelJKGvjRZuJubphCmaojxf/qqAAGyS2yc
+         xOsNQeWS3KDFRUcz8SJDuefGSVFRh7+qwA2XWORefxnDVAKoKhkwTI/VOri/cm1z4QAt
+         XmH9OIBeOSHVfD+qj0z37HOhJ8c2bCgtczcEhd91QpSd6GDDE+bkAxsagc0ZPgw0Gjab
+         ATLtoyPLu6b0pqZPN1Hg1kP5kmrlYBa1tjbkagJw5Krq0OR0A9Zuajki3UGTYXuCnvvY
+         BQQ31F7f2hgItof7IktkeLA6RZOI6EoVfDNLDxSpXi+BlzEPVbL59/Cg4WxB4rI+auu3
+         By+g==
+X-Forwarded-Encrypted: i=1; AL+hErFR0FH31I9Jc/SHUgpyalWORPkUSRpazqWhMBLhJn6pQ7z4NMfd6qjSCFUJN8Xsykzj5oWWby66qEg43IbKJA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHFlO5ABJl/y3l7bEIqnwbpYJRl9lFgYYgo66nZGtovb08eI7WS
+	jnFh+sIcdR1bOEtdnJArhs0++LTjjIcF0kYNY3WpMuTfQF9BNU8Jwpb+
+X-Gm-Gg: AZFdTZeJWAGebUSUf8qiXt4kFttTqqcTRnspiEvS8h0erCen4WjgNQN1H7zhItd4C7/
+	Bqkk1CYsBu8bL1xeMsodk7pBko6ihwmJnFFic/ji9jiJ22gCWdnUVIeeDac3NDfv6xo28dHSl32
+	hROMpQwg9kHijDyb1lXr93Z0vPaMZzlJuQi0ulx6VirC8ucPJeeerR9OICl2exXcxnmHWtAJlka
+	q7Toe1YHXnEAIBpd1iKIL3VSTpW2A3+n1owYc55r8bvifkaYdabFNiuEAKcGYNkDQj7kJr45lEj
+	Mf5Tkh/W50jZ17OBakL7A9jNcevra1Hddxs07tdbuxpQTy0/xwmfZINOH2R7hZUWxHG+KquhJRM
+	tikS5ZjVluKXBN/KfVuxEIk8yTI6QKWhk3psj84+bOXktzYw7ZPVC+H7BqfI0I7AG2DFiRocfhx
+	SbzbPNkj2f8eO/+qGZiKz7tHitTBBrAyrpLhEAohzVzfM+rR/Z3zRPL2toDjaoR2IDoCFEPmZ6n
+	oe1cBzdgUdp8AKCA0J0v9H+2qhruQZY+ai0iDE8JAEDrXQ9nI8zqeo8G9MHuyZnGw5MHxMwy4iC
+	XstB7sS9Ub0RhLhAEYawGi8nu7zo9ETML0F/ZqR4GayPgCgE2vcx0J86A+8ZTw==
+X-Received: by 2002:a17:903:94e:b0:2e8:c331:fc30 with SMTP id d9443c01a7336-2f51f2f7e21mr16141335ad.69.1797414366668;
+        Wed, 16 Dec 2026 01:46:06 -0800 (PST)
+Received: from shan-YTG-XXX.. ([209.33.166.175])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9f049sm45311485ad.47.2026.12.16.01.45.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 01:46:06 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Cc: ShanShanZhang <shanshanzhang711@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Radu Rendec <radu@rendec.net>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Paul Burton <paulburton@kernel.org>,
-	Paul Cercueil <paul@crapouillou.net>, Marc Zyngier <maz@kernel.org>,
-	linux-mips@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v4] irqchip/ingenic-tcu: Use direct MMIO access in IRQ
- path
-Message-ID: <20261216094539.ZoyjZoOC@linutronix.de>
-References: <8733s5hyeh.ffs@fw13>
- <20261211020457.496198-1-shanshanzhang711@gmail.com>
- <877bhfhiq4.ffs@fw13>
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	linux-wwan@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] net: wwan: iosm: Use raw spinlock for task queue
+Date: Wed, 16 Dec 2026 17:45:52 +0800
+Message-ID: <20261216094552.138081-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214163824.dlCTbF2I@linutronix.de>
+References: <20261212101511.82121-1-shanshanzhang711@gmail.com> <20261213075000.99999-1-shanshanzhang711@gmail.com> <20261214163824.dlCTbF2I@linutronix.de>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -85,38 +101,15 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <877bhfhiq4.ffs@fw13>
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-11 17:42:27 [+0100], Thomas Gleixner wrote:
-> On Fri, Dec 11 2026 at 10:04, ShanShanZhang wrote:
-> > Changes in v4:
-> > - Use the generic irq_gc_mask_disable_reg() callback.
-> > - Drop the now-unused select MFD_SYSCON.
-> > - Update Documentation/arch/mips/ingenic-tcu.rst.
-> > - Correct the commit message hardirq and shared-regmap description.
->=20
-> First of all. This does not apply to the irq/drivers branch of the tip tr=
-ee.
->=20
-> > - Reorder the new base declaration per tip-tree rules.
->=20
-> Secondly I fail to see how this is according to the tip tree rules:
->=20
-> >  static int __init ingenic_tcu_irq_init(struct device_node *np,
-> >  				       struct device_node *parent)
-> >  {
-> > +	void __iomem *base;
-> >  	struct irq_chip_generic *gc;
-> >  	struct irq_chip_type *ct;
-> >  	struct ingenic_tcu *tcu;
-> > -	struct regmap *map;
-> >  	unsigned int i;
-> >  	int ret, irqs;
+Hi Sebastian,
 
-Reverse Xmas tree. Are you going ShanShanZhang? I haven't looked through
-the other comments if there is anything else=E2=80=A6
+Understood. I will state explicitly in future patches when a finding comes
+from static analysis and no runtime trace is available. I have also added
+this requirement to our patch submission checklist so it is not missed.
 
-Sebastian
+Thanks for the review.
+
+Best regards,
+ShanShanZhang
