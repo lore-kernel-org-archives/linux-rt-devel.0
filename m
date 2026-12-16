@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430859;
-	b=QtUo3orj2Th5J4x1h/ihY3ksKBhtlS1Zrp8k1Km+rqVOSPciShU7zfEE0QYOJnQj4RKl
-	 it7mfH+Gz7cEU7e30t+3Lj4uEqaTwBRb+260pIyj+9/4fAb/PTlZjNXhdKS5ZPEJYvhgB
-	 3N+g0jmjvAE1ytAbL2KzeqR6JXwbVWz8Pe2bBDUOnvigeAhNUWnz/VFLv0mh63PcLSzoR
-	 /8x8NdZdrYAml7aKh7KbUGpWwnOX+PV7zXOrgWxlYZyusRo/+/31flQ3Rc+QYHeNhGmqA
-	 q4sjXiI1csCGkARbysJYaDy5K2XGF/ff0d+6eVV2a+QLkDmhMJ2U44a4VEe5DMzZDDg==
+	t=1797431297;
+	b=uNtvpPIqQyL4ixTN1o0SU+GzRRsIThkkqbgYxWJH6+4Ig53AGlEk/CMrNWn7zKTNd1KT
+	 8LUqwDUh8MsiTgCyXBxnK1TzVGgD0/sNQ/d9LUbs+dsJF+B/YyXa8wVstdBAIoX3OyVy2
+	 SH2DPdURl+E/+4l7Ovvn+fwBgNT61x0YptgeQH5vEx9eu8E1x/w/bthgFE1dHy5M2ubA0
+	 ghXuOKtGs6k9kfnfVmdzf8Jw4jlkorSAJkcw7CqbaN63W+x/oU+gVP8p3viRQ5JX9fuwB
+	 OefyYNx5BR/m3I26XT/qBMCyxaBw5JfXsHhrbL/ZgoSXDCQWobEomJQEamMos7p5YcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431297;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
 	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=LS1c25TaJr47jE7D2eYEWfT+lmznH2EicZ6gHnSuB8A=;
-	b=h8t9Jfgv1w9Ig5I5Hjmg1/9/iel3PKVAEfnnwvO15jljG4lWZd5H3etKjwnrInFG/bj2
-	 8QJAsYHipTE7QKuPrjyXC9hDXfm75IZ3tQgcYuX1S2lD+uAMhXt1pGHyPo0Tg6v75YnhM
-	 sXfPxQ+sjU/Nqjz/+7ivQTWxcZ66iLqyoKdKkL9/SGzNjs4UBQxRzDdFyxX7inrWbfSxA
-	 aL3vi2uhZ3U6axhQZrEkVXp+92/d6itLGPssybEpO/ZKj1E2581owUWY4Ar2IiGF68OGc
-	 agrKYn6HCjujiDIojr+MmFAqGmgQbBQcF2dKSF79JDrWc1xOAkEYTwfeDGHbZz8RYiQ==
+	bh=TVyXjcj5pndnDaT1Ewij1QwictlnawIoJYBVOSRqWQw=;
+	b=iF5is0nBZRAQsQbF+bOIX64xQmcHkmYa7/PfpqD5vky6UOfeKAAtVozu5Pc9qCU1moXD
+	 QtxM3QjrdrriFAr5yZ3c4cJGIVKa12aICFbqwK0PhM9AvKomtR1L8/sptoMQmlJBqpvvt
+	 h23oVHT8KOzSsv9J4mdAQS1Rd+edPajm9b56ZjUeRl35w+V1fN0y1bpfnk6ej/ETkIQnP
+	 yzJUeg8gjnNHvnFOc4008JSx63VhlsWYRO2W9EhdlOhZQ+YbQNShf4O8DmiWf1ZfJHS0z
+	 QQvbclmEEDgiY+p8diONsPgeZee1cvgUI1i38phS1OhJVF+0J3U83RhEsKsP0VaNxCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HlgsuWYL;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CbZrXLBQ;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07A2606A338
-	for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 14:20:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A07A2606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7008606A685
+	for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 14:28:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7008606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HlgsuWYL
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CbZrXLBQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797430857;
+	s=mimecast20190719; t=1797431296;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=LS1c25TaJr47jE7D2eYEWfT+lmznH2EicZ6gHnSuB8A=;
-	b=HlgsuWYLG11LNMyKLeIOQtNOtD7vnzr5DlBI2fIsX1i73c03mLoNY4VYcrnjA5khev/gOW
-	LeCxWNq2DYl1B4L4SD4PAnFGj95aw3FVU6/HHxd32PFVsXnUiuScqawF2EDhv1NDiJoPSJ
-	NGdOIAqnPjh07Izb5ikTK9hxSpEIdow=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=TVyXjcj5pndnDaT1Ewij1QwictlnawIoJYBVOSRqWQw=;
+	b=CbZrXLBQ7OcwrQoi4xkQTfuGkl8Q2ad1db072CIDYJTYrJwhILdzi4M7dp2mR06ni+sFCq
+	cVdhsLxwsD9jXzjE6RHuRw/W9ipCpc6EDoAlf4TK5qb5ePZF7SS7bHIUhBikumWUr+UeeI
+	ok94JUpLx3bbmGBgi5blhsO86Zaqx5E=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-82-xD4gasiZP36hrmPHG-pbag-1; Wed, 16 Dec 2026 14:20:53 +0000
-X-MC-Unique: xD4gasiZP36hrmPHG-pbag-1
-X-Mimecast-MFC-AGG-ID: xD4gasiZP36hrmPHG-pbag_1797430852
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4a589b28bddso1305431f8f.0
-        for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 06:20:53 -0800 (PST)
+ us-mta-621-wL3qjFQFMVOgMLmjvHN-2Q-1; Wed, 16 Dec 2026 14:28:14 +0000
+X-MC-Unique: wL3qjFQFMVOgMLmjvHN-2Q-1
+X-Mimecast-MFC-AGG-ID: wL3qjFQFMVOgMLmjvHN-2Q_1797431293
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bc3915415dso18622635e9.2
+        for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 06:28:14 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797430852; x=1798035652;
+        d=1e100.net; s=20260707; t=1797431293; x=1798036093;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LS1c25TaJr47jE7D2eYEWfT+lmznH2EicZ6gHnSuB8A=;
-        b=MvWWpGfoxTu4PbeB6mOZ0pB/ZPXlAV5ygVLL2MsDObdWDt8aFi2ommggvoeRxEY+iw
-         KOyxhxqg1DhRCo1uMNXPJOE5KyNnJzBqckFuZzXunXw4tiz7iO40Twway/FUiZUNppTI
-         Mm7dl5Or6yAQJYNjeIGzqmnFkkGJcVn44+U3gZRahgWRdtWpeTA9cKGV6lU6+4uIL/nB
-         n3CfelyVJ4ha/4rFam9q689qtxCsaiiWU5fjDFWnLZL6g4MQtJtZ+8tb06addj7ePOIT
-         WF6C/Q+2ewxr+lP25/YNhiOWD51UmZwsEXVOmaOnipm58Uaba43PGNC0YaQNT8miMgqq
-         TB1Q==
-X-Forwarded-Encrypted: i=1; AL+hErF18mUl0ILtQGSBkrhdW/wJz0BOLTqUb4ExoNGHcbcX9N8S8klz8QGDAtQgnV7hOebnrA8fv54Ky7/Is2+fCA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uH/zLuUpjLGbIGBiz2R73nX3THX2xEnXyR5L3a2AZcNkc5ucZYD
-	Oc6U0r0cS/KwVLTRaEjYf9mTLkU1+EjQt+w+uc3/f6NrnFdbiMWICIbTDAYqBz68uLsftvNzwCO
-	VIUoSAwqmctVyj1jIkT1AM8+PJSe8Nrli0VdXQJIfBLrj4X+QrSSj1fM+52EXzbmeZOdb
-X-Gm-Gg: AZFdTZeKh6k3o+lvPpApaaHSuZ/YsaC8p9jL4ptsUr0uh9PAiUCu3CgHeMZzVHmWQvk
-	70nOu7qkr1ja9/K0WRaCls6JNsNq9av37xSe4Y54jkAq8FOC6lQQrxdjl373V1cKBayDTwKKWRl
-	mxbZ/XrdfxIWMP6AkoXbgtwuX61YyzcZTbGT8PUwqV3K4cuaWU4VKmFDahZ6kJnLt/CnQVnrYsu
-	0eY7hdlqd19oZK7eXz43HrHS78mL1osmN536DvJ0caj032XAePCRhkE6ZV7If1OI1oTOFtyaGhQ
-	u05UrDhSSkuJK9m36T25m2rfxlwtY2Imm48NVrS09lej6aimedw+lhiurJhyWFSFV1jF+PWK3GY
-	gsduuaWsRRkB1MUfyeplEf01ZRXA8CJcsgKJLbqrdYyPZYPo4a9YsVAxC6f/Im4sETbQy2fAhPJ
-	Ehk1opDUYoBU/A3g==
-X-Received: by 2002:a05:6000:420d:b0:4ac:a772:6485 with SMTP id ffacd0b85a97d-4ea7f47fdb1mr5891886f8f.31.1797430851806;
-        Wed, 16 Dec 2026 06:20:51 -0800 (PST)
-X-Received: by 2002:a05:6000:420d:b0:4ac:a772:6485 with SMTP id ffacd0b85a97d-4ea7f47fdb1mr5891808f8f.31.1797430851339;
-        Wed, 16 Dec 2026 06:20:51 -0800 (PST)
+        bh=TVyXjcj5pndnDaT1Ewij1QwictlnawIoJYBVOSRqWQw=;
+        b=lmCl+YNBZO7H1aASJ1oeWYuovKn8Wk1whIHHPy67h4U9MLYZr5LH3qtzbnND7fr35x
+         VKKBjAGVc5dkXbEml8VTNguEcfzsdoJRjWXM9pHx/VbeCvWHl4wnrcfIhM0qHxYvcifB
+         6cBoNrm82cK/Tox78pd339Rd96QS/y4rMT2xViSKG7nAGx8fPBE0RfwrQCY82grATkO3
+         jis1F0s8sxcelXihkkigRAkVIqLUUNYtek95VRgblyWM3WUfTdt7k9QFcfqM3whvN1Bg
+         a4X2pajuVw67tkrwDAA1wscpdjRF4vL9qrQOdPtUhVWuVqQ7P7Fc4y0fSEneDPEUn22q
+         m29g==
+X-Forwarded-Encrypted: i=1; AL+hErHDCFA2HcppBsqmQAXUIjEpT/Yd7FYOwID+X3eLp+W8K7T28BwVF2gTtlNoLUVIPPDBDVDSuzvFzhEYcghjMg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHU19ZS+us3lhHtYIrchUWvt7Nix37vc9Am3S0JQG5bxQ45kSPx
+	g222RUy4cGQrAeVvqIg7umnCXrqgmjDABcv8kqyRM04lHj2sbWWX8kt3/Un5Q9LepHv4Q/XZbpj
+	0nH7NJFnDMrWmE64uOFZJhcdBjeoSCKHQC2b75ZHIiB+2t+S/QBarZiKWfXhDA4gHDLef
+X-Gm-Gg: AZFdTZcfyPthyV76IOAWg2cbdLNxm2Sww2T8BBhxrwg4qkzCUhic3urDBDeG0irwZGx
+	CsXPKfPKk8H/ERVqjWBYUkp31poOI6fFJOGEWrDdHhwlaIjItU8o7atrmm6q+7pTnpWZBiHP3EJ
+	NhmxNFbaX5AjuASW9miQyeas7vO2y4+0g47yxWMLLBTPOoETKLiGwyq1W3BPKyyjz32B2ewHIwe
+	IO6eW2dAc2lTPDYTYwEnYlzwfuQkyOlsZFV5He63UTpqat5aCh9wT67cpGbTE6sAObwx8ckF+gs
+	nRXILq8Dg2G6PXl0yPuV6d4cbC8EmEh7bAoCjtFDWNv9yphPuU4TNJsE/JRKNzzyqflAZIgNuQd
+	b8DMYBUoeKKLuhnUaUWaOhpigwIWAFOoUExxXj4KVTQVeCntBzCA74nNIts4c2WBsDD+UkYDef2
+	w4ItXUYPZSk4c1bg==
+X-Received: by 2002:a05:600c:4e54:b0:4bb:e25c:e9f6 with SMTP id 5b1f17b1804b1-4bd936c1cc2mr50733705e9.30.1797431293082;
+        Wed, 16 Dec 2026 06:28:13 -0800 (PST)
+X-Received: by 2002:a05:600c:4e54:b0:4bb:e25c:e9f6 with SMTP id 5b1f17b1804b1-4bd936c1cc2mr50732805e9.30.1797431292549;
+        Wed, 16 Dec 2026 06:28:12 -0800 (PST)
 Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e7695sm6061737f8f.51.2026.12.16.06.20.49
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327ac1sm6396795f8f.36.2026.12.16.06.28.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 06:20:50 -0800 (PST)
-Date: Wed, 16 Dec 2026 15:20:48 +0100
+        Wed, 16 Dec 2026 06:28:12 -0800 (PST)
+Date: Wed, 16 Dec 2026 15:28:09 +0100
 From: Juri Lelli <juri.lelli@redhat.com>
 To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
@@ -102,11 +102,13 @@ Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
 	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
 	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
-Subject: Re: [PATCH v16 10/58] sched/deadline: Clear the default root domain
- in a rebuild of the accounting
-Message-ID: <ayKeQA_Bw9MrP41C@jlelli-thinkpadt14gen4.remote.csb>
+Subject: Re: [PATCH v16 09/58] sched/deadline: Keep the deadline of a
+ departed constrained task
+Message-ID: <ayKf-d1IUUd_-VR_@jlelli-thinkpadt14gen4.remote.csb>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <f3e7cbea0a2d3974cbe8b9c9c9809dd8d26348a0.1797258820.git.mathieu.desnoyers@efficios.com>
+ <9bc3e33d5f205d12642c5f5ee30e646e8a80ef6b.1797258820.git.mathieu.desnoyers@efficios.com>
+ <ayKXK7pWudfW_tlR@jlelli-thinkpadt14gen4.remote.csb>
+ <075ed31b-9b33-4f15-9bdc-5eace91034c8@efficios.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -116,57 +118,58 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <f3e7cbea0a2d3974cbe8b9c9c9809dd8d26348a0.1797258820.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <075ed31b-9b33-4f15-9bdc-5eace91034c8@efficios.com>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: ptMOo9SlUCOujdbhIKanwdx8QF3OJ2gDmTOBMgOs_q0_1797430852
+X-Mimecast-MFC-PROC-ID: hMjc_KW71R828ebgG8yI2qRGwva7VX8JgzA3Azc2l5A_1797431293
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-Hello,
+On 16/12/26 09:10, Mathieu Desnoyers wrote:
+> Hi Juri,
+> 
+> > On your cover letter question (a boost that starts while the departed
+> > task sleeps): yes, I think its wakeup should start a new period from
+> > the donor's parameters.
+> [...]
+> > So I'd drop the kept deadline when a boost starts on a task with no
+> > parameters of its own, sleeping or runnable. Then both cases behave
+> > the same, as for a task that never had a deadline. Fine as a
+> > follow-up, I don't think it needs to hold this patch.
+> 
+> Thanks for the answer. The next version keeps the boost behaviour as
+> is. The comment above dl_release_params() lists the sleeping case.
+> 
+> > Nit: I got a bit lost in the list of limits in the changelog.
+> [...]
+> > Maybe keep one line in the changelog, and put
+> > the ones about the kept deadline in the comment above
+> > dl_release_params(), where whoever touches this next will look?
+> 
+> Done in the next version, with your comment as you wrote it. The
+> changelog keeps one line that points to it. It also lists two limits.
+> One is new: a task that leaves asleep, comes back and leaves again
+> before it runs holds its bandwidth until its kept next period. The
+> other is the stalled inactive timer handler, which you asked to
+> list.
+> 
+> > Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+> 
+> Thanks! The code of this patch changed since v16. A task with an
+> implicit deadline now keeps its deadline too. Otherwise a constrained
+> task could come back as an implicit task while asleep, then leave
+> again. That second release would clear the deadline, and a return as a
+> constrained task would start a new period at once. The Sashiko AI review
+> of v16 found this. The title drops "constrained", and
+> dl_release_params() now keeps the deadline in every case:
+> 
+>     __dl_clear_params(dl_se);
+>     dl_se->deadline = deadline;
+> 
+> Could you tell me if your tag still holds?
 
-On 14/12/26 09:44, Mathieu Desnoyers wrote:
-> rq_attach_root() adds the bandwidth of the CPU's fair and ext servers to
-> the root domain that the CPU joins. It does not take it out of the one
-> it leaves. This works because each rebuild of the sched domains ends
-> with a rebuild of the accounting. It clears and counts again every root
-> domain which holds a CPU. The other old root domains are freed.
-> 
-> def_root_domain is never freed. A rebuild passes each CPU of a root
-> domain it destroys through def_root_domain. Before
-> commit 2ff899e35164 ("sched/deadline: Rebuild root domain accounting
-> after every update"), the rebuild of the accounting always cleared
-> def_root_domain. Now it is cleared only when an offline or isolated CPU
-> stays in it. Otherwise its total_bw grows at each rebuild.
-> 
-> A server admission on a CPU in def_root_domain, during a later rebuild,
-> can then fail. In testing on tip sched/core, a loop made and unmade a
-> partition root. Meanwhile, about 46% of the writes to a fair server's
-> runtime in debugfs failed with EBUSY. Loading scx_simple failed too.
-> Unloading it warned "failed to re-attach fair_server on CPU N". The fair
-> tasks of that CPU then have no server, so a busy real-time task would
-> starve them.
-> 
-> Fix this by clearing def_root_domain in the rebuild when no CPU is left
-> in it. With this patch, no admission failed in the same loops.
-> 
-> rq_attach_root() could instead take the bandwidth out of the old root
-> domain. But whether that root domain counts the server depends on which
-> CPUs were active at its last clear and at the attach. A wrong
-> subtraction would wrap total_bw below 0. The root domain would then
-> refuse small admissions and accept large ones.
-> 
-> Without CONFIG_CPUSETS, nothing clears def_root_domain, also before
-> 2ff899e35164. This patch changes nothing there. "sched/deadline:
-> Rebuild the root domains' accounting from the task list", later in this
-> series, fixes that case.
-> 
-> Fixes: 2ff899e35164 ("sched/deadline: Rebuild root domain accounting after every update")
-> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-> Cc: stable@vger.kernel.org
-> ---
-
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+Since the code changed, I'd rather look at it again in v17 than answer
+now :).
 
 Thanks,
 Juri
