@@ -1,56 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415146;
-	b=WV2Fww3zj4kOpIipTwKB3+fngUe1AQPqbDWnd4ndD0BA9SIWITsDCitwM7fFkqQq3aHi
-	 lyRhssO8B90lb+lQlIdXPeFb+VSFEYKrO3j4bKT+zJMiaQwX8RuNUztaJzsZWEG5Od8Rc
-	 Zha36fj2TEySw3Qk1a6q/lD0kCra9KfuxAhWiOJItMkAczMhG4duS992mnzr8iOeofAiS
-	 HRBPNIpVTD2LD2bKB3OL8JqdHk5Zu91/O2gBMTE1ssB2KD1szeOTEhw1Kf391CN5qMUda
-	 Ib6o5+6zfX9l7bXt0yKz8zJyEAmja38ZqlrK3eb225izg/SvZ4FZBkjIrO1pZhHmjLg==
+	t=1797415150;
+	b=g90FiaFglQXKIYiy+wjWFWjdVnHWxyf77YZdAyLW5PGueJS/h7zaDE1iuMe5DO4J3NdT
+	 T/njJR5Msg1z/dquNkcneF8zMsHJ+uaxCGuFP50zhGlWN27knDBZHSX4D+usG5iHFu1O1
+	 HpmYrqaiUVdQHHNrSRTA7iuOS+GgNVqnv1/IosIBsP141w+DLTTdO/gEXjkJBzb1igq/F
+	 1izzkzm02B9VjsfF514bBB6VljIDi1C1gXF0ckgSUmEwjUYcAXZ3pvw0xQEsgshk23WnO
+	 6v+twoyUpNQ4ZDxqFjO0NT+mko40dY8aS/yRSCNCJ0QSdhf3O0JLKZz+OOiSlA2hvdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415146;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=fR3bsZpfSB94jSWpvdWQEfqGjsqmlMwnqPHl52pGSsw=;
-	b=kranm0R3Jzvuf9zTtNONBOTGzjfNTT8xfJ/5JIKzuhSM92D69+MqPC/2bk6EMCmjbvWh
-	 SOsgAVa01PnyEPB9rum7K9YSxX250KJJIPMN8zpH0BKK4C8PYOqUF9jPBy545d3qXUcWe
-	 z5ussZ70f95LgWdmix9wGUcqIHM5VzlA8pMhzfmW5avhLqs8WmUpN72U2Vjpy7jaBjo8X
-	 Cyah+Z6pv83883qdMpRifa4javkkGC0JEIQgFdZKc3qLE9ha19mR4YaJbYWElFqGXGmiB
-	 ubFbUFxAv9y03KBSYWADMtEu0yLjXu8h4F+n3HhZHvHQ4VY3IH9ykSQPG64OZJUpWUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415150;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=MqF9BbO99Po4d6YtHmqdu5y9cOMnolnQXZV+wKRQqg0=;
+	b=xnk+5d3bDJ1mXszOdgeRpQMEmsL9F/vezjQJmyIaXPFJQf/fKxXQ+EYXG0o2ohinL52N
+	 6gA5udd1497vbiVOoDorj4FZt4KuAWmQmDhq+2CaePqj/y4cwjkg0CZ0KidnkJDtdY+ul
+	 bRTJf1IUy5l92MytjoFzwJ0Sx9k5sk1XTntPYW4KhPGPQC8q4iJxPuHYqL94m6gc8yqb5
+	 wArU1UfoilbJghzbGeo83XwT1cVWGPL5mWfmDYyklDbLtVrRNJnkc44995FramRB8LQF9
+	 oewUcI0r/RB/cAAMtoAO6dhwHJjN89RUt/x3dG70D1KFPCCfIDoXG4/gvDZEvScbGQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRNvoGYl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pnjIeapd;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=dm0Lem4X;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 046AD606A326;
-	Wed, 16 Dec 2026 09:59:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F127E606A32D
+	for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 09:59:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F127E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRNvoGYl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7385C1F00936;
-	Wed, 16 Dec 2026 09:59:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415145;
-	bh=fR3bsZpfSB94jSWpvdWQEfqGjsqmlMwnqPHl52pGSsw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JRNvoGYlOpUaCf2GU375Z2SsUjWSxckEApmqILFOVYrfmcYLI9v4/e22tAsSDoRUz
-	 eiY+Y9MCtxpDVHanxNTMD5X/YRZMGGntrLMCtrHVD/KkNiw9jAzONlQj3FCT6awMoi
-	 544b6AijTKaHkVFq1qRgP4kHSkY7OJIi3SMgYZGBpb9DwjXoyzghmVKdBNNZyBhmAh
-	 LcL+kTHh+8ze0U9y+jzQOwuGIoarBk0b1zjqD7HJN9CDUPXCymQy5iNoHuNICOdOux
-	 Y5DNXeMz0apL+Tk9x0m/7qBQ1UtwhmnhRWksYRI5vQs21xHM8+EEP6gPy6IiE8a8UN
-	 B0y8xLrIEVb9Q==
-Message-ID: <sashiko-outbox-272686@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] mmc: meson-mx-sdhc: Move IRQ handling to threaded
- handler
-Reply-To: sashiko-reviews@lists.linux.dev
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pnjIeapd;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=dm0Lem4X
+Date: Wed, 16 Dec 2026 10:59:06 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797415148;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MqF9BbO99Po4d6YtHmqdu5y9cOMnolnQXZV+wKRQqg0=;
+	b=pnjIeapdygfQGhbd3xuht8m7BK4WgCPjdEsgqyz9gwNoAE3E00o6ESxyh435ceCMYHHm2n
+	3W7he2MIgf5RqKQhJ5XaAaSBt5j0R4ej+jr4Nsd4AEBXDFdCj7B8CfsgQ4N+rZNq1s+Uvi
+	eA8PVYSRTMhjfMVzaZ10Luw86sIPp7Wzhf6xZsPJCLBmo1odQ+2OO5nN3FH5so3LAOqWk5
+	zHxK3ucQ/XVvHoaZqA2FLWPTSh/h5rTQ14R37TTc7Ed62+BDGa6WLB5H491irr+X20Esn2
+	bE09RL1Iyxt00i2MTJ4lhusVVX3J5D+Ue9RRxyBfQ1o8r3LBxR0z0ytm5leoBA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797415148;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MqF9BbO99Po4d6YtHmqdu5y9cOMnolnQXZV+wKRQqg0=;
+	b=dm0Lem4X6fOc17DfeGcDakQN0dsuoO0NB5D9+xMmwkOrBzNX0N7QCBX7PmBpZjZIPnJDwV
+	mhd1cTyalEE5rWAw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: linux-amlogic@lists.infradead.org, linux-rt-devel@lists.linux.dev, neil.armstrong@linaro.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261216094840.149097-1-shanshanzhang711@gmail.com>
-References: <20261216094840.149097-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Cc: Ulf Hansson <ulfh@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	linux-mmc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
+Subject: Re: [PATCH v2] mmc: meson-mx-sdio: Use raw locking for IRQ context
+Message-ID: <20261216095906.F5Gj0r-y@linutronix.de>
+References: <20261212055706.33695-1-shanshanzhang711@gmail.com>
+ <CAFBinCAO+3t2DkNV8qXNybfcG-uQarLW=y32e_+a2jmg0AKCFw@mail.gmail.com>
+ <20261213123222.218791-1-shanshanzhang711@gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -60,39 +81,16 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 09:59:05 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261213123222.218791-1-shanshanzhang711@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mmc: commit message falsely claims to drop raw-spinlock regmap
-  config
---
+On 2026-12-13 20:32:22 [+0800], ShanShanZhang wrote:
+> meson_mx_mmc_irq() is the primary handler of a threaded IRQ, so it runs
+> in hardirq context.  It reads the IRQ status and command state, reads the
+> command response if a command has completed, and acks the pending
+> interrupts through the MMIO regmap.
 
-commit 089c93be2586e955e08fe22e492f08900dfa3933
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+Would you mind merging the two irq handler as previously?
 
-mmc: meson-mx-sdhc: Move IRQ handling to threaded handler
-
-This commit merges meson_mx_sdhc_irq() into meson_mx_sdhc_irq_thread() and
-requests the IRQ with a NULL primary handler so all regmap accesses run in
-threaded IRQ context where sleeping locks are allowed on PREEMPT_RT.
-
-Link: https://lore.kernel.org/all/20261210070207.367475-1-shanshanzhang711@=
-gmail.com/
-Link: https://lore.kernel.org/all/CAFBinCAHzqdkbLHXB_8DzC_Wfeaypn68uz_=3Dpc=
-ZkyZ2vNFwUNQ@mail.gmail.com/
-
-> Drop the raw-spinlock regmap configuration introduced earlier: with all
-> regmap accesses in the threaded handler the generic sleeping regmap
-> lock is safe, as requested by Martin Blumenstingl.
-
-[Severity: Low]
-Should this paragraph be dropped from the commit message?
-
-meson_mx_sdhc_regmap_config in drivers/mmc/host/meson-mx-sdhc-mmc.c never
-set use_raw_spinlock and is unchanged by this patch.  This looks like a
-changelog note from v2 to v3 rather than a change against the tree.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216094840.1490=
-97-1-shanshanzhang711@gmail.com?part=3D1
+Sebastian
