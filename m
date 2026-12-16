@@ -1,55 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456105;
-	b=sS+CIbOSze5eyHPbSO+EzJLMnLSB9cZOBjgoEwauLWehgmOeTPeWjSv5YNg0noRoIoxb
-	 20/MUxOkxC6OEBmTMlG68Wty0kxWOh93AHbQv+hIO2SyPaNFTzS/0lUiyZUkO62OmkIMF
-	 5POc38MC52hBcIFPcWcnUetIFe5sUbtZVuNWuY1CFbcViYHcFHupPKMmE+Sb4S4nj9091
-	 g8Dz4jSktNh7wPF2Ip79RHckePuWajO4QHhxSjMJK+28DDGi9hvVGl1yzgssqJn6TYw6L
-	 7jbacGYcOemjnGUeTLU9hB3xCFVmbCceHUUUkgWzWUgBhI0d1LKoEQJS82pycESZvUQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456105;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IjEki6acXy1g8GvoY1PCzG64HUlAoGEHSr5NSv9Ru60=;
-	b=0/kRgADNwiVpsIYrReWnimTe8I7xRaGTDsbIU4ywvLI0oWQH6BHUqUBKX2cqkFBkh/mA
-	 JDS9bgDGw1gnHKs7qmyFBtxCDC9AZB0G+TweTc41/zcSbEeBxU3xabqd4KwoLlRcPOA3h
-	 fA2FFkjiqFnAExiy1LbuBCay/LAuqnKLoszOExtuIHtX7X0uf3hzqdX2EedmMYgF70yvI
-	 jofvdZTSLmNodWD1yulzI91RD0ObvifrJ11l+kEMQSE4eznXFEgkDS3Qyat/mVsH+XX+H
-	 e9/Ry4nXaNo+DBv9FSkjz3X6H3VSlQsNk1h6IUIB5pZ/HGJAev6lXSEkiAGsNMefweQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fxHmH/Ij";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.138
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797459636;
+	b=1i3I22XN7bd+/ISvCvrbGt0NW3iB0p+3c+wzx6shHbnTWPtBIwTfxrOVgSuEHCphXHIo
+	 Z3lz33ihdZujS30XaHn5QQUPzTvvbc0+ZvzEiSrZfd7YpRG23E0l+rHF2Bzc9FsuPqxqB
+	 XsI+iku8qhoeM7Ntz86vhZGQ95FtOghjYgjEEOk7+rsQ5duJjpK4kDoePQtCCubkPSZxc
+	 LpnDaK7zM8E5zglSo52mVJlTCu/fNEG4cmzBx3r+rlYHn6VnMwPO7eMxDA69bN/SpCGLo
+	 jgokZ34KdEh8K4nFzKBZMpv4ZG2b6EXEbPQptrkb3De3m6t0rpaL2K1i/idXA3TN7ZA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797459636;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=02xVD0TpoPna6vvoA3TEyC8jC6IehSpa1NNpm2UNxPg=;
+	b=x//Ox1dz/eCm/Yr2RZzFUJt7Sa21/LKAajl8Xiu07o28XumskaVAg2JVNV6sJWfgkukw
+	 7LDgQpaOUSLqPbg+JUxfocmiiY+oHz9+6qne/N+YnhShAewrNgRPKBSLT0Ss4VwEtNqAB
+	 EiUn6rjMUVLvbsS5TxiYKUsDhIhG7Bb/KeTRuar/AOpnwndgaVNajw239yheVnivikW8N
+	 HItsiP9UWSWiVGEG/lhdV4ZajUXBPDRhFan3IvNjVipJhHWVqpt36Rbxd56YLEGI72m0x
+	 7HjaJyBwa0nQwSs+PJQh1BcFiX/XgmVXKIiPgudxjLWvxjuGuS1hRQ/SXzuqum5hKdA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=aEYarZWm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.138
+Received: from YQZPR01CU011.outbound.protection.outlook.com (mail-canadaeastazon11020138.outbound.protection.outlook.com [52.101.191.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CFF0606A320;
-	Wed, 16 Dec 2026 21:21:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BBB606A33A
+	for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 22:20:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8BBB606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxHmH/Ij
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44981F0156A;
-	Wed, 16 Dec 2026 21:21:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797456104;
-	bh=IjEki6acXy1g8GvoY1PCzG64HUlAoGEHSr5NSv9Ru60=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fxHmH/Ijk9cOGrQ9wBje63BRj1qdOLAcbIFL8U8IWWhOHxwx5cYQ4mFxcdZ0wF20h
-	 lRdmeFS1PNYe5MPdBdKiDOO2uezPtYLgi3rF91DpDQN2nnEvD8enIfxKHdnhlW+bgm
-	 IlALm76fjs6IEWv+uA/lWhDb+bUHJsU60S88XoopzrqFEUu0ljzCBAMRZIoppAAUIG
-	 M4E26YcBbvLGsGMzUk7K5AvLmxBXJQpescdiR8C1gg8OJM5h1yeVImwvFGniB6J1Rp
-	 HFWIcVMhFnmcUKhOvE+er6H+Tekc0LA/R9z/rtonFFZ3eR6cPS6PC89VP8Av5a+W7a
-	 5UyVgmPpSNZcw==
-Message-ID: <sashiko-outbox-273933@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v5] ipv6: bound routing header recursion
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dickson Wu" <dickson.wu@certik.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261215-ipv6-rthdr-bound-v5-1-aeec68f8d318@certik.com>
-References: <20261215-ipv6-rthdr-bound-v5-1-aeec68f8d318@certik.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=aEYarZWm
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FA6GSNaOuTgLPnGzQhkiobZabMcd+6Hz9Z9siBM9OGezrXyyxiSsQG4avaHArSnCyGFMIH+fqvlhIJBbaQKrfNxbmaAncvuhzUGcaSWrbRVEACKcPzftq5GT3pPOfC0TJYcBJQEDMyqohNWhG3Edlg1zcPVO9l0xzOV0oCvqPLCpZpjVis/aAUuHBcYuCw15Mb/8V18W5RBRU9Vo8CTmKbcMSmaUkaKSsi69wVw9bMtvKsKGb+EvicAQkyei1tNdvL0E9IgHHP8V6MDvjSfP4izcpTXfelTsr547X6aPBwFJNksCJki4wialZC9ayT81/3ridBUK7EjT+6dzQt4W7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=02xVD0TpoPna6vvoA3TEyC8jC6IehSpa1NNpm2UNxPg=;
+ b=oGqJB35fBZZFKZukGXwhi1aEAbvSyhJcBvyC+nKCfTdR95xIUtj1+gG8F+Fjl5tddZk2jhS9yKC8EK4PnXnfdhOdMTfMmj8grOJesmxjp5fQUL73zaQ6CabinmkFaJgDkFXdu2sb3/f6zR7mRPdw609spkl7zU/QxrnmY5jyM+h8chtyCyTAwwEFN9U5xLtrfpr9m96mqm75J7pthpX/3K8zm9HiiPbc/DAN2s+WPVRTsS/BhqQIBxtmcUFJO22z1XYNKN4XjTDiawVwg9ukJQ1Piwu838u4RCy8UZKpQlIWoCkDFlm9Jt1B1kCPVLssQch1ElJ2uohc8Ea5xc+ggQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=02xVD0TpoPna6vvoA3TEyC8jC6IehSpa1NNpm2UNxPg=;
+ b=aEYarZWm9bhudjNePYSEqXnlxYX+4OJ/YW3rOs23+FIl0DZPk6nb77qcNq9C1UJ+Bkx8yZr9jSqkTaq67o8EVU+lb/cyMxNJoTvn+dUnOcMdW5vNP7taOR6t4st8XHdqCHrMBUxROKk+fLLX0Q9BJ+7k0KlM0C42MJsf+DzyNAdS/cA5Pra7que9eFKeRYKwM3bWeUfx3tmhWAzizTW9vpnZE3YKuSz7yqWC1sSheMFqBDoWyceD0CP3ZE+bYVb0HEAJ52KNpKdCO5vsVtYRrETn6Mnnl1nOyAm6vi1hYTC8kg6PcPLkxfF0lp//2OUOvRYA2WtbtKr9J69Pa91Q+g==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT3PR01MB205979.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1c7::14) by YQBPR0101MB6304.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:39::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Wed, 16 Dec
+ 2026 22:20:29 +0000
+Received: from YT3PR01MB205979.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::c44:538a:b098:c192]) by YT3PR01MB205979.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::c44:538a:b098:c192%5]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
+ 22:20:29 +0000
+Message-ID: <fd14cc3f-67ec-4714-a9b1-034b28a6daf9@efficios.com>
+Date: Wed, 16 Dec 2026 17:20:27 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v16 01/58] rtmutex: Pass a deadline donor change down the
+ chain
+To: Juri Lelli <juri.lelli@redhat.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+ tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+ will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+ rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
+ tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org, longman@redhat.com,
+ ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
+ shuah@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ parri.andrea@gmail.com, m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+ weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+ cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <fa8684fcfdd77cf35bdf3feb86ac5687a76535e3.1797258820.git.mathieu.desnoyers@efficios.com>
+ <ayFAVM6krV5w6oDw@jlelli-thinkpadt14gen4.remote.csb>
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <ayFAVM6krV5w6oDw@jlelli-thinkpadt14gen4.remote.csb>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YQBPR0101CA0096.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:4::29) To YT3PR01MB205979.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1c7::14)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -59,113 +110,180 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:21:44 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT3PR01MB205979:EE_|YQBPR0101MB6304:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1eb9ed16-ba09-4ed6-0df2-08df5bc2ca98
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|7416014|5023799004|56012099006|4143699003|3023799007|22082099003|18002099003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261021135927099003|261026121527099003|261021121427099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	0RkJbxaD+9pUgorzx8IDRmP0lyuW8ipBdmd8vFKPw8t/yX2+QMOFkqlQFsCFMruBmYWheQIYgmZDJ7ixtDpOhYHqWgeMruNLg8JBLRbDz6Qh3AuQZ93lwdxyBK/wH4jBgN/g7Y9ISq/VeaJtK/f9ExKEAd0vTJFjYb41PmVtpEyBI/y42D1/PTnrqOsUppUkwpT4TKahKwpuz4k84Ib5E84bEEiVYZmNmpYZD3wvNpXROQiaCRs6/3qVt2D4JHCq21hxz4jtHifntpyIslMguwqqR7YBt8FdxWl91LSIS5zU1+YWH1AuJz1kz8NcE/llSd7zcJYL1xDMqcbqMtYdFqNx0/LCvV4+LN5j+fDOn7UnWurRZoGAo23rOwe+WGRpmoAnP3/FXqPabL0JLpsHvQqhUG5WJCNy8OGfhfE17F24vsnF8bKuwJm4WAMqHUqu8CM3o3RaFV7rmBhQxUF92AcPZjItit1bAllKOSuQ8u6owuHCzTAdd0TLtBpHn1WuoiSI7znIgqjZ7BihAvn0vF6kfgehFVR78R38HROLdZng5d/UiKrCmnv1SeKPaDLCMG2vAA3D4zRt4cRCkt6NPngbUje53pzbO22/upl5zvg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT3PR01MB205979.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(7416014)(5023799004)(56012099006)(4143699003)(3023799007)(22082099003)(18002099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021135927099003)(261026121527099003)(261021121427099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?S1RQa3BJQkU2N3BCU0pXMkZmMUtkTFBqbWVBOWt4QkNKaFJQeUhnQ2lmWDhB?=
+ =?utf-8?B?NS9saWV4cUoxQ1dRRlZpUmM1VjVnalptNGhUNUpETE5sbW5wQ2h6bE1wTjJz?=
+ =?utf-8?B?cmVCVjNLVEFjS3hZVkVGSU5kb1VpTnVlKy96VTVEYzlCMTd3OG5PdmlnaTBJ?=
+ =?utf-8?B?MDdMK1IzQzRmN3Z4QmFVQXhxZllaK1pBdE43dnF0aC84STEwekdJc05TUUg0?=
+ =?utf-8?B?cm1jTTkwVGtsOFhpdFB3c29qVHNHZDFGaXEvS1lHaGlSQ2dhc0dCeWdWUEFJ?=
+ =?utf-8?B?SHN3K01tM0NTSldhdHdEVzErN0NaL29UdlFncGJhbElpOXNEZ3lFT05ibzNl?=
+ =?utf-8?B?OGY0engzZjhpWFQ4QWY2SXc1UUl1VFBCUjllMTFuVGtvZlptelQ0RHFzMk50?=
+ =?utf-8?B?ZWFvYWpXdDdoUXp3ZENWUWJIZTFQSmk3YVlKbXFqamFHVmhSRUFVOFFETVFJ?=
+ =?utf-8?B?aG5LZWRJRDhrRk9iWEh5Nytna0VDYkJ1Z0RsRUJRM21hMS9WK3dzZ1RVZk05?=
+ =?utf-8?B?YUhja29XaVQySytTZDd3bFlrZENEWDkxQlVjWGJsNFUzdkNzcU14Ui84VG5p?=
+ =?utf-8?B?cHpFTXVaTGVUQmZ4MWp3Y3VBem9VSjd0VXB1VVZVZ3ZqTjUrenJOdzF1MXdi?=
+ =?utf-8?B?NGU1TzJLVWxwRU03OTJXOWh2TXFXam1NdDQxbDl2QnlSK0t4dE9DQ3dqVXU0?=
+ =?utf-8?B?V2djRDVlK2YrS3c2UDk3YXNtL1NTN3lENC9SQXdKcmpCUG95WG8rSVJEY0RH?=
+ =?utf-8?B?YjhwU1g2S2s1ejVqRjN6cXlUTWdrMUl3UDZFY3VQMFR6aXhPOEJjK1FDZ3Ra?=
+ =?utf-8?B?UlY2b3gweWV4QThZZENYYXF2WlU5Znc1UWF3Rk55d1RiMi8vcjMzUHczdnVw?=
+ =?utf-8?B?enYwdUVEeWdNeS92bElueXJvZjkxUkt6WGhKcllwbnU4YzZLWC9Pb2ZOWUxL?=
+ =?utf-8?B?WDdWRFNPSWtzb2lXdFFDQWJ6NVhZS29mN3h4dFdzRWIvbXNVK1Uzd0dua0pO?=
+ =?utf-8?B?Mm5UMG5kUUhmMWw4Vy9wdUE2Snkya3BGVlBxdDRnYWFVV3JWYXVtUUpnVGF5?=
+ =?utf-8?B?NGUyZUFzWk55SEwrSXc1d0pYM2ppZDNPV1BEU2g0aTZiTHd4ak42UTZYOFM1?=
+ =?utf-8?B?L09ralk3dHdhenJEeUdheis5VnMxU09RUzJ5YWpYdDNZdkZaT2EwSXlFUkE2?=
+ =?utf-8?B?dzg4eGZ3NkV4M0VOTnBqVDc1SVN0dFJnUWhPOVBJTlgrVXBrbHJNOTFqVzM4?=
+ =?utf-8?B?STVRMDNOTkpiME5jSXBHTTRTWklDak5NVzZra0E2aU9tc0g1NFU1UDdpaGN1?=
+ =?utf-8?B?OGltc09CN20wYXU3NjNOZzdmVDRxYkk4L29iZVh2ZlZxV29tWldJWVFJYkhn?=
+ =?utf-8?B?QTlMbnNmeTY1K2Q3bTFPOWhyaU5MdWQ5YmJWNUxNblRReHBqQ1FpMDMzV1hJ?=
+ =?utf-8?B?em9yMGRWcmRmNnV4TXR0b0Urb0dLZlNjWEFyMC81Zzd0ZlRSNWwvaGMvSFln?=
+ =?utf-8?B?M0ZVczJETWNPQzBuR1pjUUZKWHJndzRNU3NSRTdETnVKdXBFcDZlL2pBVTA2?=
+ =?utf-8?B?d0lXaENhVDBZb2RzWlR0bDFkdTllU3laVGxWV1RLb2o3dEZUa1BKamFYcjJS?=
+ =?utf-8?B?VjBDbDRYYXZzOVd3WGFGTURlL1FaRVI0cmpjWENCM2N0MHJ2SEJjVkJZNHN2?=
+ =?utf-8?B?RWxJcWNYNWlFRXZleHhETUFKZXZaY29LQzlXaHczcVVzN2NsUmVuOG1HQ3B5?=
+ =?utf-8?B?VTBMck1QUVNnTW1pcE95ZkZlRnk2WHA4MTNyK3VaYTBJNjhUVXZLR0trekln?=
+ =?utf-8?B?NFY5ZHdNTlJjZlZVT0ZNOCtnWmYycEQwUk02dy9jSWE1cmE3YkMweEh5WWF6?=
+ =?utf-8?B?VjZZWm1vQUNzQUlkby9sRURiWnkyTjhPMWJPSFNQaVQrckxsN2dzeW41Ymk0?=
+ =?utf-8?B?OVBWeTBpNjhZWmwwbTNzVTZ4SG5VMTRsSjROZWFBL2FuWFdEK2tnM0R5UDdk?=
+ =?utf-8?B?eFhBeVpKS2s4aE53SFltVFBnWWFzUWpQVTl1dFhjR1Y2djNFTERjOEtTS1hC?=
+ =?utf-8?B?MGMzT0lzR25UeFRuMXNORFR2SFZBdm5URmRsS1BCL2tjaXdKQXF2ZTY3NFhC?=
+ =?utf-8?B?dzR2Vk1aRExrTGNkd0E0MzR3R3Y2SG12bFV0WGxmckptcys3VTVoY3pNa29y?=
+ =?utf-8?B?UE0xTXI3UlNCWExaRVo4L3YveEhWY0JXRHd2ZW1KTUdmU1pkWVlPaXlYME5n?=
+ =?utf-8?B?czh6b1lhazVQd1doY3JMVE1FM2ZhKzZCTGdtWW5FTUphWmNzc2ZXYm9wVkZr?=
+ =?utf-8?B?WHB3aStDbjcvMUhsZjc2OG1VZ1drTG9VclFHa2JtODFJeWxrVGgyV1o3Yksw?=
+ =?utf-8?Q?eyhqLYs5gsCGTuJ3A+GbagVgtwpA/kfOgX3xV?=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1eb9ed16-ba09-4ed6-0df2-08df5bc2ca98
+X-MS-Exchange-CrossTenant-AuthSource: YT3PR01MB205979.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 22:20:29.1532
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: xyDovhXjoPqnzmCLpd9AIkK+LwyC9Yy+j3FhJSEExVOxsr0ECourC6vSCnepfI4jtxpFpV/i7VsSFYlpKh9qdbkk4qAuQEXqeLamyJhiOGs=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YQBPR0101MB6304
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ipv6: egress recursion checks ignore ipv6_rthdr_recursion depth
-- [Medium] net: task_struct lookup in lwtunnel_input() hurts cache
-  locality
---
+Hi Juri,
 
-commit 23f9a95acd56f75589e317ff2783ab647abccfa1
-Author: Dickson Wu <dickson.wu@certik.com>
+> I wonder, though, if we can get away with something simpler here. With
+> proxy execution, the whole pi_se donor business should (hopefully) go
+> away, so I'd rather not add new plumbing to the chain walk that we'll
+> need to remove soon after. What about simply not stopping the walk
+> early at a task with a deadline priority?
 
-ipv6: bound routing header recursion
+Agreed, your version is simpler, and it fixes both outcomes. My
+reproducer gives the same results as yours, on one CPU under KASAN. The
+changelog below has them. With the whole series on top of your patch,
+the deadline selftests pass. They pass with and without proxy
+execution, and on PREEMPT_RT.
 
-This commit adds a task-local ipv6_rthdr_recursion counter to bound
-synchronous non-loopback dst_input() recursion in the IPv6 SRH and RPL
-receivers, and checks the combined depth with dev_recursion_level() in
-both ipv6_rthdr_dst_input() and lwtunnel_input().
+02/58 stays, with your Reviewed-by. A walk can be preempted before it
+reaches the owner, and the owner then keeps the old donor for a while.
+02/58 keeps that donor readable until then.
 
-> diff --git a/net/core/lwtunnel.c b/net/core/lwtunnel.c
-> index 8223c44f10c8b..72136e1dfb856 100644
-> --- a/net/core/lwtunnel.c
-> +++ b/net/core/lwtunnel.c
+The next version carries your patch as 01, in place of mine, with you
+as its author. Can I add your Signed-off-by? Here is the changelog I
+wrote for it. Please correct anything you see wrong.
 
-[ ... ]
+rtmutex: Do not stop the chain walk early at a deadline task
 
-> @@ -438,7 +439,8 @@ int lwtunnel_input(struct sk_buff *skb)
-> =20
->  	DEBUG_NET_WARN_ON_ONCE(!in_softirq());
-> =20
-> -	if (dev_xmit_recursion()) {
-> +	if (unlikely(current->ipv6_rthdr_recursion + dev_recursion_level() >
-> +		     XMIT_RECURSION_LIMIT)) {
->  		net_crit_ratelimited("%s(): recursion limit reached on datapath\n",
->  				     __func__);
->  		ret =3D -ENETDOWN;
+A task boosted by a SCHED_DEADLINE task runs on the parameters of its
+donor, dl.pi_se. Since commit 2279f540ea7d ("sched/deadline: Fix
+priority inheritance with multiple scheduling classes"),
+rt_mutex_setprio() copies the donor of the top waiter to the owner. A
+waiter in the middle of a chain can be a SCHED_OTHER task, with no
+deadline parameters of its own. So each owner along a chain points at
+the deadline task at its head.
 
-[Severity: Medium]
-Does reading current->ipv6_rthdr_recursion here add a cold task_struct
-cacheline load on every lwtunnel_input() packet on !CONFIG_PREEMPT_RT?
+The chain walk stops at a task in two cases, because nothing below can
+change then:
+- the waiter of the task already has its priority and its deadline;
+- the waiter which the walk follows is not the top waiter of the task.
 
-Previously, lwtunnel_input() only read per-CPU softnet_data.xmit.recursion
-on the cacheline already touched by dev_xmit_recursion_inc()/dec().
-Reading current->ipv6_rthdr_recursion fetches the interrupted task's
-bitfield cacheline per packet and dirties it twice per SRH/RPL handoff.
+That commit made the donor a third value, and these checks miss it.
+The donor of a blocked task can change while its priority and its
+deadline stay the same: nothing updates its deadline while it sleeps.
+The walk then stops at that task, and the owners below keep the old
+donor.
 
-Storing ipv6_rthdr_recursion in struct netdev_xmit instead (which already
-has alignment padding and lives in softnet_data.xmit on !CONFIG_PREEMPT_RT
-and current->net_xmit on CONFIG_PREEMPT_RT) would keep both counters on
-the same hot cacheline.
+For example, O and M are SCHED_OTHER tasks, and A and B are
+SCHED_DEADLINE tasks. A task points to the lock it waits on, and a lock
+points to its owner:
 
-> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-> index 843f78d2c6c08..fcaa9b5a5844e 100644
-> --- a/net/ipv6/exthdrs.c
-> +++ b/net/ipv6/exthdrs.c
+    A --> L1 --> M --> L2 --> O
+                 ^
+                 |
+    B --> L1b ---+
 
-[ ... ]
+A has the earlier deadline, so M and O run on the parameters of A.
+Each of two events gives M the donor B, and leaves O with the donor A:
+- The wait of A on L1 times out. The walk from M stops at the first
+  check.
+- Another task switches A to SCHED_OTHER. The walk from A stops at M
+  at the second check: A is no longer the top waiter of M.
 
-> @@ -368,6 +369,23 @@ static void seg6_update_csum(struct sk_buff *skb)
->  			   (__be32 *)addr);
->  }
-> =20
-> +#define IPV6_RTHDR_RECURSION_LIMIT (XMIT_RECURSION_LIMIT + 1)
-> +
-> +static void ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
-> +				 struct inet6_dev *idev)
-> +{
-> +	if (unlikely(current->ipv6_rthdr_recursion + dev_recursion_level() >=3D
-> +		     IPV6_RTHDR_RECURSION_LIMIT)) {
-> +		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
-> +		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
-> +		return;
-> +	}
-> +
-> +	current->ipv6_rthdr_recursion++;
-> +	dst_input(skb);
-> +	current->ipv6_rthdr_recursion--;
-> +}
-> +
->  static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  {
->  	struct inet6_skb_parm *opt =3D IP6CB(skb);
+O keeps the donor A until it releases L2. This goes wrong when A
+leaves the class or exits:
+- A switches to SCHED_OTHER. Its parameters are cleared at its 0-lag
+  time. replenish_dl_entity() then gives O a deadline of now. The
+  deadline tasks on its CPU wait behind O and miss their deadlines.
+- A exits. A is freed after its 0-lag time, and O then reads its
+  parameters from freed memory. "sched/deadline: Hold a reference on
+  the deadline donor of a boosted task" keeps them readable. The first
+  case then applies.
 
-[Severity: High]
-Can an SRH or RPL packet still exceed the intended recursion bound and
-overflow the kernel stack when its final segment is forwarded?
+The locks can be PI futexes. Setting up the deadline tasks needs
+CAP_SYS_NICE. The other steps need no privilege: FUTEX_LOCK_PI calls
+with a timeout, and a switch of one's own task to SCHED_OTHER.
 
-ipv6_rthdr_dst_input() increments only current->ipv6_rthdr_recursion and
-leaves dev_recursion_level() at 0, while egress guards such as
-lwtunnel_output(), lwtunnel_xmit(), __dev_queue_xmit(), ip6tunnel_xmit(),
-and __bpf_tx_skb() check only dev_xmit_recursion() or dev_recursion_level().
+Both outcomes were reproduced in a VM with one CPU. In the timeout
+runs, B waited on L1 itself. A third deadline task ran 3ms jobs every
+50ms while O held L2:
+- With the patch named above and without this one, it missed 1 or 2
+  of every 3 deadlines. The count depends on the case.
+- Without both patches, KASAN reported a use after free in
+  replenish_dl_entity() in 3 of 4 runs, with O holding L2 for 8
+  seconds.
 
-If a packet has 9 segments (or 5 under CONFIG_KASAN) where the first 8 (or
-4) resolve to a non-loopback ip6_input() route (such as an anycast or VRF
-local route) and the last resolves to a forwarding route, dst_input()
-synchronously enters ip6_forward() -> ip6_forward_finish() -> dst_output()
-with all 9 (or 5) routing-header frames still live on the stack.
+Fix this by not stopping the walk early at a task with a deadline
+priority. The checks cannot see a change of donor, so the walk skips
+them at such a task. rt_mutex_adjust_pi() makes the first check before
+it starts a walk, and now skips it the same way. sched_setscheduler()
+needs this. A blocked SCHED_DEADLINE task can leave the class while a
+deadline task waits on it. It then takes the donor of that waiter, and
+keeps its priority and its deadline.
 
-Because dev_recursion_level() is still 0, the egress path grants a full
-second budget of up to XMIT_RECURSION_LIMIT + 1 additional levels (up to
-18 total, or 10 under CONFIG_KASAN), which can overflow the kernel stack.
+The cost: a walk through a deadline-boosted chain always goes to its
+end. Such chains should be rare and short, and max_lock_depth still
+bounds the walk. Passing the change of donor down the chain would stop
+the walk earlier. But proxy execution should replace the donor later,
+and that code in the chain walk would then go again. A small change
+also suits stable.
 
-Including ipv6_rthdr_recursion in dev_xmit_recursion() (and checking it
-in ip6tunnel_xmit() and iptunnel_xmit()) would enforce the combined
-ceiling across egress paths without changing dev_recursion_level() for
-socket output checks.
+With this patch, the third task met its deadlines, and KASAN reported
+nothing. This holds with and without the patch named above.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-ipv6-rthdr=
--bound-v5-1-aeec68f8d318@certik.com?part=3D1
+Fixes: 2279f540ea7d ("sched/deadline: Fix priority inheritance with multiple scheduling classes")
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: stable@vger.kernel.org
+
+Thanks,
+
+Mathieu
+
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
