@@ -1,73 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418250;
-	b=IBiiGeIX+NFXGTIKsldkFSns5oa1+AwcHGAnjycBf3GtrDkApn6rLEFCbeW+P92O3Om5
-	 t8VT6OaUKtkRxMZ6CHja0MfF0MzwCv5vMrjGj/pGt6v3cDoQ2KOEPPXn9KCgXcGTWP/3o
-	 LIDXLhgdqcKyHlAfrtWFhTqRcUOQnXcHBT8zs2QjvzuUiChqVPaDOa5Nt+8o1gFoayUpI
-	 l908+Ikcou6VXVwcfFcIzABO7+dI415fW/oBT8AdnrOYEzltDmXFK9xAXg3leQ/0oShxr
-	 6CJrkOaqEJaiCsQ+wRBSe2LvBHuUUSvCQQiF8UHAlvWQqzovZ9U54kumWSCOhp+R7jQ==
+	t=1797418699;
+	b=IcceBPLIX+yfoMDi1ins2bS2ALdLQumltrk0vTNC4JfegyqEBniWA7xeIWFWaKwFO4y6
+	 gQGmL+l3OKsc5ZgxsORJso9/Og90Q9Ts17pbxDWDjgzIGUYrdXwnB/3wb7c1vueMrlXgv
+	 HaTBV9mLxG5vsK4pnrZAKEYhygaU5Lpl5tF8omDDEcC6ZYLeHNkI24ENDlv7z2B8ebOyf
+	 JDwXD4mfAnmx6i0uAuhJR0NXGrMpJ0XOaR1gJAuBC7Et1dDjUa2zY+lBOmbXF0FH5th/h
+	 eH8JZh1s1SJz1caCfuO1WIAXH7uLqJr+MHuJrVg5JIEgMLhYy5kP+FxZa9zRRpu4wAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418250;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=YZnJfs0Mt4/kTrtTCDpZHB5LkXkR6wTnS3Lrr9hde/o=;
-	b=46KbZBqJk4JuIcn6yQJZXvJX1G1opTr5JxKJ0TO4msDn7DLvvpB/cAO9zqCMfITYF8Js
-	 JzRlevGPjrusDD2gMvjrwbIq6G5y1oZ9uc76qa7db6Bnfno9t7i3sIePwxIpkHmRaIMlZ
-	 se0u964UIhtdgV2cRRet6AdSHgBiMMHhFzETZVtGg1rmXur9+bPcnVySRo0AOyhcC8WDX
-	 DkJxJtZQOQOz76GQt+q4nhGEl8t7EFWUHncaKBXWnZZoOa1rSUrMy7A2fBosca/W4AVlj
-	 b1Fzix2iIDxDPjLLpMZKqBg3fHnb3TU67KU6brN+DS34Btw1BRH2zWYBov6E9drYp7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418699;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GRv1nJkdX/dNXut3Tz/k1q/esfKtMp5hz+Y78DE2Vso=;
+	b=5HqL7ikbQIxtuQ586m2BOtaUkLvhiDEYW1dKDp1nSZsRTX6gGhtO9TTOpLa5zwFu3wT1
+	 r2uoKPEQQp/hbcuycz1OfeTaqANVoepF7Fq2jaKjoJQ3rZOBlZEyeszNh0nb7duYh6eS5
+	 6jQuo6+t0UuedF9hj9SaWvS5+/q+IOt+xSPsossC9sASVnuxJYmHtOAh5WPGZV0ceaFiN
+	 Ti6imRGz1bbofcwU9AvpdoGsnIh9wZAt4SZ4/GX4TXJhWXLMTLwiP7dlERdsNdaAry+qW
+	 K2nr/zY4czsbM7aOGmYCyU24Wj2MS6T6szxlkP/epbC5Be/MFMSoZNhr3GALX7xwp0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=o8F+OkJs;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OojmmTcb;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g76nY6m0;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8CB4606A32F
-	for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 10:50:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8CB4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 473E4606A320
+	for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 10:58:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 473E4606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=o8F+OkJs;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OojmmTcb
-Date: Wed, 16 Dec 2026 11:50:46 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797418248;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YZnJfs0Mt4/kTrtTCDpZHB5LkXkR6wTnS3Lrr9hde/o=;
-	b=o8F+OkJs/9Yw1MwKvZUSLV4STisUD4zNt2eOgqe2awP8qBrI5qo0b4/fJhfa/oPfhGI6Vm
-	TBsbNS3oERVbjt4F1lEl5aik5dQruzV96oL/ipOXzuNI4aXrIO3EGYX1PdX9PRWnH4Fa6+
-	Q7t3eBkrZ8sSSrCjrlnW2W2dWnQZ/d5pH2lVg0oJ2BEn4GALRkNLcEO4Tti8zpsvBDk58R
-	4iMHtWweoM4h88uQwiRs8DmBlF8PgqBv0p2DgAo1DdhjWsX1YN3jrKsTEZS0HcDD2fAma9
-	+nI6/J11i8npAFz0uGwyMXKr6OyxRXOxV5WahimmEbm8WhZ8/NaGvaIcjFyYJw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797418248;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YZnJfs0Mt4/kTrtTCDpZHB5LkXkR6wTnS3Lrr9hde/o=;
-	b=OojmmTcbTuZP1FuMu9fMT7oXEmnN12Rsj6zthOQvXSyQv773WeyBGJdRI98RV5tstSZrbL
-	rqNVlmrbhMGCRtCw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g76nY6m0
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so13510775e9.3
+        for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 02:58:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797418698; x=1798023498; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GRv1nJkdX/dNXut3Tz/k1q/esfKtMp5hz+Y78DE2Vso=;
+        b=g76nY6m0cuGBjbOgtk6XG+OZ/HlUDxLyZemLLqvO6t6Whqv1AaAueT1Lf0vcjNxpKW
+         EL0wWD8PZUxkBWBfASR5iXT/cRenQ9MJFFRp58kIMggsa+s64XcAWs9pu0lgx54UUyIe
+         +S4cgUZE9ORGPEZkoZS+iWl2ReuK9TEMi38zusqe7wtffiY839HyFp2hfb/uL/LFxhR9
+         ef/VmK48OAjdSZx0h0VfT3x+dUZzsWYykhDqHMWh+SB00xJMRRYTsUWWyaL6EJjhsTe2
+         Xx8cYCF6e0X4LAOAKImYOYs9zhDeKiX/7VrHd6vsRW4v1eLO86Y+PKzC9cCH1itwoADv
+         sPiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797418698; x=1798023498;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GRv1nJkdX/dNXut3Tz/k1q/esfKtMp5hz+Y78DE2Vso=;
+        b=TlDzqERj8ZGYLCJ5MNZ2hDSLibxcF0Q7Ic5Xj4LAZ7dba12JZrY909mMXQseju3AdF
+         eFAmm6hz7ar/pPBHdXIOK62//utMLFk+xnmIzFbIEkIAKEGKsbNyWfTNTN58c+WQtYYl
+         7C3nCcCnD05gbW5twZaf5n8Wf2ig5sL2YaKhrsJkxpN8QGadA7OnXowiIV0vp6no6KHe
+         jyFBIOUd6iyiz+bD98LSO9d1l50tbTzYGf5gARL679qwafWvNe9yG3ULenEP0LOT2a0F
+         AyAru9ErIeBV4zTDRZ/IYtuGo0Vc/IWnRUuq6IYE07utWMzvEiW5Sgp5pK22U85zXkAk
+         7tfQ==
+X-Forwarded-Encrypted: i=1; AL+hErHnCouA8B3MNIvHR4y8aAVFyqQ3DUG1JqkIJttL26haSAzL5ASO+s8TvnaU/7y1m/5EkyAlbEZpbLGBYSfbbw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGU/eTUh8seu3p+4cRKwhVpGs8wNKu8QjtquccJ0Pb3Ihn+CyMW
+	neNNmjiaxPLlYHwJVVq5uwXtxYkZY20a7OhQ2YnfMWiYj65cdpcNTA2D
+X-Gm-Gg: AZFdTZfz6aX/BCR3pMB8KhC3F3gJdDisTXSoBq5uWBWxf4yOvZ7+3z6ylOwt7QNk5P9
+	yt7lW90GdhynNmjp6cm2TCztjz1Xkj37mug0+AEKF3u37wNPRtSYDPDfARKxQaprfVVApQBzfG4
+	Hen/H73E4jvFDezfKvfKMzRFpbixVbUpjW4OedPDshONS7sFzBd4YXOlXDHWK7N2O+d+TVLJvfr
+	zPcBDO3b72ECu5GG3cdruMsSP7+UzmeIVD1GJi1KaEfUubRU5GWkSojza6+IrygVQP72QkLffek
+	CslmOCdrp9VHKidPXk/U08ujTtuhp69WIAw0IIfxbnpFGd1YpYG/Whfml+fvhqprl5EXBxBnPNL
+	OmnrOW1AWqirFFjclPuinCZCr74hLhtTQvG14tgwrgzFHqWpOLunX0uvMnUWbVNabRZ0FJpYNy8
+	KqJF1Qq4gvxpZk87zM9MUQnsNIPopGEP4mMKJ5UqhLiC+Pvco6qDKM0cyw8p9Wd0bGlVtohqJqW
+	5uma+tQ7bismH1wBp6jhiJy/0WD20xL7juXUt/CeqiH7XZi2B5WJB+9zhC+2A2IU+26mSOJRRBX
+	r/BcwdOgJjPS1Og9ZfYSoSQZ+YUwCZabw1FolUtfHafEI+NcfOzRNlus1wc6Ao81
+X-Received: by 2002:a05:600c:8b72:b0:4bc:1a45:73ed with SMTP id 5b1f17b1804b1-4bd92e6297emr38638805e9.35.1797418697456;
+        Wed, 16 Dec 2026 02:58:17 -0800 (PST)
+Received: from shan-YTG-XXX.. ([64.118.158.203])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e7695sm4799425f8f.51.2026.12.16.02.58.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 02:58:17 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: ShanShanZhang <shanshanzhang711@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Lee Jones <lee@kernel.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
+	Benjamin Larsson <benjamin.larsson@genexis.eu>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Clark Williams <clrkwllms@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Danilo Krummrich <danilokrummrich@dk-develop.de>,
-	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-	linux-input@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH] Input: ps2-gpio - Defer serio interrupt delivery
-Message-ID: <20261216105046.QKt48ym3@linutronix.de>
-References: <20261212110917.99844-1-shanshanzhang711@gmail.com>
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller provider
+Date: Wed, 16 Dec 2026 18:58:10 +0800
+Message-ID: <20261216105810.154876-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CAD++jLmMrot1mf9EQPeyZf7pzf40-taDz3eihsTs+gUgKhLCjQ@mail.gmail.com>
+References: <20261209124817.322096-1-shanshanzhang711@gmail.com> <20261210074442.386124-1-shanshanzhang711@gmail.com> <20261211051729.542007-1-shanshanzhang711@gmail.com> <CAD++jLmMrot1mf9EQPeyZf7pzf40-taDz3eihsTs+gUgKhLCjQ@mail.gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -77,40 +111,45 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261212110917.99844-1-shanshanzhang711@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-12 19:09:17 [+0800], ShanShanZhang wrote:
-> The PS/2 GPIO bit-banging driver requests its IRQ with IRQF_NO_THREAD to
-> keep sampling the clock and data lines in hardirq context.  After a
-> complete RX byte, ps2_gpio_irq_rx() immediately calls serio_interrupt().
-> That helper takes serio->lock, which is a sleeping spinlock_t on
-> PREEMPT_RT, and invokes the bound serio driver callback while holding
-> it.  Such a callback can continue into the input core; for example, an
-> AT keyboard reaches ps2_interrupt() -> atkbd_receive_byte() ->
-> input_event(), and input_event() takes input_dev->event_lock, which is
-> also a sleeping spinlock_t on PREEMPT_RT.  Therefore converting
-> serio->lock to a raw spinlock is not a safe driver-local fix.
-> 
-> Store completed RX byte/flag pairs in a small FIFO protected by a short
-> raw_spinlock_t critical section, and schedule the serio delivery into a
-> workqueue.  The workqueue drains events in order and calls
-> serio_interrupt() from task context.  GPIO sampling and protocol timing
-> remain in the hardirq handler, while only downstream serio delivery is
-> deferred.  ps2_gpio_close() waits for queued delivery after disabling
-> the IRQ so a port cannot unregister while the worker is running.
-> 
-> Fixes: 9ee0a0558819 ("Input: PS/2 gpio bit banging driver for serio bus")
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+Hi Linus,
 
-How about dropping that IRQF_NO_THREAD instead?
-It does not look time sensitive to me. If there is a delay in
-PS2_ACK_BIT between write and the timestamp then we already have a delay
-and don't redo things due to PS2_CLK_MIN_INTERVAL_US.
-Also not sure why t_irq_now is not a local variable.
+Thanks for the review. I posted v4 as a new thread with your four
+points addressed:
 
-That disable_irq_nosync() from outside of the IRQ handler does not look
-right.
+  https://lore.kernel.org/all/20261216092244.125599-1-shanshanzhang711@gmail.com/
 
-Sebastian
+On the Kconfig question ("So if we have pin control we select sys
+control? Why?"): the select is gone. As you suspected, the provider
+already defaults to y for ARM64 ARCH_AIROHA; PINCTRL_AIROHA now also
+defaults to y there per your "otherwise make it", so the select was
+redundant.
+
+On the registration: subsys_platform_driver() as you suggested. A
+plain builtin_platform_driver() registration would happen at
+device_initcall level, the same level as the pinctrl child driver, and
+the built-in initcall order follows the drivers/Makefile link order
+where pinctrl/ comes before soc/, so the pinctrl driver would probe
+first and publish the sleeping regmap. subsys_platform_driver()
+registers at subsys_initcall level, which is strictly earlier.
+
+That ordering also answers "Have you tested?": no hardware was
+available, so there is no runtime test. The children are created by
+of_platform_default_populate_init() at arch_initcall_sync time and
+have no fw_devlink dependency on the parent node;
+device_node_to_regmap() silently creates a generic regmap instead of
+returning -EPROBE_DEFER, so the provider must publish the raw regmap
+before any child driver registers. PROBE_FORCE_SYNCHRONOUS only guards
+against driver_async_probe=; the probe maps MMIO and registers the
+regmap, so it never defers.
+
+On "This never is removed?": of_syscon_register_regmap() has no
+unregister counterpart and the publication is permanent. An unbind
+after publication would free the regmap through devres while the
+syscon list still references it, so the driver is built-in only with
+suppress_bind_attrs=true, and the publication is the last step in
+probe.
+
+Best regards,
+ShanShanZhang
