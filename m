@@ -1,65 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797460004;
-	b=3yti7rkSJjnXcEvGF+qQJ5YGwjKjn5pHxmA/Htzd+/06VNT5q4osDzk3RmQ4eP8gnFm0
-	 kgArb/gU+piMc0SfxwMsaAu3cf3u+WukJ3UoJAPUh0ulsGs1B48UYn6c41de9RMLGMGmW
-	 dQljtlA3lz+jtJEgeB+9k23wy4/nqc9zuHjJpNR3+6dqlLiHYAtfF+fsyNi6boNmGoZKC
-	 vW45J+Rww0a/yaSJU8sjkKHiArZee9dcpGu1yAL8D23MBvRosYx1OQxpHaGXRfW0AmkBx
-	 GQMBd6UQ0iG4Pt4LUet7w3UgPI+JS2YQ6MowZTR2Agl5Tn/Dv10crLZbN+tD0WnXrzw==
+	t=1797460085;
+	b=tcEokUhiRJBvxpJd4EEWzBVNBO+zxtfE+kFxSy4sRhN3YA/OebK+mULxutcGEyplNJyV
+	 S9vJ6IShy4ApyUSGczOcMfe0y290m7SwypIMuztWWGdMUY/ZHM3tDMN2LgCIrFxbj852q
+	 L8muEthEhYa8lfpS6kf05aWmsuJEVwhsJT7b0vXQLSfB4n4y6XvBGYeQdXkdSizrzz8Z4
+	 9v+owgN5o1W/yRBwuis+hPOVGigCC1rQ3/CdHSFc2DabTFpyXXZI+fSz9UQY5AhZbetrI
+	 jf17lRQ895yITRgK+923U6X3xqgTntxS4+C9Ay9/zzWBU+T09w6fukD33OgR6xkHszg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797460004;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=M5pW2tQbuYJKSAB/P4PBPUIwxy8DLAxQfvaSX4oRG7c=;
-	b=o/FSZklRgr1QKJFJ89HlZYqSWLXBbhst2fuGXGIaa6ayxHi6KN1yk2SFHoFJi1wH166x
-	 TQZQdVO40XjIYcTOMpkY6YkMJQ5XDDDZqUhzuGLPjlzHG57vxV5VQNmiT1cWWfYiXZpOY
-	 WMspMfjnTdcQMMTr5NRu5XDZ3kFikHs1f92pwRFxy0u4vN8h4i7Z24dZi5m1KjIWrmA05
-	 yFfr2OPxgrE45pYEet/6I6n0tM1A+KkCgxv5jROytkJJIA7YVnVyHLbf4gL4trq53mDru
-	 xAVYqka0LhpeYIBMdHYratZS0WIMgzSaerXc+cT5jUzS++nJc2V5f6SLyfjlMxzcS+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460085;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Qmf2mUV/+nZlWuwsFDcViz9S/4I0kdbWQR9BTEbU49E=;
+	b=Tn3K9IGV0mOp2d+FkcjSl8qA1SlSOGw4FZShcp+v3PDckz9yxtqkPJHXzdDTEHhCt1+3
+	 ipi4TA0zbmnawCgEvd1mKC/JZHcylRe4Cb4Drjd2tqYWpGXnfp69icmGOkYh9kNH+JQ3H
+	 rJ9oner2IMA1TwCaLEU6fsCHSdTucUVMTFqSxMkyWXh/jufmSGhKsiw9p2/eXwC+tNJyN
+	 SnuXuH3rDZk8bNxeuNNFP0PZDUjbjlYF8VdM2RhUDVNkBIwsjWEF/5drpEeNOUsqH60Ow
+	 KY75tw97bjric2JWb5js4aq0OX4oZrVELcWMS8xZRQBTag4R/aQS4WVEBTTUO5ZCSRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=BNLd80cc;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXzGSlfB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9179E60A2603;
-	Wed, 16 Dec 2026 22:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9179E60A2603
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18182606A321;
+	Wed, 16 Dec 2026 22:28:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=BNLd80cc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797459996;
-	bh=M5pW2tQbuYJKSAB/P4PBPUIwxy8DLAxQfvaSX4oRG7c=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=BNLd80ccQX5J6/+0n3nFbDbV1FinZekN4+zPPex2Nws9cEi/vHFdYkmnc1qIRv3wc
-	 xLKe9+1tCGhraPJEL0zE9H92Iz700AcE76/WILokJO39nC/YbRK3gDk3IW2SUlcFQW
-	 5wWi5Cg/NJarKNNqDWc5IE68kkoNktv6bFnlqJe2y7FnwFmlAeitN1h0JdOQo36ifc
-	 9jgLzh0+iPgbPdUMQ/+ZselufPFY26tUddZ7veiXdpdftFwOHvK01J1GpSPGyvlNQ3
-	 K+zBOxA+tmW2Rn+iG/5RVSiJZKuB1vF0AdI6SxX2mWrUNqXPgpio3H/x1df7EY/tTg
-	 NiB2WnETyCp6g==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6M6wm9zhMQ;
-	Wed, 16 Dec 2026 17:26:35 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-rt-devel@lists.linux.dev,
-	tj@kernel.org,
-	hannes@cmpxchg.org,
-	mkoutny@suse.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v16 35/58] sched/deadline: Refuse an offline that moves a task to another root domain
-Date: Wed, 16 Dec 2026 17:26:15 -0500
-Message-ID: <20261216222630.904622-21-mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-269025@kernel.org>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <1112c4b5250629a65443e9c3f3e8b430083898d7.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-269025@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXzGSlfB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00D8A1F01567;
+	Wed, 16 Dec 2026 22:28:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797460084;
+	bh=Qmf2mUV/+nZlWuwsFDcViz9S/4I0kdbWQR9BTEbU49E=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=GXzGSlfBiWvWK4FcDeA7I2vrG5EDvfcvx3JkWeUZwt2PBpnmkK7boa2zneuaEej5n
+	 1vsPm2L9fp7Xyxffx/cog0BzhJzBYAZEKrbRv+0hiGmkBowkeUR/AKf4Dk/qXR/UrB
+	 MjgRY11nJ2K81tJmP7VQbNagh9Fe9DxFlJjEofKGwG7MrjUHyOwrddJ8Hy5CKQucg8
+	 1710UJap9xUOwdWSQyfXA30QNzEv9yeDMHsJvPxZWb8nBeKbEbGMmWYk4bftz7Um3P
+	 tlnaeZ33UCFWRJthBxisIkyZIa4wL+30CShkMP5zykNCq68frl8r79x66ylnqC4urM
+	 OqSyn+RG8q17g==
+Subject: Re: [PATCH net v3] net/sched: sch_frag: keep the fragment state off
+ the per-CPU lock
+From: netdev-bot+sashiko@kernel.org
+To: jhs@mojatatu.com
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ rostedt@goodmis.org, linux-rt-devel@lists.linux.dev, stable@vger.kernel.org,
+ victor@mojatatu.com, sashiko-bot@kernel.org
+Date: Wed, 16 Dec 2026 22:28:03 +0000
+Message-ID: <179746008358.3136.6539067553102843364@kernel.org>
+In-Reply-To: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
+References: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -69,124 +65,82 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-> Is it safe to hold raw p->pi_lock with interrupts disabled across
-> cpuset_cpus_allowed_without()?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The reply to this question on v15 still holds. The section is safe, but
-it can be long. It runs only at a CPU offline with admission control on,
-for each deadline task that loses every CPU of its mask. The cgroup
-walks named in the review run only when a partition also loses its last
-active CPU. The next version keeps it.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-> Can cpuset_cpus_allowed_without() race with cpuset_bind() on
-> top_cpuset.cpus_allowed and cpuset_v2_mode?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Yes, and KCSAN can report it. cgroup rebinds the cpuset controller only
-when it has no child cpuset, so all tasks are then in the top cpuset. In
-the next version, the check gives such a task the mask of
-select_fallback_rq(): top_cpuset.cpus_allowed on cgroup v2, else
-task_cpu_fallback_mask(). A rebind during the offline can make it read
-either one, as select_fallback_rq() can. The next version keeps it.
+- [Medium] The patch's Fixes: tag is too narrow for one of the three bugs
+  its own commit message lists.
 
-> What happens on asymmetric CPU systems when
-> cpuset_cpus_allowed_without() returns true, before
-> cpuset_cpu_inactive() updates task masks?
+--
 
-The task stays in its root domain in this case.
-__select_fallback_rq() tests cpumask_subset(span,
-task_cpu_possible_mask(p)) only when the wider mask has no active CPU
-of the span. After each widening, it first looks for an allowed CPU in
-the span and the new mask. The offline was accepted because the cpuset
-gives the task a CPU h of the span that the task can run on.
-cpuset_cpus_allowed_fallback() gives cs->cpus_allowed, which holds h
-when cpuset.cpus lists a CPU of the parent. If that mask is not within
-task_cpu_possible_mask(p), the arm64 task_cpu_fallback_mask() comes
-next, and it holds h. So the loop picks h, or another CPU of the span.
+net/sched: sch_frag: keep the fragment state off the per-CPU lock
 
-By reading, one narrow case may remain on arm64 with 32-bit tasks. Its
-cpuset.cpus holds no CPU of the effective CPUs of its parent, and its
-user affinity holds only the CPU going offline. Its root domain holds a
-CPU on which it cannot run. Between balance_push_set() and the cpuset
-update, __select_fallback_rq() can then pick a CPU outside the root
-domain. The next version will list this with the arm64 limits in the
-cover letter.
+This patch drops the per-CPU sch_frag_data scratch and its nested-BH
+local_lock. The fragment state now lives in an on-stack sch_frag_state
+that embeds the fake dst, and sch_frag_xmit() gets it back from
+skb_dst() with container_of(). Re-entry through dev_queue_xmit() then no
+longer recurses on the lock or overwrites shared state.
 
-> Will select_fallback_rq() still force p onto span if p wakes up
-> during the sched-domain rebuild?
+Link: https://lore.kernel.org/netdev/20260827092345.2301937-1-fouriezhang@tencent.com/
+Link: https://lore.kernel.org/netdev/179724002276.3136.13136276041353052247@kernel.org/
 
-No. dl_task_bw_span() returns NULL during the rebuild, as the review
-says. This window is known. The cover letter asks about it in its
-questions: a wakeup during a rebuild can send a housekeeping task to an
-isolated CPU, and move its bandwidth there with no test for room. The
-trigger is narrower than the review says. cpuset_handle_hotplug()
-updates the masks of the tasks before it rebuilds the sched domains. So
-during the rebuild, a task whose cpuset gives it CPUs has an active CPU
-in its mask, and needs no fallback. The next version does not change
-this.
+> - on non-RT the nested call overwrites the shared state, so the outer
+>   fragment loop resumes with the inner call's dst, cb and L2 header.
 
-> Does cpuset_offline_moves_dl() miss tasks that still hold deadline
-> bandwidth in an invalidated partition?
+[ ... ]
 
-Yes, for a boosted task. dl_task_in_cpuset() tests the policy. A boost
-brings a departed task back into the class, with its bandwidth. The
-rebuild after the offline then counts it in the root domain of the
-parent, with no test for room. The next version will test dl_task() in
-dl_task_in_cpuset(), as dl_task_bw_rd() does.
+> The fake dst has always been per call; only the bookkeeping attached to it
+> was per CPU.  The scratch and the re-entry path came with the fragment
+> support, so they predate the anchor; the nested-BH locking change turns the
+> re-entry into the recursive-lock report and the RT deadlock, and is where
+> the root_lock inversion enters.
 
-A departed task that is not boosted does not run in the class. The clear
-puts its bandwidth back in the root domain of its recorded CPU. Once the
-partition is invalid, that is the root domain of the parent. It then
-counts the bandwidth with no test for room, until the 0-lag time. The
-message of "sched/deadline: Keep departing bandwidth across a root
-domain rebuild" states this outcome for a cpuset write. An offline that
-makes a partition invalid reaches it too. The next version will state it
-in the message of that patch.
+[ ... ]
 
-> Is the race window limited to admitting a task in @cpu's root domain
-> before @cpu becomes inactive?
+> Fixes: 20d677d389e7 ("net/sched: Use nested-BH locking for sch_frag_data_storage")
 
-No, and this is known. The message of this patch states these cases as
-limits: a task that sched_setattr() makes a deadline task during the
-offline, and a child that a fork with CLONE_INTO_CGROUP adds during the
-offline. The late increment of dl_nr_bw_tasks can miss only such a task
-too. The cover letter lists them under Known limits. In the next
-version, the comment in dl_cpu_last_of_task() will say that its window
-applies only to the walk of the threads.
+[ ... ]
 
-> Should this check dl_task(p) instead of task_has_dl_policy(p)?
+> Cc: stable@vger.kernel.org
 
-Yes. A departed task that a boost brings back holds its bandwidth, and
-its root domain counts it again. dl_cpu_last_of_task() skips it, so an
-offline can move it and its bandwidth to another root domain with no
-test for room. The next version will test p->dl.dl_bw there, in place of
-the policy. dl_task_leaves_span() then asks dl_task_bw_span(), which
-tests dl_task(p).
+[Severity: Medium]
+Should there be a second Fixes: tag for the non-RT overwrite listed as
+the third issue above?
 
-> Are the unlocked reads of p->policy here and of struct
-> sched_dl_entity in dl_task_in_cpuset() data races?
+The per-CPU struct sch_frag_data and the this_cpu_ptr(&sch_frag_data_storage)
+scratch in sch_frag_prepare_frag() and sch_frag_xmit() come from
+c129412f74e9 ("net/sched: sch_frag: add generic packet fragment
+support."). So does the data->xmit() re-entry path.
 
-The reply to this question on v15 still holds. The reads have no lock.
-KCSAN can report only the read in dl_task_in_cpuset(), in cpuset.c:
-kernel/sched is not instrumented. In v16 it reads task->policy. In the
-next version it reads task->prio, since that function tests dl_task(). A
-task made a deadline task during the offline can be missed, and the
-message of this patch states that case as a limit. A release during the
-walk gives the outcome of a check made just before it. In the next
-version, dl_cpu_last_of_task() will read p->dl.dl_bw with READ_ONCE() in
-place of the policy, and dl_task_leaves_span() tests the task again
-under pi_lock. The next version keeps the rest.
+20d677d389e7 only added the local_lock_t bh_lock, the
+local_lock_nested_bh() calls in sch_fragment() and the
+lockdep_assert_held() in sch_frag_xmit(). Its message also says it does
+not change behaviour for !PREEMPT_RT.
 
-> Can dl_cpu_last_of_task() skip the full cgroup and thread walks in
-> the common single-root-domain case?
+The commit message here already says the scratch and the re-entry path
+predate the anchor. Because stable selection works from Fixes:, trees
+that have sch_frag but not 20d677d389e7 (for example 5.15, 6.1, 6.6 and
+6.12) may not be flagged.
 
-The reply to this question on v15 still holds. The walks run only at a
-CPU offline, with admission control on, while a task holds a deadline
-bandwidth. The two early returns look valid, but would save little: the
-rebuild of the accounting after the offline walks every thread too. The
-next version keeps the walks.
+Those trees would keep the case where a nested call through
+tcf_mirred_forward()->sch_frag_xmit_hook()->sch_fragment() overwrites the
+outer loop's saved dst, cb, l2_data and xmit.
 
-Thanks,
+Could this add:
 
-Mathieu
+Fixes: c129412f74e9 ("net/sched: sch_frag: add generic packet fragment support.")
+
+or else explain why the older trees do not need the non-RT part of the
+fix?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-R0QC.v3.r0.20261214121019-1%40mojatatu.com
