@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797532976;
-	b=BwmBPDHQCqlI/9h6SMJ286pK+JPXyG+qod1lTHeNpCPAVPJDXzltrvZOeCt6f1dnzERy
-	 MreX2hQMjEEbzsIbU53qiN7pttgGmedDcsER69AUS3jgHXZFoNHLUioIiiv+cm0/O7ZH4
-	 p/mkhlnxf2WFoIFAT4rIjZZw+E4pbZZXoDQjvaiWLEf2uAnjrRX9x38CnW1YGKul+b5s2
-	 5mYAK+h7/+FtfMSqExRl6EoGKa4Neucl3Md49SBu3YdYWp+Kb6JLriUHDw83MivzKeBYh
-	 9B23UflWOy7fSBuXPDG8Mi6NjM7/ZukAXZByS+Si7isAQ2aFlMrA40PcfecZVM8H3fg==
+	b=XIs4kACkyvowS/iiDH0SavGyg4LtxFKqOFmo+gqi1c7ANoJ5bxgdKlb+Ss4nW2bXTFqQ
+	 iK12sY6ysvgTOjIYkCZKqDf5lztYqjQoTtnZ3QufxNsGEkpUBXqWL9OONINPxfDruX7LH
+	 kPKYO22+M852Ht47uG+EnUK2MTs/W/QkH5bhr9HVeGI5ry9xsccGJsI/BDv3+JrUT4vo5
+	 DMSdjNhBBoMDih+OzeuKMoXB2hNPvSkRfUxIzQoANPgp2htMxLhtNCEhDldPaQjnVGsRm
+	 r0oHL+hPN3PfaqMcMAAynskzQNDGCFTOP1aiWeAUsOMjyyLN9IhApyyltXD8Ht+2EjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797532976;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FdXzlYUeJZa8lTmRHoskZEjwRjH2McVk1VqohDxWMyE=;
-	b=GFIJPsnTvF3JeCh7yfrXIyW2Oys7H0YyHNbidC9Fl0CRQoC6u7RlIn67GP1sHl3jtLW0
-	 6FKvADAima7bm7+y6j2+hMs+wRCUz3CrbS3+HpV9OrqgtY8gnAu6CWHq9J2UzTxEnxakG
-	 oSkPXM/azggDHWalTVZECWEWUwKOBcS3+K1bXC+tNSBTlGEoxqBPNoIqW/7IjKeOSyy8f
-	 nRcsyZ+ePu+ze0pL+wht1r/pSRTgCT1YJp8oRciu/ps2fy1CeSnqOqBKny0E+es3oGndI
-	 RS0oRkWG80Qi0uQA1CvlZxaS/en8KdKiub7ZXXmYabN4OJymOn0CIMBu0jBCLyyPhmg==
+	bh=sq5aaL8KfU+KjDIXi8ijPLtq5/te0oF9Oy36C/6AswQ=;
+	b=BsW3XU+8M/TUW/wlBd9aq5kebW1Nk5Cstwp4Dj26EcZfbrByctZvDPlzmfwDFaQExVNe
+	 9tW7BS5WYI9NDQYnKohxzWOWmupCNiTLvFQPJZErTH8WcNBRdVho4CBgR2OEIywG5UIkn
+	 igYSB5t/5lDe/hqG/5ZzGOwIEr50Y0dQ/N0wAQxl6E2sQFIDzOaz6bkq118exuZNAn6Be
+	 lmBMIol/5kyNlo3bzSjfePveId/Vx4DpIDu9OSOCGy549LZrHF81+4UTEMYUd8BDzF0bY
+	 foJ/s3xl7w4xBcb6Pcxh5G65+OMEomTAmExDaZVh95d5tEJyCAkDcV1jelSZkzP041Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=YGpugO9Z;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=UhOXD66x;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C17D5606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A84FF606A69D
 	for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 18:42:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C17D5606A6A9
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A84FF606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=YGpugO9Z
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=UhOXD66x
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797532974;
-	bh=FdXzlYUeJZa8lTmRHoskZEjwRjH2McVk1VqohDxWMyE=;
+	bh=sq5aaL8KfU+KjDIXi8ijPLtq5/te0oF9Oy36C/6AswQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=YGpugO9ZNXqHf3vJvfqo7R/+7k8KnxwTVwAz+huTy5qOuDpIiQ+Cer44o9hmho1mu
-	 qIDV2kpSbQvulu4zyIrSkFDWvfNMm5JLG6TjcyOUzheelthWPbzdyRINIFqS6nI058
-	 M13Bw9aB44/onV2LF+nlDjcjJqKAGhKlg143knIix/XC8STnyUX2MQGsXQ5xju+1f3
-	 SIigNMwwS+3V5cliC14P/kWpfzQjy3fYv4yVQTjGsRHxYPMVgrV5RnvISHfah40/HL
-	 3515yzH1T+6TbsV/IyToB0shx79oUmAyi/8SZpSyY3p8PxRx93zszvtvWzmvWhqg65
-	 E68EKjsv+hi3Q==
+	b=UhOXD66xmVtZYW2xUk43hfS/KwcaRMEAZxWVasCy4WLiLxJdYluRTE3kkEQab+oho
+	 HbF6Vy0Bx7UL3ewt9/h6vIN8rZ2fBO2b0PBQRSEjqGU3ppRqxFw10Y8uAYNewSjRKP
+	 H5IjhA5u9qwqITwqJDId8IpgEZK2SE+h9cEQZOv+GrTyvk48/62TzvK2Pv+03zl1lS
+	 00aQnGyeP4EhsgdfsmFaeF87kIbn6OO0WrSUrrSD+w5zTVh0FlsQwFijXipsRibRyR
+	 8nTwlRObVljhbKRgEEZtyoxoLsdxcKfvaiaw08EUah+j0v44efzEksCfRi4rel/0XO
+	 KGmXwgRmH+I8Q==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jr05p0zPNzhGw;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jr05p01QXzhGv;
 	Thu, 17 Dec 2026 13:42:54 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: peterz@infradead.org,
@@ -65,9 +65,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kernel@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH v4 7/8] selftests/futex: Wait for the waiter to block in futex_wait and futex_waitv
-Date: Thu, 17 Dec 2026 13:42:50 -0500
-Message-ID: <20261217184253.949709-8-mathieu.desnoyers@efficios.com>
+Subject: [PATCH v4 6/8] locking/ww_mutex/test: Time an ABBA with both owners running
+Date: Thu, 17 Dec 2026 13:42:49 -0500
+Message-ID: <20261217184253.949709-7-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
 References: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
@@ -82,213 +82,312 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The futex_wait and futex_waitv tests start a waiter thread, sleep 10ms,
-and call futex_wake() once. They expect it to wake one task.
+With PREEMPT_RT, a ww_mutex waiter spins while its owner runs. The
+wound that resolves an ABBA reaches the waiter through a wakeup.
+The spin does not stop on that wakeup. The fix is earlier in this
+series: "locking/rtmutex: Stop spinning on the owner when the waiter
+is woken".
 
-But nothing tells the waker that the waiter is blocked. If the thread
-takes more than 10ms to start and block, futex_wake() finds no task. It
-returns 0 and the case fails. In futex_wait the waiter also gives up
-after 30ms. So a waker that sleeps longer than that finds no task
-either.
+The ABBA cases of test-ww_mutex do not catch this. Each context sleeps
+on a completion right before it takes its second lock. So the owner is
+rarely running when the other context blocks on it. And these cases have
+no time limit.
 
-In testing, three cases failed now and then: private_futex, anon_page
-and private_waitv. This was on v7.4-rc1 as is, in PREEMPT_RT QEMU guests
-of 8 vCPUs loaded by locktorture. Both delays were measured there: a new
-thread took more than 10ms to start, and usleep(10000) lasted more than
-30ms. In a second setup, futex_waitv ran as SCHED_IDLE tasks on a CPU
-shared with four busy loops. It failed in 5 runs of 15.
+Add a wound-wait ABBA case where both contexts keep running, each on its
+own CPU at SCHED_FIFO. SCHED_FIFO keeps SCHED_OTHER tasks off the two
+CPUs, so that they do not end the spin by chance. The comment of the
+test has the sequence as a diagram. The older context must get its
+second lock within 10ms on average, over 10 rounds.
 
-Fix this by calling futex_wake() every millisecond until it wakes a
-task, for up to 5 seconds. Add futex_wake_blocked() for that. Give the
-waiter a timeout of 10 seconds, so that it does not give up before the
-waker. A waiter that never blocks still fails the case, after 5
-seconds.
+On v7.4-rc1 with PREEMPT_RT, the case fails every time. The two
+contexts spin on each other until the fair server preempts them, after
+950ms by default. With the fix, the older context gets its second lock
+in microseconds. Without PREEMPT_RT, the case passes with or without
+the fix.
 
-Also join the waiter thread in the two futex_waitv cases, as futex_wait
-does. They returned while the waiter could still run. The harness then
-ends the test process, and loses a failure which the waiter reports
-after that.
-
-With this patch, futex_waitv passed 15 runs of 15 in the second setup.
-
-Fixes: c3d128581f64 ("selftests: futex: Add futex wait test")
-Fixes: 5e59c1d1c78c ("selftests: futex: Add sys_futex_waitv() test")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Tested-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 ---
- .../selftests/futex/functional/futex_wait.c   | 22 ++++++--------
- .../selftests/futex/functional/futex_waitv.c  | 21 +++++++++-----
- .../selftests/futex/include/futextest.h       | 29 +++++++++++++++++++
- 3 files changed, 51 insertions(+), 21 deletions(-)
+ kernel/locking/test-ww_mutex.c | 248 +++++++++++++++++++++++++++++++++
+ 1 file changed, 248 insertions(+)
 
-diff --git a/tools/testing/selftests/futex/functional/futex_wait.c b/tools/testing/selftests/futex/functional/futex_wait.c
-index 5292f5d2c3b5..df3be2806a0f 100644
---- a/tools/testing/selftests/futex/functional/futex_wait.c
-+++ b/tools/testing/selftests/futex/functional/futex_wait.c
-@@ -14,8 +14,10 @@
- #include "futextest.h"
- #include "kselftest_harness.h"
+diff --git a/kernel/locking/test-ww_mutex.c b/kernel/locking/test-ww_mutex.c
+index 838d631544ed..f3555a9ca0b7 100644
+--- a/kernel/locking/test-ww_mutex.c
++++ b/kernel/locking/test-ww_mutex.c
+@@ -6,10 +6,12 @@
+ #include <linux/kernel.h>
  
--#define timeout_ns  30000000
--#define WAKE_WAIT_US 10000
-+/* The waker gives the waiter this long to block. */
-+#define WAKE_TIMEOUT_MS 5000
-+/* The waiter gives up after this long, which must exceed WAKE_TIMEOUT_MS. */
-+#define WAIT_TIMEOUT_S 10
- #define SHM_PATH "futex_shm_file"
+ #include <linux/completion.h>
++#include <linux/cpu.h>
+ #include <linux/delay.h>
+ #include <linux/kthread.h>
+ #include <linux/module.h>
+ #include <linux/prandom.h>
++#include <linux/sched/task.h>
+ #include <linux/slab.h>
+ #include <linux/ww_mutex.h>
  
- void *futex;
-@@ -32,8 +34,8 @@ static void *waiterfn(void *arg)
- 	struct timespec to;
- 	int res;
- 
--	to.tv_sec = 0;
--	to.tv_nsec = timeout_ns;
-+	to.tv_sec = WAIT_TIMEOUT_S;
-+	to.tv_nsec = 0;
- 
- 	res = futex_wait(futex, 0, &to, args->flags);
- 	if (res) {
-@@ -61,10 +63,8 @@ TEST(private_futex)
- 	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, args), 0)
- 		TH_LOG("pthread_create failed");
- 
--	usleep(WAKE_WAIT_US);
--
- 	TH_LOG("Calling private futex_wake on futex: %p", futex);
--	res = futex_wake(futex, 1, FUTEX_PRIVATE_FLAG);
-+	res = futex_wake_blocked(futex, FUTEX_PRIVATE_FLAG, WAKE_TIMEOUT_MS);
- 	EXPECT_EQ(res, 1)
- 		TH_LOG("futex_wake private returned: %d %s", res, res < 0 ? strerror(errno) : "");
- 
-@@ -106,10 +106,8 @@ TEST(anon_page)
- 	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, args), 0)
- 		TH_LOG("pthread_create failed");
- 
--	usleep(WAKE_WAIT_US);
--
- 	TH_LOG("Calling shared (page anon) futex_wake on futex: %p", futex);
--	res = futex_wake(futex, 1, 0);
-+	res = futex_wake_blocked(futex, 0, WAKE_TIMEOUT_MS);
- 	EXPECT_EQ(res, 1) {
- 		TH_LOG("futex_wake shared (page anon) returned: %d %s",
- 		       res, res < 0 ? strerror(errno) : "");
-@@ -161,10 +159,8 @@ TEST(file_backed)
- 	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, args), 0)
- 		TH_LOG("pthread_create failed");
- 
--	usleep(WAKE_WAIT_US);
--
- 	TH_LOG("Calling shared (file backed) futex_wake on futex: %p", futex);
--	res = futex_wake(shm, 1, 0);
-+	res = futex_wake_blocked(shm, 0, WAKE_TIMEOUT_MS);
- 	EXPECT_EQ(res, 1) {
- 		TH_LOG("futex_wake shared (file backed) returned: %d %s",
- 		       res, res < 0 ? strerror(errno) : "");
-diff --git a/tools/testing/selftests/futex/functional/futex_waitv.c b/tools/testing/selftests/futex/functional/futex_waitv.c
-index 4858d5faeecf..68cbbb9c01f1 100644
---- a/tools/testing/selftests/futex/functional/futex_waitv.c
-+++ b/tools/testing/selftests/futex/functional/futex_waitv.c
-@@ -20,7 +20,10 @@
- #include "futex2test.h"
- #include "kselftest_harness.h"
- 
--#define WAKE_WAIT_US 10000
-+/* The waker gives the waiter this long to block. */
-+#define WAKE_TIMEOUT_MS 5000
-+/* The waiter gives up after this long, which must exceed WAKE_TIMEOUT_MS. */
-+#define WAIT_TIMEOUT_S 10
- #define NR_FUTEXES 30
- static struct futex_waitv waitv[NR_FUTEXES];
- u_int32_t futexes[NR_FUTEXES] = {0};
-@@ -36,7 +39,7 @@ void *waiterfn(void *arg)
- 	ASSERT_EQ(clock_gettime(CLOCK_MONOTONIC, &to), 0)
- 		TH_LOG("gettime64 failed");
- 
--	to.tv_sec++;
-+	to.tv_sec += WAIT_TIMEOUT_S;
- 
- 	res = futex_waitv(waitv, NR_FUTEXES, 0, &to, CLOCK_MONOTONIC);
- 	if (res < 0) {
-@@ -69,11 +72,12 @@ TEST(private_waitv)
- 	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, _metadata), 0)
- 		TH_LOG("pthread_create failed");
- 
--	usleep(WAKE_WAIT_US);
--
--	res = futex_wake(u64_to_ptr(waitv[NR_FUTEXES - 1].uaddr), 1, FUTEX_PRIVATE_FLAG);
-+	res = futex_wake_blocked(u64_to_ptr(waitv[NR_FUTEXES - 1].uaddr),
-+				 FUTEX_PRIVATE_FLAG, WAKE_TIMEOUT_MS);
- 	EXPECT_EQ(res, 1)
- 		TH_LOG("futex_wake private returned: %d %s", res, res < 0 ? strerror(errno) : "");
-+
-+	pthread_join(waiter, NULL);
+@@ -279,6 +281,248 @@ static int test_abba(struct ww_class *class, bool trylock, bool resolve)
+ 	return ret;
  }
  
- TEST(shared_waitv)
-@@ -107,12 +111,13 @@ TEST(shared_waitv)
- 	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, _metadata), 0)
- 		TH_LOG("pthread_create failed");
- 
--	usleep(WAKE_WAIT_US);
--
--	res = futex_wake(u64_to_ptr(waitv[NR_FUTEXES - 1].uaddr), 1, 0);
-+	res = futex_wake_blocked(u64_to_ptr(waitv[NR_FUTEXES - 1].uaddr), 0,
-+				 WAKE_TIMEOUT_MS);
- 	EXPECT_EQ(res, 1)
- 		TH_LOG("futex_wake shared returned: %d %s", res, res < 0 ? strerror(errno) : "");
- 
-+	pthread_join(waiter, NULL);
-+
- 	for (i = 0; i < NR_FUTEXES; i++)
- 		shmdt(u64_to_ptr(waitv[i].uaddr));
- }
-diff --git a/tools/testing/selftests/futex/include/futextest.h b/tools/testing/selftests/futex/include/futextest.h
-index df33f31d6994..bc76b5a2dbad 100644
---- a/tools/testing/selftests/futex/include/futextest.h
-+++ b/tools/testing/selftests/futex/include/futextest.h
-@@ -17,6 +17,7 @@
- #ifndef _FUTEXTEST_H
- #define _FUTEXTEST_H
- 
-+#include <time.h>
- #include <unistd.h>
- #include <sys/syscall.h>
- #include <sys/types.h>
-@@ -118,6 +119,34 @@ futex_wake(futex_t *uaddr, int nr_wake, int opflags)
- 	return futex(uaddr, FUTEX_WAKE, nr_wake, NULL, NULL, 0, opflags);
- }
- 
-+/**
-+ * futex_wake_blocked() - wake one task once it is blocked on uaddr
-+ * @timeout_ms:	how long to wait for a task to block, in milliseconds
++/*
++ * An ABBA where both contexts keep running. A and B are two ww_mutexes.
++ * The older and the younger context each run on their own CPU, at
++ * SCHED_FIFO:
 + *
-+ * A thread that was just started may not be blocked on uaddr yet. Call
-+ * futex_wake() every millisecond until it wakes a task or fails, or until
-+ * @timeout_ms have passed on CLOCK_MONOTONIC. Return 1 if it woke a task,
-+ * 0 on timeout, or -1 with errno set.
++ *   older context                     younger context
++ *
++ *   ww_acquire_init()
++ *                                     ww_acquire_init()
++ *                                     ww_mutex_lock(B)
++ *   ww_mutex_lock(A)
++ *                                     ww_mutex_lock(A)
++ *                                       waits for the older context
++ *   keeps running for 1ms
++ *   ww_mutex_lock(B)
++ *     wounds the younger context
++ *     waits for the younger context
++ *                                     ww_mutex_lock(A) returns -EDEADLK
++ *                                     ww_mutex_unlock(B)
++ *   ww_mutex_lock(B) returns 0
++ *
++ * The wound reaches the younger context through a wakeup. A waiter that
++ * spins while its owner runs must stop spinning on that wakeup. If it
++ * does not, the two contexts spin on each other until something else
++ * needs one of the two CPUs.
++ *
++ * The older context must get B within 10ms on average, over 10 rounds.
++ * It takes microseconds when the spin stops on the wakeup.
++ *
++ * Wound-wait only. With wait-die, the ww_mutex_lock(A) of the younger
++ * context returns -EDEADLK at once, so no wakeup is involved.
 + */
-+static inline int
-+futex_wake_blocked(futex_t *uaddr, int opflags, int timeout_ms)
-+{
-+	struct timespec start, now;
-+	int res;
++struct test_abba_spin {
++	struct ww_class *class;
++	struct ww_mutex a_mutex, b_mutex;
++	struct completion start, done[2];
++	struct task_struct *young;
++	atomic_t stage;
++	u64 wait_ns;
++	int err[2];
++};
 +
-+	clock_gettime(CLOCK_MONOTONIC, &start);
-+	for (;;) {
-+		res = futex_wake(uaddr, 1, opflags);
-+		if (res)
-+			return res;
-+		clock_gettime(CLOCK_MONOTONIC, &now);
-+		if ((now.tv_sec - start.tv_sec) * 1000 +
-+		    (now.tv_nsec - start.tv_nsec) / 1000000 >= timeout_ms)
-+			return res;
-+		usleep(1000);
++/*
++ * Spin until @s->stage reaches @stage. Return false if it does not within
++ * 5s. The acquire pairs with the release that sets each stage. This makes
++ * sure that:
++ * - the younger context takes its stamp after the older one;
++ * - a context finds a lock taken once it sees the stage set after that
++ *   lock was taken.
++ */
++static bool abba_spin_until(struct test_abba_spin *s, int stage)
++{
++	u64 end = ktime_get_ns() + 5ULL * NSEC_PER_SEC;
++
++	while (atomic_read_acquire(&s->stage) < stage) {
++		if (ktime_get_ns() > end)
++			return false;
++		cpu_relax();
 +	}
++	return true;
 +}
 +
- /**
-  * futex_wait_bitset() - block on uaddr with bitset
-  * @bitset:	bitset to be used with futex_wake_bitset
++/*
++ * Spin until the younger context blocks on a lock. Its state is then no
++ * longer TASK_RUNNING. Return false if it does not block within 5s.
++ */
++static bool abba_spin_until_waiting(struct test_abba_spin *s)
++{
++	u64 end = ktime_get_ns() + 5ULL * NSEC_PER_SEC;
++
++	while (task_is_running(s->young)) {
++		if (ktime_get_ns() > end)
++			return false;
++		cpu_relax();
++	}
++	return true;
++}
++
++static int abba_spin_old(void *arg)
++{
++	struct test_abba_spin *s = arg;
++	struct ww_acquire_ctx ctx;
++	u64 t, end;
++	int err = -ETIMEDOUT;
++
++	sched_set_fifo_low(current);
++	wait_for_completion(&s->start);
++	ww_acquire_init_noinject(&ctx, s->class);
++	atomic_set_release(&s->stage, 1);
++	if (!abba_spin_until(s, 2))
++		goto fini;
++	err = ww_mutex_lock(&s->a_mutex, &ctx);
++	if (err)
++		goto fini;
++	atomic_set_release(&s->stage, 3);
++	err = -ETIMEDOUT;
++	if (!abba_spin_until(s, 4) || !abba_spin_until_waiting(s))
++		goto unlock;
++	/* The younger context waits on A. Give it 1ms to start its spin. */
++	end = ktime_get_ns() + NSEC_PER_MSEC;
++	while (ktime_get_ns() < end)
++		cpu_relax();
++	t = ktime_get_ns();
++	err = ww_mutex_lock(&s->b_mutex, &ctx);
++	s->wait_ns = ktime_get_ns() - t;
++	if (!err)
++		ww_mutex_unlock(&s->b_mutex);
++unlock:
++	ww_mutex_unlock(&s->a_mutex);
++fini:
++	ww_acquire_fini(&ctx);
++	s->err[0] = err;
++	complete(&s->done[0]);
++	return 0;
++}
++
++static int abba_spin_young(void *arg)
++{
++	struct test_abba_spin *s = arg;
++	struct ww_acquire_ctx ctx;
++	int err = -ETIMEDOUT;
++
++	sched_set_fifo_low(current);
++	wait_for_completion(&s->start);
++	if (!abba_spin_until(s, 1))
++		goto out;
++	ww_acquire_init_noinject(&ctx, s->class);
++	err = ww_mutex_lock(&s->b_mutex, &ctx);
++	if (err)
++		goto fini;
++	atomic_set_release(&s->stage, 2);
++	if (!abba_spin_until(s, 3)) {
++		err = -ETIMEDOUT;
++		ww_mutex_unlock(&s->b_mutex);
++		goto fini;
++	}
++	atomic_set_release(&s->stage, 4);
++	err = ww_mutex_lock(&s->a_mutex, &ctx);
++	if (err == -EDEADLK) {
++		/* Wounded. Release B, wait for A, then take B again. */
++		ww_mutex_unlock(&s->b_mutex);
++		ww_mutex_lock_slow(&s->a_mutex, &ctx);
++		err = ww_mutex_lock(&s->b_mutex, &ctx);
++		if (err) {
++			ww_mutex_unlock(&s->a_mutex);
++			goto fini;
++		}
++	} else if (err) {
++		ww_mutex_unlock(&s->b_mutex);
++		goto fini;
++	}
++	ww_mutex_unlock(&s->b_mutex);
++	ww_mutex_unlock(&s->a_mutex);
++fini:
++	ww_acquire_fini(&ctx);
++out:
++	s->err[1] = err;
++	complete(&s->done[1]);
++	return 0;
++}
++
++static int test_abba_spin(struct ww_class *class)
++{
++	int (*fn[2])(void *) = { abba_spin_old, abba_spin_young };
++	unsigned int c, cpu[2] = { nr_cpu_ids, nr_cpu_ids };
++	u64 total = 0, longest = 0;
++	struct test_abba_spin s;
++	int i, round, ret = 0;
++
++	if (class->is_wait_die)
++		return 0;
++	cpus_read_lock();
++	/* Use the last two online CPUs. Boot and housekeeping use them least. */
++	for_each_online_cpu(c) {
++		cpu[0] = cpu[1];
++		cpu[1] = c;
++	}
++	for (round = 0; cpu[0] < nr_cpu_ids && round < 10 && !ret; round++) {
++		struct task_struct *t[2];
++
++		ww_mutex_init(&s.a_mutex, class);
++		ww_mutex_init(&s.b_mutex, class);
++		init_completion(&s.start);
++		atomic_set(&s.stage, 0);
++		s.class = class;
++		s.wait_ns = 0;
++		for (i = 0; i < 2; i++) {
++			init_completion(&s.done[i]);
++			s.err[i] = -EINVAL;
++		}
++		for (i = 0; i < 2; i++) {
++			t[i] = kthread_create_on_cpu(fn[i], &s, cpu[i], "ww_abba_spin/%u");
++			if (IS_ERR(t[i])) {
++				ret = PTR_ERR(t[i]);
++				if (i)
++					kthread_stop(t[0]);
++				goto unlock;
++			}
++		}
++		s.young = t[1];
++		/*
++		 * Hold a reference. kthread_stop() may run after the thread
++		 * has returned.
++		 */
++		for (i = 0; i < 2; i++) {
++			get_task_struct(t[i]);
++			wake_up_process(t[i]);
++		}
++		/* Let both threads go. The stages order them from here. */
++		complete_all(&s.start);
++		for (i = 0; i < 2; i++) {
++			int err;
++
++			wait_for_completion(&s.done[i]);
++			err = kthread_stop(t[i]);
++			put_task_struct(t[i]);
++			if (err && !ret) {
++				pr_err("%s: kthread_stop: %d\n", __func__, err);
++				ret = err;
++			}
++		}
++		if (s.err[0] || s.err[1]) {
++			pr_err("%s: ABBA with both owners running not resolved, err %d and %d\n",
++			       __func__, s.err[0], s.err[1]);
++			ret = -EINVAL;
++		}
++		total += s.wait_ns;
++		longest = max(longest, s.wait_ns);
++	}
++	if (cpu[0] >= nr_cpu_ids)
++		pr_info("%s: skipped, two online CPUs needed\n", __func__);
++	if (!ret && round && total > 10 * NSEC_PER_MSEC * round) {
++		pr_err("%s: ABBA with both owners running resolved in %llu us on average, %llu us at most\n",
++		       __func__, div_u64(total, round * NSEC_PER_USEC),
++		       div_u64(longest, NSEC_PER_USEC));
++		ret = -EINVAL;
++	}
++unlock:
++	cpus_read_unlock();
++	return ret;
++}
++
+ struct test_cycle {
+ 	struct work_struct work;
+ 	struct ww_class *class;
+@@ -664,6 +908,10 @@ static int run_tests(struct ww_class *class)
+ 			return ret;
+ 	}
+ 
++	ret = test_abba_spin(class);
++	if (ret)
++		return ret;
++
+ 	ret = test_cycle(class, ncpus);
+ 	if (ret)
+ 		return ret;
 -- 
 2.47.3
 
