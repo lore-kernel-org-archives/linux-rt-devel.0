@@ -1,74 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515486;
-	b=n3M5HdKGt8WraxTwdz/2Llxqir3ayVCRu+qnqKVu/ABeGjCdBJ1Z5Way2tV//sD69WxT
-	 ta6aOsnfd2g8E1KmrNqIeWmW2vcg2EfEAGODMV3Vo2oTSuJi7OExtW2pzJcGHiMk5UxB/
-	 2qD6P/gDWXkzj9cLLIeXDQmsXT9zQAO0ZRniEfnk/17DJxptEpDd7iMi2N8ndOa0dQNK4
-	 HcQf5qWb2MwLpj0xiZQMjbX/IKF3/p2xwq92QH1M/hRX+DeS2CgHcLEZv3yV9fgm7flfm
-	 0uUUsbJkqmHUOND0J6lSiB/hNP1gBDwQ72CVWl0bnykBkkqUBZ1opNBQYLzKSBcUprg==
+	t=1797516619;
+	b=ngNAHs4uUnwCyW0g082S7MKEnN0jFYHt04XPa8plOzO6Hv2BLuMzJpYsbXdkeRhpEiCE
+	 /ySoXYkMf2P276SnEZFsk2qglaiVe8Gal1bms2cFLWOo69dE1DD94NsZX79PH2I4PtLWp
+	 jUOZBAjEFLn4R10tRKqg5tv6tD6NC90/zfOQnJ7hUwS8bo0jJdlnbTSblpFGSuVwQxbRv
+	 pXeSfwy7kYDM64rQQMMAsFhfUS39rhmbvQCFvm6ptr8L1XZyndvYXvsvZOGHlC+1F2Lfs
+	 61OVprjLw7hqRufLWcDiz6v2IGq20TK5/q2SZZU/qp2ezdxWnSZDNoA5ihkfadfYm1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516619;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=NLzEdfCc1AWK2injpe1hQYAtJAnkBvb73tAWs1Si9Ig=;
-	b=jKb3DejGF7h/bCJO3uGy3Q4YyoaYKLn9Dbz+jB4dpQIR4M2E9tZAhSOCxIL3qjyZkXJo
-	 OB1j9t6teNHeoYF0t0ZR4bKOZzzoK7dNE9EBaLjgvNRAknnMY+A+1b6FuhCMD38TTDk9L
-	 nCvIPMYxXCiHjDFtpRsdbwEFWbr/KYzg0VZ0k6MsVdBl8RVwhkwDLd/oXJsI+spGzyE48
-	 uQVnGjxb0n39PI5Q/xQAnmvXllYoAb8gfUei6EpQXN04N1IpXQIN7Z9oPayaRIfXwYOIj
-	 RLGC8g5A+a3TE1RW57q5/g/DV4L1pXn903oGqI6WEsL9b/xQ0yK0mElHajq1kSR9LiA==
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=FO7K/St2xfPden3HYulJspCETaqnWX2AniRZeTbyV34=;
+	b=oDmLtai6pmjVE5C5I6tuc495G+/HZ2B25sy+wtoAVWiGxeYmwW6mZ/TamT9R3l2jYeFf
+	 a8IfAXn3IdKGEKYGXAW286wooyn8qIOKoCfdCRf96E3z8M09JvkVOsnYnKDLM6MvzxMZg
+	 k6FtS9QCtBQazmri+HN6wFfTNh6uq31+sqZPQNwDYTA8lE0eDuZDaVYtd5hhBLrQCn3+K
+	 nWJgikHmw2z1+NN1gRTJS7G3YtU/NyaQGPUtqbCAufYtUVoBy2tby35Q4iDnfaI95smdF
+	 Vd1K9GRY0vH5DeIL4XQQfd10MvpAXYgEC1zhpULDbuU/zrKkj2Ig76T/sbkz/biNvwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ca1XRGQp;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=s65TyBsi;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="1Oe5V/Yd";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=decv7jgO;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DE1606A32D
-	for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 13:51:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12DE1606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B4A606A31D
+	for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 14:10:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20B4A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ca1XRGQp;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=s65TyBsi
-Date: Thu, 17 Dec 2026 14:51:21 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1Oe5V/Yd;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=decv7jgO
+Date: Thu, 17 Dec 2026 15:10:14 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797515483;
+	s=2020; t=1797516616;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=NLzEdfCc1AWK2injpe1hQYAtJAnkBvb73tAWs1Si9Ig=;
-	b=ca1XRGQpo8jhaoikse70qV/B+LAjwwueoB8dgg6g2zBKkCsR0S2zfQxnMCZ5NrWPzlK+d5
-	buAqFUKOQ4w3uM4i2YR+hdIeg9kDRn3naxei9xgIjbF6z90dmXxyMT1+rnD4VEAOory70Z
-	4Si/2XGOVR5GNy385zMEIMSEiqHes2UEn/WEK84OkjF8XE8PIJdeFwSPYtGWKBxzwy7tSl
-	I/H8rhpsSNW239HWgIsiLN+HDYgbeoZuKUCTAVbFbjXIcUhKQ3JacY3zhcg6sSqtDsHWyP
-	e9EpOUsTD7gFrHbYV6TGWBYXLo0hB56D3K10IWtWCjoOQ97maYDeprCnXXAoLQ==
+	bh=FO7K/St2xfPden3HYulJspCETaqnWX2AniRZeTbyV34=;
+	b=1Oe5V/YdHTwx7nKN+GId+3SpWdIyoW+oJHM6Dj3qaESbM6Ap1x2uUW6gU92dYl38qi4lq6
+	1sRlWn3/uh1sAc9al9HiEtoaFuq2BM+dOBWtz+QaiWgEbNu4v7QU87w2fU/jy4sNQRSBOZ
+	PDJshjZfiiuYKFy0b6RT5k8A0Dw8vijuyoKLI3Mhy/GGdUYJCXKzweaWiaZ16ksZFEnBJf
+	JItHtuBffgcwE/e2x3HI6nBbPpq5CfgSQkW7ValoB6O8ZV6tGOvyhsDJHfHlFDgtFAxdky
+	xgwzauhFPhgkeRtgkLzFowRpqJ5rDrGY2H+2KKS4VNjXU74YuA+a2TvNJ16RRQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797515483;
+	s=2020e; t=1797516616;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=NLzEdfCc1AWK2injpe1hQYAtJAnkBvb73tAWs1Si9Ig=;
-	b=s65TyBsiCtanVvlBEFZiP7zOWX/ikTiRSuRok9MUvZygxKwq7+NNqB0K8MCOZ9OLg8/6gz
-	kO7Kpkgd7Mc0DNBg==
+	bh=FO7K/St2xfPden3HYulJspCETaqnWX2AniRZeTbyV34=;
+	b=decv7jgOtj/PlyjFTZ74VBj2Z5l/fhZcK/HkvomvVQvYxxfryJuLBjcmNQG89KKG023g7n
+	HlTztklftP7PI8Bg==
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Juergen Gross <jgross@suse.com>,
-	Stefano Stabellini <sstabellini@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev,
-	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
-	xen-devel@lists.xenproject.org, linux-pci@vger.kernel.org
-Subject: Re: [PATCH] xen/pcifront: make sh_info_lock a raw spinlock
-Message-ID: <20261217135121.L6qYbsAa@linutronix.de>
-References: <20261217130440.2742547-1-sashal@kernel.org>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Lukas Beckmann <lbckmnn@mailbox.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Ard Biesheuvel <ardb@kernel.org>, linux-crypto@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH 0/2] lib/crypto: x86/sha2: Limit FPU sections to 4 KiB
+Message-ID: <20261217141014.yUYAtdbC@linutronix.de>
+References: <20261213-b4-x86-sha-fpu-chunking-v1-0-2e5de73b7e92@mailbox.org>
+ <20261213184619.GA2106@sol>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -80,33 +78,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217130440.2742547-1-sashal@kernel.org>
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261213184619.GA2106@sol>
 
-On 2026-12-17 08:04:39 [-0500], Sasha Levin wrote:
-> Reading or writing the config space of a passed-through device in a Xen
-> PV guest through sysfs (lspci, or any user reading
-> /sys/bus/pci/devices/*/config, which is world readable) goes through
-> pci_user_read_config_*() or pci_user_write_config_*(). Those hold the
-> raw pci_lock with interrupts disabled and call pcifront_bus_read() or
-> pcifront_bus_write(), which take sh_info_lock in do_pci_op(). That is a
-> spinlock_t, so on PREEMPT_RT it is a sleeping lock taken in atomic
-> context, and it can really block, because do_pci_op() is also called
-> without pci_lock from the lockless config accessors and the MSI paths.
-> On other kernels lockdep reports an invalid wait context on the first
-> such access when PROVE_RAW_LOCK_NESTING is enabled, which is the default
-> on x86 with PROVE_LOCKING.
-> 
-> Make sh_info_lock a raw_spinlock_t. The section it protects copies the
-> request to the shared page, notifies the backend and polls the event
-> channel with hypercalls, may print and may queue the AER work. None of
-> that sleeps. Without PREEMPT_RT the section already runs with interrupts
-> disabled, and under pci_lock it does so on PREEMPT_RT as well.
-> 
-> Found with slockdep.
-> 
-> Fixes: 956a9202cd12 ("xen-pcifront: Xen PCI frontend driver.")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+On 2026-12-13 10:46:19 [-0800], Eric Biggers wrote:
+> Thanks.  It's annoying that x86 kernel-mode FPU is non-preemptible
+> (compared to arm64 where it's preemptible), even on PREEMPT_RT.  And of
+> course the vast majority of users of hashing in the kernel don't pass
+> lengths that run into this.  But sure, I guess we do need to limit
+> these, due to the use cases you mentioned.  It's been done for some of
+> the algorithms already, but others including SHA-* have never had it.
 
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+This could be made preemptible but it has not been because there was no
+need so far. What we have is "just" to delay the restore until the
+return to userland.
+
+> Do you think 4 KiB is the right number (3.1 =CE=BCs at 1235 MB/s SHA-256,=
+ or
+> 11.0 =CE=BCs at 370 MB/s SHA-256)?  Some of the existing code uses 4 KiB,=
+ but
+> I think it was fairly arbitrary, and it doesn't really account for how
+> fast these algorithms actually are when acceleration is available.
+
+4KiB is usually chosen because the crypto code does also scatter/ gather
+page walk which bounded by page size. During the page walk we need to be
+able to sleep (on PREEMPT_RT) so we ended up dropping the FPU between
+each page.
+
+> - Eric
 
 Sebastian
