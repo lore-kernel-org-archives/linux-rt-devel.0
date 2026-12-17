@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478130;
-	b=XY3JNuSwHTuOTXHlO8bF/YmHOtMcd/42Cxjq9rMupGfSUnbbS6Zwk4e3ZVUmYcWkfxpS
-	 Oss+V2FXyJ469ukCuUV1csnZd4Wm8DwqqjdRYK0SNKmxWY9LN9vXpFJQwBFj0THRgpboy
-	 CsSPTi3MJd/h9Gn0KZBAIWyMMy6UyAYSSCOmaQFW6rKfEDzFGRso3LBY4Ms73UkWZlskU
-	 NrVOQQfDHTUxZ72Lra/d5ZdIgYXyIcFJ+X86/GkCMYekqTMXc93W3ECzF/hR3m+8r8udR
-	 dJgW2KzukXFrm8Z8JNPvhH45584bZnegK90VJnp7YezbzqpDQ4Y1sO+Kj3YGm7i2quw==
+	t=1797478293;
+	b=40GcKWdv7RmyYfD1wdgyPXIy3IfFPs9u2HgnfxAjQ23FwW2jlhKs0EBxDsQRC+BMwocq
+	 T3aO6f+VDXMyR9oUMmDFdI8HK0OYl+25PwoM46ZFrIwSq3pP+NqZoNr4h4+ibDU9IH3J9
+	 tCrhpj8rC1w1oYC5uwRKb8GQUYmze0AO3Nxh+IzK1GFE2KdrSvaUqMqt7Xf5Vrpti55eF
+	 RBjW33CECqedKUrqk72qgOprm9LJR9usjzDX2Cm5qlzMZj1uuQx1R86Dn+G/JuGkt+psT
+	 w3/AKPsVXbSblDfzoHDs0352jQ8vaGWKnuKSB2TiLbeQh+FV6WAthK91LFKam2N+4JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478130;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478293;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=+eyLAsfERB5K1AVHdsIMwqWQbog2pafH52Fr9PUMBlI=;
-	b=X2TY/aFD0vqLKKILHDuV/Ht3bMBllZxXl8B6UzF4Ztc4cH9PLo/1pPEADkOAl57BtSfS
-	 VI/v7ws1K4MyqLUq0VgcdM3mZuKdSb11qGHVeGi2YQv2UqvJ0sc/bXfp9vw6fyoise0xO
-	 h5XEZX4IvylwtuEeEFwMU/Y5/BwLCWZnICStlzx0swZL5u3wVChvesDapB+cqtaUIx/h8
-	 EliwA6Su25+8s76ZsUJZP/SbABJmSwQz5TwTHa9yPSqUgn/uByFp1IoEYmzasCAZ91ya/
-	 983jirdGE9jdejVcS5um2DgFMbyBwgzL7FKhnsIoaLBDi6HZ98s0unsu5cmyVn6jRtA==
+	bh=NJTMIqNucDwJ6gv7aO7e9FwkYoScbUrWBctgL7n8xH0=;
+	b=Q3Um/JPuluu1yAoOKqR9T96Ib5yFMtonkv4/vbjFQGFDwzoNG32xReX3CnaHi3Fbgu1q
+	 qrFQzBK4C5VmwBpQng27FciW3vw8YmlAVpxlp4JMKitIy1m+CrCK6GCXB/vajR+A4T+/9
+	 BWcQMMsmRv+iHCH5jtxLxKcEIj6ZM5EyBVdCRtyevHM87gyIc2B7eRf+BosOBK/YWphuL
+	 wafXt4/XRJUSbid7xxjVW/bOdOWpJbOpoe1509OnGJTJ5wewXALlmztK/wYosQNI4kPv8
+	 N1IGoUuRUmo6YRKzXOcSLf0XSQsYNa/EYlcP8uM2z1cFt7ZHEJiGYr3KEIcld7M5lrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ue5H0J0M;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KA15gZU3;
+	arc=none smtp.remote-ip=209.85.160.199
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A9C0606A696
-	for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 03:28:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A9C0606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CCC3606A320
+	for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 03:31:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CCC3606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ue5H0J0M
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f531930252so4274655ad.2
-        for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 19:28:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KA15gZU3
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55f25154c37so6475041cf.1
+        for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 19:31:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797478129; x=1798082929; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797478292; x=1798083092; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+eyLAsfERB5K1AVHdsIMwqWQbog2pafH52Fr9PUMBlI=;
-        b=Ue5H0J0M2wRSvmzzCrm4xdS8Cot4nXrJlDGjSVBuyxVI5ZOGNHIPz3DPULtQ9wFhso
-         oisfjPmLo2V77/WeVWMzdjlf/fhj0KAGWiLO1H80kqYoiLDsQgrvaaZfW5kUEqD1t5ag
-         YT133qPAtkeRt5N31zdgKaaLovggNqbDNJps0JRvP/xLTjtmHdzgxX6gQR2DoMyP0xc3
-         EKq12QQZxyCC2lvFohhDwwTsaDoC7WZNjWe40CDHdWq66pXoi/fXc0rfs9kTHgyBi10N
-         Iy4quCn3K8GZKDtecUXCoDngoO/hWMbXoBwvSns9MTAU5v/OaYmR3p9DXXhpRthELXYC
-         g0aw==
+        bh=NJTMIqNucDwJ6gv7aO7e9FwkYoScbUrWBctgL7n8xH0=;
+        b=KA15gZU3Va42apyYIGM4rrqX6nBhKIDz6pEtcpeyUCilEIwaMaXy8TDmcjrtcDGf7j
+         silL0gqzuHMnSbfvxyaDp2GZCGoMzDT/73Mj+MhLeOeTtFpx7USLyfapKAS+AwwAp7uE
+         DAr6GjJ/UsAiLN4Yy+sGZgGG7AAGw5XMDTfukLuNRN/19vjnk+dHdBsJ+xLTZGUpDP6b
+         dgMkhJV/1hW4X59OAxsOValtzkWeTHn1Jjfax0lSfcXRBYmCB476t3j4aKqJrm4VT3Gr
+         GGZSbmswhKGJU0yDdeUIWElXf27qfJHpseswDr8iMjDtTaeI35Rb9wbfP7gD6GVAzzn9
+         bsqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797478129; x=1798082929;
+        d=1e100.net; s=20260707; t=1797478292; x=1798083092;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+eyLAsfERB5K1AVHdsIMwqWQbog2pafH52Fr9PUMBlI=;
-        b=lV0cf1ntF20SdZnL26nnfgMME2U0vm/+7bp7Dg3sRV9dc3JLNj4bSEn5tO3p0Nmoyv
-         8NUAmHn9engOj57J9HLHjALgOz1twBGajaa1wl9rVAs46X7sp0mq7V2YaZfjwGKWaJCq
-         9d8TgNWfGNixzAY/WFzafm8fd7GXKlTK2Lg8W5trWipCdGftewJZOPY8KHisbydD6h0T
-         yXZ29UcjlU+88vtp0gGG99vfa2Gz58qzuvHpBxrQ8/xuGehb4br5TbmaYzT4zsavnZ7K
-         ithqRAobuiynr03w76lF6PCoIt4TcltjDQQXrclWvlcCH/a/E5Zmf/hiKMlbsd2gtWpN
-         mqrA==
-X-Forwarded-Encrypted: i=1; AL+hErFFLc3Hyc7MzSNn16Z8qi7i/+nlinJwbUXTjXktHOfy1i3dBgjK4uPwOOejOFoqtmxt+VnfV5rEo151st5m4w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFiCV4PHfWRqum9WryJSYAN9AggFqV4GX/0QHyIazZJH8tCWK9X
-	zyF87iE5Nca3KuPwg7Cm8vlT8kgjyT/YK0UXGFKeCbOQ1OIxByupGmqMetmC67viD7HjIqmZy9j
-	iawakI+DIk+XYLFCTA33FQgXWLw==
-X-Received: from plgv8.prod.google.com ([2002:a17:902:e8c8:b0:2f5:335a:b2bd])
- (user=dylanbhatch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:d4c4:b0:2f4:66a0:905e with SMTP id d9443c01a7336-2f548b6207dmr6179285ad.15.1797478128747;
- Wed, 16 Dec 2026 19:28:48 -0800 (PST)
-Date: Thu, 17 Dec 2026 03:28:33 +0000
-In-Reply-To: <20261217032833.1541166-1-dylanbhatch@google.com>
+        bh=NJTMIqNucDwJ6gv7aO7e9FwkYoScbUrWBctgL7n8xH0=;
+        b=OwQfARKhFr8cA1i0T85srpy4ge16/UXpnWpC1rH+wJHIjsLSeRjj6ikhSiizrn1Gcu
+         NNV6BsQaEJrHDh0Imjqj66PCfDxbep2xn/9+Dsg8aGnKk0UZgrDY1yjvrUt0kafPq2BA
+         3FJhTf6VWCaMJzetXGe6KqqyKVKhlcX1y5xTd2EW8a84UtJiYYJSDUUWMVwBhCBP113Q
+         O0IMG14A27f7GzahbAxTXZYVDPaMY4SMbK0emC1ChVzXnNccqbcDj8spsv2T+JS06z1N
+         cqpyZdFf2Ta8NEItgtFDx/2Z2VA7/6RI/5VFjACrIH/6HKqID7e1BZfHBztrWqa6ODwv
+         97qg==
+X-Forwarded-Encrypted: i=1; AL+hErGg7lC3C6GgSEUliBJshW8fjXbOIT19c+U8OJtXz1d3WmAjOhiQsrvxX1vbQPJ5yjm0oLnCxd5kJPAldIl//Q==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHg2VN0vOWczpjtklWjiHER72T+Bfj2JqcZu36/HWfdzob0xVms
+	8nnjQUSpWgfOmhu/2dYG2vx5flRt+qg1gsh+4tcBsqcp2t7MFB9gE4vO9MHasKlf4pcPQeLL4rg
+	98QVQ/E4Azw==
+X-Received: from qtf17-n2.prod.google.com ([2002:a05:622a:6811:20b0:560:4f05:d7ce])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:1a95:b0:55d:3721:8732
+ with SMTP id d75a77b69052e-56050afbd8amr5594581cf.35.1797478291553; Wed, 16
+ Dec 2026 19:31:31 -0800 (PST)
+Date: Wed, 16 Dec 2026 22:31:30 -0500
+In-Reply-To: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -79,733 +79,336 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
-References: <20261217032833.1541166-1-dylanbhatch@google.com>
+References: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217032833.1541166-6-dylanbhatch@google.com>
-Subject: [PATCH v3 5/5] selftests/livepatch: Add cond_resched() and freezer
- transition tests
-From: Dylan Hatch <dylanbhatch@google.com>
-To: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Shuah Khan <shuah@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Thomas Gleixner <tglx@kernel.org>, 
-	Clark Williams <clrkwllms@kernel.org>, Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
-	Jiri Kosina <jikos@kernel.org>, Ian Rogers <irogers@google.com>, live-patching@vger.kernel.org, 
-	linux-pm@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Dylan Hatch <dylanbhatch@google.com>
+Message-ID: <20261217033130.791194-1-willemb@google.com>
+Subject: Re: [PATCH net-next v5 0/8] Add Xilinx TSN Endpoint Ethernet MAC driver
+From: Willem de Bruijn <willemb@google.com>
+To: Srinivas Neeli <srinivas.neeli@amd.com>
+Cc: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Richard Cochran <richardcochran@gmail.com>, Michal Simek <michal.simek@amd.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev, 
+	git@amd.com, neelisrinivas18@gmail.com
 Content-Type: text/plain; charset="UTF-8"
 
-Add a livepatch kselftest (test-cond-resched.sh) and helper module
-(test_klp_cond_resched) to verify that livepatch transitions complete
-when sole-runnable CPU-bound tasks spin in kernel loops on an isolated
-target CPU:
+On Wed, 16 Dec 2026 23:30:57 +0530, Srinivas Neeli wrote:
+> Introduce a new network driver for the AMD LogiCORE 100M/1G TSN
+> Subsystem IP, also known as the TSN Endpoint Ethernet MAC IP, which
+> implements IEEE 802.1 Time-Sensitive Networking (TSN) features for
+> deterministic and low-latency Ethernet communication in real-time and
+> industrial automation use cases.
+>
+> The v1 posting sent all 20 patches (wrapper, endpoint and the DSA switch)
+> as one series. Following the review feedback to split it, this series
+> sends only the wrapper and endpoint side (patches 1-8). The DSA switch
+> driver, tag protocol, MDIO, phylink, PTP and bridge offloads will follow
+> as a separate series once this base lands.
+>
+> IP Core Overview:
+> The AMD LogiCORE 100M/1G TSN Subsystem IP solution (named as TSN Endpoint
+> Ethernet MAC IP in the IP catalog) implements IEEE 802.1 Time Sensitive
+> Networking (TSN) Standards and provides a low latency Bridged Endpoint or
+> Endpoint only solutions. The bridged endpoint solution consists of a 3-port
+> switch that connects to an endpoint including Linux software drivers. For
+> Bridged Endpoint (Switch Endpoint), two ports connects to the network and
+> one port connects to an internal Endpoint. It supports the use of
+> GMII/RGMII interfaces connecting to a physical-side interface (PHY) chip
+> with full duplex 100 Mb/s and 1 Gb/s operations.
+>
+> Features:
+> - IP Customizable to generate TSN Endpoint or Bridged Endpoint solution
+> - Supports interface to network software stack
+> - Designed to comply with the following IEEE standards
+>     - 802.1AS  : Precision Time Protocol (PTP) synchronization
+>     - 802.1Qav : Credit-Based Shaper for traffic shaping
+>     - 802.1Qbv : Time-Aware Shaper for scheduled traffic
+>     - 802.1Qbu : Frame Preemption for ultra-low latency
+>     - 802.1CB  : Frame Replication and Elimination for redundancy
+>     - 802.1Qcc : Stream Reservation Protocol (SRP)
+> - IP is customizable to enable various TSN feature-sets
+> - Supports 2 to 8 priority queues for scheduled, reserved (IEEE 802.1 Qav
+>   Credit Based Shaper) and best effort traffic classes
+> - Provides feature rich Ethernet Switch that caters to various network
+>   needs
+> 	* 3-port Switch (2-external, 1-internal)
+> 	* Programmable cut-through and store-forward operations
+> 	* 4-port Switch (2-external, 2-internal) extension through
+>           'Endpoint Extension' and 'Endpoint Packet Switching' features
+> - Solution validated on ZCU102 & ZC702 AMD Evaluation boards.
+>
+> Sample hardware architecture diagram for Bridge End Point like below:
+>
+>              +------------------+
+>              |      MCDMA       |
+>              +---------+--------+
+>                     Q0---Q7
+>                        |
+>           +------------------------------------------------------------ +
+>           |            |	 TSN sub system(Bridge End Point)	|
+>           |            |                                                |
+>           |     +------+----+  Port 0   +-----------------------+       |
+>           |     |  EndPoint |<--------->|       TSN Switch      |       |
+>           |     |    (EP)   |           +----+-------------+----+       |
+>           |     +-----------+                |             |            |
+>           |                                  |             |            |
+>           |                              Port 1         Port 2          |
+>           |                                  |             |            |
+>           |                            +-----------+  +-----------+     |
+>           |                            |  MAC-1    |  |  MAC-2    |     |
+>           |                            |  (ETH1)   |  |  (ETH2)   |     |
+>           |                            +-----+-----+  +-----+-----+     |
+> 	  |			             |		    |           |
+>           |				     |              |           |
+>           +-------------------------------------------------------------+
+>                                              |              |
+>                                           RGMII           RGMII
+>                                              |              |
+>                                       +-----------+  +-----------+
+>                                       |  PHY1     |  |  PHY2     |
+>                                       | (Port 0)  |  | (Port 2)  |
+>                                       +-----------+  +-----------+
+>
+> The endpoint is capable of Qbv scheduling and is connected to hardware
+> that implements time-triggered per-stream scheduling as specified in
+> IEEE 802.1Qcc-2018 Annex U.1.3.
+>
+> Software Driver Overview:
+>
+> This series adds the wrapper and endpoint side of the IP. The switch-facing
+> part is exposed through the Distributed Switch Architecture (DSA) framework
+> in a follow-up series, so that MAC1 and MAC2 show up to Linux as switch
+> ports with the endpoint acting as the CPU/conduit port. The endpoint frames
+> are already classified by source-port id and tagged with DSA port metadata
+> here, so the switch series can consume them without further endpoint
+> change.
+>
+> Since the endpoint must be exposed to users for Qbv and time-triggered
+> per-stream schedule configuration, it requires a user-facing netdev,
+> which also aligns well with the DSA model. In addition, the hardware
+> lacks a destination-port selector and does not provide an independent
+> per-port forwarding mask. As a result, standalone port isolation is
+> achieved using a private VLAN that contains only the selected port and
+> the endpoint. The DSA framework enables reuse of the tag_8021q helpers to
+> manage these VLANs, insert the destination-port VLAN tag (which is
+> stripped by the hardware before egress on the wire), and seamlessly
+> handle transitions between standalone and bridged operation.
+>
+> Wrapper driver:
+> - Binds the top-level IP node, acquires and enables the IP-block clocks.
+> - Spawns the endpoint (and, later, switch) blocks as child platform
+>   devices via devm_of_platform_populate() and carries no netdev or
+>   register access of its own.
+>
+> Endpoint driver:
+> - Implements the conduit net_device that Linux DMA traffic flows through
+>   on its way to and from the switch fabric.
+> - Manages multi-queue TX and RX descriptor rings using the dmaengine
+>   framework for high-performance packet transfer.
+> - Classifies each received frame by the source-port id carried in the RX
+>   descriptor sideband metadata and attaches DSA port metadata so the DSA
+>   core can demux it to the right user port netdev.
+>
+> Changes in v5:
+> - binding: move the MDIO bus and the PTP RX, PTP TX and MAC interrupts of
+>   each MAC into its ethernet-port node, keep the PTP timer interrupt on the
+>   switch node, and reference dsa-port.yaml from the port nodes. The MAC
+>   register windows stay on the switch node, as reg in a DSA port node is
+>   the port number.
+> - wrapper: use devm_clk_bulk_get_enable() for the IP clocks.
+> - endpoint RX: issue each RX descriptor as it is submitted, so the MCDMA
+>   IRQ coalescing threshold stays at 1 and received frames are not held
+>   until a batch completes.
+> - endpoint TX: drop new frames in ndo_start_xmit once closing is set, and
+>   call netif_tx_disable() before terminating the TX channels in ndo_stop,
+>   so a sender that bypasses the qdisc cannot submit to a channel while it
+>   is being terminated. Stop all queues again after the terminate.
+> - endpoint TX: take tx_lock with spin_lock_irqsave(), as netconsole calls
+>   ndo_start_xmit with interrupts disabled.
+> - Link to v4: https://patch.msgid.link/20261113-patches_v2_external-v4-0-56bb26f042a4@amd.com
+>
+> Changes in v4:
+> - Rebase onto net-next, which now carries the AXI MCDMA dmaengine changes
+>   merged for v7.4-rc1. Commit 5b585cc87781 ("dmaengine: xilinx_dma: Move
+>   descriptors to done list based on completion bit") keeps RX buffers
+>   owned by the engine until their descriptor completes, and
+>   commit 5f677afc9567 ("dmaengine: xilinx_dma: Extend metadata handling
+>   for AXI DMA and MCDMA") provides the RX sideband metadata the endpoint
+>   reads. The series no longer has an external dependency.
+> - binding: bound the queueN children from above as well as below, so a
+>   device tree with more queues than xlnx,num-priorities is rejected, and
+>   state that each priority queue must use a distinct TX channel. Add the
+>   optional xlnx,max-learning-entries switch property.
+> - Kconfig: drop the reference to the companion DSA driver, which is not
+>   part of this series.
+> - endpoint MAC: use alloc_etherdev() so the eth%d name is registered with
+>   NET_NAME_ENUM.
+> - endpoint DMA parse: use alloc_etherdev_mqs() for the multi-queue
+>   netdev, and reject xlnx,num-priorities outside the 2..8 range the
+>   binding allows.
+> - endpoint MCDMA bring-up: describe @dma_address as a DMA address in the
+>   kernel-doc.
+> - endpoint RX: report the ring as armed when the refill submitted at least
+>   one descriptor, so ndo_open no longer fails when a buffer completes
+>   before the ring is tested.
+> - endpoint TX: call skb_tx_timestamp() before dmaengine_submit(), add
+>   .get_ts_info so ethtool reports software TX timestamps, and terminate
+>   the TX channels before netif_tx_disable() in ndo_stop so a completion
+>   cannot wake a queue while the channels are freed. Extend the @closing
+>   kernel-doc to the TX completion.
+> - Link to v3: https://patch.msgid.link/20261016-patches_v2_external-v3-0-e33d3960ca1e@amd.com
+>
+> Changes in v3:
+> - cover letter: explain why the switch-facing part is implemented as DSA,
+>   what the endpoint netdev provides beyond being the conduit, and how RX
+>   demultiplexing and TX port selection map onto the hardware.
+> - binding: rename ports to ethernet-ports and port@0..2 to
+>   ethernet-port@0..2, the preferred names for a new binding. Require reg
+>   on the CPU ethernet-port@0 and pin reg to the unit address on the
+>   external ports (literal ethernet-port@1 reg=1 and ethernet-port@2 reg=2
+>   instead of a shared enum). Require queue0 in tx-queues-config, and add
+>   contains rules so dma-names must carry at least one tx_chan and one
+>   rx_chan.
+> - endpoint MAC: register the netdev with the standard eth%d name
+>   (NET_NAME_UNKNOWN) instead of a custom "ep%d".
+> - endpoint DMA parse: state the queueN to TX channel mapping in the commit
+>   body rather than only in the changelog. Rename the counting helper to
+>   ep_count_dma_channels() and the RX map to rx_dma_chan_map, keep the RX
+>   map in a probe local, and document the TSN_DMA_CH_INVALID sentinel in
+>   the tx_dma_chan_map kernel-doc.
+> - endpoint MCDMA bring-up: acquire every TX and RX channel at probe and
+>   hold them until remove, so ndo_open only builds the rings and no
+>   deferral can reach userspace. Reset the controller through the first
+>   held channel. Move the closing flag and the circ_buf.h and spinlock.h
+>   includes to the RX patch that first uses them, and drop the unused io.h
+>   include.
+> - endpoint RX: check the dmaengine_submit() cookie before advancing
+>   ring_head, and free the buffer if the submit fails. Use scoped_guard()
+>   rather than guard() for the rx_lock, per the netdev cleanup.h guidance.
+>   Introduce the closing flag here, alongside its first reader.
+> - endpoint TX: free a DMA-error frame with dev_kfree_skb_any() and a
+>   completed one with dev_consume_skb_any(). Add skb_tx_timestamp() at the
+>   hardware handoff. Skip the queue wake while closing, using
+>   __netif_txq_completed_wake() with the closing flag.
+> - endpoint RX to DSA: reword the commit message to describe the metadata
+>   this patch adds, and drop the claim that RX frames already reach the
+>   swpN netdevs.
+> - Link to v2: https://patch.msgid.link/20260909-patches_v2_external-v2-0-3a40babaff4c@amd.com
+> - This series has a dependency on the MCDMA patches, which are currently
+>   not present in net-next:
+> https://lore.kernel.org/all/20260818174151.1608971-1-srinivas.neeli@amd.com
+>
+> Changes in v2:
+> - Split the original 20-patch series. This v2 carries only the wrapper and
+>   endpoint (patches 1-8). The DSA switch driver, tag protocol and offloads
+>   will be posted as a separate follow-up series.
+> - binding: describe only the Bridged Endpoint configuration, drop reg from
+>   the wrapper node (it has none of its own, ranges covers the child
+>   windows), rename ep-mac@ to ethernet@ and mdio-mac1/2 to mdio-1/2, cap
+>   the DMA channels at 8 (dma-names maxItems 16, tx_chan/rx_chan [0-7],
+>   dma-channel-num max 7), use a ports/ethernet-ports container and require
+>   port@0, port@1 and port@2, add reg (enum [1, 2]) and require reg,
+>   phy-mode and phy-handle on the external ports (gmii/rgmii/rgmii-id), and
+>   add minItems on the switch interrupts.
+> - Kconfig: depend on OF_ADDRESS instead of OF && HAS_IOMEM, point the help
+>   text at the companion DSA driver rather than a symbol that does not exist
+>   yet, and drop the mod_devicetable.h include (platform_device.h pulls it
+>   in).
+> - endpoint: name the netdev ep%d instead of a fixed "ep", drop the mapped
+>   but unused register window, use dev_kfree_skb_any() on the drop path, and
+>   drop the mod_devicetable.h include.
+> - endpoint DMA: check xlnx,dma-channel-num against the channels dma-names
+>   lists, require one queue per tx_chan and num-priorities equal to the TX
+>   channel count, cap TX/RX at 8, error out on an unknown dma-names entry,
+>   and drop the unreachable count guards.
+> - endpoint MCDMA bring-up: request a channel at probe time so -EPROBE_DEFER
+>   stays in the probe path and never reaches ndo_open, and request channels
+>   by their real dma-names index instead of a dense 0..N-1 sequence.
+> - endpoint RX: serialise the refill against teardown under a per-channel
+>   lock, recover a drained ring with a refill timer instead of stalling,
+>   fail ndo_open if a channel cannot arm any descriptor, take the ring size
+>   from the channel, shut the refill timer down with timer_shutdown_sync()
+>   at teardown, and return true from the refill helper when it arms a
+>   descriptor.
+> - endpoint TX: take the scatterlist count from skb_to_sgvec(), check
+>   dmaengine_submit() before advancing the ring and charging BQL, publish
+>   the ring head and tail with WRITE_ONCE(), move tx_lock into the
+>   per-channel struct so independent TX queues do not share one lock, use
+>   the spinlock_bh guard class in the completion callback, and use
+>   dmaengine_prep_slave_sg().
+> - endpoint RX to DSA: attach the port metadata only when the netdev is a
+>   DSA conduit, take a counted dst reference (dst_hold() + skb_dst_set()) so
+>   the dst survives the __netif_rx() backlog handoff without skb_dst_force()
+>   in softirq, and release it with dst_release() at teardown.
+>
+> Previous versions:
+> v1 (full 20-patch series, now split):
+> https://lore.kernel.org/lkml/20260807104431.157230-1-nagadheeraj.rottela@amd.com/
+>
+> Test information:
+> - Validated these changes on the net-next branch with the MCDMA metadata
+>   patches cherry-picked from linux-next, along with the series listed below
+>   https://lore.kernel.org/all/20260713072146.45269-1-srinivas.neeli@amd.com/
+> - The endpoint RX path depends on AXI MCDMA metadata support in the
+>   dmaengine driver. On plain net-next, xilinx_mcdma_prep_slave_sg() does
+>   not attach metadata_ops and desc_metadata_modes stays 0 for
+>   XDMA_TYPE_AXIMCDMA, so dmaengine_desc_get_metadata_ptr() returns
+>   -ENOTSUPP and ep_dma_rx_cb() would drop every received frame. The series
+>   therefore depends on the MCDMA metadata support that extends metadata_ops
+>   to XDMA_TYPE_AXIMCDMA and returns the descriptor status word (index 0 is
+>   status, index 1 is the sideband word carrying TID/TDEST/TUSER, index 2
+>   onward is the app words). That dmaengine work is a prerequisite for RX to
+>   function and the TSN patches touch no dmaengine code. It will be posted
+>   to the dmaengine tree and this series carries a Depends-on note plus a
+>   lore link once it is on-list.
+> - Performed ping, iperf3 and multi-queue TX/RX tests on the ZynqMP ZCU102
+>   platform, with the endpoint conduit up and both external MACs cabled to
+>   peer NICs. Also ran teardown and probe-defer stress under KASAN and
+>   lockdep with no use-after-free or locking splats.
+>
+> Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
+> ---
+> Nagadheeraj Rottela (1):
+>       net: xilinx: tsn: deliver endpoint RX frames to DSA user ports
+>
+> Srinivas Neeli (7):
+>       dt-bindings: net: add Xilinx TSN Endpoint Ethernet MAC
+>       net: xilinx: tsn: add TSN endpoint wrapper driver
+>       net: xilinx: tsn: add endpoint MAC driver skeleton
+>       net: xilinx: tsn: parse endpoint DMA channel configuration
+>       net: xilinx: tsn: bring up the endpoint MCDMA channels
+>       net: xilinx: tsn: add the endpoint RX data path
+>       net: xilinx: tsn: add the endpoint TX data path
+>
+>  .../net/xlnx,tsn-endpoint-ethernet-mac.yaml        |  557 ++++++++++
+>  MAINTAINERS                                        |    8 +
+>  drivers/net/ethernet/xilinx/Kconfig                |    1 +
+>  drivers/net/ethernet/xilinx/Makefile               |    1 +
+>  drivers/net/ethernet/xilinx/tsn/Kconfig            |   15 +
+>  drivers/net/ethernet/xilinx/tsn/Makefile           |    2 +
+>  drivers/net/ethernet/xilinx/tsn/xilinx_tsn.h       |   15 +
+>  drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c    | 1100 ++++++++++++++++++++
+>  drivers/net/ethernet/xilinx/tsn/xilinx_tsn_main.c  |   93 ++
+>  9 files changed, 1792 insertions(+)
+> ---
+> base-commit: 6584acd42820478910a771efb28a355a707e9cb0
+> change-id: 20260831-patches_v2_external-36421e557430
+>
+> Best regards,
+> --
+> Srinivas Neeli <srinivas.neeli@amd.com>
 
-1. './test-cond-resched.sh try_to_freeze' pins a freezable SCHED_FIFO
-   kthread spinning in try_to_freeze() and verifies that
-   klp_try_to_freeze() transitions it immediately without waiting for
-   klp_send_signals().
-2. './test-cond-resched.sh kthread_freezable' pins a freezable
-   SCHED_FIFO kthread spinning in kthread_freezable_should_stop() and
-   verifies the same immediate transition via klp_try_to_freeze().
-3. './test-cond-resched.sh kthread' pins a SCHED_FIFO kthread spinning
-   in cond_resched_tasks_rcu_qs() (enabling the RV sched:opid monitor
-   via tracefs when available) and verifies that klp_send_signals()
-   reschedules and transitions it via __schedule().
-4. './test-cond-resched.sh usertask' spins a normal userspace task
-   (!(PF_KTHREAD | PF_USER_WORKER)) inside a kernel cond_resched() loop
-   via /proc/test_klp_cond_resched without checking signal_pending(),
-   verifying that klp_send_signals() forces it through __schedule() as
-   well.
+This series fails the NIPA source_inline check by adding the inline
+keyword in .c source files. Netdev prefers leaving inlining decisions in
+.c files to the compiler unless there is a specific, justified reason.
+Please remove unnecessary inline keywords from .c files and resend as
+v6.
 
-Note that try_to_freeze and kthread_freezable run in normal process
-context without an in-kernel interrupt pt_regs frame on the stack, so
-they pass even on architectures or configs where
-arch_stack_walk_reliable() rejects in-kernel exception frames. In
-contrast, because _cond_resched() is a no-op under CONFIG_PREEMPTION=y,
-the kthread and usertask subtests enter __schedule(SM_PREEMPT) via
-preempt_schedule_irq() with an in-kernel interrupt pt_regs frame on the
-stack; passing them therefore requires arch_stack_walk_reliable() to
-support unwinding across in-kernel exception frames (such as x86_64 with
-CONFIG_UNWINDER_ORC=y), and on arm64, powerpc, s390, or x86 with
-CONFIG_FRAME_POINTER=y they expose the lack of exception-boundary
-reliable unwinding.
+  patch 5/8: https://netdev-ctrl.bots.linux.dev/logs/build/1245815/15098851/source_inline/summary
 
-Signed-off-by: Dylan Hatch <dylanbhatch@google.com>
----
- tools/testing/selftests/livepatch/Makefile    |   3 +-
- .../selftests/livepatch/test-cond-resched.sh  | 387 ++++++++++++++++++
- .../selftests/livepatch/test_modules/Makefile |   1 +
- .../test_modules/test_klp_cond_resched.c      | 235 +++++++++++
- 4 files changed, 625 insertions(+), 1 deletion(-)
- create mode 100755 tools/testing/selftests/livepatch/test-cond-resched.sh
- create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cond_resched.c
-
-diff --git a/tools/testing/selftests/livepatch/Makefile b/tools/testing/selftests/livepatch/Makefile
-index a080eb54a215d..14741d8da4209 100644
---- a/tools/testing/selftests/livepatch/Makefile
-+++ b/tools/testing/selftests/livepatch/Makefile
-@@ -11,7 +11,8 @@ TEST_PROGS := \
- 	test-ftrace.sh \
- 	test-sysfs.sh \
- 	test-syscall.sh \
--	test-kprobe.sh
-+	test-kprobe.sh \
-+	test-cond-resched.sh
- 
- TEST_FILES := settings
- 
-diff --git a/tools/testing/selftests/livepatch/test-cond-resched.sh b/tools/testing/selftests/livepatch/test-cond-resched.sh
-new file mode 100755
-index 0000000000000..9b06bc5aadb9c
---- /dev/null
-+++ b/tools/testing/selftests/livepatch/test-cond-resched.sh
-@@ -0,0 +1,387 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+
-+. $(dirname $0)/functions.sh
-+
-+MOD_LIVEPATCH=test_klp_livepatch
-+MOD_RESCHED=test_klp_cond_resched
-+SUBTEST="${1:-all}"
-+
-+case "$SUBTEST" in
-+	all|kthread|usertask|try_to_freeze|kthread_freezable) ;;
-+	*)
-+		echo "Usage: $0 [all|kthread|usertask|try_to_freeze|kthread_freezable]" >&2
-+		exit 1
-+		;;
-+esac
-+
-+setup_config
-+
-+if ! command -v taskset >/dev/null 2>&1; then
-+	skip "taskset is not available"
-+fi
-+
-+if uname -v | grep -qw PREEMPT_RT ||
-+   [[ "$(cat /sys/kernel/realtime 2>/dev/null)" == "1" ]]; then
-+	skip "PREEMPT_RT threaded ktimers preempt SCHED_FIFO spinner"
-+fi
-+
-+if grep -qw threadirqs /proc/cmdline 2>/dev/null; then
-+	skip "threadirqs threaded IRQ handlers preempt SCHED_FIFO spinner"
-+fi
-+
-+if [[ -r /sys/module/rcutree/parameters/use_softirq ]]; then
-+	rcu_softirq=$(cat /sys/module/rcutree/parameters/use_softirq)
-+	if [[ "$rcu_softirq" == "0" || "$rcu_softirq" == "N" ]]; then
-+		skip "rcutree.use_softirq=0 wakes per-CPU rcuc kthreads"
-+	fi
-+fi
-+
-+function expand_cpulist() {
-+	local list="$1" range start end c
-+	local -a ranges
-+
-+	[[ -z "$list" ]] && return 0
-+	IFS=',' read -ra ranges <<< "$list"
-+	for range in "${ranges[@]}"; do
-+		start=${range%-*}
-+		end=${range#*-}
-+		for ((c = start; c <= end; c++)); do
-+			echo "$c"
-+		done
-+	done
-+}
-+
-+USABLE_CPUS=()
-+affinity_list=$(taskset -cp $$ | awk -F': ' '{print $NF}')
-+for c in $(expand_cpulist "$affinity_list"); do
-+	if [[ ! -e "/sys/devices/system/cpu/cpu$c/online" ||
-+	      "$(cat "/sys/devices/system/cpu/cpu$c/online")" == "1" ]]; then
-+		USABLE_CPUS+=("$c")
-+	fi
-+done
-+
-+if [[ ${#USABLE_CPUS[@]} -lt 2 ]]; then
-+	skip "test-cond-resched requires at least 2 online CPUs in affinity mask"
-+fi
-+
-+# Pin the test runner (and a userspace busy-loop so global timers such as
-+# klp_transition_work stay on RUNNER_CPU) to a timer-housekeeping RUNNER_CPU,
-+# and disable RT bandwidth throttling, the lockup and workqueue watchdogs, and
-+# the DL fair_server on TARGET_CPU so our SCHED_FIFO spinner remains the sole
-+# runnable task until klp_send_signals() fires at SIGNALS_TIMEOUT (15s).
-+RUNNER_CPU=""
-+TARGET_CPU=""
-+HK_LIST=""
-+if [[ -r /sys/devices/system/cpu/housekeeping ]]; then
-+	HK_LIST=$(tr -d '[:space:]' < /sys/devices/system/cpu/housekeeping)
-+fi
-+if [[ -n "$HK_LIST" ]]; then
-+	declare -A IS_HK=()
-+	for c in $(expand_cpulist "$HK_LIST"); do
-+		IS_HK[$c]=1
-+	done
-+	for c in "${USABLE_CPUS[@]}"; do
-+		if [[ -n "${IS_HK[$c]:-}" ]]; then
-+			RUNNER_CPU=$c
-+			break
-+		fi
-+	done
-+	if [[ -z "$RUNNER_CPU" ]]; then
-+		skip "no online housekeeping CPU in affinity mask"
-+	fi
-+	for ((i = ${#USABLE_CPUS[@]} - 1; i >= 0; i--)); do
-+		c=${USABLE_CPUS[$i]}
-+		if [[ "$c" != "$RUNNER_CPU" ]]; then
-+			if [[ -z "$TARGET_CPU" || -z "${IS_HK[$c]:-}" ]]; then
-+				TARGET_CPU=$c
-+			fi
-+			[[ -z "${IS_HK[$c]:-}" ]] && break
-+		fi
-+	done
-+else
-+	RUNNER_CPU=${USABLE_CPUS[0]}
-+	TARGET_CPU=${USABLE_CPUS[${#USABLE_CPUS[@]}-1]}
-+fi
-+FAIR_RUNTIME_FILE="$SYSFS_DEBUG_DIR/sched/fair_server/cpu$TARGET_CPU/runtime"
-+if [[ ! -w "$FAIR_RUNTIME_FILE" ]]; then
-+	skip "fair_server debugfs control ($FAIR_RUNTIME_FILE) not available"
-+fi
-+
-+taskset -cp "$RUNNER_CPU" $$ >/dev/null
-+
-+ORIG_RT_RUNTIME=$(sysctl -n kernel.sched_rt_runtime_us)
-+ORIG_FAIR_RUNTIME=$(cat "$FAIR_RUNTIME_FILE")
-+ORIG_WATCHDOG=""
-+if [[ -w /proc/sys/kernel/watchdog ]]; then
-+	ORIG_WATCHDOG=$(sysctl -n kernel.watchdog)
-+fi
-+WQ_WATCHDOG_FILE="/sys/module/workqueue/parameters/watchdog_thresh"
-+ORIG_WQ_WATCHDOG=""
-+if [[ -w "$WQ_WATCHDOG_FILE" ]]; then
-+	ORIG_WQ_WATCHDOG=$(cat "$WQ_WATCHDOG_FILE")
-+fi
-+RV_DIR="$SYSFS_TRACING_DIR/rv"
-+ENABLED_OPID=0
-+CHANGED_OPID_REACTOR=0
-+ORIG_OPID_REACTOR=""
-+USER_SPIN_PID=""
-+BG_BUSY_PID=""
-+
-+function cleanup_cond_resched() {
-+	if [[ -e /proc/test_klp_cond_resched ]]; then
-+		echo 1 > /proc/test_klp_cond_resched 2>/dev/null || true
-+	fi
-+	if [[ -n "$USER_SPIN_PID" ]]; then
-+		kill "$USER_SPIN_PID" 2>/dev/null || true
-+		wait "$USER_SPIN_PID" 2>/dev/null || true
-+	fi
-+	if [[ -n "$BG_BUSY_PID" ]]; then
-+		kill "$BG_BUSY_PID" 2>/dev/null || true
-+		wait "$BG_BUSY_PID" 2>/dev/null || true
-+	fi
-+	rmmod $MOD_RESCHED 2>/dev/null || true
-+	if [[ -e "$SYSFS_KLP_DIR/$MOD_LIVEPATCH" ]]; then
-+		echo 0 > "$SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled" 2>/dev/null || true
-+		loop_until '[[ ! -e "$SYSFS_KLP_DIR/$MOD_LIVEPATCH" ]]' || true
-+	fi
-+	if [[ -e "/sys/module/$MOD_LIVEPATCH" ]]; then
-+		loop_until '[[ ! -e "/sys/module/$MOD_LIVEPATCH" ||
-+			       $(cat "/sys/module/$MOD_LIVEPATCH/refcnt") == "0" ]]' || true
-+		rmmod $MOD_LIVEPATCH 2>/dev/null || true
-+	fi
-+	if [[ "$ENABLED_OPID" -eq 1 ]]; then
-+		echo "!sched:opid" >> "$RV_DIR/enabled_monitors" 2>/dev/null || true
-+	fi
-+	if [[ "$CHANGED_OPID_REACTOR" -eq 1 && -n "$ORIG_OPID_REACTOR" ]]; then
-+		echo "$ORIG_OPID_REACTOR" \
-+			> "$RV_DIR/monitors/sched/opid/reactors" 2>/dev/null || true
-+	fi
-+	if [[ -n "$ORIG_WQ_WATCHDOG" && "$ORIG_WQ_WATCHDOG" != "0" ]]; then
-+		echo "$ORIG_WQ_WATCHDOG" > "$WQ_WATCHDOG_FILE" 2>/dev/null || true
-+	fi
-+	if [[ -n "$ORIG_WATCHDOG" && "$ORIG_WATCHDOG" != "0" ]]; then
-+		sysctl -q kernel.watchdog="$ORIG_WATCHDOG" 2>/dev/null || true
-+	fi
-+	echo "$ORIG_FAIR_RUNTIME" > "$FAIR_RUNTIME_FILE" 2>/dev/null || true
-+	sysctl -q kernel.sched_rt_runtime_us="$ORIG_RT_RUNTIME" 2>/dev/null || true
-+	cleanup
-+}
-+trap cleanup_cond_resched EXIT
-+trap 'exit 130' INT
-+trap 'exit 143' TERM
-+trap 'exit 129' HUP
-+
-+sysctl -q kernel.sched_rt_runtime_us=-1
-+echo 0 > "$FAIR_RUNTIME_FILE"
-+if [[ -n "$ORIG_WATCHDOG" && "$ORIG_WATCHDOG" != "0" ]]; then
-+	sysctl -q kernel.watchdog=0
-+fi
-+if [[ -n "$ORIG_WQ_WATCHDOG" && "$ORIG_WQ_WATCHDOG" != "0" ]]; then
-+	echo 0 > "$WQ_WATCHDOG_FILE"
-+fi
-+
-+taskset -c "$RUNNER_CPU" bash -c 'while :; do :; done' &
-+BG_BUSY_PID=$!
-+
-+if [[ -f "$RV_DIR/available_monitors" ]] &&
-+   grep -q '^sched:opid$' "$RV_DIR/available_monitors" &&
-+   [[ -r "$RV_DIR/monitoring_on" ]] &&
-+   [[ "$(tr -d '\0' < "$RV_DIR/monitoring_on")" == "1" ]] &&
-+   [[ -r "$RV_DIR/reacting_on" ]] &&
-+   [[ "$(tr -d '\0' < "$RV_DIR/reacting_on")" == "1" ]] &&
-+   [[ -w "$RV_DIR/monitors/sched/opid/reactors" ]] &&
-+   grep -qE '^\[?printk\]?$' "$RV_DIR/monitors/sched/opid/reactors"; then
-+	ORIG_OPID_REACTOR=$(sed -n 's/^\[\(.*\)\]$/\1/p' \
-+			    "$RV_DIR/monitors/sched/opid/reactors" 2>/dev/null || true)
-+	rv_ready=1
-+	if [[ -n "$ORIG_OPID_REACTOR" && "$ORIG_OPID_REACTOR" != "printk" ]]; then
-+		if echo printk > "$RV_DIR/monitors/sched/opid/reactors" 2>/dev/null; then
-+			CHANGED_OPID_REACTOR=1
-+		else
-+			rv_ready=0
-+		fi
-+	fi
-+	if [[ "$rv_ready" -eq 1 ]] && ! grep -q '^sched:opid$' "$RV_DIR/enabled_monitors"; then
-+		echo sched:opid >> "$RV_DIR/enabled_monitors" && ENABLED_OPID=1
-+	fi
-+fi
-+
-+function check_rv_opid() {
-+	local opid_err
-+
-+	opid_err=$(dmesg -r | awk -v last="$LAST_DMESG" 'p { print } $0 == last { p = 1 }' |
-+		   grep 'rv: monitor opid does not allow' || true)
-+	if [[ -n "$opid_err" ]]; then
-+		echo -e "not ok\n"
-+		echo -e "$opid_err\n" >&2
-+		die "RV sched:opid violation detected during livepatch transition"
-+	fi
-+}
-+
-+function user_spin_started() {
-+	dmesg -r | awk -v last="$LAST_DMESG" 'p { print } $0 == last { p = 1 }' |
-+		grep -q "$MOD_RESCHED: user_spin_read: spinning"
-+}
-+
-+function run_freezer_subtest() {
-+	local mode="$1"
-+	local label="$2"
-+	local insmod_cmd="% insmod test_modules/$MOD_RESCHED.ko"
-+
-+	insmod_cmd+=" target_cpu=$TARGET_CPU spawn_kthread=1 mode=$mode"
-+
-+	start_test "CPU-bound freezable kthread spinning in $label transition"
-+
-+	load_mod $MOD_RESCHED target_cpu=$TARGET_CPU spawn_kthread=1 mode=$mode
-+	load_lp $MOD_LIVEPATCH
-+
-+	if [[ "$(cat /proc/cmdline)" != "$MOD_LIVEPATCH: this has been live patched" ]]; then
-+		echo -e "FAIL\n\n"
-+		die "livepatch kselftest(s) failed"
-+	fi
-+
-+	disable_lp $MOD_LIVEPATCH
-+	unload_lp $MOD_LIVEPATCH
-+
-+	if [[ "$(cat /proc/cmdline)" == "$MOD_LIVEPATCH: this has been live patched" ]]; then
-+		echo -e "FAIL\n\n"
-+		die "livepatch kselftest(s) failed"
-+	fi
-+
-+	unload_mod $MOD_RESCHED
-+
-+	check_rv_opid
-+
-+	check_result "$insmod_cmd
-+$MOD_RESCHED: cond_resched_kthread_fn: spinning in $label
-+% insmod test_modules/$MOD_LIVEPATCH.ko
-+livepatch: enabling patch '$MOD_LIVEPATCH'
-+livepatch: '$MOD_LIVEPATCH': initializing patching transition
-+livepatch: '$MOD_LIVEPATCH': starting patching transition
-+livepatch: '$MOD_LIVEPATCH': completing patching transition
-+livepatch: '$MOD_LIVEPATCH': patching complete
-+% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled
-+livepatch: '$MOD_LIVEPATCH': initializing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': starting unpatching transition
-+livepatch: '$MOD_LIVEPATCH': completing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': unpatching complete
-+% rmmod $MOD_LIVEPATCH
-+% rmmod $MOD_RESCHED
-+$MOD_RESCHED: stopped"
-+}
-+
-+# Test 1: Verify a sole-runnable CPU-bound freezable kthread spinning in
-+# try_to_freeze() transitions immediately via klp_try_to_freeze() without
-+# waiting for klp_send_signals().
-+if [[ "$SUBTEST" == "all" || "$SUBTEST" == "try_to_freeze" ]]; then
-+	run_freezer_subtest try_to_freeze "try_to_freeze()"
-+fi
-+
-+# Test 2: Verify a sole-runnable CPU-bound freezable kthread spinning in
-+# kthread_freezable_should_stop() transitions immediately via
-+# klp_try_to_freeze() without waiting for klp_send_signals().
-+if [[ "$SUBTEST" == "all" || "$SUBTEST" == "kthread_freezable" ]]; then
-+	run_freezer_subtest kthread_freezable "kthread_freezable_should_stop()"
-+fi
-+
-+# Test 3: Verify a sole-runnable CPU-bound kthread spinning in cond_resched()
-+# transitions cleanly via klp_send_signals() -> __schedule().
-+if [[ "$SUBTEST" == "all" || "$SUBTEST" == "kthread" ]]; then
-+	start_test "CPU-bound kthread spinning in cond_resched() transition"
-+
-+	load_mod $MOD_RESCHED target_cpu=$TARGET_CPU spawn_kthread=1
-+	load_lp $MOD_LIVEPATCH
-+
-+	if [[ "$(cat /proc/cmdline)" != "$MOD_LIVEPATCH: this has been live patched" ]]; then
-+		echo -e "FAIL\n\n"
-+		die "livepatch kselftest(s) failed"
-+	fi
-+
-+	disable_lp $MOD_LIVEPATCH
-+	unload_lp $MOD_LIVEPATCH
-+
-+	if [[ "$(cat /proc/cmdline)" == "$MOD_LIVEPATCH: this has been live patched" ]]; then
-+		echo -e "FAIL\n\n"
-+		die "livepatch kselftest(s) failed"
-+	fi
-+
-+	unload_mod $MOD_RESCHED
-+
-+	check_rv_opid
-+
-+	check_result "% insmod test_modules/$MOD_RESCHED.ko target_cpu=$TARGET_CPU spawn_kthread=1
-+$MOD_RESCHED: cond_resched_kthread_fn: spinning in cond_resched()
-+% insmod test_modules/$MOD_LIVEPATCH.ko
-+livepatch: enabling patch '$MOD_LIVEPATCH'
-+livepatch: '$MOD_LIVEPATCH': initializing patching transition
-+livepatch: '$MOD_LIVEPATCH': starting patching transition
-+livepatch: signaling remaining tasks
-+livepatch: '$MOD_LIVEPATCH': completing patching transition
-+livepatch: '$MOD_LIVEPATCH': patching complete
-+% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled
-+livepatch: '$MOD_LIVEPATCH': initializing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': starting unpatching transition
-+livepatch: '$MOD_LIVEPATCH': completing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': unpatching complete
-+% rmmod $MOD_LIVEPATCH
-+% rmmod $MOD_RESCHED
-+$MOD_RESCHED: stopped"
-+fi
-+
-+# Test 4: Verify a normal userspace task (!(PF_KTHREAD | PF_USER_WORKER))
-+# spinning inside a kernel cond_resched() loop (without checking
-+# signal_pending()) transitions cleanly via klp_send_signals() -> __schedule().
-+if [[ "$SUBTEST" == "all" || "$SUBTEST" == "usertask" ]]; then
-+	start_test "CPU-bound user task spinning in kernel cond_resched() transition"
-+
-+	load_mod $MOD_RESCHED
-+
-+	taskset -c "$TARGET_CPU" cat /proc/test_klp_cond_resched >/dev/null &
-+	USER_SPIN_PID=$!
-+	loop_until 'user_spin_started' ||
-+		die "user task failed to enter kernel spin"
-+
-+	load_lp $MOD_LIVEPATCH
-+
-+	echo 1 > /proc/test_klp_cond_resched
-+	wait "$USER_SPIN_PID"
-+	USER_SPIN_PID=""
-+
-+	if [[ "$(cat /proc/cmdline)" != "$MOD_LIVEPATCH: this has been live patched" ]]; then
-+		echo -e "FAIL\n\n"
-+		die "livepatch kselftest(s) failed"
-+	fi
-+
-+	disable_lp $MOD_LIVEPATCH
-+	unload_lp $MOD_LIVEPATCH
-+
-+	if [[ "$(cat /proc/cmdline)" == "$MOD_LIVEPATCH: this has been live patched" ]]; then
-+		echo -e "FAIL\n\n"
-+		die "livepatch kselftest(s) failed"
-+	fi
-+
-+	unload_mod $MOD_RESCHED
-+
-+	check_rv_opid
-+
-+	check_result "% insmod test_modules/$MOD_RESCHED.ko
-+$MOD_RESCHED: user_spin_read: spinning in cond_resched()
-+% insmod test_modules/$MOD_LIVEPATCH.ko
-+livepatch: enabling patch '$MOD_LIVEPATCH'
-+livepatch: '$MOD_LIVEPATCH': initializing patching transition
-+livepatch: '$MOD_LIVEPATCH': starting patching transition
-+livepatch: signaling remaining tasks
-+livepatch: '$MOD_LIVEPATCH': completing patching transition
-+livepatch: '$MOD_LIVEPATCH': patching complete
-+% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled
-+livepatch: '$MOD_LIVEPATCH': initializing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': starting unpatching transition
-+livepatch: '$MOD_LIVEPATCH': completing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': unpatching complete
-+% rmmod $MOD_LIVEPATCH
-+% rmmod $MOD_RESCHED
-+$MOD_RESCHED: stopped"
-+fi
-+
-+exit 0
-diff --git a/tools/testing/selftests/livepatch/test_modules/Makefile b/tools/testing/selftests/livepatch/test_modules/Makefile
-index a13d398585dcb..1502ff9070b88 100644
---- a/tools/testing/selftests/livepatch/test_modules/Makefile
-+++ b/tools/testing/selftests/livepatch/test_modules/Makefile
-@@ -6,6 +6,7 @@ obj-m += test_klp_atomic_replace.o \
- 	test_klp_callbacks_demo.o \
- 	test_klp_callbacks_demo2.o \
- 	test_klp_callbacks_mod.o \
-+	test_klp_cond_resched.o \
- 	test_klp_kprobe.o \
- 	test_klp_livepatch.o \
- 	test_klp_mod_patch.o \
-diff --git a/tools/testing/selftests/livepatch/test_modules/test_klp_cond_resched.c b/tools/testing/selftests/livepatch/test_modules/test_klp_cond_resched.c
-new file mode 100644
-index 0000000000000..1c83c44931128
---- /dev/null
-+++ b/tools/testing/selftests/livepatch/test_modules/test_klp_cond_resched.c
-@@ -0,0 +1,235 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * test_klp_cond_resched.c - Helper module for testing livepatch transitions
-+ * while CPU-bound kthreads or user tasks spin in kernel cond_resched() or
-+ * freezer-check loops.
-+ */
-+
-+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-+
-+#include <linux/capability.h>
-+#include <linux/compiler.h>
-+#include <linux/completion.h>
-+#include <linux/cpu.h>
-+#include <linux/cpumask.h>
-+#include <linux/freezer.h>
-+#include <linux/jiffies.h>
-+#include <linux/kernel.h>
-+#include <linux/kthread.h>
-+#include <linux/livepatch.h>
-+#include <linux/module.h>
-+#include <linux/proc_fs.h>
-+#include <linux/processor.h>
-+#include <linux/rcupdate.h>
-+#include <linux/sched.h>
-+#include <linux/sched/signal.h>
-+#include <linux/string.h>
-+
-+static int target_cpu = -1;
-+module_param(target_cpu, int, 0444);
-+MODULE_PARM_DESC(target_cpu, "CPU to pin kthread spinner to");
-+
-+static bool spawn_kthread;
-+module_param(spawn_kthread, bool, 0444);
-+MODULE_PARM_DESC(spawn_kthread, "Spawn a SCHED_FIFO kthread spinner on load");
-+
-+static char *mode = "cond_resched";
-+module_param(mode, charp, 0444);
-+MODULE_PARM_DESC(mode, "Spin mode: cond_resched, try_to_freeze, kthread_freezable");
-+
-+enum klp_spin_mode {
-+	SPIN_COND_RESCHED,
-+	SPIN_TRY_TO_FREEZE,
-+	SPIN_KTHREAD_FREEZABLE,
-+};
-+
-+static enum klp_spin_mode kthread_spin_mode;
-+static struct task_struct *cond_resched_tsk;
-+static struct proc_dir_entry *proc_entry;
-+static DECLARE_COMPLETION(spinner_started);
-+static bool stop_spin;
-+
-+static void spin_until_patched(enum klp_spin_mode spin_mode)
-+{
-+	unsigned long deadline = jiffies + 90 * HZ;
-+	bool saw_pending = false;
-+
-+	while (!READ_ONCE(stop_spin) &&
-+	       !fatal_signal_pending(current) &&
-+	       time_before(jiffies, deadline)) {
-+		if (klp_patch_pending(current))
-+			saw_pending = true;
-+		if (current->flags & PF_KTHREAD) {
-+			if (spin_mode == SPIN_KTHREAD_FREEZABLE) {
-+				if (kthread_freezable_should_stop(NULL))
-+					break;
-+			} else if (kthread_should_stop()) {
-+				break;
-+			}
-+		}
-+		if (spin_mode == SPIN_TRY_TO_FREEZE)
-+			try_to_freeze();
-+		if (klp_patch_pending(current)) {
-+			saw_pending = true;
-+		} else {
-+			if (saw_pending)
-+				break;
-+			/*
-+			 * Catch a transition completed (e.g. via
-+			 * klp_try_to_freeze() or preemption) before we
-+			 * observed TIF_PATCH_PENDING set; klp_init_transition()
-+			 * writes task->patch_state without WRITE_ONCE().
-+			 */
-+			if (data_race(READ_ONCE(current->patch_state)) ==
-+			    KLP_TRANSITION_PATCHED)
-+				break;
-+		}
-+		cpu_relax();
-+		cond_resched_tasks_rcu_qs();
-+	}
-+}
-+
-+static const char *spin_mode_desc(enum klp_spin_mode spin_mode)
-+{
-+	switch (spin_mode) {
-+	case SPIN_TRY_TO_FREEZE:
-+		return "try_to_freeze()";
-+	case SPIN_KTHREAD_FREEZABLE:
-+		return "kthread_freezable_should_stop()";
-+	default:
-+		return "cond_resched()";
-+	}
-+}
-+
-+static int cond_resched_kthread_fn(void *data)
-+{
-+	if (kthread_spin_mode != SPIN_COND_RESCHED)
-+		set_freezable();
-+
-+	sched_set_fifo_low(current);
-+	pr_info("%s: spinning in %s\n", __func__,
-+		spin_mode_desc(kthread_spin_mode));
-+	complete(&spinner_started);
-+
-+	spin_until_patched(kthread_spin_mode);
-+
-+	sched_set_normal(current, 0);
-+	while (!kthread_should_stop())
-+		schedule_timeout_interruptible(HZ);
-+
-+	return 0;
-+}
-+
-+static int user_spin_open(struct inode *inode, struct file *file)
-+{
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+	return 0;
-+}
-+
-+static ssize_t user_spin_read(struct file *file, char __user *buf,
-+			      size_t count, loff_t *ppos)
-+{
-+	int orig_nice;
-+
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	if (*ppos > 0 || READ_ONCE(stop_spin))
-+		return 0;
-+
-+	if (READ_ONCE(current->policy) != SCHED_NORMAL)
-+		return -EINVAL;
-+	orig_nice = task_nice(current);
-+
-+	sched_set_fifo_low(current);
-+	pr_info("%s: spinning in cond_resched()\n", __func__);
-+
-+	spin_until_patched(SPIN_COND_RESCHED);
-+
-+	sched_set_normal(current, orig_nice);
-+	*ppos = 1;
-+	return 0;
-+}
-+
-+static ssize_t user_spin_write(struct file *file, const char __user *buf,
-+			       size_t count, loff_t *ppos)
-+{
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	WRITE_ONCE(stop_spin, true);
-+	return count;
-+}
-+
-+static const struct proc_ops user_spin_ops = {
-+	.proc_open	= user_spin_open,
-+	.proc_read	= user_spin_read,
-+	.proc_write	= user_spin_write,
-+};
-+
-+static int __init test_klp_cond_resched_init(void)
-+{
-+	if (!mode || !strcmp(mode, "cond_resched"))
-+		kthread_spin_mode = SPIN_COND_RESCHED;
-+	else if (!strcmp(mode, "try_to_freeze"))
-+		kthread_spin_mode = SPIN_TRY_TO_FREEZE;
-+	else if (!strcmp(mode, "kthread_freezable"))
-+		kthread_spin_mode = SPIN_KTHREAD_FREEZABLE;
-+	else
-+		return -EINVAL;
-+
-+	if (kthread_spin_mode != SPIN_COND_RESCHED && !spawn_kthread)
-+		return -EINVAL;
-+
-+	WRITE_ONCE(stop_spin, false);
-+
-+	if (spawn_kthread) {
-+		scoped_guard(cpus_read_lock) {
-+			if (target_cpu < 0)
-+				target_cpu = cpumask_last(cpu_online_mask);
-+			if ((unsigned int)target_cpu >= nr_cpu_ids ||
-+			    !cpu_online(target_cpu))
-+				return -EINVAL;
-+
-+			cond_resched_tsk = kthread_create_on_cpu(
-+				cond_resched_kthread_fn, NULL, target_cpu,
-+				"klp_cond_resched/%u");
-+			if (IS_ERR(cond_resched_tsk)) {
-+				int ret = PTR_ERR(cond_resched_tsk);
-+
-+				cond_resched_tsk = NULL;
-+				return ret;
-+			}
-+			wake_up_process(cond_resched_tsk);
-+		}
-+		wait_for_completion(&spinner_started);
-+	}
-+
-+	proc_entry = proc_create("test_klp_cond_resched", 0600, NULL,
-+				 &user_spin_ops);
-+	if (!proc_entry) {
-+		if (cond_resched_tsk) {
-+			WRITE_ONCE(stop_spin, true);
-+			kthread_stop(cond_resched_tsk);
-+			cond_resched_tsk = NULL;
-+		}
-+		return -ENOMEM;
-+	}
-+
-+	return 0;
-+}
-+
-+static void __exit test_klp_cond_resched_exit(void)
-+{
-+	WRITE_ONCE(stop_spin, true);
-+	if (cond_resched_tsk)
-+		kthread_stop(cond_resched_tsk);
-+	proc_remove(proc_entry);
-+	pr_info("stopped\n");
-+}
-+
-+module_init(test_klp_cond_resched_init);
-+module_exit(test_klp_cond_resched_exit);
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("Livepatch test: CPU-bound cond_resched() and freezer transitions");
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+pw-bot: cr
