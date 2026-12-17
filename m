@@ -1,102 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.123
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797532777;
-	b=1M6bBhnoeDc2iN6lptFZZtTfhjLu6jUmp0bZtItqfqxeKsA4apP1vHleBMdUZAgBtoyy
-	 TCxG3Xe7ukMYC7r5k1RTCUPGdTkauej1rZYF58rNKvG1EkiE9WFR8fA/H7BNPxsJX6ZPD
-	 mHpuPKmk5Cc0Uz1I2DN0itzOFm8ENO2clouoH0mhfqJ9gy5mUkqRrbSZ+fIK5XIl6ZD0h
-	 Ov7En+pHXWHoXbo3QHlCW1IQaow/ApFitQxAT8hjnOodjwuAkayvnxRb/nykpNKK/Z1JT
-	 DcyFfcFbVhwlGAYkRdeIxZnL4zgwVok7LgvORxgSd9vHc37IMma4lIqyUyr4AD5CFcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797532777;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0mFm9MMo0aLo74yp/qwskErh0Y5c29gHaTidqvQZXg4=;
-	b=kIeePRhkDx0d3/oLAp2kudHgihqrQMWP+R3hrxcuuz0JqnzuigZxJQqO3IJjwPqbSvdW
-	 /xHy2VvjQR5m3/dwi+pR440OryRHgIR+YptuKEkxVem4SzrIQuoDRC21PbpBFt7GKk+lO
-	 +J1z3Q/6jb9NV5DLRMndxVK9M36DVV/4tBBIkqKP56eTmlhdY1LVKm1Mwz/hq7ZjLgYrl
-	 Y/X9HDCPHXek4qy+kCsXwhVe2Iyg7FBrQyphBoPaUdsAucV+9PbmHibuchBena1DnU5LM
-	 18M7ButYTY00LdfnfdWVYtsNfIrmSYiANIvydEzixbL6g7CPBDL7TY5rNpYUgRANxDg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797532975;
+	b=CSrtCsqPezFk0BwmydTnyoGRxkF0Ezz2P62lmxT7YRwz4omnOf7csKsi+htXYZKDcu3N
+	 37MbglROCus2MXD24TXlb9iKI5p/z3UTPKZYV6y2oQGvCr4PjABY1WrTaUSCJdiaaMec8
+	 IIxviJEWVkzYIRPVwemmHe+vNpxx6lU0QSmVYGwi3qXomPhaXZhO1pgj3jPOqvEl7MS0K
+	 +aT/MoGgiU56VCh1J5khIYtuu9JOsznUK7+EpS1oeSN/qDGG6z2Q869Lo/N5tSZrL9GrK
+	 1IhPBDf0m0/HiTy2O5AE9ITzfLkFE7ZwjEoSedwPn4Ws8XwmckRfND8wLp11KDuPLIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532975;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IxjN/yf386XhHHxeyEysBiAX4YSFJQ53FYbn5yKuwFQ=;
+	b=bnxmuoavBb7jQ54CnG5z4L9amZXTCXRZGks9O040pVHWpjRvLKT+R8FTs204/h7syHjl
+	 mJRhA/Dks5lAObz3BWRMft2cTzt036F7GJARiIjREry9dJGCjLPiE7gJMHMlrDwQT5mso
+	 ahHQ2jAZIc5wTYI5zUy2FASsNG1w5F7VFBcfwDRQJ6vjc7cb8we+5tc26lY+tsuGd1Gwx
+	 PSo1q4rWpoEkbqJZ07c4pCvAu6CK7u2rn9kwEw4hIJ1LFu2xPQ8i0XievmsT9TL8jdxci
+	 UMTCHKnw2M7fgFcrEevwh3PB153Cn50T4Gealry2LDzd632w7KtesQe1Qm/msS7Qz4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=uUq4bDXm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.123
-Received: from YQZPR01CU011.outbound.protection.outlook.com (mail-canadaeastazon11020123.outbound.protection.outlook.com [52.101.191.123])
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=aw8uVT1Z;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB5F1606A332
-	for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 18:39:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB5F1606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81140606A33D
+	for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 18:42:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81140606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=uUq4bDXm
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xosi6+ke5+YjMrbR2uSfOs79THnt+a7SaVuV8l9njLxYc8w8QVecniVRWvSiValco3i1w1DiN5NTkVghWWNYtfMFlxPSPhSFVsOuTU+AP5omCXDYHeL/bV7f5CykrHPO93FD80oiZUXXF+AEj8uOiURAVmk1CyxfysqN1Xdx9MBFmTM8oEPeIAsi984m+mrRWnkSQE7lRJsD/+VuURMSqjQnVnJR8u+jNUnIif6BBh0W6RtmZHulP5jza1b378UTNFUDAwrjC9Y3PMhSKLEBLkD9EK6Xgso+OClExcxMtJujSaPtesx7M0LZ9KVPON6fRSUszMGKd4sDowtpj+9ucw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0mFm9MMo0aLo74yp/qwskErh0Y5c29gHaTidqvQZXg4=;
- b=QgMTe73FwGKQ1Bty4S+g8O7awuuzJVoLW3YeTZDlt64HWmH1KmtuQQMv7J2IJdstxFEZ54O14nV3BuV3exEGy6HeokpX5IlmAkPLFPyDH6qEyolK/oqdSolKbd34+JzAC1E58YOxvZH/E5ZeWbhlsD6dgnwR2SWHHRvb871p9wQlw//bqn6dQbaWI16EhijfI0wiGm90+boer0paxrT3zrUwVo33wQBidamRbscloc+RtoXvySIuPR+EK9Msy9/VYG9YbhS902s9JQmanI/LLCvANuzS52uqgzWZ2FmgnMEhpwiVMxWoQs+k7kr29Aq81QcjPXiKmR9a842mU+4x8g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=aw8uVT1Z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0mFm9MMo0aLo74yp/qwskErh0Y5c29gHaTidqvQZXg4=;
- b=uUq4bDXmb4tmAT+RscvqruJlvbpA3LzsM2LIk/uox9oqoBjC3zQzV8RF+Ou50YHRWphLt8CH2mDaxwBgRyoSDkJr0PDQ7nk/aFhpPa6g0hi3sF2RzTupPcmCUxIdO+Ggg32EaRJy5q+V59nq4ij+STT4CeG9/cHKMGwN2/c6RoR4qBWudey95IHXXFSPLO2U/NWVciMIwRCeGfX2e8IBZyNTnqWBrZViRgDfx6qf/ADTkBrOPVEPEAppZLADxI2gh+96DGJcLm9izyzwsGf5HgoEeTLPUiOMBs0H1vwTP77oZolHaVuhFciRe8f18ChARr8r/TIaprYASK0Xckbk/g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by YT1PPF76E2509D2.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b08::551) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 18:39:32 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 18:39:30 +0000
-Message-ID: <2befc876-9090-452c-8ab2-0844d7c29dba@efficios.com>
-Date: Thu, 17 Dec 2026 13:39:29 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/8] locking/rtmutex: Do not stop the chain walk at an
- owner whose top waiter changed
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com, will@kernel.org,
- boqun@kernel.org, longman@redhat.com, rostedt@goodmis.org,
- clrkwllms@kernel.org, dvhart@infradead.org, dave@stgolabs.net,
- andrealmeid@igalia.com, shuah@kernel.org, juri.lelli@redhat.com,
- linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- linux-kselftest@vger.kernel.org, stable@vger.kernel.org
-References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
- <20261209165638.570115-5-mathieu.desnoyers@efficios.com>
- <20261210182550.HZ-V5c4C@linutronix.de>
- <6859a50f-a66b-444c-9d3b-5c534ecb8889@efficios.com>
- <20261215155546.yHxHp2Vi@linutronix.de>
+	s=smtpout1; t=1797532973;
+	bh=IxjN/yf386XhHHxeyEysBiAX4YSFJQ53FYbn5yKuwFQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=aw8uVT1ZfRMyfNZAR3MYo5Dy1wPML3zbcYpTc/oagfqaH+Z28kMIH9Q3fqKQaGQih
+	 x71r61BctuQ2zLVy5whY0+phSTa1G1Z6j7CtAc9x1jvP11Qy87gCxfwk0jvZKZL3qj
+	 guhUuJ4dbqcRsjpeO5ln1+kENI9lOBFFYv9LTbP8f/KaPpclsazqMwdoOWGTkUogNu
+	 WKeuLqh02pcTOdzqc/UcCwJ3FUsd64gYK/6AYUJzBIG5BOl88+QMVq+BL8hp4JMPdO
+	 SqFrdXDg3M8rt+eGqiVJkN//KR9e7BHaMxlRPuGFNVJU9Q5nqqG5/GcmnZIlzvIOQv
+	 DBEsEU28fYlrw==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jr05n54bCzhfl;
+	Thu, 17 Dec 2026 13:42:53 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <20261215155546.yHxHp2Vi@linutronix.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YT4P288CA0084.CANP288.PROD.OUTLOOK.COM
- (2603:10b6:b01:d0::18) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+To: peterz@infradead.org,
+	tglx@kernel.org,
+	mingo@redhat.com
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	will@kernel.org,
+	boqun@kernel.org,
+	longman@redhat.com,
+	rostedt@goodmis.org,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	dvhart@infradead.org,
+	dave@stgolabs.net,
+	andrealmeid@igalia.com,
+	shuah@kernel.org,
+	juri.lelli@redhat.com,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v4 4/8] locking/rtmutex: Do not stop the chain walk at an owner whose top waiter changed
+Date: Thu, 17 Dec 2026 13:42:47 -0500
+Message-ID: <20261217184253.949709-5-mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
+References: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -106,116 +80,87 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT1PPF76E2509D2:EE_
-X-MS-Office365-Filtering-Correlation-Id: 01118971-0a1c-4877-65a1-08df5c6d1647
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|7416014|376014|1800799024|23010399003|4143699003|56012099006|261009223027099003|22082099003|18002099003|261028144727099003|261026140227099003|261022105027099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	DJiMjPx0ox66SPRfJfUmgWx38iQyPSQf9VVfWAzGkoZCCnDeYfFM0Rlt0gkrV/Xu7uZ60+zygQmDfwFJ+bx01V2iludgSo/g/+8tJGQea+FZK+aKXtEwrHTNUtQXAV2PvRhIolXYEQ2WGoDPMzqliX/0nmNZKCboF5UUIOLyPh1ahjT+LVQILGmGFJ4hzvcXsL08yvLvT8JAEg/HoBI7pRzhC/R4jMgzOeIZAXn6L8yxB3RDVubS9KDIKYypm/arHekGEmH0M2miN5FrqVrmvfORU385uW7mPpSTs3rwK1ZQbyoTm/ZvPaWrZps1fztzj/unaWuJ3TBuBZkHkqgBq1jsIzd2HuTaqdLUqnQL/25GnpkPxsgvtzLt+kxaBJlK1DFncTxLcEMydM6sEEN5cTxcFnxQZnDPAYGRQN/xkD4cAvKMVQjryGzdEjfA0GvOQyj8R6W7ECUzag8QPcQ0qu0CVhGIg2bx2kA3dHDNFP2XZiXlszZF9uFtJXHTtw/SyvJ8DFsbV7s2adoeUcUmgPJPXlh77HwQiJ7ZO+jNKYAIMg+Of1LJpVwIeKFsO32X9NSOiIpA9H1xTMaY4IAzc6npo82m2H7kNDgsr0JNS6E=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(1800799024)(23010399003)(4143699003)(56012099006)(261009223027099003)(22082099003)(18002099003)(261028144727099003)(261026140227099003)(261022105027099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?djcxU1cyeis0YnBMTUxDRXgvKzllWEwzbmlRV01Ta0JSbTNxa3gweU91R2Yw?=
- =?utf-8?B?N2pFY1J3MXNua1lLUGMrNkFHblVjUEdsY2tQUWVuMkxwV2VuNm1sd1oraTlk?=
- =?utf-8?B?dWY3WVEva2lqVU5FUnJOWFBOZDd6d2JPQzIxcmRZM1Btd09sVUp4L1A4TzFh?=
- =?utf-8?B?ZkxlMVVlUllBNUdFRnNZbWN2MXd2aFFjMFU1T0E3b2w1aUNWa3NUR000RnJ3?=
- =?utf-8?B?WktmSmRpR25zM1VvZmU5cHNPOEpaSFRMT0FQOXIwZ204SUVCVm9HSmNqcEFD?=
- =?utf-8?B?ZUJrMjkwWDduaFBhUm4rY2pqWXZxeTdJZUlkblNUNFNEKzArSVp0LzQ3VDhx?=
- =?utf-8?B?ZVVqSFZ2SU1uNXVIdUkxYjVmWENqMGFWSFV1Z0RHVTRpbGRHMHBxdlVQVUFv?=
- =?utf-8?B?a1ZDTGJib2dtQ1FTcVVSTjlxRVdqN29XQnZPbWl1YUc4TS9yK2NTSXZkaTYv?=
- =?utf-8?B?WUN1aHJTVmFZL1dOOCttUXpwTHEvTWRIYUEyazdaNmFvOG9wdWdTYlE2R3hT?=
- =?utf-8?B?UUMxc3RIelh5RjUzWHVrazk4S3hseFI3bURBbFBOSG1BQ3hrdkNwNFhpT1BY?=
- =?utf-8?B?UU8yR29MM3QzWk9pSnhWcFVZUkFBTVlvRGN0dHdQWktRYWVZb2d4ZW1hb1Qw?=
- =?utf-8?B?UjJac2hwNGFNTjVMZ2c1dDAwRG8yTDhFWWJNb0QvMzB2ZnpDRjNFVWNndk55?=
- =?utf-8?B?blozclFEYWpDd0l4ZTlRcVNVYzVZamxQcFJoTlpFY1JXQ1NOQjNoMFBkclc5?=
- =?utf-8?B?UUZLK1RlYnRjSTBKN3l4WWlWYnZCbUFLNXpzYm1jckVlakdKNkdlWFFEZTdu?=
- =?utf-8?B?QjVFaU9MVkhreWNtaHU3TVNtYys2MG9ObTA4bjRUcEozN0xLNDNHQzFVR2lV?=
- =?utf-8?B?ZGRBMlYxVFRQYkdJMGhnOVNDTVBiOG1TYjVONisxZ3lQRjhCaGVQZ3BVNUhR?=
- =?utf-8?B?QWE3azFPdjVLeXlzMDNyT3EraUZ3bGw3S0tGNTBhRDNYOWJkRlROd0c3dCti?=
- =?utf-8?B?VmtXblRrZUVlSUNScEpHQ2dYK3pYOXFFbDVDcmY0NVFEUGlEZnFybHVyMVlv?=
- =?utf-8?B?bW5ybVlTUWUzUVIrekx0SHA0cHNrSUJXOTYyaTdQQ1Z3cHNnelBqL2VueEJm?=
- =?utf-8?B?VUtDVU03YjNZdlZMUG9hZFFXZ3NDb0NQTEpkRFBlSTlkKytyaXpRcStuSHFH?=
- =?utf-8?B?alpLRlViRW1NSFJtR1ZDSDVnOXNuTm9PNDRiQ1BkQWN1Yy8yR1BzV2VGWHEx?=
- =?utf-8?B?YzhxTHNvaTU1bjgwRzAyT2ZOVFMwblpaZFpwVUJLdlZER2pqT1d3cHF1S1ZO?=
- =?utf-8?B?TkpiRDJlMUhCM3BGWXRSVmFDbDlDQXVGUy9PMFZncllPRDhpU2F5enpoNkNs?=
- =?utf-8?B?MFhOeWZDZFNmeFNZanQ1UVJkLzdLTXdEYW15dlhiSXpkNGYvNXlTSWdqc3Zh?=
- =?utf-8?B?cFovenBDNlV3bUdqQVVxN2tCMktaMmNLWklBL3lRQTJmSkhIaFY3QnhiY0dn?=
- =?utf-8?B?VzUvWFczUlRDRlVQM00vVWcrMDRvaVo1cjkzV0RaRktYVlA1MitXZjZLQTRo?=
- =?utf-8?B?R0tGeEZ1YzRMelFqdkN3V2NqWWtLcHpTQW9aTURVMi9mandQT3pLV3dpTm96?=
- =?utf-8?B?eFNjVDJ3RWh1ZlpFdU9IYzVSUytMNHZScTZLRnhxMFUyMDlkaUhZNzh5ZG55?=
- =?utf-8?B?MmQrZUJ2R25Bd045a29iRTNnNytjM0lNYldyWTdxVXFPZTNidFBNTTRwU2hG?=
- =?utf-8?B?WGh2Y2R2UFIzZnphVVNOTm9sMTcwVEYyUERQYi80ekM4QUwvcG9wZ3hwMnVz?=
- =?utf-8?B?YTMwdkxhc0xFMFkxRkNWdUF4NzZld05GSHF0TTk5RStPa2FrQ3ZBK1hST1R5?=
- =?utf-8?B?TE1pYUQyZVZZOXM2K2pSTDMzaWhNcVE0NEEwUkZNMG1lNXFjOEZSOUNEWVNG?=
- =?utf-8?B?cU9ZUEwrRGNWVVpPWGlwMWVnUnZ5M0FNeTlhTThoRy9IWWZZbTlwVkt2WjVm?=
- =?utf-8?B?VXNCcFdxS3o4elVyL2R0TE1lWWk4OGFScC9TZEMyYVpORWptOFp6b3lCQndy?=
- =?utf-8?B?cnVNMGdrMGVrQUd2cFFIdTNqNFlEeHpkellBUm5qbUswdks2anVUcy9oeHBS?=
- =?utf-8?B?eElKdXh0OVFqUUR3ckE5NjZ4K08yZHlObEkzS0xiZmpKOCtwTjVZSGhEbHlC?=
- =?utf-8?B?eWFpa1g1WlNvY21jYzFiWlE4WUZWb2JPLzZHNWc1TDNpYi8vSWlDTW5Pb3k3?=
- =?utf-8?B?MW1FRGtSSjJ4amZyZVU0RWlCS3dwejZzSGhnMWxMeU80Q2dObktrU0FseXZS?=
- =?utf-8?B?RWhZQy92TVZBZDY5cnFLODVsc1hwN21FUXJ3WEw5ZCtGSm14Tm5aOC9MZXA3?=
- =?utf-8?Q?THHbtaLj15wmTCJyVG0PDLanEuy6qnF+Em/sn?=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 01118971-0a1c-4877-65a1-08df5c6d1647
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:39:30.5835
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lNZW3jEFM6ZUbO29li6kVRqUirAFSJxvBzaNGVdT4kZEV10cyysSfTPvh7h1ogLMUOvCNaihVhY7vk1kOqjwIsF5CbPwWKStSzFA6woo3i0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT1PPF76E2509D2
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-15 10:55, Sebastian Andrzej Siewior wrote:
-> Oki. I would like to preserve an optimisation here if possible which it
-> looks like. A boost and an additional boost (by adding another waiter
-> with a higher priority somewhere in the chain) happens more often than a
-> removal. So if we can avoid a full chain walk if not needed for
-> correctness that would be win.
+rt_mutex_adjust_prio_chain() stops the walk at an owner when the top
+waiter of the previous lock is not the owner's top pi waiter. The check
+assumes that the owner's priority does not depend on this waiter. But
+the walk can have just lowered this waiter below another pi waiter. The
+owner's priority then dropped, and the walk stops anyway.
 
-The patch keeps that optimisation. I measured it to be sure.
+For example, O and M are SCHED_OTHER tasks. A task points to the lock
+it waits on, and a lock points to its owner:
 
-I counted the steps of each walk in rt_mutex_adjust_prio_chain(), with
-and without this patch. All owners were SCHED_OTHER. A chain had 2, 4,
-8 or 16 owners. Each case ran 1000 times. These cases took the same
-number of steps with the patch as without it:
+    W (FIFO 50) -> L3 -> M -> L2 -> O
+                         ^
+                         |
+    Z (FIFO 20) -> L1 ---+
 
-- a waiter that boosts the whole chain;
-- a second waiter of higher, equal or lower priority;
-- a waiter whose priority is raised with sched_setscheduler().
+M and O run at 50, the priority of W.
 
-The second waiter was on the first lock, on a lock in the middle, or on
-another lock of an owner in the middle.
+Then another task sets W to SCHED_OTHER with sched_setscheduler(). The
+walk from W gives M the priority of Z, 20. W is still the top waiter of
+L3, but Z is now the top pi waiter of M. So the walk stops at M. O
+keeps running at 50 instead of 20 until it releases L2.
 
-The waiters blocked with FUTEX_LOCK_PI, which walks with deadlock
-detection on. Each case ran a second time with RT_MUTEX_MIN_CHAINWALK,
-which rt_mutex_lock() and the PREEMPT_RT sleeping locks use. A debug
-knob made FUTEX_LOCK_PI pass it. The kernel had neither PREEMPT_RT nor
-CONFIG_DEBUG_RT_MUTEXES. CONFIG_DEBUG_RT_MUTEXES would turn deadlock
-detection on for every walk.
+A waiter which times out hits the same check one owner later.
+remove_waiter() lowers the first owner itself, then starts the walk
+there with no top waiter. So on a chain of three owners, the walk can
+stop at the second one.
 
-In some of these cases, the removed check stopped the walk. The
-rt_waiter_node_equal() check right after it now stops the walk in the
-same step. With deadlock detection on, the removed check never ended a
-walk. It only stopped the requeueing.
+Fix this by removing the check. At the same owner, the next check still
+stops the walk when the owner's waiter on the next lock already has the
+owner's priority. With deadlock detection on, that check stops only the
+requeueing, like the removed check.
 
-Only the cases which the patch fixes walk further. There, without the
-patch, the last owners kept the old priority in every run.
+The top_waiter_moves and top_waiter_moves_timeout cases of
+futex_lock_pi_inherit fail without this patch and pass with it, with
+and without PREEMPT_RT.
 
-The changelog of the next version will say that the
-rt_waiter_node_equal() check stops the walk at the same owner.
+The Sashiko AI review of a series on SCHED_DEADLINE found this bug.
 
-Thanks,
+Fixes: 23f78d4a03c5 ("[PATCH] pi-futex: rt mutex core")
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: stable@vger.kernel.org
+---
+ kernel/locking/rtmutex.c | 23 +++++++----------------
+ 1 file changed, 7 insertions(+), 16 deletions(-)
 
-Mathieu
-
-
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 9944e00c9806..e9f1acd12974 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -806,23 +806,14 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
+ 	 * Drop out, when the task has no waiters. Note,
+ 	 * top_waiter can be NULL, when we are in the deboosting
+ 	 * mode!
++	 *
++	 * Do not stop when top_waiter is not the top pi waiter of @task.
++	 * The requeue [11] can have just moved it below another pi waiter,
++	 * and then the priority of @task dropped. The check below handles
++	 * the case where the priority of @task did not change.
+ 	 */
+-	if (top_waiter) {
+-		if (!task_has_pi_waiters(task))
+-			goto out_unlock_pi;
+-		/*
+-		 * If deadlock detection is off, we stop here if we
+-		 * are not the top pi waiter of the task. If deadlock
+-		 * detection is enabled we continue, but stop the
+-		 * requeueing in the chain walk.
+-		 */
+-		if (top_waiter != task_top_pi_waiter(task)) {
+-			if (!detect_deadlock)
+-				goto out_unlock_pi;
+-			else
+-				requeue = false;
+-		}
+-	}
++	if (top_waiter && !task_has_pi_waiters(task))
++		goto out_unlock_pi;
+ 
+ 	/*
+ 	 * If the waiter priority is the same as the task priority
 -- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+2.47.3
+
