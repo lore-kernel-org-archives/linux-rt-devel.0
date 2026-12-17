@@ -1,72 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516619;
-	b=ngNAHs4uUnwCyW0g082S7MKEnN0jFYHt04XPa8plOzO6Hv2BLuMzJpYsbXdkeRhpEiCE
-	 /ySoXYkMf2P276SnEZFsk2qglaiVe8Gal1bms2cFLWOo69dE1DD94NsZX79PH2I4PtLWp
-	 jUOZBAjEFLn4R10tRKqg5tv6tD6NC90/zfOQnJ7hUwS8bo0jJdlnbTSblpFGSuVwQxbRv
-	 pXeSfwy7kYDM64rQQMMAsFhfUS39rhmbvQCFvm6ptr8L1XZyndvYXvsvZOGHlC+1F2Lfs
-	 61OVprjLw7hqRufLWcDiz6v2IGq20TK5/q2SZZU/qp2ezdxWnSZDNoA5ihkfadfYm1A==
+	t=1797516992;
+	b=aeOQbuiQt8bXm78CzExS6WanpRr1fUBPhTJrYwNosD2GWmpDBmjQiX9XkoKOUBPDmJG7
+	 J0etBWwDic9bNmaaAZLuvC4qw+etBiXZy46eR3INubxx8nK/A68WWF6ugZrFYhMiGTzjI
+	 LwYtfD6QkRNyvToFL5QGLG92P1cAkLRTHUvuaFd90QOWMuxPs+XVObWFEsjwackGq6hZP
+	 /WvRCMOYu8ZQXQcyq8ksg1e6C9c9WOVwYYoUy1l2BkU2UZbTm7bw9ARjlvyCZeK1h5AB7
+	 PAWStS6cM8dISbU3l6VFET1eTlgglgi0+Cq1A0Qd12q31G6HfcQHo+O39E/bhPZHfRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516619;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=FO7K/St2xfPden3HYulJspCETaqnWX2AniRZeTbyV34=;
-	b=oDmLtai6pmjVE5C5I6tuc495G+/HZ2B25sy+wtoAVWiGxeYmwW6mZ/TamT9R3l2jYeFf
-	 a8IfAXn3IdKGEKYGXAW286wooyn8qIOKoCfdCRf96E3z8M09JvkVOsnYnKDLM6MvzxMZg
-	 k6FtS9QCtBQazmri+HN6wFfTNh6uq31+sqZPQNwDYTA8lE0eDuZDaVYtd5hhBLrQCn3+K
-	 nWJgikHmw2z1+NN1gRTJS7G3YtU/NyaQGPUtqbCAufYtUVoBy2tby35Q4iDnfaI95smdF
-	 Vd1K9GRY0vH5DeIL4XQQfd10MvpAXYgEC1zhpULDbuU/zrKkj2Ig76T/sbkz/biNvwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516992;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=oAeuv8FLQRQc9oOmcQmsO6nXTH7xPLVZGkBRoJDsyZ8=;
+	b=vLs227bhF55FGn104EGrCVVqew8KiUdlMDO6OT4CBzGAn9wiefXOhO/hH42+MSEA1vWH
+	 xBFIDOSbHZttAVdtT2DtuvByqtBCC7a92VBAbU8fV1CjReqQhRfZrtDo3hCz3ctIBrtdX
+	 Ygksqv/I6FsUXajXvK/LgpQr5ODhmOSIYbP7GEytOjCy6y3FO9appgGSgSZ9Me/JXZ7QQ
+	 FWMAfP804yqcLjUjt7rOLFA24RKmO2nxXwqT9Y7LhlqV9PFev7RLeQf7oVDZ4VmaaABoQ
+	 rS9PUg7anKf/nEYgnmvPPezbN36kwZFRELTRT7D+U+BmXj87XEbMefu+w5N2LJeZAuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="1Oe5V/Yd";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=decv7jgO;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ACjQuQai;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B4A606A31D
-	for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 14:10:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20B4A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6BDD606A31D
+	for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 14:16:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6BDD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1Oe5V/Yd;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=decv7jgO
-Date: Thu, 17 Dec 2026 15:10:14 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797516616;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ACjQuQai
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797516990;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=FO7K/St2xfPden3HYulJspCETaqnWX2AniRZeTbyV34=;
-	b=1Oe5V/YdHTwx7nKN+GId+3SpWdIyoW+oJHM6Dj3qaESbM6Ap1x2uUW6gU92dYl38qi4lq6
-	1sRlWn3/uh1sAc9al9HiEtoaFuq2BM+dOBWtz+QaiWgEbNu4v7QU87w2fU/jy4sNQRSBOZ
-	PDJshjZfiiuYKFy0b6RT5k8A0Dw8vijuyoKLI3Mhy/GGdUYJCXKzweaWiaZ16ksZFEnBJf
-	JItHtuBffgcwE/e2x3HI6nBbPpq5CfgSQkW7ValoB6O8ZV6tGOvyhsDJHfHlFDgtFAxdky
-	xgwzauhFPhgkeRtgkLzFowRpqJ5rDrGY2H+2KKS4VNjXU74YuA+a2TvNJ16RRQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797516616;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FO7K/St2xfPden3HYulJspCETaqnWX2AniRZeTbyV34=;
-	b=decv7jgOtj/PlyjFTZ74VBj2Z5l/fhZcK/HkvomvVQvYxxfryJuLBjcmNQG89KKG023g7n
-	HlTztklftP7PI8Bg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Lukas Beckmann <lbckmnn@mailbox.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Ard Biesheuvel <ardb@kernel.org>, linux-crypto@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH 0/2] lib/crypto: x86/sha2: Limit FPU sections to 4 KiB
-Message-ID: <20261217141014.yUYAtdbC@linutronix.de>
-References: <20261213-b4-x86-sha-fpu-chunking-v1-0-2e5de73b7e92@mailbox.org>
- <20261213184619.GA2106@sol>
+	bh=oAeuv8FLQRQc9oOmcQmsO6nXTH7xPLVZGkBRoJDsyZ8=;
+	b=ACjQuQaiKyjh5Lc3eVsbgYTfcq2V6pYtUsBo4xiHEmccapbsI7te2N/iz/Lj4oGwJ45ii7
+	W/Q/YYA0NcW1ZT1IIGdJakE50Qs0Y0+HPcNPdY8einkiupOQ4/2B0/msIlP2iLpUoISZ62
+	ZQR6AmJrLfQi2uq8devABCi7eVK3jaM=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-221-OOPV0DURPaGfLovnM8gOcg-1; Thu, 17 Dec 2026 14:16:29 +0000
+X-MC-Unique: OOPV0DURPaGfLovnM8gOcg-1
+X-Mimecast-MFC-AGG-ID: OOPV0DURPaGfLovnM8gOcg_1797516988
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4eb7fe28a7eso375130f8f.2
+        for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 06:16:29 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797516988; x=1798121788;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oAeuv8FLQRQc9oOmcQmsO6nXTH7xPLVZGkBRoJDsyZ8=;
+        b=f9gErqjmpcTEFJSi1BEWc3G96fltYH9oc5QTWQSvY+DsB1JnbbMSOGnsqVGXoDOTyi
+         tPtxXpCsesOY5LgSXWkToSIsH7fKWhMwMhpKd8qQIpalRK2XduDkLZHAksTFP4mvaBzj
+         Gc/6XQ+90NksNnyTlU/IjBGuaUR8K3ZZwZnSW2rz9V+zZDSbJvS8HXSG9SKV/jFDYNS7
+         LVSOBVLM3wLnEpJwL2P1qOw0tZ39WKGl3lr4Kvf9ZMwyMSWtHalz9Jo+sAQfACrntSW9
+         aaggIxlQRsDhCW4Qg47eKem/QyEqZlua4eq2aOAiID+RT9fCzAutp/DDDL5Aqkt4FrY+
+         7sqA==
+X-Forwarded-Encrypted: i=1; AL+hErHdGF4H39VDtBnn8sukoXRiMSksrCZdi/g2P+6O9nd69QKAJp7bBFhv4lI/9cBhUnhyNMUlABf5xtsneHBXSg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEvAq0/OdargleLVMaxHqa47HnEESyyxC/fWOrc4PQ/YKhc6R/G
+	JsymySjkButEkwfrDMDp3PM3/KrMMYZnzcWOWSTDenMdqWZo896FUJJ87iFOuLRJAeU69Il0Hyw
+	5iP/slBnoxfHVz0gGkoG/Osr7PZDku2O7rndSLPp4k1odNegplbif+M8PTKoaLLDTYyiX
+X-Gm-Gg: AZFdTZfV1URk7SAbNZQdhP/pgThtxs+TxCxHwuub7Ec3k3eQgrClCfVtcSaFuU8JF0h
+	ofanq5+9RQXkrMhtYEDDGpY0tAuaKVmsDBrHTzOWI2O3kYlbCeZvs7iF2yPF/P1947ENQxe5e9J
+	BOoN5J985jXUkYuRU9sXfdp4y4k9X0IZkN3FD8euvkCo3UHdtgmCdIT6rUKHyxWYZsZEIJgu9vI
+	6fJIOKEHXp63LG2cPhm47sgvQ8FgjUdzFehRZg9hisENzUNabwcbORQJvdCEuFF9RhGo3hkD9p0
+	ylEzv6eAkPERfXKBxbLSGkEHB/oMhdl8GvTVvleXDffTkd3H85im/xrTSByDpAVL/+Imzn4aANe
+	i1jcOaKq2J7pt+oZFO/lbdtiBJ72vCGtOAZkR3wgG409KGOheWxNxgRhprv7dCFVmcoB2mg+pV6
+	Pn+8Vy+4e+DGYnbw==
+X-Received: by 2002:a5d:5f49:0:b0:4eb:3754:5c74 with SMTP id ffacd0b85a97d-4ec1b30f146mr4289749f8f.5.1797516988196;
+        Thu, 17 Dec 2026 06:16:28 -0800 (PST)
+X-Received: by 2002:a5d:5f49:0:b0:4eb:3754:5c74 with SMTP id ffacd0b85a97d-4ec1b30f146mr4289666f8f.5.1797516987749;
+        Thu, 17 Dec 2026 06:16:27 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e600sm12383529f8f.13.2026.12.17.06.16.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 06:16:27 -0800 (PST)
+Date: Thu, 17 Dec 2026 15:16:24 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
+Subject: Re: [PATCH v16 01/58] rtmutex: Pass a deadline donor change down the
+ chain
+Message-ID: <ayPuuC0FPD3LVMMV@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <fa8684fcfdd77cf35bdf3feb86ac5687a76535e3.1797258820.git.mathieu.desnoyers@efficios.com>
+ <ayFAVM6krV5w6oDw@jlelli-thinkpadt14gen4.remote.csb>
+ <fd14cc3f-67ec-4714-a9b1-034b28a6daf9@efficios.com>
+ <ayO-mwcdEeex7ks0@jlelli-thinkpadt14gen4.remote.csb>
+ <3017d71d-c317-45e7-b9d0-839a7f56aeb4@efficios.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -76,35 +120,58 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+In-Reply-To: <3017d71d-c317-45e7-b9d0-839a7f56aeb4@efficios.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: oJsE34KFOVIBm2V2paQZwPK0N2pTetIStMS8DeNnUA8_1797516988
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261213184619.GA2106@sol>
 
-On 2026-12-13 10:46:19 [-0800], Eric Biggers wrote:
-> Thanks.  It's annoying that x86 kernel-mode FPU is non-preemptible
-> (compared to arm64 where it's preemptible), even on PREEMPT_RT.  And of
-> course the vast majority of users of hashing in the kernel don't pass
-> lengths that run into this.  But sure, I guess we do need to limit
-> these, due to the use cases you mentioned.  It's been done for some of
-> the algorithms already, but others including SHA-* have never had it.
+On 17/12/26 08:44, Mathieu Desnoyers wrote:
 
-This could be made preemptible but it has not been because there was no
-need so far. What we have is "just" to delay the restore until the
-return to userland.
+...
 
-> Do you think 4 KiB is the right number (3.1 =CE=BCs at 1235 MB/s SHA-256,=
- or
-> 11.0 =CE=BCs at 370 MB/s SHA-256)?  Some of the existing code uses 4 KiB,=
- but
-> I think it was fairly arbitrary, and it doesn't really account for how
-> fast these algorithms actually are when acceleration is available.
+> Can I add your Signed-off-by to it? Here is the changelog I wrote for
+> it:
 
-4KiB is usually chosen because the crypto code does also scatter/ gather
-page walk which bounded by page size. During the page walk we need to be
-able to sleep (on PREEMPT_RT) so we ended up dropping the FPU between
-each page.
+Sure, thanks for testing it.
 
-> - Eric
+> sched/deadline: Do not refill a boosted owner whose donor did not change
+> 
+> One priority value covers all deadline tasks. So rt_mutex_setprio()
+> never returns early for a deadline task.
 
-Sebastian
+Maybe "All deadline tasks share one priority value." reads a bit
+easier.
+
+...
+
+> Fix this by returning early when the priority and the donor are both
+> unchanged. dl_donor_unchanged() makes the same choice of donor as the
+
+I don't think it returns early? It takes the rq lock first and only
+skips the re-enqueue. So maybe "Fix this by skipping the re-enqueue when
+the priority and the donor are both unchanged."
+
+The rest looks good to me.
+
+...
+
+> One more thing: after 01, the kerneldoc of rt_mutex_setprio() is no
+> longer true. It says "Call site only calls if the priority of the task
+> changed.", but the chain walk now calls it at every owner of a
+> deadline-boosted chain. The comment added by the patch above says so
+> too. Do you want to update the kerneldoc, in 01 or in this patch?
+
+Good catch. I'd say in this patch. The sentence wasn't quite true for
+deadline tasks even before 01: they all share one priority, so a walk
+already calls rt_mutex_setprio() when only the deadline of the top
+waiter changes. With this patch, rt_mutex_setprio() handles a call
+where nothing changed by itself, so something like:
+
+ * Used by the rt_mutex code to implement priority inheritance
+ * logic. When the priority of the task, and for a deadline task its
+ * donor, stay the same, it only records @pi_task as the top waiter.
+
+Thanks,
+Juri
