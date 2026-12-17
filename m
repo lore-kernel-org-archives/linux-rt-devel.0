@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530691;
-	b=29vBWSmh4jN8KJckPILoku2dpUwtXoLYSiI/iEESCVNexgt5onvD346+ICnMCyw8Rubq
-	 dWuAQeqUrwabNm/40VNgt/Ei6ZHx7c7xB/mwIr/MstYXQcBn9YcBGODVjqwnF3YYlUByV
-	 rAJmodo2tos5UVcnULHVSVd3/Kt1yWa3XDDseGeeRsTvfYBBCglnWxOSWxSYCmYkHd1eZ
-	 nWW9lVYZLvwYkQI+jwUJBFT32v6LtQHM/kB+FqQoXy2ecnrxr15XN4aIBCkuQ4u/QwZof
-	 GO34PTpRZ82rOCctpi/3/ErxNrPGjzo9EvZ+QijxHTk7Jkh5qPb2+r0VPNeytZCpKBQ==
+	t=1797530750;
+	b=Vkp5FrMy+NqJYjvVmis3v1K7WPBkHdFpf3TONHvgQjFPSa/E8sQYJE0ErG0cJNspeyFM
+	 NwRxHVzi8oTfTTtS7uq4kBJEKSx7rlMNp8vydJJpWgxg2OGkK55ujKKik2qHbCItAds6N
+	 5LFL3l4hGNyzMly+VUtdglrDFx0UKnyE7UcKBeChGwU9gNTY6hOv6fVfbVfzHpRPL2276
+	 J5LFnd6OSWBskR7XboCf+tPJ6k3kerCkdrb0kLf2ILd2zbdfOvXl0gbehJRWoHcINNerm
+	 1bkNFxJbKNQ/OUVAyMqplrOqALMO2p4+IVZ6dHxl9euRd6FVSMjoPK+nSIL+R9ADtUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530691;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lZtM7JCroQANaY7GJo4daEtfoI/WgfHPyamYlrxWs00=;
-	b=SB4OD0g16Vwmn0ks0tDGRPDBDamAc5TqkUsG8xdsmIcw2BrRaJaUK0fLXJm7XAgIb7X6
-	 zSLiq++VFVtTMTCX95lBYkhj9aQjxC0YpwTLwRlU/sfaBU20eruPZMX3V4q5fATR9qIqU
-	 TYr1sGOyeK3HcLfJlqBxuITOtOu9Y0N/gKB5F2KuNsPlVrvc9Y4lnfm3E2GdSYvxz3Hoj
-	 UtV5EsT+vutk3ZDKABnh0gXFV0CbjKQf8fm2x+eHbzMJLZjReH1FPYrsroACRg4M0KP6d
-	 boAMiUQlkKu4MDUsCxIcXMAAHuJez72dgnWebc60i0Yk3iGTRDj0SLCR9OZG8Qxv1Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530750;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=M+bxKH7e1vs2bMb2CYpKnTXVeCCzWfiVgobmPmhtJ2k=;
+	b=39RrgybWseh+aDPBB/wUwNtCVhpsk0wvgRZsDSDe2aoGTILWUzY3g6tIxWJNTU3tDI2G
+	 r/igrpyhMgy2w2RTRyYFMdcVmtXNZaWiEiHZtnSAaxE1mNHtbApSy7U9bKc1Hik0Ebscv
+	 usnSsGuT4EKfcbdwsF7nPE+LuctfhCqYLql6UP3MLNAmtqrrCNQhZIWO08DUp8kAniOtc
+	 utkfMsVXPT3B1Na4hx9RwA8gi5V3mu7S4zO0wnTL+Ze3ZdX9UsMiMmRFBjhiT49zo2oyL
+	 pQ0o794YtJxi3C6p+vdxCcngCA3UkjrYoaNTOVjLpSq1R6XUqKkv0xAusxm2SLJV3aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UvPD7/IT";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmwiwCNf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3794606A680;
-	Thu, 17 Dec 2026 18:04:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01568606A329;
+	Thu, 17 Dec 2026 18:05:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvPD7/IT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A39871F000E7;
-	Thu, 17 Dec 2026 18:04:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmwiwCNf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5566B1F000DA;
+	Thu, 17 Dec 2026 18:05:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530691;
-	bh=lZtM7JCroQANaY7GJo4daEtfoI/WgfHPyamYlrxWs00=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UvPD7/ITdUAYICkcRSjCFFq8xBwWD5ZV30kJXMtxjqgM/4BpP6UgkzpESrxmE20Ei
-	 xN7B8xM7u0Dy9/px8SKNaLF3/NtryNBIjtcdPVa2fM1oi0UpleTG4ygROTwhT+/vAz
-	 B72/1Ikm3QaZ2qd1eItxG59Bg61k3b8+ZdWloLJBA8ab1a677vdMlb70eqkfimeNJh
-	 L/DTVPepmfy2BbMZf4ca2cJOutdxr6dv82oQUQBSc+YeDLMef2/b9fi9PJFcLPkAq8
-	 25JmrlCTwkZXF1R6B5EgRo6fSZvJdKbOG3VOXh76NJrjsk5ddBDcku4xS6gBhxbzj2
-	 VksuPtvOa6wFw==
-Message-ID: <sashiko-outbox-275863@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 8/8] net: xilinx: tsn: deliver endpoint RX
- frames to DSA user ports
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Neeli" <srinivas.neeli@amd.com>
-Cc: devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261216-patches_v2_external-v5-8-94be9c41fec7@amd.com>
-References: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
- <20261216-patches_v2_external-v5-8-94be9c41fec7@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797530749;
+	bh=M+bxKH7e1vs2bMb2CYpKnTXVeCCzWfiVgobmPmhtJ2k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FmwiwCNfEfwnSVKbwTZVPZfLd9XwJxX7C+eCcok3GgnjN0PDiL2lCL7L1s4rILSwH
+	 BxUfmgX2snAfmVW9VqQSmtJBq5/Ev43aB4b44l5F7fjeyAjZe972yqY9j7h5aXiSKu
+	 VKigoPG4Z2KNc3ApqaYp9I8ts36HjGxCFhJeO5vi04KqRWgvqFJRvW0n767wr0M2oY
+	 kHRf4N5Z+riPuIFPstewXDpa7/2d+NqUUwoP5lcMFgQpITVw10cUURtNIvS0TMAfLB
+	 S//5vvwk89UifHeJ4lwJJWmGkIgzjXZigLLKEQIBROSww94697cp3EXGN+3f4Ae76V
+	 KMm3R4KJqtOeg==
+Date: Thu, 17 Dec 2026 13:05:47 -0500
+From: Sasha Levin <sashal@kernel.org>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev, Yauhen Kharuzhy <jekhor@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-rtc@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] rtc: mxc: fix recursive locking of irq_lock in the alarm
+ interrupt
+Message-ID: <ayQkezPInu-025wL@laps>
+References: <20261217130431.2742015-1-sashal@kernel.org>
+ <20261217133209.3GRZ7Rdr@linutronix.de>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -61,69 +66,28 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 18:04:48 +0000
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <20261217133209.3GRZ7Rdr@linutronix.de>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] net: xilinx: tsn: TOCTOU on netdev_uses_dsa() in ep_dma_rx_cb()
---
+On Thu, Dec 17, 2026 at 02:32:09PM +0100, Sebastian Andrzej Siewior wrote:
+>On 2026-12-17 08:04:31 [-0500], Sasha Levin wrote:
+>>
+>> Found with slockdep.
+>
+>Just to be clear: this is not a new tool, this is just a typo, right?
+>(coming from the typo king).
 
-commit 7d0ca0b18579b251d51f03a1abddc9035a80a643
-Author: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+It is a new tool! :)
 
-net: xilinx: tsn: deliver endpoint RX frames to DSA user ports
+slockdep is a static checker version of lockdep that hooks into the kernel
+build (make C=2 CHECK=slx-check), uses Clang's AST and control flow graph to do
+something similar to what lockdep does.
 
-This commit allocates per-port METADATA_HW_PORT_MUX entries at probe time
-and attaches them to RX skbs in ep_dma_rx_cb() when the endpoint netdev is
-used as a DSA conduit.
+I'll push the source out probably after new year's when I had a chance to clean
+it up a bit, right now I'm just sending out fixes for the initial issues that
+it caught and I verified myself.
 
-> diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c b/drivers/ne=
-t/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-> index 65d52fce1ff21..ce326460d8669 100644
-> --- a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-> +++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-
-[ ... ]
-
-> @@ -305,6 +314,10 @@ static void ep_dma_rx_cb(void *data, const struct dm=
-aengine_result *result)
->  	}
-> =20
->  	skb_put(skb, rx_len);
-> +	if (netdev_uses_dsa(ndev)) {
-> +		dst_hold(&ep->port_md[port_id]->dst);
-> +		skb_dst_set(skb, &ep->port_md[port_id]->dst);
-> +	}
->  	skb->dev =3D ndev;
->  	skb->protocol =3D eth_type_trans(skb, ndev);
->  	skb_checksum_none_assert(skb);
-
-[Severity: Low]
-Can netdev_uses_dsa(ndev) here disagree with the second check inside
-eth_type_trans(skb, ndev)?
-
-CPU0 (softirq)                    CPU1 (rtnl)
-ep_dma_rx_cb()
-  netdev_uses_dsa(ndev) -> false
-                                  dsa_tree_setup_conduit()
-                                    dsa_conduit_setup()
-                                      dev->dsa_ptr =3D cpu_dp;
-  eth_type_trans(skb, ndev)
-    netdev_uses_dsa(dev) -> true
-    return htons(ETH_P_XDSA);     <-- ETH_P_XDSA without port_md
-
-ep_dma_rx_cb() runs in softirq context without RTNL, while
-dsa_conduit_setup() and dsa_conduit_teardown() update dev->dsa_ptr on an
-IFF_UP conduit under rtnl_lock().
-
-In the interleaving above, the skb reaches dsa_switch_rcv() with ETH_P_XDSA
-and no metadata_dst, so it falls back to cpu_dp->rcv() on an untagged
-frame.  On concurrent teardown, a non-DSA frame can instead enter the
-regular stack with port_md attached.
-
-Calling eth_type_trans(skb, ndev) first and attaching ep->port_md[port_id]
-only when skb->protocol =3D=3D htons(ETH_P_XDSA) avoids the double check.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-patches_v2=
-_external-v5-0-94be9c41fec7@amd.com?part=3D8
+-- 
+Thanks,
+Sasha
