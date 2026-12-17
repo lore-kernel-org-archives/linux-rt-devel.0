@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797488609;
-	b=JDMIdBeVESAQ6tfLbnKWSFP8l6Jd1VOz1R02L7SUQYYj6RBjRuVm8AGp2Z3QXc/hkMh0
-	 5M99Cq3eszJLjH9Ok+nxF28tJr079OIzXKK22PSVId7oBI0DmlHbhIu3bpd/g5lpM7Kfn
-	 NqzbtQFdRK3TNpYQeUiXMaDcC+seHrLabxGW1XgtKN4EcGjf1cH5ejJjJxeR1Tn+CGp9x
-	 kJuoXj8IJOgb7Ww/VrcGEdhTtWL8GV7MDHNVYYm8JI/zdQRBTfwALbo6phe3iqfuURFfo
-	 +40dsc5nkBE+zXeACMRYqQPfQ1/TC9vABoDRzqz8ZhSdPJEusO5zatrwuV72E+9sHsw==
+	t=1797489528;
+	b=VRmwQEJBGwsFMwQirt38WbfpcJbavENUZLNg5k6eI4yDiMaM0q2KGiKCSAwaLIRHGGxm
+	 hxuLs5LgDsQ/E/DHjx/4ZGWXZ9ThWe09XmfeSf7RTkE7Ogq2Uhy1uPe3jQqysAjqLuSnp
+	 +IODkW0kHRTXsXVzx/gYvOR2slyeh4CIOJffWb9eTWqibskkP1QrAlG8NxFD/1bSf4laS
+	 gLkGQ6QZIhsi17qh2LLjzmyFmCohDwZyBwq7GzLoZwqTgpHX48mx1T2/TGFIP3dx4Pu8y
+	 8u0CCVlkRoaT1QekoOVe0rsJpqIUkcMzLFzUgQbFCiztyb/z7yW9ZZB1CvUEmOh9e8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797488609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489528;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=cI4OZ28Th9MS8BgwVb0ybOUArQHe0rGROosbYm7A9hM=;
-	b=rB+GpLs4hr7jQWacg3loWsFoSeNacCl5IJDAiPLIkC6ut8wyXqW5L0c1fbK7RG93+0k+
-	 0ehJZ0yUEKBNn5VGn4p/yJ4WROjfpG8Idx41FbUq7c6uvgZ8Rp4NuHbPRm6oDmzuWuj/W
-	 nE5XortYozFQRiFgk9RA1z6SeACMFqwIvLK7N6ZhHM3Iz8w5K/fKqY86yfwxquxRDb7lF
-	 sfrwPcy4/+niK1ySiNR3ZnvVzp2fgptrnVS1zceEpc6SwZlovitKHPwDfsr3Y4gvn8Sq9
-	 /JrDOu8GJbT2MdpFWr0hxJHpwYwS0/ozdTFS/vDghaINzZnzwn1ZGGG4HYvklvQSVMQ==
+	bh=v22GKo8NhTmHi5tcqzBllmTpZTszgkqizjpYLIUO9g0=;
+	b=2FBLOXTRklk5K2llJZtqIpujbqz2SaBIaZl55KGKyiMN9+u8setxrIjcpagkLQ93gfuj
+	 oYfxxgWFnP/rX64RRPsjX3TVxfPJNDldUWU0uVIcnGC/2z/XOW7yJVhSpYx9JOgrMr/4+
+	 GWk4h7FSIbB1w9JEvMNarw2vSNiolB3mJOXpL9bcnAJPlj7GHWu6mxjTKX7O+hTkNuTQD
+	 9em4NnmN/ksa9yBbdOfseUdLelfdI/faADS/QJeV+zKm9YR/mWmdH37Mgrx21LC917Ydq
+	 lcfz+natqFTgA2QelDij+YiL4Vc2394cXDSJhSHNDZ6xPTjbhJHh508U6eF+QAZKJZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YH3gqRXc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aj+7IT30;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF59E606A31D;
-	Thu, 17 Dec 2026 06:23:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6081A606A31D;
+	Thu, 17 Dec 2026 06:38:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YH3gqRXc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ED5D1F00936;
-	Thu, 17 Dec 2026 06:23:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aj+7IT30
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C20A21F00936;
+	Thu, 17 Dec 2026 06:38:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797488608;
-	bh=cI4OZ28Th9MS8BgwVb0ybOUArQHe0rGROosbYm7A9hM=;
+	s=k20260515; t=1797489527;
+	bh=v22GKo8NhTmHi5tcqzBllmTpZTszgkqizjpYLIUO9g0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YH3gqRXc63gNXG0GZn2BXd8wf/FMCjpPNLFk/qpUmGF+4/QluhYMONIadN1zT2LaI
-	 9NlwssUcYzBOc65GkUB/YstVW4N8daO5mf9HpauBorpEWfhlofIuWdUAlt8GtDj0N9
-	 XgCTkct0jKTe1VV2m1Zl6Eb3+KFX+Z6Hc03dctXWPkzFlQv6IDZX4DG6Opul/g/FWF
-	 OKD+ELgbOOEJ0I3QcajP0UuRE+T7dc8MYgvJOGF33k5TfF6ChCUFa3Rx0MvgkwBoPg
-	 wUO0M744MacJ71NB0gWP1GXmWoyPMAKg61ypRw0QXiBtzwG6FwYiMINf3V4djIZFSb
-	 c3Rw+RV+ND6bw==
-Message-ID: <sashiko-outbox-274604@kernel.org>
+	b=aj+7IT30Vx/JZNmuZwsHV8HslcgmHnlAHuR19LRBj2uWOXCUcx/sObp1JgfGHodsN
+	 KOV2E2A6grRrZ5iQ1PHEJkYcwih58LguCJCxQ1qagMdEqU0dPJBDj6GXeapGxSncmz
+	 ScbUpA3qjOAC2SIxNeQULQfKfoK9rOsPkvFMrsKAHGYdWhEkUbtrGbBzCqbldaOpm1
+	 7kzN907Fgise0MrvHYSiOBF35iD44HrlPHsFMcKIN3uvlXH1TvX1OOjyGdna2XtMFS
+	 xfFu1lGn+jKQVsZxAeSMmhSs7ZNl8piW+/4Qel/56FT88UJRufmIDIVFMCSPumAbc7
+	 0VGslqHnYZ7cg==
+Message-ID: <sashiko-outbox-274612@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/2] net: stmmac: fix MAC safety IRQ storm before
+Subject: Re: [PATCH net v5 2/2] net: stmmac: fix MAC safety IRQ storm before
  handler registration
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
-Cc: linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261217-stmmac-safety-fixes-v6-2-faa1ed842f2e@oss.qualcomm.com>
-References: <20261217-stmmac-safety-fixes-v6-0-faa1ed842f2e@oss.qualcomm.com>
- <20261217-stmmac-safety-fixes-v6-2-faa1ed842f2e@oss.qualcomm.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261216-safety_fix-v5-2-29d639b506a1@oss.qualcomm.com>
+References: <20261216-safety_fix-v5-0-29d639b506a1@oss.qualcomm.com>
+ <20261216-safety_fix-v5-2-29d639b506a1@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,43 +61,38 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 06:23:27 +0000
+Date: Thu, 17 Dec 2026 06:38:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
 - [Medium] net: stmmac: XGMAC_RXFCEIE uses BIT(16) instead of BIT(20)
+- [Medium] net: stmmac: incomplete XGMAC_MTL_ECC_CONTROL mask and
+  ungated DCEIE
 - [Medium] net: stmmac: NULL safety_cfg skips status drain on link up
-- [Medium] net: stmmac: non-RMW XGMAC_MTL_ECC_CONTROL write and ungated
-  DCEIE
-- [Medium] net: stmmac: safety_lock adds single-IRQ overhead and false
-  sharing
-- [Medium] net: stmmac: XDP guard breaks safety feature lifecycle across
-  transitions
-- [Medium] net: stmmac: data race and TOCTOU on xdp_prog with
+- [Medium] net: stmmac: XDP guard breaks safety lifecycle on link and
+  XDP transitions
+- [Medium] net: stmmac: data race on xdp_prog and TOCTOU with
   phylink_resolve()
-- [Medium] net: stmmac: per-IRQ safety_lock overhead on single-IRQ hot
-  path
-- [Low] net: stmmac: commit message contradicts diff and omits ABI/XDP
-  changes
+- [Medium] net: stmmac: safety_lock adds single-IRQ overhead and false
+  sharing with state
+- [Low] net: stmmac: commit message omits hdmaee, 5 ethtool stats, and
+  XDP gate
 --
 
-commit 6bc1c6332067614b52da9b48e9d4dd36208fa831
+commit de8a9d594c2bcd5dd54db6669178d3868f81ebd7
 Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
-> net: stmmac: fix MAC safety IRQ storm before handler registration
->
-> MAC fault HW interrupt is enabled by default at power-on. Stale status
-> accumulated during boot asserts the HW interrupt line before the handler
-> is registered. When the safety IRQ is registered in stmmac_open() on
-> ifconfig up, the IRQ fires immediately. On a PREEMPT_RT system, ifconfig
-> is preempted continuously, leading to RCU stalls and a watchdog crash.
->
+net: stmmac: fix MAC safety IRQ storm before handler registration
+
+This commit disables and drains MAC safety interrupts during hardware
+setup and on link-down transitions, re-enables them on link-up when XDP is
+not enabled, adds per-feature safety gating for XGMAC3, and serializes
+safety register accesses with a new spinlock.
+
 > Rework dwxgmac3_safety_feat_config() and dwmac5_safety_feat_config() to
 > mask all FuSa interrupt enables and drain stale status registers when
-> called with a zeroed safety_cfg. Add such a call in stmmac_hw_setup() to
-> ensure HW safety interrupts are disabled before request_irq(). Called
-> with NULL still means enable all.
->
+> called with a zeroed safety_cfg.
+[ ... ]
 > Rework stmmac_safety_feat_configuration() to accept a boolean enable
 > parameter. Call it with false in stmmac_hw_setup() to drain and suppress
 > safety interrupts before the safety IRQ handler is registered, and with
@@ -106,47 +101,31 @@ Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 > suppress safety interrupts during link-down/up cycles.
 >
 > Several functional changes:
-> - dwxgmac3_handle_mac_err() now checks XGMAC_RCWE in XGMAC_MAC_CSR_SW_CTRL
->   before writing back XGMAC_MAC_DPP_FSM_INT_STATUS
+[ ... ]
 > - struct stmmac_safety_feature_cfg gains mrxfee, dwxgmac2.h adds
 >   XGMAC_MTL_ECC_CONTROL_RXFED and XGMAC_RXFCEIE, and dwxgmac3_mtl_errors[]
 >   exposes a new RXFCES ethtool -S counter.
-> - stmmac_safety_feat_configuration() downgrades netdev_info() logs to
->   netdev_dbg() to avoid log spam on every link down/up cycle.
-> - to avoid race between safety status registers draining with the hardirq
->   safety reading, add an IRQ-safe spinlock to serialize these register
->   accesses.
-> - reordering phylink_start() and stmmac_vlan_restore() after
->   stmmac_request_irq() in __stmmac_open() and removing phylink_stop() from
->   irq_error: (consequence of the reorder)
-> - early return in stmmac_safety_feat_interrupt() when !dma_cap.asp
->
-> Fixes: 5c2215167d12 ("net: stmmac: Add driver support for common safety I=
-RQ")
-> Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
 [Severity: Low]
-Does the commit message accurately reflect the scope and ABI changes in
-the diff?
+The commit message does not match all of the changes in the diff:
 
-The bullet about mrxfee and a new RXFCES ethtool -S counter misses hdmaee
-added to struct stmmac_safety_feature_cfg and five additional ethtool -S
-counters (SCES, SAMS, SUES, RXFAMS, RXFUES) exposed by dwxgmac3_mtl_errors[]
-through dwxgmac3_safety_feat_dump().  It also omits the
-!stmmac_xdp_is_enabled(priv) gate added to stmmac_mac_link_down() and
-stmmac_mac_link_up().
-
-In addition, dwxgmac3_safety_feat_config() and dwmac5_safety_feat_config()
-disable the ECC/FSM/DPP hardware checkers and drain status for any non-NULL
-safety_cfg rather than only a zeroed one, and dwxgmac3_safety_feat_config()
-introduces per-field safety_cfg gating.
+- struct stmmac_safety_feature_cfg also adds hdmaee, and
+  dwxgmac3_mtl_errors[] exposes six new ethtool -S counters (SCES, SAMS,
+  SUES, RXFCES, RXFAMS, and RXFUES), not just RXFCES.
+- stmmac_mac_link_down() and stmmac_mac_link_up() gate
+  stmmac_safety_feat_configuration() on !stmmac_xdp_is_enabled(priv),
+  which is not mentioned.
+- The disable-and-drain path in dwxgmac3_safety_feat_config() and
+  dwmac5_safety_feat_config() runs for any non-NULL safety_cfg, not only a
+  zeroed one, and dwxgmac3_safety_feat_config() also adds per-field
+  safety_cfg gating.
 
 > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c b/drivers/net/e=
 thernet/stmicro/stmmac/dwmac5.c
-> index f1bb981cab7cd..36e1de772a1ac 100644
+> index 37e70b82c8b56..79114ec86432b 100644
 > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
 > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> @@ -202,8 +202,45 @@ int dwmac5_safety_feat_config(void __iomem *ioaddr, =
+> @@ -204,8 +204,45 @@ int dwmac5_safety_feat_config(void __iomem *ioaddr, =
 unsigned int asp,
 >  	if (!asp)
 >  		return -EINVAL;
@@ -156,83 +135,30 @@ unsigned int asp,
 > +		/* 1. Disable and drain ECC interrupt sources */
 > +		writel(0x0, ioaddr + MTL_ECC_INT_ENABLE);
 > +		writel(0x0, ioaddr + DMA_ECC_INT_ENABLE);
-> +
-> +		value =3D readl(ioaddr + MTL_ECC_CONTROL);
-> +		value &=3D ~(TSOEE | MRXPEE | MESTEE | MRXEE | MTXEE);
-> +		writel(value, ioaddr + MTL_ECC_CONTROL);
-> +
-> +		value =3D readl(ioaddr + MTL_ECC_INT_STATUS);
-> +		writel(value, ioaddr + MTL_ECC_INT_STATUS);
-> +
-> +		value =3D readl(ioaddr + DMA_ECC_INT_STATUS);
-> +		writel(value, ioaddr + DMA_ECC_INT_STATUS);
-> +
-> +		/* 2. Disable FSM parity/timeout and DPP */
-> +		if (asp > 0x1) {
-> +			value =3D readl(ioaddr + MAC_FSM_CONTROL);
-> +			value &=3D ~(PRTYEN | TMOUTEN);
-> +			writel(value, ioaddr + MAC_FSM_CONTROL);
-> +
-> +			value =3D readl(ioaddr + MTL_DPP_CONTROL);
-> +			value &=3D ~(EPSI | EDPP);
-> +			writel(value, ioaddr + MTL_DPP_CONTROL);
-> +
-> +			value =3D readl(ioaddr + MAC_DPP_FSM_INT_STATUS);
-> +			writel(value, ioaddr + MAC_DPP_FSM_INT_STATUS);
-> +		}
-> +
-> +		/* All-zero cfg: disable-only path, return without re-enabling */
-> +		if (!safety_feat_cfg->tsoee && !safety_feat_cfg->mestee &&
-> +		    !safety_feat_cfg->mrxee && !safety_feat_cfg->mtxee &&
-> +		    !safety_feat_cfg->mrxpee && !safety_feat_cfg->prtyen &&
-> +		    !safety_feat_cfg->tmouten && !safety_feat_cfg->edpp &&
-> +		    !safety_feat_cfg->epsi)
-> +			return 0;
+[ ... ]
 > +	} else {
 >  		safety_feat_cfg =3D &all_safety_feats;
 > +	}
 
 [Severity: Medium]
-Should the status-register drain also run when safety_feat_cfg is NULL?
+Should the status-register drain run even when safety_feat_cfg is NULL?
 
-Both dwmac5_safety_feat_config() and dwxgmac3_safety_feat_config() only
-drain status registers inside the non-NULL branch, while all in-tree XGMAC
-platforms and DT-based DWMAC5 platforms leave priv->plat->safety_feat_cfg
-as NULL.  On link up, any fault latched after stmmac_hw_setup() starts
-MAC/DMA (or during an XDP-enabled link-down cycle) is left undrained and
-can immediately fire a safety interrupt and trigger stmmac_global_err().
-
-Substituting &all_safety_feats before the drain block would keep NULL
-consistent with passing a non-NULL config.
+All in-tree XGMAC platforms and DT-based DWMAC5 platforms leave
+priv->plat->safety_feat_cfg as NULL, so stmmac_mac_link_up() takes the
+else branch in both dwmac5_safety_feat_config() and
+dwxgmac3_safety_feat_config() and skips draining the ECC and DPP/FSM
+status registers before re-enabling interrupts.  If a status bit latched
+after stmmac_hw_setup() started MAC/DMA, or during a link-down cycle while
+XDP was enabled, re-enabling on link-up fires a spurious safety interrupt
+and can trigger an adapter reset via stmmac_global_err().
 
 > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net=
 /ethernet/stmicro/stmmac/dwxgmac2.h
-> index f8ab347f7b5b9..c7bb4d3d215cb 100644
+> index 1fd501728b184..36f16976abe54 100644
 > --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
 > +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> @@ -274,10 +274,20 @@
->  #define XGMAC_ADDR			GENMASK(9, 0)
->  #define XGMAC_MTL_RXP_IACC_DATA		0x000010b4
->  #define XGMAC_MTL_ECC_CONTROL		0x000010c0
-> +#define XGMAC_MTL_ECC_CONTROL_MTXED	BIT(0)   /* MTL Tx FIFO ECC Checker =
-Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MRXED	BIT(1)   /* MTL Rx FIFO ECC Checker =
-Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MGCLED	BIT(2)   /* MTL GCL ECC Checker Dis=
-able */
-> +#define XGMAC_MTL_ECC_CONTROL_MRXPED	BIT(3)   /* MTL Rx Parser ECC Check=
-er Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_TSOED	BIT(4)   /* TSO Memory ECC Checker D=
-isable */
-> +#define XGMAC_MTL_ECC_CONTROL_HDMAED	BIT(6)   /* HDMA ECC Checker Disabl=
-e */
-> +#define XGMAC_MTL_ECC_CONTROL_RXFED	BIT(16)  /* MAC RXF Memory ECC Check=
-er Disable */
-> +#define XGMAC_MAC_CSR_SW_CTRL		0x00000290
-> +#define XGMAC_RCWE			BIT(0)
->  #define XGMAC_MTL_SAFETY_INT_STATUS	0x000010c4
->  #define XGMAC_MEUIS			BIT(1)
->  #define XGMAC_MECIS			BIT(0)
+> @@ -277,10 +277,20 @@
+[ ... ]
 >  #define XGMAC_MTL_ECC_INT_ENABLE	0x000010c8
 > +#define XGMAC_RXFCEIE			BIT(16)
 >  #define XGMAC_RPCEIE			BIT(12)
@@ -242,28 +168,22 @@ er Disable */
 [Severity: Medium]
 Should XGMAC_RXFCEIE be BIT(20) instead of BIT(16)?
 
-Every other correctable-error enable bit in XGMAC_MTL_ECC_INT_ENABLE
-matches its 4-bit-strided CES status bit in XGMAC_MTL_ECC_INT_STATUS
-(TXCEIE at bit 0, RXCEIE at bit 4, ECEIE at bit 8, RPCEIE at bit 12).  In
-dwxgmac3_mtl_errors[], bit 16 is SCES (MTL SGF GCL) while RXFCES (MAC RXF)
-is bit 20, so dwxgmac3_safety_feat_config() leaves MAC RXF correctable
-error interrupts masked and enables SGF GCL interrupts instead.
+Each correctable-error interrupt enable bit in XGMAC_MTL_ECC_INT_ENABLE
+matches its 4-bit-strided CES bit in XGMAC_MTL_ECC_INT_STATUS, where
+dwxgmac3_mtl_errors[] puts SCES (MTL SGF GCL) at bit 16 and RXFCES (MAC
+RXF) at bit 20.  With BIT(16), enabling mrxfee in
+dwxgmac3_safety_feat_config() leaves MAC RXF correctable-error interrupts
+masked while enabling SGF GCL correctable-error interrupts instead.
 
 > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/driver=
 s/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> index c43e8c597a09c..845037d972493 100644
+> index d5bcbd6dfadf0..909fb1aa4a7cf 100644
 > --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
 > +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-
 [ ... ]
-
-> @@ -837,26 +839,110 @@ static int
->  dwxgmac3_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
->  			    struct stmmac_safety_feature_cfg *safety_cfg)
->  {
-
+> @@ -841,26 +843,110 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, =
+unsigned int asp,
 [ ... ]
-
 > +	if (safety_cfg) {
 > +		/* 1. Disable and drain ECC interrupt sources */
 > +		writel(0x0, ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
@@ -272,21 +192,7 @@ s/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
 > +		       XGMAC_MTL_ECC_CONTROL_MGCLED | XGMAC_MTL_ECC_CONTROL_MRXPED |
 > +		       XGMAC_MTL_ECC_CONTROL_TSOED | XGMAC_MTL_ECC_CONTROL_HDMAED |
 > +		       XGMAC_MTL_ECC_CONTROL_RXFED, ioaddr + XGMAC_MTL_ECC_CONTROL);
-
 [ ... ]
-
-> +	/* 3. Enable ECC control based on safety_cfg */
-> +	value =3D XGMAC_MTL_ECC_CONTROL_MTXED | XGMAC_MTL_ECC_CONTROL_MRXED |
-> +		XGMAC_MTL_ECC_CONTROL_MGCLED | XGMAC_MTL_ECC_CONTROL_MRXPED |
-> +		XGMAC_MTL_ECC_CONTROL_TSOED | XGMAC_MTL_ECC_CONTROL_HDMAED |
-> +		XGMAC_MTL_ECC_CONTROL_RXFED;
-
-[ ... ]
-
-> +	writel(value, ioaddr + XGMAC_MTL_ECC_CONTROL);
-
-[ ... ]
-
 > +	/* 5. Enable DMA Safety Interrupts */
 >  	value =3D readl(ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
 >  	value |=3D XGMAC_DCEIE; /* Descriptor Cache Memory Correctable Error */
@@ -296,66 +202,63 @@ s/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
 >  	writel(value, ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
 
 [Severity: Medium]
-Does overwriting XGMAC_MTL_ECC_CONTROL directly with writel() leave
-unlisted ECC checkers active on the disable path and clobber unrelated
+Can the raw writel() to XGMAC_MTL_ECC_CONTROL leave omitted active-high
+disable bits cleared (enabled) on the disable path and clobber unrelated
 control bits?
 
 The disable mask sets bits 0-4, 6, and 16, leaving bit 5 (between TSOED
-and HDMAED, alongside DMA descriptor cache errors DCES/DAMS/DUES) cleared
-to 0 (active).  Because XGMAC_MTL_ECC_INT_ENABLE and
-XGMAC_DMA_ECC_INT_ENABLE only mask correctable-error interrupts, an active
-checker can still raise uncorrectable or address-mismatch safety interrupts
-before request_irq() or while the link is down.
+and HDMAED, corresponding to DMA Descriptor Cache ECC) at 0 on both the
+disable and enable paths.  Because XGMAC_DMA_ECC_INT_ENABLE only gates
+correctable-error interrupts, leaving a checker enabled during
+stmmac_hw_setup() allows an uncorrectable or address-mismatch error to
+assert the safety IRQ before request_irq().  Using a read-modify-write
+with the complete disable mask would avoid this.
 
-Separately, XGMAC_DCEIE is set unconditionally in XGMAC_DMA_ECC_INT_ENABLE
-for any non-all-zero safety_cfg rather than being gated by a safety_cfg
-field.  Using read-modify-write on XGMAC_MTL_ECC_CONTROL (and setting the
-descriptor cache disable bit if present) would avoid clobbering other
-control bits.
+Separately, step 5 still enables XGMAC_DCEIE unconditionally for any
+non-zero safety_cfg rather than gating it on a safety_cfg field.
 
 > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/e=
 thernet/stmicro/stmmac/stmmac.h
-> index f5c0ff3af1d25..fea735b0be32f 100644
+> index fcc395321816f..997945cfb703b 100644
 > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
 > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-> @@ -359,6 +359,8 @@ struct stmmac_priv {
+> @@ -362,6 +362,8 @@ struct stmmac_priv {
 >  	unsigned long active_vlans[BITS_TO_LONGS(VLAN_N_VID)];
 >  	unsigned int num_svlans;
 >  	int sfty_irq;
 > +	/* protect safety register reads/writes */
 > +	spinlock_t safety_lock ____cacheline_aligned_in_smp;
 >  	struct stmmac_msi *msi;
-> =20
->  #ifdef CONFIG_DEBUG_FS
 
 [Severity: Medium]
-Does putting ____cacheline_aligned_in_smp only on safety_lock still pack
-priv->state onto the same cacheline?
+Does putting ____cacheline_aligned_in_smp on safety_lock alone still leave
+it sharing a cacheline with priv->state, and add lock overhead to the
+single-IRQ datapath?
 
 ____cacheline_aligned_in_smp aligns the start of safety_lock without
-trailing padding, so msi, dbgfs_dir, and priv->state immediately follow it
-in the same 64-byte cacheline.  When no dedicated sfty_irq is present,
-stmmac_interrupt() calls stmmac_safety_feat_interrupt() on every DMA
-interrupt and dirties safety_lock, causing cross-CPU cacheline bouncing
-with hot readers of priv->state in stmmac_xdp_xmit() and
-stmmac_xsk_wakeup().
+trailing padding, so msi, dbgfs_dir, and the hot read-mostly priv->state
+field pack into the same 64-byte cacheline.  When safety_lock is acquired
+in stmmac_safety_feat_interrupt(), it dirties that cacheline and causes
+false sharing with readers of priv->state in stmmac_xdp_xmit(),
+stmmac_xsk_wakeup(), and the multi-MSI RX/TX handlers.
 
-Aligning the field following safety_lock (or moving safety_lock to the end
-of struct stmmac_priv) would isolate it.
+In addition, on ASP-capable devices without a dedicated sfty IRQ
+(priv->sfty_irq <=3D 0), stmmac_interrupt() calls
+stmmac_safety_feat_interrupt() on every RX/TX/DMA interrupt, paying
+spin_lock/spin_unlock (or rt_mutex on PREEMPT_RT) overhead on every
+interrupt and serializing the primary ISR against link transitions.
+Moving safety_lock to its own cacheline (or the end of struct stmmac_priv)
+and using disable_irq()/synchronize_irq() on the cold configuration path
+would avoid both regressions.
 
 > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
 net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 39a65e9753ab9..6efbec85b8ed9 100644
+> index 15a3fa41879c2..d0ca4506c3a52 100644
 > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -1085,11 +1085,39 @@ static int stmmac_mac_finish(struct phylink_confi=
+> @@ -1086,11 +1086,44 @@ static int stmmac_mac_finish(struct phylink_confi=
 g *config, unsigned int mode,
->  	return 0;
->  }
-> =20
-
 [ ... ]
-
 >  static void stmmac_mac_link_down(struct phylink_config *config,
 >  				 unsigned int mode, phy_interface_t interface)
 >  {
@@ -367,26 +270,21 @@ g *config, unsigned int mode,
 >  	stmmac_mac_set(priv, priv->ioaddr, false);
 
 [Severity: Medium]
-Can gating stmmac_safety_feat_configuration() on !stmmac_xdp_is_enabled()
-leave safety interrupts armed after stmmac_free_irq(), or permanently
-disabled after XDP detach?
+Does gating stmmac_safety_feat_configuration() on
+!stmmac_xdp_is_enabled(priv) leave safety hardware out of sync across XDP
+attach and detach?
 
 If the link comes up without XDP (enabling safety features) and an XDP
-program is attached on the running interface, stmmac_xdp_release() frees
-IRQs without disabling safety hardware.  A subsequent __stmmac_release()
-relies on phylink_stop() -> stmmac_mac_link_down() to disable safety
-features before stmmac_free_irq(), which is skipped while XDP is attached,
-leaving safety interrupts armed with no handler (and risking an unhandled
-IRQ storm on shared lines).
+program is attached on the running interface, stmmac_xdp_set_prog() calls
+stmmac_xdp_release() and stmmac_xdp_open() without disabling or draining
+safety hardware before freeing and re-requesting IRQs, and later
+stmmac_mac_link_down() calls (including __stmmac_release() and suspend)
+skip disabling safety features.  Conversely, if XDP is attached before
+link-up, stmmac_hw_setup() disables safety features and
+stmmac_mac_link_up() skips re-enabling them, leaving safety permanently
+disabled even after XDP is detached until the next link flap.
 
-Conversely, if XDP is attached before open (or across MTU change, resume,
-or reset), stmmac_hw_setup() disables safety features unconditionally and
-stmmac_mac_link_up() skips re-enabling them.  Detaching XDP later via
-stmmac_xdp_set_prog() -> stmmac_xdp_open() neither restarts phylink nor
-re-enables safety features, leaving FuSa disabled until a link flap or
-reopen.
-
-> @@ -1199,6 +1227,9 @@ static void stmmac_mac_link_up(struct phylink_confi=
+> @@ -1200,6 +1233,9 @@ static void stmmac_mac_link_up(struct phylink_confi=
 g *config,
 > =20
 >  	if (priv->plat->flags & STMMAC_FLAG_HWTSTAMP_CORRECT_LATENCY)
@@ -397,62 +295,30 @@ g *config,
 >  }
 
 [Severity: Medium]
-Can stmmac_xdp_is_enabled() race with stmmac_xdp_set_prog() here?
+Can stmmac_xdp_is_enabled(priv) here race with stmmac_xdp_set_prog() and
+re-enable safety interrupts while IRQs are unregistered?
 
-stmmac_xdp_is_enabled() performs a plain unlocked load of priv->xdp_prog.
-phylink_resolve() calls stmmac_mac_link_up() and stmmac_mac_link_down()
-under pl->state_mutex without rtnl_lock(), whereas stmmac_xdp_set_prog()
-runs under rtnl_lock() and updates priv->xdp_prog via xchg() without
-stopping phylink:
+stmmac_xdp_is_enabled() performs a plain unlocked read of priv->xdp_prog,
+and phylink_resolve() invokes stmmac_mac_link_up() and
+stmmac_mac_link_down() without holding rtnl_lock(), while
+stmmac_xdp_set_prog() updates priv->xdp_prog and cycles IRQs under
+rtnl_lock() without stopping phylink:
 
-CPU0 (phylink_resolve)            CPU1 (stmmac_xdp_set_prog)
-stmmac_mac_link_up()
-  !stmmac_xdp_is_enabled(priv)
-  /* reads NULL */
-                                  stmmac_xdp_release()
-                                    stmmac_free_irq()
-                                  xchg(&priv->xdp_prog, prog)
-  stmmac_safety_feat_configuration(priv, true)  <-- arms safety IRQs
-                                  stmmac_xdp_open()
-                                    stmmac_request_irq()  <-- IRQ storm
+CPU0 (stmmac_xdp_set_prog)        CPU1 (phylink_resolve)
+stmmac_xdp_release()
+  stmmac_free_irq()
+xchg(&priv->xdp_prog, NULL)
+                                  stmmac_mac_link_up()
+                                    !stmmac_xdp_is_enabled(priv)
+                                    stmmac_safety_feat_configuration(true)
+                                      <-- enables safety IRQs early
+stmmac_xdp_open()
+  stmmac_request_irq()
 
-Besides the unmarked data race on priv->xdp_prog, this re-creates the
-safety IRQ storm window during stmmac_xdp_open().  On XDP detach,
-stmmac_mac_link_up() can similarly arm safety hardware after xchg() clears
-priv->xdp_prog and before stmmac_xdp_open() re-registers IRQs.
-
-> @@ -3099,8 +3130,13 @@ static bool stmmac_safety_feat_interrupt(struct st=
-mmac_priv *priv)
->  {
->  	int ret;
-> =20
-> +	if (!priv->dma_cap.asp)
-> +		return false;
-> +
-> +	spin_lock(&priv->safety_lock);
->  	ret =3D stmmac_safety_feat_irq_status(priv, priv->dev,
->  			priv->ioaddr, priv->dma_cap.asp, &priv->sstats);
-> +	spin_unlock(&priv->safety_lock);
->  	if (ret && (ret !=3D -EINVAL)) {
->  		stmmac_global_err(priv);
->  		return true;
-
-[Severity: Medium]
-Does taking priv->safety_lock unconditionally here add lock overhead to
-every DMA interrupt in single-IRQ mode?
-
-When no dedicated sfty IRQ is present (priv->sfty_irq <=3D 0),
-stmmac_interrupt() invokes stmmac_safety_feat_interrupt() on every RX/TX
-interrupt before stmmac_dma_interrupt().  Acquiring priv->safety_lock on
-each interrupt puts an atomic lock/unlock (or rt_mutex acquire/release on
-PREEMPT_RT) onto the hot path and stalls concurrent DMA interrupt
-servicing on other CPUs while stmmac_safety_feat_configuration() holds the
-lock across its MMIO sequence during link transitions.
-
-Checking the summary safety status registers before acquiring the lock, or
-using synchronize_irq() on the cold disable path, would keep the lock off
-the normal DMA interrupt path.
+This causes a data race on priv->xdp_prog and re-opens the pre-registration
+safety IRQ storm window on XDP detach; the reverse interleaving on XDP
+attach can also re-enable safety features after attach completes.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-stmmac-saf=
-ety-fixes-v6-0-faa1ed842f2e@oss.qualcomm.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-safety_fix=
+-v5-0-29d639b506a1@oss.qualcomm.com?part=3D2
