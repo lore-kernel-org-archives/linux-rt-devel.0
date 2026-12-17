@@ -1,103 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495979;
-	b=CjfbGVb2B8tBB4D1lfjx+UxqOM9REC50cvSdY+bmwAAIaBrDEDgFKx20ViR3i0Y0ZTDv
-	 yUfPF5apPhg6NPHGYGafiuSBCHlganDGe1ExnABCMJhsCte2pc91BK27BRhJtqY6sA3fW
-	 7yITWPazBibkS05MyZ3mW/mxiqC9NSsJyObzRPKQVk2OktHH52v86pPEjfoRDxWFdKrUN
-	 zFTKhHavA5aPMhZiXlKoEd7HGraMSEHj+oFddzHo2imYbOI76bouLx/CO0SsBhufgnR42
-	 s+2Y3SG+tnfsKDOStwk0/zfcfMK1V0J2PFb0DhUJSaWDURoPQe5RQoK2xDPexdi5syA==
+	t=1797496581;
+	b=H0++4fXH06XaOp04E1Snj0LnrZsU1mFC90Rgd5AfamlECeXAUMHr2FuvxlKoeE2OGXJ2
+	 PCgVn7ze20G2UJcsDH5/BuulT1pb/HEDEiI9f8ciYDgSUE40j46mgOhyLrMcO5uryFtx0
+	 AXQGrkDIViHr8CA4hVUw3amvstds7cJ0CGfpFh8gn1dC53DBUVquQlwfCBBx0h1Tmop26
+	 LNysjgpEhaSky4Vzq6pHGuR+n/aRzfa2cpI0+ECRL5gEYJ1qPocR9f8cVV71wc6esj7el
+	 4rcMc/UmhQiFY9tVh5ECtPkyd/ydvpB8me++ConjZieYqOoFFHUcjP+hFsTnrH/Z01w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496581;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ILCey6IgaHfDMiCgdRAO4xJv+PPPYT2051vSc2NDARo=;
-	b=slRxzu9AA99bUreYLhGx62Z1DHjFcAsTNe34uMwIxZQt2HM/vdhgpTDoOY5afGuXqVl/
-	 NP64eGwMAFC9QuQ3FaJwe/mFFvvyi2ZRLMl3I3jEo4DdZhbGkAVqGRrUhqYSR/GGSeTHl
-	 HwZw8NksE7RVoByRr+oSdwW6FDddLBftyz9U4nklmF8eT651OTmAwK8BUr4rHQjfkptyq
-	 5AAxsYQWGmC/YZDbFZZzj2LvWn+Zm+amwE/IZwdJNTJfWX8Om6IL9uXOWkseFuOOeTdlQ
-	 1URcSKOVrWwmcj9u0ZzYInbyI1MoVx3QBz7rMxuK18fymLwNMFoTISq3vFZxUrmpmpg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XIJ9o9Owe7HW6VTE3iFb9q9oaa3UdRJoeua3Ga8+iK8=;
+	b=EGZg8m5YPSSkeZwjRUqhCSxgQqH1llodBaQV/rIUFA7VApjVs7HlE+I+K0mBPxW/6f08
+	 hXVTr7egv9t0Y7pERxEnDg9h0uQqxShn+7gsnBGYleITmHH6/vGOF0Z8YFQFNmWHjV97w
+	 rxJV9rX1D/amahzH+zO+5tmspze8umTSHjVoTJjOzPrCVYQQNl/Z6yCRPbeuZUlUC9wKN
+	 HXfB1gwfSAGHa++3qLWwV3lB9UTsjJq71Bq5IjUJBCNf4sak5e8sifSUr0hZOsk9PW/Qk
+	 cb7qGyBPhl0br9LIzlzW7J6KGb8aymZp9NerrxavxYcOTBNQaxMlH2adeZJSxH7ZW/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lyEuMkhX;
-	arc=none smtp.remote-ip=74.125.227.128
-Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D3K7pZlO;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1F7606A329
-	for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 08:26:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A1F7606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 800CB606A6AF
+	for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 08:36:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 800CB606A6AF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lyEuMkhX
-Received: by mail-pj2-f0.google.com with SMTP id d9443c01a7336-2f54b9ec1f1so2038915ad.1
-        for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 00:26:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D3K7pZlO
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so558942c88.1
+        for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 00:36:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797495979; x=1798100779; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ILCey6IgaHfDMiCgdRAO4xJv+PPPYT2051vSc2NDARo=;
-        b=lyEuMkhXeMz1notGdZBHthu8eJqcGU/a9M41PIyc/0CqvqLKSAfyAcumhFwiEHceH6
-         oAisdJEm1w30BJro44knLzf4clivn9q0uHCx8BJa6WhhLmL9WjVbhy+yBVCH+T8EZoc/
-         h/q8O6OLBuT8UY3xnKc1ePkoZqQWzh5D55SXuvH9q1UDKjVQZk6GOICURVhcLHghjkmq
-         IY7xEkZ0q/n2Kc+pI+LnesSxQUS4ArTo/j72dBGfLUmQndzdvfURSCIXNawiyE6BJgrB
-         6QDo3jI2axygA+Bun9Qua/r0mx7AwFHTjUbAdnPc5MDEjCfCVeeeuluvGten5+IU65gt
-         NaBQ==
+        d=gmail.com; s=20260707; t=1797496580; x=1798101380; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XIJ9o9Owe7HW6VTE3iFb9q9oaa3UdRJoeua3Ga8+iK8=;
+        b=D3K7pZlOIixf8XJnfV8KyErdWnhX2vh52KAWecp/1sgWlhjvY4mOu91kuazE7xPVAs
+         gV5dVbSFfAsctjFXQnnFNvdzrKHiUzReMsCGk024Td+PT/BT4f2bM99ed1L/NG4E2A0W
+         QHLvfwzkcawmMnj7Djm/MnZROYLpAmL2nvpQU58W4TSezWk0XzBwuw4F12G+xXT4xsYh
+         L14DwOfcGpGRCxYbH06JeHNYlDGWktiQTnOLCPhNwdRPnbeTn+uRgIznUZHEDiKs4Zza
+         BmD26zGSdRKsMAKeiIs+yUAKibMNqZuvwug/WcUDabTcBIv6LrywpQQk0F6Y5hpLIaNe
+         GVEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797495979; x=1798100779;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ILCey6IgaHfDMiCgdRAO4xJv+PPPYT2051vSc2NDARo=;
-        b=26O1OPox60ZAXMO0HawVseDkaN2UFClzYdpLXIwZYfGbmyCoXGS1/Pyjm+6MiqJ/a6
-         3vlT6xtSBniikSiIIR1tOEHVCmX1SldYNev2HKsiI2vbaTkPPxIsthtP8E9gQfD5V4tR
-         jip6XrbqfnBtznisAlLfr9jTqYTiydFIcEN8DkHvpWainmCW2bPBOMDeOeQw6HmUDjy5
-         /LM/DIeANOzu3Q3aIbkrqzvSbrezUbWc77SdobW1caQOuSbwdFTJb9eyA1yYKPWwIJgm
-         sVaHRqlaJI3ll2p7hH/A8veJGi0TgyAhbf3aF+sRiIV0jIP7L64WPykUt+CKG6/28RsX
-         yamg==
-X-Forwarded-Encrypted: i=1; AL+hErGyno4nXO5iX1dMZ+TBQbeNrn/JJt1UbP14LyDvU0YB6ykJLevyTUpX2253izh57Xv4bJGw9VAGUuibtWva1Q==@lists.linux.dev
-X-Gm-Message-State: AB4q+uH0sMrT8U8k3jmVn+kCrijukld5vjoF7Vn6xgU4e/c4a9qwJuEq
-	wQdb39I02fOKNQmLkY8G7sMneEBMWeeyirCDk7A30ygm45BTGfUtligZ
-X-Gm-Gg: AZFdTZc43iBDBjMj6a4VbPbwdvxQlphksCrxZiHwWuX2mnkWb8pVY2QZvHb+54cJzK7
-	M9MkYHQ9XyB4yFFkyfC6BJ/8NXXlK8xFXLlIf3wNMbWnbwS3dy8QnkzHjZ6tuC04N2ql4AMNxKV
-	XUWoWLbyl0cH27SngRqaeccMfx/4k1SPsb74BNe96V4fjXRjP6idKc3e1p2JaW4bAYYwpCTBKdw
-	3Gsp/D8gkXiTrzlANeFN4wkiBCSgzb6t6BQGC0tmiObVYMnTXvsYddW5jfZfnTTYvmUkDp0Rno1
-	WIZuRp49Rsg8enwnhYjjIwMxPlTKxnmMlVWeLUNMeCgEzJd7+ToSZWWs/S/qaJjpsVO2H0Y39Px
-	yBNJEuJPgvuCsc3NWW9r3RHasTQtE2FBxWxOt2XHZizMJbviIDQUwHENBA0AtWei+AZZAG5Rph2
-	pqQETPEMQ6dLOmCIkwUd+0TXLZRtRvtH1GlFiZd/hufuB6XTaX3v4io3BezxrO4oFwAj5nBgf3t
-	eYa247V24ZAPrBr/rqziP527M7//zgfIjW/mJ6z1diLI/RbEruAqhZCSmN1e3qmDHJUaVA43Bvv
-	NYP5JH7Rawq+BHmtBmtakTSqRsuTu2R9BKwBewrNO8PlggZaFw==
-X-Received: by 2002:a17:903:44c5:b0:2f0:ea79:1278 with SMTP id d9443c01a7336-2f548c72a23mr8132125ad.24.1797495978593;
-        Thu, 17 Dec 2026 00:26:18 -0800 (PST)
-Received: from PC-Lenovo ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a563a5sm72394945ad.28.2026.12.17.00.26.03
+        d=1e100.net; s=20260707; t=1797496580; x=1798101380;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XIJ9o9Owe7HW6VTE3iFb9q9oaa3UdRJoeua3Ga8+iK8=;
+        b=Dm3c54qUN8SZBqDH+9/2tAJ6T5cEv0x+5MyUQrCPpm6gsL5iqYFT9HxfpStN0G4iyG
+         ofDTijhS0m69vWKzYVazWR5Pueba9lPo9NyJKbtCOTXhXbBvVIIY/Gq2Ma1untg+vECT
+         GRCAZEYgXcnP2dUlvN3iPBQRAi4b9blWAZajS2BbEzGFT3+gL0qLudw3SBTe4jLJX8Kt
+         bbOZ40WuRNQK53Lp1OUB5CrYnrKJEzyb41oS9szJzx+0VwVFNiHcX2VUbZIhgW164dHm
+         I+rJ4drGqD0h5LUOOE8KvRJmiXIHFlh9F9NF9bkd3pzDWbkdSJNio8mqzV8mLiKDibVZ
+         RH9A==
+X-Forwarded-Encrypted: i=1; AL+hErEktRxLsOBG9O8XCrSjhdr8LUPaRF36X9dfKb7Ec6kowiQaU4oxClmakH4Xqj/gIWEqZSNOy3bqttQeNEARCg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG875PC8ifVdp8N36P5PvHGvyqEttr/8qkS44Ty30Hcs+TCiQNN
+	xDiI/46StZcusOkunNH16TV3EX/LplOwA8k/fUZVLhd/X/1Mdmhsqi5m
+X-Gm-Gg: AZFdTZelLV3faitDY8KMZf41yYHiXzVz02cT3Erv4MdKlRotb4pigSRxSfvuHAHlpZN
+	bSvZgcdyKCkzZbttNMW04HTH4WiG0nOeyahc2++PwkaSNARAYhCwU48FTp4J22462ZITUdUTYaX
+	az1L47PjWX0z7P/5RZaLMJktmOMGqWEMyOOuZm3UYcy3AcNBIF8IS5/wlBWd0r2J+WXbCTCzaPE
+	pMe2FWmvL+aLnRHah40/tZeM1QbD1ns3ir1Of/hpXGkpgAUwQ4eS0oebFq+f21X+nFiphCphc2L
+	9EAgVWCUAlokqoyvszOKKQqdiNXOK238WVN4UJA9vS6mIG6yT+DI7UXMlcqPauOcgu3sXXZGskx
+	U0Dawjde/1pGE9VwdPoHlPifVdFcXpU2B7wr7wIfz2khKAt/z/GIu23JaOyJK+Tk5lm3088Z7zd
+	mBXGdTSfPrEdDK+8a/vAZS7xh99zhb9WvZoumSLLF7nNld2kUff4XyvrW2SZrutD3b6oMpxGRbc
+	ziEjmm+dBbKwpiEJaKXMF5KdSGX7dMFinmemirEuafBNTtev5LA416FRaZOcJD+y2y1qZyo+wiY
+	n1jO0ZIkIvA/tSL2Ym3FF229n15C0xXDm5NVgWSg1AJ3GU2LjiTQa7tVdtc=
+X-Received: by 2002:a05:7023:c9c7:10b0:1b5:f642:c9ac with SMTP id a92af1059eb24-1bc09484698mr1016449c88.19.1797496579156;
+        Thu, 17 Dec 2026 00:36:19 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a92e5sm16439235c88.8.2026.12.17.00.36.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 00:26:16 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:26:00 +0800
-From: Wandun Chen <chenwandun1@gmail.com>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: david@kernel.org, vbabka@kernel.org, rostedt@goodmis.org, 
-	hannes@cmpxchg.org, akpm@linux-foundation.org, bigeasy@linutronix.de, 
-	clrkwllms@kernel.org, hughd@google.com, Alexander.Krabler@kuka.com, liam@infradead.org, 
-	rppt@kernel.org, mhocko@suse.com, mingo@redhat.com, peterz@infradead.org, 
-	juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, 
-	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
-	surenb@google.com, brendan.jackman@linux.dev, ziy@nvidia.com, 
-	matthew.brost@intel.com, joshua.hahnjy@gmail.com, byungchul@sk.com, gourry@gourry.net, 
-	apopple@nvidia.com, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
-	riel@surriel.com, harry@kernel.org, lance.yang@linux.dev, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v3 0/3] mm: avoid migration stalls when accessing mlocked
- memory
-Message-ID: <ayOcXUJWS-kO382R@PC-Lenovo>
-References: <20261216041725.3378564-1-chenwandun1@gmail.com>
- <ayKeXJm8JEflohvJ@gremlin>
+        Thu, 17 Dec 2026 00:36:18 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: Joerg Roedel <joro@8bytes.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	David Woodhouse <dwmw2@infradead.org>
+Cc: Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Fenghua Yu <fenghua.yu@intel.com>,
+	iommu@lists.linux.dev,
+	linux-rt-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] iommu/vt-d: convert latency_lock to raw_spinlock_t
+Date: Thu, 17 Dec 2026 16:36:05 +0800
+Message-Id: <20261217083605.3841096-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -107,61 +103,145 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayKeXJm8JEflohvJ@gremlin>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 03:03:33PM +0000, Lorenzo Stoakes (ARM) wrote:
-> Sigh. NAK. This is annoying.
-> 
-> Firstly, it's -rc7 and the v2 was last sent in July. And it's right before
-> the holidays.
+modify_irte() and intel_free_irq_resources() hold raw_spinlock_t
+irq_2_ir_lock while calling qi_flush_iec() -> qi_submit_sync() ->
+dmar_latency_update(), which acquires latency_lock. Because latency_lock
+is a sleeping spinlock_t on PREEMPT_RT kernels, enabling DMAR latency
+monitoring and changing IRQ affinity triggers an invalid wait context bug:
 
-Happy holidays, Lorenzo.
+  [ BUG: Invalid wait context ]
+  init/104 is trying to lock:
+  (latency_lock){....}-{3:3}, at: dmar_latency_update+0x33/0xe0
+  locks held by init/104: 3, on CPU#0:
+   #0: (sb_writers#3){.+.+}-{0:0}, at: ksys_write+0x66/0xe0
+   #1: (&irq_desc_lock_class){-.-.}-{2:2}, at: irq_set_affinity+0x29/0x60
+   #2: (irq_2_ir_lock){....}-{2:2}, at: modify_irte.isra.0+0x3f/0x160
+  Call Trace:
+   dmar_latency_update+0x33/0xe0
+   qi_submit_sync+0xb62/0xc00
+   modify_irte.isra.0+0xf8/0x160
+   intel_ir_set_affinity+0x94/0xb0
 
-Let's continue the technical discussion after the holidays.
+Convert latency_lock to raw_spinlock_t and move the GFP_ATOMIC
+perf_statistic allocation in dmar_latency_enable() outside the raw
+spinlock (callers in debugfs.c hold rcu_read_lock()). All remaining
+critical sections under latency_lock only update or format a small
+fixed-size statistics array.
 
-Thanks,
-Wandun
-> 
-> Secondly, you don't give any numbers or actual use-cases to back anything
-> up.
-> 
-> Thirdly, I reviewed the v2 and asked for a bunch of things, and you've not
-> done them. That's just really not how you do upstream, Wandun.
-> 
-> For one you've kept the sysctl that I argued against strongly (...!)
-> 
-> It feels like you've just gone off and reworked this arbitrarily, ignoring
-> most of the substantive community feedback, and given how limited that time
-> is that's very annoying.
-> 
-> The fact you talk about PTL locks somehow implying VMA stabilisation
-> also suggests a worrying lack of understanding here.
-> 
-> And getting Claude to look at this, there's a ton of problems too,
-> i.e. this version is just broken right now.
-> 
-> As a result, please read
-> https://docs.kernel.org/process/generated-content.html :
-> 
-> 	"If tools permit you to generate a contribution automatically, expect
-> 	 additional scrutiny in proportion to how much of it was generated.
-> 
-> 	As with the output of any tooling, the result may be incorrect or
-> 	inappropriate. You are expected to understand and to be able to
-> 	defend everything you submit.
-> 
-> 	If you are unable to do so, then do not submit the resulting changes.
-> 
-> 	If you do so anyway, maintainers are entitled to reject your series
-> 	without detailed review."
-> 
-> Either way, do please refrain from resending this until next cycle at the
-> earliest, and then only as an RFC _with feedback addressed properly_.
-> 
-> And ensure you have your own end-to-end understanding of this work, as
-> above, I am concerned that you do not.
-> 
-> --
-> Cheers, Lorenzo
+Fixes: 55ee5e67a59a ("iommu/vt-d: Add common code for dmar latency performance monitors")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+---
+ drivers/iommu/intel/perf.c | 38 +++++++++++++++++++++-----------------
+ 1 file changed, 21 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/iommu/intel/perf.c b/drivers/iommu/intel/perf.c
+index bec98dc..d26e6ac 100644
+--- a/drivers/iommu/intel/perf.c
++++ b/drivers/iommu/intel/perf.c
+@@ -13,7 +13,7 @@
+ #include "iommu.h"
+ #include "perf.h"
+ 
+-static DEFINE_SPINLOCK(latency_lock);
++static DEFINE_RAW_SPINLOCK(latency_lock);
+ 
+ bool dmar_latency_enabled(struct intel_iommu *iommu, enum latency_type type)
+ {
+@@ -24,21 +24,24 @@ bool dmar_latency_enabled(struct intel_iommu *iommu, enum latency_type type)
+ 
+ int dmar_latency_enable(struct intel_iommu *iommu, enum latency_type type)
+ {
+-	struct latency_statistic *lstat;
++	struct latency_statistic *lstat, *new_lstat = NULL;
+ 	unsigned long flags;
+ 	int ret = -EBUSY;
+ 
+ 	if (dmar_latency_enabled(iommu, type))
+ 		return 0;
+ 
+-	spin_lock_irqsave(&latency_lock, flags);
++	if (!READ_ONCE(iommu->perf_statistic)) {
++		new_lstat = kzalloc_objs(*new_lstat, DMAR_LATENCY_NUM,
++					 GFP_ATOMIC);
++		if (!new_lstat)
++			return -ENOMEM;
++	}
++
++	raw_spin_lock_irqsave(&latency_lock, flags);
+ 	if (!iommu->perf_statistic) {
+-		iommu->perf_statistic = kzalloc_objs(*lstat, DMAR_LATENCY_NUM,
+-						     GFP_ATOMIC);
+-		if (!iommu->perf_statistic) {
+-			ret = -ENOMEM;
+-			goto unlock_out;
+-		}
++		WRITE_ONCE(iommu->perf_statistic, new_lstat);
++		new_lstat = NULL;
+ 	}
+ 
+ 	lstat = iommu->perf_statistic;
+@@ -48,8 +51,9 @@ int dmar_latency_enable(struct intel_iommu *iommu, enum latency_type type)
+ 		lstat[type].counter[COUNTS_MIN] = UINT_MAX;
+ 		ret = 0;
+ 	}
+-unlock_out:
+-	spin_unlock_irqrestore(&latency_lock, flags);
++	raw_spin_unlock_irqrestore(&latency_lock, flags);
++
++	kfree(new_lstat);
+ 
+ 	return ret;
+ }
+@@ -62,9 +66,9 @@ void dmar_latency_disable(struct intel_iommu *iommu, enum latency_type type)
+ 	if (!dmar_latency_enabled(iommu, type))
+ 		return;
+ 
+-	spin_lock_irqsave(&latency_lock, flags);
++	raw_spin_lock_irqsave(&latency_lock, flags);
+ 	memset(&lstat[type], 0, sizeof(*lstat));
+-	spin_unlock_irqrestore(&latency_lock, flags);
++	raw_spin_unlock_irqrestore(&latency_lock, flags);
+ }
+ 
+ void dmar_latency_update(struct intel_iommu *iommu, enum latency_type type, u64 latency)
+@@ -76,7 +80,7 @@ void dmar_latency_update(struct intel_iommu *iommu, enum latency_type type, u64
+ 	if (!dmar_latency_enabled(iommu, type))
+ 		return;
+ 
+-	spin_lock_irqsave(&latency_lock, flags);
++	raw_spin_lock_irqsave(&latency_lock, flags);
+ 	if (latency < 100)
+ 		lstat[type].counter[COUNTS_10e2]++;
+ 	else if (latency < 1000)
+@@ -98,7 +102,7 @@ void dmar_latency_update(struct intel_iommu *iommu, enum latency_type type, u64
+ 	lstat[type].counter[COUNTS_MAX] = max_t(u64, max, latency);
+ 	lstat[type].counter[COUNTS_SUM] += latency;
+ 	lstat[type].samples++;
+-	spin_unlock_irqrestore(&latency_lock, flags);
++	raw_spin_unlock_irqrestore(&latency_lock, flags);
+ }
+ 
+ static char *latency_counter_names[] = {
+@@ -125,7 +129,7 @@ void dmar_latency_snapshot(struct intel_iommu *iommu, char *str, size_t size)
+ 		bytes += scnprintf(str + bytes, size - bytes,
+ 				  "%s", latency_counter_names[i]);
+ 
+-	spin_lock_irqsave(&latency_lock, flags);
++	raw_spin_lock_irqsave(&latency_lock, flags);
+ 	for (i = 0; i < DMAR_LATENCY_NUM; i++) {
+ 		if (!dmar_latency_enabled(iommu, i))
+ 			continue;
+@@ -160,5 +164,5 @@ void dmar_latency_snapshot(struct intel_iommu *iommu, char *str, size_t size)
+ 					  "%12lld", val);
+ 		}
+ 	}
+-	spin_unlock_irqrestore(&latency_lock, flags);
++	raw_spin_unlock_irqrestore(&latency_lock, flags);
+ }
+-- 
+2.34.1
+
+
