@@ -1,57 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797481537;
-	b=HyS4ewD6/yvcldYO64J51X0CjIdONEkElOP68aYccy0zCWQI1FOYvCPe5VCsPBa5jhxs
-	 1+QYTNZ1rnwMluarBZVA0em4HSzYjbaAhOyhYxVAuwinU/8fVO/JQOpGS8jSw+MyymmVS
-	 QbTf88rcQnUllEY2slY3Kkp0d0y0GHgYp2XsGwR9Un128NY/p6J0PU6NJbpVfkayX1Qxk
-	 iwrNvpRcY/damz35QhRbC8zEV931GysbV/kg8xO15UjPJpX9qoYLTVdVTTGWjygCvkoQq
-	 tG2jGMGrO+Vo9jhFJ2kBcqQlpzs+NpFbPKpZVUlrcMN9c2O7QctClnnRqnKHXNGrLpg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797481537;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=eoGPR6IqM5JCDbxYTrTk4+ZoqgGgwBKfOydtppWWe00=;
-	b=JgtM0LRMRc2VSzuhbta7QiJKTUzVWk8jT9K/c4Eg2m3RpZMjj+4n+p1ywKVOeBLABpN/
-	 OytjAVSuoEMXNBjBccEMJfUKoS0F8O5e4sYubPtAdt2kFmG3jeW1hPteCuyomz1q+3kZj
-	 B879j0565RfnNBRRL3F0AuQmuZSvP2mA+wn7hsKlFRUgBxd/djKbi6qaQfVrlE6ebFnzj
-	 lIKEC77plwrpGLmGvVpQGKRkVkFB2WMKhQyIu+LnoIJd1oqtAuG2AziWSRKA0J2DiWXjb
-	 UuuN5SQEQFCgd8gA3isJQ0S4tF2EM64z5CNhOyOGj4UqiYDzXKb/lJLFaeVR/zcK3ag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+kKcX24;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797486992;
+	b=kUStIhR6pO07/WIDMDe7scA0ayT8YTHejDmhVDly8Ioyoi18YxR8cFqzUixEP9aABI9j
+	 +yrtWVBrKvlfQucj1nKhjgSL3A8y+F3z1el11p2h482ExtHPEXkgNMom52bnXi0lAlXMU
+	 OTuvudHDPIVVDLjXtTR5VGuxg91s4dLgRVNCoZbjjIt/K6ZWyMk69X+oKumqytFAoL8JQ
+	 AhJ62CUb4x+nVq5yyS4SHALgu7GO6J7EfAaamYBXjFn38lRKPyGV0FalC9wL2KrbkGWRc
+	 RfR3DzcNhCpTZxFP97KMdimBHfRMNLo6fqQRzeXpXYBN5pX4v2FFxCwCb+Ua6fn6B3w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486992;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zjy0SzFjAID7jgY5A/HZWThCRcXJx+C4t+DnynCBasY=;
+	b=GaI27CX+7r5fORhc/mFztN2tnGhXAf2Jz2YLvE0Esi2QF/fjaHBr7+OGl/IgorR3PueA
+	 66deTwOrvs2y0X6oi6GJYWVfG974hBxllYTcH9ubBCcyduC4+QHmoJtOQqzD3aJHel/W9
+	 s30uKqaqm7QmP0uvAs5HlxgL+gTJf8YQ+E6clMssZT2Pi0UqKBiBGzO8hE2ENLSHLt+g7
+	 +dzEr+X7cmd+yGF/3U8nW7iyzrBd0+MyA/6lYN7pKLtQMYZCoRs0xn986Icdc4240pAbD
+	 MEUfYF+G7okwlcsWYFd4wANcQ95JjBgEr2xPBEaa7O0TouRb42wbuWrXNdm4NrXGstw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vtw+Myzt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E601606A324;
-	Thu, 17 Dec 2026 04:25:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E62D606A31D;
+	Thu, 17 Dec 2026 05:56:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+kKcX24
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51BBF1F01566;
-	Thu, 17 Dec 2026 04:25:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vtw+Myzt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797486992;
+	b=hI2q02o01PaE/jxOoJBWurd3eqkM27jrMM5Y7y3GXiRKaODn+4aRDgWfPEZ2jUmRaEH5
+	 sxvgF907OxRhS2E1nKHfuPoRnxAOJs1TSeqNraCMvMk2Lq0QurBXy8+iDDOQiz1fzDdyt
+	 GhGQkFzHIcUFHEvGWVAlSw6LCUpEsLjN4JYRZfMdQlnwwS/geG9enSh1lSa6GZU0plZQy
+	 OXUyqm6+IdivR+VODAPAVRH1k3VS51Ec/hwUUbVTzQA2JUHOmSmh1PvcIgBm3142pI2Z9
+	 w+VFr9u5h2Xii//+FBIG1GbMdxorygWC7eS+zFBovx1wP9d06q++UTQAawDM+AuiJNw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797486992;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zjy0SzFjAID7jgY5A/HZWThCRcXJx+C4t+DnynCBasY=;
+	b=oDWXKjKpsPOri692Rp14bbHaXhchwGHAMVk2Dm32i1CFNjFeTlttp6XHSYY0+dsSVBIL
+	 AbY+Ti3vskMw1EaG/madwDkCPK3CbSYxI5ZrAq5BQmluHiM634duKZraOdmxmrwl0sTvW
+	 faNGraOIIwueIQUTuD10T8WBAQcyJ0DyIooTC8w9A6nhszCBurAKpASS/hgdlli5G0Jkt
+	 9QgnzgQLJuXjzkBbyGPAP43sLDhR7fNF6v/U+FxSU/PvEjtvZ0eXDm/uJjic1PWLE3cUx
+	 U+zyUTIJYfU/6Me2NeFab9hf5ps9a2yN417r8cN8O2hMDaN17oaNwOPYH1OK5vrzc7Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4A6DA1F01568;
+	Thu, 17 Dec 2026 05:56:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797481537;
-	bh=eoGPR6IqM5JCDbxYTrTk4+ZoqgGgwBKfOydtppWWe00=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M+kKcX24m1aH+x/xhmZjDXxIEPkyxDscfDa+6Yp0pG03swuN+2/7bSu60OMjaxuPp
-	 MNXLCiEQ/rFu633PIsQu7NerUDNKpJb/r2AkeON9DF7lc/+jVbcmpYElhsMpKsMkw4
-	 1FrVc+WX4y9sK6UrM03VUbXt2BxunH6tpJ298OdmJTOZf5f/FDXPZgdOzeXS3puKoj
-	 p0uOcO4Ji7VTu3CXyc2+lA3aLa82v6Ah2lv96dlcZbnBwDgxP4Wc2jph5i1V494MOE
-	 wOS71rce4etGfOJW54ZadRB2LlKt4fg1v+tCDIdrCHaKUxfSvULm1nGP9VcQFN9dJx
-	 A8eA3S+JrsOWg==
-Message-ID: <sashiko-outbox-274466@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] mm/mlock: wait for migration entries during the
- mlock walk
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wandun Chen" <chenwandun1@gmail.com>, david@kernel.org, vbabka@kernel.org, rostedt@goodmis.org, hannes@cmpxchg.org, akpm@linux-foundation.org, ljs@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org, hughd@google.com, Alexander.Krabler@kuka.com
-Cc: liam@infradead.org, rppt@kernel.org, mhocko@suse.com, mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, surenb@google.com, brendan.jackman@linux.dev, ziy@nvidia.com, matthew.brost@intel.com, joshua.hahnjy@gmail.com, byungchul@sk.com, gourry@gourry.net, apopple@nvidia.com, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, riel@surriel.com, harry@kernel.org, lance.yang@linux.dev, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261216042430.3383748-2-chenwandun1@gmail.com>
-References: <20261216041725.3378564-1-chenwandun1@gmail.com>
- <20261216042430.3383748-2-chenwandun1@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797486992;
+	bh=zjy0SzFjAID7jgY5A/HZWThCRcXJx+C4t+DnynCBasY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Vtw+Myzt//vaSG2s3ZYf8NmgTfgOAZZNWmagf5a3NGkpABUcx0HOaoh3tQMOLf+4z
+	 yyRORtdPOLMilhqYilQUU8gFX1srfIcrxP4DTOq5hvgAWJ14afVZpxNvq0jQAJJq6O
+	 P3Re8qVTUwqWtIqPspkRlBB7Otpo5PsdHS98nQiNC4KXxzuZecTSiZI3DS3SFQGFt/
+	 aStCAq8hOhEWOCQpgHT8OoSt+6aGqWlJEZRJsv+v7PeBuwTXUkuTgLF/5W+OrFEpkA
+	 jY/orTIMjD57feVp61EWa1LRwN6Zil+OopNIqv91yB6758gM6/OBBD2fTt3AUeFq7J
+	 AMPmYobLijKSg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B89D454AAE;
+	Thu, 17 Dec 2026 05:56:30 +0000 (UTC)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -61,147 +79,326 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 04:25:34 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-ipv6-rthdr-bound-v6-1-e5e891496975@certik.com>
+X-B4-Tracking: v=1; b=H4sIAFN0I2sC/yWMywrCMBBFf6XM2gEbdBR/RVzkMTUjkpRJWoTSf
+ zfR5TncezYorMIFbsMGyqsUyakBHQbw0aYno4TGYI6GRjNeUOaVUGsMii4vKSA5muz1ZMmeGdp
+ tVp7k80veIXGFx1+Wxb3Y1x7rM2cLo1ObfOyqcAo15zd2D/v+BelrAQyZAAAA
+X-Change-ID: 20261217-ipv6-rthdr-bound-6b6fa84a6a5e
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Thu, 17 Dec 2026 05:54:11 +0000
+Subject: [PATCH net v6] ipv6: bound routing header recursion
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net, 
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+ horms@kernel.org, andrew+netdev@lunn.ch, david.lebrun@uclouvain.be, 
+ alex.aring@gmail.com, andrea.mayer@uniroma2.it, rostedt@goodmis.org, 
+ bigeasy@linutronix.de, clrkwllms@kernel.org, linux-rt-devel@lists.linux.dev, 
+ sdf.kernel@gmail.com, kuniyu@google.com, wang.zhan@smartx.com, 
+ mkarsten@uwaterloo.ca
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797485651; l=11224;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=aOWpx44urGjfWM6mDtMkzkqyQUSbmA+zUckj9bbn+rE=;
+ b=VkhhB/Tl1My4tsDu3vl6h1YPydXEIK8latd3kvDpn9mCZPGcjFRUISJeAEtmLR2e5ZJtfuxki
+ CGhf6qb3351CoeuK/sq27qP2N9cvO0fXiAlj6kginGng9tGwIT20ztd
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] mm: duplicate pte_is_migration_entry() definition in leafops.h
-  breaks build
-- [Medium] mm: mlock_pte_range() sleeps uninterruptibly on migration
-  under mmap_write_lock
---
+From: Dickson Wu <dickson.wu@certik.com>
 
-commit e4c1e3057d8ee864b1c1c0602d79c898f04b1656
-Author: Wandun Chen <chenwandun@lixiang.com>
+The SRH and RPL receivers call dst_input() after looking up each next
+segment. A non-loopback route can select ip6_input() and re-enter the
+receiver without consuming Hop Limit. A long routing header can then
+overflow the kernel stack, with or without a VRF.
 
-mm/mlock: wait for migration entries during the mlock walk
+Bound synchronous non-loopback routing-header handoffs with a separate
+receive depth in struct netdev_xmit. Make the routing-header, lwtunnel,
+BPF, and noqueue device guards check the sum of receive and transmit
+recursion. Tunnel transmit keeps its five-level transmit-only threshold
+when receive depth is zero and also checks the sum when routing-header
+handoffs are active. An admitted guarded handoff can raise the sum to
+XMIT_RECURSION_LIMIT + 1; the next guarded handoff is rejected in either
+entry order.
 
-This commit updates mlock_pte_range() to wait for PMD and PTE migration
-entries during the mlock page-table walk when compact_unevictable_allowed
-is disabled, and adds a pte_is_migration_entry() helper in
-include/linux/leafops.h.
+The routing-header path does not increment transmit recursion, so
+dev_recursion_level() keeps its meaning for multicast loopback and
+socket MTU or fragmentation decisions. Keep dst_input() so LOCAL_IN
+sees each processed segment. Count routing-header limit drops as input
+discards and describe their recursion drop reason accurately. Report a
+combined-limit drop as a recursion limit rather than a virtual-device
+dead loop.
 
-Link: https://lore.kernel.org/lkml/c8793c0f-7156-4cb7-9e6e-7909397e2fff@ker=
-nel.org
+AI-assisted source review found the re-entry path. QEMU guests confirmed
+it by sending deep SRH and RPL packets through VRF, veth, and no-VRF
+anycast local routes. Base panicked; patched survived and dropped at the
+limit. A routing-header chain forwarded into nested IPv6 tunnels reached
+the receiver on base, while patched stopped at the shared limit.
+Reproduction needed no kernel changes or error injection, only guest
+network setup and crafted packets. Twelve SRv6 selftests had identical
+results on base and patched kernels.
 
-> diff --git a/include/linux/leafops.h b/include/linux/leafops.h
-> index 50e2f5ae4919a..32452ff4a9982 100644
-> --- a/include/linux/leafops.h
-> +++ b/include/linux/leafops.h
-> @@ -688,6 +688,17 @@ static inline bool pmd_is_migration_entry(pmd_t pmd)
->  	return softleaf_is_migration(softleaf_from_pmd(pmd));
->  }
-> =20
-> +/**
-> + * pte_is_migration_entry() - Does this PTE entry encode a migration ent=
-ry?
-> + * @pte: PTE entry.
-> + *
-> + * Returns: true if the PTE encodes a migration entry, otherwise false.
-> + */
-> +static inline bool pte_is_migration_entry(pte_t pte)
-> +{
-> +	return softleaf_is_migration(softleaf_from_pte(pte));
-> +}
+This bug was found and the fix prepared with AI coding tools (OpenAI
+Codex agents, with review by Claude).
 
-[Severity: High]
-Is pte_is_migration_entry() already defined earlier in the same CONFIG_MMU
-block of include/linux/leafops.h?  Adding a second definition causes a
-redefinition compile error on every CONFIG_MMU build, so this hunk can be
-dropped.
+Fixes: 1ababeba4a21 ("ipv6: implement dataplane support for rthdr type 4 (Segment Routing Header)")
+Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Changes in v6:
+- Make the routing-header, lwtunnel, BPF, and noqueue device guards use
+  the combined depth, addressing the Sashiko review of v5.
+- Keep routing-header depth next to transmit depth in struct netdev_xmit
+  on both normal and PREEMPT_RT kernels.
+- Preserve the five-level transmit-only tunnel threshold when no
+  routing-header handoff is active.
+- Report a combined-limit drop as a recursion limit in the tunnel and
+  noqueue paths. Put validation in the commit body.
+- v5: https://lore.kernel.org/r/20261215-ipv6-rthdr-bound-v5-1-aeec68f8d318@certik.com
 
-[ ... ]
+Tested: W=1 normal and KASAN touched objects and images on base and v6,
+and W=1 PREEMPT_RT touched objects on v6, at net tip 57f37cc793dc.
+Touched objects had zero warnings; all four images shared two unrelated
+kernel-doc warnings. Base deep SRH and RPL guests panicked; v6 survived
+and counted the no-VRF anycast limit drops. Both mixed receive orders
+stopped after nine admitted handoffs on v6. A seven-segment SRH tunnel
+control delivered on base and v6 with zero new transmit errors. The
+forwarding routing-header egress case delivered on base and stopped at
+the combined limit on v6, with a recursion-limit diagnostic.
+Twelve SRv6 selftests had identical exit statuses on both images.
+A KASAN depth-zero tunnel guest reached three tunnel entries and
+delivered on base and v6 with no errors. A four-handoff routing-header
+egress guest delivered on KASAN base and dropped at the combined limit
+on KASAN v6, with the recursion-limit diagnostic.
 
-> diff --git a/mm/mlock.c b/mm/mlock.c
-> index 0e9d8c1101525..c56e4abd31d91 100644
-> --- a/mm/mlock.c
-> +++ b/mm/mlock.c
+ include/linux/netdevice.h      | 36 ++++++++++++++++++++++++++++++++--
+ include/linux/netdevice_xmit.h |  1 +
+ include/net/dropreason-core.h  |  5 ++---
+ include/net/ip6_tunnel.h       | 13 +++++++++---
+ net/core/dev.c                 |  8 ++++++--
+ net/ipv4/ip_tunnel_core.c      | 13 +++++++++---
+ net/ipv6/exthdrs.c             | 18 +++++++++++++++--
+ 7 files changed, 79 insertions(+), 15 deletions(-)
 
-[ ... ]
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index 6c0c38d8884a4..e5dd58fd8bb92 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -3705,9 +3705,15 @@ static inline int dev_recursion_level(void)
+ 	return this_cpu_read(softnet_data.xmit.recursion);
+ }
+ 
++static inline int dev_rthdr_recursion_level(void)
++{
++	return __this_cpu_read(softnet_data.xmit.rthdr_recursion);
++}
++
+ static inline bool dev_xmit_recursion(void)
+ {
+-	return unlikely(__this_cpu_read(softnet_data.xmit.recursion) >
++	return unlikely(__this_cpu_read(softnet_data.xmit.recursion) +
++			__this_cpu_read(softnet_data.xmit.rthdr_recursion) >
+ 			XMIT_RECURSION_LIMIT);
+ }
+ 
+@@ -3720,15 +3726,31 @@ static inline void dev_xmit_recursion_dec(void)
+ {
+ 	__this_cpu_dec(softnet_data.xmit.recursion);
+ }
++
++static inline void dev_rthdr_recursion_inc(void)
++{
++	__this_cpu_inc(softnet_data.xmit.rthdr_recursion);
++}
++
++static inline void dev_rthdr_recursion_dec(void)
++{
++	__this_cpu_dec(softnet_data.xmit.rthdr_recursion);
++}
+ #else
+ static inline int dev_recursion_level(void)
+ {
+ 	return current->net_xmit.recursion;
+ }
+ 
++static inline int dev_rthdr_recursion_level(void)
++{
++	return current->net_xmit.rthdr_recursion;
++}
++
+ static inline bool dev_xmit_recursion(void)
+ {
+-	return unlikely(current->net_xmit.recursion > XMIT_RECURSION_LIMIT);
++	return unlikely(current->net_xmit.recursion +
++			current->net_xmit.rthdr_recursion > XMIT_RECURSION_LIMIT);
+ }
+ 
+ static inline void dev_xmit_recursion_inc(void)
+@@ -3740,6 +3762,16 @@ static inline void dev_xmit_recursion_dec(void)
+ {
+ 	current->net_xmit.recursion--;
+ }
++
++static inline void dev_rthdr_recursion_inc(void)
++{
++	current->net_xmit.rthdr_recursion++;
++}
++
++static inline void dev_rthdr_recursion_dec(void)
++{
++	current->net_xmit.rthdr_recursion--;
++}
+ #endif
+ 
+ void __netif_schedule(struct Qdisc *q);
+diff --git a/include/linux/netdevice_xmit.h b/include/linux/netdevice_xmit.h
+index 286ae5a6101e8..c80147149243b 100644
+--- a/include/linux/netdevice_xmit.h
++++ b/include/linux/netdevice_xmit.h
+@@ -10,6 +10,7 @@ struct net_device;
+ 
+ struct netdev_xmit {
+ 	u16 recursion;
++	u8  rthdr_recursion;
+ 	u8  more;
+ #ifdef CONFIG_NET_EGRESS
+ 	u8  skip_txqueue;
+diff --git a/include/net/dropreason-core.h b/include/net/dropreason-core.h
+index 903d6a3a0ff19..95e5faad5c41f 100644
+--- a/include/net/dropreason-core.h
++++ b/include/net/dropreason-core.h
+@@ -608,9 +608,8 @@ enum skb_drop_reason {
+ 	/** @SKB_DROP_REASON_PSP_OUTPUT: PSP output checks failed */
+ 	SKB_DROP_REASON_PSP_OUTPUT,
+ 	/**
+-	 * @SKB_DROP_REASON_RECURSION_LIMIT: Dead loop on virtual device, e.g. a
+-	 * tunnel whose route to its remote end goes out of the tunnel device
+-	 * itself.
++	 * @SKB_DROP_REASON_RECURSION_LIMIT: Recursion limit reached in a
++	 * virtual device or IPv6 routing header receive path.
+ 	 */
+ 	SKB_DROP_REASON_RECURSION_LIMIT,
+ 	/**
+diff --git a/include/net/ip6_tunnel.h b/include/net/ip6_tunnel.h
+index d1f0a427e9c82..0ac2631e31cdc 100644
+--- a/include/net/ip6_tunnel.h
++++ b/include/net/ip6_tunnel.h
+@@ -156,11 +156,18 @@ static inline void ip6tunnel_xmit(struct sock *sk, struct sk_buff *skb,
+ 				  struct net_device *dev, u16 ip6cb_flags)
+ {
+ 	int pkt_len, err;
++	bool rthdr_limit;
+ 
+-	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT)) {
++	rthdr_limit = dev_rthdr_recursion_level() && dev_xmit_recursion();
++	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT ||
++		     rthdr_limit)) {
+ 		if (dev) {
+-			net_crit_ratelimited("Dead loop on virtual device %s, fix it urgently!\n",
+-					     dev->name);
++			if (rthdr_limit)
++				net_crit_ratelimited("Recursion limit reached on virtual device %s\n",
++						     dev->name);
++			else
++				net_crit_ratelimited("Dead loop on virtual device %s, fix it urgently!\n",
++						     dev->name);
+ 			DEV_STATS_INC(dev, tx_errors);
+ 		}
+ 		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
+diff --git a/net/core/dev.c b/net/core/dev.c
+index fc8b79d604ce5..a2a8db78eb219 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -5122,8 +5122,12 @@ int __dev_queue_xmit(struct sk_buff *skb, struct net_device *sb_dev)
+ 	} else {
+ 		/* Recursion is detected! It is possible unfortunately. */
+ recursion_alert:
+-		net_crit_ratelimited("Dead loop on virtual device %s (net %llu), fix it urgently!\n",
+-				     dev->name, dev_net(dev)->net_cookie);
++		if (dev_rthdr_recursion_level() && dev_xmit_recursion())
++			net_crit_ratelimited("Recursion limit reached on virtual device %s (net %llu)\n",
++					     dev->name, dev_net(dev)->net_cookie);
++		else
++			net_crit_ratelimited("Dead loop on virtual device %s (net %llu), fix it urgently!\n",
++					     dev->name, dev_net(dev)->net_cookie);
+ 
+ 		rc = -ENETDOWN;
+ 	}
+diff --git a/net/ipv4/ip_tunnel_core.c b/net/ipv4/ip_tunnel_core.c
+index 6c2855adff289..e4f65a9ce0519 100644
+--- a/net/ipv4/ip_tunnel_core.c
++++ b/net/ipv4/ip_tunnel_core.c
+@@ -57,11 +57,18 @@ void iptunnel_xmit(struct sock *sk, struct rtable *rt, struct sk_buff *skb,
+ 	struct net_device *dev = skb->dev;
+ 	struct iphdr *iph;
+ 	int err;
++	bool rthdr_limit;
+ 
+-	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT)) {
++	rthdr_limit = dev_rthdr_recursion_level() && dev_xmit_recursion();
++	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT ||
++		     rthdr_limit)) {
+ 		if (dev) {
+-			net_crit_ratelimited("Dead loop on virtual device %s (net %llu), fix it urgently!\n",
+-					     dev->name, dev_net(dev)->net_cookie);
++			if (rthdr_limit)
++				net_crit_ratelimited("Recursion limit reached on virtual device %s (net %llu)\n",
++						     dev->name, dev_net(dev)->net_cookie);
++			else
++				net_crit_ratelimited("Dead loop on virtual device %s (net %llu), fix it urgently!\n",
++						     dev->name, dev_net(dev)->net_cookie);
+ 			DEV_STATS_INC(dev, tx_errors);
+ 		}
+ 		ip_rt_put(rt);
+diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+index 843f78d2c6c08..b24980011fbbe 100644
+--- a/net/ipv6/exthdrs.c
++++ b/net/ipv6/exthdrs.c
+@@ -368,6 +368,20 @@ static void seg6_update_csum(struct sk_buff *skb)
+ 			   (__be32 *)addr);
+ }
+ 
++static void ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
++				 struct inet6_dev *idev)
++{
++	if (dev_xmit_recursion()) {
++		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
++		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
++		return;
++	}
++
++	dev_rthdr_recursion_inc();
++	dst_input(skb);
++	dev_rthdr_recursion_dec();
++}
++
+ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ {
+ 	struct inet6_skb_parm *opt = IP6CB(skb);
+@@ -473,7 +487,7 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 		goto looped_back;
+ 	}
+ 
+-	dst_input(skb);
++	ipv6_rthdr_dst_input(skb, net, idev);
+ 
+ 	return -1;
+ }
+@@ -639,7 +653,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 		goto looped_back;
+ 	}
+ 
+-	dst_input(skb);
++	ipv6_rthdr_dst_input(skb, net, idev);
+ 
+ 	return -1;
+ }
+-- 
+2.43.0
 
-> @@ -341,6 +342,7 @@ static int mlock_pte_range(pmd_t *pmd, unsigned long =
-addr,
->  {
->  	struct vm_area_struct *vma =3D walk->vma;
->  	const bool lock =3D walk->private;
-> +	const bool wait_migration =3D lock && !compaction_allow_unevictable();
->  	spinlock_t *ptl;
->  	pte_t *start_pte, *pte;
->  	pte_t ptent;
-> @@ -348,13 +350,22 @@ static int mlock_pte_range(pmd_t *pmd, unsigned lon=
-g addr,
->  	unsigned int step =3D 1;
->  	unsigned long start =3D addr;
-> =20
-> +retry:
->  	ptl =3D pmd_trans_huge_lock(pmd, vma);
->  	if (ptl) {
-> -		if (!pmd_present(*pmd))
-> +		const pmd_t pmdval =3D pmdp_get(pmd);
-> +
-> +		if (!pmd_present(pmdval)) {
-> +			if (wait_migration && pmd_is_migration_entry(pmdval)) {
-> +				spin_unlock(ptl);
-> +				pmd_migration_entry_wait(vma->vm_mm, pmd);
-> +				goto retry;
-> +			}
->  			goto out;
-> -		if (is_huge_zero_pmd(*pmd))
-> +		}
-> +		if (is_huge_zero_pmd(pmdval))
->  			goto out;
-> -		folio =3D pmd_folio(*pmd);
-> +		folio =3D pmd_folio(pmdval);
->  		if (folio_is_zone_device(folio))
->  			goto out;
->  		if (lock)
-> @@ -366,14 +377,21 @@ static int mlock_pte_range(pmd_t *pmd, unsigned lon=
-g addr,
-> =20
->  	start_pte =3D pte_offset_map_lock(vma->vm_mm, pmd, addr, &ptl);
->  	if (!start_pte) {
-> -		walk->action =3D ACTION_AGAIN;
-> -		return 0;
-> +		if (pmd_none(pmdp_get_lockless(pmd)))
-> +			return 0;
-> +		goto retry;
->  	}
-> =20
->  	for (pte =3D start_pte; addr !=3D end; pte++, addr +=3D PAGE_SIZE) {
->  		ptent =3D ptep_get(pte);
-> -		if (!pte_present(ptent))
-> -			continue;
-> +		if (!pte_present(ptent)) {
-> +			if (!wait_migration ||
-> +			    !pte_is_migration_entry(ptent))
-> +				continue;
-> +			pte_unmap_unlock(start_pte, ptl);
-> +			migration_entry_wait(vma->vm_mm, pmd, addr);
-> +			goto retry;
-> +		}
 
-[Severity: Medium]
-Can calling pmd_migration_entry_wait() and migration_entry_wait() here sleep
-in TASK_UNINTERRUPTIBLE while holding exclusive mmap_write_lock and
-vma_start_write(vma)?
-
-mlock_vma_pages_range() holds mmap_write_lock and write-locks the VMA across
-walk_page_range_vma().  Both wait helpers sleep via io_schedule() in
-softleaf_entry_wait_on_locked(), stalling other threads in the mm (such as
-concurrent page faults or oom_reaper) and blocking SIGKILL until it finishe=
-s.
-
-This also regresses non-ONFAULT mlock() and mlockall(MCL_CURRENT) when
-compact_unevictable_allowed is 0, since do_mlock() previously dropped
-mmap_write_lock before __mm_populate() waited on migration entries under
-mmap_read_lock.
-
-In addition, the goto retry paths bypass cond_resched() at the end of
-mlock_pte_range() and do not check fatal_signal_pending(), so repeated
-retries when entries clear before sleeping or are installed by non-compacti=
-on
-migration (such as CMA) can loop without rescheduling.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216041725.3378=
-564-1-chenwandun1@gmail.com?part=3D3
