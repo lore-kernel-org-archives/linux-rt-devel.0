@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530687;
-	b=2sbJRDTLi0B9vpzK918Pn2yr3FXfHtIGSgyOpgMq6/txHv5chdS9E116gEri9DYl1CLw
-	 TurzTyO0NwyMD5GvTtNtMaTqTgcVoM6faDT3uD4kzDHZLpmZoBDBmMfzIbvIyRH/foDYL
-	 YbVHoNKsOHdgsmRDGCZXW+/h3E9g2xQo8g7npg05c4YL1H3LlOs0r4NlUTX5T/a6Rx8dd
-	 KVte23qDJPiOlIdgHtFOgVxqOmI+jq8cRcpSZFGKEVxmlzh54gQb0FrknEtcQR85yW8zn
-	 WGqmZhU0BDQ820OepCMuSgMIN657AoyL6/RYtMkdPd3Lgz6rpMLFtFPe7TmLj0Ec14g==
+	t=1797530688;
+	b=MN94l1n6/TSN+6Xh6VUcZGVsEP7Acz035I1XKBTZMpsmGEfFGR2IP1KMERW3VwgM5xv0
+	 wkloed8RHsuH+/WuLeN+4ffulnqvv/RsscgNJ1fsJAGtDY/24c07d8+tz4iDQb8ftZRvc
+	 nILhZ55ZkGeeXVQztU7thTUW7Nsbovy/OftuGUBd1uDc4Mc1euwRE+BKV+AKqNQnl9PLZ
+	 eo/+ztjALRsjm4BDKfX7DMWEO+HbgQ6lh0kvh9Iy0ANSs6BKLv2C3VJU8v/dCU96NSX2j
+	 DX5r3suGhUfPvU9xxhlxrMLUIuzxaNG7h9QFp/78SloVYwpQDOb2bSPlPYqH7F9kafw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530687;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530688;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lFhNLjb7jTuIF5nLSCsAB3LkxH7zGuHX/69d6h8j9Vs=;
-	b=OIbMz88/UekOGSvabjIHaizhhq6l7BRJJQ/Z5lo7BTwGi6000p+LdIFX8apdai5svE59
-	 wvdMZLHm3jcGwDiqfoDE5y0hzVTKPrMqb3DfRVkqNYIlow3yFIodRgguaEYEZBcii4Ai6
-	 C65PbK9ROUBKWa54BeQqlwIB6zpca0bU/8G4Jt4q1DXkIDxbNeCqcoaglG6u58KMVn2nv
-	 H4d30XllZdcuxs5uzJqC8lLPShwmpt6NqhmKF/ppMRMkiLSm6OyZGcwjv2ZIOMKo/+Sno
-	 YIY6C1gNANAlNCj1Sfar5EWbaUbHpoiTtGjFWHcX3/5IpqGJ/4BGBSc5MhV8OVYgcvw==
+	bh=FsJeYeRnsziCxYWeMTQNQo5KFMdYGRZjA/r8pSOPzEs=;
+	b=5mt3MC5z6K+dk9nONJFpVkQNLpl7ByJ//dsUBcSbS72CbQOyOqaxnYHRYg5V9fcL0Fc8
+	 eEF39vcu6CZXQ8UK/p5cRTf8iT3bv4h2hUS+5lwDMJyEn2ZT+mEzPceuhxIw2dYj/OHGp
+	 4PHv38zKNqkS7v9yS+NqZlmyqIYKEYTyJsGvUmVWLX0e9OoyEj8vQcRDLAj874hqW/L2e
+	 z3zY3xuZYbKKUA9RH7o4KF1VeGtBB7NCA7sIN05hEYsxA+4NxCI6kYD5yR21RG1fYv2oB
+	 X9mg8Vj8J46qOG1acRUDz6DXj0VHllmetAgVrOaTYqG4cm/DNrNOlYqY6qa1x30oMlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5bdKXG0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFo26wqI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBD4606A33E;
-	Thu, 17 Dec 2026 18:04:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C621606A68E;
+	Thu, 17 Dec 2026 18:04:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5bdKXG0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 015061F008B3;
-	Thu, 17 Dec 2026 18:04:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFo26wqI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA2231F000E7;
+	Thu, 17 Dec 2026 18:04:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530687;
-	bh=lFhNLjb7jTuIF5nLSCsAB3LkxH7zGuHX/69d6h8j9Vs=;
+	s=k20260515; t=1797530688;
+	bh=FsJeYeRnsziCxYWeMTQNQo5KFMdYGRZjA/r8pSOPzEs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B5bdKXG06/SiWLjnZt1EGlLGTAKHuf/WVZZqPoAxci7qdseZGDvfAkgKWjrBAAAmH
-	 9Dg+FG0j6qDSg7QEKOYJckWwq5H83s0Ki8wHCtJRBWARuOBJ5VzZxHDUHvz65+U12q
-	 JxDMMTP2T0q+3SpG1vXOYaKbQHefTtPV85SNuJvPJTNGmpIb2YYNvBXgt0mTRlgw9B
-	 jH9Fzb2eyWDoeBvbZFwAaZLNUBfzr9BhO8u8clAOuj40Wq60ghPfK0HabIFHXMqJTa
-	 CmWpdWtDlpcUo6f/JA96oHayCT9hePEfEYapwai1FJh4/84Hdjar9gMwmSfDvCuXLR
-	 i+CNsQIVgbTUQ==
-Message-ID: <sashiko-outbox-275861@kernel.org>
+	b=LFo26wqIMstbKszJ60F5EXINswOmf9462cFCrekP4/0L10TYSlvgB3BnI/TPn7hLO
+	 cO0L941Tv/Izf4++GOI1kFKy8xbH0++Nw0w+9OUqO2tqNNCxkhCb0OVmt1QECOLe+5
+	 d5YoI1DSaRRe5CUX1IwPWgsazTYy0/rcQsDBxUFOeXvb4SUiUSInuQlPJnmKchAnqF
+	 hFRpQtqOsEHhRbTziB+AOPWL1AAPTqeDq3ADhic5JrtDwchDVvU2JW2kX+AF3ppTGZ
+	 dlHNYdubAqPyB4Tj8uP1jFm851Z23aE1hAMxG+za4ueticJdeE2xYcoxmLkXjEieMI
+	 JsRIXrNO1czYA==
+Message-ID: <sashiko-outbox-275862@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 6/8] net: xilinx: tsn: add the endpoint RX
+Subject: Re: [PATCH net-next v5 7/8] net: xilinx: tsn: add the endpoint TX
  data path
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Srinivas Neeli" <srinivas.neeli@amd.com>
 Cc: devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261216-patches_v2_external-v5-6-94be9c41fec7@amd.com>
+In-Reply-To: <20261216-patches_v2_external-v5-7-94be9c41fec7@amd.com>
 References: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
- <20261216-patches_v2_external-v5-6-94be9c41fec7@amd.com>
+ <20261216-patches_v2_external-v5-7-94be9c41fec7@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,237 +61,244 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 18:04:46 +0000
+Date: Thu, 17 Dec 2026 18:04:47 +0000
 
 Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] net: xilinx: tsn: dmaengine_terminate_sync() races with
-  unquiesced RX channels
-- [Medium] net: xilinx: tsn: ep_rx_refill() on RX DMA error resets MCDMA
-  with active BDs
-- [Medium] net: xilinx: tsn: ep_dma_rx_cb() ignores s2mm_status SOF/EOF
-  in metadata[0]
-- [Medium] net: xilinx: tsn: ep_rx_refill() holds rx_lock over full
-  refill and MMIOs
-- [Medium] net: xilinx: tsn: permanent RX stall after MCDMA error
-  interrupt
-- [Low] net: xilinx: tsn: per-packet atomic ndev->stats contention in
-  ep_dma_rx_cb()
+- [Medium] net: xilinx: tsn: zero-len skb triggers dma_map_sg() warn in
+  ep_start_xmit()
+- [Medium] net: xilinx: tsn: excessive IRQ-off tx_lock use on TX hot
+  path
+- [Medium] net: xilinx: tsn: ep_start_xmit() ignores 512-segment MCDMA
+  pool limit
+- [Medium] net: xilinx: tsn: missing TX DMA error recovery and
+  ndo_tx_timeout
+- [Medium] net: xilinx: tsn: ep_stop() fails to drain ep_start_xmit()
+  after TX terminate
+- [Low] net: xilinx: tsn: spurious TX timestamp on submit failure in
+  ep_start_xmit()
 --
 
-commit ee09b4a40c311523d5065adcd5dcad24e981abf3
+commit a73ad1590eeac696c820c9ac640c15a94f1d3aae
 Author: Srinivas Neeli <srinivas.neeli@amd.com>
 
-net: xilinx: tsn: add the endpoint RX data path
+net: xilinx: tsn: add the endpoint TX data path
 
-This commit adds the endpoint RX path, posting RX buffers on open,
-reaping and refilling descriptors from the dmaengine completion
-callback, and synchronizing RX refill with teardown using a closing flag
-and per-channel lock.
+This commit implements the endpoint transmit path, mapping outgoing frames
+to scatterlists, submitting them to per-queue MCDMA TX channels, and
+handling TX completions and queue stop/wake flow control.
 
 > diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c b/drivers/ne=
 t/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-> index 52d2da04a5d88..7993bd597b91b 100644
+> index 7993bd597b91b..65d52fce1ff21 100644
 > --- a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
 > +++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
 
 [ ... ]
 
-> +static bool ep_rx_refill(struct xlnx_tsn_ep_dma_chan *xchan, bool arm_ti=
-mer)
-> +{
-> +	int avail, i;
-> +
-> +	scoped_guard(spinlock_bh, &xchan->rx_lock) {
-> +		if (READ_ONCE(xchan->ep->closing))
-> +			return false;
-> +
-> +		avail =3D CIRC_SPACE(xchan->ring_head, READ_ONCE(xchan->ring_tail),
-> +				   xchan->ring_size);
-> +		for (i =3D 0; i < avail; i++) {
-> +			if (ep_rx_submit_desc(xchan))
-> +				break;
-> +			dma_async_issue_pending(xchan->chan);
-> +		}
-
-[Severity: Medium]
-Can holding xchan->rx_lock across the full refill loop and calling
-dma_async_issue_pending() on every iteration stall RX callbacks and
-amplify MMIO overhead?
-
-On ep_open() or after a refill-timer recovery, avail is 127.  Issuing on
-iteration 0 arms MCDMA with a coalesce threshold of 1 while
-spin_lock_bh(&xchan->rx_lock) remains held for the remaining 126
-allocations, DMA mappings, and per-descriptor MMIO bursts in
-xilinx_mcdma_start_transfer().
-
-If a frame arrives during that fill, ep_dma_rx_cb() runs in softirq on
-another CPU and spins on xchan->rx_lock until the entire ring is
-refilled.  Because xilinx_mcdma_start_transfer() only updates the
-coalesce threshold when chan->desc_pendingcount <=3D
-XILINX_MCDMA_COALESCE_MAX (24), issuing once after >24 descriptors (or
-without holding rx_lock across the full refill) would avoid the
-redundant per-descriptor issue_pending calls.
-
-> +
-> +		if (i > 0 || xchan->ring_head !=3D READ_ONCE(xchan->ring_tail))
-> +			return true;
-> +
-> +		if (arm_timer)
-> +			mod_timer(&xchan->rx_refill_timer,
-> +				  jiffies + EP_RX_REFILL_RETRY);
-> +	}
-
-[Severity: Medium]
-Will an MCDMA RX error interrupt leave the RX queue permanently stalled
-here?
-
-In drivers/dma/xilinx/xilinx_dma.c, xilinx_mcdma_irq_handler() sets
-chan->err =3D true on XILINX_MCDMA_IRQ_ERR_MASK, but only calls
-xilinx_dma_complete_descriptor() when XILINX_MCDMA_IRQ_IOC_MASK is also
-set, and that helper stops at the first BD without
-XILINX_DMA_BD_COMP_MASK.
-
-On an error-only interrupt (or an errored BD without the completion
-bit), no descriptor moves to done_list and ep_dma_rx_cb() never runs.
-The stranded in-flight BDs keep ring_head !=3D ring_tail, so
-rx_refill_timer is never armed, xilinx_mcdma_start_transfer() returns
-early while chan->err is set, and the RX queue stops receiving without
-incrementing error counters until the interface is cycled down and up.
-
-[ ... ]
-
-> +static void ep_dma_rx_cb(void *data, const struct dmaengine_result *resu=
+> @@ -311,8 +317,155 @@ static void ep_dma_rx_cb(void *data, const struct d=
+maengine_result *result)
+>  	ep_rx_refill(xchan, true);
+>  }
+> =20
+> +static void ep_dma_tx_cb(void *data, const struct dmaengine_result *resu=
 lt)
 > +{
 
 [ ... ]
 
-> +	if (result->result !=3D DMA_TRANS_NOERROR) {
-> +		if (net_ratelimit())
-> +			dev_warn(ep->dev, "RX DMA transfer error %d\n",
-> +				 result->result);
+> +	scoped_guard(spinlock_irqsave, &xchan->tx_lock) {
+> +		skbuf_dma =3D ep_get_desc(xchan,
+> +					xchan->ring_tail & (xchan->ring_size - 1));
+> +		if (!skbuf_dma || !skbuf_dma->skb)
+> +			return;
 > +
-> +		dev_kfree_skb_any(skb);
-> +		DEV_STATS_INC(ndev, rx_dropped);
-> +		DEV_STATS_INC(ndev, rx_errors);
-> +		goto submit_new;
+> +		skb =3D skbuf_dma->skb;
+> +		sgl =3D skbuf_dma->sgl;
+> +		sg_len =3D skbuf_dma->sg_len;
+> +
+> +		dma_unmap_sg(xchan->dma_dev, sgl, sg_len, DMA_TO_DEVICE);
+> +
+> +		skbuf_dma->skb =3D NULL;
+> +		WRITE_ONCE(xchan->ring_tail, xchan->ring_tail + 1);
 > +	}
 
 [Severity: Medium]
-Does jumping to submit_new on DMA_TRANS_READ_FAILED reset MCDMA while
-pre-reset descriptors are still on chan->active_list?
+Does xchan->tx_lock need to be held with IRQs disabled across
+dma_unmap_sg() here and twice per packet in ep_start_xmit()?
 
-When an RX error sets chan->err =3D true, remaining in-flight descriptors
-stay on chan->active_list.  Calling ep_rx_refill() from ep_dma_rx_cb()
-invokes xilinx_dma_tx_submit() under spin_lock_bh(&xchan->rx_lock),
-which calls xilinx_dma_chan_reset() and asserts a core-wide MCDMA soft
-reset (polling up to 1 second in atomic context) without draining
-active_list.
+The descriptor at ring_tail cannot be reused until ring_tail advances, so
+dma_unmap_sg() does not need tx_lock; holding spinlock_irqsave across
+cache maintenance or IOMMU teardown adds IRQ-off latency and blocks
+ep_start_xmit() on every completion.
 
-ep_rx_refill() then calls dma_async_issue_pending() ->
-xilinx_mcdma_start_transfer(), which skips programming CDESC because
-active_list is still non-empty and restarts DMA with CDESC left at 0.
-That strands the prior RX SKBs, desynchronizes ring_tail, and wedges
-sibling TX and RX channels; scheduling asynchronous
-terminate-and-recover work instead of refilling inline would avoid this.
+In ep_start_xmit(), the network stack already serializes per-queue TX via
+txq->_xmit_lock (without NETIF_F_LLTX), so the first tx_lock section
+around CIRC_SPACE() and netif_txq_try_stop() is redundant.  The second
+wraps dmaengine_submit(), which in xilinx_dma_tx_submit() nests chan->lock
+and can run xilinx_dma_chan_reset() (polling atomically for up to 1 second
+when chan->err is set) with IRQs disabled.
+
+Updating ring_head and netdev_tx_sent_queue() before dmaengine_submit(),
+similar to xilinx_axienet_main.c, avoids tx_lock on the TX hot path.
 
 [ ... ]
 
-> +	/* MCDMA metadata: [0] =3D status, [1] =3D sideband (TID/TDEST/TUSER), =
-[2..] =3D app */
-> +	tuser =3D metadata[1] & TSN_TUSER_MASK;
-> +	rx_len =3D ep->max_frm_size - result->residue;
+> +	if (unlikely(result->result !=3D DMA_TRANS_NOERROR)) {
+> +		DEV_STATS_INC(ndev, tx_errors);
+> +		dev_kfree_skb_any(skb);
+> +	} else {
+> +		DEV_STATS_INC(ndev, tx_packets);
+> +		DEV_STATS_ADD(ndev, tx_bytes, len);
+> +		dev_consume_skb_any(skb);
+> +	}
 
 [Severity: Medium]
-Should ep_dma_rx_cb() check the RXSOF and RXEOF bits in metadata[0]
-before passing the skb to __netif_rx()?
+Can an AXI MCDMA TX error permanently wedge a queue or desynchronize
+xchan->ring_tail?
 
-xilinx_dma_complete_descriptor() completes each RX BD solely on
-XILINX_DMA_BD_COMP_MASK without checking framing bits.  If a frame
-larger than ep->max_frm_size (1522 bytes) reaches the S2MM channel,
-MCDMA splits it across consecutive BDs that each complete with
-DMA_TRANS_NOERROR.
+When xilinx_mcdma_irq_handler() sets chan->err,
+xilinx_mcdma_start_transfer() stops starting transfers and
+xilinx_dma_complete_descriptor() breaks at the first incomplete BD, so
+ep_dma_tx_cb() never runs to advance ring_tail or wake a stopped queue.
+Without an ndo_tx_timeout callback in ep_netdev_ops to terminate the
+channel, drain skb_ring, and reset the subqueue, a stopped TX queue stays
+wedged until the interface is brought down and back up.
 
-Because metadata[0] (s2mm_status) is ignored, the first BD is delivered
-truncated and the continuation BD starts mid-payload with the MAC1 or
-MAC2 port_id, passing the length and port_id checks and entering the
-stack via eth_type_trans() as a standalone Ethernet frame.  Dropping any
-BD that does not have both SOF and EOF set would prevent truncated
-frames and L2 frame smuggling.
+Even if a later ep_start_xmit() triggers xilinx_dma_chan_reset(),
+abandoned descriptors that never invoke ep_dma_tx_cb() break the 1:1 FIFO
+assumption here, causing later completions to unmap and free the wrong skb
+and skew BQL accounting.
 
 [ ... ]
 
-> +	DEV_STATS_INC(ndev, rx_packets);
-> +	DEV_STATS_ADD(ndev, rx_bytes, rx_len);
+>  static netdev_tx_t ep_start_xmit(struct sk_buff *skb, struct net_device =
+*ndev)
+>  {
+
+[ ... ]
+
+> +	sg_init_table(skbuf_dma->sgl, sg_len);
+> +	ret =3D skb_to_sgvec(skb, skbuf_dma->sgl, 0, skb->len);
+> +	if (ret < 0)
+> +		goto err_drop_skb;
+> +	sg_len =3D ret;
+> +
+> +	nents =3D dma_map_sg(xchan->dma_dev, skbuf_dma->sgl, sg_len, DMA_TO_DEV=
+ICE);
+> +	if (!nents)
+> +		goto err_drop_skb;
+
+[Severity: Medium]
+Can a zero-length skb trigger a WARN_ON_ONCE() in __dma_map_sg_attrs()?
+
+A TC egress BPF program calling bpf_skb_change_tail(skb, 0, 0) on a raw
+AF_PACKET frame can deliver an skb with skb->len =3D=3D 0 to ep_start_xmit(=
+).
+skb_to_sgvec() returns 0, which passes the ret < 0 check and calls
+dma_map_sg() with sg_len =3D=3D 0, hitting WARN_ON_ONCE() in
+__dma_map_sg_attrs().  Checking ret <=3D 0 avoids mapping an empty
+scatterlist.
+
+> +
+> +	dma_tx_desc =3D dmaengine_prep_slave_sg(xchan->chan, skbuf_dma->sgl,
+> +					      nents, DMA_MEM_TO_DEV,
+> +					      DMA_PREP_INTERRUPT);
+> +	if (!dma_tx_desc)
+> +		goto err_unmap_sg;
+
+[Severity: Medium]
+Can multi-fragment scatter-gather traffic exhaust the MCDMA hardware
+descriptor pool and silently drop frames here?
+
+ep_start_xmit() only stops the TX queue based on the 64-slot software
+ring, allowing up to 62 frames in flight regardless of fragment count.
+Each AXI MCDMA channel only allocates 512 hardware BD segments
+(XILINX_DMA_NUM_DESCS), so 29 in-flight frames with 18 scatterlist entries
+exhaust the pool before the software ring fills.
+
+When xilinx_mcdma_prep_slave_sg() runs out of segments,
+dmaengine_prep_slave_sg() returns NULL and ep_start_xmit() drops the frame
+with NETDEV_TX_OK instead of stopping the queue to apply backpressure.
+Tracking in-flight scatterlist segments against the channel's BD pool
+would stop the queue before dmaengine_prep_slave_sg() fails.
+
+[ ... ]
+
+> +	skb_tx_timestamp(skb);
+> +
+> +	spin_lock_irqsave(&xchan->tx_lock, flags);
+> +	cookie =3D dmaengine_submit(dma_tx_desc);
+> +	if (dma_submit_error(cookie)) {
+> +		spin_unlock_irqrestore(&xchan->tx_lock, flags);
+> +		skbuf_dma->skb =3D NULL;
+> +		goto err_unmap_sg;
+> +	}
 
 [Severity: Low]
-Could this use per-CPU netdev stats instead of
-DEV_STATS_INC()/DEV_STATS_ADD() on the RX hot path?
+Can this deliver a spurious software TX timestamp when dmaengine_submit()
+fails?
 
-Each MCDMA channel gets its own IRQ and tasklet in
-xilinx_dma_chan_probe(), so ep_dma_rx_cb() can run concurrently across
-CPUs on up to 8 RX queues.  Updating legacy ndev->stats executes two
-global atomic_long RMWs on a shared cacheline per packet and wraps at
-32 bits on 32-bit ARM.
-
-Per-CPU statistics such as NETDEV_PCPU_STAT_DSTATS (dev_dstats_rx_add())
-or NETDEV_PCPU_STAT_TSTATS (dev_sw_netstats_rx_add()) do not require
-NAPI and work directly from dmaengine completion callbacks.
+skb_tx_timestamp() immediately queues the timestamp onto the socket error
+queue, so if dmaengine_submit() returns an error and the frame is dropped
+at err_unmap_sg, userspace still receives a TX timestamp for a packet that
+was never submitted.  Calling skb_tx_timestamp() after dma_submit_error()
+succeeds, while still holding xchan->tx_lock, avoids both the false
+timestamp and a concurrent free from ep_dma_tx_cb().
 
 [ ... ]
 
-> @@ -212,8 +417,21 @@ static void ep_free_dma_chan(struct xlnx_tsn_ep_dma_=
-chan *chan)
->  	if (!chan)
->  		return;
+> @@ -343,10 +496,17 @@ static int ep_open(struct net_device *ndev)
+>  static int ep_stop(struct net_device *ndev)
+>  {
+>  	struct xlnx_tsn_ep *ep =3D netdev_priv(ndev);
+> +	unsigned int i;
 > =20
-> -	if (chan->chan)
-> +	if (chan->chan) {
-> +		if (!chan->is_tx) {
-> +			/* ep_stop() sets closing before teardown. Take rx_lock
-> +			 * so any refill that already passed the closing check
-> +			 * finishes and no later one submits or arms the timer,
-> +			 * then shut down the timer so it cannot be rearmed
-> +			 * before the channel is freed.
-> +			 */
-> +			spin_lock_bh(&chan->rx_lock);
-> +			spin_unlock_bh(&chan->rx_lock);
-> +			timer_shutdown_sync(&chan->rx_refill_timer);
-> +		}
+> -	netif_tx_disable(ndev);
+>  	WRITE_ONCE(ep->closing, true);
+> +	netif_tx_disable(ndev);
+> +	for (i =3D 0; i < ep->num_tx_queues; i++)
+> +		dmaengine_terminate_sync(ep->tx_chans[i]->chan);
 > +
->  		dmaengine_terminate_sync(chan->chan);
-> +	}
+> +	netif_tx_stop_all_queues(ndev);
+>  	ep_exit_dmaengine(ep);
 
 [Severity: Medium]
-Can dmaengine_terminate_sync() here race with ep_rx_refill() on other RX
-channels that have not been quiesced yet?
+Can netif_tx_stop_all_queues() leave an in-flight ep_start_xmit() running
+across ep_exit_dmaengine()?
 
-CPU0 (ep_stop)                    CPU1 (RX channel 0)
-ep_exit_dmaengine()               ep_rx_refill()
-  ep_free_dma_chan(tx_chans[0])     spin_lock_bh(&rx_lock)
-    dmaengine_terminate_sync()      READ_ONCE(ep->closing) =3D=3D false
-      xilinx_dma_chan_reset()
-        DMACR.RESET (core-wide)     dma_async_issue_pending()
-                                      writes shared S2MM CHEN/DMACR
-                                        <-- race
+CPU0 (tx cb)           CPU1 (ep_stop/open)       CPU2 (xmit)
+__netif_txq_completed_wake()
+  ep->closing =3D=3D false
+                       ep->closing =3D true
+                       netif_tx_disable()
+                       dmaengine_terminate_sync()
+  netif_tx_wake_queue()
+                                                 HARD_TX_LOCK()
+                                                 ep_start_xmit()
+                       netif_tx_stop_all_queues()
+                       ep_exit_dmaengine()
+                         ep->tx_chans =3D NULL
+                       ...
+                       ep_open()
+                         ep->closing =3D false
+                                                 READ_ONCE(ep->closing)
+                                                 ep->tx_chans[queue]
+                                                   <-- NULL deref
 
-xilinx_dma_terminate_all() halts the shared S2MM direction via
-DMACR.RUNSTOP and asserts a core-wide DMACR.RESET in
-xilinx_dma_chan_reset().  In ep_exit_dmaengine(), all TX channels (and
-earlier RX channels) terminate before later RX channels run their
-rx_lock barrier and timer_shutdown_sync().  The same ordering issue
-occurs on the err_free_chans unwind path in ep_init_dmaengine() when a
-higher-indexed RX channel terminates before already-armed lower-indexed
-RX channels are quiesced.
+A completion that read ep->closing as false before ep_stop() can wake a
+stopped queue after the initial netif_tx_disable(), letting a
+qdisc-bypassing sender such as generic_xdp_tx() enter ep_start_xmit()
+before netif_tx_stop_all_queues() sets DRV_XOFF.  Because
+netif_tx_stop_all_queues() does not acquire txq->_xmit_lock, ep_stop()
+frees ep->tx_chans without draining that sender, and a subsequent
+ep_open() clears ep->closing before ep_init_dmaengine() allocates
+ep->tx_chans.
 
-This races core-wide reset and shared S2MM halt against concurrent
-writes to shared S2MM CHEN/DMACR registers, risking 1-second atomic
-busy-wait timeouts, chan->err =3D true, or re-enabling S2MM mid-reset.
-Draining rx_lock and calling timer_shutdown_sync() across all allocated
-RX channels before calling dmaengine_terminate_sync() on any TX or RX
-channel would prevent this.
+Calling netif_tx_disable(ndev) instead of netif_tx_stop_all_queues(ndev)
+after dmaengine_terminate_sync() acquires each txq->_xmit_lock and drains
+any ep_start_xmit() that entered on a re-woken queue.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-patches_v2=
-_external-v5-0-94be9c41fec7@amd.com?part=3D6
+_external-v5-0-94be9c41fec7@amd.com?part=3D7
