@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512674;
-	b=ye4/SlBYxSy5++HPsdGt6QIawQVCRWXgZR4tHiuaLHkHswgooQ7yMY84g+qNIbjMFcWk
-	 67t9+5LownvAWrHrMcmn0T4bZWBMOiKUjhh8MC0KsZCdYmn/EVFnm7TlBpU301uQ5G1HS
-	 6zUHQF5y8SGxf+U0KSl9zEWqC9EVYniaF6ajEy1gxZby1hSZM/+kDemRpAXNDhGtTWSA9
-	 8hhrSkxnHVJOfaxcA7ktfuipyuyLgkh83rdrYeWwhsJ1tFFVWFzCrKzpw2UU2nK38t3so
-	 YRJirRJTo0c+TghDmKF/H26nWVS4PztvMhg15Ww7i6NY/EgwBcYWjv51MRtuOCBYjvQ==
+	t=1797512682;
+	b=BDQS8N2oC/5bUK0N1r9LEUthpyF+GK8CtIGJh+GgaoRB6KUWsVRUIHNPGlPM8/B41/8S
+	 5MaxJI2zJAfiT0i9zs0xk9LFF02YbrXkUoSuCWoKimPsQRuOpMRNAZPQTIWJMjZ1j9Jul
+	 vVaOxVHlKxWQ806xVbI4tofLH3DzcDTOomNIuHJtskt04OttzS+0OGBqPiT2onMcWvyUa
+	 B0P7zTN0eCcXFuocJ4zke3RdM7Te2ZPP9PsjneXlMDmngeZBeRYmVnW7r9c6Q53lNLPhe
+	 A0uh1rFHdu51Q2Np8rHu4UZ+wNRRwY6cThKmiXgmTo7J8oKIMYeMYZ6kEzoT8NjSl6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512682;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TpTITuVuRRUWleDk3aLZKGuxo5LRrReR1dnlM1XJi5k=;
-	b=JnyrmNtcV+v+2BTYkKw3acqyIu2dE+w2pNEAhkBX20ydxVhUkEzwmb8hBeFLvgTN/Eih
-	 WuRllccGwzqg0T8rFZAK7qfnTI+NuKhaRYbBvQ3QzktDs6q3xUpG2tl3YSRkCFzzbl0zZ
-	 2xwhnN6eAQuDR+WF2hTQo2MappSBtPZOoRbqADe9phIa6INm5p+N+9twjkqPAehIgwrIl
-	 7snN27y/e8y4KFZsAyGH3SyMaf/PpURy8reaggSse0S2LSqfr37JEk1KBC/bigo1YQ5xB
-	 zMKoG1ogAaYhjdcWrPtFI+mZ5o7vI6pnCpbX6VUOWhAaxZ+grM9+tXObJSpcU/8l3UQ==
+	bh=YERRwo46tvd6AKkeipoe2OOgGkXK7GF0v85i5oyzpIY=;
+	b=Mf1heJitsfYhgZ9nscIropPvo4Cd8sM0Y4r4+S7hp+WMCOCXHRHPN4hOdAfReyEIwEZL
+	 lmAddJYekcWrdCytFk9s75s04mPU+BHdtfEFneu33Gyd7wpJJROUuAcEhFV9GZDA6KMoW
+	 jJXmuUVnBCbXpAISzwBzJv98a+o5+vJ8tyCT8mKxnKAwjvOZUyQsZB3z4DgnQeCcnSRl6
+	 8aXZw7RomNkAmY7CIQleIBH5C6sdQhZBA0PYe1OJ4o5yA2qdWjZ4yCbTGHqkemf5KHFUA
+	 43P/d8pAh+husMH86Y8db+nnfS3KQDLRRqlAFxp9ZINb9pnkeBlGQOedG8ETz8nCP0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S9C8bRE/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cm3bUrxT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FFE606A323;
-	Thu, 17 Dec 2026 13:04:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D26F606A31D;
+	Thu, 17 Dec 2026 13:04:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9C8bRE/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EFF21F00936;
-	Thu, 17 Dec 2026 13:04:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cm3bUrxT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EDE11F01565;
+	Thu, 17 Dec 2026 13:04:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512673;
-	bh=TpTITuVuRRUWleDk3aLZKGuxo5LRrReR1dnlM1XJi5k=;
+	s=k20260515; t=1797512682;
+	bh=YERRwo46tvd6AKkeipoe2OOgGkXK7GF0v85i5oyzpIY=;
 	h=From:To:Cc:Subject:Date;
-	b=S9C8bRE/lF9IKMIoVznklvnrA9RmgxJKWA+LF59O87AA6UbBkLfQj6WgYLOS6/DgF
-	 YGdxO4nbk9ZXPbsyTUmcjnOQFbpKTHtdD/JpYfLm2irrV9hbmPREUEwuUBDP9BvkyU
-	 REIhE3Xs/UZ3M+c42NQu+8TQ95KTn8cDj5DfLQ/0aM6LDNk+7PIlA6spoxKSw2PTM6
-	 tjF64HDLhdYU6OdEtZEcff9EdebeF1Jiq7NoRgSVHmEww4owUzjVOrcMcInABO+aEU
-	 l3+t6t0AkPXqWvxzclh0OCYdTi4pyTS1jU5+2RVj/NwYa/YeWD1QRqe5dEcTIfJZcE
-	 jvfaUd4fdwkow==
+	b=Cm3bUrxTFZawpm+Ukg3q41XLKsqD+V5Ieg+xCuTPHa8E7Pj39uFYh6/Je7YwrH9wP
+	 LWwGb7jNnQoVOGFAtX+tYzWtA+RhPKDdC5w0Zi08dj7CImTz5J+rAuvPKfb2CBQYYV
+	 B0KFtIKotiYhgiUC1VzSX1Job4mPKRO6wLGt950duYwi1g3UIkMfs60nsidP5zGIkL
+	 /rpv6Zv7vuL3ByLmzd3Eddg0UzrBVPzic98D0ybxz/B5NZ0C6re+ZGPV157oHV/0C1
+	 hbNeeYrAyTb9JGSsJQ2HX8YnqtA37EalbRIqdSc4pSYsTVQZ4YgzsMn3ZRKUj89Bzy
+	 72JLILtxE3awg==
 From: Sasha Levin <sashal@kernel.org>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
+To: Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
 	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Clark Williams <clrkwllms@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
 	linux-rt-devel@lists.linux.dev,
-	Yauhen Kharuzhy <jekhor@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-rtc@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] rtc: mxc: fix recursive locking of irq_lock in the alarm interrupt
-Date: Thu, 17 Dec 2026 08:04:31 -0500
-Message-ID: <20261217130431.2742015-1-sashal@kernel.org>
+	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
+	xen-devel@lists.xenproject.org,
+	linux-pci@vger.kernel.org
+Subject: [PATCH] xen/pcifront: make sh_info_lock a raw spinlock
+Date: Thu, 17 Dec 2026 08:04:39 -0500
+Message-ID: <20261217130440.2742547-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
@@ -69,46 +66,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The interrupt handler takes rtc->irq_lock and, when the alarm has fired,
-calls mxc_rtc_irq_enable() to turn the alarm interrupt off.
-mxc_rtc_irq_enable() takes rtc->irq_lock again. This happens on every
-alarm interrupt, which also covers the update interrupts the RTC core
-emulates with the alarm, so setting a wake alarm or running hwclock is
-enough to get there.
+Reading or writing the config space of a passed-through device in a Xen
+PV guest through sysfs (lspci, or any user reading
+/sys/bus/pci/devices/*/config, which is world readable) goes through
+pci_user_read_config_*() or pci_user_write_config_*(). Those hold the
+raw pci_lock with interrupts disabled and call pcifront_bus_read() or
+pcifront_bus_write(), which take sh_info_lock in do_pci_op(). That is a
+spinlock_t, so on PREEMPT_RT it is a sleeping lock taken in atomic
+context, and it can really block, because do_pci_op() is also called
+without pci_lock from the lockless config accessors and the MSI paths.
+On other kernels lockdep reports an invalid wait context on the first
+such access when PROVE_RAW_LOCK_NESTING is enabled, which is the default
+on x86 with PROVE_LOCKING.
 
-On PREEMPT_RT the handler runs in a thread and irq_lock is a sleeping
-lock, so the irq thread blocks forever on a lock it holds itself. The
-RTC interrupt is never handled again and every later user of irq_lock,
-such as a read of /dev/rtc0 or arming an alarm, hangs. On other kernels
-the SoCs that use this driver (i.MX27, i.MX31) are uniprocessor, so it
-does not hang, but lockdep reports recursive locking, or DEBUG_SPINLOCK
-reports spinlock recursion when lockdep is off.
-
-Clear the alarm interrupt enable bit directly in the handler, under the
-lock it already holds.
+Make sh_info_lock a raw_spinlock_t. The section it protects copies the
+request to the shared page, notifies the backend and polls the event
+channel with hypercalls, may print and may queue the AER work. None of
+that sleeps. Without PREEMPT_RT the section already runs with interrupts
+disabled, and under pci_lock it does so on PREEMPT_RT as well.
 
 Found with slockdep.
 
-Fixes: c92182ee0b5a ("drivers/rtc/rtc-mxc.c: make alarm work")
+Fixes: 956a9202cd12 ("xen-pcifront: Xen PCI frontend driver.")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/rtc/rtc-mxc.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/pci/xen-pcifront.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/rtc/rtc-mxc.c b/drivers/rtc/rtc-mxc.c
-index f91b0994b715f..c4654678774d9 100644
---- a/drivers/rtc/rtc-mxc.c
-+++ b/drivers/rtc/rtc-mxc.c
-@@ -200,7 +200,8 @@ static irqreturn_t mxc_rtc_interrupt(int irq, void *dev_id)
- 	if (status & RTC_ALM_BIT) {
- 		events |= (RTC_AF | RTC_IRQF);
- 		/* RTC alarm should be one-shot */
--		mxc_rtc_irq_enable(&pdev->dev, RTC_ALM_BIT, 0);
-+		writew(readw(ioaddr + RTC_RTCIENR) & ~RTC_ALM_BIT,
-+		       ioaddr + RTC_RTCIENR);
- 	}
+diff --git a/drivers/pci/xen-pcifront.c b/drivers/pci/xen-pcifront.c
+index b8f2921cc253f..62ed0f7760802 100644
+--- a/drivers/pci/xen-pcifront.c
++++ b/drivers/pci/xen-pcifront.c
+@@ -46,7 +46,7 @@ struct pcifront_device {
+ 	int irq;
  
- 	if (status & PIT_ALL_ON)
+ 	/* Lock this when doing any operations in sh_info */
+-	spinlock_t sh_info_lock;
++	raw_spinlock_t sh_info_lock;
+ 	struct xen_pci_sharedinfo *sh_info;
+ 	struct work_struct op_work;
+ 	unsigned long flags;
+@@ -117,7 +117,7 @@ static int do_pci_op(struct pcifront_device *pdev, struct xen_pci_op *op)
+ 	unsigned int irq = pdev->irq;
+ 	s64 ns, ns_timeout;
+ 
+-	spin_lock_irqsave(&pdev->sh_info_lock, irq_flags);
++	raw_spin_lock_irqsave(&pdev->sh_info_lock, irq_flags);
+ 
+ 	memcpy(active_op, op, sizeof(struct xen_pci_op));
+ 
+@@ -167,7 +167,7 @@ static int do_pci_op(struct pcifront_device *pdev, struct xen_pci_op *op)
+ 
+ 	err = op->err;
+ out:
+-	spin_unlock_irqrestore(&pdev->sh_info_lock, irq_flags);
++	raw_spin_unlock_irqrestore(&pdev->sh_info_lock, irq_flags);
+ 	return err;
+ }
+ 
+@@ -711,7 +711,7 @@ static struct pcifront_device *alloc_pdev(struct xenbus_device *xdev)
+ 
+ 	INIT_LIST_HEAD(&pdev->root_buses);
+ 
+-	spin_lock_init(&pdev->sh_info_lock);
++	raw_spin_lock_init(&pdev->sh_info_lock);
+ 
+ 	pdev->evtchn = INVALID_EVTCHN;
+ 	pdev->irq = -1;
 -- 
 2.53.0
 
