@@ -1,103 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494358;
-	b=XbP0njm1td8wmAHlkPwvf3GNM5gYNpy0V+pa/NOWX1xyNG/balL8Lxk3HAkaoJ9qVzj1
-	 UR2gXowjznToz2I7Rf+h4+dxICTBwDR3BETOmfudzxgmY/m5UwwWmvHuNs7IOJ5WVds8a
-	 JlIlsm+g3DZVgoei4Q5kBmSre/gpK4+XtT5mLkjCihglOCo0pjAbozr94moRGVR8X7TeJ
-	 IrQddexxuEgcqE/erLIsj7oOvKTp3SdBPRai42CRCNkqo4jrII8lJtWx2SJjG0EvJHTOs
-	 BIJdphqqMpcz1Ki/Gi6WFrtjG4PZv31vfuqE80ZwwQe9qp7yGpz/SFx9H9xuwQAXxZQ==
+	t=1797495979;
+	b=CjfbGVb2B8tBB4D1lfjx+UxqOM9REC50cvSdY+bmwAAIaBrDEDgFKx20ViR3i0Y0ZTDv
+	 yUfPF5apPhg6NPHGYGafiuSBCHlganDGe1ExnABCMJhsCte2pc91BK27BRhJtqY6sA3fW
+	 7yITWPazBibkS05MyZ3mW/mxiqC9NSsJyObzRPKQVk2OktHH52v86pPEjfoRDxWFdKrUN
+	 zFTKhHavA5aPMhZiXlKoEd7HGraMSEHj+oFddzHo2imYbOI76bouLx/CO0SsBhufgnR42
+	 s+2Y3SG+tnfsKDOStwk0/zfcfMK1V0J2PFb0DhUJSaWDURoPQe5RQoK2xDPexdi5syA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494358;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495979;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vaM7Jiil/0gHxhNsHHaOHPbsKm7lfwI72lLMQOb0go8=;
-	b=1yXXcHOsVasNuiTWpKgALeaMdoLS63umbxzg9WmuAjzmjs4+NeHKvlsTvK8xEu6d9kYv
-	 TEV9fD2bK1+3zT0xp3boTXafFZ1F+Vuae9xT0QJtMSj2iYZVOMsGRHJRnthA35gs6jCTx
-	 sj0/Eh6Suw4PwBmlk+JJHF3FP8btuLfexEri8vBJxx3LZoy1QU2obA3vVOd6RyZxsauES
-	 X7zKmvvo0Dy5IO5qJ9gkH9SVhksI/vm44++InsmhW/3AqUhIJX+xywYervHd0bDVWwBXL
-	 HngqaHzQdZBFopRwFfbWUrAiQcI4UlZAwComGN73HcDG2fqum55R9HxNJsy8V29uqtw==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=ILCey6IgaHfDMiCgdRAO4xJv+PPPYT2051vSc2NDARo=;
+	b=slRxzu9AA99bUreYLhGx62Z1DHjFcAsTNe34uMwIxZQt2HM/vdhgpTDoOY5afGuXqVl/
+	 NP64eGwMAFC9QuQ3FaJwe/mFFvvyi2ZRLMl3I3jEo4DdZhbGkAVqGRrUhqYSR/GGSeTHl
+	 HwZw8NksE7RVoByRr+oSdwW6FDddLBftyz9U4nklmF8eT651OTmAwK8BUr4rHQjfkptyq
+	 5AAxsYQWGmC/YZDbFZZzj2LvWn+Zm+amwE/IZwdJNTJfWX8Om6IL9uXOWkseFuOOeTdlQ
+	 1URcSKOVrWwmcj9u0ZzYInbyI1MoVx3QBz7rMxuK18fymLwNMFoTISq3vFZxUrmpmpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OnhH0pYt;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lyEuMkhX;
+	arc=none smtp.remote-ip=74.125.227.128
+Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DDCF606A329
-	for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 07:59:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DDCF606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1F7606A329
+	for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 08:26:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A1F7606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OnhH0pYt
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso327999f8f.2
-        for <linux-rt-devel@lists.linux.dev>; Wed, 16 Dec 2026 23:59:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lyEuMkhX
+Received: by mail-pj2-f0.google.com with SMTP id d9443c01a7336-2f54b9ec1f1so2038915ad.1
+        for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 00:26:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797494356; x=1798099156; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vaM7Jiil/0gHxhNsHHaOHPbsKm7lfwI72lLMQOb0go8=;
-        b=OnhH0pYtLj3ktxKg2MGU+df7GFdEngU9G2zkuN6M4gBM7hoCwVhQy4AvScuFNjYagv
-         AodJkX1fZefQ1O68dcgKFJ7WuVitOkHnxlfpfjp02zp7c4c5kg3CyAoe52eyoI2Pzz2R
-         c6MeEvTQvLwYDw2w/sDRWNyRb5+B+w739+89s4ab5j/SSoaR/EKpNAPvZICXr4nBbzwt
-         LGm8kpE2/2fqcepQMfA1JOfag0l7izHuZtJwatIv0Gc23L7CbTymd0ilUAwwX6UGuzqa
-         FGEts0YlGXkJdOHGzqzX5keF9CsiR/KYDIR370tPAcRbQH6SntT8B9G//i2m7g1+fYll
-         9U7w==
+        d=gmail.com; s=20260707; t=1797495979; x=1798100779; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ILCey6IgaHfDMiCgdRAO4xJv+PPPYT2051vSc2NDARo=;
+        b=lyEuMkhXeMz1notGdZBHthu8eJqcGU/a9M41PIyc/0CqvqLKSAfyAcumhFwiEHceH6
+         oAisdJEm1w30BJro44knLzf4clivn9q0uHCx8BJa6WhhLmL9WjVbhy+yBVCH+T8EZoc/
+         h/q8O6OLBuT8UY3xnKc1ePkoZqQWzh5D55SXuvH9q1UDKjVQZk6GOICURVhcLHghjkmq
+         IY7xEkZ0q/n2Kc+pI+LnesSxQUS4ArTo/j72dBGfLUmQndzdvfURSCIXNawiyE6BJgrB
+         6QDo3jI2axygA+Bun9Qua/r0mx7AwFHTjUbAdnPc5MDEjCfCVeeeuluvGten5+IU65gt
+         NaBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797494356; x=1798099156;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vaM7Jiil/0gHxhNsHHaOHPbsKm7lfwI72lLMQOb0go8=;
-        b=WhQuYIm8QPvWKUxehlHYpI98PPThhuVrvWredF4SH5bvugWizF5ju8zwkN4wdpDC5q
-         ObDSVDUmlHeKQgf67os5+EZpj68s/F7EHxlvASD624rGHRcN/Zd3I9VvIhqFMJNNZuSv
-         ShZEdwjFjV+Kcwy+V511MPOEJZ3cVdZ3Zz4fCiBKOR/zbSznjWS4r28kfpcpptfjdBXy
-         fY6yw4h4FQFYn71RjIUWxsminQ+8XL2EhMIhSteK5yrBXAktiTnvMEKhTQ9AmEt30IQa
-         23yWZ2YYB1EF4rL37UGJrBfttLDRrHBwOHSnMSwGDiBkPS1WRP7GWG5LvTZQu1p4DPJe
-         XpHw==
-X-Forwarded-Encrypted: i=1; AL+hErEqe3GBcFM9uGLGTI3TS8e5aF28VWDiSe0QifPniBVPfFEW2/CcOyrMh5Mm2n5xmJFOp9bp7WzY8Xzr+u/QiQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEH1Yx5j6Sm9r5HkzWpBGFsSnCKcn4iNayUOmjMev19MTpIpA+i
-	+BxBTM8kWTA7Ym5MGQbftOx1wrDCXIyaNSUe96JMhaL+vcUfAWp0+S+O
-X-Gm-Gg: AZFdTZdQQSJZ+PWY9koAudhufnAM+5HBQ/X6AoPPYJY4nwXHOdPi8VAUVpHPVh/hpWl
-	juJ3c1Ob4743Egr2+Y0u+utuvvNKoShqADwYeXFpY1p9bS8yj+/uZxBEPNBv8byonro964NTkUI
-	SNMM+XqXJtbIvaaefKacgnFoRT0lu4Pu5eR8GnhcYbx//x7J6t2YCe+j9Ai/K/dKLSSbGyB5cg9
-	gmyJliCWHubZvedq2nPtAqiVc9zT7ZH1JPuhwX5gdC7G7Q8h7WDL3AYo2QoUXzPejwh0bJIguyo
-	GrqR+h0F1HE2Ylz39Ea/S3SwkJL7MSuy0ozcecK0LouAytqZ+WXDLVZmXSxTHEfwCVgixZrocPp
-	CZ+oorzEhlte5cdbSimbmYSi9N1HZY80X3aPQPUdYQpLdxc1DVA6SQ849ruiKN2tt97O4J/f1IO
-	v69sq+lB9kGv5gtdBRzLwbZSmUTKVFXA+aHdSCUmkujpjOEnbQ9Hub3xM6zy2V4tKXnRfSEvGuS
-	XB3YYMdE4iNjRh7gjdkjjnB3WKe8iv7/rmWlhRkTDLxjL08xeBggGy5aQs+gU8wlxlG1n1qmLrD
-	rM0vJWMUMsMSCV9STPSvTHo+PvCNp4XONiOaHd97Wfl8CBxoov93pZDvrNqfG10=
-X-Received: by 2002:a5d:5d86:0:b0:4a8:647c:f963 with SMTP id ffacd0b85a97d-4ec1efbf6e7mr1995918f8f.51.1797494356048;
-        Wed, 16 Dec 2026 23:59:16 -0800 (PST)
-Received: from shan-YTG-XXX.. ([64.118.158.203])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ab0csm11590756f8f.7.2026.12.16.23.59.11
+        d=1e100.net; s=20260707; t=1797495979; x=1798100779;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ILCey6IgaHfDMiCgdRAO4xJv+PPPYT2051vSc2NDARo=;
+        b=26O1OPox60ZAXMO0HawVseDkaN2UFClzYdpLXIwZYfGbmyCoXGS1/Pyjm+6MiqJ/a6
+         3vlT6xtSBniikSiIIR1tOEHVCmX1SldYNev2HKsiI2vbaTkPPxIsthtP8E9gQfD5V4tR
+         jip6XrbqfnBtznisAlLfr9jTqYTiydFIcEN8DkHvpWainmCW2bPBOMDeOeQw6HmUDjy5
+         /LM/DIeANOzu3Q3aIbkrqzvSbrezUbWc77SdobW1caQOuSbwdFTJb9eyA1yYKPWwIJgm
+         sVaHRqlaJI3ll2p7hH/A8veJGi0TgyAhbf3aF+sRiIV0jIP7L64WPykUt+CKG6/28RsX
+         yamg==
+X-Forwarded-Encrypted: i=1; AL+hErGyno4nXO5iX1dMZ+TBQbeNrn/JJt1UbP14LyDvU0YB6ykJLevyTUpX2253izh57Xv4bJGw9VAGUuibtWva1Q==@lists.linux.dev
+X-Gm-Message-State: AB4q+uH0sMrT8U8k3jmVn+kCrijukld5vjoF7Vn6xgU4e/c4a9qwJuEq
+	wQdb39I02fOKNQmLkY8G7sMneEBMWeeyirCDk7A30ygm45BTGfUtligZ
+X-Gm-Gg: AZFdTZc43iBDBjMj6a4VbPbwdvxQlphksCrxZiHwWuX2mnkWb8pVY2QZvHb+54cJzK7
+	M9MkYHQ9XyB4yFFkyfC6BJ/8NXXlK8xFXLlIf3wNMbWnbwS3dy8QnkzHjZ6tuC04N2ql4AMNxKV
+	XUWoWLbyl0cH27SngRqaeccMfx/4k1SPsb74BNe96V4fjXRjP6idKc3e1p2JaW4bAYYwpCTBKdw
+	3Gsp/D8gkXiTrzlANeFN4wkiBCSgzb6t6BQGC0tmiObVYMnTXvsYddW5jfZfnTTYvmUkDp0Rno1
+	WIZuRp49Rsg8enwnhYjjIwMxPlTKxnmMlVWeLUNMeCgEzJd7+ToSZWWs/S/qaJjpsVO2H0Y39Px
+	yBNJEuJPgvuCsc3NWW9r3RHasTQtE2FBxWxOt2XHZizMJbviIDQUwHENBA0AtWei+AZZAG5Rph2
+	pqQETPEMQ6dLOmCIkwUd+0TXLZRtRvtH1GlFiZd/hufuB6XTaX3v4io3BezxrO4oFwAj5nBgf3t
+	eYa247V24ZAPrBr/rqziP527M7//zgfIjW/mJ6z1diLI/RbEruAqhZCSmN1e3qmDHJUaVA43Bvv
+	NYP5JH7Rawq+BHmtBmtakTSqRsuTu2R9BKwBewrNO8PlggZaFw==
+X-Received: by 2002:a17:903:44c5:b0:2f0:ea79:1278 with SMTP id d9443c01a7336-2f548c72a23mr8132125ad.24.1797495978593;
+        Thu, 17 Dec 2026 00:26:18 -0800 (PST)
+Received: from PC-Lenovo ([122.11.210.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a563a5sm72394945ad.28.2026.12.17.00.26.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:59:15 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: tglx@kernel.org
-Cc: tsbogend@alpha.franken.de,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	radu@rendec.net,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	paulburton@kernel.org,
-	paul@crapouillou.net,
-	maz@kernel.org,
-	linux-mips@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: [PATCH v5] irqchip/ingenic-tcu: Use direct MMIO access in IRQ path
-Date: Thu, 17 Dec 2026 15:59:09 +0800
-Message-ID: <20261217075909.392373-1-shanshanzhang711@gmail.com>
+        Thu, 17 Dec 2026 00:26:16 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:26:00 +0800
+From: Wandun Chen <chenwandun1@gmail.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: david@kernel.org, vbabka@kernel.org, rostedt@goodmis.org, 
+	hannes@cmpxchg.org, akpm@linux-foundation.org, bigeasy@linutronix.de, 
+	clrkwllms@kernel.org, hughd@google.com, Alexander.Krabler@kuka.com, liam@infradead.org, 
+	rppt@kernel.org, mhocko@suse.com, mingo@redhat.com, peterz@infradead.org, 
+	juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, 
+	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
+	surenb@google.com, brendan.jackman@linux.dev, ziy@nvidia.com, 
+	matthew.brost@intel.com, joshua.hahnjy@gmail.com, byungchul@sk.com, gourry@gourry.net, 
+	apopple@nvidia.com, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
+	riel@surriel.com, harry@kernel.org, lance.yang@linux.dev, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v3 0/3] mm: avoid migration stalls when accessing mlocked
+ memory
+Message-ID: <ayOcXUJWS-kO382R@PC-Lenovo>
+References: <20261216041725.3378564-1-chenwandun1@gmail.com>
+ <ayKeXJm8JEflohvJ@gremlin>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -107,222 +107,61 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayKeXJm8JEflohvJ@gremlin>
 
-The TCU irq_chip callbacks call regmap_write() with gc->lock held.
-This nests the spinlock_t of the syscon regmap inside a raw spinlock,
-which violates the rules checked by CONFIG_PROVE_RAW_LOCK_NESTING.
+On Wed, Dec 16, 2026 at 03:03:33PM +0000, Lorenzo Stoakes (ARM) wrote:
+> Sigh. NAK. This is annoying.
+> 
+> Firstly, it's -rc7 and the v2 was last sent in July. And it's right before
+> the holidays.
 
-The cascade handler only reads the interrupt flags and mask. The
-callbacks set or clear individual bits by writing to separate set
-and clear registers. None of these accesses needs a read-modify-write
-on a register shared with other TCU drivers.
+Happy holidays, Lorenzo.
 
-Use the generic irqchip MMIO helpers for these accesses and leave
-the shared regmap to the other TCU drivers. The mask callback now
-does the same as irq_gc_mask_disable_reg(), so use it directly.
+Let's continue the technical discussion after the holidays.
 
-I found this by static analysis and have no runtime trace.
-
-Fixes: 9536eba03ec7 ("irqchip: Add irq-ingenic-tcu driver")
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
-Hi Thomas and Sebastian,
-
-Sorry for the delay. I missed the guard_chained_irq() conversion
-when I prepared v4. Thanks for pointing this out.
-
-Changes in v5:
-- Rebase on tip irq/drivers and keep guard_chained_irq().
-- Move the declaration of base below that of tcu.
-- Explain the lock nesting and how I found it.
-
-Changes in v4:
-- Use irq_gc_mask_disable_reg(), drop the MFD_SYSCON selection and
-  update the TCU documentation.
-- Clarify the cascade handler's locking context.
-
-Changes in v3:
-- Correct the subject prefix and capitalization.
-
-Changes in v2:
-- Access the IRQ registers directly instead of publishing another
-  regmap for the shared TCU node.
-
-Previous version:
-https://lore.kernel.org/all/20261211020457.496198-1-shanshanzhang711@gmail.com/
-
- Documentation/arch/mips/ingenic-tcu.rst |  6 ++-
- drivers/irqchip/Kconfig                 |  1 -
- drivers/irqchip/irq-ingenic-tcu.c       | 54 +++++++++----------------
- 3 files changed, 23 insertions(+), 38 deletions(-)
-
-diff --git a/Documentation/arch/mips/ingenic-tcu.rst b/Documentation/arch/mips/ingenic-tcu.rst
-index 2ce4cb1314dc..22fe0663290f 100644
---- a/Documentation/arch/mips/ingenic-tcu.rst
-+++ b/Documentation/arch/mips/ingenic-tcu.rst
-@@ -64,8 +64,10 @@ watchdog     drivers/watchdog/jz4740_wdt.c
- ===========  =====
- 
- Because various functionalities of the TCU that belong to different drivers
--and frameworks can be controlled from the same registers, all of these
--drivers access their registers through the same regmap.
-+and frameworks can be controlled from the same registers, most of these
-+drivers access their registers through the same regmap. The interrupt
-+controller maps the registers directly to avoid taking the regmap lock
-+while holding the generic IRQ chip's raw spinlock.
- 
- For more information regarding the devicetree bindings of the TCU drivers,
- have a look at Documentation/devicetree/bindings/timer/ingenic,tcu.yaml.
-diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
-index 639c4c26d194..e798815fd56b 100644
---- a/drivers/irqchip/Kconfig
-+++ b/drivers/irqchip/Kconfig
-@@ -433,7 +433,6 @@ config INGENIC_TCU_IRQ
- 	bool "Ingenic JZ47xx TCU interrupt controller"
- 	default MACH_INGENIC
- 	depends on MIPS || COMPILE_TEST
--	select MFD_SYSCON
- 	select GENERIC_IRQ_CHIP
- 	help
- 	  Support for interrupts in the Timer/Counter Unit (TCU) of the Ingenic
-diff --git a/drivers/irqchip/irq-ingenic-tcu.c b/drivers/irqchip/irq-ingenic-tcu.c
-index 0cd0c74e2fc2..4a0db2cf2823 100644
---- a/drivers/irqchip/irq-ingenic-tcu.c
-+++ b/drivers/irqchip/irq-ingenic-tcu.c
-@@ -9,12 +9,10 @@
- #include <linux/irqchip.h>
- #include <linux/irqchip/chained_irq.h>
- #include <linux/mfd/ingenic-tcu.h>
--#include <linux/mfd/syscon.h>
-+#include <linux/of_address.h>
- #include <linux/of_irq.h>
--#include <linux/regmap.h>
- 
- struct ingenic_tcu {
--	struct regmap *map;
- 	struct clk *clk;
- 	struct irq_domain *domain;
- 	unsigned int nb_parent_irqs;
-@@ -26,13 +24,12 @@ static void ingenic_tcu_intc_cascade(struct irq_desc *desc)
- 	struct irq_chip *irq_chip = irq_data_get_irq_chip(&desc->irq_data);
- 	struct irq_domain *domain = irq_desc_get_handler_data(desc);
- 	struct irq_chip_generic *gc = irq_get_domain_generic_chip(domain, 0);
--	struct regmap *map = gc->private;
--	uint32_t irq_reg, irq_mask;
-+	u32 irq_reg, irq_mask;
- 	unsigned long bits;
- 	unsigned int i;
- 
--	regmap_read(map, TCU_REG_TFR, &irq_reg);
--	regmap_read(map, TCU_REG_TMR, &irq_mask);
-+	irq_reg = irq_reg_readl(gc, TCU_REG_TFR);
-+	irq_mask = irq_reg_readl(gc, TCU_REG_TMR);
- 
- 	guard_chained_irq(irq_chip, desc);
- 
-@@ -47,37 +44,23 @@ static void ingenic_tcu_gc_unmask_enable_reg(struct irq_data *d)
- {
- 	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
- 	struct irq_chip_type *ct = irq_data_get_chip_type(d);
--	struct regmap *map = gc->private;
- 	u32 mask = d->mask;
- 
- 	guard(raw_spinlock)(&gc->lock);
--	regmap_write(map, ct->regs.ack, mask);
--	regmap_write(map, ct->regs.enable, mask);
-+	irq_reg_writel(gc, mask, ct->regs.ack);
-+	irq_reg_writel(gc, mask, ct->regs.enable);
- 	*ct->mask_cache |= mask;
- }
- 
--static void ingenic_tcu_gc_mask_disable_reg(struct irq_data *d)
--{
--	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
--	struct irq_chip_type *ct = irq_data_get_chip_type(d);
--	struct regmap *map = gc->private;
--	u32 mask = d->mask;
--
--	guard(raw_spinlock)(&gc->lock);
--	regmap_write(map, ct->regs.disable, mask);
--	*ct->mask_cache &= ~mask;
--}
--
- static void ingenic_tcu_gc_mask_disable_reg_and_ack(struct irq_data *d)
- {
- 	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
- 	struct irq_chip_type *ct = irq_data_get_chip_type(d);
--	struct regmap *map = gc->private;
- 	u32 mask = d->mask;
- 
- 	guard(raw_spinlock)(&gc->lock);
--	regmap_write(map, ct->regs.ack, mask);
--	regmap_write(map, ct->regs.disable, mask);
-+	irq_reg_writel(gc, mask, ct->regs.ack);
-+	irq_reg_writel(gc, mask, ct->regs.disable);
- }
- 
- static int __init ingenic_tcu_irq_init(struct device_node *np,
-@@ -86,19 +69,19 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
- 	struct irq_chip_generic *gc;
- 	struct irq_chip_type *ct;
- 	struct ingenic_tcu *tcu;
--	struct regmap *map;
-+	void __iomem *base;
- 	unsigned int i;
- 	int ret, irqs;
- 
--	map = device_node_to_regmap(np);
--	if (IS_ERR(map))
--		return PTR_ERR(map);
-+	base = of_iomap(np, 0);
-+	if (!base)
-+		return -ENOMEM;
- 
- 	tcu = kzalloc_obj(*tcu);
--	if (!tcu)
-+	if (!tcu) {
-+		iounmap(base);
- 		return -ENOMEM;
--
--	tcu->map = map;
-+	}
- 
- 	irqs = of_property_count_elems_of_size(np, "interrupts", sizeof(u32));
- 	if (irqs < 0 || irqs > ARRAY_SIZE(tcu->parent_irqs)) {
-@@ -127,19 +110,19 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
- 	gc = irq_get_domain_generic_chip(tcu->domain, 0);
- 	ct = gc->chip_types;
- 
-+	gc->reg_base = base;
- 	gc->wake_enabled = IRQ_MSK(32);
--	gc->private = tcu->map;
- 
- 	ct->regs.disable = TCU_REG_TMSR;
- 	ct->regs.enable = TCU_REG_TMCR;
- 	ct->regs.ack = TCU_REG_TFCR;
- 	ct->chip.irq_unmask = ingenic_tcu_gc_unmask_enable_reg;
--	ct->chip.irq_mask = ingenic_tcu_gc_mask_disable_reg;
-+	ct->chip.irq_mask = irq_gc_mask_disable_reg;
- 	ct->chip.irq_mask_ack = ingenic_tcu_gc_mask_disable_reg_and_ack;
- 	ct->chip.flags = IRQCHIP_MASK_ON_SUSPEND | IRQCHIP_SKIP_SET_WAKE;
- 
- 	/* Mask all IRQs by default */
--	regmap_write(tcu->map, TCU_REG_TMSR, IRQ_MSK(32));
-+	irq_reg_writel(gc, IRQ_MSK(32), TCU_REG_TMSR);
- 
- 	/*
- 	 * On JZ4740, timer 0 and timer 1 have their own interrupt line;
-@@ -172,6 +155,7 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
- 	irq_domain_remove(tcu->domain);
- err_free_tcu:
- 	kfree(tcu);
-+	iounmap(base);
- 	return ret;
- }
- IRQCHIP_DECLARE(jz4740_tcu_irq, "ingenic,jz4740-tcu", ingenic_tcu_irq_init);
-
-base-commit: 50116671ec4397e3d1cc6b90599b32afc8c2de33
--- 
-2.43.0
-
+Thanks,
+Wandun
+> 
+> Secondly, you don't give any numbers or actual use-cases to back anything
+> up.
+> 
+> Thirdly, I reviewed the v2 and asked for a bunch of things, and you've not
+> done them. That's just really not how you do upstream, Wandun.
+> 
+> For one you've kept the sysctl that I argued against strongly (...!)
+> 
+> It feels like you've just gone off and reworked this arbitrarily, ignoring
+> most of the substantive community feedback, and given how limited that time
+> is that's very annoying.
+> 
+> The fact you talk about PTL locks somehow implying VMA stabilisation
+> also suggests a worrying lack of understanding here.
+> 
+> And getting Claude to look at this, there's a ton of problems too,
+> i.e. this version is just broken right now.
+> 
+> As a result, please read
+> https://docs.kernel.org/process/generated-content.html :
+> 
+> 	"If tools permit you to generate a contribution automatically, expect
+> 	 additional scrutiny in proportion to how much of it was generated.
+> 
+> 	As with the output of any tooling, the result may be incorrect or
+> 	inappropriate. You are expected to understand and to be able to
+> 	defend everything you submit.
+> 
+> 	If you are unable to do so, then do not submit the resulting changes.
+> 
+> 	If you do so anyway, maintainers are entitled to reject your series
+> 	without detailed review."
+> 
+> Either way, do please refrain from resending this until next cycle at the
+> earliest, and then only as an RFC _with feedback addressed properly_.
+> 
+> And ensure you have your own end-to-end understanding of this work, as
+> above, I am concerned that you do not.
+> 
+> --
+> Cheers, Lorenzo
