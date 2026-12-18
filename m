@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617314;
-	b=cvkF1lzvkfzCkxOeedrHhk0VuWTa6/S4ZHahvMmt1befDU/lkTx4ohk2noIpRkptkoqI
-	 nyKfBEM8iBOPSYymfh1WbYdwNUkZtJgeKm+m8if43WTb+Mor0irb6ogI8vS10quGwX1iF
-	 O0p637VTo7dJ+T3ORR6EYmCw6lQHtoqa1yQVmHaag5rNJ3/sKR53RFpFiKYCLXqfCVkDv
-	 oYOcYcEwth3mKMfSzWhTLMNfxO5707aRZgB74PsZJb96LoJdikkHHOhobl/8qCv7TIott
-	 lMKFHGn5cx1rD3hZn1LACkOwRcrX7m5QZT55VhtyvC+lMMYO00Ezs7jyAm8nVll8V0g==
+	t=1797617425;
+	b=Kg3devpQFJCth5CJlNTXKYRWjbmPwveFuIweLNdLn5UF5STE5vT2ECiLy8JRj+ji27Pj
+	 gTboa6WMa2pYcA8BiuW4z6ntJrXMaibknp+H4+jHadu4wnDzGGVfQ2WGXWyKBCVg/DBMo
+	 1g4qbKRa84DV/u34zuCFM91GxJle15pyxVHtxdkRn1PyNy5t9kmqBHUn+YmM8VDQGBZtG
+	 9FdOjLKdclnSNICMzP1ZXqfpzSzkhxD61Y92dQcb+v8r3lcuUIJuwyc9Zd7pvyyMlqUGO
+	 7x2xrmr3eb/bzALEMYJ5vqAmSwYnZwsrdUNxuNng7AtmG1xVPLaWBr24Mbb0gmgSXBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617314;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IqWbDsaWNzUAkfJXCYDNhUMKz2UwkdDAQntipBta5c8=;
-	b=dqCwFeA63zKaVDcCxeqtx82VneETltloer2wjNtZLwof9Neq+9T827x7+ohnaWitXfSo
-	 8GeS8wVygYID1umcKU6p2EotNvhCp/kDCQ3twJ2cKuntqKN+dOpcaTwlvjYX4q+OcOXuS
-	 1ogAhn7D0VPJbJop4zOg+94CmSej4rnxlZj4iW7NnXpFJ/ak3a31NvYmqczSZbKPvKZie
-	 vhZSHMQyPlVrGhh4F/U4liTWGZZ1vmk7BLLzdiNSYMZ3rdW6UGUkRdc6crYCVklrLw6LP
-	 rnR/xcrH9RUHT3LyC6drHX/WA+JvRQ/Qcf6eMrz9CAxw9I7wf769xb8uvaBKO7Qkz8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617425;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ze/VLQOw3CZHIsYunXN8XahvZsxHP0KwaSeGf2En1d4=;
+	b=3o144G0MPiEbSJTifgoxMp/7iHM2aHFESg2N1DVWldmm/25Ex/qgNrEp0EMkAPp3ikqt
+	 4hX6M5KkM5L9yf9J+hd29nclYwDO/upzm228tRgcFplFX9d23PjqYWUyaB/KVowYRiiBj
+	 cXd4bSlToDIp5fFNHobVjt2AU8VEwkcKDiqT41iaNTTMzpG/ykWzsI0FztqQS2Gu6HnI9
+	 nadXluX7DMVtC251BULxR7RkTCyrD/LchZ8DpzO2QP+SdVfQunZs6PPoLgDa7tgovtEqp
+	 k9kWTWAzRG8MjkqmJMHNUQYez8pxJ4L0eBEXKbCWZV/R3up2MhXp5AfoZGq2LvUZF3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j++c8UYY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Ref4tJLr;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88673606A32E;
-	Fri, 18 Dec 2026 18:08:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B7E606A32F;
+	Fri, 18 Dec 2026 18:10:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74B7E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j++c8UYY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B2D71F000D9;
-	Fri, 18 Dec 2026 18:08:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797617314;
-	bh=IqWbDsaWNzUAkfJXCYDNhUMKz2UwkdDAQntipBta5c8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j++c8UYYghdw6ma2z3zCVCMTPCkQlRLPpCBFzYEdtofwJrv2QyuQEDZ6MEkpiRaqt
-	 vmlL0s1q/mngYZ+gzJg5iWTyGM5UTPrmEx4HsJjPRwNHUfZplF38GVVzknexN+TqxJ
-	 Uoc1TqnwwBizqzUmzrlX++va51zyuN6c7fPwxXBzVGlYHlwBUdsHAwdsXXsynSweKD
-	 B//wHStWAncEKYgyNkldg1PBOV9eW6J2soxvObrnll23C1WZerTdfahKPhLlZMwD8v
-	 GtC7DGi3f/8E8C1a//RJ09rQDYQSP7wvtHx/wkZLU1jIhYYcMp+83K5j32EpNo8Kd6
-	 2PcBI693mxwEA==
-Message-ID: <sashiko-outbox-278342@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] gpio: nomadik: only take the sleep mode lock if
- there is a sleep mode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
-Cc: linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261218-rt-gpio-nomadik-v1-2-20f2845369c3@bootlin.com>
-References: <20261218-rt-gpio-nomadik-v1-0-20f2845369c3@bootlin.com>
- <20261218-rt-gpio-nomadik-v1-2-20f2845369c3@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Ref4tJLr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1797617423;
+	bh=Ze/VLQOw3CZHIsYunXN8XahvZsxHP0KwaSeGf2En1d4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Ref4tJLrVBzBTFRDIdcsLcG6OQo0wo4VVtfBYG0JcLKqGa8U33yUgIV3pE5bAJZx4
+	 57LrKROFcCoi6BU09MU0/IdaLMiTFK9O1aIO8R0Qi6+o6pr+ZIsCbjED6E5j+CgDM3
+	 A9yqD6lMDJngA6B7cwkt9WmJVXnwp94sXCKeYMGFhevK+xGzo6M5cvxruxbwOrQG0L
+	 hSxJ3MiwVGoTkg9eg+zmOurdENWoYUvHH8k02wtpinn91ZTgg7yATGm/04t78fgYFh
+	 MnV9QH710JG9pa0yJYGEIrCObq6pMT3KDo0/P8npggAZNr1yRB8s/fCmF/pjqBDjjf
+	 4xaD6BRU2OOtw==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrbKq1HHTzj8N;
+	Fri, 18 Dec 2026 13:10:23 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	juri.lelli@redhat.com,
+	peterz@infradead.org,
+	mingo@redhat.com,
+	vincent.guittot@linaro.org,
+	tglx@kernel.org,
+	anna-maria@linutronix.de,
+	frederic@kernel.org,
+	will@kernel.org,
+	boqun@kernel.org,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it,
+	tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org,
+	longman@redhat.com,
+	ridong.chen@linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	shuah@kernel.org,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	parri.andrea@gmail.com,
+	m.szyprowski@samsung.com,
+	kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com,
+	linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	oleg@redhat.com,
+	brauner@kernel.org
+Subject: Re: [PATCH v1 01/17] rtmutex: Do not stop the chain walk early at a deadline task
+Date: Fri, 18 Dec 2026 13:10:19 -0500
+Message-ID: <20261218181021.1015753-1-mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261218170341.1008468-1-mathieu.desnoyers@efficios.com>
+References: <cover.1797608828.git.mathieu.desnoyers@efficios.com> <ccd5cb24d31825db91d02f5da1c15d1cb52734ca.1797608828.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-278129@kernel.org> <20261218170341.1008468-1-mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -61,101 +100,23 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 18:08:33 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] gpio: nomadik: of_match_node() breaks !CONFIG_OF and non-OF
-  fwnode probing
-- [Low] gpio: nomadik: missing Fixes trailer for EyeQ5 PREEMPT_RT lock
-  fix
---
+The fix I proposed in my previous reply also needs a patch from the
+rtmutex series: "locking/rtmutex: Initialize the ww_mutex context of a
+waiter" [1].
 
-commit 90b91b51a59ef9c4766f91ad673f6c61125a22ec
-Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+rt_mutex_init_waiter() does not set ww_ctx. So the waiter of a PI futex
+keeps a stale ww_ctx: the poison of CONFIG_DEBUG_RT_MUTEXES, or stack
+garbage without it. On PREEMPT_RT, my fix then takes that waiter for a
+ww_mutex waiter. A change of donor is then not passed down past the
+task which waits on the PI futex. I have a test of a chain of PI
+futexes, not posted yet. With my fix alone, it failed on PREEMPT_RT with
+CONFIG_DEBUG_RT_MUTEXES. With that patch and my fix, it passes in 3 of
+3 boots. The ww_mutex test of my previous reply still passes in 3 of 3.
 
-> gpio: nomadik: only take the sleep mode lock if there is a sleep mode
->
-> nmk_gpio_slpm_lock is a static spinlock which serialises accesses to
-> some registers. Those registers are for sleep mode and wakeup config.
->
-> The EyeQ5 platform doesn't have those features but it still grabs the
-> spinlock anyway. This causes trouble on PREEMPT_RT kernels which cannot
-> have sleeping spinlocks in irq_chip callbacks. The lock in question is
-> acquired in nmk_gpio_irq_maskunmask(), which is used by irq_chip
-> callbacks irq_mask, irq_unmask, irq_shutdown and irq_startup.
->
-> Make the nmk_gpio_slpm_lock spinlock optional by putting its pointer in
-> match data for st,nomadik-gpio but not for mobileye,eyeq5-gpio.
->
-> Also, nmk_gpio_slpm_lock is moved from pinctrl-nomadik to gpio-nomadik.
-> The goal is simpler code: pinctrl-nomadik cannot be compiled if
-> gpio-nomadik isn't because PINCTRL_NOMADIK selects GPIO_NOMADIK.
-> The reverse is not guaranteed. That way we can drop the #ifdef and only
-> define it once.
->
-> If Nomadik/U8500 platforms want RT support, this won't be enough.
-> It only helps the EyeQ5 platform.
->
-> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+[1] https://lore.kernel.org/all/20261217184253.949709-3-mathieu.desnoyers@efficios.com/
 
-[Severity: Low]
-This fixes a PREEMPT_RT locking bug on EyeQ5 where
-nmk_gpio_irq_maskunmask() unconditionally took the sleeping
-nmk_gpio_slpm_lock in irq_chip callbacks.  Should this include:
+Thanks,
 
-  Fixes: 3c30cc26df0a ("gpio: nomadik: support mobileye,eyeq5-gpio")
-
-> diff --git a/drivers/gpio/gpio-nomadik.c b/drivers/gpio/gpio-nomadik.c
-> index f037c82e79dc5..2826a7262dabb 100644
-> --- a/drivers/gpio/gpio-nomadik.c
-> +++ b/drivers/gpio/gpio-nomadik.c
-
-[ ... ]
-
-> @@ -545,6 +559,17 @@ struct nmk_gpio_chip *nmk_gpio_populate_chip(struct =
-fwnode_handle *fwnode,
->  	}
->  #endif
-> =20
-> +	/*
-> +	 * NOTE: do not use device_get_match_data() here! gpio_dev might not be
-> +	 * bound to its driver yet, if we are called by the pin controller.
-> +	 */
-> +	match =3D of_match_node(nmk_gpio_match, dev_of_node(gpio_dev));
-> +	if (!match) {
-> +		ret =3D -ENODEV;
-> +		dev_err_probe(dev, ret, "populate: unsupported compatible\n");
-> +		goto err_put_pdev;
-> +	}
-> +
->  	nmk_chip =3D devm_kzalloc_obj(dev, *nmk_chip);
->  	if (!nmk_chip) {
->  		ret =3D -ENOMEM;
-> @@ -558,6 +583,7 @@ struct nmk_gpio_chip *nmk_gpio_populate_chip(struct f=
-wnode_handle *fwnode,
-> =20
->  	nmk_chip->is_mobileye_soc =3D device_is_compatible(gpio_dev,
->  							 "mobileye,eyeq5-gpio");
-> +	nmk_chip->slpm_lock =3D (spinlock_t *)match->data;
->  	nmk_chip->bank =3D id;
->  	chip =3D &nmk_chip->chip;
->  	chip->base =3D -1;
-
-[Severity: Medium]
-Does calling of_match_node() here break probing when CONFIG_OF is
-disabled or when gpio_dev is backed by a non-OF fwnode?
-
-Commit caddc92c5745 ("gpio: nomadik: Finish conversion to use firmware
-node APIs") dropped the OF_GPIO dependency from GPIO_NOMADIK.  When
-CONFIG_OF is disabled (or dev_of_node(gpio_dev) is NULL), of_match_node()
-returns NULL and nmk_gpio_populate_chip() fails with -ENODEV.
-
-Just below, nmk_gpio_populate_chip() already uses device_is_compatible(),
-which works on unbound devices across all fwnode types.  Deriving
-slpm_lock from !nmk_chip->is_mobileye_soc (or guarding nmk_gpio_slpm_lock
-with it directly) avoids both the regression and the cast of match->data.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-rt-gpio-no=
-madik-v1-0-20f2845369c3@bootlin.com?part=3D2
+Mathieu
