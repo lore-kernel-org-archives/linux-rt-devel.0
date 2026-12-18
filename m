@@ -1,102 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559108;
-	b=OxeJ+gg7gOuoZh46UG0ryNmJVVMxvYhwBirptIFJ221CalU5gzkDI7rbCVDrXd9FRj02
-	 +taI55CniZH5pYx+7TKXVrxpVeKjza/A4FXzjPeTNmlVSicslAz7S7ulw10GvKLX0lCZ1
-	 N0IcxT2K9QTqyj1fRgWulV3mnIzNHSqttBQ2uEHy08e/eh+wn6Jw+C/SG76tUjkmXldGQ
-	 +YeMuMpIrf5eMmB/UN9Iu36VMqQ25ke7nxJQfixkmFnjumoyBGBGeD389W/rYEsyL2d6V
-	 aO3n9gDNvsJgpqaLO5K14NgtDEhqwsJSaE1eZ5DqNrrkgPgTwJqScGmkL7AiH7yUWjA==
+	t=1797560024;
+	b=oc+tF+GbUR76Nly1OTtEdTquVOkbqNlWNk6FI8iowLzEjcgASY4dJwnYIk8mJIACJTJq
+	 WA7C7aPE7X1eOdqtn63zOKRpfpW5vimQLhzyG96Pg9gqJkr64NrY23m9PNbvW0glcoTYH
+	 n1BfogYl/L3NRu19XrVV7HEFH5Ya0+xucR39s6I+DuTwKIcnO5cKEldkMQ51pAtZ3RoX2
+	 Gj2fDs+SZa/bi02B8Gs41ShP8uQHLEitrjLHzo4H4dGpU+eHTV4mqJjrXtSiPdO6QJsHV
+	 BqeAxCK/Xw8OvvGDYYrA4AHKSvihEmhjIlClE4c+5xvZ81Gk+adqqCEC8NF6MMIrGjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560024;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=YZwENhe0YUh6yV4A0itN5CEvaXZ4Qcw6mCtbIDYAt6s=;
-	b=3jOAab8FvVkFRE6S+Hap+yx1GCjdAdhY+JCLRly4AOeJjjLVKds/VJ+LDBWZmehbXB8M
-	 UfPmRYMxMVDYGkf4WDWGZldUy8gNwDak96GCwxCMdVQvzBIkfbHoHByNgH73ALSI/QRGi
-	 kUbyDw5xpkjyYOeWidc1B2ID1kpm7ycUIcfJOWLQX0m1mfIBrMLD4TZXe4YTnCYp6HstV
-	 fzyxRmtFRD19KIMS1G3DjglLNnpXDfL//oyxRAHFUHN2vZZ5t5Y49Blynqp2bA3m9Lu5x
-	 tEcP6mF13rJlLncYhbX5y4V4RBh6EUvUCIU0xLAcGGch5RcLQrVXYtGzCWW6ONDXW3Q==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=2vjoIZuwnNxGIWFhleFhJiwpwUj1eIdbOhahhG25EPQ=;
+	b=rRYVaSmCsV4zMrHjoP0dlWMw6HHknfEsoQ+UrX5rcqdjSrIBloBybfEFfKolGM902noC
+	 cr8VwUp6lIVtKoIoGk+QhkyAuM5KvSEnJOPUXhLFC9SERrDeUysl2jamCXcLVoy83dPev
+	 cQLN5qx5MjFE/nN7z4k/jI43+fbEUd04bhdythj1g+H6C6yYN4rCQAn6RHKCr4GXhX1E1
+	 oSzfIk37Tcx/JH/WiCdhhHHPmXKGIkCl7joJi813K1eAVrbwvMmEEIY8bSPCsP+gwqXwm
+	 PBUPRkYboIzA/1BG6jBz3dzeGu9jDb+r+GMQlSFwEb5EUqh9l4N0tc0veuxmA8PQZxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KFe5UdBm;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PyDfwUbr;
+	arc=none smtp.remote-ip=74.125.227.129
+Received: from mail-pj2-f1.google.com (mail-pj2-f1.google.com [74.125.227.129])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB883606A692
-	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 01:58:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB883606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5634D606A31D
+	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 02:13:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5634D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KFe5UdBm
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-93f20c3aaa5so118370885a.2
-        for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 17:58:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PyDfwUbr
+Received: by mail-pj2-f1.google.com with SMTP id 98e67ed59e1d1-3b863a0a63cso830728a91.1
+        for <linux-rt-devel@lists.linux.dev>; Thu, 17 Dec 2026 18:13:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797559106; x=1798163906; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YZwENhe0YUh6yV4A0itN5CEvaXZ4Qcw6mCtbIDYAt6s=;
-        b=KFe5UdBmhBWcgQd4b1wqXpKeM7VqVsbBuV2hsSzdNxvC6Zz7Ilx2M8h5/Bq8iKEqVb
-         2bkT6eRc0qiaWPk8dprBJCIWSBCEocM+2xSq4kenuK5d7RV1fMpsGHJnQ5r+u6t7DEO3
-         YaDtaf/9XQbZC+nqlqCS3BCfBlKBVzrsssZ9rqSxOUoNp35NzwGXzO1F8tqzlUa2bw7g
-         vHlZhBzniIOPUM/dsWdnjukEcA5UtlYvMnIKN1fWdNAPwYuV0YPmF9HwoS7O6R5a2z5D
-         J81GatAssFFSKrukCnmqrACklYszREtALkAwXcRBmIoGcjWR4nLWI7OuNe3EMIOSXTJp
-         rvxA==
+        d=gmail.com; s=20260707; t=1797560024; x=1798164824; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2vjoIZuwnNxGIWFhleFhJiwpwUj1eIdbOhahhG25EPQ=;
+        b=PyDfwUbrSUyo93CH5jG8DHfGjT0qwLVStwQ1bIFmozONdCSLGQWyzl/G7rmEp8p1gB
+         9IkTgqMIZMscLo6VNa9cN/kwSbRtpC1OZKVEHo6pvUKcbOv2WXz39vL6wXgFqQlskiw2
+         VC3ii87jSmVQFPLC3Ms9lXaKsifaYSRgnJzYuKiFmAP408ggVyVIB9JIJu5pKlSKRVD/
+         MCahowWIFTQlofFmPOeB2smT7PwOwdGr8hHvqccoh7WoBkFdbl45xOCj18j+qzDtP+X6
+         G1ViotOSAcDdbrcKBWROyKlbPeg6kehh1IlfThlwfkdA8/OgmceDvLpMP4pCZIczmAC0
+         g9ZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797559106; x=1798163906;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YZwENhe0YUh6yV4A0itN5CEvaXZ4Qcw6mCtbIDYAt6s=;
-        b=mXH4rG9BZPhj/DGrMGzdP6w0aTNikI+FSLip6SCrLAFKEy18/GN7NVS0CquREELQh4
-         dAi0kA0LgOUH1eYrh1OKKvKA/FEaWeNierelYPrJPmpzFqzpuui8gw4hTf4275KYWBlk
-         PNyk6s4iatSBZqUCbGq5HqDPe2cCRGdN/UufvczhiU3oTR+8I0pRO+LCJUybme+qaWVm
-         vVmvxMXjXqYEU7V8JoeqFcRmxB+9OXrXvW7PAPOn7EronY4OACT0VLq9nGsF86adGGEv
-         jo8YWG/pCL1NzkJjVHkakzkje6Fb1VpfbMjKhaPqsyjAxhwvLxtZap6nTvnQJmo/LpN3
-         z4tQ==
-X-Forwarded-Encrypted: i=1; AL+hErF/L6G6XxDxPo+kAhsjZ+uLtj452Hhp+HWUr1QuUNTyQa0pDbpFx7BkPumxg49Slboncw+cfE1+grMEXqjtZA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHN7tETfICURtedP6yGzRa4SeJ+Q68y1raq3s1XNu9xgeoBs8ot
-	2jjMPYkCXCOgGcor/6xJ//z/OWu+RL7aKb3DbvtGmtWt1VPbxRp3acQP
-X-Gm-Gg: AZFdTZcMyI60ONt8U4k0K6AoMaAYnGmwcYEQfRNl72tPF3bWAoTUJUYRhROhDUqxLem
-	LFLX1yqp9+imtlb6hn8hCDurBSw+EvOTD2nXc1GbtOgv7crLpT3RKN6zN0sRjk1OnhRndMUBlAC
-	uQmORyF4H5iDhqNUxgwunStX0nuhDA9qQ28xHfKnyygFNP8YwYywXl1LJPk9RbZdCBQ2+TeGAcA
-	iE5nbkjR4z+3usetsTWtlCYL0JqXFZVRbrSG7QEj/T2t4dZc8IKC8Izo2JjA1qLojaGeoeabKSe
-	muorUXhRDLWmtj/oikVFGIM2GgliFQaO8RTP/AW5Mz7AWhGNDoqA96pAeopeR1pUcYeQUVME987
-	gflb8I2VLwyjQyIb3Ucx8P6SyLkQ8qaByj+9LKUtMzRgi+jGYWCKCx/GCSBa4OtqeMXYvaQtFNF
-	677eZsMvk0wDgE12B1o6vacAO+C7LuVKCTsXbYw4eNqyLsI+irBqamhGIU/QfbDwcpELuj1cLiB
-	quC4AwkTYACOvHYTieYHzXBLKJ+CC4iSpWuTaFx+ejMwZdDNFJH/5G8LPJQj797NHQeEdBScJGd
-	LiSwkVmQB+zPUnRxZ/6eis5pEEZtV1rdXQ+RmTVBS+d2HybG5qf9H/WhRhV3
-X-Received: by 2002:a05:620a:28ce:b0:93c:7040:bf7b with SMTP id af79cd13be357-94f0f3280f8mr729531985a.9.1797559105571;
-        Thu, 17 Dec 2026 17:58:25 -0800 (PST)
-Received: from shan-YTG-XXX.. ([191.40.27.22])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e64f7bfsm555271985a.23.2026.12.17.17.58.20
+        d=1e100.net; s=20260707; t=1797560024; x=1798164824;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2vjoIZuwnNxGIWFhleFhJiwpwUj1eIdbOhahhG25EPQ=;
+        b=UEXSa2Br2UXpTrG7EZ6BHyq/nZIHJSz7cJKsdQDrzBhgYIHPaqHZtAdcYw1YpH5CpC
+         6PluPnVtNruI2ZiuSdAfhRJSxSOTvzUZqh2qhEfb+QHmW12x8hHkd2JeojVGQm2G3da+
+         ruabODd5+h5rptFobZW1bGyoBlEC4ceCjO9Sxe98zDAMwie75dliWJ3oNDD1/eAKdfKU
+         vo664C7KIeKZFAb6kVGDwAFvDuKvNjoXxDhrJsYhdlK4BncqkidxlPukemB7WvrMcoW6
+         mO8bJAoFZoRkqCnabtqdBg8zcqjY4wU3zBSa8MkutuBQKMVF12DJyWaLqrAMDaUzx2rB
+         nfow==
+X-Forwarded-Encrypted: i=1; AL+hErEoLN7UF5PsABznkvgqnivXVt8LzyGRhWRZC5fPGhtBO5Q/vIN4EJqrhnyG5Qly3c+X0bJi8jhAe8vPmysdCw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFWT0dbY3a49ljC9PdnBwnUBwXDirY+yTsFlMVRMeTm6Eq0ptYY
+	SbnBK7rjTdZbpCSm0/dn80GT9/JWT9A8ye/KrxXtF8N9/RhHpSwbjkjC
+X-Gm-Gg: AZFdTZf9P2o9kmcuU8IYgefkuOaEbNX5BArUdqaY5od/cFvX0QOkPvXUQPsZq/elFSY
+	MpsrfEpSX5IMy68XLv8b0XoI7mGQIWP+eRU05vfDmqV6ESopK2+oRimpitvcGsOQlAbB/V3n/pL
+	Ac8NAZXoZ8ZAEXiiut0FZWMAptnPW0cPZxqMRvNNtT//GrHPW1uxM7cBs/iknBY/C1N+xXjBfQh
+	0tgvaEdmE4Gf/6IrcH2X8re2kqPfP1W0EuTSAEQarAnNypYkd2eiKTvovV7k6HUd5rQlThTcDp+
+	d1ZdaU+52x2TZDkBnedi2U2EAXbStCVPXR+MSIFee+c9T3TdNm7pdFeFOk7ddXjWpDOryj3RlXN
+	usvThJ4qKBrcvRGM3IDbe2141EgeTXamU/2uiwM2pM7AceZyhbZcKo+UJ1yezh5909lRvjukwh9
+	HYR3wO+SD3LEj6wI+5neoq9b1ifm4sdOFWnsJ9Xk25eTrGxgB1WnGTfcgBCPjfMuirp+K4YJJ1a
+	z2TplUAm52ZrPDvzZgBwKZuejtpmRJ10Cva38dTiGhpNtXtQwGX7Nlij3zAat2xUXjGnqUNcFyB
+	QSLP6P67rGk+EX3e31fqPL39JNG4RSoQzh62I4sLSOci1NwQFok=
+X-Received: by 2002:a17:90b:4d08:b0:3a8:c0cd:57fb with SMTP id 98e67ed59e1d1-3b970257538mr2933352a91.42.1797560023580;
+        Thu, 17 Dec 2026 18:13:43 -0800 (PST)
+Received: from PC-Lenovo ([122.11.210.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b93531d3d9sm18392871a91.17.2026.12.17.18.13.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 17:58:25 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: bigeasy@linutronix.de
-Cc: ulfh@kernel.org,
-	neil.armstrong@linaro.org,
-	khilman@baylibre.com,
-	martin.blumenstingl@googlemail.com,
-	linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	jbrunet@baylibre.com,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH v2] mmc: meson-mx-sdio: Use raw locking for IRQ context
-Date: Fri, 18 Dec 2026 09:58:17 +0800
-Message-ID: <20261218015817.473074-1-shanshanzhang711@gmail.com>
-In-Reply-To: <20261216095906.F5Gj0r-y@linutronix.de>
-References: <20261212055706.33695-1-shanshanzhang711@gmail.com> <CAFBinCAO+3t2DkNV8qXNybfcG-uQarLW=y32e_+a2jmg0AKCFw@mail.gmail.com> <20261213123222.218791-1-shanshanzhang711@gmail.com> <20261216095906.F5Gj0r-y@linutronix.de>
+        Thu, 17 Dec 2026 18:13:41 -0800 (PST)
+Date: Fri, 18 Dec 2026 10:13:25 +0800
+From: Wandun Chen <chenwandun1@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: vbabka@kernel.org, rostedt@goodmis.org, hannes@cmpxchg.org, 
+	akpm@linux-foundation.org, ljs@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org, 
+	hughd@google.com, Alexander.Krabler@kuka.com, liam@infradead.org, rppt@kernel.org, 
+	mhocko@suse.com, mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
+	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, 
+	vschneid@redhat.com, kprateek.nayak@amd.com, surenb@google.com, 
+	brendan.jackman@linux.dev, ziy@nvidia.com, matthew.brost@intel.com, joshua.hahnjy@gmail.com, 
+	byungchul@sk.com, gourry@gourry.net, apopple@nvidia.com, shakeel.butt@linux.dev, 
+	pfalcato@suse.de, jannh@google.com, riel@surriel.com, harry@kernel.org, 
+	lance.yang@linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v3 0/3] mm: avoid migration stalls when accessing mlocked
+ memory
+Message-ID: <aySOW6bAP9rbm1X_@PC-Lenovo>
+References: <20261216041725.3378564-1-chenwandun1@gmail.com>
+ <54060580-ec54-41e9-a89e-5c63afdc5fd4@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -106,27 +107,83 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <54060580-ec54-41e9-a89e-5c63afdc5fd4@kernel.org>
 
-Hi Sebastian,
+On Thu, Dec 17, 2026 at 03:32:04PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/16/26 05:17, Wandun Chen wrote:
+> > From: Wandun Chen <chenwandun@lixiang.com>
+> > 
+> > Real-time applications mlock memory to avoid page faults. If compaction
+> > installs a migration entry in a locked VMA, a task accessing the page
+> > can still fault and wait for migration without priority inheritance.
+> > Alexander Krabler reported stalls of up to 1.1 ms during compaction on
+> > PREEMPT_RT [1].
+> > 
+> > Even with compact_unevictable_allowed=0 (the default on PREEMPT_RT),
+> > compaction can still install migration entries in locked VMAs and
+> > cause latency spikes on RT kernels. This can happen in the following
+> > cases.
+> > 
+> > 1. The mlock LRU batch sets PG_unevictable after PG_mlocked. Isolation,                                                                                                                  
+> >    which checks only PG_unevictable, can select a folio in that window. 
+> > 2. Even if compaction also checks PG_mlocked at isolation time, mlock can
+> >    still set it after the folio has been isolated.
+> > 3. A partial munlock() can clear PG_mlocked on a large folio while some
+> >    pages remain mapped in a locked VMA.
+> > 
+> > The series is organized as follows:
+> > Patch 1: adds a per-task context so the migration code can detect
+> >          when the current task is running compaction.
+> > 
+> > Patch 2: makes compaction skip mlocked folios and check for locked
+> >          VMAs under the page table lock before installing migration
+> > 	 entries.
+> > 
+> > Patch 3: makes the mlock walk wait for migration entries it encounters
+> >          when compact_unevictable_allowed is 0.
+> 
+> Why is this so complicated? For try_to_unmap() we already have we already have
+> TTU_IGNORE_MLOCK to decide whether to refuse unmapping in mlocked VMAs (and to
+> restore a missed mlock while at it).
 
-> Would you mind merging the two irq handler as previously?
+Thanks for the review, and happy holidays, David :)
 
-Yes, I've merged them locally and dropped both raw lock changes.
+If I understand you correctly, this is basically what I did in v2 [1].
 
-While doing that, I noticed a possible race in the existing driver.
-The IRQ thread saves host->cmd before calling timer_delete_sync().
-If the timeout callback is already running, it can complete the
-request while the IRQ thread waits. The thread then goes on to use
-the saved cmd pointer.
+I passed the migration reason to migrate_folio_unmap() to check
+whether the migration was initiated by compaction. If so, and
+compact_unevictable_allowed was set to 0, I passed TTU_RESPECT_MLOCK
+to try_to_migrate() to prevent installing migration entries in
+mlocked VMAs.
 
-I changed both paths to take and clear host->cmd under irq_lock.
-Only the one that gets the command handles it. I also arm the timer
-before releasing irq_lock so a fast completion can't cancel the
-timer before it's armed.
+However, after some further analysis, I realized that this approach
+didn't cover the split path in migrate_pages_batch().
 
-I'm planning to send the timeout fix first and the IRQ handler
-merge as a second patch. Does that split make sense to you?
+migrate_pages_batch() may call try_split_folio() to split a large
+folio. For a mapped anonymous folio, the split path also calls
+try_to_migrate() via unmap_folio(). At this point, we can still
+check whether the VMA is mlocked in try_to_migrate_one(), but we
+have no way to tell whether the split was initiated by compaction
+based on the existing arguments.
+
+I was reluctant to pass the migration reason all the way down
+through the generic folio splitting APIs, as this would couple
+them to migration-specific details. That's why I introduced a
+per-task compaction context in patch 1 of this series (the
+approach I took in v3 may not be ideal either).
+
+[1] https://lore.kernel.org/lkml/20260707125925.3725177-2-chenwandun1@gmail.com/
 
 Thanks,
-ShanShanZhang
+Wandun
+
+> 
+> Can't we just mirror that for try_to_migrate(), and fail to unmap / install
+> migration entry when walking the VMAs+page tables?
+> 
+> -- 
+> Cheers,
+> 
+> David
