@@ -1,60 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626704;
-	b=EbTIONbE58gb/k78m6OU0YkgNOHCjBNbztXFHBZGOs08KA/Ez1hkzCQ9O5n3KHPueA2u
-	 aMOGBsYOikG2xJ6W0xSMWRMHOidlzz0oRFfTzArJ7p/+4QHGKbVcBzdxDVGBwLF90KhDn
-	 6+QFatVvoSKgdG0snq82G3foFJrohogfe7Aaxn7WNxb2BLilHbbT7go/0MLyQeBBn2d/H
-	 E+ybMwIWT413wyxlCQifLJCAwOFEm5t9u0kpLsCp/HsDAR/TkXqzcdEqZgK6iOJ1HxrXW
-	 yWvZvel5CTFGQx/LWWyTP2GdylQ7XTsNcPj8LWXcbUMSW/uJuzcBp2223OOIbzFbVlQ==
+	t=1797628315;
+	b=Fge9pup5VCDgT0cXCFsCeT84i7Yv4nhETvqAH7zFe8PkiI9ihAToeDD8EgD6rEd50mf1
+	 dRPQ1JcEKDZ2eDDSxsHBAP+rXkVq0uGTLtjuhWsMjNZd8yZrcQGztRUCDkV5dyT4/sobt
+	 hSDJF0utfV/kJzqgsoyF+RZ4QEgg45NhGl5xIi2EcU7S4o2+CyFNVgWo9JDogkmYmkGiY
+	 557C2b0dYL9HC0t+3d35uI9mLD5NIurJu61ZOY5bDdWfd+5YCldtTVXeTwrSK1B9nHYyD
+	 KT5/KPv/YNd/DTt34e7r3CvGTl9axJhwfZwizXA53/CHlff+YX+IucSHErXXmBGiP/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626704;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=0UFMB7vg/psQFsaUqatu+p4JUydPFKSbhFHb54QwN7g=;
-	b=kUd8JXC1JgBBkGlW2Jr0lm3gaqp9JkGTVg5yu7KqeQV+CEetEceRVfpDlbsqMjnl7nIL
-	 DlRlC5kc/6TxIeFle/DRWWI/AWMQPtyfXU+B7iWkYww9gt/B30EdnTLLZQmHr0HfB9bhr
-	 IG/e4i6b8QR0wXKO2Ct/5/yst91G35DSdLI7++ouQOjHvDDjWnVfnxUBpH+wRhDTpESyf
-	 umx7MYt6KNbZI1LjlHX5hQd49yp9FTh9G1znOJVD/oMjJhBbTyU8ZGHRtpxkWeFcz4Qic
-	 RYhGTYMYYyZ+v1lykjb/iu4Yia+8TXZr3uKXqF7Jvf5ggFN5s80j2/Xr06GMJEDip+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797628315;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4zJtTx3ksyD3MvTxplJsnSB20m32/BR+doOpJOB2XkQ=;
+	b=Tq241x2dD9/IN5i9sBIsmD4H1pcG0/6IMaHn+cS/j3C8LL6V412VrNZXvc04ufVuHNo5
+	 t+az3e6XEfr2eHfp6+leLUnMPZ10AkVZ/030zdh0ab9jZiCcbi5Rl8SXORreOB1wJoP63
+	 hUPvt5yMgNV/TbifP7lF074AEI6cYlHAho+IUhYdgIUeTdl30ThSIjj/AvN/R3JVDD7M3
+	 KKuu/9AEB2EuPIBJ8WJtOPcUyYyHm/QQR/HYp9vRQys6H63of/IsbIb0UO10ZIzHlmk82
+	 akxZWtSJng0naNYL/QNN1bLczMnv1WcgQ9TRz4/B6eei/e6M7e6kJdzDzBfQKQl7NOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="RDUn/KTm";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=oi0kxlwI;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4874060A260A
-	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 20:45:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4874060A260A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71BAC606A68C
+	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 21:11:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71BAC606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RDUn/KTm
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 153751A1B40;
-	Fri, 18 Dec 2026 20:45:02 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2E50E6044E;
-	Fri, 18 Dec 2026 20:45:01 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D9E43103C1167;
-	Fri, 18 Dec 2026 21:44:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797626698; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=0UFMB7vg/psQFsaUqatu+p4JUydPFKSbhFHb54QwN7g=;
-	b=RDUn/KTmkg+KdxD0uSdMVvrlIewX/wrfxNL7HXotjQ8W/DV9M8q9mh2dcY4VOcuAhfndUL
-	w3+FJzpOxTNrYfjNg5iyis8ZmfAA14B5V110ddRJ1y51Q3gUZBLHaypsj6uTjRabqF/Nji
-	0dzG4ZIjWcR5qGR1T/EYMWCWE0IzZxLaXv1e5+zaiZ/kPUpUmpEU2O5Ha7t0BVqXhEmP62
-	cA0IakbO9WTYp2NXBg1pMYJmt68YJ+2TEMBDZPp61Ai2edeNfVxNwxeDxnpYjo9BDBeUhp
-	99boiYcojobS6GM7LzZBeYWHa3MtTHdxjdWS2QRJnCbUAS2TS9kl5pqTFtGQ3A==
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Fri, 18 Dec 2026 21:43:02 +0100
-Subject: [PATCH 10/21] MIPS: traps: enable interrupts before sending SIGBUS
- on bus error
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=oi0kxlwI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1797628313;
+	bh=4zJtTx3ksyD3MvTxplJsnSB20m32/BR+doOpJOB2XkQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=oi0kxlwIAL0tLU/+FUel13ECJXh6aqC1DCyzWoCSnBW2JXsWY2QGR6W4LDnGpcKQe
+	 tQVlfwY5ZfWCfTyuokBT0KtLP863uGboFgNVArTaja1FjNlNZ+33wkwcpFTiASAxHJ
+	 hHhyXT0ohSPmyNpxtcQKRaxvdIuYgymQrrm0uQbECdMwEASu1eT+veandsXq8DwMFA
+	 553Z8MoFozNetETavgyjda93NK6FEe7twAg35ioOLdC5P8v690a2tljf75xireE4Iy
+	 1A18lg2RFK2fabw0/V12YzJ5cdNy2gjrw3mFtQw50t9c76UyjI/9rppEMzACYlpDzW
+	 TPPOXlMnRxDCw==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrgMF59kFzj7Q;
+	Fri, 18 Dec 2026 16:11:53 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: juri.lelli@redhat.com,
+	peterz@infradead.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org,
+	mingo@redhat.com,
+	will@kernel.org,
+	boqun@kernel.org,
+	longman@redhat.com,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [RFC PATCH 06/14] sched/deadline: Start a period for a task requeued onto an rt_mutex
+Date: Fri, 18 Dec 2026 16:11:43 -0500
+Message-ID: <140c6ca9a9f25ce60bdd5f7933defa4c97e31dfe.1797623146.git.mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1797623146.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797623146.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -64,74 +74,199 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
-In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Paul Burton <paulburton@kernel.org>, James Hogan <jhogan@kernel.org>, 
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>, Dengcheng Zhu <dzhu@wavecomp.com>, 
- "Maciej W. Rozycki" <macro@orcam.me.uk>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Kevin Cernekee <cernekee@gmail.com>, Jonas Gorski <jonas.gorski@gmail.com>, 
- John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>, 
- Jiaxun Yang <jiaxun.yang@flygoat.com>, Wu Zhangjin <wuzhangjin@gmail.com>, 
- David Daney <ddaney@caviumnetworks.com>, 
- Atsushi Nemoto <anemo@mba.ocn.ne.jp>, Huacai Chen <chenhuacai@kernel.org>, 
- Paolo Bonzini <pbonzini@redhat.com>, Sanjay Lal <sanjayl@kymasys.com>, 
- Kevin Brodsky <kevin.brodsky@arm.com>, 
- Alexander Gordeev <agordeev@linux.ibm.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Qi Zheng <qi.zheng@linux.dev>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
- kvm@vger.kernel.org, Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
 
-do_be() runs with interrupts disabled and ends by sending a SIGBUS
-signal to userspace if the bus error came from User Mode.
+The waiter node of an rt_mutex holds the deadline of its task, as a sort
+key. task_blocks_on_rt_mutex() copies it when the task blocks. A task
+that blocks by itself is running, so its deadline is a current one.
 
-Sending a signal on PREEMPT_RT systems must be done with interrupts
-enabled because of sighand->siglock; re-enable them just before the
-force_sig(SIGBUS) call. Notice this is already done by do_fpe() and
-do_msa_fpe().
+FUTEX_CMP_REQUEUE_PI is different. It makes a task that sleeps in
+FUTEX_WAIT_REQUEUE_PI wait on the rt_mutex of a PI futex, with
+rt_mutex_start_proxy_lock(). That task is not running. Its deadline can
+be one that it would never run with:
+- 0, if sched_setattr() made it SCHED_DEADLINE while it slept.
+  switched_to_dl() leaves its deadline to its next wakeup.
+- one that has passed, if it slept past it.
+- one with more runtime left than its bandwidth allows until then. Its
+  wakeup would give it a new period.
 
-local_irq_enable() is put before die_if_kernel() to shrink the
-irqs-off section a tiny bit.
+The waiter then sorts before the waiters with a current deadline. At the
+unlock, it gets the lock before waiters with earlier deadlines. Its
+deadline also decides the boost of the owner.
 
-Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
+Fix this in __rt_mutex_start_proxy_lock(), before its trylock: the
+trylock reads the deadline too. Add dl_proxy_block(), which applies the
+wakeup rule of update_dl_entity() to the requeued task:
+- A deadline of 0 gets a new period. So does a deadline that has
+  passed, or a runtime that overflows it. For a boosted task, it is a
+  period of its donor.
+- A task past its deadline and before its next period keeps its
+  deadline: its wakeup throttles it until that period. A period started
+  now would let it run before that next period, which
+  dl_check_constrained_dl() prevents at a wakeup. So its waiter still
+  sorts first, as on v7.4-rc2.
+
+__rt_mutex_start_proxy_lock() drops the pi_lock of the task after
+dl_proxy_block(). sched_setattr() can then make the task a deadline
+task, before task_blocks_on_rt_mutex() sets its waiter node. So
+task_blocks_on_rt_mutex() calls dl_proxy_block() again, under that
+pi_lock. The trylock still runs between the two calls. If
+sched_setattr() runs just before it, the task can take a lock with no
+owner with a deadline of 0, ahead of the top waiter. The window is a
+few instructions.
+
+futex_lock_pi() also calls __rt_mutex_start_proxy_lock(), with the
+current task. That task is running, so its deadline is up to date.
+dl_proxy_block() is not called for it.
+
+The Sashiko AI review of an earlier version of this patch, in the
+deadline series, found this. The case requeue_pi_new_period of
+deadline_bw_test, added later in this series, tests the deadline of 0.
+It fails without this patch.
+
+Fixes: 2d3d891d3344 ("sched/deadline: Add SCHED_DEADLINE inheritance logic")
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: stable@vger.kernel.org
 ---
- arch/mips/kernel/traps.c | 1 +
- 1 file changed, 1 insertion(+)
+ include/linux/sched/deadline.h |  1 +
+ kernel/locking/rtmutex.c       |  8 +++++
+ kernel/locking/rtmutex_api.c   | 12 +++++++
+ kernel/sched/deadline.c        | 61 ++++++++++++++++++++++++++++++++--
+ 4 files changed, 79 insertions(+), 3 deletions(-)
 
-diff --git a/arch/mips/kernel/traps.c b/arch/mips/kernel/traps.c
-index 19a8946e14ae..868c51b20535 100644
---- a/arch/mips/kernel/traps.c
-+++ b/arch/mips/kernel/traps.c
-@@ -490,6 +490,7 @@ asmlinkage void do_be(struct pt_regs *regs)
- 		       SIGBUS) == NOTIFY_STOP)
- 		goto out;
+diff --git a/include/linux/sched/deadline.h b/include/linux/sched/deadline.h
+index d5134b01e2ac..5eea0cf814cb 100644
+--- a/include/linux/sched/deadline.h
++++ b/include/linux/sched/deadline.h
+@@ -61,6 +61,7 @@ extern int dl_task_bw_reserve_cpu(struct task_struct *p,
+ 				  const struct cpumask *new_mask);
+ extern int dl_task_bw_reserved_cpu(struct task_struct *p);
+ extern void dl_task_bw_unreserve(struct task_struct *p);
++extern void dl_proxy_block(struct task_struct *p);
+ extern bool dl_task_keeps_root_domain(struct task_struct *p,
+ 				      const struct cpumask *new_mask,
+ 				      const struct cpumask *pending,
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 2439533f6831..6da00a3e2e95 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -1257,6 +1257,14 @@ static int __sched task_blocks_on_rt_mutex(struct rt_mutex_base *lock,
+ 		return -EDEADLK;
  
-+	local_irq_enable();
- 	die_if_kernel("Oops", regs);
- 	force_sig(SIGBUS);
+ 	raw_spin_lock(&task->pi_lock);
++	/*
++	 * FUTEX_CMP_REQUEUE_PI blocks a task that is not current: see
++	 * __rt_mutex_start_proxy_lock(). sched_setattr() can have made it a
++	 * deadline task since that function called dl_proxy_block(). Update
++	 * its deadline again, before the waiter node takes it.
++	 */
++	if (task != current)
++		dl_proxy_block(task);
+ 	waiter->task = task;
+ 	waiter->lock = lock;
+ 	waiter_update_prio(waiter, task);
+diff --git a/kernel/locking/rtmutex_api.c b/kernel/locking/rtmutex_api.c
+index 413beac86e2a..1ba8a9811d3f 100644
+--- a/kernel/locking/rtmutex_api.c
++++ b/kernel/locking/rtmutex_api.c
+@@ -342,6 +342,18 @@ int __sched __rt_mutex_start_proxy_lock(struct rt_mutex_base *lock,
  
-
+ 	lockdep_assert_held(&lock->wait_lock);
+ 
++	/*
++	 * A requeued @task sleeps, so its deadline can be stale. The trylock
++	 * below and the waiter node both read it: update it first.
++	 * futex_lock_pi() passes current, which is running. Its deadline is
++	 * up to date.
++	 */
++	if (task != current) {
++		raw_spin_lock(&task->pi_lock);
++		dl_proxy_block(task);
++		raw_spin_unlock(&task->pi_lock);
++	}
++
+ 	if (try_to_take_rt_mutex(lock, task, NULL))
+ 		return 1;
+ 
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 3fe940badb25..a88cf767b0eb 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -2030,6 +2030,61 @@ static inline u64 dl_next_period(struct sched_dl_entity *dl_se)
+ 	return dl_se->period_start + dl_se->dl_period;
+ }
+ 
++#ifdef CONFIG_RT_MUTEXES
++/*
++ * FUTEX_CMP_REQUEUE_PI makes @p wait on an rt_mutex while @p sleeps.
++ * The waiter node of @p takes its deadline before any wakeup. So apply
++ * the wakeup rule of update_dl_entity() to @p now:
++ * - A deadline of 0, which a task that entered the class asleep has,
++ *   gets a new period.
++ * - A constrained task past its deadline and before its next period
++ *   keeps its deadline. Its wakeup throttles it until that period. Its
++ *   waiter node keeps that passed deadline, and sorts first.
++ * - Any other task gets the check of update_dl_entity(). A deadline
++ *   that has passed gets a new period.
++ *
++ * The caller holds the pi_lock of @p.
++ */
++void dl_proxy_block(struct task_struct *p)
++{
++	struct sched_dl_entity *dl_se = &p->dl;
++	struct rq_flags rf;
++	struct rq *rq;
++
++	if (!dl_task(p))
++		return;
++	rq = __task_rq_lock(p, &rf);
++	update_rq_clock(rq);
++	if (task_on_rq_queued(p) || dl_se->dl_throttled)
++		goto unlock;
++	/*
++	 * A boosted task runs on the parameters of its donor. Start a period
++	 * from them if its deadline is 0 or has passed, or if its runtime
++	 * overflows it, as at a wakeup. A task in the class
++	 * with no runtime of its own is always boosted: the test of
++	 * dl_runtime is only a guard.
++	 */
++	if (is_dl_boosted(dl_se) || !dl_se->dl_runtime) {
++		if (!dl_se->deadline ||
++		    dl_time_before(dl_se->deadline, rq_clock(rq)) ||
++		    dl_entity_overflow(dl_se, rq_clock(rq)))
++			replenish_dl_new_period(dl_se, rq);
++		goto unlock;
++	}
++	if (!dl_se->deadline) {
++		replenish_dl_new_period(dl_se, rq);
++		goto unlock;
++	}
++	if (!dl_is_implicit(dl_se) &&
++	    dl_time_before(dl_se->deadline, rq_clock(rq)) &&
++	    dl_time_before(rq_clock(rq), dl_next_period(dl_se)))
++		goto unlock;
++	update_dl_entity(dl_se);
++unlock:
++	__task_rq_unlock(rq, p, &rf);
++}
++#endif
++
+ /*
+  * Return true if @dl_se is in its constrained gap. Its deadline is
+  * constrained, it has started a period, and the rq clock is between its
+@@ -5576,9 +5631,9 @@ static void switched_to_dl(struct rq *rq, struct task_struct *p)
+ 		 *
+ 		 * A task that comes back to the class keeps its deadline. For
+ 		 * a constrained task, that deadline can have passed before its
+-		 * next period. As dl_check_constrained_dl() does, leave such a
+-		 * task alone unless it is boosted. Its wakeup throttles it
+-		 * until its next period.
++		 * next period. As dl_check_constrained_dl() and
++		 * dl_proxy_block() do, leave such a task alone unless it is
++		 * boosted. Its wakeup throttles it until its next period.
+ 		 */
+ 		if (dl_task_pi_blocked(p) && !p->dl.dl_throttled &&
+ 		    dl_time_before(p->dl.deadline, rq_clock(rq)) &&
 -- 
-2.56.1
+2.47.3
 
