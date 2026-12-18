@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609899;
-	b=w+bqNPr2GDrVnhBiTLkcgrHaqHD9gSnlV+QZJNcsHLdn20xQtkDLXr38yhKsbucHLjxF
-	 YahXSczMgyQVij1I3K906J+/bYgbsTDP9Q3KEkLoXKrxbZLYF9xiY90AKZjBCtRGR3sL5
-	 BpiEkkmuDDKC/KRwJYv/HchMUNBc58Mg4/9Bfbx12NlF8mjW4IvhZ5iRygMgcjz+xxMZy
-	 ND51wM7B6UF+1Yjzi+iRUp7gzoJiwaCF6PBnmUwzGmDp6Bx1btU4b+qw7fzhoEyUDdodo
-	 3aYvOu+T75qDmx80SWedQH0mOXehDFoGyOSyKeEY4iJbyx4MCGjsb1/0iYXUqlVZxiw==
+	t=1797610194;
+	b=P3zE6ZjM8YiSWLaaONbNzVUoPmJ2cMVOl2Rg73W6o3JuS4yNPTKjhihrg2og+wXNNreE
+	 X/Z1kTLU7zkgWN5cEfaXXsuab+ibD52ejCFnaf+/OnkKyk6aq6Qi0pwIB0Lrrqd+Ljhr6
+	 l4LT1B+UgWcc69eGV5R4PMwvFMOOX2tSX4zxGnl74tdoB0QAeMRUaWoY9RGNht6ISSXeJ
+	 mby+ickwDH9EcglJZ/ycb0AmME7QpRkPQ6M5Lcvq4E9ujlFNtSU/CytD85oqewrRfWTPq
+	 pOPeW77pg8FDomdTjXkP4n0HvpJvW5xxW9n+OUAWn3Y5mEkfhXd6yluoruJ8Kyqa2Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610194;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=v/RM7FKNhd4bdRGpi5DuG88tOG1xcXskISlrNMaCa7E=;
-	b=OS/NEV1rbLFhZl93hzGC5h/SZ4egnK+ATGmp0Qy1MoF1/RV3lVUvhkz66k+BOCuwmKlp
-	 blkWgKI2QNkLmR7Qwt6Rl9dLZxSG2ctXHTuuy1HdHrmh8JwWj8LMXNE+LBsX+Rn5zgtNX
-	 cgCYSnrrnq3BTpepvoZzFQiDM1edzXAKgzjqaGesg55YS1XUq9be2SI05SPf6ogvKXSq/
-	 Gk1lH1/nquaMvgBZkWc7wwd8LEOPGns/K3yzDrRHX9lrly98nWo5mg3flqIwFIPb6VrbQ
-	 6FkLbBry6CoQvffjS25sZa/exJeywnOWemcMEvtDQiodec64maI9sBMspInYYBcGo9A==
+	bh=Y74tMCbkT0DWAqtYta1LJ0T3Gbsg26Co9vRfiSNefyk=;
+	b=x3iMdOZ+7Q/5tN8E/exsC9AfmFTZxoBqkkFSjho8RTnYEFfGHyJWsIEFSX4W6Q66vCYX
+	 XiWnEi19pYoCuM+ZXhh8K8AIO6LzgE5pb2yEgH6oNqmBY/MSyEhHR0ilwiTxLyyYMmw0+
+	 4obEiu/ctyngvYblC/9YEvI90j2XyXMCskAyxW+cbJeWG1RyVNnwP/3DZu3PEDQTaUmZo
+	 2rt41lwIVwQApi1SKiRgvS/uz19TCLD/LCaJNtVYYZnfErnP9SJ6gkpTGDvDljWXsTrMf
+	 7LsuI4zrxzQRdduIVswXYGwd9BC+Bqy4SoIxNbYeLh4AlMY3wEAbCEB58TK8Kl0Ev+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RGdos1/R";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfrxvNT6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F852606A336;
-	Fri, 18 Dec 2026 16:04:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 653CF606A32D;
+	Fri, 18 Dec 2026 16:09:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGdos1/R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D50D1F000DB;
-	Fri, 18 Dec 2026 16:04:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfrxvNT6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB7981F000DB;
+	Fri, 18 Dec 2026 16:09:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797609899;
-	bh=v/RM7FKNhd4bdRGpi5DuG88tOG1xcXskISlrNMaCa7E=;
+	s=k20260515; t=1797610194;
+	bh=Y74tMCbkT0DWAqtYta1LJ0T3Gbsg26Co9vRfiSNefyk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RGdos1/RdeQRQB0TGT/UtUITdE35wjgbjuApDQK8c8GhdvPoSIV1K1Z/tHwyNrVwQ
-	 MGKvOI9jAj7+EcYa7Tfk9zUGYUU84pyxKmPXGR/S9trr859Jt0Syi+PJ5G3yzj7QMJ
-	 E0qPClzrMnw+4gnvDCYoUO+A7O9Oy6A4Cxl4LuKEF/7noc+OJ4aSxETAVaV+Op+axD
-	 jeDKUe+Q6tdKZ2PLW4UeOOo4FdXu3JtBMsl8rngrvKSvu46/AxJBqQonlRz/rMQF4G
-	 V+XRoR/V3i4APMHOf72QdH5rythlJN0WP5shBgOLtO05SH8GAfe2xX5eOsqSawEBzo
-	 PaPVSIGnrSF2A==
-Message-ID: <sashiko-outbox-278137@kernel.org>
+	b=hfrxvNT6GrU0uf6WA85R8xfSPx+lSNNaGBkCCFBJyQN/uUgHiggtKGKug2RqcTEeL
+	 sbPOabWMf1VBLyffE/S8xSv/5T4iua4RaIeavUU+Ieigy0mxSFk6dfekjyKNNI4+Vg
+	 4L3lYsZmG1p+bwewXvptaqazxnAzCq+VKBvuWcK9ezjP5Ji5AaIiB47pI7G4+OJQB4
+	 WRkZHn2f2JTreRYeMOdEDBamqyDM3NCtylows6g2TSzkYMgar/GW+Mfv3zEcECSHh7
+	 W5MjrH8sLt1rWXrSpqlpW6G56JVwWKynI6izIu2HnhsXRTx3oG3UgUP5d+Slkql1gM
+	 t7QLzjfY8IP9Q==
+Message-ID: <sashiko-outbox-278146@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 02/17] sched/deadline: Do not refill a boosted owner
- whose donor did not change
+Subject: Re: [PATCH v1 04/17] sched/deadline: Lift the throttle of a task
+ boosted while asleep
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <9d9090f6482a287de607df7b04896ab152b70793.1797608828.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <742b0ce5aca4a9b190c066fe972352b7b4a8708e.1797608828.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
- <9d9090f6482a287de607df7b04896ab152b70793.1797608828.git.mathieu.desnoyers@efficios.com>
+ <742b0ce5aca4a9b190c066fe972352b7b4a8708e.1797608828.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,131 +61,94 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:04:58 +0000
+Date: Fri, 18 Dec 2026 16:09:53 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] sched/deadline: dl_donor_unchanged() compares stale owner
+- [Medium] sched/deadline: dl_task_timer() leaves stale dl_yielded when
+  unthrottling
+- [Low] sched/deadline: dl_task_timer() forgives pre-boost CBS overruns
+- [Low] sched/deadline: dl_task_timer() lifts throttle without advancing
   deadline
-- [Medium] sched/deadline: unlocked plain reads of pi_task in
-  dl_donor_unchanged()
-- [Medium] sched/deadline: rt_mutex_setprio() misses pre-lock bailout
-  for DL chains
 --
 
-commit aaad488adba00c4d3117ad87caddeea18e1d204f
-Author: Juri Lelli <juri.lelli@redhat.com>
+commit f3d2cfc2bb62e6ff7c0b8936c581f69a49840236
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-sched/deadline: Do not refill a boosted owner whose donor did not change
+sched/deadline: Lift the throttle of a task boosted while asleep
 
-This patch adds dl_donor_unchanged() and uses it in rt_mutex_setprio() to
-skip re-enqueuing and replenishing a deadline task when both its priority
-and its deadline donor remain unchanged.
+This commit clears dl_se->dl_throttled in dl_task_timer() when the timer
+fires for a sleeping PI-boosted task, so that a task boosted and deboosted
+while asleep is not left permanently throttled when it wakes up.
 
-> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-> index 4d6353082339c..0a240b7e341a7 100644
-> --- a/kernel/sched/core.c
-> +++ b/kernel/sched/core.c
-> @@ -7831,6 +7831,22 @@ void rt_mutex_futex_post_schedule(void)
->  	lockdep_assert(fetch_and_set(current->sched_rt_mutex, 0));
->  }
-> =20
-> +/*
-> + * Would rt_mutex_setprio() leave the donor of the deadline task @p as it
-> + * is? It picks the donor of @pi_task when @p has no deadline parameters
-> + * of its own, or when @pi_task has the earlier deadline, and @p itself
-> + * otherwise.
-> + */
-> +static bool dl_donor_unchanged(struct task_struct *p, struct task_struct=
- *pi_task)
-> +{
-> +	if (!dl_prio(p->normal_prio) ||
-> +	    (pi_task && dl_prio(pi_task->prio) &&
-> +	     dl_entity_preempt(&pi_task->dl, &p->dl)))
-> +		return p->dl.pi_se =3D=3D READ_ONCE(pi_task->dl.pi_se);
-> +
-> +	return p->dl.pi_se =3D=3D &p->dl;
-> +}
-> +
-
-[Severity: Medium]
-Can dl_donor_unchanged() race with concurrent updates to pi_task on another
-CPU?
-
-When p is a SCHED_DEADLINE task, dl_donor_unchanged() uses READ_ONCE() for
-pi_task->dl.pi_se, but reads pi_task->prio, pi_task->dl.flags, and 64-bit
-pi_task->dl.deadline without holding pi_task->pi_lock or
-task_rq(pi_task)->__lock:
-
-CPU0 (holds p->pi_lock, rq(p)->__lock)    CPU1 (holds rq(pi_task)->__lock)
-rt_mutex_setprio(p, pi_task)
-  dl_donor_unchanged(p, pi_task)          dl_task_timer()
-    dl_entity_preempt(&pi_task->dl, ...)    replenish_dl_entity()
-      read pi_task->dl.deadline               pi_task->dl.deadline =3D ...
-        <-- data race / 32-bit tear
-
-Likewise, inactive_task_timer() -> __dl_clear_params() zeroes
-pi_task->dl.flags and pi_task->dl.deadline, and concurrent priority updates
-write pi_task->prio under task_rq(pi_task)->__lock.
-
-This causes KCSAN data races and, on 32-bit architectures, 64-bit load
-tearing of pi_task->dl.deadline can invert dl_entity_preempt(), skipping a
-needed boost or deboost or causing an unnecessary replenish.
-
-[ ... ]
-
-> @@ -7875,8 +7892,11 @@ void rt_mutex_setprio(struct task_struct *p, struc=
-t task_struct *pi_task)
+> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+> index e02f117b214f6..17256b5c431a6 100644
+> --- a/kernel/sched/deadline.c
+> +++ b/kernel/sched/deadline.c
+> @@ -1363,11 +1363,17 @@ static enum hrtimer_restart dl_task_timer(struct =
+hrtimer *timer)
+>  	}
 > =20
 >  	/*
->  	 * For FIFO/RR we only need to set prio, if that matches we're done.
-> +	 * For DEADLINE the donor must match too. A chain walk calls in here
-> +	 * at every owner of a deadline-boosted chain, and the re-enqueue
-> +	 * below would replenish the owner for nothing.
+> -	 * The task might have been boosted by someone else and might be in the
+> -	 * boosting/deboosting path, its not throttled.
+> +	 * A boost overrides the throttle. enqueue_task_dl() lifts it when a
+> +	 * boosted task is enqueued, so a queued task needs nothing here. Lift
+> +	 * it for a sleeping task: it can be boosted and deboosted before it
+> +	 * wakes up, and nothing else would lift it then. Its deadline has
+> +	 * passed, so its wakeup starts a new period.
 >  	 */
-> -	if (prio =3D=3D p->prio && !dl_prio(prio))
-> +	if (prio =3D=3D p->prio && (!dl_prio(prio) || dl_donor_unchanged(p, pi_=
-task)))
->  		goto out_unlock;
+> -	if (is_dl_boosted(dl_se))
+> +	if (is_dl_boosted(dl_se)) {
+> +		if (!task_on_rq_queued(p))
+> +			dl_se->dl_throttled =3D 0;
+>  		goto unlock;
+> +	}
 
 [Severity: Medium]
-Does this early return compare pi_task->dl.deadline against a stale
-p->dl.deadline?
+Can clearing dl_se->dl_throttled without clearing dl_se->dl_yielded leave a
+stale dl_yielded flag across the next wakeup?
 
-Previously, deadline tasks always entered scoped_guard(sched_change, ...),
-where get_prio_dl() and dequeue_task_dl() called update_curr_dl(rq) before
-dl_entity_preempt(&pi_task->dl, &p->dl).
+If a SCHED_DEADLINE task holding an rt_mutex calls sched_yield(), switches
+to SCHED_OTHER before its 0-lag time, blocks before inactive_timer fires,
+and is then PI-boosted by a SCHED_DEADLINE waiter, switched_to_dl() cancels
+inactive_timer and dl_yielded stays set when dl_task_timer() fires.
 
-If an unboosted running SCHED_DEADLINE owner p overruns past
-dl_next_period(&p->dl) before update_curr_dl(rq) runs, update_curr_dl_se()
-would see !start_dl_timer(&p->dl) and replenish p to its next period.
+On wakeup, replenish_dl_new_period() leaves dl_yielded set, unlike
+replenish_dl_entity().  The first update_curr_dl_se() then immediately
+throttles an unboosted task for its new period, or zeroes a boosted task's
+fresh runtime and pushes its deadline back by an extra donor period.
 
-When a waiter pi_task blocks on p with a deadline between the stale and
-replenished deadlines, dl_donor_unchanged() compares against the stale
-p->dl.deadline, returns true, and skips boosting p.
+[Severity: Low]
+Does this discard pre-boost CBS runtime overruns when a sleeping task is
+transiently boosted across dl_task_timer()?
 
-Once update_curr_dl(rq) runs, p->dl.deadline advances past
-pi_task->dl.deadline while p remains unboosted, causing priority inversion
-until lock release or another top-waiter change.  Calling update_curr_dl()
-when task_current_donor(rq, p) before dl_donor_unchanged() avoids this.
+If a task overruns its runtime by multiple periods before blocking, the
+non-boosted path calls replenish_dl_entity() to advance dl_se->deadline and
+deduct the negative runtime.  Here, dl_se->dl_throttled is cleared while
+dl_se->deadline stays in the past and dl_se->runtime stays negative.
 
-[Severity: Medium]
-Should the pre-lock early exit in rt_mutex_setprio() also handle unchanged
-deadline donors?
+If the waiter times out before the task wakes up, the task never ran under
+the boost, yet update_dl_entity() calls replenish_dl_new_period() and
+grants a fresh full period without repaying the pre-boost overrun debt.
 
-The pre-lock check earlier in rt_mutex_setprio() still excludes all
-dl_prio(prio) tasks.  Every redundant chain walk from commit "rtmutex: Do
-not stop the chain walk early at a deadline task" therefore still takes
-__task_rq_lock(p, &rf) and updates rq_clock on every boosted owner.
+[Severity: Low]
+Is dl_se->deadline guaranteed to have passed when dl_task_timer() fires?
 
-For boosted non-deadline owners (!dl_prio(p->normal_prio)),
-dl_donor_unchanged() only reads p->normal_prio and p->dl.pi_se (protected
-by p->pi_lock) plus READ_ONCE(pi_task->dl.pi_se).
+dl_timer runs on CLOCK_MONOTONIC, which is NTP/PTP frequency-adjusted,
+while rq_clock(rq) uses raw sched_clock_cpu().  Under positive slew, an
+implicit-deadline task's timer can fire while rq_clock(rq) <=3D dl_se->dead=
+line.
 
-Without bailing out before __task_rq_lock() in that case, an unprivileged
-task looping on timed FUTEX_LOCK_PI can still drive sustained cross-CPU
-rq->__lock contention on the CPUs hosting boosted owners along the chain.
+If the task is then deboosted and wakes up before rq_clock(rq) passes
+dl_se->deadline, update_dl_entity() skips replenish_dl_new_period() because
+dl_se->runtime <=3D 0 makes dl_entity_overflow() return false.  The task is
+enqueued with non-positive runtime and its stale deadline.
+
+It can then preempt other deadline tasks and run unbudgeted until the first
+update_curr_dl_se(), which immediately re-throttles it and sets dl_overrun
+again, potentially delivering a second SIGXCPU under SCHED_FLAG_DL_OVERRUN.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797608828.gi=
-t.mathieu.desnoyers@efficios.com?part=3D2
+t.mathieu.desnoyers@efficios.com?part=3D4
