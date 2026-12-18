@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610194;
-	b=P3zE6ZjM8YiSWLaaONbNzVUoPmJ2cMVOl2Rg73W6o3JuS4yNPTKjhihrg2og+wXNNreE
-	 X/Z1kTLU7zkgWN5cEfaXXsuab+ibD52ejCFnaf+/OnkKyk6aq6Qi0pwIB0Lrrqd+Ljhr6
-	 l4LT1B+UgWcc69eGV5R4PMwvFMOOX2tSX4zxGnl74tdoB0QAeMRUaWoY9RGNht6ISSXeJ
-	 mby+ickwDH9EcglJZ/ycb0AmME7QpRkPQ6M5Lcvq4E9ujlFNtSU/CytD85oqewrRfWTPq
-	 pOPeW77pg8FDomdTjXkP4n0HvpJvW5xxW9n+OUAWn3Y5mEkfhXd6yluoruJ8Kyqa2Hg==
+	t=1797610470;
+	b=I6qi0uUzVsYqixuUL66q0sQIlDlnDY4aUFH9nZdNgskL8Lkw6gm/S8sSCln3NiwAaex/
+	 STVzz6Mj3BQZlL3Ntb1tXxGQfOn2/NtzZlDdeb5If8+KXu9NvEfQMYeYz2ljFHZ+q/RtR
+	 wFEL3FDNEttYk1u5/RydgRH7+0VEhy4ynBjjAT6l9t8Y5CFzN7kBYH5xh/1Fi5vVO4xfr
+	 VpJ8ql/YnkqijnKyvajzORZOcrn8NktDpVn991bYkUkIcN1KMuV4BYRxWFHD+SadSQZkx
+	 ldf6iGc/QesHcV8wNu1mz+3LcbU6bYosNmJOpih5K8ny8jQjNe78DtWLUGairr/wD4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610470;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Y74tMCbkT0DWAqtYta1LJ0T3Gbsg26Co9vRfiSNefyk=;
-	b=x3iMdOZ+7Q/5tN8E/exsC9AfmFTZxoBqkkFSjho8RTnYEFfGHyJWsIEFSX4W6Q66vCYX
-	 XiWnEi19pYoCuM+ZXhh8K8AIO6LzgE5pb2yEgH6oNqmBY/MSyEhHR0ilwiTxLyyYMmw0+
-	 4obEiu/ctyngvYblC/9YEvI90j2XyXMCskAyxW+cbJeWG1RyVNnwP/3DZu3PEDQTaUmZo
-	 2rt41lwIVwQApi1SKiRgvS/uz19TCLD/LCaJNtVYYZnfErnP9SJ6gkpTGDvDljWXsTrMf
-	 7LsuI4zrxzQRdduIVswXYGwd9BC+Bqy4SoIxNbYeLh4AlMY3wEAbCEB58TK8Kl0Ev+Q==
+	bh=+Thgauc8wsCa5ND8A1hvCeB2HfHHYGC0QMQRhpLgr+4=;
+	b=LxPyl8f3klMeANXPZRPWTq0k0zGoaIrSSCMyjDoF92g0udCU/kif9TTutoNLhnbal66L
+	 quS9Yx2HH8bpXOz1sbWtzH1eAiFyFmjS8KoTCF/zdGFzQTn/b0zKoiWP1oXmZR9RHmkyW
+	 30CjS/QOwaQqR8N+CVJgo+yg22uqV/qZZ/nWC7+cA0nRJEFOOVXcx6z2acJtOKwXyzy8F
+	 N2QFiUI36xsANOimJkDeLqkM3mEQObKIYS2IF7V4FeBdofndlqxUFqmM6ZU9SN1JUFUZx
+	 GlbgYlYfvkprEJKZA3tp7o3yzDxdvsx9Xm6HK9VLpg9corIZj+AbV8/GLKtq8USpWDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfrxvNT6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J/GTJY1O";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 653CF606A32D;
-	Fri, 18 Dec 2026 16:09:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C80C606A32F;
+	Fri, 18 Dec 2026 16:14:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfrxvNT6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB7981F000DB;
-	Fri, 18 Dec 2026 16:09:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/GTJY1O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDB031F000DB;
+	Fri, 18 Dec 2026 16:14:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797610194;
-	bh=Y74tMCbkT0DWAqtYta1LJ0T3Gbsg26Co9vRfiSNefyk=;
+	s=k20260515; t=1797610470;
+	bh=+Thgauc8wsCa5ND8A1hvCeB2HfHHYGC0QMQRhpLgr+4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hfrxvNT6GrU0uf6WA85R8xfSPx+lSNNaGBkCCFBJyQN/uUgHiggtKGKug2RqcTEeL
-	 sbPOabWMf1VBLyffE/S8xSv/5T4iua4RaIeavUU+Ieigy0mxSFk6dfekjyKNNI4+Vg
-	 4L3lYsZmG1p+bwewXvptaqazxnAzCq+VKBvuWcK9ezjP5Ji5AaIiB47pI7G4+OJQB4
-	 WRkZHn2f2JTreRYeMOdEDBamqyDM3NCtylows6g2TSzkYMgar/GW+Mfv3zEcECSHh7
-	 W5MjrH8sLt1rWXrSpqlpW6G56JVwWKynI6izIu2HnhsXRTx3oG3UgUP5d+Slkql1gM
-	 t7QLzjfY8IP9Q==
-Message-ID: <sashiko-outbox-278146@kernel.org>
+	b=J/GTJY1OePUsU5DEFTEpfewvWzYsrhDZXvKSuKm38bQXmDVCbYKQRtM+QqNX1uAw1
+	 g6hH4RKzFzHFdQ9yZUNOeExPjRFemw8t5CNHxrmsoaTNe0mDtPDUayTSJQqSar1k1P
+	 s9E9N8c42G4+/+pncwCorijaE4UrkaymSn0m+Sym8o9sjyObuUhpBVL9fgD6ev7WMa
+	 CfNP44eLESaYNKzQY1m9YCgp5B+VCuGONeHZUY+Sbniy7E36eXlNUI518KmPhCYb78
+	 1Tq1DbJRkecI+0L9gdXvL9SGtxd0RUJPC7jC8RfgJPqIeBSSuc+riNt7KJctJuxQ/3
+	 RYuJFsQ//0C0w==
+Message-ID: <sashiko-outbox-278153@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 04/17] sched/deadline: Lift the throttle of a task
- boosted while asleep
+Subject: Re: [PATCH v1 11/17] sched/deadline: Keep the deadline of a
+ departed task
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <742b0ce5aca4a9b190c066fe972352b7b4a8708e.1797608828.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <fc66072aceaae87e9783a19f00b6c5cf56ea5c09.1797608828.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
- <742b0ce5aca4a9b190c066fe972352b7b4a8708e.1797608828.git.mathieu.desnoyers@efficios.com>
+ <fc66072aceaae87e9783a19f00b6c5cf56ea5c09.1797608828.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,94 +61,242 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:09:53 +0000
+Date: Fri, 18 Dec 2026 16:14:29 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] sched/deadline: dl_task_timer() leaves stale dl_yielded when
-  unthrottling
-- [Low] sched/deadline: dl_task_timer() forgives pre-boost CBS overruns
-- [Low] sched/deadline: dl_task_timer() lifts throttle without advancing
-  deadline
+- [Medium] sched/deadline: dl_release_params() leaves stale dl_timer
+  queued
+- [Medium] sched/deadline: dl_release_params() keeps next-period
+  deadline with 0 runtime
+- [Medium] sched/deadline: dl_next_period() mixes kept deadline with new
+  dl_deadline
+- [Medium] sched/deadline: switched_from_dl() misses PI-boosted tasks
+  with dl_runtime
+- [Medium] sched/deadline: switched_from_dl() clears kept deadline on
+  sleeping deboost
+- [Medium] sched/deadline: kept future deadline breaks PI for sleeping
+  boosted tasks
+- [Medium] sched/deadline: task returning before kept deadline runs with
+  zero runtime
 --
 
-commit f3d2cfc2bb62e6ff7c0b8936c581f69a49840236
+commit 2f93292aef6a5237f20dfaf88f0745682c560dab
 Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-sched/deadline: Lift the throttle of a task boosted while asleep
+sched/deadline: Keep the deadline of a departed task
 
-This commit clears dl_se->dl_throttled in dl_task_timer() when the timer
-fires for a sleeping PI-boosted task, so that a task boosted and deboosted
-while asleep is not left permanently throttled when it wakes up.
+This commit introduces dl_release_params() to preserve a task's deadline
+when its bandwidth is released after leaving SCHED_DEADLINE, while still
+clearing its remaining runtime and static parameters.  It also adjusts the
+boosted-task check in switched_from_dl() so that releasing parameters there
+does not clear the kept deadline.
+
+Link: https://lore.kernel.org/all/axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.r=
+emote.csb/
 
 > diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index e02f117b214f6..17256b5c431a6 100644
+> index e5a2d30fcbe89..21e37675002e8 100644
 > --- a/kernel/sched/deadline.c
 > +++ b/kernel/sched/deadline.c
-> @@ -1363,11 +1363,17 @@ static enum hrtimer_restart dl_task_timer(struct =
-hrtimer *timer)
->  	}
+
+[ ... ]
+
+> @@ -2353,7 +2354,7 @@ static enum hrtimer_restart inactive_task_timer(str=
+uct hrtimer *timer)
+>  		raw_spin_lock(&dl_b->lock);
+>  		__dl_sub(dl_b, p->dl.dl_bw, dl_bw_cpus(task_cpu(p)));
+>  		raw_spin_unlock(&dl_b->lock);
+> -		__dl_clear_params(dl_se);
+> +		dl_release_params(dl_se);
 > =20
->  	/*
-> -	 * The task might have been boosted by someone else and might be in the
-> -	 * boosting/deboosting path, its not throttled.
-> +	 * A boost overrides the throttle. enqueue_task_dl() lifts it when a
-> +	 * boosted task is enqueued, so a queued task needs nothing here. Lift
-> +	 * it for a sleeping task: it can be boosted and deboosted before it
-> +	 * wakes up, and nothing else would lift it then. Its deadline has
-> +	 * passed, so its wakeup starts a new period.
->  	 */
-> -	if (is_dl_boosted(dl_se))
-> +	if (is_dl_boosted(dl_se)) {
-> +		if (!task_on_rq_queued(p))
-> +			dl_se->dl_throttled =3D 0;
 >  		goto unlock;
-> +	}
+>  	}
 
 [Severity: Medium]
-Can clearing dl_se->dl_throttled without clearing dl_se->dl_yielded leave a
-stale dl_yielded flag across the next wakeup?
+Can dl_release_params() here preserve a next-period deadline with zero
+runtime?
 
-If a SCHED_DEADLINE task holding an rt_mutex calls sched_yield(), switches
-to SCHED_OTHER before its 0-lag time, blocks before inactive_timer fires,
-and is then PI-boosted by a SCHED_DEADLINE waiter, switched_to_dl() cancels
-inactive_timer and dl_yielded stays set when dl_task_timer() fires.
+If a throttled task (say 10ms/500ms/500ms) slightly overruns its runtime
+and leaves SCHED_DEADLINE before its 0-lag time, dl_task_timer() fires at
+500ms first and calls replenish_dl_entity(), advancing dl_se->deadline to
+1000ms.  When inactive_task_timer() then runs at the 0-lag time (550ms),
+dl_release_params() zeroes runtime while keeping deadline at 1000ms.  The
+same state occurs via task_non_contending() if a throttled task sleeps past
+dl_task_timer() and switches out of SCHED_DEADLINE before waking.
 
-On wakeup, replenish_dl_new_period() leaves dl_yielded set, unlike
-replenish_dl_entity().  The first update_curr_dl_se() then immediately
-throttles an unboosted task for its new period, or zeroes a boosted task's
-fresh runtime and pushes its deadline back by an extra donor period.
+When the task returns to SCHED_DEADLINE after 550ms, despite having used no
+runtime in the new period, it is enqueued with runtime 0 and deadline
+1000ms, immediately throttled until 1000ms, and gets a spurious dl_overrun
+(SIGXCPU) if SCHED_FLAG_DL_OVERRUN is set.
 
-[Severity: Low]
-Does this discard pre-boost CBS runtime overruns when a sleeping task is
-transiently boosted across dl_task_timer()?
+[ ... ]
 
-If a task overruns its runtime by multiple periods before blocking, the
-non-boosted path calls replenish_dl_entity() to advance dl_se->deadline and
-deduct the negative runtime.  Here, dl_se->dl_throttled is cleared while
-dl_se->deadline stays in the past and dl_se->runtime stays negative.
+> @@ -3693,13 +3694,20 @@ void dl_clear_root_domain_cpu(int cpu)
+> =20
+>  static void switched_from_dl(struct rq *rq, struct task_struct *p)
+>  {
+> +	/*
+> +	 * A dl_runtime of 0 means the task was boosted into the class. Read
+> +	 * it before task_non_contending(): a release there clears it too.
+> +	 */
+> +	bool boosted =3D !p->dl.dl_runtime;
 
-If the waiter times out before the task wakes up, the task never ran under
-the boost, yet update_dl_entity() calls replenish_dl_new_period() and
-grants a fresh full period without repaying the pre-boost overrun debt.
+[Severity: Medium]
+Does checking only !p->dl.dl_runtime miss PI-boosted tasks whose own static
+parameters have not yet been cleared?
 
-[Severity: Low]
-Is dl_se->deadline guaranteed to have passed when dl_task_timer() fires?
+When a SCHED_DEADLINE task holding an rt_mutex contended by a longer-period
+SCHED_DEADLINE waiter is setscheduled to SCHED_OTHER, __setscheduler_dl_pi()
+sets the waiter as donor while leaving p->dl.dl_runtime non-zero, and
+replenish_dl_entity() advances p->dl.deadline by the donor's period.  When
+the task later unlocks, sched_change_begin() calls switched_from_dl() while
+is_dl_boosted(&p->dl) is still true (before rt_mutex_setprio() calls
+dl_clear_donor()) and p->dl.dl_runtime is non-zero.
 
-dl_timer runs on CLOCK_MONOTONIC, which is NTP/PTP frequency-adjusted,
-while rq_clock(rq) uses raw sched_clock_cpu().  Under positive slew, an
-implicit-deadline task's timer can fire while rq_clock(rq) <=3D dl_se->dead=
-line.
+Because boosted evaluates to false, dl_release_params() preserves the
+donor's future deadline with runtime 0.  If the task re-enters
+SCHED_DEADLINE, it is throttled for up to the donor's entire period.
 
-If the task is then deboosted and wakes up before rq_clock(rq) passes
-dl_se->deadline, update_dl_entity() skips replenish_dl_new_period() because
-dl_se->runtime <=3D 0 makes dl_entity_overflow() return false.  The task is
-enqueued with non-positive runtime and its stale deadline.
+[ ... ]
 
-It can then preempt other deadline tasks and run unbudgeted until the first
-update_curr_dl_se(), which immediately re-throttles it and sets dl_overrun
-again, potentially delivering a second SIGXCPU under SCHED_FLAG_DL_OVERRUN.
+> @@ -3709,7 +3717,7 @@ static void switched_from_dl(struct rq *rq, struct =
+task_struct *p)
+>  	 * Its deadline and runtime are the donor's. Reset them, so that its
+>  	 * next entry into the class starts a new period.
+>  	 */
+> -	if (!p->dl.dl_runtime) {
+> +	if (boosted) {
+>  		p->dl.deadline =3D 0;
+>  		p->dl.runtime =3D 0;
+>  	}
+
+[Severity: Medium]
+Does this unconditionally clear a sleeping task's kept deadline on deboost,
+contradicting the new comment above dl_release_params()?
+
+If a departed sleeping constrained-deadline task with released parameters
+(dl_runtime =3D=3D 0, kept deadline =3D=3D 20ms) receives a transient PI bo=
+ost from
+a deadline waiter that times out or cancels before the task wakes,
+rt_mutex_setprio() calls switched_from_dl() while !task_on_rq_queued(p).
+Zeroing p->dl.deadline here erases the kept deadline even though the boost
+never replaced it, so returning to SCHED_DEADLINE before the next period
+skips dl_check_constrained_dl() and starts a new period immediately.
+
+[ ... ]
+
+> @@ -4174,6 +4182,43 @@ static void __dl_clear_params(struct sched_dl_enti=
+ty *dl_se)
+>  	dl_se->dl_bw_oncpu		=3D 0;
+>  }
+> =20
+> +/*
+> + * Clear the parameters of a task which left the class or died, once
+> + * its bandwidth is released. Keep its deadline, so that coming back
+> + * before its next period gives it no new runtime. Back in the class, it
+> + * waits for that period:
+> + * - before its deadline, it has no runtime left;
+
+[Severity: Medium]
+Does a task returning before its kept deadline actually wait for its next
+period, or does enqueue_dl_entity() let it run with zero runtime?
+
+Suppose a 100us/4000ms/4000ms task has its bandwidth released at its 0-lag
+time (40ms) and returns to SCHED_DEADLINE at 42ms.  dl_release_params()
+left deadline at 4000ms with runtime =3D=3D 0 and dl_throttled =3D=3D 0.  In
+enqueue_dl_entity(), dl_throttled is 0 and the deadline is in the future,
+so neither dl_check_constrained_dl() nor update_dl_entity() throttles it
+and __enqueue_dl_entity() queues it to run.
+
+The task then executes for up to a full scheduler tick (or 10us under
+HRTICK_DL), preempting later-deadline tasks, triggering spurious
+SCHED_FLAG_DL_OVERRUN notifications, and accumulating negative runtime debt
+repaid across multiple periods in replenish_dl_entity().
+
+[ ... ]
+
+> + * - a boost replaces the kept deadline of a runnable task, and leaves
+> + *   it in place for a sleeping one;
+
+[Severity: Medium]
+Does leaving a kept future deadline in place on a sleeping task break
+deadline PI when an urgent SCHED_DEADLINE waiter boosts it?
+
+If a departed task (say 10ms/4000ms/4000ms) has its parameters released at
+0-lag (400ms), it keeps deadline =3D=3D 4000ms and runtime =3D=3D 0.  When =
+an
+urgent waiter (say 1ms/2ms/10ms) boosts it while it is sleeping,
+rt_mutex_setprio() sets ENQUEUE_REPLENISH, which sched_change_end() skips
+because the task is not queued.  On wakeup, update_dl_entity() sees a
+future deadline and runtime =3D=3D 0 (so dl_entity_overflow() is false),
+skipping replenish_dl_new_period() and enqueuing the task with stale
+deadline 4000ms instead of the donor's 2ms deadline.
+
+If the sleeping task is itself blocked on another rt_mutex,
+waiter_update_prio() also copies the stale 4000ms deadline into the waiter
+tree, misordering waiters and preventing the urgent deadline from
+propagating to downstream lock owners.
+
+> + * - the kept deadline does not age: a task that comes back much later
+> + *   with a longer dl_period is throttled until the kept start of its
+> + *   period plus that dl_period.
+> + */
+
+[Severity: Medium]
+Does dl_next_period() actually compute the kept period start plus the new
+dl_period when the task returns with a different dl_deadline?
+
+Because dl_release_params() zeroes dl_deadline while keeping the old
+absolute deadline, dl_next_period() evaluates old_deadline - new_dl_deadline
++ new_dl_period, shifting the boundary by (old_dl_deadline -
+new_dl_deadline):
+
+- An implicit task (10ms/500ms/500ms) that leaves after its period ends at
+  501ms (keeping deadline =3D=3D 500ms) and returns at 502ms as constrained
+  10ms/20ms/500ms gets dl_next_period() =3D=3D 980ms and is falsely throttl=
+ed
+  until 980ms.
+- In the commit message's 10ms/20ms/500ms example (kept deadline =3D=3D 20m=
+s),
+  returning at 155ms as constrained 10ms/400ms/500ms gives
+  dl_next_period() =3D=3D 120ms < 155ms, bypassing dl_check_constrained_dl()
+  and starting a new period immediately.
+
+> +static void dl_release_params(struct sched_dl_entity *dl_se)
+> +{
+> +	u64 deadline =3D dl_se->deadline;
+> +
+> +	/*
+> +	 * Released already by task_non_contending(), while
+> +	 * inactive_task_timer() waited for the rq lock.
+> +	 */
+> +	if (!dl_se->dl_runtime)
+> +		return;
+> +
+> +	__dl_clear_params(dl_se);
+> +	dl_se->deadline =3D deadline;
+> +}
+
+[Severity: Medium]
+Should dl_release_params() cancel a queued dl_timer before clearing
+dl_throttled?
+
+When a constrained task (10ms/20ms/500ms) calls sched_yield() at 2ms,
+start_dl_timer() arms dl_timer for 500ms while leaving runtime =3D=3D 8ms
+(0-lag at 100ms).  When the task departs and dl_release_params() runs at
+100ms or 150ms, __dl_clear_params() clears dl_throttled without cancelling
+dl_timer.  If the task returns at 155ms with a longer period (say
+10ms/20ms/2000ms), dl_check_constrained_dl() sets dl_throttled =3D 1 and
+calls start_dl_timer(), which skips reprogramming because
+hrtimer_is_queued(timer) is still true.
+
+At 500ms the stale dl_timer fires and dl_task_timer() replenishes and
+unthrottles the task 1500ms early (or, on return with a shorter period,
+leaves it starved until the stale later timer expires).  Calling
+cancel_replenish_timer(dl_se) in dl_release_params() would avoid keeping
+the stale timer queued.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797608828.gi=
-t.mathieu.desnoyers@efficios.com?part=3D4
+t.mathieu.desnoyers@efficios.com?part=3D11
