@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617425;
-	b=Kg3devpQFJCth5CJlNTXKYRWjbmPwveFuIweLNdLn5UF5STE5vT2ECiLy8JRj+ji27Pj
-	 gTboa6WMa2pYcA8BiuW4z6ntJrXMaibknp+H4+jHadu4wnDzGGVfQ2WGXWyKBCVg/DBMo
-	 1g4qbKRa84DV/u34zuCFM91GxJle15pyxVHtxdkRn1PyNy5t9kmqBHUn+YmM8VDQGBZtG
-	 9FdOjLKdclnSNICMzP1ZXqfpzSzkhxD61Y92dQcb+v8r3lcuUIJuwyc9Zd7pvyyMlqUGO
-	 7x2xrmr3eb/bzALEMYJ5vqAmSwYnZwsrdUNxuNng7AtmG1xVPLaWBr24Mbb0gmgSXBQ==
+	t=1797626084;
+	b=l0Hbyel1jk/yBNt+zNRFH5TUxO7S9/ksjhFd2KCKBxVhkMPvFjUKETgBYiBuEvyks1Yk
+	 Q4zeWAafv240bUeah7lger7JOwz6xsmni7dIC5ELwxHPZdN7PafGAZTRyly3PUe1NZv3r
+	 MYxf9z1H7Py7NHh9G9ahnFoA6aVW4315Zpc9aryEUyEB0YPsMsrOpSLki4sGEXsLz1l3L
+	 fOT3XOoj1Edtq9Ph6Ln3GK2eWdUSS1S9ZN3o6Fe1bpGb1x1i4xy5PIdBFbXEq70YBga+o
+	 aR68drehBN6paz7zi91MiiS3aFuL5g0LK2/ZNsDyRYBiDNBdPHONBFwNSegFoahAZwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617425;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ze/VLQOw3CZHIsYunXN8XahvZsxHP0KwaSeGf2En1d4=;
-	b=3o144G0MPiEbSJTifgoxMp/7iHM2aHFESg2N1DVWldmm/25Ex/qgNrEp0EMkAPp3ikqt
-	 4hX6M5KkM5L9yf9J+hd29nclYwDO/upzm228tRgcFplFX9d23PjqYWUyaB/KVowYRiiBj
-	 cXd4bSlToDIp5fFNHobVjt2AU8VEwkcKDiqT41iaNTTMzpG/ykWzsI0FztqQS2Gu6HnI9
-	 nadXluX7DMVtC251BULxR7RkTCyrD/LchZ8DpzO2QP+SdVfQunZs6PPoLgDa7tgovtEqp
-	 k9kWTWAzRG8MjkqmJMHNUQYez8pxJ4L0eBEXKbCWZV/R3up2MhXp5AfoZGq2LvUZF3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626084;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mFSyErj35PztGcq5qWpSArQWJvE7vwrYPBKSVnyI5bw=;
+	b=o2ptxdlqd7CMkZcdjGgZ3vwlpL+pyTbSxVVke80BlVQANhi8wyyUu59NOMCmQBn8tlw6
+	 Y+HRvWtLMj5M9pziuY1Y24rxqDB92FRmBPxzT7yudFb5CvvAY6U4iZamoxQu3skhoC8lb
+	 8ubrXWBhKCF7qxzD8H193W3zOHpAX0XCJXe8U4I10hO6f+wcuwbAJ8902IHzAbHWi/EFV
+	 fYF7VNh28cSqef7yAK8y8P8/BnncJBhj8HSvDtmC2LZ3UC4ecyJ1QuVaLiqNW9bUMKvoO
+	 ODydIGSduaWCWcQytVS9blCZnfUsiyKsl0PNVfwuBq6NPIp7ITNXCxlT4gh+upwZ7ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Ref4tJLr;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DwqbSQtt;
+	arc=none smtp.remote-ip=91.218.175.177
+Received: from mta0.migadu.com (out-177.mta0.migadu.com [91.218.175.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B7E606A32F;
-	Fri, 18 Dec 2026 18:10:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74B7E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B83F606A32E
+	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 20:34:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B83F606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Ref4tJLr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797617423;
-	bh=Ze/VLQOw3CZHIsYunXN8XahvZsxHP0KwaSeGf2En1d4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Ref4tJLrVBzBTFRDIdcsLcG6OQo0wo4VVtfBYG0JcLKqGa8U33yUgIV3pE5bAJZx4
-	 57LrKROFcCoi6BU09MU0/IdaLMiTFK9O1aIO8R0Qi6+o6pr+ZIsCbjED6E5j+CgDM3
-	 A9yqD6lMDJngA6B7cwkt9WmJVXnwp94sXCKeYMGFhevK+xGzo6M5cvxruxbwOrQG0L
-	 hSxJ3MiwVGoTkg9eg+zmOurdENWoYUvHH8k02wtpinn91ZTgg7yATGm/04t78fgYFh
-	 MnV9QH710JG9pa0yJYGEIrCObq6pMT3KDo0/P8npggAZNr1yRB8s/fCmF/pjqBDjjf
-	 4xaD6BRU2OOtw==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrbKq1HHTzj8N;
-	Fri, 18 Dec 2026 13:10:23 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	juri.lelli@redhat.com,
-	peterz@infradead.org,
-	mingo@redhat.com,
-	vincent.guittot@linaro.org,
-	tglx@kernel.org,
-	anna-maria@linutronix.de,
-	frederic@kernel.org,
-	will@kernel.org,
-	boqun@kernel.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it,
-	tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org,
-	longman@redhat.com,
-	ridong.chen@linux.dev,
-	tj@kernel.org,
-	hannes@cmpxchg.org,
-	mkoutny@suse.com,
-	shuah@kernel.org,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	parri.andrea@gmail.com,
-	m.szyprowski@samsung.com,
-	kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com,
-	linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	oleg@redhat.com,
-	brauner@kernel.org
-Subject: Re: [PATCH v1 01/17] rtmutex: Do not stop the chain walk early at a deadline task
-Date: Fri, 18 Dec 2026 13:10:19 -0500
-Message-ID: <20261218181021.1015753-1-mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261218170341.1008468-1-mathieu.desnoyers@efficios.com>
-References: <cover.1797608828.git.mathieu.desnoyers@efficios.com> <ccd5cb24d31825db91d02f5da1c15d1cb52734ca.1797608828.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-278129@kernel.org> <20261218170341.1008468-1-mathieu.desnoyers@efficios.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DwqbSQtt
+X-Envelope-To: linux-rt-devel@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=M+komsd7LJB86wX+yijAZ3OppvvDI+zhHkqpUCSrrqs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797626081; v=1; x=1798230881;
+ b=DwqbSQttLEBrW41RCF12SMrePfVtlqs7+n5H9I1cFbcrq6svR8Kbx+t2EhwGktPqp6O9NS5L
+ l7s8yYI+R8VM0xgaFFeyFp+R+lppQvsd6RUHMv5Svt8TaHFgMAxbXSia4jFYTlRKQbB3Z1Hpe1C
+ SkB1DUcE02+f428zL6Q/7ojw=
+X-Envelope-To: linux-rt-devel@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id f21d159a43b12123;
+	Fri, 18 Dec 2026 20:34:40 +0000
+X-Mizu-Trace-ID: f21d159a43b12123
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <ab18ea09-cb30-4dcd-9bdc-a457711523eb@linux.dev>
+Date: Fri, 18 Dec 2026 20:34:38 +0000
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -100,23 +58,76 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 1/3] dpaa2-eth: release the one-step timestamp lock on
+ Tx error paths
+To: Sasha Levin <sashal@kernel.org>, Ioana Ciornei <ioana.ciornei@nxp.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Richard Cochran <richardcochran@gmail.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev
+References: <20261218164739.3543969-1-sashal@kernel.org>
+ <20261218164739.3543969-2-sashal@kernel.org>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <20261218164739.3543969-2-sashal@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The fix I proposed in my previous reply also needs a patch from the
-rtmutex series: "locking/rtmutex: Initialize the ww_mutex context of a
-waiter" [1].
+On 18/12/2026 16:47, Sasha Levin wrote:
+> dpaa2_eth_tx_onestep_tstamp() takes onestep_tstamp_lock before it sends
+> a one-step PTP Sync frame, and only dpaa2_eth_free_tx_fd() releases it.
+> When skb_unclone_full() or building the frame descriptor fails,
+> __dpaa2_eth_tx() drops the frame without releasing the lock, and the
+> next Sync frame blocks the dpaa2_ptp_wq worker forever.
+> 
+> Release the lock on those two exits for one-step Sync frames.
+> 
+> Found with slockdep, a static lock-order checker. The hang was
+> reproduced in an x86_64 VM with a test module that runs the driver's Tx
+> and Tx confirmation code without DPAA2 hardware, using failslab. The
+> fix was tested only with that module, not on DPAA2 hardware or with
+> selftests.
+> 
+> Fixes: c55211892f46 ("dpaa2-eth: support PTP Sync packet one-step timestamping")
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
+>   drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c | 6 +++++-
+>   1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+> index bb3c55d84d89e..bada62a994a83 100644
+> --- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+> +++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+> @@ -1394,6 +1394,7 @@ static int dpaa2_eth_build_gso_fd(struct dpaa2_eth_priv *priv,
+>   static netdev_tx_t __dpaa2_eth_tx(struct sk_buff *skb,
+>   				  struct net_device *net_dev)
+>   {
+> +	bool onestep = skb->cb[0] == TX_TSTAMP_ONESTEP_SYNC;
+>   	struct dpaa2_eth_priv *priv = netdev_priv(net_dev);
+>   	int total_enqueued = 0, retries = 0, enqueued;
+>   	struct dpaa2_eth_drv_stats *percpu_extras;
+> @@ -1422,7 +1423,7 @@ static netdev_tx_t __dpaa2_eth_tx(struct sk_buff *skb,
+>   	if (unlikely(!skb)) {
+>   		/* skb_unclone_full() has already freed the skb */
+>   		percpu_stats->tx_dropped++;
+> -		return NETDEV_TX_OK;
+> +		goto err_unclone;
+>   	}
+>   
+>   	/* Setup the FD fields */
+> @@ -1515,6 +1516,9 @@ static netdev_tx_t __dpaa2_eth_tx(struct sk_buff *skb,
+>   
+>   err_build_fd:
+>   	dev_kfree_skb(skb);
+> +err_unclone:
+> +	if (onestep)
+> +		mutex_unlock(&priv->onestep_tstamp_lock);
+>   
+>   	return NETDEV_TX_OK;
+>   }
 
-rt_mutex_init_waiter() does not set ww_ctx. So the waiter of a PI futex
-keeps a stale ww_ctx: the poison of CONFIG_DEBUG_RT_MUTEXES, or stack
-garbage without it. On PREEMPT_RT, my fix then takes that waiter for a
-ww_mutex waiter. A change of donor is then not passed down past the
-task which waits on the PI futex. I have a test of a chain of PI
-futexes, not posted yet. With my fix alone, it failed on PREEMPT_RT with
-CONFIG_DEBUG_RT_MUTEXES. With that patch and my fix, it passes in 3 of
-3 boots. The ww_mutex test of my previous reply still passes in 3 of 3.
-
-[1] https://lore.kernel.org/all/20261217184253.949709-3-mathieu.desnoyers@efficios.com/
-
-Thanks,
-
-Mathieu
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
