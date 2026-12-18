@@ -1,57 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610745;
-	b=Le55O4/FZX/Mt75U6QYkYpx97910ke2dojZhHUUe46/pX0aX/h//5df+WYFSnc95elsR
-	 O2foWZgSJgkmGT4z41DbwvDvtojMB387xwHgNWSw9Ql1ndtrbWgMw1SB0/eVFr7roC3qG
-	 xAyQa908lSm7Gb0URx2RzvOJpLattm1hYB4OniKOyZWhf1E1EhTV+M1Q3uqpHdPsUHNET
-	 v5PzWDuJKmvKe4dRv+juPmKtaajbzYYsMiH7cN/oh7dZ5T2wNkZ3HYXBQmwcBuTzHC/tu
-	 deNKPK/STpX8PhsylH+m2/bbfCYwHv644047mO1b4BGshcyTuczg75rJ7e5DE20q0HQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610745;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=zp5i5IFzFXwn10RNAI93F/OkkRbYGfPfwh5mKosWum4=;
-	b=MQRqxBceaEn6PkE3xmDTaewUBUKNX7nNYgelTgeZdPlkjFwCKZ1h024ZxIN3iSug5J5D
-	 sHwEZPrkraCqwhbLx0aFv3g6ZH0GdTwJuH0WBzeRduQb1zxQCiZPnC9yAYoBVj1bCRavh
-	 84XJkq6WwG95BHymgkx6cMTlILnjyN/H9NfAjrMOe4uIawpW1xBbCcQyeNj+zhFgn0Hki
-	 cn9g0pf8jA3tDNUMTaps0h1z3KptAHD9uURlyz8cB0LP0YOmOUWNdEXCec7612J+wVFIn
-	 VoAZ6pvBrA0clcFvA/IE5cJJgtqI2mWkguoxmGkId0kphBk3aZLKa2hbbRUHOpW5yJA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fk0GHlUG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.79
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797611917;
+	b=YwlbyceKICRGRtxpTyHd2Qylx2hPH3wIQXD0cjRmkuIW5wKHerjP8so/qH5+IK+EQ6b0
+	 GNwTW23G7OlRyzne1fx5HqOnR5pK/Hm/PgWSnjaewvIbfNdejY2DCH1dXKpLFbEvezEtu
+	 Y2qt4rIsYEgohx4bEQo5qZx1qUfJTNIJTxSv9PG4ZjCSC1l/g+9DGQ7+5XKBywslUD6P5
+	 kGriSGwj26K0XdDjkwA51ucR7t5C4tdMHLUwHGtmzMZ7LKoJqApSYpJqIyIQHVYnSBD7V
+	 sMscFAHNxEQshnPd+Y6A5HbEE014QB/WlFr9CB9JZbc0jaYXSObW99Gp4IJpk2A7wtg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611917;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=VnxF04bQD8GzJ29SDIJuJ4qv0Ut9y+N1ncnibFXriSg=;
+	b=znTaLikDnY/LJ26RGysma6TU+j2RRcY/ruRAe27RfpiJTcLjXD/jNo1za/IhJojOJ5U3
+	 bg/cdyEeJv2BlFQ7DjkeD1k/oytRJ2MWVH5ctifC/Cq3SjZ9f77aHqnoOnJv1J0cXzO8A
+	 9SIFF4LrYVew9UHYjcsCcG4zisu1GfnCZCO+7u35h0gGEfl8uI5rNBBkTdCMmIQzuSE4Y
+	 duiaU7MAiSmn8MMutpix8YqnJ4j6MUd7woVZ4cemxg2XCwxQ5W1LFWrEa2JtTnWgTk64Z
+	 NLu2QqVax1NMsaF8mfw/yDKGlEXFttV7mKSt71/jOzqIoyFjbHMlzdjETygptrZNzkg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=GbW01Ozq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.79
+Received: from YT3PR01CU008.outbound.protection.outlook.com (mail-canadacentralazon11020079.outbound.protection.outlook.com [52.101.189.79])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D02CB606A32D;
-	Fri, 18 Dec 2026 16:19:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263AE606A32E
+	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 16:38:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 263AE606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fk0GHlUG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7025A1F000DB;
-	Fri, 18 Dec 2026 16:19:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797610745;
-	bh=zp5i5IFzFXwn10RNAI93F/OkkRbYGfPfwh5mKosWum4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fk0GHlUGYwVwXwK1ghmCiUBHhLQvhBUJMGdsOMWxvlR/wgUbkOFHT8r4kkx7Y/oCE
-	 eyJ8UVJdvbiJ3D9U17wFMCf2HeCxaEzhI7DQEMvD4G3vkw9lZ+x8/CxIU3Tt8tyDmi
-	 BHsl/1pcrgk/9Fk/MCtC4YseqNJoBvliGssdymeTNW4nTQSne8iGiwYOfhauXKFpme
-	 WoKAYyoVI9lmblObGxD8POL8PsgABWuBA7oP7WAzw/7oNai5t6Lt1/af+cbTQEfkBJ
-	 1z6Ij6MEmgQCzr5geykCNpkbqZPDswmFg1B/ryaKiFl9eHVM0lQkTHgIHJ77lQ5oy9
-	 G1xst0M43xM6g==
-Message-ID: <sashiko-outbox-278163@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 15/17] selftests/sched: Test returns and parameter
- changes in deadline_bw_test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <8562865a3cf2350272f9d384f87b02ef45c615a2.1797608828.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=GbW01Ozq
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Ahq9/IursklGW+gUHBb7RyOJfbWWceE6d37CZRPMCGbowVV3Q0E0eQnIhDyfmiklHjaVgoT2dnI1gjIPqzujPHracggaCfCTC8wZKDoPA3XbO3hXpMRyjAS4qsszVN5qeQ+ep4Z5LtZlxz+Cs7lmT4bCc7q3t8L2ijbR3HgvpljOwEx/qpNLSXNd6KsO4B/QjxlwUzHTFY3r/biWpW65NQ1J6D7ji8cc5JxhJjCZFWQ2brcQjFV/zu64exW5zXTPpOYdWDADcxp1oCDdQc9DFkAYUdOx3LgVyya4bE3iz5NHOeWs+WX+j7xvGNUHGf5NytS+mfwa82fECTm7dW+f/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VnxF04bQD8GzJ29SDIJuJ4qv0Ut9y+N1ncnibFXriSg=;
+ b=IGppEtVkOE5dI7wdZ6Ec2y8xSoBgGSItRJO0dyfS1rYAsUn614VdBsCFyUA1iIVRHmkEi1GIAj7pRyDtfcDrlQh7TtoNENDb1J4cJ3dFyIS/ac27L/dmz11RqQYB3rmzITvR7KPDJ1o7E0BVE45Skx25ifgkbLGgIHHvhZhIwR4BWz2RIQX3ozW+gee6FbE+wnpG+nTtIFP8sf3V9P8AUWVFiODnX9VnWO71KodXhG2D0xvyS8oOroRqHHFqFYun8p+8zHtz3iD9XviDEI5L6k2OGufsNF+bqa1BR6A0Z1H9ThGNSIU+1S7hwFxl2XwXt66oLYh/S99yyad5NQbFHg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VnxF04bQD8GzJ29SDIJuJ4qv0Ut9y+N1ncnibFXriSg=;
+ b=GbW01OzqOxUPIxpxVDjKXMXYW9X45eVQvACjAxOShlueQGRii7gB2sGCc3scYDqvmY8HKNZaHTlgibXg/Wa9c8nfpA+AenBGr+QUk6MYpvZ6RA8RiIBiJB6LfEOg9gdpEDHO8FB5ovmIt23hrVFzShbrMt5Qz/x3OQRBzEZY2GtP9hPgDNA7j+58wW15bD96MpPscfs0y0Z6agilEohodFSG7Ah3y20QZTyHBYPjRTc6/ksS7eyqyLtGMTGuID9G7fOfxO2XpxnYA5Ey+KPQQ3aRAt8Rm1gJedBCQGCK0QrZfc/LDh/K6rCAGDpjfmuCZipkB5GCHAvifgMsSOJtuQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YT1PR01MB8603.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:c6::7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Fri, 18 Dec
+ 2026 16:38:27 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 16:38:27 +0000
+Message-ID: <dfdf8f6a-4f8d-4285-8315-01b5c4a3c7e9@efficios.com>
+Date: Fri, 18 Dec 2026 11:38:25 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 00/17] sched/deadline: second bandwidth accounting
+ fixes and selftests (Xmas edition)
+To: juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
+ vincent.guittot@linaro.org
+Cc: tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+ will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+ rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
+ tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org, longman@redhat.com,
+ ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
+ shuah@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ parri.andrea@gmail.com, m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+ weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+ cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
+ keisuke.nishimura@inria.fr
 References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
- <8562865a3cf2350272f9d384f87b02ef45c615a2.1797608828.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YQBPR0101CA0149.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:e::22) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -61,211 +109,83 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:19:05 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT1PR01MB8603:EE_
+X-MS-Office365-Filtering-Correlation-Id: a5e2bd23-8f53-41a2-3bbe-08df5d255780
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|56012099006|22082099003|18002099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	XD3u8uZjlFc0nOqtTbWhqA3Er6vwveK5dzrElQi/pcrcgbOcnKV8diWMGDqL9/cPXtgwzDTUfCmRxEGVnLQD4uRtudB+kPX8YaCoRmNESs2Swfg8Hxin1Abu7/CAqWIJMG16NrfHW2e1I2e+N6TH4q97slJTNehkzchw+6fNVeDqfIzfoqjALEclCVqpcXBwqakijJdfrqfcnyoACFZo4jHzp35fnqEY836t/iOq3OtE3dJE1YnGWBp6I6EuBkOIfH8tj0ByocxIz7MDUdOcAWxSmxQGENyq3D/UyyFW4jMfDVj6Lj+jNr6l88D1uc/vsC8BGKWDGCxneBoiN2HNmpkHynlnYe2KXSj2KIuQK7/0cY9TPMVpeSM2YRIsCQDUX1MiPlgIcDVlzwJeog9h46ziAirBYoncZk9PRWNpuh68ByxFf2WBqlQuyST9vTHDjldgfXPLAw216O3qajJFe4FMvsQat3dsFJPzZs7dupPgfM/ezdAEwfp1a2SMdnC1XxQ1K8F4fMOC6yvOeVfARLgjZV2/jHrHQD/OUdvFWuJUMGGNGWvsh5FSYqE8D4CI8IyaJBYobmE3oAb1chS+K61gpJcxoznSvm2V6Xs8Lcw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(56012099006)(22082099003)(18002099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Rm9CYW5CV0Q4akEwclVRTlNaZ21zVzVIa09zZTBUVkROcTVKbDBNQ1JnWFhy?=
+ =?utf-8?B?b3phS1l0SjhBY0EvaHVLWXhFN1lubEF2eW9VRFNnMHZja3ZnMEVYUzNESkdB?=
+ =?utf-8?B?ZnJLdXlSSmVoRWpMalJUb1RxYjhwK1JOa1RlV2RJeHViRFhuS0k1UTRZVHRZ?=
+ =?utf-8?B?MldZNFloVXRKZlpoUmh3YmxjNGdvNlFNSVR6cVExby9YSGF6VjY5RE03bmRG?=
+ =?utf-8?B?WFlqUUxpTW9oQzAxZllSZ2tTam40ZjJXWEJGd3V6WmdPV2lzUmUycnQ4ZkNk?=
+ =?utf-8?B?NDRFekpUdWFLc08rRUxtZXRaZkh5UHJvUXhMZXhXSFJuRjJJc2t1QkhqR0ZB?=
+ =?utf-8?B?RnpraEVNbTJXNjVaZFFibUczSk5MeUZlSVhrMDhkMkFOUk5oSldDcS8zdTNM?=
+ =?utf-8?B?c2cyeTN2bFMzRlFUZ2dTYURhSjdXZ0J6R0dVTTFlOTVjRmEvbE14M1dReHhw?=
+ =?utf-8?B?bGF0MDB1MjJFdGtPK2FheWR1cXlOeDNEaXZ5MTUrL2ZDREJLeG8vK1pwZ3BP?=
+ =?utf-8?B?ZUliTlkwZEpuSGZUOGNNODVtVWd3d3YxNnRVMFRpWmJVRlRidCtlS1lrSmNC?=
+ =?utf-8?B?bDA2VnNBRXZtWGp4VEFYeDF6dGZSSnkzZnNleHArT0FvN3J3NFJMbWszbXlI?=
+ =?utf-8?B?YldzSTZJTmZnZFNRNjBpTmdnL0tIcDJRRDR5YjZIb3EwK3FCclFKTUVPaStT?=
+ =?utf-8?B?eVpubjNVWlBoMkRJM2N4SWp3bjduR2ZyMzJ6bis3T0xOZUROL0lsM05YcGd1?=
+ =?utf-8?B?SFF4eGF1MGIxRFM2MVJ3cDVOM1RTeHQ5UGV5SkhpUVkvdnhqbU5Ld09pTERk?=
+ =?utf-8?B?STBvRk1JNUZpMDlvODk1NnBUT2NVekZaSTFsSitBTHU4MHVGU1VsTENjZFBI?=
+ =?utf-8?B?UzhVekEySzV3K2F6dmI2aW1ZVWFFeXlkNzlDVHk1NktJM1BzUHBuNjdmT3dR?=
+ =?utf-8?B?Nm05NGczZXhsODN3NnpkYXZwMG85c3g0em9tVWROcXJFUmt6YzJjcHVmWjFm?=
+ =?utf-8?B?M3FTR3ZNS0RNUlE1ZGNEaGhkRE1hWitLay82YmsxMWl5c2pleWRmU0oyUUFU?=
+ =?utf-8?B?VWVYUkZDekludUtsUmdlbm9MU2x5RjRMSUtzUmRBUjZ0d0Vna3FRTDM2YTVl?=
+ =?utf-8?B?a0tsQWpCWW90REgxc0pSc0laT0NQdW9QT3k1aFV2OVRabU9rYit4aTVkaS9v?=
+ =?utf-8?B?UkFpam5EZmJvM1pQc2kvMDMwU0hoQ0hUbkZQd0o3elRJTXQ3QS9KWDRjaUZh?=
+ =?utf-8?B?NlBrWGhJdVZrYVprMmp4T1VoWU40SVhXbXZRNG8wdVpiSHBFMlE1RkNIYzVO?=
+ =?utf-8?B?QkhzVDdnc1NMTDI4M1RZMzZsLzBrWHhXMlYyanNaQnVuajFDdFU1YmhNZWlW?=
+ =?utf-8?B?aE5hN0ZlNVFlS1dlWWZJdk50SlBIMlFSTm9QK3kxbmFDU281bUFaK3VyTEJF?=
+ =?utf-8?B?OTZ1YzBLMXF4SlkxSmlodGJKaWRSbk5BS095ZUpuUTh1OUM2ZjNMNlE0RmRM?=
+ =?utf-8?B?ZGxUbnVvaFd6QTRKblpZNi8rd3gzcXhybE5aZ0ZTbUtXVEhVbXRFVHpwV01W?=
+ =?utf-8?B?OWI1MDRldUhqQ3hUMXR4S1RhYmJPTVZNSUphYXVNSVUyZ1FhbEg2ZVJZVm1E?=
+ =?utf-8?B?NlRkYVlMOGxGdkFnUEJKMDlGZjk5MVJCRGZGWDRhbzNuZXpaWWs2VkNrZkNP?=
+ =?utf-8?B?Yzkzc1p0a2owK1JPVlI0Wk1PMzc5ejB3QlZ2YmhFNjZWSnNqUnBEbjhHdnZB?=
+ =?utf-8?B?QVVaRTBJdDh6b0JrcHRIWEZESmJMVW52TGRnelFkaDBLS3ZhM1FNTDRzQzhY?=
+ =?utf-8?B?b2IxYWpLN2o1STZldExKRS9ZdURwdGRZcnYrQy9XdUovUWhWZlRBYVhaaVB0?=
+ =?utf-8?B?VitwNlI1Q0NyOWRDMU1zRGR2cERTdHgzVmgvZi9LK0hwNkN5TS9TL2sxaTRV?=
+ =?utf-8?B?bHBOSUUvMDBDbEJ1eUJINWhzZWo3eEl3SVBEdW1TUEdtUFJnWTE2OHdUa1lx?=
+ =?utf-8?B?VEYzR04raDZNRlFPc0Y3dEp2TW9mY2NGSVJ0dmJnbjFKcTNva1VNcEpVSWVu?=
+ =?utf-8?B?VmZXUEJDODVWQU5sa3I3VExYekEyNTZZdFAzZGQxVFFmQklIQUg0WXBGYzVB?=
+ =?utf-8?B?TkJoV25keVB4ejBqb3ZVNHpST1A5dTVnYms5a3BEK01kM0FNMjZSN1BQYmJ2?=
+ =?utf-8?B?eG9qamg5aE1hM01SSXlUWVRpV0ZHUGZYdHN4RHJqMTNGZDdDYkN2M01LcUp5?=
+ =?utf-8?B?Q3c2elFCMHZYK2YrVWVrQWFoTndtRkhaNFhhVndkdU1SMzREMW9GM3pYVEd6?=
+ =?utf-8?B?WVlhdUZaRjMzR05yN0RacHBURTU1UjVhRlo4MVdFZ2ZXdkpYRlA0SmswMVpG?=
+ =?utf-8?Q?8QkE9ZFbhLz6hhDU=3D?=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a5e2bd23-8f53-41a2-3bbe-08df5d255780
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 16:38:27.4024
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: zRymAMZLbbVIl+dYda5mEhw6/0bEDMdqOSQSwJKM5IpVnZiIJtYw8e5h+XzKlbAW7DlXmKCcomKKFvBkcyqnUrOMKptpC4yAzVHbnp6fNQw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT1PR01MB8603
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] selftests/sched: params_return_full() masks lost bandwidth as
-  KSFT_SKIP
-- [Medium] selftests/sched: proc_state_of() remaps zero wchan to R
-  unconditionally
-- [Low] selftests/sched: broken CONFIG_FUTEX_PI check and error wait in
-  rb2_t()
-- [Low] selftests/sched: server_write_vs_rebuild() races SIGKILL with
-  counters
-- [Low] selftests/sched: reenter_runnable_case() runs set_other() on
-  dead/zero TID
---
+On 2026-12-18 10:48, Mathieu Desnoyers wrote:
+> Hi Ingo, Juri, Peter,
+> 
+Sashiko _still_ found relevant issues in this series, some
+of those are in Juri's patch. Please don't merge this series
+yet. It will need one more round.
 
-commit 4b493df2da684ce020d57350d0c32ab52b1f7490
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Thanks,
 
-selftests/sched: Test returns and parameter changes in deadline_bw_test
+Mathieu
 
-This commit adds nine test cases to deadline_bw_test covering
-SCHED_DEADLINE task returns, parameter changes, and fair server writes
-during sched-domain rebuilds, and updates proc_state_of() to also check
-/proc/<pid>/wchan.
-
-> diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
-tools/testing/selftests/sched/deadline/deadline_bw_test.c
-> index 6ff9da9644030..ffdd8918f1b08 100644
-> --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-> +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-
-[ ... ]
-
-> @@ -450,7 +472,12 @@ static char proc_state_of(pid_t pid)
->  	p =3D strrchr(buf, ')');
->  	if (!p || p[1] !=3D ' ')
->  		return 0;
-> -	return p[2];
-> +	if (p[2] !=3D 'S')
-> +		return p[2];
-> +	snprintf(path, sizeof(path), "/proc/%d/wchan", pid);
-> +	if (read_file(path, buf, sizeof(buf)))
-> +		return 'S';
-> +	return strcmp(buf, "0") ? 'S' : 'R';
->  }
-
-[Severity: Medium]
-Can proc_state_of() report 'R' indefinitely for a sleeping task when
-/proc/<pid>/wchan exists under CONFIG_KALLSYMS=3Dy?
-
-proc_pid_wchan() in fs/proc/base.c prints "0" not only for tasks still on
-a runqueue, but also whenever __get_wchan() returns 0 (for example on
-architectures with a stub __get_wchan() such as OpenRISC) or when an LSM
-denies ptrace_may_access() for a separate child process as in
-move_zero_bw().  In those environments read_file() succeeds with "0", so
-waits for proc_state_of() =3D=3D 'S' time out and fail across both new and
-existing tests.
-
-[ ... ]
-
-> +	if (ret =3D=3D KSFT_PASS) {
-> +		int n =3D probe(NULL);
-> +
-> +		if (n < 0) {
-> +			ret =3D KSFT_FAIL;
-> +		} else if (n >=3D 6) {
-> +			ksft_print_msg("P has room for two tasks of 60%%\n");
-> +			ret =3D KSFT_SKIP;
-> +		}
-> +	}
-> +out:
-> +	stop_sleeper(t);
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Does probing after T returns mask lost bandwidth as KSFT_SKIP?
-
-P is a 1-CPU partition root, so if a kernel regression on the return path
-drops or double-releases T's 60% reservation, probe(NULL) admits six or
-more 10% tasks and params_return_full() returns KSFT_SKIP instead of
-failing.  Because measured() only runs its after !=3D before check when
-ret =3D=3D KSFT_PASS, returning KSFT_SKIP also bypasses the post-case
-accounting verification.
-
-Checking partition capacity with probe(NULL) before starting T, as
-params_refused() does, would avoid conflating excess capacity with lost
-bandwidth.
-
-[ ... ]
-
-> +	spin_ns(2 * NSEC_PER_MSEC);
-> +	rb2_t_locking =3D 1;
-> +	if (syscall(SYS_futex, &rb2_pi, FUTEX_LOCK_PI | FUTEX_PRIVATE_FLAG,
-> +		    0, NULL, NULL, 0)) {
-> +		ksft_print_msg("FUTEX_LOCK_PI: %s\n", strerror(errno));
-> +		set_other(0);
-> +		return (void *)1;
-> +	}
-
-[ ... ]
-
-> +	err =3D pthread_mutexattr_init(&a);
-> +	if (!err) {
-> +		err =3D pthread_mutexattr_setprotocol(&a, PTHREAD_PRIO_INHERIT);
-> +		if (!err)
-> +			err =3D pthread_mutex_init(&m, &a);
-> +		if (!err)
-> +			pthread_mutex_destroy(&m);
-> +		pthread_mutexattr_destroy(&a);
-> +	}
-> +	if (err) {
-> +		ksft_print_msg("no priority inheritance mutex: %s\n", strerror(err));
-> +		return KSFT_SKIP;
-> +	}
-
-[Severity: Low]
-Does pthread_mutex_init() with PTHREAD_PRIO_INHERIT actually detect
-kernels built without CONFIG_FUTEX_PI?
-
-On modern glibc, pthread_mutex_init() initializes the userspace mutex
-without issuing a futex syscall and returns 0 even when CONFIG_FUTEX_PI=3Dn
-(when CONFIG_RT_MUTEXES=3Dn), so rb2_t() then fails FUTEX_LOCK_PI with
-ENOSYS and the test reports KSFT_FAIL instead of KSFT_SKIP.
-
-Also, when FUTEX_LOCK_PI fails in rb2_t(), rb2_t_locking stays 1 instead
-of being set to -1, so the main thread's wait_for() loop spins until its
-1-second timeout expires.  Probing SYS_futex directly for ENOSYS and
-setting rb2_t_locking =3D -1 on error would handle both.
-
-[ ... ]
-
-> +	if (wait_for(1000, rr_t_ready) || rr_t_ready < 0) {
-> +		ksft_print_msg("T never started\n");
-> +		goto out;
-> +	}
-
-[ ... ]
-
-> +out:
-> +	set_other(rr_t_tid);
-> +	rr_stop =3D 1;
-> +	if (pthread_join(t, &t_ret) || t_ret)
-> +		ret =3D KSFT_FAIL;
-
-[Severity: Low]
-Can out: call set_other() on a dead or zero TID?
-
-When set_constrained() fails in rr_t(), the thread sets rr_t_ready =3D -1
-and returns immediately.  Because untraced non-leader threads autoreap in
-exit_notify(), rr_t_tid is released before pthread_join(), so
-set_other(rr_t_tid) runs sched_setattr() as root on a freed TID that
-could already be reused (or on TID 0 if wait_for() timed out before
-rr_t_tid was written).
-
-Guarding set_other(rr_t_tid) with if (rr_t_ready > 0) ensures rr_t() is
-still alive in its loop before rr_stop =3D 1.
-
-[ ... ]
-
-> +	pid =3D fork_child("the server writer");
-> +	if (!pid) {
-> +		for (i =3D 0; !w->stop; i++) {
-> +			err =3D server_put(cpu, "runtime",
-> +					 SERVER_RUNTIME + (i & 1) * SERVER_RUNTIME / 100);
-> +			w->writes++;
-> +			if (err =3D=3D -EBUSY)
-> +				w->busy++;
-> +			else if (err)
-> +				w->other++;
-> +		}
-> +		_exit(0);
-> +	}
-
-[ ... ]
-
-> +	w->stop =3D 1;
-> +	reap(pid);
-> +	pid =3D 0;
-> +	ksft_print_msg("%ld changes of the server, %ld refused with EBUSY, %ld =
-failed otherwise\n",
-> +		       (long)w->writes, (long)w->busy, (long)w->other);
-> +	if (!w->busy && !w->other && w->writes)
-> +		ret =3D KSFT_PASS;
-
-[Severity: Low]
-Does calling reap(pid) right after w->stop =3D 1 race SIGKILL against the
-child's counter updates?
-
-reap() sends SIGKILL unconditionally before waitpid(), so it can kill the
-writer child mid-iteration:
-
-Parent                            Child
-w->stop =3D 1
-                                  server_put() -> -EBUSY
-                                  w->writes++
-reap(pid)
-  kill(pid, SIGKILL)              <-- killed before w->busy++
-
-That drops the error count on the last iteration, or kills the child
-before its first w->writes++ and fails the !w->writes check.  Waiting
-with waitpid() on the normal completion path and keeping reap() for error
-paths would let the child finish its iteration cleanly.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797608828.gi=
-t.mathieu.desnoyers@efficios.com?part=3D15
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
