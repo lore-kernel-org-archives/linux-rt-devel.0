@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608908;
-	b=jBzAxeuhXysT2GFBeETnrR2Qt9Qx7/lTkmp2NXajDuElvvhUHU0Fzh50Zv9N9icTDkn3
-	 N+4uNt0cZrGXKQ4bWgKdLOqLu2PJ1FvB5lxFrAF55vPK+rsHVbh/BDAqQCaEywCrlsFJy
-	 tA8EpAIVDasvniGhcZ7ouiXRbe36I/GAr53jX/nHsl/a1vHlwh6ScrQvt+EWAPcbsLH55
-	 zRQggn+3NaJsbwG3zP2HSV6qZj2y27xGNDJqSNfU4A2PgvPQGhruQbttXhyS0w4wNCOtA
-	 Vq2W0icKryfb2gb2fA/vm1BGtpRyt5Tz/0o7BCAENaq5PwY8KXf892Xb3SsBUyDsYfw==
+	t=1797608909;
+	b=LdyABUtEYfvdRFEwl6d7GbvhcO4V3lTxC/Er1d0ZhgToL5Noxn4r19EmroXmOZ6hb9vs
+	 lvyY0wUCGJqC+g2uT9pNjnWyta0pWqdzl0FnQ3NAiLKxhldwk/1qIAT3fzJ1rt4yKk9Fb
+	 K7z0/FRhJiOdlsgHJO1w5ucB5B3zjyekcrmKqpvmK3epilzI8A4Vama3lP83T3V7vQNra
+	 //kHdQBhN7BVo7pN8B4vj03dtdJ5rMaseLjwqHRp+8Cu9z4K4rcuWIFEaRsLikPwTVzeZ
+	 CkA5gG6nSiREkxUOZdaekCzD5TdTLR2RdZ/ZEbtpx/7PdE4zArwXaja3+byhxP58nKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608909;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nfnmMScs52uZ02n/8lcVpO/kSkoY+QTjdjkIC9suS9U=;
-	b=coOewdKNdBMPnD8RiOFz3iv1KXzaqIZedrVpUUK/FHLah7fYjHkIdsO8CXBh8mugeZQ0
-	 Zj7C650PQEwCu5RmKoiYDUsX9rbxD7nXIsGiDV+a+YLACTqDPlsI6YZP1gvcuw5JkYu6G
-	 xPyA6jIOllh4hbPtFJhElK/6+Heq4rGAOO0ltvJUHJKjIXPHzoOIybeR0fIRNTpqBJbb2
-	 x48oPbyXN7a3PjVeNFkLFE6mggCGRr709dI86XWMs55VqECUv/K9r0li0vtapeqGAZKOf
-	 Rx3+VF3UV1yO/hD0icqTVmCWI+OTG10wKIxOEe9EOtQaEXmksKzyfcMxicaFudcy5QQ==
+	bh=FWTfHOkFw2UMO7rrkSs+OjFt8UWfBftmRhSiTT6IwS0=;
+	b=Oec1tPkxdn7m5hLo9vVIBzFxOT17Sby0Pn4yZKaq4Zbv5rV2mqYuthGStbIOs6cI/85w
+	 LEq3vEo4HOeDn5OXOzNDH1qFj+mkMzmDzEhR/qFIiqxhdun+A4XNNfInOi3UFYq28bret
+	 uaAphGO5UMmzUkrPHnbDjIOYVirUVfWMAk5FkFj50+B4HOXmZoqPns/Cgy0QnHPdGwiF0
+	 n1ImDrQj/s2nf4KTc9DfwewwwUTt2bHCkHzxws21sHWrIGvKppJJsrMplhD9YKDtCjaC0
+	 gcaf6Yf6de47113xk8Srf8P9JhGpoVqD4tt+IMnGuUN0tfqDv8aVdH9/wbdSdMMgqtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=phqbSZt2;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=rnaVHhHK;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B77BD606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FD0606A685
 	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:48:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B77BD606A33F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2FD0606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=phqbSZt2
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=rnaVHhHK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797608902;
-	bh=nfnmMScs52uZ02n/8lcVpO/kSkoY+QTjdjkIC9suS9U=;
+	s=smtpout1; t=1797608901;
+	bh=FWTfHOkFw2UMO7rrkSs+OjFt8UWfBftmRhSiTT6IwS0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=phqbSZt2ohDjeUofMuJRn8GKOfwtvokBTp76K5TA/a1AziJ0bD837yuALWcir+O9M
-	 HZr8OW4aOvA/8/8/7wKKBGvwJEWPzmsgZbXcpmjDikrgx9+QU7ZdkD007WUAYFFpzY
-	 0YFV8CiSQQ03N8OSoinHypYQPHcbtior6L9sLxFCA50ziWrPTo5KFV/hOma+g90vxf
-	 3j4J1KP9lVNBjpibisAIPL4vCEVrQdWgucnZuw06LL9uKDLHT47XHFqnQcESht2Qgf
-	 rvLeDp1ubSk4DBvVaHNJYtr1BLSTXCMesHnmyy7+s44CufPXAzaNH1+UfDtgw5XYZa
-	 XHMeFglasvqyA==
+	b=rnaVHhHKqlB9OvFPxSGa+9LTlgsXxlXl0zog2dwwiE7okPO8+1J/c2Ancs5P3IkLO
+	 A2NsBnH7HPtHb1XOgnrTcs+3g6A+L41Q0jVIRftkX/zBI4c3qQdtSibivKgxc4Bxso
+	 jW3d3ibNT9BhHYt+JVfJYeFHISEn7f0AqEyH0r+nWanDS48GY0kszOVyWaO+wYs7u6
+	 zQuihynFez9XnFDNse06qgA1pUYASZPNVREuelCPxnOcSdt0Wscvb++UvDn3HPy45n
+	 xSeTeh6UHQ4x+F9mEq0kgyRuN5PyqC4wRvYaL9q6JQw7dgDzg8I8up258IjHArvNkp
+	 VtaTfhZK0ZQng==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9y0yKLzjBV;
-	Fri, 18 Dec 2026 10:48:22 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9x5c8czjBT;
+	Fri, 18 Dec 2026 10:48:21 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v1 14/17] sched/deadline: Check the runtime of a task that comes back runnable
-Date: Fri, 18 Dec 2026 10:48:15 -0500
-Message-ID: <a096ad68b36d5c4863535432167329c458fcc474.1797608828.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v1 12/17] sched/deadline: Clear the default root domain in a rebuild of the accounting
+Date: Fri, 18 Dec 2026 10:48:13 -0500
+Message-ID: <d8cff1385616873d329533f44514062fb56c3532.1797608828.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
@@ -101,68 +101,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit a649f237db18 ("sched,dl: Fix sched class hopping CBS hole")
-keeps the runtime and the deadline of a task that leaves
-SCHED_DEADLINE. A task that comes back before its deadline goes on with
-them. So leaving the class and coming back gives no new runtime.
+rq_attach_root() adds the bandwidth of the CPU's fair and ext servers to
+the root domain that the CPU joins. It does not take it out of the one
+it leaves. This works because each rebuild of the sched domains ends
+with a rebuild of the accounting. It clears and counts again every root
+domain which holds a CPU. The other old root domains are freed.
 
-But the task can come back with new parameters. If it is asleep, its
-wakeup checks the runtime left against them, with dl_entity_overflow().
-If it is runnable, enqueue_dl_entity() starts a new period only if the
-deadline has passed. The runtime left is not checked.
+def_root_domain is never freed. A rebuild passes each CPU of a root
+domain it destroys through def_root_domain. Before
+commit 2ff899e35164 ("sched/deadline: Rebuild root domain accounting
+after every update"), the rebuild of the accounting always cleared
+def_root_domain. Now it is cleared only when an offline or isolated CPU
+stays in it. Otherwise its total_bw grows at each rebuild.
 
-So a task can come back with a smaller runtime, and still run on the
-old one. Admission control counts only the new one. Juri Lelli found
-this case. On v7.4-rc2, a task of 50ms every 100ms came back through
-SCHED_OTHER with 10ms every 100ms. It ran 39ms of the next 100ms.
+A server admission on a CPU in def_root_domain, during a later rebuild,
+can then fail. In testing on tip sched/core, a loop made and unmade a
+partition root. Meanwhile, about 46% of the writes to a fair server's
+runtime in debugfs failed with EBUSY. Loading scx_simple failed too.
+Unloading it warned "failed to re-attach fair_server on CPU N". The fair
+tasks of that CPU then have no server, so a busy real-time task would
+starve them.
 
-Fix this by applying the wakeup rule to a task that enters the class
-runnable, with update_dl_entity(). It starts a new period, or reduces
-the runtime of a constrained task, if the runtime left does not fit the
-new parameters. The task gets no more than a wakeup would give it.
+Fix this by clearing def_root_domain in the rebuild when no CPU is left
+in it. With this patch, no admission failed in the same loops.
 
-The return_running_new_params case, added to deadline_bw_test at the
-end of this series, tests this. It fails on v7.4-rc2 and passes with this
-patch. The return_asleep_new_params case tests the wakeup, and passes on
-both.
+rq_attach_root() could instead take the bandwidth out of the old root
+domain. But whether that root domain counts the server depends on which
+CPUs were active at its last clear and at the attach. A wrong
+subtraction would wrap total_bw below 0. The root domain would then
+refuse small admissions and accept large ones.
 
-Before v6.19, trees do not have commit 637b0682821b ("sched: Fold
-sched_class::switch{ing,ed}_{to,from}() into the change pattern"). They
-have no ENQUEUE_CLASS. There, enqueue_dl_entity() cannot tell a task
-that enters the class runnable from a change within the class. A
-backport needs the check in switched_to_dl() instead. switched_to_dl()
-runs after the enqueue. So the task must be dequeued and enqueued
-again around update_dl_entity(), as its deadline can change.
+Without CONFIG_CPUSETS, nothing clears def_root_domain, also before
+2ff899e35164. This patch does not change it.
 
-Fixes: a649f237db18 ("sched,dl: Fix sched class hopping CBS hole")
-Reported-by: Juri Lelli <juri.lelli@redhat.com>
-Closes: https://lore.kernel.org/all/avHvPjz4dL0zNyGb@jlelli-thinkpadt14gen4.remote.csb/
+Fixes: 2ff899e35164 ("sched/deadline: Rebuild root domain accounting after every update")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ include/linux/sched/deadline.h |  1 +
+ kernel/cgroup/cpuset.c         |  1 +
+ kernel/sched/deadline.c        | 11 +++++++++++
+ 3 files changed, 13 insertions(+)
 
+diff --git a/include/linux/sched/deadline.h b/include/linux/sched/deadline.h
+index 47c8be0ca14a..b3b9d8b93940 100644
+--- a/include/linux/sched/deadline.h
++++ b/include/linux/sched/deadline.h
+@@ -33,6 +33,7 @@ struct root_domain;
+ extern void dl_add_task_root_domain(struct task_struct *p);
+ extern void dl_clear_root_domain(struct root_domain *rd);
+ extern void dl_clear_root_domain_cpu(int cpu);
++extern void dl_clear_def_root_domain(u64 cookie);
+ /*
+  * Return whether moving DL task @p to @new_mask requires moving DL
+  * bandwidth accounting between root domains. This helper is specific to
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 089f22e4a71a..7529eea70003 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -1000,6 +1000,7 @@ void dl_rebuild_rd_accounting(void)
+ 
+ 		dl_clear_root_domain_cpu(cpu);
+ 	}
++	dl_clear_def_root_domain(cookie);
+ 
+ 	cpuset_for_each_descendant_pre(cs, pos_css, &top_cpuset) {
+ 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 673d62daf727..77a5e2eaa60b 100644
+index 21e37675002e..42d9cacf7401 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -2621,6 +2621,14 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 		update_dl_entity(dl_se);
- 	} else if (flags & ENQUEUE_REPLENISH) {
- 		replenish_dl_entity(dl_se);
-+	} else if ((flags & ENQUEUE_CLASS) && !is_dl_boosted(dl_se)) {
-+		/*
-+		 * Check the runtime left against the new parameters, as a
-+		 * wakeup does. The task enters the class runnable. It may come
-+		 * back before its deadline, with the runtime left from older
-+		 * parameters.
-+		 */
-+		update_dl_entity(dl_se);
- 	} else if ((flags & ENQUEUE_MOVE) &&
- 		   !is_dl_boosted(dl_se) &&
- 		   dl_time_before(dl_se->deadline, rq_clock(rq_of_dl_se(dl_se)))) {
+@@ -3692,6 +3692,17 @@ void dl_clear_root_domain_cpu(int cpu)
+ 	dl_clear_root_domain(rcu_dereference_root_domain(cpu_rq(cpu)->rd));
+ }
+ 
++/*
++ * Clear def_root_domain if the rebuild with @cookie found no CPU in it.
++ * The rebuild attaches CPUs to it for a while, and rq_attach_root()
++ * leaves the bandwidth of their servers there.
++ */
++void dl_clear_def_root_domain(u64 cookie)
++{
++	if (def_root_domain.visit_cookie != cookie)
++		dl_clear_root_domain(&def_root_domain);
++}
++
+ static void switched_from_dl(struct rq *rq, struct task_struct *p)
+ {
+ 	/*
 -- 
 2.47.3
 
