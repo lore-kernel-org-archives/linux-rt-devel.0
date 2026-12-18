@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797628315;
-	b=nTRjUChdpSdX8rwjFXRmnRDuxkJ+OBxskMTyB8ShxD2GmD+3fUDZ6srNkYyTpaf/Shxh
-	 P8SyrssnYJwlXp/NqSrfmNTjj7CLLsTnkvBgvQ3Cgaj5Aj4u3zWad7jB5r1WSkkxcni9E
-	 uuHnAR2QwPbyPNS0okYI4DnjEjaXnoqsIjscvRUndJzUx3A/aXJ578Z+eLfptPpNlsi+E
-	 SzrYAWy8kFWA7Rplr+uYz2CC+xgzwJjTRzfIpSK+6L5ucun07TZ+qG8xwaBXx2OGVCMT6
-	 pNdaHIpBCT70b915ZEi+kUEsMLWDfNomD81GRblALrd5hMoh1zkaOn4CBJGPCsm8RkQ==
+	t=1797628322;
+	b=Ud3VZvDLwGch2pCwBVgJls9vaXcp2KITk8+Tkym5CfLKZuP2e5ehvy6oqejg/GMrYAgi
+	 3zzdVauCIpwuCwtyPvHIYYTOq7TPjDZc5FzluqV60MI5d+ytOalUAteeJ0HHdR5QtQ7sq
+	 dRaBfmoPHpcXcw6IeMkn+Vckf54HnnBqkPobI/OmrWWOJgafPzcE0IapwW2suUHnc3mUl
+	 yOgQZBW8LbPS/pJ2nLiBg8kpRQrahNRwoTe/g0rAaRsHkuNsgOR+BogkrG/VCY0ouRuLK
+	 C/KWDu5koTnzjwRfKiHlS++ddAy+hGu5X8OW3sQbmGOdgHGPcFjgaTozmg7klhj0RkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797628315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797628322;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=YqovxdwfUrWtb2zBz5vHGGOHAzMSTmzqAYdVTFD1puI=;
-	b=zBkX8VthbiXt4lr8VoVloRqM3p/uECu4f7ZoGDLW8d8Cdy6Oyw2u7IlV0x2jjrfDrOTX
-	 cauPniL+CkrPCJqQM5cQcpNdN1CHjGVIt0nHX4/wD2YzLYYJi1k6gDkqk+JLxFfaA6teJ
-	 /onP4BGwRlUAKjYd3JhCDrtbWX416YEnmV2vv1fvAOENXbjAUOQ5B9uMAHlE5SBOdS0BG
-	 MhaNghs66cHgQLtIVQJaMqQ6BmUlC29aOY9kfhH5BLatkybwezFUenux084vb79koALuW
-	 V8Ntpdx1u201Buh9ClgAOrB1JdlRzSIlWrfCx0cfmrjs3sFBmgNHIgwPIxZUE/vgKmg==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nx4KdT4mtdvsaUkGy5/Q4TYMzreq0oABpRYxt59Tm3k=;
+	b=NjygS8q7/aCEEdxXg2HRbLIQGLWJAIuFA9VZm9CbrUFgWnmch/AGNEn67pxMjN2UJ0Il
+	 DRZSqUI3SfiW1b7qqi7N1yledVbExPDOt2SDGblrDCTcEiXCeeQPX7RGfMYxd2fzPWx3r
+	 0VgE5NrEbVIwVCzGvTM0ECoBNHFFfA63xbMNZeLoOb1IdaIqycdmhXBdlbKqkUL0Z7apK
+	 HG5PLk1N9JaLQCQCCKhZ6LkvplOR/mJUIeqLl/YKP2WHZ+5tNc0s+LKvcjSzhhNc5QW8v
+	 cItvdxESZuSq79P9O0v5rE6cOKqd2XPccfjz+SbJcPfLnRx67zeti7MRn7riloqXL0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="C/c4FTpC";
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=m6TNgFwR;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA9C606A680
-	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 21:11:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FA9C606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41576606A333
+	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 21:11:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41576606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=C/c4FTpC
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=m6TNgFwR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797628313;
-	bh=YqovxdwfUrWtb2zBz5vHGGOHAzMSTmzqAYdVTFD1puI=;
-	h=From:To:Cc:Subject:Date:From;
-	b=C/c4FTpCVi2aF+hT2BPp7lOOXnbIiu2T+r+HiFDW57Sl3MaMD9GUebqDDe9dtdZwY
-	 kO5X0ee0ZuksU+YOP1zMtz6OO4mMR2zUVRz84ulnrJOlaYFKrhGdz1wEOldD2tLjX8
-	 PGGasRy2lZP7GtixMOxmMGxtZvuO00ZHJyAWbVlLh3VJCqpUcu1CbInMSC1AMCbsXA
-	 LbCi3VUftoZFhLu12i6NufZTy2mdzJJY4HOV/Ahx8JzmFQz52W9LIZn3+JIsevvUDZ
-	 P4e0F0KeB5E39ahPnIadOvmrOGZ26s9koblL2qU6YLM6VJHKIYfsREgMhhJtIsIktf
-	 oN3eL4BesynaA==
+	s=smtpout1; t=1797628314;
+	bh=nx4KdT4mtdvsaUkGy5/Q4TYMzreq0oABpRYxt59Tm3k=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=m6TNgFwR/pgEtRLoH35PWQ+ZvtU5N4sX659LzmNceb8eyqj/HYnJzPKHToEbAWI/P
+	 fD9yxVoUH6OLTYvN/p663vTGRgmAaNZLh7qlpsyrKzBAkud0qTC18CCUhL0r0VMlxH
+	 e+SuvW0wpFSeuY1NxbiPhjTPXrItMWNjTD7OpoHENLX60u+ecmEq+krGa2IPE3iEHJ
+	 +5uGj29DmwNu1eBmJFi2e/Zhq5ZULpKRdk+dBi8VQi5nfolzXl045mGQNNwkx4J42s
+	 QVN6kw3/Lxw8X7qixFteUEH5HgtmfgiLpQP/3zc/64q++oV11GIkN6OwXWCv220BiA
+	 941T/QrxLO5Fw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrgMF07wwzj7N;
-	Fri, 18 Dec 2026 16:11:53 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrgMG25gJzhTC;
+	Fri, 18 Dec 2026 16:11:54 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kernel@vger.kernel.org,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
 	mingo@redhat.com,
 	will@kernel.org,
 	boqun@kernel.org,
@@ -60,10 +59,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	clrkwllms@kernel.org,
 	rostedt@goodmis.org,
 	linux-rt-devel@lists.linux.dev
-Subject: [RFC PATCH 00/14] sched/deadline: priority inheritance fixes
-Date: Fri, 18 Dec 2026 16:11:37 -0500
-Message-ID: <cover.1797623146.git.mathieu.desnoyers@efficios.com>
+Subject: [RFC PATCH 11/14] sched/deadline: Boost an owner throttled after its waiter blocked
+Date: Fri, 18 Dec 2026 16:11:48 -0500
+Message-ID: <9d5478c8b7357c576166bb32eb6caa1f95ae43c9.1797623146.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1797623146.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797623146.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -75,329 +76,401 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Juri, Peter,
+"sched/deadline: Boost an owner that cannot run on its own
+reservation", earlier in this series, boosts a throttled owner when a
+waiter blocks, leaves or changes. But the owner can be throttled after
+its waiter blocked:
+- its runtime runs out;
+- an enqueue throttles it in its constrained gap;
+- sched_setattr() throttles it until it repays its debt.
+Nothing calls rt_mutex_setprio() then. The waiter waits for the owner's
+next period, and can miss its own deadline.
 
-This RFC series fixes priority inheritance bugs of SCHED_DEADLINE, in
-11 fixes and 3 test patches. It applies on top of the RFC series
-"sched/deadline: bandwidth accounting fixes and selftests", v17 [1].
-These patches were part of the deadline series until its v12. Juri
-asked for a series of their own. Peter asked to post it as an RFC.
+Fix this by asking for a boost at these throttles, with the new
+dl_request_owner_boost(). rt_mutex_setprio() needs the owner's
+pi_lock, which nests outside the rq lock held there. So
+dl_request_owner_boost() queues a hard irq_work. The work calls the new
+rt_mutex_adjust_owner(), which boosts the owner from its top waiter
+under the pi_lock, if dl_waiter_boosts() says so. A call to
+rt_mutex_setprio() that boosts nothing would still dequeue and enqueue
+the owner, and that enqueue can throttle it.
 
-The bugs have these effects:
-- A task runs on more than its reservation. Other deadline tasks can
-  then miss their deadlines (patches 2, 12 and 13).
-- A deadline waiter waits for the next period of an owner that cannot
-  run, and can miss its own deadline (patches 8, 9 and 11).
-- A waiter sorts with a deadline of 0, or with one that has passed. It
-  then takes the lock before waiters with a current deadline (patches
-  4 and 6).
-- this_bw or total_bw counts a boosted task wrongly. A warning fires,
-  or sched_setattr() refuses a task that fits, with EBUSY (patches 3
-  and 5). Or admission control admits too much (patch 8).
-- A task with no deadline policy would stop running until its priority
-  changes. The Sashiko AI review found this (patch 10).
+The rtmutex code also asks, without the rq lock:
+- In try_to_take_rt_mutex(): the tick can throttle a task in the slow
+  path of a lock, before it has waiters. It can still take the lock,
+  and get waiters.
+- Where a task stops waiting on a lock without taking it.
+  rt_mutex_adjust_owner() skips an owner that waits on another lock,
+  since a new donor would need a chain walk.
+A throttle after a yield does not ask: the owner gave up its runtime.
 
-Juri pointed out that proxy execution is meant to replace this code.
-To help choose which bugs to fix here, each patch names the bug it
-fixes. It also says how the bug was found or shown: by a test case, a
-reproducer, a model or reading.
+One case stays open. An owner throttled while it waits on another lock
+cannot run to take that lock. Its own waiters wait for its next period.
 
-Dependencies
-============
+On a CPU going offline, the __balance_callbacks() at the end of
+rt_mutex_setprio() runs balance_push(). balance_push() queues the
+per-CPU push_work, and expects one call per switch-in. The irq_work can
+interrupt the tail of a switch-in, and would queue push_work twice.
+balance_push() now returns in hard interrupt context. The next
+__schedule() does the push.
 
-- The deadline series: the Xmas edition [2], then the RFC series [1].
-- Two fixes to the Xmas edition, proposed in replies to its Sashiko
-  review. One is for "rtmutex: Do not stop the chain walk early at a
-  deadline task" [3]. The other is for "sched/deadline: Do not refill
-  a boosted owner whose donor did not change" [4].
-- From the rtmutex series [5]:
-  - "locking/rtmutex: Initialize the ww_mutex context of a waiter". The
-    fix [3] reads that context, so it needs this patch on PREEMPT_RT.
-  - "locking/rtmutex: Do not stop the chain walk at an owner whose top
-    waiter changed". Only the test case pi_chain_top_moves_rt of patch
-    1 needs it.
+dl_owner_boost_work() can drop the last reference on the task that
+holds the irq_work, before irq_work_single() is done with it. This is
+safe because put_task_struct() frees the task through call_rcu(), since
+commit 8671bad873eb ("sched: Do not call __put_task_struct() on rt if
+pi_blocked_on is set"), in v6.17. A backport needs that commit.
+RT_MUTEXES now selects IRQ_WORK, which is only built by default on SMP.
 
-The patches
-===========
+"selftests/sched: Test more deadline boosts in deadline_bw_test", later
+in this series, lists the cases that fail without this patch.
 
-A test of the rtmutex chain walk (1):
- 1  Add the 2 test cases of deadline_bw_test for the chain walk.
+Fixes: 2d3d891d3344 ("sched/deadline: Add SCHED_DEADLINE inheritance logic")
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: stable@vger.kernel.org # 6.16.x and older: 8671bad873eb: sched: Do not call __put_task_struct() on rt if pi_blocked_on is set
+Cc: stable@vger.kernel.org
+---
+ include/linux/sched.h        |  6 +++
+ include/linux/sched/rt.h     |  4 ++
+ init/Kconfig                 |  1 +
+ kernel/locking/rtmutex.c     | 27 ++++++++++
+ kernel/locking/rtmutex_api.c | 27 ++++++++++
+ kernel/sched/core.c          |  9 ++++
+ kernel/sched/deadline.c      | 95 ++++++++++++++++++++++++++++++++++++
+ kernel/sched/sched.h         |  5 +-
+ 8 files changed, 172 insertions(+), 2 deletions(-)
 
-Boosts, deboosts and blocked waiters (2-7):
- 2  At the first refill from its donor, save the owner's own period.
-    At a deboost in the class, give that period back to the owner. The
-    series calls a boost "held" while it keeps that period aside.
- 3  Count in this_bw the bandwidth that sched_setattr() gives a task
-    already boosted into the class.
- 4  Start a period for a task that enters the class while it waits
-    on an rt_mutex.
- 5  Do the same as 2 at a deboost out of the class, so that the task's
-    0-lag time comes from its own period.
- 6  Start a period for a sleeping task that FUTEX_CMP_REQUEUE_PI
-    requeues onto an rt_mutex, as its wakeup would.
- 7  Add the 10 test cases of deadline_bw_test for this group.
-
-Parameter changes and throttled owners (8-14):
- 8  Fit the period of a boosted task to its new parameters. This
-    happens at the change, at the refill that holds the boost, or at
-    the deboost.
- 9  Boost an owner that cannot run on its own reservation, for example
-    a throttled one. Run it on a period of its donor. The owner then
-    gets at most one donor runtime per donor period.
- 10 Do not boost a task with no deadline policy by a waiter whose donor
-    is the task itself, as in a lock cycle. The task would stay in the
-    class unboosted, and not run until its priority changes.
- 11 Boost an owner that is throttled after its waiter blocked.
- 12 Reschedule a running task that its enqueue throttles.
- 13 Run a boost held at its first refill on a donor period too. The
-    owner then gets at most one donor runtime per donor period.
- 14 Add the 18 test cases of deadline_bw_test for this group.
-
-Notes for the reviewers
-=======================
-
-Peter, these patches change the rtmutex code, rt_mutex_setprio() or
-the core scheduler:
-- 2: a deboost in the class can give back a deadline later than that
-  of the top waiter. rt_mutex_setprio() then boosts the task again.
-- 4: rt_mutex_setprio() starts a period for a blocked task, in
-  dl_boost_blocked().
-- 6: __rt_mutex_start_proxy_lock() and task_blocks_on_rt_mutex()
-  refresh the deadline of a requeued task.
-- 8: rt_mutex_setprio() deboosts a task whose parameters changed during
-  the boost. Then it compares the task with its top waiter.
-- 9: rt_mutex_setprio() boosts an owner that cannot run on its own
-  reservation. dl_set_donor() reports a lock cycle, and
-  rt_mutex_setprio() then ends the boost. dl_donor_unchanged() now
-  makes the same choice of donor as the boost code: it uses
-  dl_waiter_boosts() too.
-- 10: __rt_effective_prio() takes the class and the donor from one
-  read, in the new dl_top_donor().
-- 11: an irq_work calls the new rt_mutex_adjust_owner(), to boost an
-  owner throttled under the rq lock. The rtmutex code also asks for this
-  boost, in try_to_take_rt_mutex() and where a task stops waiting on a
-  lock. RT_MUTEXES now selects IRQ_WORK. balance_push() now returns in
-  hard interrupt context.
-
-Known limits
-============
-
-- Patch 4: __setscheduler_dl_pi() does not refresh the waiter node of a
-  blocked task whose donor changes. Until the task wakes up, or its
-  donor changes again, the node sorts by the deadline of the old
-  donor's period.
-- Patch 5: a task can leave SCHED_DEADLINE, then be boosted back in
-  while it sleeps with no runtime left. It is then queued by its own
-  deadline until it first runs. update_curr_dl_se() then refills it
-  from the donor.
-- Patch 6: sched_setattr() can make a sleeping task a deadline task
-  between dl_proxy_block() and the trylock of
-  __rt_mutex_start_proxy_lock(). The task can then take a lock with no
-  owner with a deadline of 0, ahead of the top waiter. The window is a
-  few instructions.
-- A waiter of an rt_mutex keeps the deadline it blocked with, as on
-  v7.4-rc2. For a constrained task, that deadline can pass while it
-  waits. The task is then in its constrained gap: past its deadline,
-  and before its next period. The passed deadline still sorts its
-  waiter first. At the unlock, the owner wakes it, and its wakeup
-  throttles it until its next period. Meanwhile the lock has no owner,
-  so no waiter can boost anyone. The lock stays free for up to
-  dl_period - dl_deadline. Two other kinds of waiter also sort first in
-  their constrained gap:
-  - a task that enters the class while it waits (patch 4);
-  - a task that FUTEX_CMP_REQUEUE_PI requeues (patch 6).
-- Patch 8: new parameters of a boosted task take effect at its deboost,
-  or at the refill that holds the boost. Until then, a lower bandwidth
-  is not enforced, as on v7.4-rc2.
-- Patch 9 limits the boosts of each owner, not of each donor. A waiter
-  that boosts N throttled owners in turn gives them N donor runtimes
-  per donor period. The limit also needs a donor with an implicit
-  deadline. With a constrained donor, a wakeup after the deadline of
-  the donor period still starts a new one, as on v7.4-rc2.
-- Patch 9, and v7.4-rc2 too: the boost of an owner is not updated in
-  two cases. The owner can then keep a boost that its waiters no
-  longer give, or miss one that they give.
-  - try_to_take_rt_mutex() makes a task the owner of a lock with
-    waiters, and does not call rt_mutex_setprio() for it.
-  - The chain walk of a task that stops waiting stops at the first
-    lock that this task owns.
-  For a deadline owner with a deadline top waiter, patch 11 asks for a
-  boost in try_to_take_rt_mutex(). These cases do not come from patch
-  10: its Spin model, described below, reaches both with every design
-  of patch 10 that it tried.
-- Patch 9: a task that left SCHED_DEADLINE while throttled, or in its
-  constrained gap, gets its boost held only at its first refill. Its
-  overrun is then forgiven, and its 0-lag time comes earlier.
-- Patch 9: dl_donor_unchanged() does not cover one case of patch 8.
-  rt_mutex_setprio() deboosts first a boosted task whose parameters
-  changed. A walk with an unchanged donor still returns early for that
-  task. No test case fails.
-- Patch 11 does not boost an owner that waits on another rt_mutex. Its
-  new donor would need a chain walk, which cannot run in the hard
-  interrupt context of the boost. The rtmutex code asks for the boost
-  again when the owner takes that lock, or stops waiting on it. But a
-  throttled owner cannot run to take the lock. Its waiters then wait
-  for its next period, as on v7.4-rc2. The same holds for an owner
-  throttled after a yield.
-
-Testing
-=======
-
-The base was the RFC series [1], with the two fixes and the rtmutex
-patch "locking/rtmutex: Initialize the ww_mutex context of a waiter"
-on top. The series builds at each of its 14 patches, with and without
-PREEMPT_RT, and without CONFIG_CPUSETS. deadline_bw_test,
-deadline_rebuild_test and deadline_switch_test ran in 6 QEMU guests:
-PREEMPT_RT (three guests), the default configuration, isolcpus=domain,
-and no CONFIG_CPUSETS. Every test case passes, with lockdep and no
-kernel warning, except pi_chain_top_moves_rt. That case needs the
-second rtmutex patch above.
-
-The test patches 7 and 14 say which fix makes each case pass.
-
-How this was developed
-======================
-
-An LLM coding assistant wrote these patches, their messages and the
-tests, under my direction and review. I know the concepts behind
-SCHED_DEADLINE, but not its implementation well. So I ask those who
-know this code for a careful reading of the fixes.
-
-The bugs were found in three ways:
-- in the work on the deadline series;
-- by the Sashiko AI reviews of its versions 1 to 12;
-- by reviews of the fixes by a second LLM.
-One of those reviews proposed the design of patches 9 and 11.
-
-The simulator of SCHED_DEADLINE described in the deadline series also
-models rt_mutexes with priority inheritance. Its search found the cases
-that patches 2 and 9 now cover. The search was not run again after
-those fixes.
-
-The assistant also wrote two Spin models of the priority inheritance
-boost. They model the rtmutex chain walk, rt_mutex_setprio() and
-dl_set_donor(), the boost flags of the series, and policy changes
-through sched_setscheduler(). The first found the lock cycle of patch
-9. The second reaches the state of patch 10. With the fix of each patch,
-its model finds no error within these bounds:
-- patch 9: every state for two tasks and two or three locks, or for
-  three tasks and one lock; 13 steps for three tasks and two locks.
-- patch 10: every state for two tasks and two locks; 12 steps for
-  three tasks and two locks.
-The models are sequentially consistent, so they do not cover the memory
-ordering of dl_set_donor(). The models and the simulator are not part of
-this series. I can share them.
-
-[1] https://lore.kernel.org/all/cover.1797611986.git.mathieu.desnoyers@efficios.com/
-[2] https://lore.kernel.org/all/cover.1797608828.git.mathieu.desnoyers@efficios.com/
-[3] https://lore.kernel.org/all/20261218170341.1008468-1-mathieu.desnoyers@efficios.com/
-[4] https://lore.kernel.org/all/20261218170341.1008468-2-mathieu.desnoyers@efficios.com/
-[5] https://lore.kernel.org/all/20261217184253.949709-1-mathieu.desnoyers@efficios.com/
-
-Mathieu Desnoyers (14):
-  selftests/sched: Test the rtmutex chain walk in deadline_bw_test
-  sched/deadline: Restore the owner's period at a deboost in the class
-  sched/deadline: Count the bandwidth a boosted task is given
-  sched/deadline: Start a period for a task that enters the class
-    blocked
-  sched/deadline: Restore the owner's period at a deboost out of the
-    class
-  sched/deadline: Start a period for a task requeued onto an rt_mutex
-  selftests/sched: Test deadline boosts in deadline_bw_test
-  sched/deadline: Fit the period of a boosted task to new parameters
-  sched/deadline: Boost an owner that cannot run on its own reservation
-  sched/deadline: Do not boost a task with no deadline policy by itself
-  sched/deadline: Boost an owner throttled after its waiter blocked
-  sched/deadline: Reschedule a running task throttled at its enqueue
-  sched/deadline: Run a boost held at its first refill on a donor period
-  selftests/sched: Test more deadline boosts in deadline_bw_test
-
- include/linux/sched.h                         |   49 +-
- include/linux/sched/deadline.h                |    1 +
- include/linux/sched/rt.h                      |    4 +
- init/Kconfig                                  |    1 +
- kernel/locking/rtmutex.c                      |   35 +
- kernel/locking/rtmutex_api.c                  |   39 +
- kernel/sched/core.c                           |  104 +-
- kernel/sched/deadline.c                       | 1076 +++++-
- kernel/sched/sched.h                          |  194 +-
- kernel/sched/syscalls.c                       |   26 +-
- .../sched/deadline/deadline_bw_test.c         | 3234 ++++++++++++++++-
- 11 files changed, 4546 insertions(+), 217 deletions(-)
-
-
-base-commit: af472be82873f9e0f184a44ec22aabb3a88c9577
-prerequisite-patch-id: 46bca338d1c41da88ff2b37afae53f07ebc3bab6
-prerequisite-patch-id: 28aba556e17e1e3f60c76bad113eb1c502e7e384
-prerequisite-patch-id: 909be94b78cf0992453b834b2dcf0cd50e25377e
-prerequisite-patch-id: 563693f5464ead2249f4fbe9656d90a7c813784d
-prerequisite-patch-id: 6aaff2386d63ba9dcb02ee1ecf3eb885ac1ffca1
-prerequisite-patch-id: 8797b735cbabfb5769fac478f6e6bdfb84b11479
-prerequisite-patch-id: 32c620d284ff366eb6d8559c0baa9114fd6dfbc8
-prerequisite-patch-id: 6d5043a0a239bcff39019c8203a163fce05122f2
-prerequisite-patch-id: 4fb997ca92af5148b140cb6fed28dec3bd561c8a
-prerequisite-patch-id: 7b58523f2b11415b1926d90ce438e3c4d7d4d949
-prerequisite-patch-id: 5b66e303f4f4213463bc8e531c1ca53f3ed3a17a
-prerequisite-patch-id: 8d19acad6d138dfb233593f5f0c80d7b01a14e18
-prerequisite-patch-id: 2b05a90a0e4141285ab02a0904457cdb33dc38e7
-prerequisite-patch-id: c69780c6bc4727d4ed38ce632b34e08d2a634646
-prerequisite-patch-id: 46fc73dc74066fcba7a2371bd02264d3dcd55caa
-prerequisite-patch-id: e75c2a336c5f231af51f80516133c3dddb0e3676
-prerequisite-patch-id: 6fe52e27e3a2ed658ea3083e05fbd3b7fdf30c91
-prerequisite-patch-id: cb6415942fabffd4ae216c7ed54079ad593b048c
-prerequisite-patch-id: 9ff2472e9c5f4af7d3aeffb6cea084c21c87e845
-prerequisite-patch-id: c72b8699b9cc2abc87ab63f379cd0f06f0c13fe7
-prerequisite-patch-id: a6df89b76c2ec17091164c01de954aea5ee274c9
-prerequisite-patch-id: 8a27582393d60bfc8d12dd2089a1e11460fb2862
-prerequisite-patch-id: e056995cbef783e5d04d2ef95fc8ec29b65e11f5
-prerequisite-patch-id: 3ecb3733060c379aa7043eba14e290dde8692dfd
-prerequisite-patch-id: 964ab4cb9031ae2111c212a1f61c9adefd77b387
-prerequisite-patch-id: 6304ef2dab9d879799b57cf38c9a174c5478460d
-prerequisite-patch-id: 70921e35447758e8fcf3ede000e30ffc23420853
-prerequisite-patch-id: 1edc7e206fd2d2fc3a14eeebe632aab613570b40
-prerequisite-patch-id: 79184d3d44220aa7a976d1a16ac990b4c33cb78e
-prerequisite-patch-id: c8fb76e9badec0c7f6ead7d6714331d1859e2da8
-prerequisite-patch-id: 7197502c35cea98dbb4d04ef3c29fab569c5913f
-prerequisite-patch-id: ae02bd5adb7dec1c4a04565a2e86bada547ca9fb
-prerequisite-patch-id: 191293b7efa9f475748f0c790bfba6d8b5cf2ae4
-prerequisite-patch-id: 0a6d3b506ed438a8e55f4a38781ae5c4383264c3
-prerequisite-patch-id: 7fcdc68c3f275587813be704c2f0d7a306114673
-prerequisite-patch-id: 1bcba78bfde1d96acdc913dbc292e97f6ec231b9
-prerequisite-patch-id: 40bf075c9b2f12839d693c9cbe29c69850f21d3e
-prerequisite-patch-id: 0d8ad95755628a553dbe3d99ec494c9cfdcc4fa7
-prerequisite-patch-id: 655ecd8169b94d9ebb5c6fc6e6e573fcb2d2e8ee
-prerequisite-patch-id: eddfbcf8dda8efeeac933e325466966ff8236381
-prerequisite-patch-id: 5b707fef7dc3631412c1622b37ac28bea27b69e7
-prerequisite-patch-id: 935285836d56b157a7e568d468fa20f79cfd3cf9
-prerequisite-patch-id: dabdd6373ae4c2ceb1b0e7e40d26768e9b060e56
-prerequisite-patch-id: 66849425789916f97628df282f32c39930273739
-prerequisite-patch-id: f6545c60f6d84691595669988cff9478d38028f8
-prerequisite-patch-id: b0d3bf89f4a44001d111095fde25914f33c26ff4
-prerequisite-patch-id: 90024b12789a9389d2fc93b17ee2557d4a742b9e
-prerequisite-patch-id: 2ed252d39ba68de65d77d24040c55cc445a77745
-prerequisite-patch-id: 5c7f26f1c410026b3c4cb987a57723303e53bb72
-prerequisite-patch-id: 12ca10800b9b00208f8cd0466b425d8c2f9c241a
-prerequisite-patch-id: 2c9371b54a47dc3d8a490602d59ffa954036e213
-prerequisite-patch-id: fd4392e54216a4c27b4f6979f859ec40b2f63e84
-prerequisite-patch-id: e8c37915af6f802120b6012dfb920785b85ad75f
-prerequisite-patch-id: e5807ff2146fc3b443a751dfdad1c825dbba5978
-prerequisite-patch-id: 3dad76e479c03acea791313e027a9f284076a182
-prerequisite-patch-id: 460665f71e64e054226032194cd2c865e90c8ae4
-prerequisite-patch-id: 739e3acc085fa6ebad1f98dd0479bc198fe45e4b
-prerequisite-patch-id: b791e2e5a4cbc0e36287c1273cf1094720b2cb65
-prerequisite-patch-id: 10d30563b76f4769d8118576a6fc90707a0c80e5
-prerequisite-patch-id: ce61b9619620650432292f46175ea0fc78cba73c
-prerequisite-patch-id: c184e0f43872c3b0ff9774c1078eeff65dcdda1f
-prerequisite-patch-id: a6df22725338a5c6519b1aaf291dbbe0f440b022
-prerequisite-patch-id: cc091bb99357e350fced71584f3fca89096ce5cc
-prerequisite-patch-id: bb399b25a2a377ba9b257640caa92d9feab17b0f
-prerequisite-patch-id: 6fa499283a078545baceec18e1e3e805c4ae1e58
-prerequisite-patch-id: b85286d3c2d7eed9a731245b302c7504e88c2d83
-prerequisite-patch-id: 299746096ad6dbeebfdff35395507b7fd9e325c8
-prerequisite-patch-id: 836c9f437b22cea21a2f9a2e7c7daf79a49260e0
-prerequisite-patch-id: 327264c37cbd8bf7899458afebae4e8070785e5f
-prerequisite-patch-id: b7d583242e8e0d8002f1cf6a2cc6a8c2b00568b9
-prerequisite-patch-id: 72e83c74aa52fcd32afb2909b071f40c82b0ef10
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 51520d723ebb..45c90fed4c89 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -26,6 +26,7 @@
+ #include <linux/mutex_types.h>
+ #include <linux/plist_types.h>
+ #include <linux/hrtimer_types.h>
++#include <linux/irq_work_types.h>
+ #include <linux/timer_types.h>
+ #include <linux/seccomp_types.h>
+ #include <linux/nodemask_types.h>
+@@ -857,6 +858,11 @@ struct sched_dl_entity {
+ 	 * to (the original one/itself).
+ 	 */
+ 	struct sched_dl_entity *pi_se;
++	/*
++	 * Queued when the task, an rt_mutex owner, can no longer run on its
++	 * own reservation: see dl_request_owner_boost().
++	 */
++	struct irq_work			boost_work;
+ #endif
+ 	/* See @dl_bw_def in the comment above @dl_bw_cpu. */
+ 	bool				dl_bw_def;
+diff --git a/include/linux/sched/rt.h b/include/linux/sched/rt.h
+index 922935cc3383..7be8f196a2fb 100644
+--- a/include/linux/sched/rt.h
++++ b/include/linux/sched/rt.h
+@@ -66,6 +66,10 @@ static inline struct task_struct *rt_mutex_get_top_task(struct task_struct *p)
+ }
+ extern void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task);
+ extern void rt_mutex_adjust_pi(struct task_struct *p);
++extern void rt_mutex_adjust_owner(struct task_struct *p);
++extern void dl_request_owner_boost(struct task_struct *p);
++extern bool dl_owner_needs_boost(struct task_struct *p,
++				 struct task_struct *pi_task);
+ #else
+ static inline struct task_struct *rt_mutex_get_top_task(struct task_struct *task)
+ {
+diff --git a/init/Kconfig b/init/Kconfig
+index c8a7cfa60a6e..89a612e11668 100644
+--- a/init/Kconfig
++++ b/init/Kconfig
+@@ -2116,6 +2116,7 @@ source "arch/Kconfig"
+ config RT_MUTEXES
+ 	bool
+ 	default y if PREEMPT_RT
++	select IRQ_WORK
+ 
+ config MODULE_SIG_FORMAT
+ 	def_bool n
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 6da00a3e2e95..680413414432 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -1098,6 +1098,20 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
+ 	return ret;
+ }
+ 
++/*
++ * Ask for a boost of @task, a deadline task with a deadline top waiter.
++ * @task can be throttled already. Its throttle is only read under the
++ * rq lock, so leave the check to the irq_work of
++ * dl_request_owner_boost(). The caller holds the pi_lock of @task.
++ */
++static __always_inline void rt_mutex_ask_dl_boost(struct task_struct *task)
++{
++	lockdep_assert_held(&task->pi_lock);
++	if (dl_prio(task->normal_prio) && task_has_pi_waiters(task) &&
++	    dl_prio(task_top_pi_waiter(task)->pi_tree.prio))
++		dl_request_owner_boost(task);
++}
++
+ /*
+  * Try to take an rt-mutex
+  *
+@@ -1207,6 +1221,13 @@ try_to_take_rt_mutex(struct rt_mutex_base *lock, struct task_struct *task,
+ 	 */
+ 	if (rt_mutex_has_waiters(lock))
+ 		rt_mutex_enqueue_pi(task, rt_mutex_top_waiter(lock));
++	/*
++	 * @task took the lock ahead of the remaining waiters, so none of
++	 * them has a higher priority. A deadline task can still need a
++	 * boost: it can be throttled already. Its throttle found no waiter,
++	 * or it waited on this lock then. Ask for the boost again.
++	 */
++	rt_mutex_ask_dl_boost(task);
+ 	raw_spin_unlock(&task->pi_lock);
+ 
+ takeit:
+@@ -1290,6 +1311,7 @@ static int __sched task_blocks_on_rt_mutex(struct rt_mutex_base *lock,
+ 			raw_spin_lock(&task->pi_lock);
+ 			rt_mutex_dequeue(lock, waiter);
+ 			task->pi_blocked_on = NULL;
++			rt_mutex_ask_dl_boost(task);
+ 			raw_spin_unlock(&task->pi_lock);
+ 			return res;
+ 		}
+@@ -1594,6 +1616,11 @@ static void __sched remove_waiter(struct rt_mutex_base *lock,
+ 	scoped_guard(raw_spinlock, &waiter_task->pi_lock) {
+ 		rt_mutex_dequeue(lock, waiter);
+ 		waiter_task->pi_blocked_on = NULL;
++		/*
++		 * The task stops waiting. If it owns a lock with waiters and
++		 * was throttled meanwhile, no boost could reach it then.
++		 */
++		rt_mutex_ask_dl_boost(waiter_task);
+ 	}
+ 
+ 	/*
+diff --git a/kernel/locking/rtmutex_api.c b/kernel/locking/rtmutex_api.c
+index 1ba8a9811d3f..d5a04ef11f90 100644
+--- a/kernel/locking/rtmutex_api.c
++++ b/kernel/locking/rtmutex_api.c
+@@ -539,6 +539,33 @@ void __sched rt_mutex_adjust_pi(struct task_struct *task)
+ 				   next_lock, NULL, task);
+ }
+ 
++/*
++ * Boost @task from its top waiter, as rt_mutex_adjust_prio() does when a
++ * waiter changes. dl_request_owner_boost() queues this call when @task, a
++ * deadline owner, can no longer run on its own reservation. The pi_lock
++ * of @task keeps its pi_waiters, and so its top waiter, in place.
++ *
++ * Leave @task alone if it waits on another lock, with pi_blocked_on set.
++ * A new donor would then need a chain walk from @task, and this runs in
++ * hard interrupt context. The rtmutex code asks again when @task takes
++ * that lock or stops waiting on it. If @task is throttled before then,
++ * it cannot run to take the lock, and its waiters wait for its next
++ * period.
++ */
++void rt_mutex_adjust_owner(struct task_struct *task)
++{
++	unsigned long flags;
++
++	raw_spin_lock_irqsave(&task->pi_lock, flags);
++	if (!task->pi_blocked_on && task_has_pi_waiters(task)) {
++		struct task_struct *pi_task = task_top_pi_waiter(task)->task;
++
++		if (dl_owner_needs_boost(task, pi_task))
++			rt_mutex_setprio(task, pi_task);
++	}
++	raw_spin_unlock_irqrestore(&task->pi_lock, flags);
++}
++
+ /*
+  * Performs the wakeup of the top-waiter and re-enables preemption.
+  */
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index b5ef8b043d10..9cab0b54c0c2 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -8792,6 +8792,15 @@ static void balance_push(struct rq *rq)
+ 	if (!cpu_dying(rq->cpu) || rq != this_rq())
+ 		return;
+ 
++	/*
++	 * push_work is per CPU: run once per switch-in, from __schedule().
++	 * A hard interrupt can call rt_mutex_setprio() in the tail of that
++	 * switch-in: see dl_request_owner_boost(). Leave the push to the
++	 * next __schedule(), which finds the callback installed above.
++	 */
++	if (in_hardirq())
++		return;
++
+ 	/*
+ 	 * Both the cpu-hotplug and stop task are in this case and are
+ 	 * required to complete the hotplug process.
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 3a3d17e4886b..46f394cfd699 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -582,6 +582,82 @@ void dl_boost_check_donor(struct sched_dl_entity *dl_se)
+ 	dl_se->dl_boost_granted = 1;
+ 	dl_boost_donor_period(dl_se);
+ }
++
++/*
++ * Run as the irq_work that dl_request_owner_boost() queued, and drop the
++ * reference that it took. That can be the last one. irq_work_single()
++ * still writes the work, in the task_struct, after this returns. This is
++ * safe: put_task_struct() frees the task through call_rcu(). A hard
++ * irq_work runs with interrupts off, so no grace period can end before
++ * irq_work_single() returns.
++ */
++static void dl_owner_boost_work(struct irq_work *work)
++{
++	struct task_struct *p = container_of(work, struct task_struct,
++					     dl.boost_work);
++
++	rt_mutex_adjust_owner(p);
++	put_task_struct(p);
++}
++
++/*
++ * Ask for a boost of @p, an rt_mutex owner that was just throttled.
++ * rt_mutex_setprio() did not boost @p when its waiters blocked, because
++ * @p could still run on its own reservation then. It is called again
++ * only when a waiter changes. The rtmutex code also asks, when @p gets
++ * waiters, or stops waiting on another lock: @p can be throttled
++ * already. A throttle after a yield does not ask: the task gave up its
++ * runtime, and waits for its next period with its waiters.
++ *
++ * rt_mutex_setprio() needs the pi_lock of @p, which nests outside the rq
++ * lock that the caller holds. So queue an irq_work, which calls
++ * rt_mutex_adjust_owner() after the rq lock is released. The irq_work is
++ * hard: on PREEMPT_RT, other irq_work runs in a kthread, which the
++ * deadline tasks would delay.
++ */
++void dl_request_owner_boost(struct task_struct *p)
++{
++	if (is_dl_boosted(&p->dl) || !p->dl.dl_runtime)
++		return;
++	/*
++	 * From a throttle, the read of pi_waiters is racy: the work tests it
++	 * again under the pi_lock. A waiter that this test misses is added
++	 * under that pi_lock after it. Its path then asks for a boost, or
++	 * calls rt_mutex_setprio(), and either takes the rq lock that the
++	 * caller holds. Under that lock, the throttle is seen.
++	 */
++	if (data_race(RB_EMPTY_ROOT(&p->pi_waiters.rb_root)))
++		return;
++	get_task_struct(p);
++	if (!irq_work_queue(&p->dl.boost_work))
++		put_task_struct(p);
++}
++
++/*
++ * Return true if the waiter @pi_task must boost @p, an rt_mutex owner.
++ * Return false unless both are deadline tasks and @p is not boosted.
++ * The caller holds the pi_lock of @p, so that rt_mutex_setprio() can
++ * follow with the same top waiter. A call to rt_mutex_setprio() that
++ * boosts nothing would still dequeue and enqueue @p, and its enqueue can
++ * throttle @p. This only filters: rt_mutex_setprio() decides again, with
++ * a newer clock.
++ */
++bool dl_owner_needs_boost(struct task_struct *p, struct task_struct *pi_task)
++{
++	struct rq_flags rf;
++	struct rq *rq;
++	bool ret = false;
++
++	if (!dl_prio(p->normal_prio) || !dl_prio(pi_task->prio))
++		return false;
++	rq = __task_rq_lock(p, &rf);
++	if (!is_dl_boosted(&p->dl)) {
++		update_rq_clock(rq);
++		ret = dl_waiter_boosts(p, pi_task);
++	}
++	__task_rq_unlock(rq, p, &rf);
++	return ret;
++}
+ #else /* !CONFIG_RT_MUTEXES: */
+ static inline struct sched_dl_entity *pi_of(struct sched_dl_entity *dl_se)
+ {
+@@ -592,6 +668,10 @@ static inline void dl_note_donor_refill(struct sched_dl_entity *dl_se)
+ {
+ }
+ 
++static inline void dl_request_owner_boost(struct task_struct *p)
++{
++}
++
+ static inline bool is_dl_boosted(struct sched_dl_entity *dl_se)
+ {
+ 	return false;
+@@ -2791,6 +2871,9 @@ static inline void dl_check_constrained_dl(struct sched_dl_entity *dl_se)
+ 		dl_se->dl_throttled = 1;
+ 		if (dl_se->runtime > 0)
+ 			dl_se->runtime = 0;
++		/* A deadline waiter on an rt_mutex may boost it now. */
++		if (!dl_server(dl_se))
++			dl_request_owner_boost(dl_task_of(dl_se));
+ 	}
+ }
+ 
+@@ -2963,6 +3046,12 @@ static void update_curr_dl_se(struct rq *rq, struct sched_dl_entity *dl_se, s64
+ 		if (!dl_server(dl_se)) {
+ 			update_stats_dequeue_dl(&rq->dl, dl_se, 0);
+ 			dequeue_pushable_dl_task(rq, dl_task_of(dl_se));
++			/*
++			 * A deadline waiter on an rt_mutex may boost it now.
++			 * Not after a yield: the task gave up its runtime.
++			 */
++			if (!dl_se->dl_yielded)
++				dl_request_owner_boost(dl_task_of(dl_se));
+ 		}
+ 
+ 		if (unlikely(is_dl_boosted(dl_se) || !start_dl_timer(dl_se))) {
+@@ -3957,6 +4046,8 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
+ 		dl_se->dl_throttled = 1;
+ 		if (task_current_donor(rq, dl_task_of(dl_se)))
+ 			resched_curr(rq);
++		/* A deadline waiter on an rt_mutex may boost it now. */
++		dl_request_owner_boost(dl_task_of(dl_se));
+ 	}
+ 
+ 	/*
+@@ -6629,6 +6720,9 @@ static bool dl_setattr_period(struct sched_dl_entity *dl_se, u64 old_runtime,
+ 
+ 	dl_se->dl_kept_period = 0;
+ 	dl_fit_period(dl_se, old_runtime, old_deadline, old_period, asleep);
++	/* A deadline waiter on an rt_mutex may boost it now. */
++	if (dl_se->dl_throttled)
++		dl_request_owner_boost(p);
+ 	return false;
+ }
+ 
+@@ -6950,6 +7044,7 @@ void init_dl_entity(struct sched_dl_entity *dl_se)
+ #ifdef CONFIG_RT_MUTEXES
+ 	/* A new task has a copy of its parent's pi_se, without a reference. */
+ 	dl_se->pi_se = dl_se;
++	dl_se->boost_work = IRQ_WORK_INIT_HARD(dl_owner_boost_work);
+ #endif
+ 	WRITE_ONCE(dl_se->dl_bw_cpu, -1);
+ 	WRITE_ONCE(dl_se->dl_bw_resv_cpu, -1);
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index 9e1539b706b0..3b23be3719b6 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -406,8 +406,9 @@ static inline struct task_struct *dl_replace_donor(struct sched_dl_entity *dl_se
+  * stores the new donor first, so if tryget_task_struct() fails, read
+  * pi_se again. The old task_struct stays readable: put_task_struct()
+  * frees it through call_rcu(). The caller holds the pi_lock of the task
+- * of @dl_se with interrupts off, on a CPU that RCU watches: a chain walk
+- * or a system call. That holds off the grace period.
++ * of @dl_se with interrupts off, on a CPU that RCU watches: a chain walk,
++ * the irq_work of rt_mutex_adjust_owner(), or a system call. That holds
++ * off the grace period.
+  *
+  * Interrupts are off, so give up after DL_DONOR_TRIES reads. This is
+  * safe: the CPU that changed the donor also walks the chain, and that
 -- 
 2.47.3
 
