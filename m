@@ -1,75 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797607242;
-	b=rDQXAdQnBzumjMKwV466+/O/SFds43lL832cHz+gX7Kh9u3WhCxbsB1dltX0ez43EXsd
-	 ZyocONA+FmnYmT21vekKOTnzceCEEUicAg1gpajxlIlB0J0e5KKqVP1Ep0N7QICnioQwr
-	 z0yIpRYR/2r4e6Zb6AV2DXchY1iRIAWv/1KiuknP6/XFp2wzyeH5LWGR+wVUB1hDDJC1b
-	 LcmiFFyLW+PHfScyBUkXwQSRe+i7h/nzOmLHjKtv7MFY3GvfvCJw7HikClh/Bj4F3UmcQ
-	 83nB/+uMlNE4xLDn1qqQV0zpXPU5zNK9PAxsKhzQpjpRrsSMPNMZ36jIc9qeLAvjfWQ==
+	t=1797608906;
+	b=qlqeBjge7viHtgeyyJ5xLWeRvwWnsohqwu44a28NHHcYDEqcqb/wlDsZJpnPvlKiqxTX
+	 UdXsxNgxsdgUuKpy2QeM9/iDknZtYoNV2ZLmgH6C497+/gGnpYa6g6aYYYL1hAehHRm5u
+	 yaGDOAD0oZrEQoLhPPFo2IEWwTyoqlKQ3TaEbuMmryn/u3jp9l2DTG4SpS2DIBgsQFkpv
+	 PLDWQQxAQ4HYcVhjBqmYaSpyoOwlmCkMTWZgvHHQydkSsnQ6xf/v2unF73fw/iFS5qUTg
+	 uinXFVkz73HCvslGYf8K0v8sZGMm6MsKF8X41tEFeHrYJWJSCy/QPezLwlBO4uoviig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607242;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=nG0cSN1DDYRoXUi/bPhEaLJTzDsmRjz9FY9SPBB6kG8=;
-	b=wRlKpGDAgbSICCU+F4iqBeyaaz7wFwh2D0FIs2ab0bd/UiHVNLogMbzfA2RuSDDO/i6m
-	 iAdCN57Xh70uIBxXTyJqrkao1BtEKjidWNp44Q5tNGaN5arjS1OEssKRnFwhJxWBjgFxO
-	 ppN+dxF0gdKEX0X1oBskUj6V+OXDYHw4yzUw0zeXhrIII/KxlQaqR40dYYuwPG1E0vRGW
-	 4cA9f4cG/ZTCia2e7UFt2XpWCb/EegDzF9417xsiDLt1wK9aJ4Yn1/uQwLDyNOW+vJ4/3
-	 mXsftdjebnyrjtLiOqS7w5KF00dyaOaaM1y4Lj9tu2qjafs/bqmwsR62C3yP96IQbHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608906;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=YjOrK21SAB5HcymFJlb+qhmSBjfNw72ALWT6ftMbmx8=;
+	b=5M9cG4c00h47EWmO1ZsDrzTLR4cGqRdjJfLk4pAIS2fYXWy/Z4O2qbZpdHxbt13aoi2X
+	 8TGaRR++XACYYflXtUo7mqbDOOS0KioqkbBPHBIHShDKv4guOGAJ4JSJuzlzMOnMpAEyY
+	 xr0h2G1PNOesmDq3MSU6qj06gxKXYFS3uYam6IGST1hjM3VS+z3C+2rR4hq0y3oacXGMI
+	 o6qV1I81UyPCY0/5uyfJW3mVRguZ5niP9x/ajaD2cOOoKpo+fTtctqB3OKVQ7Z0bXc1UL
+	 Y9lq8KlHTQzyfk+eqJ78ctzlHy+S0ZUdaSc0z/0djMgAOq/EcCyci5XrRpXFrGSDyLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=gQmMR4V6;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=kIjML9Dp;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=rMfBfiKC;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89901606A69A
-	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:20:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89901606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87B2606A687
+	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:48:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D87B2606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=gQmMR4V6;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=kIjML9Dp
-Date: Fri, 18 Dec 2026 16:20:28 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797607230;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nG0cSN1DDYRoXUi/bPhEaLJTzDsmRjz9FY9SPBB6kG8=;
-	b=gQmMR4V6Z5IxoHMMArqGnOXnItYRUDKH4pu4Ajm+H/X+TNytJwFtiO/w4oottJ2mVw/Yjl
-	tMaSXGdOZr4RSFsKpKEcw0adyjuaIqEN95KovzEJG8AMW+yNijJtxbvJDVYlPGxcxsV/yB
-	7stAYEVLH66y8KCMNT1dTk4n1gvHSu0mYSaRkDWQT2bmyZmZuHxCrTd1sC5thusYAUOEWI
-	BCCkPnL1a4rR2KtH2WKdQTZ0e4e/LSa1qF0rGh2OKYLNfYjOETAS2LHy95h/HrRV8j4VMh
-	LTPnE0mUuv3pjKIDHbPHVy2mBAuCn8LVIlxQUhSgV8+WAzaSzefrTPwkf8efMg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797607230;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nG0cSN1DDYRoXUi/bPhEaLJTzDsmRjz9FY9SPBB6kG8=;
-	b=kIjML9DpvuUqXUQyR2wvyHyXjfpFAqzgj60dmb1NCQFma1EBTvk+fSgonfh4tVhM2CiBDF
-	JXw/dS+TlZCrRlAw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com,
-	will@kernel.org, boqun@kernel.org, longman@redhat.com,
-	rostedt@goodmis.org, clrkwllms@kernel.org, dvhart@infradead.org,
-	dave@stgolabs.net, andrealmeid@igalia.com, shuah@kernel.org,
-	juri.lelli@redhat.com, linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v4 5/8] selftests/futex: Test priority inheritance on PI
- futexes
-Message-ID: <20261218152028.Jp2ziiWo@linutronix.de>
-References: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
- <20261217184253.949709-6-mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=rMfBfiKC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1797608899;
+	bh=YjOrK21SAB5HcymFJlb+qhmSBjfNw72ALWT6ftMbmx8=;
+	h=From:To:Cc:Subject:Date:From;
+	b=rMfBfiKC/xot6pE/tDRvy2R0B/LwYf78F1Jacqu8GsKIah4rsLqaSHFy14EIKnDlb
+	 O+bkfTpApVCUuqdeSFQ4UTxhR4tb0E2d/YQxykX+4DdS4faKHjjmfGAFBWqn5oj7wF
+	 DglKo8OeRm7KC0obvhi8WxThTHNzkqhyb1glTnb0B5Dj3G4WR+LE+3pP26smG7ixJO
+	 LCEDfxsY7pbLgaDt/dfdEKaJ4aaCg7TFOycpKKyJfvDV+FMQiEaAQx6yFnPKDaNi5e
+	 kwQ646mhPWSgLh/PElakUdm6vwv2Ka8ioDPTb3UM36C+NyaxcDnQpoboJfUAbYo0iq
+	 fyVy8zy3ooBDQ==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9v4Mp2zglC;
+	Fri, 18 Dec 2026 10:48:19 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: juri.lelli@redhat.com,
+	peterz@infradead.org,
+	mingo@redhat.com,
+	vincent.guittot@linaro.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	tglx@kernel.org,
+	anna-maria@linutronix.de,
+	frederic@kernel.org,
+	will@kernel.org,
+	boqun@kernel.org,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it,
+	tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org,
+	longman@redhat.com,
+	ridong.chen@linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	shuah@kernel.org,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	parri.andrea@gmail.com,
+	m.szyprowski@samsung.com,
+	kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com,
+	linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	oleg@redhat.com,
+	brauner@kernel.org,
+	keisuke.nishimura@inria.fr
+Subject: [PATCH v1 00/17] sched/deadline: second bandwidth accounting fixes and selftests (Xmas edition)
+Date: Fri, 18 Dec 2026 10:48:01 -0500
+Message-ID: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -79,36 +97,206 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261217184253.949709-6-mathieu.desnoyers@efficios.com>
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-17 13:42:48 [-0500], Mathieu Desnoyers wrote:
-> --- /dev/null
-> +++ b/tools/testing/selftests/futex/functional/futex_lock_pi_inherit.c
-> @@ -0,0 +1,859 @@
-=E2=80=A6
-> +/* Return false if the kernel has no PI futexes (CONFIG_FUTEX_PI=3Dn). */
-> +static bool pi_supported(void)
-> +{
-> +	futex_t f =3D FUTEX_INITIALIZER;
-> +
-> +	if (futex_lock_pi(&f, NULL, 0, FUTEX_PRIVATE_FLAG))
-> +		return errno !=3D ENOSYS;
+Hi Ingo, Juri, Peter,
 
-I'm always going to remove CONFIG_FUTEX_PI restriction then forget
-about it and then remember it shortly before the merge window and do
-nothing=E2=80=A6
-I don't think you get a kernel without FUTEX_PI these days. It _was_
-possible in the past due to lack of cmpxchg() but this is no longer the
-case.
-You can disable SYS_FUTEX (with EXPERT) entirely but then not only
-FUTEX_PI is missing but all of FUTEX. I don't see how you can disable
-RT_MUTEX only which would disable on FUTEX_PI.
+This series takes 13 fixes of SCHED_DEADLINE out of "sched/deadline:
+bandwidth accounting fixes and selftests" (v16 [1]). It adds a fix from
+Juri, a fix from Keisuke Nishimura [5], and two test patches. Juri
+proposed this split in his reply to v16. The first series was split
+out of the same work, and is in tip sched/core [2]. The 15 fixes apply
+on tip sched/core as they are, and add about 350 lines. The rest of
+v16 holds the design questions still under review. It is not in this
+series. It will continue as an RFC series to Juri and Peter, with lkml
+in Cc. Tell me if you want to stay in Cc of it.
 
-> +	futex_unlock_pi(&f, FUTEX_PRIVATE_FLAG);
-> +	return true;
-> +}
+The bugs:
+- An rt_mutex owner can keep an exited task as its deadline donor.
+  KASAN then reports a use after free (patches 1 and 3). Reproduced in
+  a VM. Patch 2 is needed with patch 1: without it, each walk of the
+  chain refills the boosted owners.
+- A task boosted while it sleeps never runs again (patch 4).
+  Found by reading, then reproduced in a VM. Patch 5 fixes a second
+  bug in the same timer.
+- A bandwidth sum can be truncated to 32 bits (patch 6).
+- A task that leaves the class and comes back can get more than its
+  bandwidth, or hold bandwidth it does not use (patches 7 and 9
+  to 11).
+  Patches 7 and 11 also fix a regression of the first series, from its
+  commits dbb46475fc1e and 5582a6d907c9. They should reach the same
+  release as these commits.
+- A rebuild of the accounting leaves the bandwidth of the dl servers
+  in the default root domain (patch 12). The writes to a fair server
+  in debugfs can then fail with EBUSY.
+- A task can keep more runtime than its parameters allow after a
+  change of parameters (patches 13 and 14).
+- A clear of dl_overrun without the rq lock can undo a change to
+  another flag of the task, such as dl_throttled (patch 8).
+- A CPU that goes offline and comes back online can stay in cpupri and
+  cpudl of the root domain it left (patch 16). RT and deadline tasks of
+  that root domain can then be placed on it.
 
-Sebastian
+Patch 15 adds nine cases to deadline_bw_test, for six of the fixes,
+as Juri asked on v16. Each fails on tip sched/core and passes with
+this series. Patch 17 is Juri's test for patch 16.
+
+Patches 1, 2 and 17 are Juri's. Patch 16 is Keisuke's v2, with Juri's
+Reviewed-by. Juri asked for patches 16 and 17 in this series.
+
+Peter, patch 1 changes the rtmutex chain walk, and patch 2 changes
+rt_mutex_setprio().
+
+Changes since v16
+=================
+
+v16 patch 1 keeps its number. v16 patches 2 and 3 are now 3 and 4.
+v16 patches 4 to 10 are now 6 to 12. v16 42 and 43 are now 13 and 14.
+Patches 2, 5 and 15 to 17 are new. v16 patch 11, "sched: Keep the
+exec_start of a running task in normalize_rt_tasks()", goes to [3], as
+Juri asked. These changed:
+- 1: Juri's patch replaces mine, "rtmutex: Pass a deadline donor
+  change down the chain". It only keeps the walk going at a task with
+  a deadline priority.
+- 2: Juri's check in rt_mutex_setprio(). It skips the re-enqueue when
+  the priority and the donor did not change.
+- 3: the comment of dl_set_donor() is Juri's, as he wrote it. The
+  message states one more limit, found by reading.
+- 4: as Juri suggested, dl_task_timer() lifts the throttle of a boosted
+  task that sleeps. It no longer refills the task from the parameters
+  of its donor.
+- 5: the check for a timer armed again was part of v16 patch 3. It is
+  now a patch of its own, with Fixes: feff2e65efd8.
+- 11: a departed task with an implicit deadline also keeps its
+  deadline. Before, a constrained task could lose its deadline. It
+  came back while asleep as an implicit task, then left again. The
+  Sashiko AI review of v16 found this. The limits about the kept
+  deadline are now in the comment above dl_release_params(), in
+  Juri's words.
+- 14: the message tells older stable trees, without ENQUEUE_CLASS,
+  where the check goes.
+- 15: the nine cases come from v16 patches 29 and 49, with the
+  helpers they need.
+- Messages and comments give the claim first, and the locking and the
+  return value last, as Juri asked on v16 02. References to the rest
+  of v16 are gone.
+
+Order and backports
+===================
+
+Every fix carries Cc: stable. I added it to patch 16, with a note.
+Checked with git apply on tip sched/core:
+- Patches 1 to 4, 6, 7, 9, 10 and 12 to 17 apply alone.
+- Patch 5 needs patch 4. Patch 8 needs patch 3. Patch 11 needs
+  patches 3 and 7.
+- Patch 3 also needs patch 1 to fix the bug, so a backport of 3, 8 or
+  11 takes patch 1 too. A backport of patch 1 takes patch 2.
+- A backport of dbb46475fc1e or 5582a6d907c9, from the first series,
+  needs patches 7 and 11.
+- Patches 3, 7 and 11 are over the 100 lines of the stable rules,
+  with context. The messages of 3, 7 and 14 name what older trees
+  need.
+
+Alone, patch 9 can still admit beyond capacity, as tip sched/core
+can. A task that moved while out of the class holds its old bandwidth
+in another root domain. The rest of v16 closes that case.
+
+Other series
+============
+
+The rtmutex series [4] conflicts with patch 1. Its patch 4,
+"locking/rtmutex: Do not stop the chain walk at an owner whose top
+waiter changed", removes the top waiter check. It keeps one check:
+whether the owner still has a waiter. Patch 1 makes the walk go past
+that check too, at a task with a deadline priority. Fixup: keep the
+line of [4], and add the test of patch 1 to it:
+
+	if (top_waiter && !dl_walk && !task_has_pi_waiters(task))
+		goto out_unlock_pi;
+
+Testing
+=======
+
+On tip sched/core af472be82873, in QEMU guests:
+- Each commit builds kernel/sched, kernel/cgroup, kernel/locking and
+  kernel/time with no warning. This holds with and without
+  CONFIG_CPUSETS. The head also builds with PREEMPT_RT, with kmemleak
+  and with KASAN. The selftests build with no warning.
+- The nine cases of patch 15 fail on tip sched/core in 4 of 4 runs.
+  They pass in every run with this series. The runs used guests with
+  and without PREEMPT_RT.
+- The test of patch 17 needs isolcpus=domain. Without patch 16, it
+  failed in 2 of 2 runs. With patch 16, it passed in 5 of 5 runs, 3 of
+  them with PREEMPT_RT.
+- The full deadline selftests pass on this series. Lockdep was on, and
+  no guest printed a WARNING or a BUG. They ran in 10 guests of 5 to 8
+  vCPUs:
+  - with proxy execution on (two guests) and off;
+  - with PREEMPT_RT;
+  - without CONFIG_CPUSETS;
+  - booted with isolcpus=domain;
+  - with kmemleak, which found no leak;
+  - with KASAN, which reported nothing.
+  move_cancelled, already in tip, skips: it needs
+  CONFIG_RT_GROUP_SCHED.
+
+How this was developed
+======================
+
+Patches 1 and 17 are Juri's, with their messages. The code of patch 2
+is also Juri's. Patch 16 is Keisuke's, with its message. An LLM coding
+assistant wrote the rest, under my direction and review.
+
+[1] https://lore.kernel.org/all/cover.1797258819.git.mathieu.desnoyers@efficios.com/
+[2] https://lore.kernel.org/all/cover.1795115075.git.mathieu.desnoyers@efficios.com/
+[3] https://lore.kernel.org/all/20261210144311.615876-1-mathieu.desnoyers@efficios.com/
+[4] https://lore.kernel.org/all/20261217184253.949709-1-mathieu.desnoyers@efficios.com/
+[5] https://lore.kernel.org/all/20261218002507.799120-1-keisuke.nishimura@inria.fr/
+
+Juri Lelli (3):
+  rtmutex: Do not stop the chain walk early at a deadline task
+  sched/deadline: Do not refill a boosted owner whose donor did not
+    change
+  selftests/sched: Test that an offline CPU stays out of cpudl
+
+Keisuke Nishimura (1):
+  sched/deadline: Do not register offline runqueues in cpupri/cpudl
+
+Mathieu Desnoyers (13):
+  sched/deadline: Hold a reference on the deadline donor of a boosted
+    task
+  sched/deadline: Lift the throttle of a task boosted while asleep
+  sched/deadline: Do not refill a task whose timer was armed again
+  sched/deadline: Do not truncate a bandwidth to 32 bits in
+    __dl_add/sub()
+  sched/deadline: Count the 0-lag time from the next period
+  sched/deadline: Clear dl_overrun under the rq lock
+  sched/deadline: Admit a returning task without the bandwidth it holds
+  sched/deadline: Leave an active task alone in the inactive timer
+  sched/deadline: Keep the deadline of a departed task
+  sched/deadline: Clear the default root domain in a rebuild of the
+    accounting
+  sched/deadline: Cap the runtime left of a constrained task at
+    dl_runtime
+  sched/deadline: Check the runtime of a task that comes back runnable
+  selftests/sched: Test returns and parameter changes in
+    deadline_bw_test
+
+ Documentation/scheduler/sched-deadline.rst    |   12 +-
+ include/linux/sched/deadline.h                |    3 +
+ kernel/cgroup/cpuset.c                        |    1 +
+ kernel/locking/rtmutex.c                      |   16 +-
+ kernel/locking/rtmutex_api.c                  |    5 +-
+ kernel/sched/core.c                           |   35 +-
+ kernel/sched/deadline.c                       |  228 +++-
+ kernel/sched/sched.h                          |   84 ++
+ kernel/sched/syscalls.c                       |   15 +-
+ kernel/time/posix-cpu-timers.c                |    4 +-
+ .../sched/deadline/deadline_bw_test.c         | 1042 ++++++++++++++++-
+ 11 files changed, 1352 insertions(+), 93 deletions(-)
+
+
+base-commit: af472be82873f9e0f184a44ec22aabb3a88c9577
+-- 
+2.47.3
+
