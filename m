@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609703;
-	b=Ry0T74Ln9GHXXQyl8UAdkGOVAqTC8ulKfxkubPoGkmcGGkKN/x6KD9Ybzenj81lMhvhi
-	 Die7psxksqUHDF6M4kpBYagz3SzOLalC6c4nPpaIOCim/V8FRpCEQhkl3q2u8xUmyUf5b
-	 FgakSAuTf6JJDUQWMDRS6EFhnuSgv5dW9Enhj/QRblPIWRV5bbmhgy7yB6a4QN7sciYJH
-	 lwlXBF8QbwxTaE+ciUF1kZnwVPBDPdFqYRPSL5utW+McInl0R7K2rISUGwmzWEINel+Th
-	 uT1S1GteWsCFPQLauVK8ppdsLz5uNBgD0dJxevr8YqqMlxhRIZvHpbdSsgn8XGund8Q==
+	t=1797609710;
+	b=vV7AC85+rc30ftX5mUiR5KjGAGJFr0n07LS5iXyooAAU6RcX1fYkw2IbSbpOQsdIEDBd
+	 1Ps7NrzekubrBH+SiQkp8vObuETpiNYIEEz/tb8iEz/UXPRUdlZ5EZhv9TEybXIGkegFh
+	 43KCrF7J/DjSA1I1G/TW5q47FeUybVVnRGEJ0TsMDAhDC6IKrHr4+0SAIW7YYDtursHgb
+	 3+0fBlPmyikO9o2fHbGObyArIJWibXlSNS/Dy3EcO7mpfCAgi/v0k6r8VJ5hKmr9L8HzW
+	 q9/QwZE9s53+aa1deXssxgZlZB5SIAD1b1NqD/+/QeydVQmIiWZSoKaI5UKVuoTPy+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609710;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=J0jgCWsnw8D2R+1CjpDgLFd0y3qUZGecWraK2nisqQk=;
-	b=TrcM1iFPnUitbuP6FaLEYoJqFh1Uy3RfApXmLUwEg0HTrt6eH5+YYE3iDDO42J1oNW81
-	 mX2U2WrAe5Q/SEiDaUsMjtJ7feP0la4O/HAoOUiz5w09G/KA7I8yC9l+hkWsAWzFx3BP+
-	 v9eMyF+DWZ1tzoWMrGd/uTMOqesPiQ/IpG1u8TDfGbQmTfFai+VN5S8gv4aqHob/7garQ
-	 5BUvVZv3wRgm5RxaZa58OUtiGToPpxEiEFOTFLmKs+kgxvZYI9Pa4mUnfczXTcPOG34tr
-	 rrfLwyPi9L6dYWpX1rQmHB1svfZzUGaUzi/DWRGZSdkMtNSV6PQtTDvhyCCQBZbRkGg==
+	bh=B/0HN7RKKtvn98K3m/dbQuZ303rTK1ACWO+sx/Si5Pw=;
+	b=DLk1SWeIQPSQwyRxJybRFPU2lu5gtjaaK6Hdxmf1Fqrgd/bX0PFJu3QwPiICpu4bQJUf
+	 XnCDCV6r7ffMLiWo1B1JFXahD/TnrFcdcHnPKBViVXzpsKW2BC3E4+SpPfqFnARgsL80t
+	 mv9vK3bMOQV8ORC2zUqHHMqz7IUGtZwhB3BeHJ1hXpSI9TxFJrqH+RSvCUmicPCT9snuA
+	 vUgsG+bSNNzBxM9udz0tQLziO7UADhnkHa8nFSFZQ10EGzHvzMOeROrgVoPxrc7fEqb91
+	 HKCfuInlFXnpFzUI3bXlIsgxTqfZJrVKgNg3x7VY+ovpUNJS50E8xbb4ksnmjB1DgPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3nOtsFx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9g3wBtV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C4FC606A32D;
-	Fri, 18 Dec 2026 16:01:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D7D606A32D;
+	Fri, 18 Dec 2026 16:01:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3nOtsFx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A88021F000DB;
-	Fri, 18 Dec 2026 16:01:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9g3wBtV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635091F000DB;
+	Fri, 18 Dec 2026 16:01:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797609702;
-	bh=J0jgCWsnw8D2R+1CjpDgLFd0y3qUZGecWraK2nisqQk=;
+	s=k20260515; t=1797609710;
+	bh=B/0HN7RKKtvn98K3m/dbQuZ303rTK1ACWO+sx/Si5Pw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M3nOtsFx7RrUsyxvdlVn8xbWhxKroEemRxX9EfSC3btK1cgsbRT29wuq9csv5dNk4
-	 mZ7NuLUaiWNiq7GzSOEDIvyj1Z011Qqujqm2AeckfuAp4xGZPA0JNOgKF/n8/1nZvV
-	 nQA11khj2mIDxSX8HoZmCgc4Qwxv7RdoZ3nq2zO7RdhG4YqE9bJOxaHIt30swMRmbm
-	 2Ay83zg7KeaG27DQ2vidixtvdhTRj5NDstz3SSbmnlzPGpyV7MTnIJGdVkNIfK4NuF
-	 G+dimYgdDPEMS/a01H9jie/Dl0Xgvljppjb5yf1qAVuq9ccHrv92Md1U11GMHvsFwo
-	 jyqPLI9ftaDfA==
-Message-ID: <sashiko-outbox-278129@kernel.org>
+	b=E9g3wBtVYC0Qann6nzKlsJt/hJqtz5b9c0fuGoZ1d7fOklnoAuOB1zE0Fd6g2UUEK
+	 S/Q5c8UI6JlLYQMwCO+qdWnYSp3o/0Nx71Slx+dY0+yFOnW/enCIGAgSVXmZrUPvvT
+	 yaLVrYxv/AnA20ax5yu8yZ4qn3BccxzLnE2y1xTAAy/nlHz15rt9oYOH4o3FnuR4Tn
+	 +eLAs7i1RihG2MpZHQ2DCEgNh7Rxj6+z7RT4IecY9q7o2XLiZJS+IBUBJku5E+2n48
+	 cNJss6tAKFvzQhpp3GP4yYV4AsspACpra3FXgRVse93mrr7rO6aS1iolHrHn4oAp1Y
+	 u2H2gra1zqvDA==
+Message-ID: <sashiko-outbox-278130@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 01/17] rtmutex: Do not stop the chain walk early at a
- deadline task
+Subject: Re: [PATCH v1 05/17] sched/deadline: Do not refill a task whose
+ timer was armed again
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
 Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <ccd5cb24d31825db91d02f5da1c15d1cb52734ca.1797608828.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <ba3172bdd5f8cedbe0dfa9a674bb650b1db5972f.1797608828.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
- <ccd5cb24d31825db91d02f5da1c15d1cb52734ca.1797608828.git.mathieu.desnoyers@efficios.com>
+ <ba3172bdd5f8cedbe0dfa9a674bb650b1db5972f.1797608828.git.mathieu.desnoyers@efficios.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,113 +61,81 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:01:42 +0000
+Date: Fri, 18 Dec 2026 16:01:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] locking/rtmutex: dl_walk misses DL-to-non-DL deboost leaving
-  stale dl.pi_se
-- [High] locking/rtmutex: dl_walk breaks PREEMPT_RT ww_mutex cycle
-  termination
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] sched/deadline: start_dl_timer() skips reprogramming stale
+  queued dl_timer
 --
 
-commit e34126c936f5e3d38ef5225de4d09f8de88335b1
-Author: Juri Lelli <juri.lelli@redhat.com>
+commit 91139f02489f4a6156e0ee78d9a096dbad768c06
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-rtmutex: Do not stop the chain walk early at a deadline task
+sched/deadline: Do not refill a task whose timer was armed again
 
-This commit skips the early-exit checks in rt_mutex_adjust_prio_chain() and
-rt_mutex_adjust_pi() when the current task has a deadline priority, so
-changes to a task's deadline donor (dl.pi_se) propagate to the end of the
-lock chain.
+This commit returns early from dl_task_timer() if the timer is queued
+again when the handler acquires task_rq_lock(), and updates the comment
+in enqueue_task_dl() accordingly.
 
-> diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
-> index 5a9534c715b84..8f43b9d0b0dab 100644
-> --- a/kernel/locking/rtmutex.c
-> +++ b/kernel/locking/rtmutex.c
-
-[ ... ]
-
-> @@ -800,12 +801,22 @@ static int __sched rt_mutex_adjust_prio_chain(struc=
-t task_struct *task,
->  	if (IS_ENABLED(CONFIG_PREEMPT_RT) && waiter->ww_ctx && detect_deadlock)
->  		detect_deadlock =3D false;
+> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+> index 17256b5c431a6..7a9deb9a755d5 100644
+> --- a/kernel/sched/deadline.c
+> +++ b/kernel/sched/deadline.c
+> @@ -1346,6 +1346,14 @@ static enum hrtimer_restart dl_task_timer(struct h=
+rtimer *timer)
+>  	p =3D dl_task_of(dl_se);
+>  	rq =3D task_rq_lock(p, &rf);
 > =20
 > +	/*
-> +	 * A task boosted by a deadline task runs on the parameters of its
-> +	 * donor, dl.pi_se, and passes that donor down the chain. The donor
-> +	 * can change while the priority and the deadline of the task stay
-> +	 * the same, and the checks below cannot see it. Until deadline
-> +	 * inheritance is reworked, do not stop the walk early at a task
-> +	 * with a deadline priority: walk to the end of the chain.
+> +	 * The timer was armed again while this handler waited for the rq
+> +	 * lock: the task ran and was throttled again. A refill now would come
+> +	 * before its next period. Leave the task to the new expiry.
 > +	 */
-> +	dl_walk =3D dl_prio(task->prio);
-> +
->  	/*
->  	 * Drop out, when the task has no waiters. Note,
->  	 * top_waiter can be NULL, when we are in the deboosting
->  	 * mode!
->  	 */
-> -	if (top_waiter) {
-> +	if (top_waiter && !dl_walk) {
->  		if (!task_has_pi_waiters(task))
->  			goto out_unlock_pi;
->  		/*
+> +	if (hrtimer_is_queued(timer))
+> +		goto unlock;
 
-[Severity: High]
-Can the walk still stop early when a middle owner is deboosted from a
-deadline priority to a non-deadline priority?
+[Severity: Medium]
+Can a task still be replenished before its next period if it goes through
+two PI-boost and throttle cycles while dl_task_timer() waits for the rq
+lock?
 
-Take the commit message's setup (A -> L1 -> M -> L2 -> O, B -> L1b -> M),
-with a non-deadline task B.  When A switches to SCHED_OTHER,
-rt_mutex_adjust_pi() starts a walk with detect_deadlock =3D=3D false.
+hrtimer_try_to_cancel() refuses to dequeue a queued timer whenever
+hrtimer_callback_running(timer) is true, and start_dl_timer() skips
+hrtimer_start() when hrtimer_is_queued(timer) is already set:
 
-In iteration 1, A's waiter is re-enqueued behind B in M->pi_waiters, M is
-deboosted to B's non-deadline priority, and top_waiter becomes A's waiter
-via rt_mutex_top_waiter(L1).
+CPU0                                    CPU1
+__run_hrtimer() [T1]
+  dl_task_timer()
+    task_rq_lock() [waits]
+                                        enqueue_task_dl() [boost #1]
+                                          cancel_replenish_timer() -> -1
+                                          dl_throttled =3D 0
+                                        ... throttled for T2 ...
+                                        start_dl_timer(T2)
+                                          hrtimer_start(T2)
+                                        enqueue_task_dl() [boost #2]
+                                          cancel_replenish_timer() -> -1
+                                            (T2 stays queued)
+                                          dl_throttled =3D 0
+                                        ... throttled for T3 ...
+                                        start_dl_timer(T3)
+                                          hrtimer_is_queued() =3D=3D true
+                                          (skips reprogram) <-- stale T2
+    task_rq_lock() [acquired]
+    hrtimer_is_queued() -> unlock
+...
+__run_hrtimer() [T2 < T3]
+  dl_task_timer()
+    replenishes p early                 <-- exceeds bandwidth
 
-In iteration 2 at M, M->prio is already non-deadline while
-waiter->tree.prio on L2 is still a deadline priority.  dl_walk is false,
-so top_waiter !=3D task_top_pi_waiter(M) exits early and O keeps its
-deadline priority with a stale dl.pi_se pointing to A.
+Skipping the refill in the first callback leaves the uncancelled T2 expiry
+armed, so the task wakes up before T3 and exceeds its reserved bandwidth.
 
-If A exits, replenish_dl_entity() hits a use-after-free (or, with commit
-"sched/deadline: Hold a reference on the deadline donor of a boosted task",
-reads cleared 0-lag parameters and causes deadline misses).
-
-Should dl_walk also check dl_prio(waiter->tree.prio)?
-
-> @@ -829,7 +840,8 @@ static int __sched rt_mutex_adjust_prio_chain(struct =
-task_struct *task,
->  	 * enabled we continue, but stop the requeueing in the chain
->  	 * walk.
->  	 */
-> -	if (rt_waiter_node_equal(&waiter->tree, task_to_waiter_node(task))) {
-> +	if (rt_waiter_node_equal(&waiter->tree, task_to_waiter_node(task)) &&
-> +	    !dl_walk) {
->  		if (!detect_deadlock)
->  			goto out_unlock_pi;
->  		else
-
-[Severity: High]
-Does skipping these early exits with !dl_walk break transient ww_mutex
-cycle termination on CONFIG_PREEMPT_RT?
-
-Just above, rt_mutex_adjust_prio_chain() clears detect_deadlock when
-waiter->ww_ctx is set so rt_waiter_node_equal() stops a transient ww_mutex
-cycle once all tasks are boosted (P1 holds A and ww_A waiting on ww_B, P2
-holds ww_B waiting on ww_A, and P3 blocks on A).
-
-When P1 and P2 have a deadline priority (directly or boosted by P3),
-dl_walk is true on every hop and the lock/owner deadlock check never
-matches P3 or A.  The walk then loops until depth exceeds max_lock_depth
-and returns a spurious -EDEADLK.
-
-For a plain mutex_lock() or rt_mutex_lock() caller
-(chwalk =3D=3D RT_MUTEX_MIN_CHAINWALK, ww_ctx =3D=3D NULL),
-rt_mutex_handle_deadlock() emits WARN(1, "rtmutex deadlock detected\n")
-and hangs the task forever.
+Reprogramming the timer in start_dl_timer() even when hrtimer_is_queued()
+is true, while taking get_task_struct() only when it is not queued, would
+keep the expiry aligned with the latest period.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797608828.gi=
-t.mathieu.desnoyers@efficios.com?part=3D1
+t.mathieu.desnoyers@efficios.com?part=3D5
