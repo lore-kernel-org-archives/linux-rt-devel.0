@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626616;
-	b=frfs7PGr2qc27Djz7qM1M/7X3GSNoYV5pcoiKOxwRQO0YCOUU7s/KcuJX84ytBP2HeLL
-	 9MHDqwd0IaScNYHNOsK9bvXIrK9hv3lOG6yeeDL4XH4asbiq5UwnwNN1RSl7D6YTi3FYQ
-	 mjTFqWZIrLKFcVyuuMM0bDbBQbkL6ehVX1EgkzQj1C7ZbcWzeCz4i25mDmNYB5A2FGsq8
-	 zAg54vZmAcfbmM7IBZLLoH9Yfka/Ba0Qk/Wa6OGa5+pD2o6tK9YVTBnKzTPC/lbtFMfif
-	 ScLcYBAvel5HA2Vl/M05zr5pu2AqT8bU9yLzAvxnS+Ev6JyrauJchpCHtE9m5AaTW2w==
+	t=1797626626;
+	b=VbCNWFAlEp0zZ4IIanYPpALnyTaGjW52unsWxZMu1gIXTju1lI55UcXQg92AulIclB99
+	 d3NX6crCLr+JeWCXkrL+uypgXSQPtyBy6WP3+owbGUzGbdnoqLb3prF2tV5d1bgW5BRn0
+	 fUlg7pIwolKS5pnFP2d4Je9f4NUFB94C9K73l/IogXUjZRjBtgyQENuCVuPbsWUQBSxo0
+	 BylFayUcPGrJh7/C5I3iZs7SA24J7aoVRPUdd1V46BpjAGVQyA/P/HqUrCB1sk/mF8LKl
+	 M668Dox1MkrRV4Raf/mMc0zL0UVMghgl1bxwZFi0k/QRd9QlEnEzKoL6OPaAziD3zzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626626;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=ITkZ8+JDiptbVjPywPvriZA9sO+t/lA1EJSd7yXOah0=;
-	b=H7B1bk4PvLZ1b78gqXNr7ozPTlzwakS9B7xXbs6sEpp7mGHvEopjU6ECVRoS5UJgSa1n
-	 l2DJwrtN57rxOT9lw5Vfh/e1xQan/dmq64mmkAB0O6XPjzO+Vx/Sy3Cn8PqaSn1ypqWsa
-	 lSoDD4F48KedxAZ71TbGmbwfJBUWCGYDavd169UTj7n5opbi2i8xqTFzmxunWiXcsvgsa
-	 Pgua/hXu6GHqenKl8ag4JGTxklqeutZ2W1d/qmmADGgtpOfcv9lB+LTne2hIf4WOdadvZ
-	 +MHwi5hR5v/pN88J14eiB+s2NbUxfpp9ltLOjlerPg+U0iDCqX117OFhFPAqETpMvEA==
+	bh=vZQMZIv396HHQL2AXv66Y/arfBH8ZfjIPaaubZ1x9i0=;
+	b=qxnkv1XmwZkvhKJGQYxMROKRauBKR8vUb80b35oKeSlANZMOFE2yMgHCWJmm9La287O7
+	 1eWVIEJL13aBXuVzBXzu9gdFDRxIAodKas4UW7qTy4lefJRFJ6HYfFb6xk+DGtZjkOeR7
+	 Sdxc67YiBwmYlWk/cxwOU4GRFHlr/R+iai04m/qsEZ1mhBXjMFnCFDGju5eM9iCrocPKe
+	 QcG76UGT+GdNOPdrRTFiH36XAhuRSnZSk0oh3aT6FNXTNdEE8AcR+HOHhcFyen7urtreR
+	 nWwzXyQq+21fPHdhmjAUxKjYWbfYJBt3NJjuo0fFsf1nCSTSphy7DLY5TSbDbluEUJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FKISGVp0;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FfFHuqXu;
 	arc=none smtp.remote-ip=185.171.202.116
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F623606A32D
-	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 20:43:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F623606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3BBB606A336
+	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 20:43:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3BBB606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FKISGVp0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FfFHuqXu
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 7A1C0C072BE;
-	Fri, 18 Dec 2026 20:43:52 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 9AE52C072BD;
+	Fri, 18 Dec 2026 20:44:02 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 584D06044E;
-	Fri, 18 Dec 2026 20:43:34 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DD6C6103C1AF3;
-	Fri, 18 Dec 2026 21:43:21 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7B69D6044E;
+	Fri, 18 Dec 2026 20:43:44 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 665E2103C1AEC;
+	Fri, 18 Dec 2026 21:43:32 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797626608; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797626617; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=ITkZ8+JDiptbVjPywPvriZA9sO+t/lA1EJSd7yXOah0=;
-	b=FKISGVp0RzgR9mAbIOg647T+zXAuNFx6kbhQPCLOCCY+FPfrBmDV/SwB4XiccN2FEeiWql
-	lCc28IqynXCxDsG2DQdzn0IsWor7fc9p96s6O7RglUk6RcNOovIaIwz2gE7RpdjMGz44x8
-	zOsxPGWW7g8w9FY5CjFHnrblXTnLMTGyyiurvcw9md6sRLuoTifdyqcTdONvf5ikpaodyc
-	CSGzG6gUgA06MsMi4ZHdZZuk7zoaPRLJxSS7cSB36g4DU/hFFVoMT+4U9w3Za5gkh/yxIG
-	pmUoIquYsfgl7A+erPsI2Y0+dWeWomE5x9uKkrl69Z2SsJJrBuuZmVGK3C23Sw==
+	bh=vZQMZIv396HHQL2AXv66Y/arfBH8ZfjIPaaubZ1x9i0=;
+	b=FfFHuqXucGFxkNxe2RQ4QoQh3ypBYCxHRZoo0GTBscaa1GzEwejDl0c0OAOQ/xrJ1pu6Bq
+	a8zFhKPRvQPIZTLS5cWDP+x/U35NJrR3kdXJ4fpKcCEvx5vmJ6QoHtXPlDfdIH0YsVrrX1
+	gRDIYr4ZsM/rlwEh0VreOoAuLbZ0UkXzUjRM7G50PgB6mact5hJTB1JQcoUJby9zStFSjI
+	65rbh+VmHH9ghZIA9xtPlgO5gLbZjIq7gaiPbqdebSQIce4UWYHXXwVJMnmjNly3ZHp/Oa
+	/0wauUULtXuhP5ElwBgeUaN6isRRpV6Kjy6AHVuJalSIlgWLVgSTiWMijW/gXw==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Fri, 18 Dec 2026 21:42:53 +0100
-Subject: [PATCH 01/21] mips: {cm,cpc}: Make cm_core_lock, cpc_core_lock raw
- spinlocks
+Date: Fri, 18 Dec 2026 21:42:54 +0100
+Subject: [PATCH 02/21] MIPS: module: make dbe_lock a raw spinlock
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -66,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-rt-mips-preempt-rt-v1-1-860f28dc63e9@bootlin.com>
+Message-Id: <20261218-rt-mips-preempt-rt-v1-2-860f28dc63e9@bootlin.com>
 References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
 In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -99,134 +98,72 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
  =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
  Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Paul Burton <paulburton@kernel.org>
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-From: Paul Burton <paul.burton@mips.com>
+dbe_lock protects dbe_list, shared between module_finalize(),
+module_arch_cleanup() and do_be(), the bus error exception handler.
 
-cm_core_lock and cpc_core_lock are used to protect access to a CPU's
-core-other/redirect CM and CPC register blocks. Since each CPU sees
-its own copy of this block, we need to ensure that critical sections
-holding a cm_core_lock run on one CPU - ie. we need to disable
-preemption.
+On PREEMPT_RT kernels, a sleeping spinlock_t is not the right lock:
+switch to using a raw spinlock. Critical sections are short loops over
+the dbe_list linked list.
 
-Use raw_spinlock_t to implement cm_core_lock and cpc_core_lock in
-order to provide the guarantees we need on PREEMPT_RT systems.
-
-Signed-off-by: Paul Burton <paul.burton@mips.com>
-[added CPC part]
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/kernel/mips-cm.c  | 20 ++++++++++----------
- arch/mips/kernel/mips-cpc.c | 12 ++++++------
- 2 files changed, 16 insertions(+), 16 deletions(-)
+ arch/mips/kernel/module.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/arch/mips/kernel/mips-cm.c b/arch/mips/kernel/mips-cm.c
-index 7c9c5dc38823..3bfe85e86a9a 100644
---- a/arch/mips/kernel/mips-cm.c
-+++ b/arch/mips/kernel/mips-cm.c
-@@ -179,7 +179,7 @@ static char *cm3_causes[32] = {
- 	"0x19", "0x1a", "0x1b", "0x1c", "0x1d", "0x1e", "0x1f"
+diff --git a/arch/mips/kernel/module.c b/arch/mips/kernel/module.c
+index e47d0d530790..df927043b3ff 100644
+--- a/arch/mips/kernel/module.c
++++ b/arch/mips/kernel/module.c
+@@ -29,7 +29,7 @@ struct mips_hi16 {
  };
  
--static DEFINE_PER_CPU_ALIGNED(spinlock_t, cm_core_lock);
-+static DEFINE_PER_CPU_ALIGNED(raw_spinlock_t, cm_core_lock);
- static DEFINE_PER_CPU_ALIGNED(unsigned long, cm_core_lock_flags);
+ static LIST_HEAD(dbe_list);
+-static DEFINE_SPINLOCK(dbe_lock);
++static DEFINE_RAW_SPINLOCK(dbe_lock);
  
- phys_addr_t __weak mips_cm_phys_base(void)
-@@ -309,7 +309,7 @@ int mips_cm_probe(void)
- 	mips_cm_is64 = IS_ENABLED(CONFIG_64BIT) && (mips_cm_revision() >= CM_REV_CM3);
+ static void apply_r_mips_32(u32 *location, u32 base, Elf_Addr v)
+ {
+@@ -397,14 +397,14 @@ const struct exception_table_entry *search_module_dbetables(unsigned long addr)
+ 	const struct exception_table_entry *e = NULL;
+ 	struct mod_arch_specific *dbe;
  
- 	for_each_possible_cpu(cpu)
--		spin_lock_init(&per_cpu(cm_core_lock, cpu));
-+		raw_spin_lock_init(&per_cpu(cm_core_lock, cpu));
+-	spin_lock_irqsave(&dbe_lock, flags);
++	raw_spin_lock_irqsave(&dbe_lock, flags);
+ 	list_for_each_entry(dbe, &dbe_list, dbe_list) {
+ 		e = search_extable(dbe->dbe_start,
+ 				   dbe->dbe_end - dbe->dbe_start, addr);
+ 		if (e)
+ 			break;
+ 	}
+-	spin_unlock_irqrestore(&dbe_lock, flags);
++	raw_spin_unlock_irqrestore(&dbe_lock, flags);
  
+ 	/* Now, if we found one, we are running inside it now, hence
+ 	   we cannot unload the module, hence no refcnt needed. */
+@@ -432,16 +432,16 @@ int module_finalize(const Elf_Ehdr *hdr,
+ 			continue;
+ 		me->arch.dbe_start = (void *)s->sh_addr;
+ 		me->arch.dbe_end = (void *)s->sh_addr + s->sh_size;
+-		spin_lock_irq(&dbe_lock);
++		raw_spin_lock_irq(&dbe_lock);
+ 		list_add(&me->arch.dbe_list, &dbe_list);
+-		spin_unlock_irq(&dbe_lock);
++		raw_spin_unlock_irq(&dbe_lock);
+ 	}
  	return 0;
  }
-@@ -347,8 +347,8 @@ void mips_cm_lock_other(unsigned int cluster, unsigned int core,
- 		 * mips_cm_lock_other() leading to a deadlock or a nice warning
- 		 * with lockdep enabled.
- 		 */
--		spin_lock_irqsave(this_cpu_ptr(&cm_core_lock),
--				  *this_cpu_ptr(&cm_core_lock_flags));
-+		raw_spin_lock_irqsave(this_cpu_ptr(&cm_core_lock),
-+				      *this_cpu_ptr(&cm_core_lock_flags));
- 	} else {
- 		WARN_ON(cluster != 0);
- 		WARN_ON(block != CM_GCR_Cx_OTHER_BLOCK_LOCAL);
-@@ -359,8 +359,8 @@ void mips_cm_lock_other(unsigned int cluster, unsigned int core,
- 		 * race with us.
- 		 */
- 		curr_core = cpu_core(&current_cpu_data);
--		spin_lock_irqsave(&per_cpu(cm_core_lock, curr_core),
--				  per_cpu(cm_core_lock_flags, curr_core));
-+		raw_spin_lock_irqsave(&per_cpu(cm_core_lock, curr_core),
-+				      per_cpu(cm_core_lock_flags, curr_core));
  
- 		val = FIELD_PREP(CM_GCR_Cx_OTHER_CORENUM, core);
- 	}
-@@ -380,11 +380,11 @@ void mips_cm_unlock_other(void)
- 
- 	if (mips_cm_revision() < CM_REV_CM3) {
- 		curr_core = cpu_core(&current_cpu_data);
--		spin_unlock_irqrestore(&per_cpu(cm_core_lock, curr_core),
--				       per_cpu(cm_core_lock_flags, curr_core));
-+		raw_spin_unlock_irqrestore(&per_cpu(cm_core_lock, curr_core),
-+					   per_cpu(cm_core_lock_flags, curr_core));
- 	} else {
--		spin_unlock_irqrestore(this_cpu_ptr(&cm_core_lock),
--				       *this_cpu_ptr(&cm_core_lock_flags));
-+		raw_spin_unlock_irqrestore(this_cpu_ptr(&cm_core_lock),
-+					   *this_cpu_ptr(&cm_core_lock_flags));
- 	}
- 
- 	preempt_enable();
-diff --git a/arch/mips/kernel/mips-cpc.c b/arch/mips/kernel/mips-cpc.c
-index 3e386f7e1545..4b50c58628dc 100644
---- a/arch/mips/kernel/mips-cpc.c
-+++ b/arch/mips/kernel/mips-cpc.c
-@@ -15,7 +15,7 @@
- 
- void __iomem *mips_cpc_base;
- 
--static DEFINE_PER_CPU_ALIGNED(spinlock_t, cpc_core_lock);
-+static DEFINE_PER_CPU_ALIGNED(raw_spinlock_t, cpc_core_lock);
- 
- static DEFINE_PER_CPU_ALIGNED(unsigned long, cpc_core_lock_flags);
- 
-@@ -74,7 +74,7 @@ int mips_cpc_probe(void)
- 	unsigned int cpu;
- 
- 	for_each_possible_cpu(cpu)
--		spin_lock_init(&per_cpu(cpc_core_lock, cpu));
-+		raw_spin_lock_init(&per_cpu(cpc_core_lock, cpu));
- 
- 	addr = mips_cpc_phys_base();
- 	if (!addr)
-@@ -97,8 +97,8 @@ void mips_cpc_lock_other(unsigned int core)
- 
- 	preempt_disable();
- 	curr_core = cpu_core(&current_cpu_data);
--	spin_lock_irqsave(&per_cpu(cpc_core_lock, curr_core),
--			  per_cpu(cpc_core_lock_flags, curr_core));
-+	raw_spin_lock_irqsave(&per_cpu(cpc_core_lock, curr_core),
-+			      per_cpu(cpc_core_lock_flags, curr_core));
- 	write_cpc_cl_other(FIELD_PREP(CPC_Cx_OTHER_CORENUM, core));
- 
- 	/*
-@@ -117,7 +117,7 @@ void mips_cpc_unlock_other(void)
- 		return;
- 
- 	curr_core = cpu_core(&current_cpu_data);
--	spin_unlock_irqrestore(&per_cpu(cpc_core_lock, curr_core),
--			       per_cpu(cpc_core_lock_flags, curr_core));
-+	raw_spin_unlock_irqrestore(&per_cpu(cpc_core_lock, curr_core),
-+				   per_cpu(cpc_core_lock_flags, curr_core));
- 	preempt_enable();
+ void module_arch_cleanup(struct module *mod)
+ {
+-	spin_lock_irq(&dbe_lock);
++	raw_spin_lock_irq(&dbe_lock);
+ 	list_del(&mod->arch.dbe_list);
+-	spin_unlock_irq(&dbe_lock);
++	raw_spin_unlock_irq(&dbe_lock);
  }
 
 -- 
