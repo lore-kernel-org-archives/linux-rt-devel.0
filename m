@@ -1,104 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.193.117
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797609364;
-	b=Lnn75SztR+bTRc7f8007ZTDDrDpm3ZoiOWGBCcB2+3PivTPyxesS1UTUnVjEteOyU1F8
-	 JtAa7XbPAzxdspBNfvC9el3Q5PmNrA4XULK6SvZ4lFQ4a9YQxFDvAm84MYtHbDA1Ay/eo
-	 CL+rgy5Dxak/fHOdz9BKMc2+RzEuPEvNX+Rz5uqaKIks7i0YiEZ+Q7sxrh5NnamsSHCiH
-	 CSd5sXNY8eRdHGDqSRiw0aPi861gwQQW1noSCf72ti34DswJ/JyoFymFbiC7yX5IZvhF+
-	 y49uf1zJH7t+gAmhIHPlob5pTnXqpTqzZZq8ZNRXwX82LP6E9diJWDil1Y+Ylx12RFw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609364;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=jxEzTt6OO/o5O01L0AL/tag6Xt0/W1c3pBv5DJW5uYc=;
-	b=zHqPYUM2nms1ypWHNzip9uaC1H9YnfEwqtTtcNRgj6DSHbqRy+9a3nyd7fxbmc0PD3Op
-	 qL+gNvO9k1FcsqzutgDstFgBTwSvejszKY1jZwJGG5FgLuzbKjYSo2LPeD81LWxaNDAvZ
-	 4n8jqSgbIvfA0+eRfcWQJBqa1+L8dn8sZC1sinsizyd52goO955Ytuu7yG+tpKCahYuPF
-	 9cRVJH7j7t3i0WtKcT7jWbQBP8UfaWrj3bLZENODxC1zsRYxlJAZks/wQQIt6bcqr/Mva
-	 2yvy4boF3JmcXG729Av9z9UrspOBRPQX5Mh8LZv4/WlT/J1SYCxgkzRZkE7N1jxVrwQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=hLaLW3cM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.193.117
-Received: from YT6PR01CU002.outbound.protection.outlook.com (mail-canadacentralazon11022117.outbound.protection.outlook.com [40.107.193.117])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797609671;
+	b=gufyhcIxZb+tQWM7Q7HJ8y/8cv62JR08lCzeQsaZB+38TMH2ZX0tshTzJrqfthlfzq0O
+	 aaXgBz6dJd/NEENw3VWFqMeJ1+bwV7XWACqkofpMomLL4J8YaFteW/PokdqC17GOgatk/
+	 gAHLlqeO4RXurHBUllaLyEA1DF/VljtJ4gGy4EY9rOgvlhUAj+T8EuF20tF7R8K9ybNvI
+	 cPbZ75d9PXS/D0jqaAPgEaMJKkxZewfkQrJJ6EuG3WR6Jt7zRHEqcw3iTRNSLVgg2hYQ/
+	 xjsQvWkft8DUcwQIfbpM0vUYBfI4E59o2LLV5cY03KFW3elk4H8HV7ZdarIazwK6nhw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609671;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=tp1d3WvD4MxprsWwwdpHpEf5hlfCUyHKzZtaR12apYU=;
+	b=MY1Bozo1L3BJOxMkuGOZe2/h6WmFKk4YS+libJf1DetwYccSzXy9x4o+CK2R7hziMVla
+	 QzO6VSqyXaXIzl0oySczlNXOXfo6eRkDYz7vvQGajGONQ1KPIuSOufT4NFahObQbejg+5
+	 rE0GOi/vrFBgG+ntYpSK2f3nz9kjboVfnkl97Kx6uOQ7VfMiaH8ZQc0lbJCpHd4uiDU+K
+	 U6oCTuGcAWOTl2YbWPPC7F2l+dhprVhw4UOIQTarEIPX/8iN74qM6IhrVSC0M5C7eNBpy
+	 u5k775JYseKKfMaua+jHMJZQgEqiPFufgjFbduTRjzC6xnoHyDMNAr2hBur9aVz8USA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQC0a6+B;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F17B5606A32E
-	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:56:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F17B5606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5734606A32D;
+	Fri, 18 Dec 2026 16:01:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=hLaLW3cM
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=H3TG97z8rhDq+4YqpoYzDdC0i6qvsvw/Rb+W48nmvlhv9SIRMlUoMvakaixKCTC+f8tNtV4b5kcZKd+sNIw34dhmnF7Fvt/soVe0jUljYd/iVGNSmId0K+Z+H4GlKxcQzCAkyzhGIR02h9lOqWAd+KRyGDXZKpNDkDVl8ayAM1GNHe5FF5h5ku0O9I9AlDHAy8jgqqynfsTEUEZXcsBqZc5/PF4fPPgpwXReSRFVEwSHTdb/ebPxz3s64DlANW88d85xAZFRPSIgVy75GE3VcKyYVZ/XVV42vHlbW6rBooUpiuqZ/31H4E4yXClXI0SExXoyz3h+t9de6WQwT1s1Jw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jxEzTt6OO/o5O01L0AL/tag6Xt0/W1c3pBv5DJW5uYc=;
- b=xKqngjuI92lIsjjoo/SWW4FbEpfwxTYxpZZK5v26WQKvDffv3WTbrghpXay1A4ggEV8A1o+y6x4mQNkYBgFtJqCN+geZsLz4nLZOyOM8U4zKIhdWqHj+1v9B2rYiRDy/QDYkMyUAdLapWb0uIIUsOssXlwq+2sdJcP9DYfyOmfRC6zcQ3BTGQ8Y3gmjME8RvWeKONiOA1bLFOHAY4Cu5M9pgFvJejqkvaljdvjvlE9rhu/epTBAthv1leBXaI6TvKHyYR9k+qroqQJSYGXvO2Fm6Lok91vYVWVDvWpYXZ8aa3vFnHOoU69HWMpL5rJtWLJ6IzMqARPjlB/4MTdy0hg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jxEzTt6OO/o5O01L0AL/tag6Xt0/W1c3pBv5DJW5uYc=;
- b=hLaLW3cMSiSF4xNEeRzVLSwK7n5P+dkVlGMuQ/NAZgYWya4HJ8DBWmmjQdszE0omH9Eb3ltLEFGb4okmBRsoM5RpsntfPjItzcHG9OPPELXpKJlG6xDeZDKYhAUdxuJJZUtaBRrUzX+09I/cXUCW40fx1Pv7kw26URTl2ryfx4N2e+YcTWavzHECLpSzCApa0F6qihbyiTCES8XfPIkg/6XnvCpOrVBTI9LyNlvsuY4gJ78X7nVlz6fmZgDsULg+FB6BAI1EjUr/DXAUhcFOCK7CFelN0Hie7Yyoh5muRdtlxpVgn12cYVfH+FemP5oYnRLBoVQn7Kyw3U0ec4CANg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by TO1PPF789A845F2.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b08::65c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 15:56:00 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 15:56:00 +0000
-Message-ID: <cec52f4d-e697-46e2-a85c-7c2d2b043bd4@efficios.com>
-Date: Fri, 18 Dec 2026 10:55:58 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v16 00/58] sched/deadline: bandwidth accounting fixes and
- selftests
-To: juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
- vincent.guittot@linaro.org
-Cc: tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
- will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
- rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
- vschneid@redhat.com, kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
- tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org, longman@redhat.com,
- ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
- shuah@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
- parri.andrea@gmail.com, m.szyprowski@samsung.com, kayracizmeci@gmail.com,
- weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
- cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YQBPR0101CA0236.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:66::33) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQC0a6+B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 739521F000DB;
+	Fri, 18 Dec 2026 16:01:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797609671;
+	bh=tp1d3WvD4MxprsWwwdpHpEf5hlfCUyHKzZtaR12apYU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NQC0a6+BROFtogLpPjKWwmtIPy9Edgt9y1cldtWK5c4ZGxauCPxgahaTVr2AnWQR1
+	 8zHoVnZc6uJ+dfYOXDieWRnaMRCLsqNs13wdSpRgQg5JNbCKDXiNNy0SGIr5U+N9f1
+	 2B6CjIWAvmmqnHD9+XWZeNSal8AeWj7QxN+6BZPFRb1aj6B8Y0xMbIo5G+7gEktXmz
+	 iNam896QCnQHwb3IhWeZgxJCiV3fJ453oO/SDn0alz47Ldcd4PcFqwlGFnw5DTFhSW
+	 dcr5I+19QWIxG828iNjy5XUpCR7TVDpUWyAtdDCxTnst8HOzoutGZcWXoRrEMT7Cge
+	 YhMUbo6tiZrbw==
+Message-ID: <sashiko-outbox-278126@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 09/17] sched/deadline: Admit a returning task without
+ the bandwidth it holds
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <90edd99c05eaa786d02caec9ddad8aacc91c5f20.1797608828.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
+ <90edd99c05eaa786d02caec9ddad8aacc91c5f20.1797608828.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -108,96 +61,73 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|TO1PPF789A845F2:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9223f834-69e2-4131-1c9f-08df5d1f6921
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|18002099003|22082099003|10067099003|260925022911599003|260925021311599003|260925021911599003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	o5qZ9NykPp650iEEiw7dSvcBYj40BEYuRbHWjHfqLoCxZbyAR1XYq04H7wMO1bCZUkBOwVsUdeY5AaG4E40xlQhgycdfu2w8M+LIiUeapkd+kobb8R6vQHYBNXWqNw2ts95c9btUc5mqn4tmix/rCWOEQFK/EwpmJWxaqZOxg8YfBOzqjCZw5NYxbkn33tdjs3vdekexkgq4eCpuIlU85/bbuXlDunKhc9Cr9mrIX/tVv6LSxTSovczDGFSNR4qqk+zKRFXDGP3jqEhnvw+h9ZffqHNm6MZMaEa60lmo7PTva6GLhJHQ1oFuSIY0/zGweIf5dB+/fgObvh9i00sDARWD1YqkHHFngV0MPZV8JiQcCRlSLRmoxDMojCVz+rus+HFdX8S+Ofb6rD86QQvQHB49XhxO6kxICrYfRICA7KJWZin+IsgL54/Tl8bbIf+jGi1FSYQ9hf2LDcw7SfTTev8v9dwQop3r2qqN3/9KNmskPIm672/WjFLrKk1r829cMkoUUtia9s/dxFfOU/bEDV7Wi0VNEkuVFndIiUOPUlWdq8nwxv52GvE53WP/lpecM6tVfZDn8jQ+xyGFBxLLH19DlnnXw5jLIbA4y0n0qTU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(18002099003)(22082099003)(10067099003)(260925022911599003)(260925021311599003)(260925021911599003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bnJwZmxKU1gzMVV4RE1Fc0dtNk5JekxBS3FkTnpwaWI1bGpHdXF6U1pjUTJ2?=
- =?utf-8?B?RzQ4RVZoa3RhT0hudjEvWHVMaFg3aWZ2N2kzNkFDUVZ3NHo5Uk9oWDFGV2Zr?=
- =?utf-8?B?eGZzODF2ZUVOVmFweEJJeXltbG5SQWNKU2pwL1g4QTdpMGpRc1c0T0NKVmdH?=
- =?utf-8?B?cWc5SWx3RkNKTmlybys0WkpYb3NiemVBaExKcUIyYzBuNjhrTVAzM3Z0NHRN?=
- =?utf-8?B?emJSUFg2b1MrSzNiejA0b1pQVmZ4TG1Pd1pBb1hiT2hXQmtXRVBWdUN0bS8w?=
- =?utf-8?B?dzFMYkJxclFIcHk5RGRBU08wSDRNcGVuRGwwa0xucFVqNkhQVHNoUXpxWGF5?=
- =?utf-8?B?K3drS1FmL3JZMjNlNnZ6S1ZhT1pRTTAyQTdaZmh3eWJyaW51anphM1pzNFQ3?=
- =?utf-8?B?WmFlL0h2MENpRVZKVDU5SWhmS1hiTnZpaG5xSzQ3bWx1Mm04MVlYTHRpRURM?=
- =?utf-8?B?V1lJUENscTBzUW1jUnRPdk1TRFIvbnUzeDlIMnIzc1JvTHZiNUVFOEZuNlpQ?=
- =?utf-8?B?TEx1bVFlamJFYXc2L2M5YUt5Z2F0QkRIWHBHRWpROExXRUF6NTJIOTQxRi90?=
- =?utf-8?B?NlRoL1JFb0FUV29GOERjK09Zcy9XbFZ4QVlUODZFNk9xdFpqeDFFQVA3WERN?=
- =?utf-8?B?OTc4ck5tMXdaL2JaYWVVdTkrYUxnTEVGTVF4SUY4cTMzOXAzbCtyR1dnVzVM?=
- =?utf-8?B?NVBMb0ZNaGFXTEs4ZlVKVGV5K3NHVGtHRkcyZGg4VWwvYmpOdTVmY1RYMTBE?=
- =?utf-8?B?aWJaNURDNFF6T2prTjYranJmaUFUanlBakFKL3o0NDNnNnMvbE9iZlhLSnlt?=
- =?utf-8?B?WDdCOXNndVNmUjhSN21CclhPNlFEU0ora09GSGR0RTlweTVQOHFBc3A1bXgr?=
- =?utf-8?B?ZExvb2RETkx0NFZ6Sy9kSHRwWjdxSDRPV3ZHUTZXV0hBS00rMm9kTmFad3NU?=
- =?utf-8?B?VUNtZEtVaW9rUU5YYUNJLzMvREtwSktreDJoVFY3RjZRcFdlRFJpSmlLN2NR?=
- =?utf-8?B?UnV3LzU1VmJlbTdETFNOZ1ZTbVBtTmRYcWdqY3hha3dsQjFtQXU5TE1razBp?=
- =?utf-8?B?aEZkeEl0VVRlQXM5RHo1L0xIMGhESXMxMG1nUFU2dDNTbFBXQ1Z5Ykc2ZEk2?=
- =?utf-8?B?c1dyNTB6QXVpTENnc0gwcXgvWG9xd1VJaTRQbHh4MlpVa0VzUGJ2bmJSZmpD?=
- =?utf-8?B?d0IxVWRoMkZ2OU8zUVhUK29BbkRLMGxXOUt4TlJxSXBtQTVlaU1ZdlZXbnl3?=
- =?utf-8?B?czJhNUJ3MnNacVU4b0VVY3F6Q2cxY2lhaHYxREpIMG1hdFRRbVl0TklZdk9N?=
- =?utf-8?B?SmN3UXB1VlliaW9RdldJa0xOMU80OHR4TFgrZERzNFdkd3ZYdXFpaDcwNm5k?=
- =?utf-8?B?cy9WTU5EZmFabSsxb0lLbGNidFBkdVFxcllCb1c2MDlwZnltOWhSYTdpNi9k?=
- =?utf-8?B?eVVnTEx0a0Z6azdJeHFrRXE2QXNqeStZS3cwYU1zS2Y3Wm5tQjFLZHp3cUNo?=
- =?utf-8?B?azVuQVpraGpSSGs5OWxhODdXSHpjQ1JUK2pZdnMvNE9nOW5IZnFSREhPajRu?=
- =?utf-8?B?SDN6MnlDUFhuY0cxdWttSlNBLzZBc0IyMzMyOGlUWThQTXdua0w2RmVQT0ts?=
- =?utf-8?B?Rzl0KytJRTk2RVMxUUFYVUZiQTNGSUJhVi9sQ2tXcnNhMjlQN0dpOEh1SUFL?=
- =?utf-8?B?bEhVcEUwUzh5V1ZMcWlXb2F4NktKQmNxNStvODdEUnRaQmpKaUt5L3lWMDFD?=
- =?utf-8?B?U1lqcnZMcnBhdkRzUzFCUzZJZGlFdTdJenNhTnpyTGRieXo1bk9KcWVqYWxI?=
- =?utf-8?B?UWFiTUtYWVErWFc4STltYjM4MlFSbjFsd2loT1VSakhoaFMrdGI5eTluQnJs?=
- =?utf-8?B?VGtvSU1GVEtPU281VlUvZXJlcUUxOGNIeHNpU3M2Ry9WUVNuZXZlQW1ReEk2?=
- =?utf-8?B?RkliOW9OaVhIbXh3SUFFMHJHN21mWGczckpPM1VqZUNzRGE2NWNBdmFCRkw0?=
- =?utf-8?B?RnN3OGFza1ROeGhKZUYwWkpaUnhjUU56cjgrMk90RjlLcUZUWjRPUWVhUUZa?=
- =?utf-8?B?WXJoaUlLOExOazEyR0dTdXY5ZDRJWlBMWDVrSW00R3pRZmFQbVZJd24vYUN2?=
- =?utf-8?B?emNVM1h1WEZqSk9ta1lvOG1qVEV4alRITXlDek1EZTg3b0NZbE9TTVdFZzdW?=
- =?utf-8?B?azREQ2V1LzJNWkFGRElPRkVmMXNOOS9vcFU4VzNLbFprMjlpeUp4dWVPTFdN?=
- =?utf-8?B?dWJQaEdUZHU1Z1FIMng4QlprcTk2ZkkvQnJwTGtyREdTNnE2SUVnalF2bU5x?=
- =?utf-8?B?TWNZLzRCbSsyaHcxdU1SRjk5anNEMXdkUFNpaFZBeG1GOXZTYzdxNkkwS1Ay?=
- =?utf-8?Q?wmIESSDJAi/UGjns=3D?=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9223f834-69e2-4131-1c9f-08df5d1f6921
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 15:56:00.0001
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: w9Aq788u6VavbHAOUXfP5T6BVhLE4ZYtgoRorsVcSWP3DdIFCqRVmhchM6UFwQ7ZiWvi1hCV82uGgDFWT+mQyro8RA60XU5fjefp6xEa3z4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TO1PPF789A845F2
+Date: Fri, 18 Dec 2026 16:01:11 +0000
 
-Hi all,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] sched/deadline: u64 underflow and admission bypass in
+  sched_dl_overflow()
+--
 
-Juri proposed to split this series, and Peter agreed. v16 patches 1 to
-10, 42 and 43 are fixes which do not depend on the questions of the v16
-cover letter. With changes, they are now a series of their own [1]:
-"sched/deadline: second bandwidth accounting fixes and selftests (Xmas
-edition)". It went to the same people as v16. v16 patch 11 goes to the
-sysrq-n series [2], as Juri asked.
+commit 9f5e7e32e0630dff9f4bbe308a91e54e34512bf5
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-The rest of v16 still has design questions under review. It will 
-continue as an RFC series, sent to Juri and Peter, with lkml in Cc. A
-patch which changes cpuset, cgroup, kernel/exit.c, sched_ext or
-selftest code will also go to the maintainers of that code. This way,
-those who care about a few patches do not get all of them. The others
-in Cc of v16 will not get the RFC series. If you want to get it, please
-let me know!
+sched/deadline: Admit a returning task without the bandwidth it holds
 
-[1] https://lore.kernel.org/all/cover.1797608828.git.mathieu.desnoyers@efficios.com/
-[2] https://lore.kernel.org/all/20261210144311.615876-1-mathieu.desnoyers@efficios.com/
+This commit updates sched_dl_overflow() to pass p->dl.dl_bw as old_bw to
+__dl_overflow() when a non-deadline task re-enters SCHED_DEADLINE while
+its inactive timer is still active.
 
-Thanks,
+> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+> index 11e62e5b10d65..deeafebdafd62 100644
+> --- a/kernel/sched/deadline.c
+> +++ b/kernel/sched/deadline.c
 
-Mathieu
+[ ... ]
 
--- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+> @@ -3994,10 +3995,18 @@ int sched_dl_overflow(struct task_struct *p, int =
+policy,
+>  	cpus =3D dl_bw_cpus(cpu);
+>  	cap =3D dl_bw_capacity(cpu);
+> =20
+> +	/*
+> +	 * A task that comes back before its 0-lag time still holds the
+> +	 * bandwidth it left with. The new bandwidth replaces it, so leave
+> +	 * the old one out of the check, as for a task that stays in the
+> +	 * class.
+> +	 */
+> +	old_bw =3D hrtimer_active(&p->dl.inactive_timer) ? p->dl.dl_bw : 0;
+> +
+>  	if (dl_policy(policy) && !task_has_dl_policy(p) &&
+> -	    !__dl_overflow(dl_b, cap, 0, new_bw)) {
+> -		if (hrtimer_active(&p->dl.inactive_timer))
+> -			__dl_sub(dl_b, p->dl.dl_bw, cpus);
+> +	    !__dl_overflow(dl_b, cap, old_bw, new_bw)) {
+> +		if (old_bw)
+> +			__dl_sub(dl_b, old_bw, cpus);
+>  		__dl_add(dl_b, new_bw, cpus);
+>  		err =3D 0;
+>  	} else if (dl_policy(policy) && task_has_dl_policy(p) &&
+
+[Severity: High]
+Can passing old_bw to __dl_overflow() underflow dl_b->total_bw - old_bw +
+new_bw or bypass admission control when old_bw is not accounted in dl_b?
+
+While p is outside SCHED_DEADLINE with inactive_timer still armed, moving p
+to a different root domain via cpuset attachment or CPU affinity leaves
+p->dl.dl_bw charged to the previous root domain, because cpuset_can_attach()
+and dl_task_check_affinity() both skip non-deadline tasks.
+
+When p re-enters SCHED_DEADLINE before its 0-lag time, __dl_overflow()
+evaluates dl_b->total_bw - old_bw + new_bw in u64 arithmetic against a
+root domain that does not include old_bw.  On a full destination domain,
+this lets p bypass the cap check and overcommit the domain.
+
+In that case, dl_b->total_bw is corrupted and switched_to_dl() cancels
+inactive_timer, permanently leaking old_bw in the source domain.
+Similarly, if dl_b->total_bw + new_bw < old_bw, the subtraction wraps
+near U64_MAX and causes spurious -EBUSY rejections on mostly empty domains.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797608828.gi=
+t.mathieu.desnoyers@efficios.com?part=3D9
