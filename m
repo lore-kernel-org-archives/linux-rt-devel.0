@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797608908;
-	b=Iajd3JFfiJUm9dmo341EARR/uhz0nclcXKpYV+EdmvLdFoFsN5uZ040yNJzsZBXF4nXT
-	 OpPSpdPh1xxVywlMYXPHmpMM4MRSNC7ja5XvMnrThMdYMwQysnKPY12KqrxXaS+Y1XsBX
-	 jdf/nvDL7QhR6x72aqjbwhqSuXFCae5RLYvG7qmA8bvb6Mj+B2FqIDEQwzlpTFMea8bNF
-	 k07OSxCuA4WKMD4y/lDV4TBTxt3tOTrY6m+uMHdO4hxIFZSD+F6Zme8coMLpNsUh+sZ6U
-	 QLx7EBW52cKY1Pqmpum/K9yJ8/zuXJs2RCkn4S/kVD5WdYRKY3nf5C17sstQjPZGESw==
+	b=Lg/WguLb8bz68hlDicv3hcguby2WInHrmtOXs0PELHL0JUro0Q2Dr/b/idDcdTGgvVpE
+	 A/yqgFLpbI7P3bquywFxDe9KQt6OsvPghx4KC+YUTrtwDGuI271vrPaOZwBq7YdYYCe6n
+	 isk2w87sGJ+DfyOsJ1hEwjEUygmJbfDZ9pf1QRTMbN/EIpE89hrC/NX6Qs+Ejc4Kjr5iu
+	 ySZ7n3R7+hNAnST+wTn66c/D9/rkEyTGVT+ZBrcOuqtAveFtIQhmL/j5fTIyjnfigbPp4
+	 P3iB1hDzqkbhaHNn7Kp9cdNMWhk5zD9hMv2rYSeaYs+obc3gHkUDMMCZtHXtR9z39FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797608908;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GFyrupaOTl7XAmWNDsEdbDeuhPJUPxD+FlPk74b2gOw=;
-	b=0aOrk6h0o4Qp0lPFvGBryUSY/QxbvKDTzymPpADt57FHHEkMcWXwKSaB02O3/00PXt1/
-	 gSAfjUE4C35DvNRpnnaCinVLMIYN7FjEAFqQkAM23oIQHwkG03n7X4SK6zNVvpFa0GyBF
-	 IXzhCngpFAWtlJ1Md9lCWmftowTStgrlzdDl0HZjUReyTUUrPRKXB6s1O7UEjfSjXTFB0
-	 oIVW+TNSwRgEGCjlabFhl0iZGVr5lG8m+mjZ/Xyq91tPkf6YATQ57VijOrdHgHIUPqq9g
-	 Nxdr6xZKQkGb2CsNeEm39WhaIYTJqqRXZj84tqH0mXcwJJbHnAMNgReyONe+Q3jmU+w==
+	bh=zBlf5vNZE0SEM4kdnmnQHncD9v3KHfJ591G9WRiuFJc=;
+	b=ZXZGZCZIYtylcZ5kIbsX6slt8Y05/E1WvYrQWM5Pu3ESnttRW3RVlzn3BWsVcHLbed1R
+	 qdOC5K45YtYWRkUYId6D4F0eBVmv139tltJwIMEnjUg+Wqz5qGjYwAjLv2+vtXfcYQwSF
+	 7t6nlZM44b6ggfO5yTj7wbEGcOecjYY0Prhyil2E5jeJ7hEA/rWNjMKdJ5AP/5gVLeA8/
+	 N8i4K4duXg6O3c8lsQkkEh195amUjZNuSXRb3xfkHBKdfkoZSF3eefjAhTvsSOu8P/iqF
+	 p/1Oex6+vo/HdAobztF3JZgVkRsWbGA42eQbjENi7YPKfeljg5Iu8U/qDbv1JZaLU/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=QgbedNxG;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=bpVUB+nu;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C20B7606A69F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78196606A33C
 	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:48:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C20B7606A69F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78196606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=QgbedNxG
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=bpVUB+nu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797608901;
-	bh=GFyrupaOTl7XAmWNDsEdbDeuhPJUPxD+FlPk74b2gOw=;
+	bh=zBlf5vNZE0SEM4kdnmnQHncD9v3KHfJ591G9WRiuFJc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=QgbedNxGPQ4hREJ+g8KGSyt3ne+DF3PU9LCRAkjS97dadEGYWaFPuyLUozxuPorHq
-	 WIQGXsDSJy9z719qECwNINdaVl6PHQKeEsmlu+tFKXiwkq2m2vzqpZ9w0hPloNBZv6
-	 b6KtkBDSIyWoi1gyZFeZ8pLcMijEQxHCg/mgl1FB9JzZmUJrvd8xpPnaka6Ox8R+VB
-	 0mBO+z/UniyiM9Hm7VhZObH/Gfnd9a3rsZJI5wiZNv6ymY0m43KwkzCPjsvPcg0ug2
-	 BVeZSahUxbq8lrNySGRkg/bh0SweUEZlpsDPhOh/bxMaNzTX9ZK2RIVDz4gcnQ6D5m
-	 FUikisAa1YITw==
+	b=bpVUB+nuRoPvM193IkuKD05Urjl1NAMZpn0+4SR+Spg5yuRWe7XAOSN7OU7MqRI79
+	 mxtNF89IlF6prACRN0AAq9KIfjkmLt6Lt9KLtvg0HSX78GGgeBRXlSvB9n9Ojfksxb
+	 1BKM6ms076+HuWPLkneykz8yssxN7RnK2L1UX7WsNeUtDhZti8SD2LLCXZZTpLr9RL
+	 6gJBCzXpwAXL5CJBKGy+Wwt2Uv0vRNwwKnFVP78r8p7c4xBhJDTyJbXWw+0tpW5m9N
+	 iEqChm7u6WBLzj2i0G19koNAnqcbOMLaLFwD7cbTik9k8YeAf3e/FhGz0+MdPMHv46
+	 q1EpzBxNJ7iuw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9x1kvtzj1r;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9x4PkVzj6S;
 	Fri, 18 Dec 2026 10:48:21 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v1 09/17] sched/deadline: Admit a returning task without the bandwidth it holds
-Date: Fri, 18 Dec 2026 10:48:10 -0500
-Message-ID: <90edd99c05eaa786d02caec9ddad8aacc91c5f20.1797608828.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v1 11/17] sched/deadline: Keep the deadline of a departed task
+Date: Fri, 18 Dec 2026 10:48:12 -0500
+Message-ID: <fc66072aceaae87e9783a19f00b6c5cf56ea5c09.1797608828.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
@@ -101,71 +101,182 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A task that leaves SCHED_DEADLINE keeps its bandwidth in total_bw until
-its 0-lag time. If it comes back before then, sched_dl_overflow()
-removes that old bandwidth and adds the new one. But its admission
-check passes 0 as the old bandwidth:
+A task that leaves SCHED_DEADLINE keeps its bandwidth until its 0-lag
+time, so that leaving and coming back gains nothing. Since
+commit dbb46475fc1e ("sched/deadline: Reset the deadline and the runtime
+with the parameters"), the release at that time also clears its
+deadline. A task that comes back then cannot spend the runtime it gave
+back. Commit 5582a6d907c9 ("sched/deadline: Release the bandwidth of a
+task that leaves the class asleep") extends this release to a task that
+leaves asleep.
 
-	if (dl_policy(policy) && !task_has_dl_policy(p) &&
-	    !__dl_overflow(dl_b, cap, 0, new_bw)) {
+A constrained task needs its deadline.
+Commit df8eac8cafce ("sched/deadline: Throttle a constrained deadline
+task activated after the deadline") throttles a task that wakes up
+between its deadline and its next period. Without a deadline, it starts
+a new period at once. It can then run more than its runtime in one
+period. Other deadline tasks could then miss their deadlines.
 
-So the new bandwidth must fit on top of the old one. The check for a
-task that stays in the class does leave the old bandwidth out. When the
-root domain has no room for both, sched_setattr() returns EBUSY to a
-task that leaves and comes back with the same parameters.
+For example, take a task of 10ms in 20ms every 500ms. Its period
+starts at 0ms.
+ 1. It runs 2ms, then sleeps. Its 0-lag time is 100ms.
+ 2. At 150ms, another thread makes it SCHED_OTHER, then SCHED_DEADLINE
+    again. The 0-lag time has passed, so leaving the class releases its
+    bandwidth and clears its deadline.
+ 3. At 155ms, it wakes up and starts a new period. It can run 12ms
+    before 500ms, not 10ms.
 
-Fix this by passing the old bandwidth to __dl_overflow() when the
-inactive timer is active. This is the same condition as the one for
-removing it.
+Fix this by keeping the deadline of a task when its bandwidth is
+released. Its runtime is still reset to 0. In the example,
+dl_check_constrained_dl() then throttles the task at 155ms until 500ms.
+Commit dbb46475fc1e ("sched/deadline: Reset the deadline and the
+runtime with the parameters") counted this throttle as a problem. But a
+task that stayed in the class asleep gets the same one.
 
-params_return_full tests this. "selftests/sched: Test returns and
-parameter changes in deadline_bw_test", at the end of this series, adds
-it.
+Keep the deadline of an implicit deadline task too. Otherwise a
+constrained task could come back as an implicit task while asleep, then
+leave again. That second release would clear the deadline, and a
+return as a constrained task would start a new period at once. The
+Sashiko AI review found this. Back with an implicit deadline, a
+wakeup after the kept deadline starts a new period, as in the class.
 
-Fixes: 387e31300b57 ("sched/deadline: Fix the update of the total -deadline utilization")
-Reported-by: Juri Lelli <juri.lelli@redhat.com>
-Closes: https://lore.kernel.org/all/axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.remote.csb/
+Also keep the deadline in two other paths: the test for a boosted task
+in switched_from_dl(), and a second release by the inactive timer.
+
+The comment above dl_release_params() lists what the kept deadline
+does not cover. Two more limits stay open:
+- A task that leaves the class asleep, comes back, and leaves again
+  before it runs holds its bandwidth until its kept next period. It
+  uses none of it in that time.
+- The CPU of the inactive timer handler can stall for about one period
+  of the task before the handler takes the rq lock. The handler can
+  then release the bandwidth before the 0-lag time. The root domain
+  can then admit another task too early. Juri Lelli asked to list it.
+
+A backport needs "sched/deadline: Count the 0-lag time from the next
+period" first.
+
+"selftests/sched: Test returns and parameter changes in deadline_bw_test",
+at the end of this series, adds two cases which fail without this
+patch. reenter_asleep_late_in_gap runs the example.
+reenter_yielded_in_gap runs it with a task that calls sched_yield() at
+2ms.
+
+Fixes: dbb46475fc1e ("sched/deadline: Reset the deadline and the runtime with the parameters")
+Fixes: 5582a6d907c9 ("sched/deadline: Release the bandwidth of a task that leaves the class asleep")
+Suggested-by: Juri Lelli <juri.lelli@redhat.com>
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/all/axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.remote.csb/
 ---
- kernel/sched/deadline.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ kernel/sched/deadline.c | 53 +++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 49 insertions(+), 4 deletions(-)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 11e62e5b10d6..deeafebdafd6 100644
+index e5a2d30fcbe8..21e37675002e 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -3974,6 +3974,7 @@ int sched_dl_overflow(struct task_struct *p, int policy,
- 	u64 period = attr->sched_period ?: attr->sched_deadline;
- 	u64 runtime = attr->sched_runtime;
- 	u64 new_bw = dl_policy(policy) ? to_ratio(period, runtime) : 0;
-+	u64 old_bw;
- 	int cpus, err = -1, cpu = task_cpu(p);
- 	struct dl_bw *dl_b = dl_bw_of(cpu);
- 	unsigned long cap;
-@@ -3994,10 +3995,18 @@ int sched_dl_overflow(struct task_struct *p, int policy,
- 	cpus = dl_bw_cpus(cpu);
- 	cap = dl_bw_capacity(cpu);
+@@ -369,6 +369,7 @@ static void dl_change_utilization(struct task_struct *p, u64 new_bw)
  
+ static inline u64 dl_next_period(struct sched_dl_entity *dl_se);
+ static void __dl_clear_params(struct sched_dl_entity *dl_se);
++static void dl_release_params(struct sched_dl_entity *dl_se);
+ 
+ /*
+  * Return the time from now to the 0-lag time of @dl_se, or a negative
+@@ -543,7 +544,7 @@ static void task_non_contending(struct sched_dl_entity *dl_se, bool dl_task)
+ 				raw_spin_lock(&dl_b->lock);
+ 				__dl_sub(dl_b, dl_se->dl_bw, dl_bw_cpus(task_cpu(p)));
+ 				raw_spin_unlock(&dl_b->lock);
+-				__dl_clear_params(dl_se);
++				dl_release_params(dl_se);
+ 			}
+ 		}
+ 
+@@ -2353,7 +2354,7 @@ static enum hrtimer_restart inactive_task_timer(struct hrtimer *timer)
+ 		raw_spin_lock(&dl_b->lock);
+ 		__dl_sub(dl_b, p->dl.dl_bw, dl_bw_cpus(task_cpu(p)));
+ 		raw_spin_unlock(&dl_b->lock);
+-		__dl_clear_params(dl_se);
++		dl_release_params(dl_se);
+ 
+ 		goto unlock;
+ 	}
+@@ -3693,13 +3694,20 @@ void dl_clear_root_domain_cpu(int cpu)
+ 
+ static void switched_from_dl(struct rq *rq, struct task_struct *p)
+ {
 +	/*
-+	 * A task that comes back before its 0-lag time still holds the
-+	 * bandwidth it left with. The new bandwidth replaces it, so leave
-+	 * the old one out of the check, as for a task that stays in the
-+	 * class.
++	 * A dl_runtime of 0 means the task was boosted into the class. Read
++	 * it before task_non_contending(): a release there clears it too.
 +	 */
-+	old_bw = hrtimer_active(&p->dl.inactive_timer) ? p->dl.dl_bw : 0;
++	bool boosted = !p->dl.dl_runtime;
 +
- 	if (dl_policy(policy) && !task_has_dl_policy(p) &&
--	    !__dl_overflow(dl_b, cap, 0, new_bw)) {
--		if (hrtimer_active(&p->dl.inactive_timer))
--			__dl_sub(dl_b, p->dl.dl_bw, cpus);
-+	    !__dl_overflow(dl_b, cap, old_bw, new_bw)) {
-+		if (old_bw)
-+			__dl_sub(dl_b, old_bw, cpus);
- 		__dl_add(dl_b, new_bw, cpus);
- 		err = 0;
- 	} else if (dl_policy(policy) && task_has_dl_policy(p) &&
+ 	/*
+ 	 * task_non_contending() can start the "inactive timer" (if the 0-lag
+ 	 * time is in the future). If the task switches back to dl before
+ 	 * the "inactive timer" fires, it can continue to consume its current
+ 	 * runtime using its current deadline. If it stays outside of
+ 	 * SCHED_DEADLINE until the 0-lag time passes, inactive_task_timer()
+-	 * will reset the task parameters.
++	 * will reset the task parameters. The task keeps its deadline: see
++	 * dl_release_params().
+ 	 */
+ 	if (task_on_rq_queued(p) && p->dl.dl_runtime)
+ 		task_non_contending(&p->dl, false);
+@@ -3709,7 +3717,7 @@ static void switched_from_dl(struct rq *rq, struct task_struct *p)
+ 	 * Its deadline and runtime are the donor's. Reset them, so that its
+ 	 * next entry into the class starts a new period.
+ 	 */
+-	if (!p->dl.dl_runtime) {
++	if (boosted) {
+ 		p->dl.deadline = 0;
+ 		p->dl.runtime = 0;
+ 	}
+@@ -4174,6 +4182,43 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se)
+ 	dl_se->dl_bw_oncpu		= 0;
+ }
+ 
++/*
++ * Clear the parameters of a task which left the class or died, once
++ * its bandwidth is released. Keep its deadline, so that coming back
++ * before its next period gives it no new runtime. Back in the class, it
++ * waits for that period:
++ * - before its deadline, it has no runtime left;
++ * - between its deadline and its next period, dl_check_constrained_dl()
++ *   throttles it, as it does a task asleep in the class. Only a
++ *   constrained deadline has this gap.
++ *
++ * A task which left with an implicit deadline keeps it too: it can come
++ * back with a constrained deadline, and the throttle then needs it.
++ *
++ * The kept deadline does not cover everything:
++ * - a task that comes back between its 0-lag time and its deadline
++ *   has no runtime until its next period;
++ * - a boost replaces the kept deadline of a runnable task, and leaves
++ *   it in place for a sleeping one;
++ * - the kept deadline does not age: a task that comes back much later
++ *   with a longer dl_period is throttled until the kept start of its
++ *   period plus that dl_period.
++ */
++static void dl_release_params(struct sched_dl_entity *dl_se)
++{
++	u64 deadline = dl_se->deadline;
++
++	/*
++	 * Released already by task_non_contending(), while
++	 * inactive_task_timer() waited for the rq lock.
++	 */
++	if (!dl_se->dl_runtime)
++		return;
++
++	__dl_clear_params(dl_se);
++	dl_se->deadline = deadline;
++}
++
+ void init_dl_entity(struct sched_dl_entity *dl_se)
+ {
+ 	RB_CLEAR_NODE(&dl_se->rb_node);
 -- 
 2.47.3
 
