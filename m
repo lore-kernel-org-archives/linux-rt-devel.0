@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797608907;
-	b=wJY4HLkphkIuxElMD+DKssYi9A21SiVW1EXXbceSYbpo2wzfK7uIg80rmFnhiMyu7urA
-	 VLKJx10MUbIJzbCra+Wx36AcQpTzHXNFuhacSmKkX12MfJsrXfm3U50+/X9qcFIK7yAb9
-	 puwvHZdOnXhkgBKzOa605TVwWCAs6vTrXYVXMS34hNCJ6gk5trU/SO2HuAAN1jQDlitqT
-	 4/3tlqnOf5aUCVNmDE+du0t9Fbbkqe6p6aQe3W1vepBxs94eV+gtJgwy+U1ENR7EEIRUC
-	 XEY+aEekqF8Y19mho6VD6bWbjSNcl8jhXsWSA6cV3Ffe4Z7E+6yR9HhCDOlM8p40qNA==
+	b=BZP0P3nNvUhPQXyqUcprLKFoTTollXyfCD6EtOfDAqvYpYJcBIcedlNggDI/jwtyKbJ0
+	 UD367KJiL6AIxKy6CETaBixdTpIWjY3ZvI5yxil8EYIQrQNHzBa+R2powJLOAdD9furvO
+	 dwHcidHT4H/xMZAk4HMeRSm/NFPTc9wVKFJt4PXMLa85F644NqQKaIScJM92OkWARO+wp
+	 sxJru2g/8QpqVTlc8pSZ8hqoh6oG7YfIVkYzIW9W7qA8GWD94aLNgJZJYS5/bQnyl+Z8D
+	 iDoZmx06kBrPUWBvkkDIJT8R2Uu0pBoHJbf42hdmGCNBhH5itrEYEjNLX0ZY4u9DF6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797608907;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TmOr73fpzhQelMfeAEVTVaQjh263xZI6PCKJUfvfXu8=;
-	b=icPrpxv88RZkLBYeXI1lLKdctpIEWApZ3bv6lAStjLCAEYUdOTWkc/7akW8noW347q4o
-	 L/Z13GFVmPsx+5TbhcH0HKh4cFYgzkCZcQEgr6moyzdxUA1HVkvwfj4pSutTxQCCqBKLT
-	 My0d/jKg80yMjep+FYBQsKXHV7a7YbnXNMq6TeYJgEGm2h2f2hNOs5JFiCCURVXFQG/VF
-	 Ym+QHl84rB14VPTj5eQIyo043sT65s73bIF4Vv+4wNlgiYWtZCT+ByeoNRh1VjP+uqX36
-	 pjmFhoX8O4mmXi213Ge5aKEJIvPEx512IYC16Q/re4uwRa8JrDlPeAl2pdkHkvhqeeA==
+	bh=wNoICEbXY1B1Agx/Y1rYvqjpXyF1WIgUMh5kMLgkumw=;
+	b=An90hxEZuPmC1wSwktSm38g/RoC02n9yQPS2VspvGRhmwmznnWph2laepEOkLJ9cocYO
+	 nAHBfIlg6ZQs09CU0u+kmamjJW8e05MKBY/Zu2T71aO80tk32wFd3sb9qdG9HAIaKTYHK
+	 G0RedQj1ni9SFTs6pvtIuyBDBURKpapPDZG7FkY1DlfrEm0cyHitsb4e1T0JzhpvEZRxz
+	 tP4HLE1aX08Hc2QG0QbN3Y8GhjA4OXxx5mHwUfFFHkcJKSunwLWATYg04wsy+2wtGBHay
+	 PJw5crUp2PtKz6EoFuf8RumQG/zhi+E10qpIxxiDMDxPeuyRpk4YAtYmd4dBLqwoeDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=aJTF3yE3;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="eOZZBnX/";
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9065E606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 906E3606A691
 	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:48:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9065E606A68E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 906E3606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=aJTF3yE3
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=eOZZBnX/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797608899;
-	bh=TmOr73fpzhQelMfeAEVTVaQjh263xZI6PCKJUfvfXu8=;
+	s=smtpout1; t=1797608900;
+	bh=wNoICEbXY1B1Agx/Y1rYvqjpXyF1WIgUMh5kMLgkumw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=aJTF3yE3G7KVCOKkCl3u/1DqnC9aDjTT993SW9evvwgL3pb2DQZPaZGH6qT87kErk
-	 8C1+36KSl6dtafz8llcygyf9HNUrjJuMvHkOZM29fwwrWqw19Rh9P/Hvt1lmNGDHAf
-	 1R4kVmh6mTASSJdN1YMeTDQoV5FyC9ESrzUienD1YAg0BBBDBuI2ppmGUtqKj2JAVs
-	 gg+9ugF83I8LYb62w4FAR0NOi8PJSPFOdFR4+550b5RKzyGH5ySG32svTta7FKr8mh
-	 41Ch45xRku/f8E8MJKULpy4Q3dvqEkouSjudbbsyuqPyKHsMqB0zas3XsVUp0urD3G
-	 R8IUO2jDRlr5w==
+	b=eOZZBnX/Bj0M5DHQHgTQlhBfUiQ5ZkTAcZtAb6A5dL7br9BtaidhuhY95zU4amyHI
+	 eTOVwiM8MzjiyjdNAL1PSBPA44VfUdunX527jeDbk/VxSpG2JE6guuzyNpu/twix2n
+	 I4BG1A32c+uaYuZu1/pEM+fHSdrGBsQyc0z5Mdic/VrCBQ8Ru6Q/L9gpD7dLWKvH/W
+	 uIIhihgKO2l3VvjdMc8GTNL95oMc/zGM3PPAmnf2UODv3dZWflRfvvIxQ+o5nbCD2B
+	 DzyEHAtXHIeS71xIGz1imNNGinX7tm5rM9Sx8Fyhq3TWclSqqbGcAUhsTQ4+VsJm/t
+	 miUXnrTUS72Wg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9v5j2tzj58;
-	Fri, 18 Dec 2026 10:48:19 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9w1HN5zhKj;
+	Fri, 18 Dec 2026 10:48:20 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
 	mingo@redhat.com,
 	vincent.guittot@linaro.org
-Cc: tglx@kernel.org,
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	tglx@kernel.org,
 	anna-maria@linutronix.de,
 	frederic@kernel.org,
 	will@kernel.org,
@@ -82,11 +83,10 @@ Cc: tglx@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
-	brauner@kernel.org,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Subject: [PATCH v1 01/17] rtmutex: Do not stop the chain walk early at a deadline task
-Date: Fri, 18 Dec 2026 10:48:02 -0500
-Message-ID: <ccd5cb24d31825db91d02f5da1c15d1cb52734ca.1797608828.git.mathieu.desnoyers@efficios.com>
+	brauner@kernel.org
+Subject: [PATCH v1 03/17] sched/deadline: Hold a reference on the deadline donor of a boosted task
+Date: Fri, 18 Dec 2026 10:48:04 -0500
+Message-ID: <caced6134cc8321853098262cfa6b1dac12ebff3.1797608828.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
@@ -101,156 +101,329 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Juri Lelli <juri.lelli@redhat.com>
+A task boosted by a SCHED_DEADLINE waiter runs on the parameters of a
+donor, dl.pi_se. The top waiter can be a boosted SCHED_OTHER task,
+with no deadline parameters of its own. So
+commit 2279f540ea7d ("sched/deadline: Fix priority inheritance with
+multiple scheduling classes") made rt_mutex_setprio() copy the donor
+of the top waiter to the owner. Each owner along a chain then points
+at the deadline task at its head.
 
-A task boosted by a SCHED_DEADLINE task runs on the parameters of its
-donor, dl.pi_se. Since commit 2279f540ea7d ("sched/deadline: Fix
-priority inheritance with multiple scheduling classes"),
-rt_mutex_setprio() copies the donor of the top waiter to the owner,
-not the waiter itself: a waiter in the middle of a chain can be a
-SCHED_OTHER task, with no deadline parameters of its own. So the
-owners along a deadline-boosted chain all point at the deadline task
-at the head of the chain, unless they have an earlier deadline of
-their own.
+rt_mutex_setprio() keeps the top waiter as a plain pointer, because a
+blocked task cannot exit. The donor further up the chain can exit. An
+owner keeps its donor until a chain walk reaches it, and that walk can
+be preempted.
 
-For example, O and M are SCHED_OTHER tasks, and A and B are
-SCHED_DEADLINE tasks. A task points to the lock it waits on, and a
-lock points to its owner:
+M, O and P are SCHED_OTHER tasks. W is a SCHED_DEADLINE task. L1, L2
+and L3 are rt_mutexes, such as PI futexes. A task points to the lock
+it waits on, and a lock points to its owner. At the start, M, O and P
+run on the parameters of W:
 
-    A --> L1 --> M --> L2 --> O
-                 ^
-                 |
-    B --> L1b ---+
+    W --> L1 --> M --> L2 --> O --> L3 --> P
 
-A has the earlier deadline, so M and O run on the parameters of A.
+Then:
 
-When a waiter changes, the chain walk passes the change down the
-chain, one owner at a time. At an owner in the middle of the chain,
-the walk stops early in two cases, because nothing below can change
-then:
-- the owner already waits on its lock with its current priority and
-  absolute deadline;
-- the waiter which the walk followed to the owner is not its top
-  waiter.
+  P                   M                         W
 
-These checks compare only priorities and absolute deadlines. Since
-that commit, the walk also passes down the donor, and the checks
-don't look at it. In the example, the donor of M can change while M
-keeps its priority and its absolute deadline: M sleeps on L2, so it
-is not replenished meanwhile. The walk then stops at M, and O keeps
-the old donor. Each of two events gives M the donor B, and leaves O
-with the donor A:
-- The wait of A on L1 times out. The walk from M stops at the first
-  check.
-- Another task switches A to SCHED_OTHER. The walk from A stops at M
-  at the second check: A is no longer the top waiter of M.
+                      times out on L2
+                        O deboosted
+                        walk from O: preempted
+                                                times out on L1
+                                                  M not blocked: no walk
+                                                exits
+  runs out of runtime
+    replenish_dl_entity() reads P->dl.pi_se:
+      W's freed task_struct
 
-O keeps the donor A until it releases L2. This goes wrong when A
-leaves the class or exits:
-- If A switches to SCHED_OTHER, its parameters are cleared at its
-  0-lag time. replenish_dl_entity() then gives O a deadline of now,
-  and the deadline tasks on its CPU miss their deadlines.
-- If A exits, O reads its parameters from freed memory.
-  "sched/deadline: Hold a reference on the deadline donor of a
-  boosted task" keeps them readable, and the first case applies.
+P would read freed memory until the walk of M reaches it. If the memory
+was reused, P would run on whatever values it holds. By reading, it
+could run before every deadline task of its CPU, with no limit. Only W
+needs CAP_SYS_NICE. The FUTEX_LOCK_PI calls with a timeout need no
+privilege.
 
-The locks can be PI futexes. Only setting up the deadline tasks
-needs CAP_SYS_NICE: timed FUTEX_LOCK_PI calls and a switch of one's
-own task to SCHED_OTHER need no privilege.
+KASAN reported this use after free through the case which "rtmutex:
+Do not stop the chain walk early at a deadline task" fixes. The
+preempted walk was found by reading. No test covers it.
 
-Fix this by not stopping the walk early at an owner with a deadline
-priority.
+Fix this by holding a reference on the donor, for each task whose
+donor is another task. P can still run on the parameters of an exited
+W, but they stay readable. Once they are cleared, replenish_dl_entity()
+gives P a deadline of now and no runtime. It already does so for a
+donor which left the class.
 
-sched_setscheduler() can also change the donor of a blocked task, and
-then calls rt_mutex_adjust_pi(). That function makes the first check
-before it starts a walk, so skip the check there as well.
+The comment of dl_set_donor() explains its lockless read of the donor,
+its bound of 8 tries, and its fallback when they all fail. In that
+fallback, a task can run with a deadline of now, ahead of the deadline
+tasks of its CPU. This lasts until the walk of the CPU which changed
+the donor reaches the task.
 
-The cost: a walk through a deadline-boosted chain always goes to its
-end, and calls rt_mutex_setprio() at every owner. Such chains should
-be rare and short, and max_lock_depth still bounds the walk. A
-following patch keeps those calls from replenishing an owner whose
-donor did not change.
+By reading, dl_set_donor() leaves a non-deadline task with no donor
+when the donor of its top waiter is the task itself. The task then
+does not run until a chain walk reaches it. tip has the same outcome:
+rt_mutex_setprio() copies pi_task->dl.pi_se.
 
-Both outcomes were reproduced in a VM with one CPU, with a third
-deadline task running 3ms jobs every 50ms while O held L2. Without
-this patch, it missed 1 or 2 of every 3 deadlines. Without the
-reference patch too, KASAN reported a use after free in
-replenish_dl_entity(). With this patch, the third task met its
-deadlines and KASAN reported nothing, with and without the reference
-patch.
+Stable trees need these with this patch:
+- "rtmutex: Do not stop the chain walk early at a deadline task".
+- Before v6.17: 8671bad873eb, named in the Cc: stable tag. From it on,
+  put_task_struct() frees every task through call_rcu(), and
+  dl_set_donor() relies on it.
+- Before v6.12: tryget_task_struct(), added by
+  commit a8532fac7b5d ("sched_ext: TASK_DEAD tasks must be switched
+  into SCX on ops_enable"). Only that helper is needed.
 
 Fixes: 2279f540ea7d ("sched/deadline: Fix priority inheritance with multiple scheduling classes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juri Lelli <juri.lelli@redhat.com>
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+Cc: stable@vger.kernel.org # 6.16.x and older: 8671bad873eb: sched: Do not call __put_task_struct() on rt if pi_blocked_on is set
 ---
- kernel/locking/rtmutex.c     | 16 ++++++++++++++--
- kernel/locking/rtmutex_api.c |  5 ++++-
- 2 files changed, 18 insertions(+), 3 deletions(-)
+ kernel/sched/core.c     | 11 ++++--
+ kernel/sched/deadline.c | 12 +++---
+ kernel/sched/sched.h    | 84 +++++++++++++++++++++++++++++++++++++++++
+ kernel/sched/syscalls.c | 15 +++++---
+ 4 files changed, 108 insertions(+), 14 deletions(-)
 
-diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
-index 5a9534c715b8..8f43b9d0b0da 100644
---- a/kernel/locking/rtmutex.c
-+++ b/kernel/locking/rtmutex.c
-@@ -692,6 +692,7 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 0a240b7e341a..f8215b5a07d8 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -7864,6 +7864,7 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
+ 	int prio, oldprio, queue_flag =
+ 		DEQUEUE_SAVE | DEQUEUE_MOVE | DEQUEUE_NOCLOCK;
+ 	const struct sched_class *prev_class, *next_class;
++	struct task_struct *old_donor = NULL;
+ 	struct rq_flags rf;
+ 	struct rq *rq;
+ 
+@@ -7943,19 +7944,19 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
+ 			if (!dl_prio(p->normal_prio) ||
+ 			    (pi_task && dl_prio(pi_task->prio) &&
+ 			     dl_entity_preempt(&pi_task->dl, &p->dl))) {
+-				p->dl.pi_se = pi_task->dl.pi_se;
++				old_donor = dl_set_donor(&p->dl, pi_task);
+ 				scope->flags |= ENQUEUE_REPLENISH;
+ 			} else {
+-				p->dl.pi_se = &p->dl;
++				old_donor = dl_clear_donor(&p->dl);
+ 			}
+ 		} else if (rt_prio(prio)) {
+ 			if (dl_prio(oldprio))
+-				p->dl.pi_se = &p->dl;
++				old_donor = dl_clear_donor(&p->dl);
+ 			if (oldprio < prio)
+ 				scope->flags |= ENQUEUE_HEAD;
+ 		} else {
+ 			if (dl_prio(oldprio))
+-				p->dl.pi_se = &p->dl;
++				old_donor = dl_clear_donor(&p->dl);
+ 			if (rt_prio(oldprio))
+ 				p->rt.timeout = 0;
+ 		}
+@@ -7968,6 +7969,8 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
+ 
+ 	__balance_callbacks(rq, &rf);
+ 	__task_rq_unlock(rq, p, &rf);
++	if (old_donor)
++		put_task_struct(old_donor);
+ }
+ #endif /* CONFIG_RT_MUTEXES */
+ 
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 33fea0ce25dc..e02f117b214f 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -4097,7 +4097,9 @@ bool __checkparam_dl(const struct sched_attr *attr)
+ 
+ /*
+  * Clear the static parameters of @dl_se. Also reset its deadline and its
+- * runtime, so that its next enqueue starts a new period.
++ * runtime, so that its next enqueue starts a new period. Leave pi_se
++ * alone: switched_from_dl() can call this on a boosted entity, and the
++ * deboost must still find the old donor to put.
+  */
+ static void __dl_clear_params(struct sched_dl_entity *dl_se)
  {
- 	struct rt_mutex_waiter *waiter, *top_waiter = orig_waiter;
- 	struct rt_mutex_waiter *prerequeue_top_waiter;
-+	bool dl_walk;
- 	int ret = 0, depth = 0;
- 	struct rt_mutex_base *lock;
- 	bool detect_deadlock;
-@@ -800,12 +801,22 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
- 	if (IS_ENABLED(CONFIG_PREEMPT_RT) && waiter->ww_ctx && detect_deadlock)
- 		detect_deadlock = false;
+@@ -4120,10 +4122,6 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se)
+ 	dl_se->dl_defer_running		= 0;
+ 	dl_se->dl_defer_armed		= 0;
+ 	dl_se->dl_bw_oncpu		= 0;
+-
+-#ifdef CONFIG_RT_MUTEXES
+-	dl_se->pi_se			= dl_se;
+-#endif
+ }
  
-+	/*
-+	 * A task boosted by a deadline task runs on the parameters of its
-+	 * donor, dl.pi_se, and passes that donor down the chain. The donor
-+	 * can change while the priority and the deadline of the task stay
-+	 * the same, and the checks below cannot see it. Until deadline
-+	 * inheritance is reworked, do not stop the walk early at a task
-+	 * with a deadline priority: walk to the end of the chain.
-+	 */
-+	dl_walk = dl_prio(task->prio);
+ void init_dl_entity(struct sched_dl_entity *dl_se)
+@@ -4132,6 +4130,10 @@ void init_dl_entity(struct sched_dl_entity *dl_se)
+ 	init_dl_task_timer(dl_se);
+ 	init_dl_inactive_task_timer(dl_se);
+ 	__dl_clear_params(dl_se);
++#ifdef CONFIG_RT_MUTEXES
++	/* A new task has a copy of its parent's pi_se, without a reference. */
++	dl_se->pi_se = dl_se;
++#endif
+ }
+ 
+ bool dl_param_changed(struct task_struct *p, const struct sched_attr *attr)
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index c6337416d03d..fba3a6127866 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -356,6 +356,90 @@ extern int  sched_dl_global_validate(void);
+ extern void sched_dl_do_global(void);
+ extern int  sched_dl_overflow(struct task_struct *p, int policy, const struct sched_attr *attr);
+ extern void __setparam_dl(struct task_struct *p, const struct sched_attr *attr);
++#ifdef CONFIG_RT_MUTEXES
++/*
++ * Make @pi_se the deadline donor of @dl_se. Unless @pi_se is @dl_se, the
++ * caller has taken a reference on the task of @pi_se, and @dl_se keeps
++ * it. Return the task of the old donor, or NULL if @dl_se was its own
++ * donor. The caller puts the returned task after it releases the rq
++ * lock: put_task_struct() can call call_rcu(), which can take the rq
++ * lock with Tiny RCU.
++ */
++static inline struct task_struct *dl_replace_donor(struct sched_dl_entity *dl_se,
++						   struct sched_dl_entity *pi_se)
++{
++	struct sched_dl_entity *old = dl_se->pi_se;
 +
++	WRITE_ONCE(dl_se->pi_se, pi_se);
++	if (old == dl_se)
++		return NULL;
++	return container_of(old, struct task_struct, dl);
++}
++
++/* dl_set_donor() reads the donor of the top waiter at most this many times. */
++#define DL_DONOR_TRIES	8
++
++/*
++ * Make the deadline donor of @pi_task the donor of @dl_se, and hold a
++ * reference on it: a preempted chain walk can reach @dl_se after the
++ * donor stopped waiting and exited.
++ *
++ * pi_task->dl.pi_se is read without @pi_task's locks, so another CPU
++ * can replace it and put the last reference on the old donor. That CPU
++ * stores the new donor first, so if tryget_task_struct() fails, read
++ * pi_se again. The rq lock holds off the RCU grace period, so the old
++ * task_struct stays readable meanwhile.
++ *
++ * Interrupts are off, so give up after DL_DONOR_TRIES reads. This is
++ * safe: the CPU that changed the donor also walks the chain, and that
++ * walk will set the donor of @dl_se.
++ *
++ * Until then, if @dl_se is already boosted, it keeps its old donor.
++ * If it is not, it needs one now (enqueue_task_dl() would not queue a
++ * non-deadline task without it), so use @pi_task: it is blocked on the
++ * lock and cannot exit.
++ *
++ * That gives @dl_se the parameters of @pi_task itself, not those of its
++ * donor. If @pi_task is not a deadline task (it is only boosted), they
++ * are all zero, and replenish_dl_entity() handles it as a donor that
++ * left the class: the task of @dl_se gets a deadline of now, and runs
++ * ahead of the deadline tasks on its CPU until the walk fixes it.
++ *
++ * Called with the rq lock and the task's pi_lock held. Returns the old
++ * donor, to be put after the rq lock is released.
++ */
++static inline struct task_struct *dl_set_donor(struct sched_dl_entity *dl_se,
++					       struct task_struct *pi_task)
++{
++	struct sched_dl_entity *pi_se;
++	int tries;
++
++	for (tries = 0; tries < DL_DONOR_TRIES; tries++) {
++		pi_se = READ_ONCE(pi_task->dl.pi_se);
++		if (pi_se == dl_se->pi_se)
++			return NULL;
++		if (pi_se == dl_se ||
++		    tryget_task_struct(container_of(pi_se, struct task_struct, dl)))
++			return dl_replace_donor(dl_se, pi_se);
++		/* Pairs with the release in refcount_dec_and_test(). */
++		smp_rmb();
++	}
++	if (dl_se->pi_se == dl_se) {
++		get_task_struct(pi_task);
++		return dl_replace_donor(dl_se, &pi_task->dl);
++	}
++	return NULL;
++}
++
++/*
++ * Make @dl_se its own donor. The caller holds the rq lock of its task.
++ * Return the old donor to put, as dl_replace_donor() does.
++ */
++static inline struct task_struct *dl_clear_donor(struct sched_dl_entity *dl_se)
++{
++	return dl_replace_donor(dl_se, dl_se);
++}
++#endif
+ extern void __getparam_dl(struct task_struct *p, struct sched_attr *attr, unsigned int flags);
+ extern bool __checkparam_dl(const struct sched_attr *attr);
+ extern bool dl_param_changed(struct task_struct *p, const struct sched_attr *attr);
+diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
+index ebf21f80d707..0c896ec5d652 100644
+--- a/kernel/sched/syscalls.c
++++ b/kernel/sched/syscalls.c
+@@ -275,7 +275,8 @@ static bool check_same_owner(struct task_struct *p)
+ #ifdef CONFIG_RT_MUTEXES
+ static inline void __setscheduler_dl_pi(int newprio, int policy,
+ 			      struct task_struct *p,
+-			      struct sched_change_ctx *scope)
++			      struct sched_change_ctx *scope,
++			      struct task_struct **old_donor)
+ {
  	/*
- 	 * Drop out, when the task has no waiters. Note,
- 	 * top_waiter can be NULL, when we are in the deboosting
- 	 * mode!
- 	 */
--	if (top_waiter) {
-+	if (top_waiter && !dl_walk) {
- 		if (!task_has_pi_waiters(task))
- 			goto out_unlock_pi;
- 		/*
-@@ -829,7 +840,8 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
- 	 * enabled we continue, but stop the requeueing in the chain
- 	 * walk.
- 	 */
--	if (rt_waiter_node_equal(&waiter->tree, task_to_waiter_node(task))) {
-+	if (rt_waiter_node_equal(&waiter->tree, task_to_waiter_node(task)) &&
-+	    !dl_walk) {
- 		if (!detect_deadlock)
- 			goto out_unlock_pi;
- 		else
-diff --git a/kernel/locking/rtmutex_api.c b/kernel/locking/rtmutex_api.c
-index eb18b094473c..413beac86e2a 100644
---- a/kernel/locking/rtmutex_api.c
-+++ b/kernel/locking/rtmutex_api.c
-@@ -509,8 +509,11 @@ void __sched rt_mutex_adjust_pi(struct task_struct *task)
+ 	 * In case a DEADLINE task (either proper or boosted) gets
+@@ -288,7 +289,7 @@ static inline void __setscheduler_dl_pi(int newprio, int policy,
+ 		struct task_struct *pi_task = rt_mutex_get_top_task(p);
  
- 	raw_spin_lock_irqsave(&task->pi_lock, flags);
- 
-+	/* See dl_walk in rt_mutex_adjust_prio_chain(). */
- 	waiter = task->pi_blocked_on;
--	if (!waiter || rt_waiter_node_equal(&waiter->tree, task_to_waiter_node(task))) {
-+	if (!waiter ||
-+	    (rt_waiter_node_equal(&waiter->tree, task_to_waiter_node(task)) &&
-+	     !dl_prio(task->prio))) {
- 		raw_spin_unlock_irqrestore(&task->pi_lock, flags);
- 		return;
+ 		if (pi_task) {
+-			p->dl.pi_se = pi_task->dl.pi_se;
++			*old_donor = dl_set_donor(&p->dl, pi_task);
+ 			scope->flags |= ENQUEUE_REPLENISH;
+ 		}
  	}
+@@ -298,12 +299,13 @@ static inline void __setscheduler_dl_pi(int newprio, int policy,
+ 	 * the class. Drop its boost then, as rt_mutex_setprio() does.
+ 	 */
+ 	if (!dl_prio(newprio))
+-		p->dl.pi_se = &p->dl;
++		*old_donor = dl_clear_donor(&p->dl);
+ }
+ #else /* !CONFIG_RT_MUTEXES */
+ static inline void __setscheduler_dl_pi(int newprio, int policy,
+ 			      struct task_struct *p,
+-			      struct sched_change_ctx *scope)
++			      struct sched_change_ctx *scope,
++			      struct task_struct **old_donor)
+ {
+ }
+ #endif /* !CONFIG_RT_MUTEXES */
+@@ -521,6 +523,7 @@ int __sched_setscheduler(struct task_struct *p,
+ 			 const struct sched_attr *attr,
+ 			 bool user, bool pi)
+ {
++	struct task_struct *old_donor = NULL;
+ 	int oldpolicy = -1, policy = attr->sched_policy;
+ 	int retval, oldprio, newprio;
+ 	const struct sched_class *prev_class, *next_class;
+@@ -777,7 +780,7 @@ int __sched_setscheduler(struct task_struct *p,
+ 			__setscheduler_params(p, attr);
+ 			p->sched_class = next_class;
+ 			p->prio = newprio;
+-			__setscheduler_dl_pi(newprio, policy, p, scope);
++			__setscheduler_dl_pi(newprio, policy, p, scope, &old_donor);
+ 		}
+ 		__setscheduler_uclamp(p, attr);
+ 
+@@ -795,6 +798,8 @@ int __sched_setscheduler(struct task_struct *p,
+ 	preempt_disable();
+ 	head = splice_balance_callbacks(rq);
+ 	task_rq_unlock(rq, p, &rf);
++	if (old_donor)
++		put_task_struct(old_donor);
+ 
+ 	if (pi) {
+ 		if (cpuset_locked)
 -- 
 2.47.3
 
