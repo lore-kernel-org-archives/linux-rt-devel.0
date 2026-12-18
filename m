@@ -1,66 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597333;
-	b=n9gFdh/sOBbO4MOQfCVAvgbekLqvtuJmw1icW1TzW3/E38665uCfeykfrhDc9kluGdCA
-	 gdgIgPgHRGN6RU+B9K+Ak7x2cpYw2arqq41ZWLHqmc3oZaBuIVOsISTrOAWDaYsZEtcKy
-	 8Nza2FBvB4lIVYyiWT5ox0iMUp90vPX3Bp0mPKHFzn2/X6z6SOrEWVZz9187zVAGDdt/c
-	 RIDHpIlZMZvC8zUfRnZ76oedJw0vZYkEjM1PVIi/B+vldAP8e2d8yOSoNWfmRFW+bExbR
-	 gvsd4KNSbxd8UbsdUbmCQQTgaFg2UyYtgb7o3CamCc36T9mfWWu3SaKcJuT3EllquKQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597333;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CRst1wnvoc7MLwnQpOVUw8EusMy6/f6UKZzlQSo8+hc=;
-	b=VDxCGGJUnnuCc5QH/9xOJAhKnZwvo7zxMWJfeMpA90JAEoP8qL1CMSjLk0YzE+P9tFWp
-	 CpCWPcP/MR6XyMxOskkAoI5CdYMLk1CSLtXYD3JnMctDCDem5nVOj9tAqLsMtdfLPA9JS
-	 0YfktiQgZzt2kcLVU6hn+W2VPBqhPltMQRNKfKUsIB+bHCUp1X2Dkh8KETeXvRGOt9z9L
-	 7mDT+6zc227fgdVydpORns+RN2A2jo1ji5cjXdDzLvjLO+i8BAHansB291FiLcvlDbBSM
-	 4gRR89nSxrLMQqzKH6O7N2s1MeFmUPN/e/u3r8nqo1DMRUCMdjwpj/gDt2H+FzD5enw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSUHgX6n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797597771;
+	b=26/bOAbDotpL9YQQhOvkVdQ8BiM3mY4C+o2FUciurrZVJy13SEQeam5aBxYWsr3Ff/vC
+	 Gy9uBEtJZc88McO9PYbhI0CBIAYK2lnhQClSEeNfXIhBd8zwH/aOBpWY/PxxsXMmFOWMY
+	 AQ7aCKEg70VxWLjhejXtfnNkTJn5NyKwkKW2OIilTtgZTQQZFrUSiMigx6TwoynHFhQQt
+	 leMjVXF0mNAM5/cVCQRiRZMx3+3ffgevHZczDSoXL42bddYdgSApmIshcZh19eIgeEw4+
+	 2gQ6UfeIG9Q0sxkGnkq7ANRI/iK07BBiKIcfw5fETeapzj0aGkscVbQOW+mb1ywnHRA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597771;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=zR/V2CQajk7bgC4cLrjjZuVBBFHZrxNf2+1PtAeOZfM=;
+	b=jOIXIDZe3PZLI/HYLwvNELPxP1SIiwrtH8O5SZUC06uf2CBi6EoGL9f9MsyS2+exDRFo
+	 IF+CObg0a0ahlmFdt0lqwQkbKMKsN1m+ZCBfjusHQXbAV4/L/n7PsqZMyDm8sqDlwpo1O
+	 jM8XFSAXIRMPW7za8FU5AtHZLFaqAe8RL2uYi6Et5ZfqxGGySSqRsZFna/wow1xJwwtJz
+	 AFm8ofR3p0fu592dydS0fGOk9JgfhTO3/g9IegyH8IrvAOmHhicU9rEHifeCTowVZoFcf
+	 cDM0T/J+wlm4HPSjnMD5MmZGWM4KIeCLzOptO2cJorddblW/T+0RrmmpJI2CCRMj8ZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cOBZsOI7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DAD8606A32F;
-	Fri, 18 Dec 2026 12:35:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A928606A68E
+	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 12:42:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A928606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSUHgX6n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9EA91F000D9;
-	Fri, 18 Dec 2026 12:35:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797597333;
-	bh=CRst1wnvoc7MLwnQpOVUw8EusMy6/f6UKZzlQSo8+hc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iSUHgX6nhLI/Yy0LzVkH02Ymj5tDmZAPZZbjdZAFHCjKaDb8e2HoZmxPFe5tZD/Ox
-	 HCWNCIjMBbnIHhXvr+RumOeUUyIFtSCDNcZOGCJ5YeLbP03i+m5S8+Y45uJVpP+ik2
-	 nJaK7lihJ1ojgwNQX5Ngve9KLi4J1d9iQZBIODwWJhG9B1tLs/F9RPcwTlb7e3tgEN
-	 FhQRmlOeYuvu34nH6A9OZqXRHhKSC+o4e0nI4kzKpnwvC+W5vAYGYBm4I1ImPkfXOY
-	 vRs85PeQh8Xcsfuouhp6metA/glo10VRs7rhw6BhIgLcphMuXSO6Z0WmQ0ZBBbTeMv
-	 QfsS0MFYHfI9g==
-Date: Fri, 18 Dec 2026 12:35:20 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Wandun Chen <chenwandun1@gmail.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, vbabka@kernel.org, 
-	rostedt@goodmis.org, hannes@cmpxchg.org, akpm@linux-foundation.org, 
-	bigeasy@linutronix.de, clrkwllms@kernel.org, hughd@google.com, 
-	Alexander.Krabler@kuka.com, liam@infradead.org, rppt@kernel.org, mhocko@suse.com, 
-	mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
-	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, 
-	vschneid@redhat.com, kprateek.nayak@amd.com, surenb@google.com, 
-	brendan.jackman@linux.dev, ziy@nvidia.com, matthew.brost@intel.com, joshua.hahnjy@gmail.com, 
-	byungchul@sk.com, gourry@gourry.net, apopple@nvidia.com, shakeel.butt@linux.dev, 
-	pfalcato@suse.de, jannh@google.com, riel@surriel.com, harry@kernel.org, 
-	lance.yang@linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v3 0/3] mm: avoid migration stalls when accessing mlocked
- memory
-Message-ID: <ayUnQHCBBqsf8IdM@gremlin>
-References: <20261216041725.3378564-1-chenwandun1@gmail.com>
- <54060580-ec54-41e9-a89e-5c63afdc5fd4@kernel.org>
- <ayPyoqXi8Z_zhnge@gremlin>
- <aySY0jrZGreL6wat@PC-Lenovo>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cOBZsOI7
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-15ea896ddc8so2337938c88.0
+        for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 04:42:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797597767; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G9Cs1TDkAhuixMY3+/8dcHqY0YWLkZTRU1HUjRSHIFJgvXdFl0jsQaqFdj3O56dvUS
+         fYmRjgU5b44S9J1+N+u1z4RzVAbxkjF8RIontUL6RTVyEzM+bBdxSfpMYOpGObYz+Hv5
+         +jaW3gsqX9u14ybTGzPrT0HXWITpgUdiHxaigrNKSOPgRzVh0mGlEJZuJn5QvvHVQBtJ
+         YSalGt/RkTUC+6F6Md/19h25pB8XNKvJZlCDRswSsFtI8HYeIO9HlK7sp6C4uBEPgQ4O
+         mcj7Ibnibn+M5i8DN5cbd6P6gtDvxM72f+7B/jtbQbNz08UbvlQFFa2ht9RYkytF9AMh
+         lM8g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=zR/V2CQajk7bgC4cLrjjZuVBBFHZrxNf2+1PtAeOZfM=;
+        fh=fUDbU55CeSSOJDbrOcZqCTm65kL4x28H7DlQkK7DWR0=;
+        b=nH+DiGW/0XX+7z3q0o2MnCcMYSLmoLD3o3b5puB/S7sB+m4SANJ2d7js30nUHYKPEp
+         b+V49KqGxibFYFdKbbhzKhczI79smZS7lkwLZvXiMK1OoYvVq/MUJswwNK1SXpzimI7E
+         AgJfq7QFkSQCKrJEjTWNFBFGbWJ4KdeQeQif+w5Hjllb6tEQArervhuvbfwjKN0D6g7H
+         6bb7ppEEnb04+nRmqzC0FCFgjEqZ0y7ov687yQAFUDWKzQ3//4+MUv7AOkmchv9b7QZJ
+         QyS9OEQ6gmeqoKudUudI1feA8DT4RK2bn3r5O5IioOAx6LoQgI7ZYo3YcZIOw/UKx4rr
+         t7Xw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797597767; x=1798202567; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zR/V2CQajk7bgC4cLrjjZuVBBFHZrxNf2+1PtAeOZfM=;
+        b=cOBZsOI7EhE2X8sVbotCzmvOLnG6FyyO9qOJPnpsqpKnCeoQqUhXA2ORugs5F4uBBU
+         chseGUKAQMsFXBHAnFhq0HKOUrQ37X/vYETSf5PkGYZG81WmTP6mIf/4XnelGwgEytQD
+         XHsdSBopqXZEL6D5D+yjcJxPCBU5vVFLtslSnuwpjR7STcndepiSQJG8mJvF8xLF5kc3
+         Z5nwlR7QQGmc+K/0A0PSScYxvCOd43Xzpmor5wihaJ8lhW7c5Iqr7XqIEw/Hhn9/lPIu
+         jAV85A+Hs1htIUdC2ogyWiEJfkYYnu7GfAGb4vgxp/mq4uyKmszZkjg7TZL9aDjAmauV
+         JdwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797597767; x=1798202567;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zR/V2CQajk7bgC4cLrjjZuVBBFHZrxNf2+1PtAeOZfM=;
+        b=LgtKX1PAuWXbeaWd5pWV6V27OnSpO0jZ0DlXmZhaBmkGY9y4/F9OAK7bxBbm+ySzZQ
+         eYkWd3lWiyDxFthuwMNKp/tLZuwNnOTvqNoBiDvWQKS5P2CfADX5rEEqRYqUotzxS3Z0
+         +/QoxSHiXfnlspGk/Oipo5SPwIsh2OiOyMS38jt+IimvSthES4xzeVumIIqLSd6DgPlN
+         i6trNe5o7HG/3ekkH1zz9yYF7XgSCdEqwocEKnIfiImpWj2VxRNAwAZUh3zv03yjN9a5
+         UghmnHcSm0ye7dfXyDpp8GPG5UzLwYDYjNqQPrZm0djFuacjysjNewxBLp8VPLP6B/UU
+         JK5w==
+X-Forwarded-Encrypted: i=1; AL+hErFCamqyA9XtTKsZ6cEHhKL1YY1X/E43AvptVivbHVpz7lLS2EJ5KEXk5vmgo3Pdd9T7eEUstKNOwtuHDGhGfg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uE7sbnI2xAJ9Dg62ncSbOlkxhvVtlE0moDjFze4MrRhC2/ufEom
+	q8JatHDYY46/1+fjJ8+55nJv09pHp8AlqssHvqwgmNTK1Rr6Lohc368tRU1BcyYUsFIukQ6/8yO
+	Mp7ePq+5sEIrg2uHsQX3cSTayMk5/FSzXxVVDSWAF
+X-Gm-Gg: AZFdTZctH6NwclebRaX4YJ1qT2lZc1IRDjID1Oo9uXbLvE/dCYH3NzzQill79T7AdmV
+	4rSHfnkxKJXkjEDKyrKGIKIvhpebHlwQAcs5kMmd1rRrMsFkQmwlpX6U/QuW+c2AEdpnTxLOVNc
+	UlEd3/MNv79b35fctRI1aNBYu1MPvRUZAm3rCq4wIXmnAvWB+E0jFRiXRuN7RL5rfLqzbxOIbt9
+	UCz9Jx1MbIEkeN+fIFehaxwKtqb+UbTy9It5D/NMyzDt5qlJ1Uqz02XBswYT3GE07MOI8DDcVJM
+	9xIxQYE2cNkgXxK/CXJ1wLtyhK1dKItSrhALV2SfDJ1KpwNLjxDZXTDKtr5mvDJ8XOQDUgNuUsq
+	bhtzzUVcVz/bZNJdbpw4zq2MBbnyeqC4r7UIQtWDjxO9cQaEPH1EffCzSZ2F0JppbEVB7ae0i3Z
+	hOx6QhYOm77nv3
+X-Received: by 2002:a05:701b:464e:20b0:1b7:fa6e:d8e8 with SMTP id
+ a92af1059eb24-1bbfdb93218mr4932073c88.0.1797597766422; Fri, 18 Dec 2026
+ 04:42:46 -0800 (PST)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -70,36 +104,66 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aySY0jrZGreL6wat@PC-Lenovo>
+References: <20261107131710.89264-1-kmehltretter@gmail.com> <20261107131710.89264-3-kmehltretter@gmail.com>
+In-Reply-To: <20261107131710.89264-3-kmehltretter@gmail.com>
+From: Alexander Potapenko <glider@google.com>
+Date: Fri, 18 Dec 2026 13:42:09 +0100
+X-Gm-Features: Aa3M54reyE9AWC0CPZytytgCIevTiSD2yohhK5ubvdOHojhL5uHxdQ1MJNaglbg
+Message-ID: <CAG_fn=UdRhAuMnywwLS6siwW+gu7BueHCE_EhNr2PcJztgS-jw@mail.gmail.com>
+Subject: Re: [PATCH v5 2/6] kcov: Add a kcov_pause guard
+To: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Andrey Konovalov <andreyknvl@gmail.com>, 
+	Dmitry Vyukov <dvyukov@google.com>, Marco Elver <elver@google.com>, 
+	Bradley Morgan <brads@mainlining.org>, Anna-Maria Behnsen <anna-maria@linutronix.de>, 
+	Frederic Weisbecker <frederic@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	linux-rt-devel@lists.linux.dev, kasan-dev@googlegroups.com, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 18, 2026 at 10:25:19AM +0800, Wandun Chen wrote:
-> I have no problem with you disagreeing with my design or even
-> rejecting my patches. But I don't think the sarcasm are necessary.
 >
-> Can we please stick to the technical discussion?
+> With CONFIG_KCOV=y, restoring a previously clear flag still writes
+> kcov_mode even when task coverage is disabled; nested guards also take
+> that path in this case.
+>
+> The helpers are __always_inline. Guard users must be built without KCOV
+> instrumentation because inlining does not remove the caller's own coverage
+> callbacks.
+>
+> Suggested-by: Alexander Potapenko <glider@google.com>
+> Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
 
-I'm sorry excuse me? There's no sarcasm here, what on earth are you talking
-about?
+Looks good as it is, but see below if you end up resending v6.
 
-I maintain mlock.c, I and my co-maintainers specify the requirements for
-changes to this code. You do them or stuff doesn't get merged. Simple.
+Reviewed-by: Alexander Potapenko <glider@google.com>
 
-I did a technical review of your v2.
 
-Several points I raised on that technical review were not addressed in v3.
+> -#define kcov_finish_switch(t)                  \
+> -do {                                           \
+> -       (t)->kcov_mode &= ~KCOV_IN_CTXSW;       \
+> -} while (0)
+> +static __always_inline void
+> +__kcov_restore_flag(struct task_struct *t, unsigned int flag,
+> +                   unsigned int prev_flag)
+> +{
+> +       if (!prev_flag) {
+> +               barrier();
+> +               WRITE_ONCE(t->kcov_mode, READ_ONCE(t->kcov_mode) & ~flag);
+> +       }
+> +}
+> +
 
-So why should we bother to review your code if you don't actually listen to
-the review?
+This will write kcov_mode even if coverage is disabled (because
+disabled tasks will also have prev_flag=0).
+If we have __kcov_set_flag() return a bool indicating whether this
+scope actually set the bit, we can avoid the extra writes.
 
-Sending a new revision in -rc7 is already annoying, but even more so given
-the cycle we just had [0].
+__kcov_restore_flag() will then only need to clear the flag (dropping
+the prev_flag parameter), so we can rename it to __kcov_clear_flag(
+(and optionally check mode & flag inside for kcov_finish_switch()).
 
-Have a re-think, an empathy check, and try to respect the time of
-over-stretched kernel reviewers, please.
-
---
-Cheers, Lorenzo
-
-[0]: https://lore.kernel.org/linux-mm/78c81b25-b867-4825-babe-329090390415@kernel.org/
+What do you think?
