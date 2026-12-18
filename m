@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612463;
-	b=AwKvIymlz2NJufOPK9wQH6FuihPoMGzPnP6Ck0HILX9yizePHzcd340fe1gT0mYIG9I3
-	 TXO/AnW1yezwsrGFH8lhVLtDm6KAyk6Bf2nMaCl3smyZ+HAKAJkXrseZNTacf4C6f1SwB
-	 EHuQe5gRWS84NVmfAhTn9Sy3vmaOkNIsQNPoz936e38fhaqCHH14HYWT4FClyAsWEsEha
-	 nwF7sn+oL5RQqREUhsN+CYhC2Ofoy6S2E2lwXxcCTKX7GKeNI4uw1PduO0DSpY7CL2wJg
-	 SF4J8w8IFFOJhJddf7OJE469GuR6yvjOTw0pqu2UYsXfG6VGmFuZ/0G+fDoUIFED0Pw==
+	t=1797612464;
+	b=RuOVVLyaEaigfRTwUtXMCBILvgqXfiSWyXVeYf22YPH+LWAs97iaagj16ik9vqjoGQ8j
+	 TcPuPXxDjwm1v7l15/bEJP3f3tCVDoDDTE9cY1R2AbnxklNGafNwpM2ZHHiFFIoLqoCYU
+	 NRFIR25vChel9cUC972fBmMrnc73ufFWS6a2z0WU0d/poYP1BEYhfXWZI9cJuUjEaTr48
+	 li3AjZzYbjJ6JaPt3MccRYLa9WRqkEKYoxdyDQb3t6Rfl9dRxpPyR4qWVyh7daonolLIY
+	 YFiVG2nngtt/eB4XGgM880Yap7OgPWuvdIjXhKLxfb9jhK1jgPKqN/gegP9GOdRsiWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612464;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MLmMwHWMCYc/HQkWSCpcqZvFBkD7H5pb8WrTR+ua/Z0=;
-	b=qZr4QRlVPB55RJxzrEntu3ZRziKKaczw7aWN4KB6g3LSeQ7g7eYM5eycm5AQHP9f6umF
-	 foiiNZt/YC7jbsZfhwnxphehwrYIJvROlnSdqXTNyaeQ0dBbbr0BE0aL4n/CLgyE2GCMX
-	 cduTs2axZG/DT9O3jv1FmxypyGT6NIlqPrVfURBI0mj+LgUYhnlHYkiDLoCodYQCijlLc
-	 6vujgpTpxvoSpOHJCBXIUC4gcsuGJwxgIwa2Ts16DooC+JnmGM6447knydMZxQDbCooF4
-	 TAr56WBi32GXpL5HlvEHu5+9DXdS4qUUYZa9y+l1M49CWhdIjDLIO1BQnVQ+ch4tAng==
+	bh=MLhjVYQeTfGUfnl+P8ftasE6lLjnj1gclJooiOtS6jY=;
+	b=35gAeJPKsfvc4XJQFpIKHrRtUXvHatFUNLS2hq1ojrGUIZH+2bJEhfGq/9duaPRRegL7
+	 3KUNV1boQSbqzX0Rq4ifrJnUpTInqQHp9BSvTfCYJl1KUDbTK87K7rPW6W10F/u0dzpvO
+	 m8eG2RNdTtWQui9OT+hsi3M1xOFYrUxsMuxf1STvsbIyfUT6Zm62Y1XkkxXzSsIxFLkuj
+	 yb+rV7HSniUlydFoZlgc3zcTUfbXROwfi6NhIC/0s6GlNm+UFVaJmyHSWZ1xLQ1REF+lt
+	 /IwEibY8hfTeYDB86XQwm8ijDMLv8e5t9XMz4XTAI//zp1PwGBRJCX/c4rUi2kIdK9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPRDC48R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7drBJyJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325F0606A68A;
-	Fri, 18 Dec 2026 16:47:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A8360A2614;
+	Fri, 18 Dec 2026 16:47:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPRDC48R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83DB91F000E8;
-	Fri, 18 Dec 2026 16:47:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7drBJyJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 012771F008B4;
+	Fri, 18 Dec 2026 16:47:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612462;
-	bh=MLmMwHWMCYc/HQkWSCpcqZvFBkD7H5pb8WrTR+ua/Z0=;
+	s=k20260515; t=1797612464;
+	bh=MLhjVYQeTfGUfnl+P8ftasE6lLjnj1gclJooiOtS6jY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bPRDC48RWbsv9u45Zd8oaDSXnH0wzhpoNu/JWcmaoQUupy72Q07HXwfUk07J9uaZR
-	 HkeC8ELkEUh0Wxg6haKrtYRIxda1+POmP62334xSs82LoRb/IuonNs59/yrlWWOgL9
-	 xgvV8KE4qO4bVaY8PIwxtZgk4XUUD+wZUXUNJK+ll46LYM14fiE71tsB7G9C6Q87i0
-	 I8FZwQzv6n6en3TwhR8nfhYYFelF7QpJwIa1b/xkBUx4mA6NWahSfqfwMUSTc2BxWc
-	 w4ufAEYqcUODbiJKzxKd1HE2eYGaY5yFZtBGRYylFq3LZTGy+dBUtnqaaXZldwnx10
-	 D/7RxI8VVXI1Q==
+	b=H7drBJyJc0rnacKIMZYVaJxNljeZpvyh28ZbwMH09u5oUUFArjCgQVwwpaXExzF5l
+	 x0kyqLpsgq203+Phc/nz5359VisfAzhdg+VGfGMSKQGHraBLfJEBt3W8cUZYLjdcPI
+	 Wvf3Bzkfw1k50Ny0poB/MaAnUX450sdAeDqDBvIjOAhIC+Q7mR/5zWN+AxaR56IuUP
+	 YrJagq1t4OIE59EgtEvh91fV+GH4ZzDBD3BRAoWV5BxZrvy2zpS07MfHHW35+4KPVC
+	 de2x3dvcL+Z66fkrqjcyHNKrdpShKgZwKSKlKzCvqyu7c1b6uzeFujRawUlUxdPYRd
+	 /76GKQJSbYNpA==
 From: Sasha Levin <sashal@kernel.org>
 To: Ioana Ciornei <ioana.ciornei@nxp.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -52,9 +52,9 @@ Cc: Richard Cochran <richardcochran@gmail.com>,
 	Steven Rostedt <rostedt@goodmis.org>,
 	netdev@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev
-Subject: [PATCH net 1/3] dpaa2-eth: release the one-step timestamp lock on Tx error paths
-Date: Fri, 18 Dec 2026 11:47:36 -0500
-Message-ID: <20261218164739.3543969-2-sashal@kernel.org>
+Subject: [PATCH net 2/3] dpaa2-eth: use a semaphore for the one-step timestamp lock
+Date: Fri, 18 Dec 2026 11:47:37 -0500
+Message-ID: <20261218164739.3543969-3-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218164739.3543969-1-sashal@kernel.org>
 References: <20261218164739.3543969-1-sashal@kernel.org>
@@ -69,57 +69,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dpaa2_eth_tx_onestep_tstamp() takes onestep_tstamp_lock before it sends
-a one-step PTP Sync frame, and only dpaa2_eth_free_tx_fd() releases it.
-When skb_unclone_full() or building the frame descriptor fails,
-__dpaa2_eth_tx() drops the frame without releasing the lock, and the
-next Sync frame blocks the dpaa2_ptp_wq worker forever.
+onestep_tstamp_lock is a mutex, but dpaa2_eth_tx_onestep_tstamp() takes
+it in a dpaa2_ptp_wq worker and dpaa2_eth_free_tx_fd() releases it from
+the Tx confirmation NAPI poll, usually on another task. A mutex must be
+released by its owner. Lockdep reports recursive locking when the work
+takes it for a second Sync frame before the first one is confirmed, the
+workqueue code reports a lock leaked by the work, the confirmation gets
+a bad unlock balance report, and on PREEMPT_RT the rtmutex is released
+by a task that doesn't own it.
 
-Release the lock on those two exits for one-step Sync frames.
+Make it a semaphore initialized to 1, which may be released from any
+context.
 
-Found with slockdep, a static lock-order checker. The hang was
-reproduced in an x86_64 VM with a test module that runs the driver's Tx
-and Tx confirmation code without DPAA2 hardware, using failslab. The
-fix was tested only with that module, not on DPAA2 hardware or with
-selftests.
+Found with slockdep, a static lock-order checker. The lockdep and
+workqueue reports came from a test module that runs the driver's Tx and
+Tx confirmation code in an x86_64 VM without DPAA2 hardware. The fix was
+tested only with that module, not on DPAA2 hardware or with selftests.
 
 Fixes: c55211892f46 ("dpaa2-eth: support PTP Sync packet one-step timestamping")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c | 8 ++++----
+ drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.h | 7 ++++---
+ 2 files changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
-index bb3c55d84d89e..bada62a994a83 100644
+index bada62a994a83..6c773ee1b9f39 100644
 --- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
 +++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
-@@ -1394,6 +1394,7 @@ static int dpaa2_eth_build_gso_fd(struct dpaa2_eth_priv *priv,
- static netdev_tx_t __dpaa2_eth_tx(struct sk_buff *skb,
- 				  struct net_device *net_dev)
- {
-+	bool onestep = skb->cb[0] == TX_TSTAMP_ONESTEP_SYNC;
- 	struct dpaa2_eth_priv *priv = netdev_priv(net_dev);
- 	int total_enqueued = 0, retries = 0, enqueued;
- 	struct dpaa2_eth_drv_stats *percpu_extras;
-@@ -1422,7 +1423,7 @@ static netdev_tx_t __dpaa2_eth_tx(struct sk_buff *skb,
- 	if (unlikely(!skb)) {
- 		/* skb_unclone_full() has already freed the skb */
- 		percpu_stats->tx_dropped++;
--		return NETDEV_TX_OK;
-+		goto err_unclone;
+@@ -1235,7 +1235,7 @@ void dpaa2_eth_free_tx_fd(struct dpaa2_eth_priv *priv,
+ 			shhwtstamps.hwtstamp = ns_to_ktime(ns);
+ 			skb_tstamp_tx(skb, &shhwtstamps);
+ 		} else if (skb->cb[0] == TX_TSTAMP_ONESTEP_SYNC) {
+-			mutex_unlock(&priv->onestep_tstamp_lock);
++			up(&priv->onestep_tstamp_lock);
+ 		}
  	}
  
- 	/* Setup the FD fields */
-@@ -1515,6 +1516,9 @@ static netdev_tx_t __dpaa2_eth_tx(struct sk_buff *skb,
- 
- err_build_fd:
+@@ -1518,7 +1518,7 @@ static netdev_tx_t __dpaa2_eth_tx(struct sk_buff *skb,
  	dev_kfree_skb(skb);
-+err_unclone:
-+	if (onestep)
-+		mutex_unlock(&priv->onestep_tstamp_lock);
+ err_unclone:
+ 	if (onestep)
+-		mutex_unlock(&priv->onestep_tstamp_lock);
++		up(&priv->onestep_tstamp_lock);
  
  	return NETDEV_TX_OK;
  }
+@@ -1539,7 +1539,7 @@ static void dpaa2_eth_tx_onestep_tstamp(struct work_struct *work)
+ 		 * confirm the packet has been sent on hardware, or
+ 		 * when clean up during transmit failure.
+ 		 */
+-		mutex_lock(&priv->onestep_tstamp_lock);
++		down(&priv->onestep_tstamp_lock);
+ 		__dpaa2_eth_tx(skb, priv->net_dev);
+ 	}
+ }
+@@ -4894,7 +4894,7 @@ static int dpaa2_eth_probe(struct fsl_mc_device *dpni_dev)
+ 	}
+ 
+ 	INIT_WORK(&priv->tx_onestep_tstamp, dpaa2_eth_tx_onestep_tstamp);
+-	mutex_init(&priv->onestep_tstamp_lock);
++	sema_init(&priv->onestep_tstamp_lock, 1);
+ 	skb_queue_head_init(&priv->tx_skbs);
+ 
+ 	priv->rx_copybreak = DPAA2_ETH_DEFAULT_COPYBREAK;
+diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.h b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.h
+index 3e0acd15549e9..72c7eb77afa59 100644
+--- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.h
++++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.h
+@@ -11,6 +11,7 @@
+ #include <linux/if_vlan.h>
+ #include <linux/fsl/mc.h>
+ #include <linux/net_tstamp.h>
++#include <linux/semaphore.h>
+ #include <net/devlink.h>
+ #include <net/xdp.h>
+ 
+@@ -623,12 +624,12 @@ struct dpaa2_eth_priv {
+ 	struct sk_buff_head	tx_skbs;
+ 	/* The one-step timestamping configuration on hardware
+ 	 * registers could only be done when no one-step
+-	 * timestamping frames are in flight. So we use a mutex
+-	 * lock here to make sure the lock is released by last
++	 * timestamping frames are in flight. So we use a semaphore
++	 * here to make sure the lock is released by last
+ 	 * one-step timestamping packet through TX confirmation
+ 	 * queue before transmit current packet.
+ 	 */
+-	struct mutex		onestep_tstamp_lock;
++	struct semaphore	onestep_tstamp_lock;
+ 	struct devlink *devlink;
+ 	struct dpaa2_eth_trap_data *trap_data;
+ 	struct devlink_port devlink_port;
 -- 
 2.53.0
 
