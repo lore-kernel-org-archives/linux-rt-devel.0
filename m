@@ -1,57 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797570825;
-	b=nl+Gtf/RvxCzVGHExPAEAwg3VvmxsABYSL/mA1WFDpKMXV0gPnTv/2DdUxduPg23ELNL
-	 DyCloxVAJiF7Mxn7wmKKwzGRNrEDxg5luPbeoI1JImWdt1EACH81vVuQUm9H+2Pw3cash
-	 UVHCg0CyUVFiQihQCmooK7mr2nJA0lUvdpgaawURGOhJ5LpqjmMvSYL4wu4AJ4L8kdBW7
-	 8TnkczjwBv/h+9Fue2aHrJDg20FK0/cAiTKMYENwxaMboIg7q5orOEY65oCztKkRBSeo7
-	 vHOTMlyRpFmMPA1foigGFiH5te3Ql7h7FBZN45vLF9cYmI13fj+OE7oj++KXv4BBFMg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797570825;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yaz8KXlmnafSWDxYb8wvH4f3OTBiRAt/DrlYHislNy4=;
-	b=V8R7qSusLP8ZirwtFE916q6+vZwLOn+qmGkCwt9kLUmuvkmAgckKxvGa25lj/gr9qQJT
-	 6voKsyf6uCcBPdl1AOZk0kGmwXhCgtHmc3+wYPgKzjpeMMfOMp2EeCJIvlm89lk90KyPE
-	 JSlI9NTypcE/7YUjtX16Dd17DUTp/a5Zk4tOzngN9Q93mGIW8i+RxBTR1vDWQK2IuK7Rr
-	 AUcEUQpDICi0BVlf4d3X2xiod3t3P9y2sEsdlNRaJR2YFqLi2iXzdwZsyfUrSHdbEVpN+
-	 PcShjHooZcmG6OU4v+v2BPjEP0LRJf8O08SxmmO9L+p/P0qE1aF9sg9Qq9FiN3s9pMg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TAyzs2mE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.32
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797571481;
+	b=nJBCD57IvIWAZJgWSN87gtGpLiZ512ptoaIkdNqUbJH1IPohR9f1USocLQNIFq3d7vrv
+	 sr1h5rc53Gg8vkLK6C82M6OozVj4WjKPv8IlSFN2bEQwnxiqAQb3uYdAitgsWHuSVLbl2
+	 Xodeq38KO5JgrEQpA5/isvqCDOg558s9i/fMLwKxVdz1jRer7V+4x13pFsGaYzPk1U9wG
+	 1jvVARKsKlhmLAHW2aovRTavo38+SlAkJ9Q85JFkK7ooddHIlaRSM+Ib3c4amGjmVR/8D
+	 nikaLQBTJf5IXS2/SvhLJd7+bbIw26dUSVLJfkQZuAdFzboOHQCvINzlL9nKCl/f2vg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797571481;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=biiGtEUZ5k7M9igzoUjEinccnTsFomQinakls6MfOVQ=;
+	b=htS2m6Rf1+9lqKwhfSbIJeWL8dfsB7dg9Nq7ecDgC6QAMGejVvdJ6sIfN7HCTilHfhZu
+	 WUQO13WC4ZY2Chyh2Ye2HFXghlKIG8bCnvBUCe8dZWrH4yGCxtqX1O1aMBOFfeLZ/fGOk
+	 03RUROeOBm3yegSwVs9PSWM7QfHGAw1okf5t/hlLm5lynNP4vSR1D2XlPE81Yc6EQm60S
+	 IWVC43YzW7+5Tf0PGiJApKoWvn2d9CFKrkcqUeo6XIOUZyVYVT4/S0WQTRJXL3aOGLSrN
+	 TVDsORERcYVscIdXQZvXpS5xYCcpocbjGptGEZrOcEA16b5TUAVHwM05aMD+FMQQTzw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JNdMI0T5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.32
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012032.outbound.protection.outlook.com [52.101.43.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26AB9606A31D;
-	Fri, 18 Dec 2026 05:13:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0AD4606A32C
+	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 05:24:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0AD4606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TAyzs2mE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 782071F000D9;
-	Fri, 18 Dec 2026 05:13:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797570824;
-	bh=yaz8KXlmnafSWDxYb8wvH4f3OTBiRAt/DrlYHislNy4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TAyzs2mECQZA9eCEsjuDoUeNEGEDRgt6TXaH8BUjUrXIYnnKyUgf+ebIVVi9vunST
-	 xMhY7N+1fw/J2z/3eL56wUxe5RRn1aHzXSHWD8lkx9+w7l5C4e9W09hz3cfK0IPT8U
-	 lmy0zBD+RHkrxOPaTYRPgkvzlKJrW1oWQQE9DVCF2WeXV9PP2iygTHd3N1iIM01xtP
-	 hkfNyPQfyJlpghpt5Sts5dF8sQNEb5MYVG2C0QxJiAUsTMtuBB3qa+2H8HmJZaJv/9
-	 tABpBzFwduP6qSBXyAksUfbXEp0LFZDViarVtmItbgeU+l7EFx+pjZBw+a3EZQHNA1
-	 /+8u5mtTyOatA==
-Message-ID: <sashiko-outbox-276754@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 2/2] net: stmmac: fix MAC safety IRQ storm before
- handler registration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
-Cc: linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261218-stmmac-safety-fixes-v7-2-389c805d33e1@oss.qualcomm.com>
-References: <20261218-stmmac-safety-fixes-v7-0-389c805d33e1@oss.qualcomm.com>
- <20261218-stmmac-safety-fixes-v7-2-389c805d33e1@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JNdMI0T5
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=e+0hgh9xaH95qAhf/Xdylcoe3cnQfFTWmV1UZqyr3EyY7VcaEhB3sJJ2RDlrPIJtzQcfALWVTWTsjjB5TAjkaetHbJDwLmiXUZaE3R2u/pIQtjw041rKX/AWQyVEVANE2BcjDQWJUraircVgYhH6e54diy7x5Xk4CSn5iP7RQUsFa2THijKhupZ+GGCWo5jfgZNOgUSmsSeOHXYQgWd9kyn6WKy6PZRwYaC7Ee+YQ3hZVDXmPkGVg5CH1Up/ZWIljG0+8wMHhR/vB9d3YmQRObxwmr8xWx4p9xQD0memi/xSuvCPAmOV1i5SHjoPJvqiWWv/RGCgc/GX96bKhNdawQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=biiGtEUZ5k7M9igzoUjEinccnTsFomQinakls6MfOVQ=;
+ b=kWaR6orm15wgpcVZaniUiR+1S+MjtxHaTyoXZmHynstiAT4DFRY7bbprkjP2e/SEtL2CodAlQ3LCqrU9PhDShVYjB/Wo10/1kOkBbadIT+IvZJoJrDexnarMVa4w3JV+x1Y+CjaUFwNmu5TWw/Gy1iYj2ciUa0AvFbe12bGHiZ6BOP8OF1mnB/GeFaW3xnrUWCg2Dp8GeEqoAuQ5k0l+51UfcIzXqa7K2EdncujRAg69fhG26vJ+y67rVf8W79DnorLUmTc9/w8wQf5whYROjh+BBZIkPIq37l5DbKZBpG1qQRI7xg08w9zQXvfehxypECvls/7NIqwAfJxi035yEg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=biiGtEUZ5k7M9igzoUjEinccnTsFomQinakls6MfOVQ=;
+ b=JNdMI0T5WWZXLsdC+FY/wTIQKnarngb9gP4gB/iqlQMtyZ8w7IP/86W9a6N/arrvIp5tQGIZ6P9iT3sXdoJiujV3iLJMVr1AYRtV72df2TBEq0yam3L5HooyWpNcSRgqVOjxU2SeWipD2AkdzZVCF0eYJpxPHVHfdTP1XRPIGWk=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DS4PR12MB740486.namprd12.prod.outlook.com (2603:10b6:8:4be::21)
+ by DS7PR12MB6166.namprd12.prod.outlook.com (2603:10b6:8:99::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 05:24:33 +0000
+Received: from DS4PR12MB740486.namprd12.prod.outlook.com
+ ([fe80::7c61:8be6:5f57:543]) by DS4PR12MB740486.namprd12.prod.outlook.com
+ ([fe80::7c61:8be6:5f57:543%2]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
+ 05:24:33 +0000
+Message-ID: <5772e533-8237-4a9e-bf1c-f30141935782@amd.com>
+Date: Fri, 18 Dec 2026 10:54:23 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 1/8] dt-bindings: net: add Xilinx TSN Endpoint
+ Ethernet MAC
+To: Rob Herring <robh@kernel.org>, Srinivas Neeli <srinivas.neeli@amd.com>
+Cc: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Richard Cochran <richardcochran@gmail.com>,
+ Michal Simek <michal.simek@amd.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+ git@amd.com, neelisrinivas18@gmail.com
+References: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
+ <20261216-patches_v2_external-v5-1-94be9c41fec7@amd.com>
+ <20261217153430.GA177601-robh@kernel.org>
+Content-Language: en-US
+From: "Neeli, Srinivas" <srneeli@amd.com>
+In-Reply-To: <20261217153430.GA177601-robh@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5PR01CA0016.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:177::14) To DS4PR12MB740486.namprd12.prod.outlook.com
+ (2603:10b6:8:4be::21)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -61,328 +111,422 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 05:13:44 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PR12MB740486:EE_|DS7PR12MB6166:EE_
+X-MS-Office365-Filtering-Correlation-Id: abe54424-1e20-4dac-bff9-08df5cc732b1
+X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|18002099003|22082099003|10067099003|261021123027099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261022075727099003|261026140227099003|261028144727099003|261026121527099003|6133799003|56012099006|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	cMXuczpxBB3NHhLkW9jg64jc7ZRFtZXInABwl1JnHu+DOnms7B1qMnoDaajDoyvGan3SZbTuI1dq6Fkf+Q8TNO2cDPp7a3aNaxa7Ap6gf30eUMPZnS/AHH3SkHjSf1KC6kXmjSbANUthofELeyi+wQ1JkL0MVUoxRjq1dXgPbmAt6DTybMdz1SU3JBs4wTh/DmbV/N7gS9iUgPR/pgM/s8vqcqU6pAwvtUBkdDL9DDxDzJZOvkwp25GaqC9fDyIZPwOw5laii/fszgytwE3PmUNSsU0F7Ln1PzOhp89tIZ1JQ0vUGP6EEIFmaj0k7s5GQwNwNe3gFZDmZrAg78wcDNUrqAM/6EO0NvEUDnQqokP22CFMHrOk/yHzGLgJKB1qFbIi7BOjTHUZfC7zJ+SVAB4M65KCZ02Va0HwIvfrcWxrZUO3a7rxztC4DrceBQ/1qHc/PMa4i2yEsYxWew+wdq61aNaubVzqMzys0ylV8kiM7250/Lwz/x2opnQEw4wH8kuG39bbTkPHHN+9eVSYYJoVtkIK5aVVP9NVM5GKqOVM8SoxNrbLS2fnxMRshilatN+1ff9750wKcxGSSjsaEiODqk9kzBURjPBmNg0i9zg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB740486.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026140227099003)(261028144727099003)(261026121527099003)(6133799003)(56012099006)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MFhzMnAwTkdPUmtvSVM1VHM0Q3BVOGNkOXNjcVBsOUFVQUplZnFQNkNTalg1?=
+ =?utf-8?B?dU1wRTJoTi9EdDNQSUE0Lzg4RzdqU2VFczI1bm91dXU1NENuRzVEdjdja1FZ?=
+ =?utf-8?B?MzVmU0gyTXNSRTIwTkF0TjZXN2g0QTZLV2FPM1pVTG1WOVN5dnA4VFBDdHFX?=
+ =?utf-8?B?RTRQZGdqK1VXQkM0cDg0UjFQRFR2MzBnSTErUlJaSjI0L2t3cWFJaWpYMTZB?=
+ =?utf-8?B?bTZvUzF6cEk5aHBXZ0N1a1pxV1dFODk5Z0x0V3dzSUQxdVBHQkFLSFhKd1VF?=
+ =?utf-8?B?VFBVMFcraUFHSmlPeUNFZjNrYUJ6QjJRRUtBYTFrUFNiUnhjTHF5SzRiVXd3?=
+ =?utf-8?B?QkM5VSszTzBFdFB3SWZyYi9vR0pPaXpIK2haaTUvZ09NbERRVHhIZkJkZklG?=
+ =?utf-8?B?enJ1ODFhQXhkMmVpdzdHa2U2M2p2dDhiRDFNTkFvcWl3T0cxNFFiMytCNjJK?=
+ =?utf-8?B?SnlqVXd5LzlxQ2QvTWRRdWtUVFlBTzg2OVovSi9IamNKZE80LzlaZlE0UWJK?=
+ =?utf-8?B?b01WU2pSb0RvZWFESTgwT2ZTbjRNVnZTSnNZTXNNYU1mbEc0Z3Z2VVNia1E4?=
+ =?utf-8?B?ZlFKSkIyWkpxbzRyT2dnYjV6V0xmdHo0RnpQampMdWtiYXZlYjk1M3B3cUhY?=
+ =?utf-8?B?dC9FRTNuTUFOdEMzWGFOQ21lZkNsNitzeWR5T1Vsa1d6MlhiQjFQU1hoUXZx?=
+ =?utf-8?B?c2tFMS9FM0liN1lmTjRvOExtejFseHlmWDdKT3hDd3ZJalF0cmpsTHVxdjRr?=
+ =?utf-8?B?Zk5HR21abXZqWW41c2J2MUQxNFY3TVVuSVZEUVFESTExZld6TzZNTnVQQjJt?=
+ =?utf-8?B?S3VGTXhJSC9DSTJEdGxjTFZwRmY1UW5jSVVxWHhRRmhoWDN1MEl1bTBNczlT?=
+ =?utf-8?B?MUs1ekVHdkx1RU1Kd1AvQ01PcndDZGlGQnR2c0tSVGplUFBMcW9raFk3S3R1?=
+ =?utf-8?B?V21XUGVzSnQ1WStQcjZRZlRVRENWNjYvSFBRc1ZQUFMwa1NGQ1VkQ2JqZ0t4?=
+ =?utf-8?B?dEp4VWpBRFpZR0hvNXErYUVmT1VZV0VpYVFxR0tLTmtrVHU5and2N2hkSEFQ?=
+ =?utf-8?B?ZzdrTzFjVGtzOXZTRXVURDRiekhtUEk1Q0xua0pRZTZpRWhXV0tOQ1g5MDU2?=
+ =?utf-8?B?b21sMldEKzJIZks5ZjJxanhodVNqY3RZY2YzSlQ4UmozS3NYYkIyRjdPTlQ0?=
+ =?utf-8?B?V0k5SFdSdEtObWRRY1dZUEhTSDBVejZXeHNLaER1RU5rZHVrUG4yQVFaalVY?=
+ =?utf-8?B?ckhHMklNKzFVb1M4QS9uWjFXWlpSY1d5YWhqTzVMUzdTZ1YzOE9LaXZVS21U?=
+ =?utf-8?B?YTNDeEFNSmdVUzR0eHcyOWo2OTVwUXdoZlRNMzVKTzRuM1BTOUdpeUk4RXVT?=
+ =?utf-8?B?RnlBRXhmWUt6REpnUHZvQTZzNWxYTitlZ0FKWUFTNllSeEQ5WU1Jc28zd0dv?=
+ =?utf-8?B?Z3MxUXJvODM4ZXFhZU9sYzBMUGFKZG9oQlVHNng3ZWliekJPSDQrbGFyWjdL?=
+ =?utf-8?B?dWFTMGhIRzYwNy9rbElCcG1YQ2pXZXRtNTVVcG1ZRzZvcjk5K3JKaTFnVncw?=
+ =?utf-8?B?K1VSb2xLOUtCSWV4b3FLVk5zY2pVbWhwMUgrZUVMZEFHRWpDMnhQZzlUcnA5?=
+ =?utf-8?B?eENxUU5HZkZmdEZaQUh3R0ZCK0JXRm9lUlZPVEd5QS9OMXpPTWp0bDg2S2dm?=
+ =?utf-8?B?RjZETjF2Y1lIVExUS01HeFVZOUxDQlJkK2dvZjdyaVRpdFRCUVQrZlV1WXE5?=
+ =?utf-8?B?VEtQNVBlTlR5Z2c4UGZ2dWNZOGNmK1J1QnNXS3ZwYWtTVTcyanAwOFN4VDk5?=
+ =?utf-8?B?RUsrNk5BVmR1dWtjQkFzS3IvMTJXRFdEcGZvYlBIYTZxNVNUTFlmM0NqbkpY?=
+ =?utf-8?B?TElqSnVodi9lYzRiRWx2STZLbTRPVmxNWWtRMms4NDVMMk5vWjZLTGNSTW15?=
+ =?utf-8?B?ME1pZStQdmJneFpYSUFQUkVoVTBGbnBZemV0dnlJZG1iMjM3S2VUTXVuVjND?=
+ =?utf-8?B?cnNHMnBXWkFnN1lUMWV3andxMFcvOVIrNFF0aERQQWh3N0tFeWcyY29nY3BV?=
+ =?utf-8?B?aERlMTZoUzZYT0pQQVdncTllL1lCV3ZGeUVEUWJETWxuaTRXdkpkdHJrWWt1?=
+ =?utf-8?B?YzEwdXBSdStxdlNKSWpZbWErRi9yZDBxcjExMWRqd2syY1JNMERsaVJEVlNQ?=
+ =?utf-8?B?WThWcmxTT1l3TnZ1Z1Y5MHB0TDlXQ045L2l2Zyt0Qjd0VjUvdUZKeXRoeDh4?=
+ =?utf-8?B?ekxqU2pRc3BqeVFZN1k1RitJM1dmN0dmbkpyc3FPQXZBVFhuVDB6WGtCNTF1?=
+ =?utf-8?B?UFNoUHVCWlJzVzlKSy9rT3I1RUhIcGRRbHl6dVBHN2hBU25UWTJFUT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: abe54424-1e20-4dac-bff9-08df5cc732b1
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB740486.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 05:24:33.2065
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: fBKJvztGfAvZVErd6hChVCyS3TacOLTd78Oh3CnN8+MriSyijBt788OvHReKV9cr
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6166
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [Medium] net: stmmac: NULL safety_cfg skips draining status registers
-  on link up
-- [Medium] net: stmmac: XDP guard breaks safety feature lifecycle across
-  transitions
-- [Medium] net: stmmac: data race and TOCTOU on xdp_prog with
-  phylink_resolve()
-- [Medium] net: stmmac: unsynchronized safety register drain races with
-  safety ISR
-- [Medium] net: stmmac: XGMAC_RXFCEIE uses BIT(16) instead of BIT(20)
-- [Medium] net: stmmac: dwxgmac3_safety_feat_config() omits BIT(5) in
-  ECC disable mask
-- [Low] net: stmmac: stmmac_hw_setup() drains safety IRQs before MAC/DMA
-  start
-- [Low] net: stmmac: fragile zero sentinel and NULL drain in
-  safety_feat_config()
-- [Low] net: stmmac: Fixes-tagged patch bundles new features and ethtool
-  -S counters
---
+Hi Rob,
 
-commit 63dd30df4b3c378f433f0511435b736b1da88313
-Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+On 12/17/2026 9:04 PM, Rob Herring wrote:
+> On Wed, Dec 16, 2026 at 11:30:58PM +0530, Srinivas Neeli wrote:
+>> Add a binding for the Xilinx TSN Endpoint Ethernet MAC IP. The
+>> top-level node describes the IP wrapper, which owns the six shared
+>> IP clocks and the xlnx,num-priorities parameter, and has two
+>> children:
+>>
+>>    - xlnx,tsn-ep-mac: the endpoint MAC, owning the host-side DMA
+>>      channels (dmas / dma-names / tx-queues-config).
+>>
+>>    - xlnx,tsn-switch: the three-port Ethernet switch covering the
+>>      switch fabric and the two per-MAC register windows. The MDIO
+>>      controller and PTP block of each MAC sit at fixed offsets inside
+>>      that MAC's window. Each external ethernet-port node holds its
+>>      MAC's interrupts and an mdio child for its MDIO bus, and references
+>>      its PHY through phy-handle. The PTP timer interrupt is shared by
+>>      the switch and stays on the switch node.
+>>
+>> Co-developed-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+>> Signed-off-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+>> Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
+>>
+>> ---
+>> Changes in v5:
+>> - Move the MDIO bus and the PTP RX, PTP TX and MAC interrupts of each
+>>    MAC into the matching ethernet-port node. Keep the PTP timer interrupt
+>>    on the switch node. The MAC register windows stay on the switch node,
+>>    as reg in a DSA port node is the port number.
+> I don't understand why the MAC is split up like this. I assume there was
+> some reason, but no link to v4 here.
+Sorry, I missed including the v4 link to the binding patch.
 
-net: stmmac: fix MAC safety IRQ storm before handler registration
+   During the v4 review, Andrew suggested moving the MDIO controller and
+   PTP block, which are per-MAC resources, from the switch node to their
+   respective MAC port nodes [1].
 
-This commit masks and drains MAC safety interrupts during stmmac_hw_setup()
-and stmmac_mac_link_down(), re-enables safety features in
-stmmac_mac_link_up(), and reorders phylink_start() after
-stmmac_request_irq() in __stmmac_open().  It also adds per-feature gating
-and new MTL ECC error entries for DWXGMAC3, and checks XGMAC_RCWE before
-writing back XGMAC_MAC_DPP_FSM_INT_STATUS.
+   Accordingly, in v5, we moved each MAC's MDIO bus, PTP RX and PTP TX
+   interrupts, and MAC interrupt to the corresponding ethernet-port node.
+   The PTP timer interrupt is shared by the switch and therefore remains
+   in the switch node.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c b/drivers/net/e=
-thernet/stmicro/stmmac/dwmac5.c
-> index f1bb981cab7cd..36e1de772a1ac 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> @@ -202,8 +202,45 @@ int dwmac5_safety_feat_config(void __iomem *ioaddr, =
-unsigned int asp,
->  	if (!asp)
->  		return -EINVAL;
-> =20
-> -	if (!safety_feat_cfg)
-> +	if (safety_feat_cfg) {
-[ ... ]
-> +		/* All-zero cfg: disable-only path, return without re-enabling */
-> +		if (!safety_feat_cfg->tsoee && !safety_feat_cfg->mestee &&
-> +		    !safety_feat_cfg->mrxee && !safety_feat_cfg->mtxee &&
-> +		    !safety_feat_cfg->mrxpee && !safety_feat_cfg->prtyen &&
-> +		    !safety_feat_cfg->tmouten && !safety_feat_cfg->edpp &&
-> +		    !safety_feat_cfg->epsi)
-> +			return 0;
-> +	} else {
->  		safety_feat_cfg =3D &all_safety_feats;
-> +	}
+   However, the MAC register regions remain in the switch node because
+   the reg property of a DSA port node represents the port number, as
+   defined in dsa-port.yaml. Consequently, the MAC register regions
+   continue to be described using the mac1 and mac2 entries in the switch
+   node's reg and reg-names properties.
 
-[Severity: Low]
-Can safety_feat_config() take an explicit enable flag or use a separate
-disable callback instead of overloading an all-zero struct as a sentinel?
+   I will also combine the port 1 and port 2 schemas in v6, as suggested.
 
-stmmac_safety_feat_configuration() already has a bool en parameter, yet it
-passes an all-zero disable_cfg struct and forces both
-dwmac5_safety_feat_config() and dwxgmac3_safety_feat_config() to check 9 or
-10 fields manually.  That check is fragile when new fields are added to
-struct stmmac_safety_feature_cfg, and branching on NULL versus non-NULL
-also creates asymmetric status-draining behavior across platforms.
+   [1] 
+https://lore.kernel.org/all/ff25f481-3ea3-441c-826e-75c22b47fac3@lunn.ch/
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net=
-/ethernet/stmicro/stmmac/dwxgmac2.h
-> index f8ab347f7b5b9..c7bb4d3d215cb 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> @@ -274,10 +274,20 @@
->  #define XGMAC_ADDR			GENMASK(9, 0)
->  #define XGMAC_MTL_RXP_IACC_DATA		0x000010b4
->  #define XGMAC_MTL_ECC_CONTROL		0x000010c0
-> +#define XGMAC_MTL_ECC_CONTROL_MTXED	BIT(0)   /* MTL Tx FIFO ECC Checker =
-Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MRXED	BIT(1)   /* MTL Rx FIFO ECC Checker =
-Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MGCLED	BIT(2)   /* MTL GCL ECC Checker Dis=
-able */
-> +#define XGMAC_MTL_ECC_CONTROL_MRXPED	BIT(3)   /* MTL Rx Parser ECC Check=
-er Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_TSOED	BIT(4)   /* TSO Memory ECC Checker D=
-isable */
-> +#define XGMAC_MTL_ECC_CONTROL_HDMAED	BIT(6)   /* HDMA ECC Checker Disabl=
-e */
-> +#define XGMAC_MTL_ECC_CONTROL_RXFED	BIT(16)  /* MAC RXF Memory ECC Check=
-er Disable */
+Thanks
+Neeli Srinivas
+>
+>> - Reference dsa-port.yaml from each ethernet-port node so the added port
+>>    properties are validated.
+>>
+>> Changes in v4:
+>> - Bound the queueN children from above as well as below. Each
+>>    xlnx,num-priorities branch now narrows patternProperties to
+>>    "^queue[0-N-1]$" and sets additionalProperties: false, so a device tree
+>>    that describes more queues than the IP has priorities is rejected at
+>>    dt_binding_check and the offending nodes are named. The driver keeps its
+>>    own check, since a device tree is not required to have been validated.
+>> - Clarify that each priority queue must use a distinct TX channel listed
+>>    in dma-names. The driver rejects two queues mapped to the same channel.
+>> - Add the optional xlnx,max-learning-entries switch property for the
+>>    per-port MAX_LEARNING_ENTRIES IP parameter (256 to 1920, default 1920).
+>>
+>> Changes in v3:
+>> - Rename ports to ethernet-ports and port@0..2 to ethernet-port@0..2, the
+>>    preferred names for a new binding.
+>> - Require reg on the CPU ethernet-port@0. dsa_switch_parse_ports_of() reads reg
+>>    from every port before classifying it, so a DT that omits reg on the CPU port
+>>    passes dt_binding_check but fails switch registration.
+>> - Pin reg to the unit address on the external ports. Replace the shared
+>>    ^port@[1-2]$ subschema with literal ethernet-port@1 (reg const 1) and
+>>    ethernet-port@2 (reg const 2), so the node name and reg value can no longer
+>>    disagree and each MAC/MDIO binds to the intended port.
+>> - Require queue0 in tx-queues-config. An empty node, or one without queue0,
+>>    is now rejected at dt_binding_check. The logical queue index is dense from
+>>    0, so queue0 is always present. The driver validates the full queue set.
+>> - Add contains rules to dma-names so a TX-only or RX-only list no longer
+>>    validates. At least one tx_chan and one rx_chan are required.
+>> - Tie the queueN children to xlnx,num-priorities. tx-queues-config now
+>>    requires queue0 and queue1, which hold for every allowed value, and for
+>>    each value 3 to 8 the schema requires queue0 through queueN-1. A device
+>>    tree with fewer queues than the IP has priorities is rejected at
+>>    dt_binding_check.
+>>
+>> Changes in v2:
+>> - Describe only the Bridged Endpoint configuration. The IP has so far been
+>>    simulated only as a bridged endpoint, so the binding and driver describe
+>>    that configuration alone. Support for an Endpoint-only design will be added
+>>    once that IP variant is simulated.
+>> - Rename ep-mac@ to ethernet@ and mdio-mac1/mdio-mac2 to mdio-1/mdio-2, and
+>>    anchor the node names (^ethernet@[0-9a-f]+$, ^switch@[0-9a-f]+$), per
+>>    ethernet-controller.yaml and mdio.yaml.
+>> - Cap TX at 8 and RX at 8 channels. The IP exposes 8 priorities, so it
+>>    drives at most 8 TX and 8 RX MCDMA channels. dma-names lists both
+>>    directions, so its combined maxItems is 16 (8 TX + 8 RX). V1 allowed up
+>>    to 16 per direction, which the hardware cannot use.
+>> - Set additionalProperties: false on tx-queues-config and its queue nodes.
+>> - Drop reg from the wrapper node. It has no registers of its own, ranges
+>>    already describes the child windows.
+>> - Add minItems: 7 to the switch interrupts to match interrupt-names.
+>> - Use a ^(ethernet-)?ports$ container with additionalProperties: false and its
+>>    own #address-cells/#size-cells, and require either ports or ethernet-ports.
+>> - Require ethernet on the CPU port@0.
+>> - Add reg (enum [1, 2]) on the external port@[1-2] ports and require reg,
+>>    phy-mode and phy-handle. MAC1 and MAC2 use gmii/rgmii/rgmii-id.
+>> - Require port@0, port@1 and port@2. The IP is a fixed three-port bridged
+>>    design (port@0 CPU, port@1 MAC1, port@2 MAC2), so a device tree missing
+>>    any of them cannot describe working hardware.
+>> - Add #address-cells and #size-cells (both const 1) on the wrapper node,
+>>    which the child ethernet@/switch@ windows need now that reg is dropped,
+>>    and set unevaluatedProperties: false on the endpoint node.
+>> ---
+>>   .../net/xlnx,tsn-endpoint-ethernet-mac.yaml        | 557 +++++++++++++++++++++
+>>   MAINTAINERS                                        |   7 +
+>>   2 files changed, 564 insertions(+)
+>>
+>> diff --git a/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml b/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
+>> new file mode 100644
+>> index 000000000000..a2f6ee5c351b
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
+>> @@ -0,0 +1,557 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/net/xlnx,tsn-endpoint-ethernet-mac.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: Xilinx TSN Endpoint Ethernet MAC
+>> +
+>> +description:
+>> +  TSN Endpoint Ethernet MAC IP implements IEEE 802.1 Time-Sensitive
+>> +  Networking (TSN) standards and provides low-latency network connectivity
+>> +  in the Bridged Endpoint configuration. The IP integrates a three-port
+>> +  switch, with two ports connected to the external network and one port
+>> +  connected to an internal endpoint. It also supports GMII/RGMII interfaces
+>> +  for connection to an external PHY, enabling full-duplex operation at
+>> +  100 Mb/s and 1 Gb/s speeds.
+>> +
+>> +maintainers:
+>> +  - Srinivas Neeli <srinivas.neeli@amd.com>
+>> +  - Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+>> +
+>> +properties:
+>> +  compatible:
+>> +    const: xlnx,tsn-endpoint-ethernet-mac-3.0
+>> +
+>> +  clocks:
+>> +    items:
+>> +      - description: GTX clock for transmitter logic and RTC
+>> +      - description: GTX 90-degree phase shifted clock for RGMII
+>> +      - description: Host RX FIFO clock
+>> +      - description: Host TX FIFO clock
+>> +      - description: Reference clock for IDELAY control
+>> +      - description: AXI-Lite register interface clock
+>> +
+>> +  clock-names:
+>> +    items:
+>> +      - const: gtx
+>> +      - const: gtx90
+>> +      - const: host_rxfifo
+>> +      - const: host_txfifo
+>> +      - const: ref
+>> +      - const: s_axi
+>> +
+>> +  ranges: true
+>> +
+>> +  '#address-cells':
+>> +    const: 1
+>> +
+>> +  '#size-cells':
+>> +    const: 1
+>> +
+>> +  xlnx,num-priorities:
+>> +    $ref: /schemas/types.yaml#/definitions/uint32
+>> +    minimum: 2
+>> +    maximum: 8
+>> +    description:
+>> +      Number of traffic classes (priorities) configured in the IP.
+>> +      This is an IP configuration parameter that determines the number of
+>> +      priority queues available for QoS scheduling. Traffic classes map to
+>> +      IEEE 802.1Q priority levels (0-7).
+>> +
+>> +patternProperties:
+>> +  "^ethernet@[0-9a-f]+$":
+>> +    type: object
+>> +    $ref: /schemas/net/ethernet-controller.yaml#
+>> +    unevaluatedProperties: false
+>> +    description:
+>> +      Endpoint MAC sub-node. Provides the host-side data path through the
+>> +      DMA channels described by its dmas / dma-names.
+>> +    properties:
+>> +      compatible:
+>> +        const: xlnx,tsn-ep-mac
+>> +
+>> +      reg:
+>> +        maxItems: 1
+>> +
+>> +      dmas:
+>> +        minItems: 2
+>> +        maxItems: 16
+>> +
+>> +      dma-names:
+>> +        minItems: 2
+>> +        maxItems: 16
+>> +        items:
+>> +          pattern: "^(tx|rx)_chan[0-7]$"
+>> +        allOf:
+>> +          - contains:
+>> +              pattern: "^tx_chan[0-7]$"
+>> +          - contains:
+>> +              pattern: "^rx_chan[0-7]$"
+>> +        description: |
+>> +          Names matching the entries in 'dmas', one per DMA channel and in
+>> +          the same order. TX channel names use "tx_chan<N>" and RX channel
+>> +          names use "rx_chan<N>", where N is 0..7. At least one TX and one RX
+>> +          channel are required. Example: "tx_chan0", "tx_chan1", ...,
+>> +          "rx_chan0", "rx_chan1", ....
+>> +
+>> +      tx-queues-config:
+>> +        type: object
+>> +        additionalProperties: false
+>> +        description:
+>> +          TX queue configuration node that maps IP priority queues to
+>> +          DMA TX channels. The TSN IP supports multiple priority queues for
+>> +          QoS scheduling. Each priority queue must be described exactly
+>> +          once and map to a distinct TX channel listed in dma-names. Two
+>> +          queues must not use the same TX channel. The mapping need not
+>> +          follow the channel numbering. For example, queue0 with
+>> +          xlnx,dma-channel-num set to 5 means priority queue 0 uses tx_chan5
+>> +          for data transfer.
+>> +
+>> +        patternProperties:
+>> +          "^queue[0-7]$":
+>> +            type: object
+>> +            additionalProperties: false
+>> +
+>> +            description:
+>> +              Each subnode represents a priority queue. The
+>> +              xlnx,dma-channel-num property specifies which DMA TX channel
+>> +              (tx_chan0 to tx_chan7) is connected to this queue for
+>> +              transmitting packets.
+>> +            properties:
+>> +              xlnx,dma-channel-num:
+>> +                $ref: /schemas/types.yaml#/definitions/uint32
+>> +                description:
+>> +                  DMA channel that transmits this priority queue, given as
+>> +                  the N of the tx_chanN entry in dma-names.
+>> +                minimum: 0
+>> +                maximum: 7
+>> +
+>> +            required:
+>> +              - xlnx,dma-channel-num
+>> +
+>> +        required:
+>> +          - queue0
+>> +          - queue1
+>> +
+>> +    required:
+>> +      - compatible
+>> +      - reg
+>> +      - dmas
+>> +      - dma-names
+>> +      - tx-queues-config
+>> +
+>> +  "^switch@[0-9a-f]+$":
+>> +    type: object
+>> +    $ref: /schemas/net/dsa/dsa.yaml#
+>> +    unevaluatedProperties: false
+>> +    description:
+>> +      Three-port Ethernet switch sub-node. Contains the switch fabric
+>> +      register window and the two per-MAC register windows. Each per-MAC
+>> +      window houses an MDIO controller and a PTP register block at fixed
+>> +      offsets.
+>> +
+>> +    properties:
+>> +      compatible:
+>> +        const: xlnx,tsn-switch
+>> +
+>> +      reg:
+>> +        items:
+>> +          - description: Switch fabric register window
+>> +          - description: MAC1 register window (includes MDIO and PTP)
+>> +          - description: MAC2 register window (includes MDIO and PTP)
+>> +
+>> +      reg-names:
+>> +        items:
+>> +          - const: switch
+>> +          - const: mac1
+>> +          - const: mac2
+>> +
+>> +      interrupts:
+>> +        maxItems: 1
+>> +
+>> +      interrupt-names:
+>> +        items:
+>> +          - const: ptp_timer
+>> +
+>> +      xlnx,max-learning-entries:
+>> +        $ref: /schemas/types.yaml#/definitions/uint32
+>> +        minimum: 256
+>> +        maximum: 1920
+>> +        default: 1920
+>> +        description:
+>> +          Maximum number of addresses the hardware address learning engine
+>> +          can learn on each network port (MAC1 and MAC2). This is the
+>> +          MAX_LEARNING_ENTRIES IP configuration parameter, and no register
+>> +          reports it. The endpoint port does not take part in hardware
+>> +          address learning.
+>> +
+>> +      ethernet-ports:
+>> +        type: object
+>> +        additionalProperties: false
+>> +
+>> +        properties:
+>> +          '#address-cells':
+>> +            const: 1
+>> +
+>> +          '#size-cells':
+>> +            const: 0
+>> +
+>> +          ethernet-port@0:
+>> +            type: object
+>> +            $ref: /schemas/net/dsa/dsa-port.yaml#
+>> +            unevaluatedProperties: false
+>> +            description:
+>> +              CPU port. Wired internally to the endpoint MAC sibling.
+>> +
+>> +            properties:
+>> +              reg:
+>> +                const: 0
+>> +
+>> +              phy-mode:
+>> +                const: internal
+>> +
+>> +            required:
+>> +              - reg
+>> +              - ethernet
+>> +
+>> +          ethernet-port@1:
+> port 1 and 2 look like the same schema other than reg. Please combine
+> them.
+>
+> Rob
 
-[Severity: Medium]
-Does the disable mask in XGMAC_MTL_ECC_CONTROL omit BIT(5) for the DMA
-descriptor cache ECC checker?
-
-XGMAC_DMA_ECC_INT_ENABLE defines XGMAC_DCEIE right after XGMAC_TCEIE, and
-dwxgmac3_dma_errors[] defines DCES/DAMS/DUES right after TCES/TAMS/TUES.
-In dwxgmac3_safety_feat_config(), the disable path leaves BIT(5) at its
-reset value of 0 while writing 0 to XGMAC_DMA_ECC_INT_ENABLE only masks
-correctable errors, so an uncorrectable or address-mismatch descriptor
-cache error could still assert the safety IRQ before stmmac_request_irq()
-or while the link is down.
-
-[ ... ]
-
->  #define XGMAC_MTL_ECC_INT_ENABLE	0x000010c8
-> +#define XGMAC_RXFCEIE			BIT(16)
->  #define XGMAC_RPCEIE			BIT(12)
->  #define XGMAC_ECEIE			BIT(8)
->  #define XGMAC_RXCEIE			BIT(4)
->  #define XGMAC_TXCEIE			BIT(0)
-
-[Severity: Medium]
-Should XGMAC_RXFCEIE be BIT(20) instead of BIT(16)?
-
-Every other enable bit in XGMAC_MTL_ECC_INT_ENABLE matches the 4-bit
-stride of XGMAC_MTL_ECC_INT_STATUS (TXCES at 0, RXCES at 4, ECES at 8,
-RPCES at 12), and dwxgmac3_mtl_errors[] maps bit 16 to SCES (MTL SGF GCL)
-and bit 20 to RXFCES (MAC RXF).  Writing BIT(16) when mrxfee is set
-enables SGF GCL correctable-error interrupts while leaving MAC RXF
-correctable-error interrupts masked.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/driver=
-s/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> index c43e8c597a09c..cd19210258fb3 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-[ ... ]
-> @@ -837,26 +839,113 @@ static int
->  dwxgmac3_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
->  			    struct stmmac_safety_feature_cfg *safety_cfg)
->  {
-[ ... ]
-> +	if (safety_cfg) {
-> +		/* 1. Disable and drain ECC interrupt sources */
-> +		writel(0x0, ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
-> +		writel(0x0, ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
-[ ... ]
-> +		value =3D readl(ioaddr + XGMAC_MTL_ECC_INT_STATUS);
-> +		writel(value, ioaddr + XGMAC_MTL_ECC_INT_STATUS);
-> +
-> +		value =3D readl(ioaddr + XGMAC_DMA_ECC_INT_STATUS);
-> +		writel(value, ioaddr + XGMAC_DMA_ECC_INT_STATUS);
-[ ... ]
-> +	} else {
-> +		safety_cfg =3D &all_safety_feats;
-> +	}
-
-[Severity: Medium]
-Does skipping the status drain when safety_cfg is NULL leave stale faults
-latched on link up for XGMAC and DT DWMAC5 platforms?
-
-All in-tree XGMAC and DT DWMAC5 platforms leave priv->plat->safety_feat_cfg
-as NULL, so stmmac_safety_feat_configuration(priv, true) enters the else
-branch in both dwxgmac3_safety_feat_config() and
-dwmac5_safety_feat_config() without draining the ECC, FSM, or DPP status
-registers.  Any fault latched after stmmac_hw_setup() starts MAC and DMA
-(or during an XDP-enabled link-down cycle where disable and drain were
-skipped) will immediately fire a safety interrupt on link up and can
-trigger a full adapter reset via stmmac_global_err().
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
-net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 39a65e9753ab9..472858e3588e8 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-[ ... ]
->  static void stmmac_mac_link_down(struct phylink_config *config,
->  				 unsigned int mode, phy_interface_t interface)
->  {
->  	struct stmmac_priv *priv =3D netdev_priv(to_net_dev(config->dev));
-> =20
-> +	if (!stmmac_xdp_is_enabled(priv))
-> +		stmmac_safety_feat_configuration(priv, false);
-> +
->  	stmmac_mac_set(priv, priv->ioaddr, false);
-
-[Severity: Medium]
-Does gating stmmac_safety_feat_configuration() on !stmmac_xdp_is_enabled()
-break safety lifecycle symmetry across XDP attach, detach, and close?
-
-stmmac_xdp_set_prog() cycles stmmac_xdp_release() and stmmac_xdp_open()
-without calling phylink_stop()/phylink_start() or touching safety
-registers.  If XDP is attached while the link is up, stmmac_xdp_release()
-frees IRQs and stmmac_xdp_open() re-registers them while safety interrupts
-remain armed and undrained, re-exposing the IRQ storm window; a subsequent
-close (__stmmac_release() -> phylink_stop() -> stmmac_mac_link_down())
-then skips disabling safety hardware before stmmac_free_irq().
-
-Conversely, if stmmac_hw_setup() runs while XDP is attached (such as on
-open, MTU change, resume, or reset), safety features are disabled and
-skipped on link up, and remain permanently disabled even after XDP is
-detached because stmmac_xdp_open() never re-enables them.
-
-[ ... ]
-
-> @@ -1199,6 +1221,9 @@ static void stmmac_mac_link_up(struct phylink_confi=
-g *config,
-> =20
->  	if (priv->plat->flags & STMMAC_FLAG_HWTSTAMP_CORRECT_LATENCY)
->  		stmmac_hwtstamp_correct_latency(priv, priv);
-> +
-> +	if (!stmmac_xdp_is_enabled(priv))
-> +		stmmac_safety_feat_configuration(priv, true);
->  }
-
-[Severity: Medium]
-Can stmmac_xdp_is_enabled() in stmmac_mac_link_up() and
-stmmac_mac_link_down() race with stmmac_xdp_set_prog()?
-
-phylink_resolve() invokes the link callbacks from a workqueue without
-rtnl_lock(), while stmmac_xdp_set_prog() updates priv->xdp_prog via xchg()
-under rtnl_lock() without stopping phylink.  Beyond the unmarked data race
-on priv->xdp_prog in stmmac_xdp_is_enabled(), there is a TOCTOU window
-where safety features are armed while IRQs are unregistered:
-
-CPU0                              CPU1
-stmmac_mac_link_up()              stmmac_xdp_set_prog(prog)
-  !stmmac_xdp_is_enabled() (true)   stmmac_xdp_release()
-                                      stmmac_free_irq()
-                                    xchg(&priv->xdp_prog, prog)
-  stmmac_safety_feat_configuration(priv, true)
-                                    stmmac_xdp_open()
-                                      stmmac_request_irq()  <-- armed IRQ
-
-The same window occurs on XDP detach between xchg(&priv->xdp_prog, NULL)
-and stmmac_xdp_open() calling stmmac_request_irq().
-
-[ ... ]
-
-> @@ -3099,6 +3124,9 @@ static bool stmmac_safety_feat_interrupt(struct stm=
-mac_priv *priv)
->  {
->  	int ret;
-> =20
-> +	if (!priv->dma_cap.asp)
-> +		return false;
-> +
->  	ret =3D stmmac_safety_feat_irq_status(priv, priv->dev,
->  			priv->ioaddr, priv->dma_cap.asp, &priv->sstats);
-
-[Severity: Medium]
-Can draining safety status registers from stmmac_mac_link_down(),
-stmmac_mac_link_up(), or stmmac_resume() race with
-stmmac_safety_feat_interrupt() running in IRQ context?
-
-Those paths call stmmac_safety_feat_configuration() while safety IRQs are
-registered and active, with no IRQ-safe lock or synchronize_irq()
-serializing them against the safety ISR:
-
-CPU0 (phylink_resolve)            CPU1 (<hardirq>)
-                                  stmmac_safety_feat_interrupt()
-                                    readl(MTL_SAFETY_INT_STATUS) -> error
-stmmac_mac_link_down()
-  stmmac_safety_feat_configuration(..., false)
-    readl/writel(MTL_ECC_INT_STATUS)  <-- clears detail status
-                                    handle_mtl_err()
-                                      readl(MTL_ECC_INT_STATUS) -> 0
-                                    stmmac_global_err()  <-- reset, no log
-
-Conversely, CPU0 can drain a W1C status register before CPU1 reads the
-summary status, silently suppressing stmmac_global_err() recovery.  Without
-synchronize_irq(), an in-flight safety ISR can also still run
-stmmac_global_err() after stmmac_mac_link_down() returns.
-
-[ ... ]
-
-> @@ -3734,8 +3751,10 @@ static int stmmac_hw_setup(struct net_device *dev)
->  			return ret;
->  	}
-> =20
-> -	/* Initialize Safety Features */
-> -	stmmac_safety_feat_configuration(priv);
-> +	/* Disable and drain FuSa HW before IRQ registration to prevent
-> +	 * a default-enabled safety IRQ storm during request_irq().
-> +	 */
-> +	stmmac_safety_feat_configuration(priv, false);
-
-[Severity: Low]
-The commit message states this call is added at the end of
-stmmac_hw_setup(), but it remains mid-function before stmmac_mac_set(...,
-true) and stmmac_start_all_dma().  Should it be moved to the end of
-stmmac_hw_setup() so any fault latched during MAC and DMA startup is also
-drained before stmmac_request_irq(), or should the commit message be
-updated to match?
-
-> diff --git a/include/linux/stmmac.h b/include/linux/stmmac.h
-> index 528da651ed7f0..dda37b711eb21 100644
-> --- a/include/linux/stmmac.h
-> +++ b/include/linux/stmmac.h
-> @@ -159,15 +159,17 @@ struct stmmac_txq_cfg {
->  };
-> =20
->  struct stmmac_safety_feature_cfg {
-> -	u32 tsoee;
-> -	u32 mrxpee;
-> -	u32 mestee;
-> -	u32 mrxee;
-> -	u32 mtxee;
-> -	u32 epsi;
-> -	u32 edpp;
-> -	u32 prtyen;
-> -	u32 tmouten;
-> +	u32 mrxfee;   /* XGMAC3: enable MAC RXF memory ECC */
-> +	u32 hdmaee;   /* XGMAC3: enable HDMA memory ECC */
-> +	u32 tsoee;    /* enable TSO memory ECC */
-
-[Severity: Low]
-Because this commit carries Fixes: 5c2215167d12 ("net: stmmac: Add driver
-support for common safety IRQ") for stable backporting, should the
-unrelated changes be split out into separate patches?
-
-Adding mrxfee and hdmaee to struct stmmac_safety_feature_cfg (with no
-in-tree XGMAC callers), exposing six new ethtool -S counters in
-dwxgmac3_mtl_errors[], and fixing XGMAC_RCWE handling in
-dwxgmac3_handle_mac_err() are independent of the safety IRQ storm fix;
-the new fields and ethtool -S counters belong in net-next rather than a
-Fixes-tagged patch.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-stmmac-saf=
-ety-fixes-v7-0-389c805d33e1@oss.qualcomm.com?part=3D2
