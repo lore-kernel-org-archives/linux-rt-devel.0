@@ -1,70 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797628322;
-	b=Ud3VZvDLwGch2pCwBVgJls9vaXcp2KITk8+Tkym5CfLKZuP2e5ehvy6oqejg/GMrYAgi
-	 3zzdVauCIpwuCwtyPvHIYYTOq7TPjDZc5FzluqV60MI5d+ytOalUAteeJ0HHdR5QtQ7sq
-	 dRaBfmoPHpcXcw6IeMkn+Vckf54HnnBqkPobI/OmrWWOJgafPzcE0IapwW2suUHnc3mUl
-	 yOgQZBW8LbPS/pJ2nLiBg8kpRQrahNRwoTe/g0rAaRsHkuNsgOR+BogkrG/VCY0ouRuLK
-	 C/KWDu5koTnzjwRfKiHlS++ddAy+hGu5X8OW3sQbmGOdgHGPcFjgaTozmg7klhj0RkA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797628322;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nx4KdT4mtdvsaUkGy5/Q4TYMzreq0oABpRYxt59Tm3k=;
-	b=NjygS8q7/aCEEdxXg2HRbLIQGLWJAIuFA9VZm9CbrUFgWnmch/AGNEn67pxMjN2UJ0Il
-	 DRZSqUI3SfiW1b7qqi7N1yledVbExPDOt2SDGblrDCTcEiXCeeQPX7RGfMYxd2fzPWx3r
-	 0VgE5NrEbVIwVCzGvTM0ECoBNHFFfA63xbMNZeLoOb1IdaIqycdmhXBdlbKqkUL0Z7apK
-	 HG5PLk1N9JaLQCQCCKhZ6LkvplOR/mJUIeqLl/YKP2WHZ+5tNc0s+LKvcjSzhhNc5QW8v
-	 cItvdxESZuSq79P9O0v5rE6cOKqd2XPccfjz+SbJcPfLnRx67zeti7MRn7riloqXL0A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.74
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797630232;
+	b=QmwGcCil9Swr64vOLs+wfkG1Vv2ajxuZ7fMh+QtZcDsQqtaES79JYrdTIazFtwxV7CT7
+	 bwpox6mvRBiwJ06B7/saZLPYRqnOtVwavls7jfKVJtwnOyI/Tmv3zTTujPUpVzYwEHQYQ
+	 A6HmzJBo8ay2qqgArqQlYCwQLJWy4O+FCGe+6zvtLsOdzqG16dXjG38FWwMZBjeIKneFf
+	 0hk+riHmkR+u8eO6D/He03svjoZmc4Y91NRqj+121Z0dRFdrY2zi3BMZOgnGTEeNcBQ6v
+	 3Apsjh3yw3UCIKLE5hoYYvu1nntznu2dkQgPtJHZbl6wEu28s9EsFPs3T7UuhMe3sOA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630232;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=hCP0I35ZIp2e73mn8k/WBaLfIWowJnZE0EWkt78jUok=;
+	b=MIsyRKLJIPBDmRh22IXTm/GB7CceQ/tiKmzXL6x3eCertbvJMGmzV1O+/V98m64gVm1y
+	 FqBcjjc4V5dnwCTnulvGnPIdwC3pDx6tYwgfPRDhI64di3g7Gdy4hgCdJXwK9PF2lAnvp
+	 pAdfI72i/8Dg50evXCMOttNyJNEEL7AQxJJbMbxAKqvczfFHl7tooPX8NtFgbg2U1Y6IV
+	 6J2nTllCACFeUgL/GfSiksCHJTgILIckaCEYr0sMg4LIyI3pI3eHwSNwX+/ZJMOH3p4Kn
+	 cIGkOzByB/K1ID1/BuJtzuTahtUaGSYUDL4E+GozBtO12yGacv4/Tn0T5AX/pa4kHjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=m6TNgFwR;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=RtLV4ov5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.74
+Received: from YQZPR01CU011.outbound.protection.outlook.com (mail-canadaeastazon11020074.outbound.protection.outlook.com [52.101.191.74])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41576606A333
-	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 21:11:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41576606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63397606A32E
+	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 21:43:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63397606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=m6TNgFwR
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=RtLV4ov5
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mfquMHw0cfzIkdUa1+8rUraW+p/gtohHNd1+3ajxfNX2kBYompE8waiJ9k6+guk4yN0AjNYOI7T8nVARng/0YrdSIwj50pvskcdnoSY8SIv1fTG5O1AzkKdoApj9yuS/KujwwGXoEX5v9seP8pHjJx0g3Kh4YNnZl4RuPWoYHSlcGoAoHseDSzAYgmu/b5XruGBF61yyBpjo3965fuUNWIaBqngBiHnmyTZ/1c8UtGWyz+4gNEKAt3jKLxbmjbockR0n9Kc0BQZWoR403iROZDLhEKh3MAiBuCgIGOysMSUWkwPotHP1S3+bG7xKeoJnN9dG8cDGcFZuYpmCkpZSvQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=hCP0I35ZIp2e73mn8k/WBaLfIWowJnZE0EWkt78jUok=;
+ b=DnKq+N4zQrgauIj6FVHLLUZv3hPbrnhajbR6rO5yt15u652H8BXuyMPtQisXL8skf1Hoe7VHbFXpqZHcllOT+FWd8ZSkBkLzsRCPIeaNrW+d+tsE83D8DyhZF4KLIJYl7PZasIZ0QEQvA4/htsVGDmGf2K1vJeKYiIDvTjMTBsJ1kPZTnVQ34+ES+MWbe27UAtMSQm7WIPz5vIU4M1oowpviBtiJluvXhcaBbMYQi65tRoVOqNzkFQe4JUle/lTX7E3OKtHJllGw8aggKtj+RKFyoCtWVfxwiFU6bBE/FmYpsHjlCGEmr6t3jN/ssomjK6pPhRhtMGONMIZFKKk5VA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797628314;
-	bh=nx4KdT4mtdvsaUkGy5/Q4TYMzreq0oABpRYxt59Tm3k=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=m6TNgFwR/pgEtRLoH35PWQ+ZvtU5N4sX659LzmNceb8eyqj/HYnJzPKHToEbAWI/P
-	 fD9yxVoUH6OLTYvN/p663vTGRgmAaNZLh7qlpsyrKzBAkud0qTC18CCUhL0r0VMlxH
-	 e+SuvW0wpFSeuY1NxbiPhjTPXrItMWNjTD7OpoHENLX60u+ecmEq+krGa2IPE3iEHJ
-	 +5uGj29DmwNu1eBmJFi2e/Zhq5ZULpKRdk+dBi8VQi5nfolzXl045mGQNNwkx4J42s
-	 QVN6kw3/Lxw8X7qixFteUEH5HgtmfgiLpQP/3zc/64q++oV11GIkN6OwXWCv220BiA
-	 941T/QrxLO5Fw==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrgMG25gJzhTC;
-	Fri, 18 Dec 2026 16:11:54 -0500 (EST)
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=hCP0I35ZIp2e73mn8k/WBaLfIWowJnZE0EWkt78jUok=;
+ b=RtLV4ov5QaJf7bOxjMnllOllKKN3qfCaBaRER0ZFlZMptolxdClW/q+S4dXWfj1n4qi0//ZweiaEmcPzYZIoViSdKv8WU4AdXcImhCcFpJjZFZ6dgfXr9EWD/xtucLMWn8ORXu8x30x9K9zRdwoC1UYPPBQKwr/VUUjZ9P0rOHFyHMl90GwhjGMzNG8ZMfKo9+CjKPKA7ojoj9oDUboB8fjXxbrCi5nFKyxlCG243aGkfSqCtIulqW5udUvE8c6jOrYcEaH6ndsNrPPtjTRSvVbBVQven4OdOcL6rn6CDOvGrNh/W43rKTiE8IT/4sHmvlyKPfYtxVoNiJXWZB/yUw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YT2PR01MB8150.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:b1::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 21:43:47 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 21:43:47 +0000
+Message-ID: <d0743337-1839-49d3-a536-9cfeb271a91a@efficios.com>
+Date: Fri, 18 Dec 2026 16:43:46 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/8] locking/rtmutex: Stop spinning on the owner when
+ the waiter is woken
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com, will@kernel.org,
+ boqun@kernel.org, longman@redhat.com, rostedt@goodmis.org,
+ clrkwllms@kernel.org, dvhart@infradead.org, dave@stgolabs.net,
+ andrealmeid@igalia.com, shuah@kernel.org, juri.lelli@redhat.com,
+ linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ linux-kselftest@vger.kernel.org
+References: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
+ <20261217184253.949709-2-mathieu.desnoyers@efficios.com>
+ <20261218150249.jBh7NvQt@linutronix.de>
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: juri.lelli@redhat.com,
-	peterz@infradead.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	mingo@redhat.com,
-	will@kernel.org,
-	boqun@kernel.org,
-	longman@redhat.com,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	linux-rt-devel@lists.linux.dev
-Subject: [RFC PATCH 11/14] sched/deadline: Boost an owner throttled after its waiter blocked
-Date: Fri, 18 Dec 2026 16:11:48 -0500
-Message-ID: <9d5478c8b7357c576166bb32eb6caa1f95ae43c9.1797623146.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1797623146.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797623146.git.mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <20261218150249.jBh7NvQt@linutronix.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT4PR01CA0391.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:108::9) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -74,403 +104,102 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT2PR01MB8150:EE_
+X-MS-Office365-Filtering-Correlation-Id: 167d5d8a-c9a9-4aba-672e-08df5d4ffeeb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|18002099003|22082099003|10067099003|261102123227099003|261021121427099003|261028144727099003|261026140227099003|261022105027099003|261009223027099003|4143699003|56012099006|5023799004;
+X-Microsoft-Antispam-Message-Info:
+	uhq7Ey20DY/oF4XyQauzgAYmUG8c4qIsQwkg4hIajlACDFrA5ehHRtHcHzQ2AdVNDaZPfMkJtXdFOGunq9VSvoU91paPx9j4JpLq6lYpDU1YXhRkJyraR7HFDZkwotbqznjY9hGcwyR6TLNfN6y7LcRxMTayXvy/HvdadvQhnaIqxWtFXcwQZYjCzrRirecJ0q/H8NWx4ZffiziWSFxe9A4pAQdtiTyTwL9agLbmLGvRjqTo7LNF+D3utLWXQiMaYuMbt1wNewSC7l+fmmfKFdLx2SmdgERO7ZTfjfn6xFuBCjmX/XU4llj56w0byAZBAbedp2Gf+sZdpUTUQCKT355I8f58TqeSrzqpJ+iG8umPKLydH1j1p0zsnH82+YN8JGm93MkP3gZngkXmZIFaq0spzrJa7enTVQ6i5faA++UjiiBSJQvvdY2hucCE1mF9Mk88JXPV5T78UW+sosy5Ur96NAEds/i9KyXmh9cDto/KdWw/qe3u233NZwu79xtoNtZORACaYu3J00wVhlUXxlZfZWgubeXhjYxjxiImZPHsHr8b2gd6xncNBrCVDmd0dPwhFyo8czgKBXp9IP1LFwhxG9T83/pkyFgoKn5eq28=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(261022105027099003)(261009223027099003)(4143699003)(56012099006)(5023799004);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?L0hxVTMzaDFIbE1IZEhkZERYT1JneGduNzA1UW05amZLRXRZTkNvS05qT2l1?=
+ =?utf-8?B?WWRTaFFmNThMRklXRGJubTBtNEx0OW5PaU9SdVdSYUd6NGx4Vm1DUHV6SjYx?=
+ =?utf-8?B?Sy92QU9hekRvQjNTWEdVVFdYTEg1YUtRSEZEbjBIaTdNbUFkaVZCbXNqVkxi?=
+ =?utf-8?B?UzloM1cxcG42SzVCYUZNaHRyMmZFS2Y4emdDdXl2bGxuSVBhT1ZIblhSeklS?=
+ =?utf-8?B?VkJUVEsva2JMVjhYSGhBQUVkZXNxd1llaE45U3B2OUQxMzBUUkVWdGJwcUxG?=
+ =?utf-8?B?VzYzbXZVZGtaQzUvQzkreW5VNG5aa1VSNDFwNjk0NjU1OEtqMVFtOW1jeEFv?=
+ =?utf-8?B?SnJ5SjJPOGFXYi9IY0w0NlRta1g3Q0ZtQXk0MFZpRDdtMitNSng0bjdxV1ZJ?=
+ =?utf-8?B?ekRqaURmWWZzcG1kZ2JUOEFtZTNJMW85aEVUb3ZvR2lIY3hIVVZqVWhibThI?=
+ =?utf-8?B?TkNPMUxzQ1VZZGtyTUV1aDZKYmQrNzdmUzJ6NitJTWw5MVhIU2FaRnRFaDdk?=
+ =?utf-8?B?ZldFdEFJTVd3dUVQNURsRUovMUZUQ21UTEhDSmh6QmdQZzR4SjFDcFN6YzBH?=
+ =?utf-8?B?T0xlK0xIa2Q4Y3JNbEprZGp0NWFHSThDVGxHUnM2dzFzS1pYQ1F2V0RWNEhH?=
+ =?utf-8?B?RXI0ODZhMFE4aDBrd2k4RHVTbHF1NkRaWmZEdHQ2NGsxem11RDVxc0hOQXZ2?=
+ =?utf-8?B?MFA4REhMcDhqVlRxeHNIN3BlNW1zWGp3MkFHWm8zYTdlUEpTSnZSamMvZlY2?=
+ =?utf-8?B?TEVhVnZZSEhpczR3aTZaNFhzeTVZMSsyZEtlaHBpL29jV050THBtbVJad3pY?=
+ =?utf-8?B?YXhyQjBLbldNNjlrbmwrZGpJYzRPYWUydHFhR2ptOVU4REhrSFU5bzExcnlO?=
+ =?utf-8?B?a25IcWdpVUh3bUdFc21ueVBGT3RIRlFJV0dsTkFFRlJtRVVlWkFTSGRybmlR?=
+ =?utf-8?B?TFVyMTNJbnE1cUNseXlwM2Vad3dUT0EyUnBSZ1hoMWdEK3l6TnBiUGxVSGdP?=
+ =?utf-8?B?eWJ3eHFuM0ZtWFkyeU82d2F4VGZReWxsNys5QnFJMFRjcVpBUFNabFRLRWY0?=
+ =?utf-8?B?bjFJalQ1QWFiUFVqaVFUZ2ZFNGRCVmpxRDR1R29CNkJIYUVJTjBpVTZVeGkr?=
+ =?utf-8?B?a290MUFwV3pPNHVyZjNtK1lPckpVcUdSY21iY09SWXduQkNTYjM1b3cveVZZ?=
+ =?utf-8?B?TEJMNFNHSlJ0VTJscHBrUXkvbThGNDNlV3g5TlF6QlNPeGljU29TN2svd1hX?=
+ =?utf-8?B?L3JrKzkwUmxHK3d1U05KVm1DUUlGc0dtYmxuVGlpZ3ZNanI4WGhEYTZqUm1n?=
+ =?utf-8?B?Y2dRaU9Gbm1aMEc4TzVBSlZBWEd6ZEdVY09DQXJ1NVdnQjZnUGJrOXhtNlBH?=
+ =?utf-8?B?c0t4Y2x1a1ArUmZQNjR6Y2dIcXlUQzVkaGZyQnNaQlhQWC9qZ3VmbjJNTGxF?=
+ =?utf-8?B?ZXlCbm9OWWFwYW85QWdISkFPWDQvN1FUZGZUMnJFUjJqeittckVKNzFWRGN3?=
+ =?utf-8?B?NGpUZGVaS3hodEs3SUxvTFVMTGh1ZmRJNG9sS3hkQjdEN2NXWXNlMUZsRTVY?=
+ =?utf-8?B?QnR5dUZtQ3R1VmN4UmFSWUpBdmt4L0grRlJiZWVZcGo0NCtFNmhwZ2pTVkNT?=
+ =?utf-8?B?Yk9uSEtkbGF4Z2R6dDIvYkV3VnRmNThFQzNwRnlleG5LUUltcVlkWkE0T0x2?=
+ =?utf-8?B?YWQ3U1Z3WDNBSlpuM25waDVOZ1d6WVAvenFyTWlzL3lCRlNRbXVvRmRyRFVJ?=
+ =?utf-8?B?ZHQ0NlNiSUs0M21yVmxaRFFxaHRvRnphdFZwcmVXUk1hZmhPNVdtNmRJUjVa?=
+ =?utf-8?B?ZFhUL2hGVEtNZkh3K2tPOVo4aDN4WWhQNFEvRHpGWld0N2hzOGN0dnMrclE2?=
+ =?utf-8?B?QWY4T0tESXZNUHFZbytGdVA2UkRodVJnNWpYOGllUWFLSDh3blRFL2RQb254?=
+ =?utf-8?B?MVQwZHREZTJ0TW1tRzdRZURPeTh6UWZkY2VCNHRUbHp5R1AzdU9VaFM3YndG?=
+ =?utf-8?B?ekNwcmdLMmk2cEpaWThxNVdIZDZBeC8xZThhNzZONVVHWXdBSm1DN0k0MU1m?=
+ =?utf-8?B?WVl3aWFnQ3NETHRZMWFKSHJtd200dldueUpsN2ZpdGJjSEVSV3Y2RjBJVkQ0?=
+ =?utf-8?B?Y1Z1dkYvSkgvRitoK3ZWNjM2WWkvUXlJWThIUlJHV2d5eFZMTEVNQkZBY09E?=
+ =?utf-8?B?Vi9nVXNTeDJUeUtpVCtzQ1EzUGtHVHVHRDhzajRUejR2dFc2OStJYlIrRnF5?=
+ =?utf-8?B?UnRkZWlBU2ZVU1pXRXlUMlFpOUREL1haR0N2ZThiQ0MxYmV2czM2NnRYckgx?=
+ =?utf-8?B?R3V6Ti9RWnBNSHczN1lscThyTmNCOStFSEoyQzNPa2lEcC9WOXN4MERJZzNL?=
+ =?utf-8?Q?DDNirbYcakvjTKqs=3D?=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 167d5d8a-c9a9-4aba-672e-08df5d4ffeeb
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 21:43:47.1292
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +QWS5T4yD+xe+h1bKKEaNdM1MWhcHoAPlrAG7J9hbAsjRGn6i0K/Z3qh5+SIGXUNFiF1BVjW0I3DMw31oaPc6NetIPvWU9VkB7o2AarD5/k=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT2PR01MB8150
 
-"sched/deadline: Boost an owner that cannot run on its own
-reservation", earlier in this series, boosts a throttled owner when a
-waiter blocks, leaves or changes. But the owner can be throttled after
-its waiter blocked:
-- its runtime runs out;
-- an enqueue throttles it in its constrained gap;
-- sched_setattr() throttles it until it repays its debt.
-Nothing calls rt_mutex_setprio() then. The waiter waits for the owner's
-next period, and can miss its own deadline.
+On 2026-12-18 10:02, Sebastian Andrzej Siewior wrote:
+> On 2026-12-17 13:42:44 [-0500], Mathieu Desnoyers wrote:
+>> +            /* If became running, trylock again or abort (signal/
+>> +             * timeout)
+>> +             */
+>
+> If you are going to repost it, you could think about making it a single
+> line or a proper multi line comment.
 
-Fix this by asking for a boost at these throttles, with the new
-dl_request_owner_boost(). rt_mutex_setprio() needs the owner's
-pi_lock, which nests outside the rq lock held there. So
-dl_request_owner_boost() queues a hard irq_work. The work calls the new
-rt_mutex_adjust_owner(), which boosts the owner from its top waiter
-under the pi_lock, if dl_waiter_boosts() says so. A call to
-rt_mutex_setprio() that boosts nothing would still dequeue and enqueue
-the owner, and that enqueue can throttle it.
+The next version will put your comment on a single line:
 
-The rtmutex code also asks, without the rq lock:
-- In try_to_take_rt_mutex(): the tick can throttle a task in the slow
-  path of a lock, before it has waiters. It can still take the lock,
-  and get waiters.
-- Where a task stops waiting on a lock without taking it.
-  rt_mutex_adjust_owner() skips an owner that waits on another lock,
-  since a new donor would need a chain walk.
-A throttle after a yield does not ask: the owner gave up its runtime.
-
-One case stays open. An owner throttled while it waits on another lock
-cannot run to take that lock. Its own waiters wait for its next period.
-
-On a CPU going offline, the __balance_callbacks() at the end of
-rt_mutex_setprio() runs balance_push(). balance_push() queues the
-per-CPU push_work, and expects one call per switch-in. The irq_work can
-interrupt the tail of a switch-in, and would queue push_work twice.
-balance_push() now returns in hard interrupt context. The next
-__schedule() does the push.
-
-dl_owner_boost_work() can drop the last reference on the task that
-holds the irq_work, before irq_work_single() is done with it. This is
-safe because put_task_struct() frees the task through call_rcu(), since
-commit 8671bad873eb ("sched: Do not call __put_task_struct() on rt if
-pi_blocked_on is set"), in v6.17. A backport needs that commit.
-RT_MUTEXES now selects IRQ_WORK, which is only built by default on SMP.
-
-"selftests/sched: Test more deadline boosts in deadline_bw_test", later
-in this series, lists the cases that fail without this patch.
-
-Fixes: 2d3d891d3344 ("sched/deadline: Add SCHED_DEADLINE inheritance logic")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org # 6.16.x and older: 8671bad873eb: sched: Do not call __put_task_struct() on rt if pi_blocked_on is set
-Cc: stable@vger.kernel.org
----
- include/linux/sched.h        |  6 +++
- include/linux/sched/rt.h     |  4 ++
- init/Kconfig                 |  1 +
- kernel/locking/rtmutex.c     | 27 ++++++++++
- kernel/locking/rtmutex_api.c | 27 ++++++++++
- kernel/sched/core.c          |  9 ++++
- kernel/sched/deadline.c      | 95 ++++++++++++++++++++++++++++++++++++
- kernel/sched/sched.h         |  5 +-
- 8 files changed, 172 insertions(+), 2 deletions(-)
-
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 51520d723ebb..45c90fed4c89 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -26,6 +26,7 @@
- #include <linux/mutex_types.h>
- #include <linux/plist_types.h>
- #include <linux/hrtimer_types.h>
-+#include <linux/irq_work_types.h>
- #include <linux/timer_types.h>
- #include <linux/seccomp_types.h>
- #include <linux/nodemask_types.h>
-@@ -857,6 +858,11 @@ struct sched_dl_entity {
- 	 * to (the original one/itself).
- 	 */
- 	struct sched_dl_entity *pi_se;
-+	/*
-+	 * Queued when the task, an rt_mutex owner, can no longer run on its
-+	 * own reservation: see dl_request_owner_boost().
-+	 */
-+	struct irq_work			boost_work;
- #endif
- 	/* See @dl_bw_def in the comment above @dl_bw_cpu. */
- 	bool				dl_bw_def;
-diff --git a/include/linux/sched/rt.h b/include/linux/sched/rt.h
-index 922935cc3383..7be8f196a2fb 100644
---- a/include/linux/sched/rt.h
-+++ b/include/linux/sched/rt.h
-@@ -66,6 +66,10 @@ static inline struct task_struct *rt_mutex_get_top_task(struct task_struct *p)
- }
- extern void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task);
- extern void rt_mutex_adjust_pi(struct task_struct *p);
-+extern void rt_mutex_adjust_owner(struct task_struct *p);
-+extern void dl_request_owner_boost(struct task_struct *p);
-+extern bool dl_owner_needs_boost(struct task_struct *p,
-+				 struct task_struct *pi_task);
- #else
- static inline struct task_struct *rt_mutex_get_top_task(struct task_struct *task)
- {
-diff --git a/init/Kconfig b/init/Kconfig
-index c8a7cfa60a6e..89a612e11668 100644
---- a/init/Kconfig
-+++ b/init/Kconfig
-@@ -2116,6 +2116,7 @@ source "arch/Kconfig"
- config RT_MUTEXES
- 	bool
- 	default y if PREEMPT_RT
-+	select IRQ_WORK
- 
- config MODULE_SIG_FORMAT
- 	def_bool n
-diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
-index 6da00a3e2e95..680413414432 100644
 --- a/kernel/locking/rtmutex.c
 +++ b/kernel/locking/rtmutex.c
-@@ -1098,6 +1098,20 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
- 	return ret;
- }
- 
-+/*
-+ * Ask for a boost of @task, a deadline task with a deadline top waiter.
-+ * @task can be throttled already. Its throttle is only read under the
-+ * rq lock, so leave the check to the irq_work of
-+ * dl_request_owner_boost(). The caller holds the pi_lock of @task.
-+ */
-+static __always_inline void rt_mutex_ask_dl_boost(struct task_struct *task)
-+{
-+	lockdep_assert_held(&task->pi_lock);
-+	if (dl_prio(task->normal_prio) && task_has_pi_waiters(task) &&
-+	    dl_prio(task_top_pi_waiter(task)->pi_tree.prio))
-+		dl_request_owner_boost(task);
-+}
-+
- /*
-  * Try to take an rt-mutex
-  *
-@@ -1207,6 +1221,13 @@ try_to_take_rt_mutex(struct rt_mutex_base *lock, struct task_struct *task,
- 	 */
- 	if (rt_mutex_has_waiters(lock))
- 		rt_mutex_enqueue_pi(task, rt_mutex_top_waiter(lock));
-+	/*
-+	 * @task took the lock ahead of the remaining waiters, so none of
-+	 * them has a higher priority. A deadline task can still need a
-+	 * boost: it can be throttled already. Its throttle found no waiter,
-+	 * or it waited on this lock then. Ask for the boost again.
-+	 */
-+	rt_mutex_ask_dl_boost(task);
- 	raw_spin_unlock(&task->pi_lock);
- 
- takeit:
-@@ -1290,6 +1311,7 @@ static int __sched task_blocks_on_rt_mutex(struct rt_mutex_base *lock,
- 			raw_spin_lock(&task->pi_lock);
- 			rt_mutex_dequeue(lock, waiter);
- 			task->pi_blocked_on = NULL;
-+			rt_mutex_ask_dl_boost(task);
- 			raw_spin_unlock(&task->pi_lock);
- 			return res;
- 		}
-@@ -1594,6 +1616,11 @@ static void __sched remove_waiter(struct rt_mutex_base *lock,
- 	scoped_guard(raw_spinlock, &waiter_task->pi_lock) {
- 		rt_mutex_dequeue(lock, waiter);
- 		waiter_task->pi_blocked_on = NULL;
-+		/*
-+		 * The task stops waiting. If it owns a lock with waiters and
-+		 * was throttled meanwhile, no boost could reach it then.
-+		 */
-+		rt_mutex_ask_dl_boost(waiter_task);
- 	}
- 
- 	/*
-diff --git a/kernel/locking/rtmutex_api.c b/kernel/locking/rtmutex_api.c
-index 1ba8a9811d3f..d5a04ef11f90 100644
---- a/kernel/locking/rtmutex_api.c
-+++ b/kernel/locking/rtmutex_api.c
-@@ -539,6 +539,33 @@ void __sched rt_mutex_adjust_pi(struct task_struct *task)
- 				   next_lock, NULL, task);
- }
- 
-+/*
-+ * Boost @task from its top waiter, as rt_mutex_adjust_prio() does when a
-+ * waiter changes. dl_request_owner_boost() queues this call when @task, a
-+ * deadline owner, can no longer run on its own reservation. The pi_lock
-+ * of @task keeps its pi_waiters, and so its top waiter, in place.
-+ *
-+ * Leave @task alone if it waits on another lock, with pi_blocked_on set.
-+ * A new donor would then need a chain walk from @task, and this runs in
-+ * hard interrupt context. The rtmutex code asks again when @task takes
-+ * that lock or stops waiting on it. If @task is throttled before then,
-+ * it cannot run to take the lock, and its waiters wait for its next
-+ * period.
-+ */
-+void rt_mutex_adjust_owner(struct task_struct *task)
-+{
-+	unsigned long flags;
-+
-+	raw_spin_lock_irqsave(&task->pi_lock, flags);
-+	if (!task->pi_blocked_on && task_has_pi_waiters(task)) {
-+		struct task_struct *pi_task = task_top_pi_waiter(task)->task;
-+
-+		if (dl_owner_needs_boost(task, pi_task))
-+			rt_mutex_setprio(task, pi_task);
-+	}
-+	raw_spin_unlock_irqrestore(&task->pi_lock, flags);
-+}
-+
- /*
-  * Performs the wakeup of the top-waiter and re-enables preemption.
-  */
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index b5ef8b043d10..9cab0b54c0c2 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -8792,6 +8792,15 @@ static void balance_push(struct rq *rq)
- 	if (!cpu_dying(rq->cpu) || rq != this_rq())
- 		return;
- 
-+	/*
-+	 * push_work is per CPU: run once per switch-in, from __schedule().
-+	 * A hard interrupt can call rt_mutex_setprio() in the tail of that
-+	 * switch-in: see dl_request_owner_boost(). Leave the push to the
-+	 * next __schedule(), which finds the callback installed above.
-+	 */
-+	if (in_hardirq())
-+		return;
-+
- 	/*
- 	 * Both the cpu-hotplug and stop task are in this case and are
- 	 * required to complete the hotplug process.
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 3a3d17e4886b..46f394cfd699 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -582,6 +582,82 @@ void dl_boost_check_donor(struct sched_dl_entity *dl_se)
- 	dl_se->dl_boost_granted = 1;
- 	dl_boost_donor_period(dl_se);
- }
-+
-+/*
-+ * Run as the irq_work that dl_request_owner_boost() queued, and drop the
-+ * reference that it took. That can be the last one. irq_work_single()
-+ * still writes the work, in the task_struct, after this returns. This is
-+ * safe: put_task_struct() frees the task through call_rcu(). A hard
-+ * irq_work runs with interrupts off, so no grace period can end before
-+ * irq_work_single() returns.
-+ */
-+static void dl_owner_boost_work(struct irq_work *work)
-+{
-+	struct task_struct *p = container_of(work, struct task_struct,
-+					     dl.boost_work);
-+
-+	rt_mutex_adjust_owner(p);
-+	put_task_struct(p);
-+}
-+
-+/*
-+ * Ask for a boost of @p, an rt_mutex owner that was just throttled.
-+ * rt_mutex_setprio() did not boost @p when its waiters blocked, because
-+ * @p could still run on its own reservation then. It is called again
-+ * only when a waiter changes. The rtmutex code also asks, when @p gets
-+ * waiters, or stops waiting on another lock: @p can be throttled
-+ * already. A throttle after a yield does not ask: the task gave up its
-+ * runtime, and waits for its next period with its waiters.
-+ *
-+ * rt_mutex_setprio() needs the pi_lock of @p, which nests outside the rq
-+ * lock that the caller holds. So queue an irq_work, which calls
-+ * rt_mutex_adjust_owner() after the rq lock is released. The irq_work is
-+ * hard: on PREEMPT_RT, other irq_work runs in a kthread, which the
-+ * deadline tasks would delay.
-+ */
-+void dl_request_owner_boost(struct task_struct *p)
-+{
-+	if (is_dl_boosted(&p->dl) || !p->dl.dl_runtime)
-+		return;
-+	/*
-+	 * From a throttle, the read of pi_waiters is racy: the work tests it
-+	 * again under the pi_lock. A waiter that this test misses is added
-+	 * under that pi_lock after it. Its path then asks for a boost, or
-+	 * calls rt_mutex_setprio(), and either takes the rq lock that the
-+	 * caller holds. Under that lock, the throttle is seen.
-+	 */
-+	if (data_race(RB_EMPTY_ROOT(&p->pi_waiters.rb_root)))
-+		return;
-+	get_task_struct(p);
-+	if (!irq_work_queue(&p->dl.boost_work))
-+		put_task_struct(p);
-+}
-+
-+/*
-+ * Return true if the waiter @pi_task must boost @p, an rt_mutex owner.
-+ * Return false unless both are deadline tasks and @p is not boosted.
-+ * The caller holds the pi_lock of @p, so that rt_mutex_setprio() can
-+ * follow with the same top waiter. A call to rt_mutex_setprio() that
-+ * boosts nothing would still dequeue and enqueue @p, and its enqueue can
-+ * throttle @p. This only filters: rt_mutex_setprio() decides again, with
-+ * a newer clock.
-+ */
-+bool dl_owner_needs_boost(struct task_struct *p, struct task_struct *pi_task)
-+{
-+	struct rq_flags rf;
-+	struct rq *rq;
-+	bool ret = false;
-+
-+	if (!dl_prio(p->normal_prio) || !dl_prio(pi_task->prio))
-+		return false;
-+	rq = __task_rq_lock(p, &rf);
-+	if (!is_dl_boosted(&p->dl)) {
-+		update_rq_clock(rq);
-+		ret = dl_waiter_boosts(p, pi_task);
-+	}
-+	__task_rq_unlock(rq, p, &rf);
-+	return ret;
-+}
- #else /* !CONFIG_RT_MUTEXES: */
- static inline struct sched_dl_entity *pi_of(struct sched_dl_entity *dl_se)
- {
-@@ -592,6 +668,10 @@ static inline void dl_note_donor_refill(struct sched_dl_entity *dl_se)
- {
- }
- 
-+static inline void dl_request_owner_boost(struct task_struct *p)
-+{
-+}
-+
- static inline bool is_dl_boosted(struct sched_dl_entity *dl_se)
- {
- 	return false;
-@@ -2791,6 +2871,9 @@ static inline void dl_check_constrained_dl(struct sched_dl_entity *dl_se)
- 		dl_se->dl_throttled = 1;
- 		if (dl_se->runtime > 0)
- 			dl_se->runtime = 0;
-+		/* A deadline waiter on an rt_mutex may boost it now. */
-+		if (!dl_server(dl_se))
-+			dl_request_owner_boost(dl_task_of(dl_se));
- 	}
- }
- 
-@@ -2963,6 +3046,12 @@ static void update_curr_dl_se(struct rq *rq, struct sched_dl_entity *dl_se, s64
- 		if (!dl_server(dl_se)) {
- 			update_stats_dequeue_dl(&rq->dl, dl_se, 0);
- 			dequeue_pushable_dl_task(rq, dl_task_of(dl_se));
-+			/*
-+			 * A deadline waiter on an rt_mutex may boost it now.
-+			 * Not after a yield: the task gave up its runtime.
-+			 */
-+			if (!dl_se->dl_yielded)
-+				dl_request_owner_boost(dl_task_of(dl_se));
- 		}
- 
- 		if (unlikely(is_dl_boosted(dl_se) || !start_dl_timer(dl_se))) {
-@@ -3957,6 +4046,8 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 		dl_se->dl_throttled = 1;
- 		if (task_current_donor(rq, dl_task_of(dl_se)))
- 			resched_curr(rq);
-+		/* A deadline waiter on an rt_mutex may boost it now. */
-+		dl_request_owner_boost(dl_task_of(dl_se));
- 	}
- 
- 	/*
-@@ -6629,6 +6720,9 @@ static bool dl_setattr_period(struct sched_dl_entity *dl_se, u64 old_runtime,
- 
- 	dl_se->dl_kept_period = 0;
- 	dl_fit_period(dl_se, old_runtime, old_deadline, old_period, asleep);
-+	/* A deadline waiter on an rt_mutex may boost it now. */
-+	if (dl_se->dl_throttled)
-+		dl_request_owner_boost(p);
- 	return false;
- }
- 
-@@ -6950,6 +7044,7 @@ void init_dl_entity(struct sched_dl_entity *dl_se)
- #ifdef CONFIG_RT_MUTEXES
- 	/* A new task has a copy of its parent's pi_se, without a reference. */
- 	dl_se->pi_se = dl_se;
-+	dl_se->boost_work = IRQ_WORK_INIT_HARD(dl_owner_boost_work);
- #endif
- 	WRITE_ONCE(dl_se->dl_bw_cpu, -1);
- 	WRITE_ONCE(dl_se->dl_bw_resv_cpu, -1);
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 9e1539b706b0..3b23be3719b6 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -406,8 +406,9 @@ static inline struct task_struct *dl_replace_donor(struct sched_dl_entity *dl_se
-  * stores the new donor first, so if tryget_task_struct() fails, read
-  * pi_se again. The old task_struct stays readable: put_task_struct()
-  * frees it through call_rcu(). The caller holds the pi_lock of the task
-- * of @dl_se with interrupts off, on a CPU that RCU watches: a chain walk
-- * or a system call. That holds off the grace period.
-+ * of @dl_se with interrupts off, on a CPU that RCU watches: a chain walk,
-+ * the irq_work of rt_mutex_adjust_owner(), or a system call. That holds
-+ * off the grace period.
-  *
-  * Interrupts are off, so give up after DL_DONOR_TRIES reads. This is
-  * safe: the CPU that changed the donor also walks the chain, and that
--- 
-2.47.3
+@@ -1511,9 +1511,7 @@
+                 * the rcu_read_lock() ensures the memory stays valid.
+                 */
+                barrier();
+-               /* If became running, trylock again or abort (signal/
+-                * timeout)
+-                */
++               /* If became running, trylock again or abort (signal/timeout) */
+                if (check_wakeup && task_is_running(current))
+                        break;
+                /*
 
+Thanks,
+
+Mathieu
+
+
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
