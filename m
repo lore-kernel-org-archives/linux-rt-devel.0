@@ -1,56 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797562302;
-	b=ulbq5CLWCu9zJhReXvVAeH0w9MuUEzNVl1T5VBwTo2X4szo5MF92s5bWnqXpvN4Gr4oH
-	 U5max/r9ZnkVv7KLVrvQRt1Dwr6ZM3zZRLELOi5VJ3X4ReTMHszKqXO7EJwDaOZOqypDt
-	 wXZOD+n7yNBVVsLLbj65sWlXjTFkbp0w+wRoQHWbApG+bwP8SAickwB234BtcatkY2N4u
-	 r5Ti0dpiUvm/mS6pgh5t38fyXqfRzAksCZb/5xnMhv1Dx4KgiyED6sCdtPgANEwljn2BG
-	 Mj1hoGlCzUknrtZ25k+OnShDHoaGUlOIYGOQLNpPSoKpljEEq+icdmZV+m/+sIAt1lw==
+	t=1797564724;
+	b=ice7DQKT9QkCfSQ1CuqRNlXrYQS5Wsbjf4sYgo8q9F6guyZaMJm2UzViWfP3O9AjybAI
+	 c8+cjl3THmaaqDo+TkV2ZrczQ78t2D5yxcpsMRkYg4YG3aPwGU993fiukT5ppsn4wbmpq
+	 J5r79dint/N7WQk37wi3yDzp+kJkBWrXFFRZRl+Xn32gxz6M6bnvA/IYh1nUDqQEzgzv2
+	 JGjwRIKX2mHtyR6gtREA3YMQNxWtUi7uysC7FgUEklHJcccsR/+Jp726bRpwDurWQcOYO
+	 NG3NTPDPE9hUqj8FzIvOvCXmVbqlcOvwU8kT5xA9WKYSsxwcqyPqiUKj/LMOy2uDnzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797562302;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=cxcPRWtKviUkXANsUjQuj944nS1SUB/ulkxMXLO+s/A=;
-	b=xT2dzmKrKq9qdMUGKKIjj4r6b+fQNZhwfLg0PCJGblO03ek9SHZHZc39KQz9IuDpL3ni
-	 +Y62WVWTso7uLwl3trpEyHFwuDanY9rDPF5AWvyVNvKZbfDUX/sxWK/azmTVZAX9uBfIW
-	 Vad/DugUxR5D/PEX913PUJRAfj5WxhVBPD4wmp7wnSqs7UA7iYdK7EgPOcnrOQs8l/WfG
-	 LPbNlQRp/jjmCTm/LhmNqhrUbgLS5TrI+H1DYDMbM/mqsNHkDaBjJn10hqQZB9HXk8pDi
-	 zU1w8v9CUjs5sAf0waC1lOaNPvqKabAhIxP97wL0GoPP/s1EVquyOCj8+et42ibdQHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564724;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=+l5WY+kEMnxqFFY2BofbcwetpmdEGtxpZmej+3UgtgQ=;
+	b=wVxN1tvBhBR5JGRRwaeVdGGs3K8l0ZRXKWyMN+nZulIQe5aikmV5MbfqVXMgxshctGtI
+	 XFlgPqVDHmfx2HIHtesvwBSfxAMgk3H2WW5ti03uPlKk6A4R0kleg629Iym/LWexrlSuM
+	 sH9a9Ag8tczyN/UUBSdyoULNXVv/DwWMlmzDZW1LcZiWqCfGLM1TJKyLUVt7k6KYTP4Wq
+	 mpaU/hgwoa3oQJabqvfBBqXcWzVARyQ+fXh+LQDyLHjJTjSlG8nIC58+pWLINQjR3SufD
+	 Iq05b5XbiAF9AcsjDMJdKMOlf6CjzxSYm1RTVN+cmw+gybus1o79vrhTM0blIwyL2sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omvQXTLQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=oGKHLydO;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xNu4U3i6;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741A4606A31D;
-	Fri, 18 Dec 2026 02:51:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD294606A32C;
+	Fri, 18 Dec 2026 03:32:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD294606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omvQXTLQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 300A41F000D9;
-	Fri, 18 Dec 2026 02:51:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797562302;
-	bh=cxcPRWtKviUkXANsUjQuj944nS1SUB/ulkxMXLO+s/A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=omvQXTLQicARxtFBiKQrc+JckuFNah4T8UIrXxylt622dx+0bFoR0d/GX3owEg/aX
-	 5OXY0M+C/gc0XLOntDo1amL3zSjGT8x7HwgANyquucyJoobIuvxm7WqDKZNmVldopW
-	 FureCQeeuxAFEo8dVYb9gzWaveH1gaVgsyY/ZJLs5YITNiT2C3MTNgBot22jAFjqiW
-	 FQkCHtCe0j2mFKw/lBOoyMr6TUew1mXY1L1oCW+WiXCxbQSl1lHZpvlP6+QCIJBY/d
-	 V/URV0e5x1C+vxBLOgzV2AFIC2nbp34LpAo3AjoLb8GD9RSKUbYBsZzoVikouL3WYC
-	 NnRmDi1qtk35g==
-Message-ID: <sashiko-outbox-276593@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] hwspinlock: Convert the per-hwlock spinlock to
- raw_spinlock_t
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ping Li" <leeonion.muyu@gmail.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261218023846.2013939-1-leeonion.muyu@gmail.com>
-References: <20261218023846.2013939-1-leeonion.muyu@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=oGKHLydO;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xNu4U3i6
+Date: Fri, 18 Dec 2026 04:31:58 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797564721;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+l5WY+kEMnxqFFY2BofbcwetpmdEGtxpZmej+3UgtgQ=;
+	b=oGKHLydOqatp/irGyPlvVMP9FCxs7N1PrkyPTUSbGO48hMi7NT8BLYkhlap2XkgpAJPIBl
+	yuTjl6v9Ew+1WwE0T7gI36cK9h0VHQdEadK+vAxzGBK1xG9DBD8esvevQ8IRk/pXH1mE6F
+	rGy+ZtkHFV6cLXNCP6wwady+SO52/q7ReBJX4wVczNVkQu69M3J9+jL9JpeRJNsq7TojrG
+	VzWT561uAzHIFpOsbJSj1GAlrwM+AWaknNyI8bXaMijRZH3sSsk3AUx9gSzFo+5B0KnMzI
+	uaagMylabc6OxCmEvj0GkWCDaNeYdf5Hx9BXZR3ValzVii42Cuy8aR3qbiLR7A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797564721;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+l5WY+kEMnxqFFY2BofbcwetpmdEGtxpZmej+3UgtgQ=;
+	b=xNu4U3i6kotJDod3ls5im/t4If3DeeQwUQwMXx7NrcxBpSuTwuoYBwlmkZ6025FIenHhBZ
+	VfG4uN2eOWxjkzAQ==
+From: "Ahmed S. Darwish" <darwi@linutronix.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
+	Emanuele Rocca <ema@debian.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Derek Barbosa <debarbos@redhat.com>,
+	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
+	Daan De Meyer <daan.j.demeyer@gmail.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 07/11] kconfig-audit: Add support for policy overlays
+Message-ID: <aySpLhHm6ja_f9kS@lx-t490>
+References: <20261203224916.118064-1-darwi@linutronix.de>
+ <20261203224916.118064-8-darwi@linutronix.de>
+ <sashiko-outbox-250779@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -60,159 +86,19 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 02:51:40 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-250779@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] hwspinlock: qcom_hwspinlock nests regmap spinlock_t under
-  raw_spinlock_t
-- [Medium] hwspinlock: regmap use_hwlock nests clk enable_lock under
-  raw_spinlock_t
-- [Medium] hwspinlock: raw_spinlock_t adds hard-IRQ-off busy-waits on
-  PREEMPT_RT
-- [Low] hwspinlock: commit message misstates raw_spinlock_t hold scope
---
+On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
+>
+> - [Medium] kconfig-audit: PolicyOverlayFile and Overlayer silently drop
+>   pattern_prio
 
-commit cf720b24ac89e5e0ae3ba663bb827e71f690e4e0
-Author: Ping Li <leeonion.muyu@gmail.com>
+Now fixed in v3.
 
-hwspinlock: Convert the per-hwlock spinlock to raw_spinlock_t
+> - [Low] kconfig-audit: Overlayer._update_rule() ignores empty rationale
+>   overrides
 
-This commit converts the per-hwspinlock lock field in struct hwspinlock
-from spinlock_t to raw_spinlock_t and updates __hwspin_trylock(),
-__hwspin_unlock(), and hwspin_lock_register() to use the raw_spin_*
-locking primitives.
-
-> Convert hwlock->lock to raw_spinlock_t to restore the documented
-> behaviour on PREEMPT_RT.  The raw lock is only held across the single
-> hardware trylock attempt, never across the retry loop, and the
-> HWLOCK_RAW and HWLOCK_IN_ATOMIC modes never take it, so no
-> busy-wait critical section is introduced.  On non-PREEMPT_RT kernels
-> spinlock_t maps to raw_spinlock_t and nothing changes.
-
-[Severity: Low]
-Is this description of the lock scope and non-PREEMPT_RT impact accurate?
-
-When ops->trylock() succeeds, __hwspin_trylock() returns with hwlock->lock
-still held until __hwspin_unlock(), so the raw_spinlock_t covers the entire
-caller critical section, including busy-wait loops such as sprd_adi_read()
-in drivers/spi/spi-sprd-adi.c.
-
-On non-PREEMPT_RT kernels with CONFIG_PROVE_RAW_LOCK_NESTING enabled,
-lockdep still enforces wait-context nesting between raw_spinlock_t and
-spinlock_t, so this change is not a no-op there either.
-
-> diff --git a/drivers/hwspinlock/hwspinlock_core.c b/drivers/hwspinlock/hw=
-spinlock_core.c
-> index a509b73da190d..39fe82ae535dc 100644
-> --- a/drivers/hwspinlock/hwspinlock_core.c
-> +++ b/drivers/hwspinlock/hwspinlock_core.c
-
-[ ... ]
-
-> @@ -111,17 +111,17 @@ int __hwspin_trylock(struct hwspinlock *hwlock, int=
- mode, unsigned long *flags)
->  	 */
->  	switch (mode) {
->  	case HWLOCK_IRQSTATE:
-> -		ret =3D spin_trylock_irqsave(&hwlock->lock, *flags);
-> +		ret =3D raw_spin_trylock_irqsave(&hwlock->lock, *flags);
->  		break;
->  	case HWLOCK_IRQ:
-> -		ret =3D spin_trylock_irq(&hwlock->lock);
-> +		ret =3D raw_spin_trylock_irq(&hwlock->lock);
->  		break;
->  	case HWLOCK_RAW:
->  	case HWLOCK_IN_ATOMIC:
->  		ret =3D 1;
->  		break;
->  	default:
-> -		ret =3D spin_trylock(&hwlock->lock);
-> +		ret =3D raw_spin_trylock(&hwlock->lock);
->  		break;
->  	}
-
-[Severity: High]
-Does holding raw_spinlock_t hwlock->lock across ops->trylock() and
-ops->unlock() nest a regular spinlock_t inside it for qcom_hwspinlock?
-
-qcom_hwspinlock_trylock() and qcom_hwspinlock_unlock() use regmap_field_*(),
-which acquire map->spinlock in regmap_lock_spinlock().  Neither the MMIO
-regmap_config structs in qcom_hwspinlock.c nor the syscon path in
-qcom_hwspinlock_probe_syscon() enable use_raw_spinlock.
-
-qcom_smem_probe() triggers this on boot via hwspin_lock_timeout_irqsave().
-On CONFIG_PREEMPT_RT this sleeps in atomic context and can deadlock, and
-under CONFIG_PROVE_RAW_LOCK_NESTING lockdep reports an invalid wait context.
-
-[ ... ]
-
-> @@ -289,17 +289,17 @@ void __hwspin_unlock(struct hwspinlock *hwlock, int=
- mode, unsigned long *flags)
->  	/* Undo the spin_trylock{_irq, _irqsave} called while locking */
->  	switch (mode) {
->  	case HWLOCK_IRQSTATE:
-> -		spin_unlock_irqrestore(&hwlock->lock, *flags);
-> +		raw_spin_unlock_irqrestore(&hwlock->lock, *flags);
->  		break;
->  	case HWLOCK_IRQ:
-> -		spin_unlock_irq(&hwlock->lock);
-> +		raw_spin_unlock_irq(&hwlock->lock);
->  		break;
->  	case HWLOCK_RAW:
->  	case HWLOCK_IN_ATOMIC:
->  		/* Nothing to do */
->  		break;
->  	default:
-> -		spin_unlock(&hwlock->lock);
-> +		raw_spin_unlock(&hwlock->lock);
->  		break;
->  	}
->  }
-
-[Severity: Medium]
-Can keeping raw_spinlock_t hwlock->lock held until __hwspin_unlock()
-introduce long hard-IRQ-off latency spikes on CONFIG_PREEMPT_RT?
-
-In drivers/spi/spi-sprd-adi.c, sprd_adi_read() and sprd_adi_write() hold
-hwspin_lock_timeout_irqsave() across 2000-iteration MMIO polling loops on
-every PMIC transfer.  Other paths such as _regmap_multi_reg_write()
-(udelay()) and sprd_hwspinlock_trylock() (dev_warn()) also run under it.
-
-With hwlock->lock converted to raw_spinlock_t, those busy-waits and printk
-calls execute with local hard interrupts and preemption disabled on
-PREEMPT_RT, regressing worst-case interrupt and scheduling latency.
-
-[ ... ]
-
-> diff --git a/drivers/hwspinlock/hwspinlock_internal.h b/drivers/hwspinloc=
-k/hwspinlock_internal.h
-> index f298fc0ee5adb..9fbd66e8a82f2 100644
-> --- a/drivers/hwspinlock/hwspinlock_internal.h
-> +++ b/drivers/hwspinlock/hwspinlock_internal.h
-> @@ -42,7 +42,7 @@ struct hwspinlock_ops {
->   */
->  struct hwspinlock {
->  	struct hwspinlock_device *bank;
-> -	spinlock_t lock;
-> +	raw_spinlock_t lock;
->  	void *priv;
->  };
-
-[Severity: Medium]
-Does converting hwlock->lock to raw_spinlock_t break regmaps configured
-with use_hwlock when a clock is attached?
-
-In drivers/mfd/syscon.c, of_syscon_register() enables use_hwlock with
-HWLOCK_IRQSTATE for syscon DT nodes that specify hwlocks while also
-attaching optional clocks via regmap_mmio_attach_clk().  regmap then holds
-hwlock->lock in regmap_lock_hwlock_irqsave() across each MMIO access.
-
-regmap_mmio_write() and regmap_mmio_read() call clk_enable() under that
-lock, taking the non-raw spinlock_t enable_lock in clk_enable_lock().  This
-triggers sleeping-in-atomic on CONFIG_PREEMPT_RT and invalid wait-context
-warnings under lockdep; use_hwlock also allows regcache and async writes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218023846.2013=
-939-1-leeonion.muyu@gmail.com?part=3D1
+Empty rationale strings, in general, are no longer allowed by the schema in
+v3.  This minimizes code complexity.
