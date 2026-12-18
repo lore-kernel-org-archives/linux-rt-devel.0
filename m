@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797608910;
-	b=pJF6Too2JfAJL9fAuhxk7ivJ+bUhGAd0pwaraMj2WWy6xrLQyIfqnbVtWm1Wo+jPMzCu
-	 hWQqUqHChGpEY3sL95Q0cwB4fO3IGPIst582aBgMdiEXrBYozXoyh602s34YHLyH9V4df
-	 gGmpuIVj2Zu6ghbypQm6TQVue1lee2I+0gpnU9ZLxNnqOJDAER4iQKj4Qrp1K3O+Qw3wE
-	 G0Pkdr5/vY+usLm0fGuSOGbzdR/mNNwlR4RNkdzRxmXsq0FC8E5pjxHBfzIJXN+MbPzkF
-	 NuVIrNfUb72NYtmqo2ar99lE0BJQ6y7DQ78GQ3UrBfMGorkR+pligEyE8F3m18hktmw==
+	b=AsycZX19DnRIeTCqgcRwG8ZBmHhnwWMMTu8yyZqWqeE8gwmB1njdaL0ux0QWqjCDuy/M
+	 WmYxBPS42tL/5V5Mh8bZ3zj1Verp1/Wx2cq+nTHWaMxlet8ps1NaM3bMyHjEy2FYzQwaL
+	 5k2I++zaaBj8zoFQPbQguiXONpRqmTO3S4FDyJJ1mIX6U+M8oER9VYjfEvwUIlRjUNJx1
+	 ccNulvGtGQr7zt1pqMW8vgIPH3BuhGkK/yrk9y7MQdvOnVgl9f/dLWJeEZqpRRbnoehPZ
+	 xPGIA9sNauvufpGV0IIqDYZQMvNL9h0AFdktJCUpfPQ4LTuKHZTzKzYMcEyii4Jr7Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797608910;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=X9/W9lJYlYCZ59kSLhGLH6I8rFFG5zOEkWgRWHYm18c=;
-	b=XMPpNtTNEPlFqEx5JDhiMhr/N5WzemwIUtddt2hxAELQ9CSQlZqPniS8Q851MaeY0R8V
-	 ZmEMLHHzlKDMzSsqJtRU9rHxwRKitB19KhccDhtrRKc+FZ/8cXRVluFtJw4zluMpvkT2f
-	 d+NEdND7v8grf3Gt75bvWXW7Ms4Mzix48ueUo5vgw+ciM2FxWF1CXxyfmbBs23s9lE1Et
-	 3JXhcP2o3XiwF17lJCSNN2DSwfCc2oQ7kcA9SNfrRLhn7ewlaESYsx9XZKLrPPpxDOA+h
-	 QtfHbCNLJvf0DntI0x4SCnp+MiRYdSgqRoXrTYWvtIDc+UDwsYYMHzmTMWw/Kcd351Q==
+	bh=4WvsndaMDQjniLvV9hoT4t1OdBrgfgK6yZydjbr73B8=;
+	b=fyg+1cF32ho0shSwik3UJX53IjfemX9FSDX/avG7XzcxTumHDpqUlYAINStRE7RyoiQq
+	 5b2asv8l3/IMiZGBUDy9pWXTwvG8G9XXeqPGpWetFUDfC6Loci1ZssKOrSbLPtWfZVzF9
+	 Qd23ssj9HESj2MKaO2M7RCew+8SGOhW8mfd2mMwgsVbMeiA/kzfe6MzEp3rotbnKm36Hn
+	 q6wZn+yScmaCHCZ3nqwp+bS7EJohwr5b7PAJSDTVw0eV9xN++TRekdWy0gBWmhuUSSmq1
+	 /a23PZ83Txq3VyAcz2BfqJM0LCCIvT6/87+00vcSNeq7jdLU1BcjDOYfLXNNrM1rEWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=vlKgK9gR;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=surTIie6;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 907D4606A695
-	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:48:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 907D4606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD3C606A6A7
+	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:48:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FD3C606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=vlKgK9gR
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=surTIie6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797608900;
-	bh=X9/W9lJYlYCZ59kSLhGLH6I8rFFG5zOEkWgRWHYm18c=;
+	s=smtpout1; t=1797608902;
+	bh=4WvsndaMDQjniLvV9hoT4t1OdBrgfgK6yZydjbr73B8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=vlKgK9gRKtVH7/saaSKTGmbs2g+3mBQKuoRMHn+S/KBhvgass8NAeplejLtztNyiO
-	 SScnFjniZmkbFqixnDARK6ocGzE6adU2ysyTM3QecAOqFb6gSDH+g/9yHDV853nDD2
-	 LtCq/CyBPm//liRAufXN4p/rYcAdyRQOtv1wEcxdFCHhsu7Y2ivXsXOSxnNyN4mk4W
-	 Pwo9Y2q/QgJyBsUsD5n/Od00l9LuYbRaGUUlI84hhT7ayzG47YAPfczZ2xBlNE35KI
-	 GBJ8httjQo4XQO6hyAAjgOTMO7JBzO4mAb2KF3E/7BofBUmBWWbgRiJiluAmNSQ0nH
-	 xwguYtqPMhLJA==
+	b=surTIie6hmlBymHMpBWJDGRwkS7NJr9Jay3uaFDsBxx4foOI2ZhK7Tw/5hvJsbTXr
+	 aXMBekZfxWuD04KHUSTjBltrRvG3KDmnRvSe5VUUQBxFrM+Gfuncm9RpNSibTXoQ0M
+	 B1PJon64zgsKPfml0LC+6bdKIqYWtH84bEz1cRd5MMQXMAr7bDXsRY8PP2zGwKCq3s
+	 ENt1+gjMN0kqtHdR9XMC9Sai4l6UpTPSDksI8SH9cUbXZqbUHYAN/2Ik6AMGsQ2+Hj
+	 x5dRJlukcYCLym1E0vnMqYC3//AM7lXraaxLK7RS3CdSEp0WKKR+F010esh5EKQ4HD
+	 5LgD7JwmlPgFQ==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9w2YwtzjBS;
-	Fri, 18 Dec 2026 10:48:20 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9y4pYNzh8G;
+	Fri, 18 Dec 2026 10:48:22 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
 	mingo@redhat.com,
 	vincent.guittot@linaro.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	tglx@kernel.org,
+Cc: tglx@kernel.org,
 	anna-maria@linutronix.de,
 	frederic@kernel.org,
 	will@kernel.org,
@@ -83,10 +82,11 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kselftest@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
-	brauner@kernel.org
-Subject: [PATCH v1 04/17] sched/deadline: Lift the throttle of a task boosted while asleep
-Date: Fri, 18 Dec 2026 10:48:05 -0500
-Message-ID: <742b0ce5aca4a9b190c066fe972352b7b4a8708e.1797608828.git.mathieu.desnoyers@efficios.com>
+	brauner@kernel.org,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Subject: [PATCH v1 17/17] selftests/sched: Test that an offline CPU stays out of cpudl
+Date: Fri, 18 Dec 2026 10:48:18 -0500
+Message-ID: <9ff2acca6a37e252035ccd8421e0439745fbe821.1797608828.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
@@ -101,99 +101,315 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A deadline task can be throttled as it blocks, with an rt_mutex held.
-Its replenishment timer is then armed. A deadline waiter can boost the
-task while it sleeps.
+From: Juri Lelli <juri.lelli@redhat.com>
 
-A boost overrides the throttle. So dl_task_timer() skips a boosted
-task: the boost path handles the throttle. rt_mutex_setprio() used to
-lift the throttle at the boost, even for a sleeping task.
-Commit 6713c3aa7f63 ("sched: Remove superfluous resetting of the
-p->dl_throttled flag") removed that. It left it to the enqueue with
-ENQUEUE_REPLENISH, which only a queued task gets.
+A CPU keeps running tasks after its runqueue goes offline in
+sched_cpu_deactivate(), and before it comes back online in
+sched_cpu_activate(): cpuhp/N, ksoftirqd, per-CPU kworkers. If its fair
+server is queued then, inc_dl_deadline() and dec_dl_deadline() write
+the CPU into the cpupri and cpudl of def_root_domain, where the runqueue
+is attached. When the CPU goes back to the housekeeping root domain,
+rq_attach_root() does not clean def_root_domain, as the CPU was never
+online there, and the entries stay.
 
-Commit feff2e65efd8 ("sched/deadline: Unthrottle PI boosted threads
-while enqueuing") later made enqueue_task_dl() lift the throttle of a
-boosted task. This covers a task that wakes up still boosted. But a
-boost can also start and end while the task sleeps.
+The fair server is a deferred server: it is only queued once the fair
+tasks of its CPU were starved up to its zero-laxity time. So starve
+them with a SCHED_RR spinner before the offline, at priority 1: the
+offline waits for an RCU grace period, which on PREEMPT_RT needs the
+rcuc kthread of the CPU, SCHED_FIFO 1 by default, and a spinner of
+higher priority would hang it. The dequeue in sched_cpu_dying() and the
+enqueue when the CPU comes back then leave CPUPRI_HIGHER in that cpupri,
+which RT placement skips, and an entry in that cpudl, with the server's
+deadline.
 
-T is a SCHED_DEADLINE task that holds the rt_mutex L. W is a
-SCHED_DEADLINE task with an earlier deadline:
+Add hotplug_dl_isolated to the hotplug cases of deadline_bw_test. A
+deadline task allowed on an isolated CPU and on hp_cpu is woken up on
+the isolated CPU while a deadline task with an earlier deadline runs
+there. It must not be sent to hp_cpu, which is in another root domain.
+With the stale entry in the cpudl of def_root_domain, find_later_rq()
+picks hp_cpu until the server's deadline passes. The case checks once
+before any hotplug, then after each of 3 rounds of starvation, offline
+and online of hp_cpu.
 
-  T                                  W                              T's timer
+In a guest of 8 CPUs booted with isolcpus=domain,2, the case failed on
+tip sched/core in the first round, in each of 2 runs: "round 0: the
+deadline task of CPU 2 woke on CPU 7".
 
-  uses up its runtime, sleeps
-    dl_throttled = 1
-    start_dl_timer()
-                                     pthread_mutex_timedlock(L)
-                                       rt_mutex_setprio(T, W)
-                                       T sleeps: no enqueue
-                                                                    dl_task_timer()
-                                                                      T is boosted: returns
-                                     times out
-                                       rt_mutex_setprio(T, NULL)
-  wakes up
-    enqueue_dl_entity()
-      dl_throttled: waits for the timer
+The case needs isolcpus=domain, so that a task can be allowed on both
+an isolated CPU and hp_cpu, and is skipped otherwise.
 
-The timer has already fired. T would never run again, not even to die
-of SIGKILL. Every later waiter on L would hang too. The Sashiko AI
-review found this by reading.
-
-Fix this in dl_task_timer(): for a boosted task that sleeps, lift the
-throttle, as enqueue_task_dl() does for a queued one. The timer fires
-at the start of the next period of the task, so its deadline has
-passed. Its wakeup then starts a new period: from the parameters of its
-donor if it is still boosted, from its own otherwise. The timer does
-not refill the task from the parameters of its donor.
-
-A reproducer of the diagram ran in a VM with one CPU. On tip, T never
-ran again, in 8 runs of 8. With this patch, T ran on time in every run.
-
-Fixes: 6713c3aa7f63 ("sched: Remove superfluous resetting of the p->dl_throttled flag")
-Suggested-by: Juri Lelli <juri.lelli@redhat.com>
+Signed-off-by: Juri Lelli <juri.lelli@redhat.com>
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ .../sched/deadline/deadline_bw_test.c         | 241 +++++++++++++++++-
+ 1 file changed, 240 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index e02f117b214f..17256b5c431a 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -1363,11 +1363,17 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
- 	}
+diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+index ffdd8918f1b0..d1fa05e34c22 100644
+--- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
++++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+@@ -25,7 +25,8 @@
+  * The CPUs that isolcpus="domain" isolates are in the default root
+  * domain: the root domain of the isolated CPUs. The other CPUs are the
+  * housekeeping CPUs, in the housekeeping root domain. The test leaves the
+- * isolated CPUs out, and keeps its tasks off them.
++ * isolated CPUs out, and keeps its tasks off them, except for the deadline
++ * tasks of hotplug_dl_isolated(), which needs one.
+  *
+  * The cases of p_cases[] run with P, a partition root of the last
+  * housekeeping CPU. P is made anew for each case. Making it rebuilds the
+@@ -5417,6 +5418,243 @@ static int hotplug_server(void)
+ 	return KSFT_PASS;
+ }
  
- 	/*
--	 * The task might have been boosted by someone else and might be in the
--	 * boosting/deboosting path, its not throttled.
-+	 * A boost overrides the throttle. enqueue_task_dl() lifts it when a
-+	 * boosted task is enqueued, so a queued task needs nothing here. Lift
-+	 * it for a sleeping task: it can be boosted and deboosted before it
-+	 * wakes up, and nothing else would lift it then. Its deadline has
-+	 * passed, so its wakeup starts a new period.
- 	 */
--	if (is_dl_boosted(dl_se))
-+	if (is_dl_boosted(dl_se)) {
-+		if (!task_on_rq_queued(p))
-+			dl_se->dl_throttled = 0;
- 		goto unlock;
++static int read_online(int **cpus, int iso);
++
++/* The shared state of the hotplug cases below, after that of the others */
++#define HP_STATE	(mv_state + 32)
++
++static int dl_iso;	/* the isolated CPU of hotplug_dl_isolated() */
++static sem_t dl_wake;
++
++/* Make the calling thread SCHED_RR at @prio, on @cpu only. */
++static int rr_on(int cpu, int prio)
++{
++	struct sched_param sp = { .sched_priority = prio };
++	cpu_set_t set;
++
++	CPU_ZERO(&set);
++	CPU_SET(cpu, &set);
++	if (sched_setaffinity(0, sizeof(set), &set) ||
++	    sched_setscheduler(0, SCHED_RR, &sp))
++		return -errno;
++	return 0;
++}
++
++/* Spin on hp_cpu as a fair task, until the process is killed. */
++static void *fair_spinner(void *arg)
++{
++	cpu_set_t set;
++
++	CPU_ZERO(&set);
++	CPU_SET(hp_cpu, &set);
++	if (sched_setaffinity(0, sizeof(set), &set))
++		return NULL;
++	while (1)
++		;
++	return NULL;
++}
++
++/*
++ * Starve the fair tasks of hp_cpu with a SCHED_RR spinner for longer
++ * than the zero-laxity time of its fair server, so that the server is
++ * queued, then take hp_cpu offline and back online. Return 0, or -1.
++ *
++ * The spinner still runs during the offline, which waits for an RCU
++ * grace period first. On PREEMPT_RT that needs the rcuc kthread of
++ * hp_cpu, SCHED_FIFO 1 by default: a SCHED_RR spinner at 1 lets it run
++ * at the end of each time slice, where a higher priority would hang.
++ */
++static int hotplug_starved(void)
++{
++	atomic_int *st = HP_STATE;
++	int err = -1;
++	pid_t pid;
++
++	st[6] = 0;
++	pid = fork_child("the spinners of the CPU to take offline");
++	if (!pid) {
++		pthread_t t;
++
++		if (pthread_create(&t, NULL, fair_spinner, NULL) ||
++		    rr_on(hp_cpu, 1)) {
++			st[6] = -1;
++			_exit(KSFT_FAIL);
++		}
++		st[6] = 1;
++		while (1)
++			;
 +	}
++	if (pid < 0)
++		return -1;
++	if (wait_for(1000, st[6] != 0) || st[6] < 0) {
++		ksft_print_msg("no SCHED_RR spinner on CPU %d\n", hp_cpu);
++	} else {
++		sleep_ns(1200 * NSEC_PER_MSEC);
++		err = cpu_online(hp_cpu, 0);
++		if (err)
++			ksft_print_msg("offline of CPU %d refused: %s\n", hp_cpu,
++				       strerror(-err));
++	}
++	reap(pid);
++	if (!err) {
++		err = cpu_online(hp_cpu, 1);
++		if (err)
++			ksft_print_msg("CPU %d cannot come back online: %s\n", hp_cpu,
++				       strerror(-err));
++	}
++	return err ? -1 : 0;
++}
++
++/* Keep dl_iso busy, as a deadline task of 60ms every 100ms, until told. */
++static void *dl_hog(void *arg)
++{
++	atomic_int *st = HP_STATE;
++	uint64_t end = now_ns() + 300 * NSEC_PER_MSEC;
++	cpu_set_t set;
++
++	CPU_ZERO(&set);
++	CPU_SET(dl_iso, &set);
++	if (sched_setaffinity(0, sizeof(set), &set) ||
++	    set_deadline(0, 60 * NSEC_PER_MSEC, PERIOD)) {
++		st[3] = -1;
++		return NULL;
++	}
++	st[3] = 1;
++	while (!st[4] && now_ns() < end)
++		;
++	return NULL;
++}
++
++/*
++ * Become a deadline task of 10ms every 200ms on dl_iso, allow hp_cpu too,
++ * and sleep. Once woken up, tell on which CPU it runs.
++ */
++static void *dl_wakee(void *arg)
++{
++	atomic_int *st = HP_STATE;
++	cpu_set_t set;
++
++	CPU_ZERO(&set);
++	CPU_SET(dl_iso, &set);
++	if (sched_setaffinity(0, sizeof(set), &set) ||
++	    set_deadline(0, 10 * NSEC_PER_MSEC, 2 * PERIOD)) {
++		st[0] = -2;	/* not allowed there: no test */
++		return NULL;
++	}
++	spin_ns(NSEC_PER_MSEC);
++	CPU_SET(hp_cpu, &set);
++	if (sched_setaffinity(0, sizeof(set), &set)) {
++		st[0] = -2;
++		return NULL;
++	}
++	st[2] = gettid_();
++	st[0] = 1;
++	sem_wait_sig(&dl_wake);
++	st[5] = sched_getcpu();
++	st[0] = 2;
++	return NULL;
++}
++
++/*
++ * Run dl_wakee() and dl_hog() in a child, and wake dl_wakee() up while
++ * dl_hog(), with an earlier deadline, runs on dl_iso. Return the CPU
++ * dl_wakee() woke up on, -2 if it cannot be a deadline task there, or -1.
++ */
++static int dl_wake_cpu(void)
++{
++	atomic_int *st = HP_STATE;
++	int cpu = -1;
++	pid_t pid;
++
++	st[0] = st[3] = st[4] = 0;
++	st[5] = -1;
++	pid = fork_child("a deadline task of an isolated CPU");
++	if (!pid) {
++		pthread_t w, h;
++
++		if (sem_init(&dl_wake, 0, 0) ||
++		    pthread_create(&w, NULL, dl_wakee, NULL))
++			_exit(KSFT_FAIL);
++		if (wait_for(5000, st[0] != 0) || st[0] < 0)
++			_exit(KSFT_FAIL);
++		if (wait_for(1000, proc_state_of(st[2]) == 'S') ||
++		    pthread_create(&h, NULL, dl_hog, NULL) ||
++		    wait_for(1000, st[3] != 0) || st[3] < 0) {
++			st[0] = -1;
++			_exit(KSFT_FAIL);
++		}
++		sem_post(&dl_wake);
++		wait_for(200, st[0] == 2);
++		st[4] = 1;
++		join(h);
++		join(w);
++		_exit(KSFT_PASS);
++	}
++	if (pid < 0)
++		return -1;
++	if (!wait_for(2000, st[0] == 2 || st[0] < 0))
++		cpu = st[0] == 2 ? st[5] : st[0] == -2 ? -2 : -1;
++	reap(pid);
++	return cpu;
++}
++
++/*
++ * A CPU runs tasks for a while after its runqueue goes offline, and
++ * before it comes back online: cpuhp/N, ksoftirqd, per-CPU kworkers. If
++ * its fair server is queued then, inc_dl_deadline() and dec_dl_deadline()
++ * must not write the CPU into the cpupri and cpudl of def_root_domain,
++ * where the runqueue is attached. Once the CPU is back in the housekeeping
++ * root domain, nothing takes such entries out.
++ *
++ * Starve the fair tasks of hp_cpu before its offline, so that the server
++ * is queued. Then check the cpudl of def_root_domain with a deadline task
++ * allowed on an isolated CPU and on hp_cpu. Woken up on the isolated CPU,
++ * which runs a deadline task with an earlier deadline, it must not be
++ * sent to hp_cpu, in another root domain. With a stale entry of hp_cpu in
++ * that cpudl, find_later_rq() picks hp_cpu, until the deadline of the
++ * entry, a server period after the CPU came back.
++ *
++ * Needs isolcpus=domain, for a task allowed on both CPUs.
++ */
++static int hotplug_dl_isolated(void)
++{
++	int *iso = NULL, niso, round, cpu;
++
++	if (ext_switched_all()) {
++		ksft_print_msg("a hotplug can end the sched_ext scheduler\n");
++		return KSFT_SKIP;
++	}
++	niso = read_online(&iso, 1);
++	if (niso <= 0) {
++		ksft_print_msg("needs a CPU isolated by isolcpus=domain\n");
++		free(iso);
++		return KSFT_SKIP;
++	}
++	dl_iso = iso[0];
++	free(iso);
++	cpu = dl_wake_cpu();
++	if (cpu == -2) {
++		ksft_print_msg("no deadline task on isolated CPU %d\n", dl_iso);
++		return KSFT_SKIP;
++	}
++	if (cpu != dl_iso) {
++		ksft_print_msg("before any hotplug, the deadline task of CPU %d woke on CPU %d\n",
++			       dl_iso, cpu);
++		return cpu < 0 ? KSFT_FAIL : KSFT_SKIP;
++	}
++	for (round = 0; round < 3; round++) {
++		if (hotplug_starved())
++			return KSFT_FAIL;
++		cpu = dl_wake_cpu();
++		if (cpu != dl_iso) {
++			ksft_print_msg("round %d: the deadline task of CPU %d woke on CPU %d\n",
++				       round, dl_iso, cpu);
++			return KSFT_FAIL;
++		}
++	}
++	return KSFT_PASS;
++}
++
+ /* Return whether @cpu is in @list, a CPU list as sysfs prints it. */
+ static int in_cpu_list(const char *list, int cpu)
+ {
+@@ -5542,6 +5780,7 @@ static const struct hp_case {
+ } hp_cases[] = {
+ 	{ "hotplug_refused", hotplug_refused },
+ 	{ "hotplug_server", hotplug_server },
++	{ "hotplug_dl_isolated", hotplug_dl_isolated },
+ };
  
- 	/*
- 	 * Spurious timer due to start_dl_timer() race; or we already received
-@@ -2638,8 +2644,8 @@ static void enqueue_task_dl(struct rq *rq, struct task_struct *p, int flags)
- 		if (dl_se->dl_throttled) {
- 			/*
- 			 * The replenish timer needs to be canceled. No
--			 * problem if it fires concurrently: boosted threads
--			 * are ignored in dl_task_timer().
-+			 * problem if it fires concurrently: dl_task_timer()
-+			 * ignores a boosted task that is queued.
- 			 */
- 			cancel_replenish_timer(dl_se);
- 			dl_se->dl_throttled = 0;
+ #define N_HP_CASES	((int)ARRAY_SIZE(hp_cases))
 -- 
 2.47.3
 
