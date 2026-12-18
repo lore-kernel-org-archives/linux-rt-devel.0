@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613425;
-	b=maPAiLMNIy3udjMv/aDzBagYsi+jRbR4zHiYv6N8/VprdFGsugna3LRkMcWhH+b7qdpE
-	 CGVCiKdrupwCGfjKgcsRQUdOcEUkSL7hTudNr3j9MmG47Cij2B9e2zE0hX3k2CXQltBGp
-	 e08gf63hvCjeDEXOhsFdkvMgMUpylAzRyBDRLnaZ7U70MapKUxOQuCOUverZrIzDcWvCB
-	 j9Hs5mjGPWjeD7NIURcYmHoEW2a4j1RKIEL9VQYKpxFl4IzCUjirHp9hzjM2UHzuxzl3+
-	 hrzAjU9Y+loVHdWhCZgZLl484tm/pI0QBTgYfb0HA6AKmVzkDcKe2huiqG8o2WWAEig==
+	t=1797613426;
+	b=NhAjYLeAv9mOsvImsy+tmj1Ih4Ss1rO2YjBmXqIZqxO4I0GlqtDRAF5I7WEhilHpoP06
+	 SzQZiM8ayaatol0MQCgKMgsl4cfyvY5ZHR8fDD7NBLm/jG8hD2Tz8MtYhw/GT1yioTV9R
+	 6gA4GVif+dgb/1iNvXKpC218CnzWULvPbVDT8DZ9pDMj8JfB1us5KBiosZtI20qacUb6i
+	 X2wksPajMDt8pncQO/+MJfRcI4x9SGK0tiqwdIjAStbh088wYB5URcu++3emzMI2ZMgWt
+	 cPRLpluD+giAq0ife5sVUCOGkJSykjwHWxrxl5cjEay6iFGogECxbetdcTDGNmim0Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613426;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=10hdUcrZlZoAyPkpuAeV2Nwq3do1gU1H7y84XyN9nUg=;
-	b=tkPZK3jVSwcFw7zEcUafp+ZdWccJyFHoRejCAQ9H+FFwO/AUpQpJHqVi3736r/g5UPzU
-	 ifuI+zQJuYTPMY9f7cXKFmlzxxHxjys8+2YKG0PgfLPIVQK8gArBuZSdXp64CM9Ok0lVz
-	 XsW5TSQTFzEy0Cn+OfpRl9Y7KjJBLEJctdSZJe4VuOfsF/y0VnSO/nbGLYbjANj5gVBG0
-	 /6kxhqTLNYf/6n4Niwhw3F+fHvuz4xS60oHRB6cLBnP2cAaOBMf9YKg3SPXIHZc+5Lfv5
-	 S2ZA82hBdouzaSRakJt6HjsJVlgmwLbUADcEBpuQ0YnbBo+d2UnCkYQfQ+lpOfyvXNg==
+	bh=5cpeeoWNPRPm+L2qFZOMzaFFp+LSgW23NnMMysxhZ/M=;
+	b=B/Og3iMn49sN7Yh1i0CYGw6D4w3BXfUA4Ob2hZYSdDpG3+hDKqm4po11eBkRv2qXgG3X
+	 4mgtiDCPa/gw9oBPxEKGFFoFoAptGxeFIec2hm4yV9pp4lq3z0H4Kf61kupaPOrQ0fDw3
+	 2HDh9cOSp3Alad1Lyyvkk1Y1tEp7857FITj+ESVuHZ7Nr/TsQA5csnzyaG9+wMombaeUs
+	 wsbTYvjR8/s7I1V61t/lNAjPrmRyYFqI4c48ldRx+oL05jqC2lRmRuwTWm9z8OB4zg8Ls
+	 Fd1GDI7pPe4lP51X9+NzoKoB0vrPeF21AtxKoi6KkOc3+4nWKqDwUwhlXsAM62qh5qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=LY0GSRGW;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="a2/iSGEE";
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A3EA606A6AB;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A30A606A6A8;
 	Fri, 18 Dec 2026 17:03:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A3EA606A6AB
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A30A606A6A8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=LY0GSRGW
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=a2/iSGEE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797613423;
-	bh=10hdUcrZlZoAyPkpuAeV2Nwq3do1gU1H7y84XyN9nUg=;
+	bh=5cpeeoWNPRPm+L2qFZOMzaFFp+LSgW23NnMMysxhZ/M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=LY0GSRGWeTl3nHJLVEUfzss7MbCiL7yYmxDvhEmbAvKGecgTiKiJhdl4B1DqDMaK1
-	 06qdiYxXRVoYIy5+WN8Yoy4fnLRp4qtMOMCkPscGMstzCwxiOIx1/CO2L/d0L++4cU
-	 fm+U7PNKOAJp5LiF5mrDZmTMqkL/RFDDCoRP+4AJ2nYc7/es3C7Veu9majLYUc1s8I
-	 FerdgyUlKevloG93ls1QkoyYkR4NoIO3G+ZX8XD5pTj1r8YuH27gvHPoe9Xvceq+xP
-	 W/BK2LTHAAMehH3SeZkBywfYl248QMbKQ0+9D4q5UY1J8wXUUKgB/1PfBeOu1k6hgq
-	 XlBb+265rMOWw==
+	b=a2/iSGEESLqfKuSDZHyCm0mqqDW5X44/ISIm3JV5Bv/ldscrSPuNsw6F5LUp2qjSV
+	 8NVAudX7i8wOtSMOhgNTJ2mE3yUmgXOsT/yiRiTv+/dMUHaTTrrtHcUUzvsanYddYz
+	 KJ3AJaSgoYwn+4Zil0xQm0KDw/BcvDqzee60qGG1k4EOterW7RnA7ZOSAXHHL+Wxfq
+	 RWKsnvBOGrx5T3eUyruBKcSBRrtG4HfLo4EQfyksDYcbjDrytUFBGpjdIzj1dAez1X
+	 J7sCPtlQm0qGP3VfK2wXj/JcjrwMMoUnV46ZTQq9C+61UI4P6IWy4ma5vr6ngLqwfJ
+	 LS/Gtq1uobOew==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrYrv5NM6zhZQ;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrYrv41wYzjF9;
 	Fri, 18 Dec 2026 12:03:43 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -85,12 +85,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: Re: [PATCH v1 15/17] selftests/sched: Test returns and parameter changes in deadline_bw_test
-Date: Fri, 18 Dec 2026 12:03:39 -0500
-Message-ID: <20261218170341.1008468-7-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v1 11/17] sched/deadline: Keep the deadline of a departed task
+Date: Fri, 18 Dec 2026 12:03:38 -0500
+Message-ID: <20261218170341.1008468-6-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-278163@kernel.org>
-References: <cover.1797608828.git.mathieu.desnoyers@efficios.com> <8562865a3cf2350272f9d384f87b02ef45c615a2.1797608828.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-278163@kernel.org>
+In-Reply-To: <sashiko-outbox-278153@kernel.org>
+References: <cover.1797608828.git.mathieu.desnoyers@efficios.com> <fc66072aceaae87e9783a19f00b6c5cf56ea5c09.1797608828.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-278153@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -102,260 +102,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Does probing after T returns mask lost bandwidth as KSFT_SKIP?
+> Can dl_release_params() here preserve a next-period deadline with
+> zero runtime?
 
-Yes, by reading. The probe runs after the return, with T's 60% in P. If
-the return lost T's 60%, P would admit six probe tasks or more, and the
-case would skip. measured() then skips its own check too. Only another
-bug on the return path would lose T's 60%. The case should still fail
-on it, not skip.
+Yes. This is known. The comment above dl_release_params() states this
+limit: a task that comes back between its 0-lag time and its deadline
+has no runtime until its next period. The task waits up to one more
+period. It is not throttled at once, though. It runs until the next
+tick, and that run raises the overrun signal. See the question below on
+a task returning before its kept deadline.
+
+> Does checking only !p->dl.dl_runtime miss PI-boosted tasks whose own
+> static parameters have not yet been cleared?
+
+Yes. The release then keeps the deadline that the boost left. The test
+of dl_runtime is for a task boosted into the class, with no parameters
+of its own. This task has its own parameters. A deadline task deboosted
+inside the class also keeps the deadline of its boost. With this patch,
+a task deboosted out of the class keeps it the same way.
+
+> Does this unconditionally clear a sleeping task's kept deadline on
+> deboost, contradicting the new comment above dl_release_params()?
+
+Yes, by reading. A boost leaves the kept deadline of a sleeping task in
+place. The deboost then clears it, since the task has no parameters of
+its own. A return before the next period then starts a new period at
+once. So this path still has the bug that this patch fixes.
 
 Something like this, on top of this patch:
 
-diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index ffdd8918f1b0..47c8ddf69a48 100644
---- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -1507,10 +1507,21 @@ static void *runs_half_then_sleeps(void *arg)
-  */
- static int params_return_full(void)
- {
--	int ret = KSFT_PASS, err;
-+	int ret = KSFT_PASS, base, err;
- 	uint64_t slept;
- 	pthread_t t;
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 21e37675002e..fb8c720dce3f 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -3714,10 +3714,13 @@ static void switched_from_dl(struct rq *rq, struct task_struct *p)
  
-+	/*
-+	 * P must have no room for two tasks of 60%. Check it before T
-+	 * starts. Once T is back, the probe below counts what T holds.
-+	 */
-+	base = probe(NULL);
-+	if (base < 0)
-+		return KSFT_FAIL;
-+	if (base >= 12) {
-+		ksft_print_msg("P has room for two tasks of 60%%\n");
-+		return KSFT_SKIP;
-+	}
- 	t_state = 0;
- 	rt_t_slept = 0;
- 	if (sem_init(&t_exit, 0, 0)) {
-@@ -1544,16 +1555,9 @@ static int params_return_full(void)
- 			       (unsigned long long)(slept / NSEC_PER_MSEC));
- 		ret = KSFT_SKIP;
+ 	/*
+ 	 * A task with no parameters of its own was boosted into the class.
+-	 * Its deadline and runtime are the donor's. Reset them, so that its
+-	 * next entry into the class starts a new period.
++	 * Once refilled, it runs on the deadline and runtime of its donor.
++	 * Reset them, so that its next entry into the class starts a new
++	 * period. A runtime of 0 on a sleeping task means no refill yet: it
++	 * still has the deadline that dl_release_params() kept, or none.
++	 * Keep it.
+ 	 */
+-	if (boosted) {
++	if (boosted && (task_on_rq_queued(p) || p->dl.runtime)) {
+ 		p->dl.deadline = 0;
+ 		p->dl.runtime = 0;
  	}
--	if (ret == KSFT_PASS) {
--		int n = probe(NULL);
--
--		if (n < 0) {
--			ret = KSFT_FAIL;
--		} else if (n >= 6) {
--			ksft_print_msg("P has room for two tasks of 60%%\n");
--			ret = KSFT_SKIP;
--		}
--	}
-+	/* T holds 60% again: six probe tasks of 10%. */
-+	if (ret == KSFT_PASS && admits(base - 6, "after T's return"))
-+		ret = KSFT_FAIL;
- out:
- 	stop_sleeper(t);
- 	return ret;
 
-The case now probes P before T starts. It skips there if P has room for
-two tasks of 60%. After the return, P must admit six probe tasks fewer
-than before. So a return that loses T's bandwidth, or counts it twice,
-fails the case.
+The next version of this series will carry it.
 
-> Can proc_state_of() report 'R' indefinitely for a sleeping task when
-> /proc/<pid>/wchan exists under CONFIG_KALLSYMS=y?
+> Does a task returning before its kept deadline actually wait for its
+> next period, or does enqueue_dl_entity() let it run with zero
+> runtime?
 
-Yes, by reading. proc_pid_wchan() prints "0" when get_wchan() returns 0
-for a task off its runqueue. On openrisc and microblaze, __get_wchan()
-always returns 0. There, each wait for S would run to its time limit. No
-wait hangs, but the cases that wait for S would fail on a correct
-kernel.
+No, by reading. enqueue_dl_entity() lets it run with no runtime until
+the next tick. Until then, its deadline is in the future, so it can
+delay deadline tasks with a later deadline, by up to one tick. The tick
+then throttles it, and it repays the overrun in its next period. The
+comment above dl_release_params() says more than the code does here:
+"before its deadline, it has no runtime left" holds only from that tick
+on.
 
-proc_pid_wchan() also prints "0" when ptrace_may_access() fails. An LSM
-cannot deny that check for a thread of the caller's own process. Of the
-cases, only move_zero_bw() waits for S in another process. The check
-below does not cover that case.
+A later patch of this work throttles such a task at its enqueue:
+"sched/deadline: Throttle a task enqueued with no runtime".
 
-Something like this, on top of this patch:
+> Does leaving a kept future deadline in place on a sleeping task break
+> deadline PI when an urgent SCHED_DEADLINE waiter boosts it?
 
-diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index ffdd8918f1b0..cb6ab3e822e8 100644
---- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -453,14 +453,17 @@ static uint64_t cpu_time_of(pthread_t t)
- 	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
- }
- 
-+/* Set by main() with wchan_works(). */
-+static int use_wchan;
-+
- /*
-  * Return the state letter of @pid in /proc, or 0. Return 'R' for a task
-  * in state S that is still on its runqueue. A task shows S from the time
-  * it sets its state, before schedule() takes it off its runqueue. The
-  * cases that wait for S then change the task, and need it off its
-  * runqueue. The kernel gives a wait channel only for a task off its
-- * runqueue, so read /proc/<pid>/wchan too. Without that file, return the
-- * state letter.
-+ * runqueue, so read /proc/<pid>/wchan too, if use_wchan is set. Without
-+ * that file, return the state letter.
-  */
- static char proc_state_of(pid_t pid)
- {
-@@ -472,7 +475,7 @@ static char proc_state_of(pid_t pid)
- 	p = strrchr(buf, ')');
- 	if (!p || p[1] != ' ')
- 		return 0;
--	if (p[2] != 'S')
-+	if (p[2] != 'S' || !use_wchan)
- 		return p[2];
- 	snprintf(path, sizeof(path), "/proc/%d/wchan", pid);
- 	if (read_file(path, buf, sizeof(buf)))
-@@ -480,6 +483,56 @@ static char proc_state_of(pid_t pid)
- 	return strcmp(buf, "0") ? 'S' : 'R';
- }
- 
-+static int wchan_fd[2];
-+static _Atomic pid_t wchan_tid;
-+
-+/* Sleep in a read of wchan_fd[0], until wchan_works() closes the pipe. */
-+static void *wchan_sleeper(void *arg)
-+{
-+	char c;
-+
-+	wchan_tid = gettid_();
-+	while (read(wchan_fd[0], &c, 1) < 0 && errno == EINTR)
-+		;
-+	return NULL;
-+}
-+
-+/* Return 1 if /proc/<pid>/wchan names a wait channel, or 0. */
-+static int wchan_shown(pid_t pid)
-+{
-+	char path[64], buf[256];
-+
-+	snprintf(path, sizeof(path), "/proc/%d/wchan", pid);
-+	return !read_file(path, buf, sizeof(buf)) && strcmp(buf, "0");
-+}
-+
-+/*
-+ * Return 1 if /proc/<pid>/wchan shows a wait channel for a sleeping
-+ * thread, or 0. On an architecture that does not report the wait
-+ * channel, the file reads "0" for a task off its runqueue too.
-+ * proc_state_of() would then take every sleeping task as on its
-+ * runqueue, and each wait for S would fail. So start a thread that
-+ * sleeps in a read of a pipe, and wait up to 1s for its wait channel.
-+ */
-+static int wchan_works(void)
-+{
-+	pthread_t t;
-+	int ret = 0;
-+
-+	if (pipe(wchan_fd))
-+		return 0;
-+	wchan_tid = 0;
-+	if (!pthread_create(&t, NULL, wchan_sleeper, NULL)) {
-+		ret = !wait_for(1000, wchan_tid && wchan_shown(wchan_tid));
-+		close(wchan_fd[1]);	/* wakes the thread */
-+		join(t);
-+	} else {
-+		close(wchan_fd[1]);
-+	}
-+	close(wchan_fd[0]);
-+	return ret;
-+}
-+
- /*
-  * Wait a period. Then return the CPU share, in percent, that @t uses
-  * over the next @ns.
-@@ -5669,6 +5722,9 @@ int main(void)
- 		ksft_exit_fail_msg("mmap: %s\n", strerror(errno));
- 	shm_lock = (pthread_mutex_t *)((char *)mv_state + 256);
- 
-+	use_wchan = wchan_works();
-+	if (!use_wchan)
-+		ksft_print_msg("/proc/<pid>/wchan shows no wait channel: not used\n");
- 	ksft_set_plan(N_P_CASES + N_HP_CASES);
- 	server_init();
- 	run_p_cases();
+Yes. This is known. The comment above dl_release_params() states this
+limit: a boost leaves the kept deadline of a sleeping task in place.
+The task runs on the kept deadline until its first refill, which gives
+it the donor's deadline. If the task waits on another rt_mutex, its
+entry in the waiters of that lock keeps the kept deadline while it
+stays blocked.
 
-main() checks once that a thread asleep in a read of a pipe shows a
-wait channel. If it shows none within 1s, proc_state_of() returns the
-state letter and does not read wchan.
+> Does dl_next_period() actually compute the kept period start plus the
+> new dl_period when the task returns with a different dl_deadline?
 
-asleep() in deadline_rebuild_test.c, the test of a later patch of this
-work, reads wchan the same way. It has the same problem.
+No, by reading. With this patch, dl_next_period() subtracts the new
+dl_deadline from the kept deadline. The comment above
+dl_release_params() is right only when dl_deadline does not change. A
+return with a longer dl_deadline can start a new period too early. A
+return with a shorter one is throttled too long.
 
-> Does pthread_mutex_init() with PTHREAD_PRIO_INHERIT actually detect
-> kernels built without CONFIG_FUTEX_PI?
+Two later patches of this work give the right boundary:
 
-Yes, on glibc. With PTHREAD_PRIO_INHERIT, pthread_mutex_init() tests
-the kernel once with FUTEX_UNLOCK_PI. It returns ENOTSUP when the
-kernel answers ENOSYS, and the case skips. A C library without that
-test would get a FUTEX_LOCK_PI error in rb2_t(), and a fail.
+- "sched/deadline: Record the start of the period" keeps the start of
+  the period with the deadline.
+- "sched/deadline: Keep the debt of a task across a change of
+  parameters" makes dl_next_period() return that start plus dl_period.
 
-> Also, when FUTEX_LOCK_PI fails in rb2_t(), rb2_t_locking stays 1
-> instead of being set to -1, so the main thread's wait_for() loop spins
-> until its 1-second timeout expires.
+> Should dl_release_params() cancel a queued dl_timer before clearing
+> dl_throttled?
 
-Yes. The case then fails after 1s, where it could fail at once.
-
-Something like this, on top of this patch:
-
-diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index ffdd8918f1b0..d03e5906ca4c 100644
---- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -2256,6 +2256,7 @@ static void *rb2_t(void *arg)
- 		    0, NULL, NULL, 0)) {
- 		ksft_print_msg("FUTEX_LOCK_PI: %s\n", strerror(errno));
- 		set_other(0);
-+		rb2_t_locking = -1;	/* the main thread stops waiting */
- 		return (void *)1;
- 	}
- 	rb2_t_got = now_ns();
-
-> Does calling reap(pid) right after w->stop = 1 race SIGKILL against
-> the child's counter updates?
-
-Yes, but it gives no false result. This was answered on an earlier
-posting, and the code is the same here. A lost count needs the only
-failing write to be the last one. The bug that the case tests makes
-total_bw of the default root domain grow at each rebuild. So once a
-write fails, the writes that land in the later rebuilds fail too. w->writes == 0 needs the writer to never run during 300
-rebuilds.
-
-> Can out: call set_other() on a dead or zero TID?
-
-Yes. Both paths already fail the case. On a dead T, set_other() gets
-ESRCH, which is ignored. Another thread would need T's TID reused in
-the few microseconds before the call, after a full wrap of the TIDs.
-TID 0 needs T to not reach gettid() in 1s. set_other(0) then sets the
-main thread of the case to SCHED_OTHER, which it already is. The call
-should still be skipped.
-
-Something like this, on top of this patch:
-
-diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index ffdd8918f1b0..762dadfeaa1e 100644
---- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -2595,7 +2595,9 @@ static int reenter_runnable_case(int yield, int at_ms)
- 	sleep_ns(50 * NSEC_PER_MSEC);
- 	ret = KSFT_PASS;
- out:
--	set_other(rr_t_tid);
-+	/* T may have exited, or not have stored its TID yet. */
-+	if (rr_t_ready > 0)
-+		set_other(rr_t_tid);
- 	rr_stop = 1;
- 	if (pthread_join(t, &t_ret) || t_ret)
- 		ret = KSFT_FAIL;
-
-The next version of this series will carry these four fixes.
+Yes. The stale timer is older than this series. A later patch of this
+work cancels it where the parameters are cleared: "sched/deadline:
+Cancel the replenishment timer with the parameters".
 
 Thanks,
 
