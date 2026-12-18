@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797608909;
-	b=LdyABUtEYfvdRFEwl6d7GbvhcO4V3lTxC/Er1d0ZhgToL5Noxn4r19EmroXmOZ6hb9vs
-	 lvyY0wUCGJqC+g2uT9pNjnWyta0pWqdzl0FnQ3NAiLKxhldwk/1qIAT3fzJ1rt4yKk9Fb
-	 K7z0/FRhJiOdlsgHJO1w5ucB5B3zjyekcrmKqpvmK3epilzI8A4Vama3lP83T3V7vQNra
-	 //kHdQBhN7BVo7pN8B4vj03dtdJ5rMaseLjwqHRp+8Cu9z4K4rcuWIFEaRsLikPwTVzeZ
-	 CkA5gG6nSiREkxUOZdaekCzD5TdTLR2RdZ/ZEbtpx/7PdE4zArwXaja3+byhxP58nKA==
+	b=NTYEbWigdWy9yCb+fPgt2i+wyAOrAmd67b2zTZgG/DyvC6tJl+U+my3KWlvx3/2x1xi0
+	 dOZRt+rAySLqWPHUPGzeZIYKsNtyK6XhWUCFwto7TyxTfgsj+BtZK+bIfFFw72HggC7aO
+	 u05oYr5GMYFiFQ10wHUkTfpAE2mdE4WYj7ELXP3CoXVJna7fQM1xU+4SuVl8j7tD0D4hv
+	 XvbmEyTyFCYaj6AQMvI+RYCCCphhLF1e+pkST4cINbB3ZGh/N80Qa0cRwDLpJ6a+oPpPK
+	 LKS9sgx9jDHNrZcRPFycmkHlW9AqxuM7HklRrz2zWFnxoaHLNXkCeORH9T1qHGJ4L+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797608909;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FWTfHOkFw2UMO7rrkSs+OjFt8UWfBftmRhSiTT6IwS0=;
-	b=Oec1tPkxdn7m5hLo9vVIBzFxOT17Sby0Pn4yZKaq4Zbv5rV2mqYuthGStbIOs6cI/85w
-	 LEq3vEo4HOeDn5OXOzNDH1qFj+mkMzmDzEhR/qFIiqxhdun+A4XNNfInOi3UFYq28bret
-	 uaAphGO5UMmzUkrPHnbDjIOYVirUVfWMAk5FkFj50+B4HOXmZoqPns/Cgy0QnHPdGwiF0
-	 n1ImDrQj/s2nf4KTc9DfwewwwUTt2bHCkHzxws21sHWrIGvKppJJsrMplhD9YKDtCjaC0
-	 gcaf6Yf6de47113xk8Srf8P9JhGpoVqD4tt+IMnGuUN0tfqDv8aVdH9/wbdSdMMgqtw==
+	bh=2SlD7BYv5z8QQqoc5iiCINYALWg7LppeQxiJYwGqpco=;
+	b=qoGbD+qZO9xx0KcJHQtq8YxqGHBzIYn4PATjXLPgFVHQnZVhnKca1u7wrRVQCOfMHyPB
+	 PW6TqWgrUBidPjhLRObqLJ7lvkGkYtDIygOLLsJGPcQvSxwN/cb7oRgA1atsHpylUx97/
+	 DYAtaohi94KelkYnAq52Qr+ZW0otcDGj++IlDNgT5akUmDF4cx8YewPtRvRtoUUop7Yfx
+	 hSvFe1NOeICzhcmV6T2GRfYhEyqYQyAtntE9WeXSHWNyQKRxzLq0AVRYy2f7ItgeQRRWT
+	 BZqAza4z+XOxf9CZK5TReriK592QoNFNUJZ6PUagZ/frP+2f5vkt1GxsvT8LDjMf8cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=rnaVHhHK;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=kl0fAjIy;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FD0606A685
-	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:48:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2FD0606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD99606A6A9
+	for <linux-rt-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:48:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FD99606A6A9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=rnaVHhHK
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=kl0fAjIy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797608901;
-	bh=FWTfHOkFw2UMO7rrkSs+OjFt8UWfBftmRhSiTT6IwS0=;
+	s=smtpout1; t=1797608902;
+	bh=2SlD7BYv5z8QQqoc5iiCINYALWg7LppeQxiJYwGqpco=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=rnaVHhHKqlB9OvFPxSGa+9LTlgsXxlXl0zog2dwwiE7okPO8+1J/c2Ancs5P3IkLO
-	 A2NsBnH7HPtHb1XOgnrTcs+3g6A+L41Q0jVIRftkX/zBI4c3qQdtSibivKgxc4Bxso
-	 jW3d3ibNT9BhHYt+JVfJYeFHISEn7f0AqEyH0r+nWanDS48GY0kszOVyWaO+wYs7u6
-	 zQuihynFez9XnFDNse06qgA1pUYASZPNVREuelCPxnOcSdt0Wscvb++UvDn3HPy45n
-	 xSeTeh6UHQ4x+F9mEq0kgyRuN5PyqC4wRvYaL9q6JQw7dgDzg8I8up258IjHArvNkp
-	 VtaTfhZK0ZQng==
+	b=kl0fAjIyEpY1G6MBvPCDPJbyrfk1wOt3kthc9uTMgqL+hblredEUNynEiDbWVHK8t
+	 Sx7aO1WLM3bMB87xFUJEMklva1hgtLlOYNNquzM8xJnGUWTFJpYCwq0MS6zt5oNaVg
+	 X2RG0hjmPVaXnbUuzXi6VyV5L0uC/EUtx81c1DjNkSAlimIqkhm1Y2JuZd0Z0ciUFs
+	 6cpltaWnpzhBqQziHY+H/VeRhnH9hHkDzC8wUQqogftHzRrkq2v9HHBxvzRi/Uq0oP
+	 p136/HATfnEwou/NHxarGTMDkTpByGftudyVlIoj9CKQmXEONrbG6AdIQdxQDm4akT
+	 Mp59APC5KQxSg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9x5c8czjBT;
-	Fri, 18 Dec 2026 10:48:21 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9y3WJ1zjBW;
+	Fri, 18 Dec 2026 10:48:22 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
 	mingo@redhat.com,
 	vincent.guittot@linaro.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>,
 	tglx@kernel.org,
 	anna-maria@linutronix.de,
 	frederic@kernel.org,
@@ -83,10 +83,11 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kselftest@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
-	brauner@kernel.org
-Subject: [PATCH v1 12/17] sched/deadline: Clear the default root domain in a rebuild of the accounting
-Date: Fri, 18 Dec 2026 10:48:13 -0500
-Message-ID: <d8cff1385616873d329533f44514062fb56c3532.1797608828.git.mathieu.desnoyers@efficios.com>
+	brauner@kernel.org,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Subject: [PATCH v1 16/17] sched/deadline: Do not register offline runqueues in cpupri/cpudl
+Date: Fri, 18 Dec 2026 10:48:17 -0500
+Message-ID: <6c79345f1125e24ba52219bf62cefabf39b61b58.1797608828.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
@@ -101,95 +102,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rq_attach_root() adds the bandwidth of the CPU's fair and ext servers to
-the root domain that the CPU joins. It does not take it out of the one
-it leaves. This works because each rebuild of the sched domains ends
-with a rebuild of the accounting. It clears and counts again every root
-domain which holds a CPU. The other old root domains are freed.
+From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 
-def_root_domain is never freed. A rebuild passes each CPU of a root
-domain it destroys through def_root_domain. Before
-commit 2ff899e35164 ("sched/deadline: Rebuild root domain accounting
-after every update"), the rebuild of the accounting always cleared
-def_root_domain. Now it is cleared only when an offline or isolated CPU
-stays in it. Otherwise its total_bw grows at each rebuild.
+When a DL task is enqueued, cpupri of the CPU in the root domain is
+set to CPUPRI_HIGHER. When it is dequeued, cpupri is set to the highest
+priority among the remaining tasks.
 
-A server admission on a CPU in def_root_domain, during a later rebuild,
-can then fail. In testing on tip sched/core, a loop made and unmade a
-partition root. Meanwhile, about 46% of the writes to a fair server's
-runtime in debugfs failed with EBUSY. Loading scx_simple failed too.
-Unloading it warned "failed to re-attach fair_server on CPU N". The fair
-tasks of that CPU then have no server, so a busy real-time task would
-starve them.
+When a CPU goes offline, set_rq_offline() sets its cpupri to
+CPUPRI_INVALID. However, DL tasks (e.g., the fair server) can still
+be enqueued and dequeued on the rq afterwards; inc_dl_deadline()
+and dec_dl_deadline() may overwrite CPUPRI_INVALID without checking
+rq->online. rq->online is cleared in sched_cpu_deactivate() while
+cpu_online() is still true. cpuhp/N, ksoftirqd and per-CPU kworkers
+keep running and may start the fair server. sched_cpu_dying() then
+stops it with the rq already offline.
 
-Fix this by clearing def_root_domain in the rebuild when no CPU is left
-in it. With this patch, no admission failed in the same loops.
+The stale value stays in the root domain after the rq moves to another
+one, because rq_attach_root() cleans up the old root domain only if the
+CPU was online there. Tasks in the old root domain may then be placed
+on the CPU. Consider the situation (isolcpus=1), where CPU 2 goes
+offline, a DL entity is enqueued and dequeued on it, and CPU 2 goes
+online ("def" is def_root_domain):
 
-rq_attach_root() could instead take the bandwidth out of the old root
-domain. But whether that root domain counts the server depends on which
-CPUs were active at its last clear and at the attach. A wrong
-subtraction would wrap total_bw below 0. The root domain would then
-refuse small admissions and accept large ones.
+                     initially       CPU 2 offline     CPU 2 online
+                     def  other      def    other      def    other
+  CPUs               1    0,2,3      1,2    0,3        1      0,2,3
+  valid in cpupri    1    0,2,3      1,2    0,3        1,2    0,2,3
 
-Without CONFIG_CPUSETS, nothing clears def_root_domain, also before
-2ff899e35164. This patch does not change it.
+After CPU 2 goes online, cpupri of def_root_domain still has CPU 2. An
+RT task woken on CPU 1, with CPU 2 in its affinity, is then placed on
+CPU 2. A similar update runs on cpudl: if a DL entity is enqueued
+before sched_cpu_activate(), the CPU stays in cpudl, and find_later_rq()
+may place a DL task there.
 
-Fixes: 2ff899e35164 ("sched/deadline: Rebuild root domain accounting after every update")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To keep cpupri and cpudl consistent, update them only if rq->online, as
+inc_rt_prio_smp() and dec_rt_prio_smp() do on the RT side.
+
+This issue was found through random testing on QEMU. I used coding
+agents to help write this patch.
+
+Fixes: 6bfd6d72f51c ("sched/deadline: speed up SCHED_DEADLINE pushes with a push-heap")
+Fixes: b13772f81356 ("sched/cpupri: Add CPUPRI_HIGHER")
 Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+[ Mathieu: Add Cc: stable. ]
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- include/linux/sched/deadline.h |  1 +
- kernel/cgroup/cpuset.c         |  1 +
- kernel/sched/deadline.c        | 11 +++++++++++
- 3 files changed, 13 insertions(+)
+ kernel/sched/deadline.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/include/linux/sched/deadline.h b/include/linux/sched/deadline.h
-index 47c8be0ca14a..b3b9d8b93940 100644
---- a/include/linux/sched/deadline.h
-+++ b/include/linux/sched/deadline.h
-@@ -33,6 +33,7 @@ struct root_domain;
- extern void dl_add_task_root_domain(struct task_struct *p);
- extern void dl_clear_root_domain(struct root_domain *rd);
- extern void dl_clear_root_domain_cpu(int cpu);
-+extern void dl_clear_def_root_domain(u64 cookie);
- /*
-  * Return whether moving DL task @p to @new_mask requires moving DL
-  * bandwidth accounting between root domains. This helper is specific to
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 089f22e4a71a..7529eea70003 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -1000,6 +1000,7 @@ void dl_rebuild_rd_accounting(void)
- 
- 		dl_clear_root_domain_cpu(cpu);
- 	}
-+	dl_clear_def_root_domain(cookie);
- 
- 	cpuset_for_each_descendant_pre(cs, pos_css, &top_cpuset) {
- 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 21e37675002e..42d9cacf7401 100644
+index 77a5e2eaa60b..efd377f1b6fb 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -3692,6 +3692,17 @@ void dl_clear_root_domain_cpu(int cpu)
- 	dl_clear_root_domain(rcu_dereference_root_domain(cpu_rq(cpu)->rd));
+@@ -2409,11 +2409,12 @@ static void inc_dl_deadline(struct dl_rq *dl_rq, u64 deadline)
+ 
+ 	if (dl_rq->earliest_dl.curr == 0 ||
+ 	    dl_time_before(deadline, dl_rq->earliest_dl.curr)) {
+-		if (dl_rq->earliest_dl.curr == 0)
++		if (rq->online && dl_rq->earliest_dl.curr == 0)
+ 			cpupri_set(&rcu_dereference_root_domain(rq->rd)->cpupri, rq->cpu,
+ 				   CPUPRI_HIGHER);
+ 		dl_rq->earliest_dl.curr = deadline;
+-		cpudl_set(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu, deadline);
++		if (rq->online)
++			cpudl_set(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu, deadline);
+ 	}
  }
  
-+/*
-+ * Clear def_root_domain if the rebuild with @cookie found no CPU in it.
-+ * The rebuild attaches CPUs to it for a while, and rq_attach_root()
-+ * leaves the bandwidth of their servers there.
-+ */
-+void dl_clear_def_root_domain(u64 cookie)
-+{
-+	if (def_root_domain.visit_cookie != cookie)
-+		dl_clear_root_domain(&def_root_domain);
-+}
-+
- static void switched_from_dl(struct rq *rq, struct task_struct *p)
- {
- 	/*
+@@ -2429,14 +2430,17 @@ static void dec_dl_deadline(struct dl_rq *dl_rq, u64 deadline)
+ 		dl_rq->earliest_dl.curr = 0;
+ 		dl_rq->earliest_dl.next = 0;
+ 		cpudl_clear(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu, rq->online);
+-		cpupri_set(&rcu_dereference_root_domain(rq->rd)->cpupri, rq->cpu,
+-			   rq->rt.highest_prio.curr);
++		if (rq->online)
++			cpupri_set(&rcu_dereference_root_domain(rq->rd)->cpupri, rq->cpu,
++				   rq->rt.highest_prio.curr);
+ 	} else {
+ 		struct rb_node *leftmost = rb_first_cached(&dl_rq->root);
+ 		struct sched_dl_entity *entry = __node_2_dle(leftmost);
+ 
+ 		dl_rq->earliest_dl.curr = entry->deadline;
+-		cpudl_set(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu, entry->deadline);
++		if (rq->online)
++			cpudl_set(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu,
++				  entry->deadline);
+ 	}
+ }
+ 
 -- 
 2.47.3
 
