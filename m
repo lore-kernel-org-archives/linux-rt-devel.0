@@ -1,60 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797704509;
-	b=dZUdDiQu8Lff6RSZZZsVqMWHgoKdFqOm5QBsXyzpQo5MGA7DHS8gueD0VjolIM+c7N7H
-	 eIIxpf0ue03wt6MIM9p/jEF7ZjS+NGaBOOdxNBL2txdF3B53qAll15UXq8WoOKs5hX7nL
-	 /kPVsphio2OzBhloI6j1+iEID1krjRW92UqUALTKVxEhr4VpZs5isbc3FFtJemm/u/Vus
-	 NFOjo3rKGh/C1QtuCcJHRoZG5i2cP2fgTLYPfn9XvMiY1tHiXlr0oF9n8yszZBdWs1l/Q
-	 aqoBh4Ifgo1FuRxzjws4OdpuMO4WEFQC39oq0BD4/+WQFmpQovUCYavXaeuJcHh+WiQ==
+	t=1797710359;
+	b=vaa+5c+4iiQjpDMO/iPpPyUYrZIWGwfLiVi2+A5L+Lu9jtuCdorCsAyjfq4IjKI8kX6o
+	 3oab5QGEHBK+NTUfeit8ut563dtUM0fwrwF2r8fhdWBdSrYUF5apvk3d9hA0Duw/CUDHT
+	 BnBvPgCBjY1lmsI1tLwp/Azpu7yxqM5BVm0ZW2lbCuCjPzIUYDzjcVooafu7VoQBqQreE
+	 0AApzokcGfyqQVBbgaEKMknjnKX/n1282g7AG6oa5JSCm5LmVg8L//ygGbG+oZY/dzBJO
+	 5dzAv1aHqHFh69t3Tzs3NiD1QxZXRaF6xxaGwF7E3Y/hMEm9QUXAcRWzeaX1PWrPkjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797704509;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=5OLYS0VO3qurzXADw7RRnAaUiiXOL+XQzYhixeqMFpU=;
-	b=x8ixw8aNE02U8zMEDMJFityu1X0ZwQzIiTESlwnnagAOcYNRaIuJSyudAP00kHwSqNjG
-	 5AzBI2TAYeiECMPCDCkV3DwpBT2HfpuRIS5URoUv4kHf/XO/sZfDXd7b0uZfPNBvD6OZx
-	 GwbGmxiqeKzr88vEUCLX7cTH5zI34irDOFe/NNsx5/+lAcEAzYEVijHKcXFhD9A97tBj2
-	 LyGChm7tRAQy0sD1jTTYKWdiEyFWhLcQ/qzymDM9gdZjdl0y2nHWsYEnHlJLsJ9tX4uyJ
-	 gx+G/+vevsZnPl9nWh4PJpwXLTaoS4a8UUN8QYhy8r3ATvHfgHOpFzKhXMwCoqich3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797710359;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=sqykB8my+vl5NmurqgAVfXojbHl2L8vusp+g7yQXMNs=;
+	b=W6frwGyOJhpe/cujb5Gkxopkyojhg2tOjH9y5Enw4iCADfvUETMTOGlBLTr/Yom8iY64
+	 xONCHceL+OUoezOEhd3xPH6s3lVDeHuzSGOeeixhE2Tn6MCKG9BVST4g3ldUHR55YTR/6
+	 Xser/VEHnf94DARl5SWOuTVJ7AgjC8zmUFSxSOssP+EUZ2W2WJJxXE1vPQo5Ya82IPqDU
+	 ncsjiuhW0jlZwAkh9dBrdSYrg+fcX46ZusXIWzC+6lpLgvc1cLJwNtlqU8FPsNW9Yqxkj
+	 uZhfrphrvkeRLfvJyxeVt2fIjgK+hf+1Zi6Jm2qmAKmP9yHesAUNhL+68BoKPiDst1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="nZ7OUV6/";
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oKA4nklI;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4C4606A332
-	for <linux-rt-devel@lists.linux.dev>; Sat, 19 Dec 2026 18:21:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E4C4606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19BF4606A332;
+	Sat, 19 Dec 2026 19:59:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19BF4606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=nZ7OUV6/
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jsCXM3CbxzKm6g;
-	Sat, 19 Dec 2026 19:21:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797704499;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5OLYS0VO3qurzXADw7RRnAaUiiXOL+XQzYhixeqMFpU=;
-	b=nZ7OUV6/kWS5Azh8vdrDFJtzxyvm2+kcun1y/4MNkOnroC74kMRRmNVLrkuwNJmLiUcqIX
-	OZy5N+LUX1zV1IKr09iuD36iLVIVgCzvLVrpeTX9q/1LK9MIIcrhZ2TAPBblW6k2G4bbLG
-	ixRYYXC2pGnPNKLFwALScQdd2Fs9ShL9Et+45Pg98nMlJ6sC0YTBcpEY2b8lDPvry5+/Bu
-	FNC2Ey+yD1oago7th+GKRTMgxFqFv5BWMch9W88XCeJX9KjRvW/+YXtZzWA8F1PQ5hpjLZ
-	LtEeLrIz0LMhSmHRjOtCdJJ9FWyGxe9dmK3OeZkf8nOM/nKJ3bN134ecvLj90Q==
-From: Lukas Beckmann <lbckmnn@mailbox.org>
-Date: Sat, 19 Dec 2026 19:21:18 +0100
-Subject: [PATCH 2/2] lib/crypto: x86/sha1: Use DEFINE_X86_SHA1_FN for the
- AVX2 path
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oKA4nklI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797710359; x=1829246359;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=sqykB8my+vl5NmurqgAVfXojbHl2L8vusp+g7yQXMNs=;
+  b=oKA4nklIQaq3fGfmo8dl58Xj/TLhb1/51llmJmcvd2zRWcidQVT6/ds5
+   bi/cNOdWW9q1lbUPmplxmNcOX9P0gOsqy/fS0oes45v9PIX0kcGQDgOYH
+   wvdSWfOPVEQbBKbs1J0EmsfjuHc9uf9hhO8Owlrb3ym1moJE2s+sVunk4
+   7o/ajY/OUP1nfjFmHMACM/VphAWH6PcjrTEPm59ZFbsZqI9Y6wyr0l7Yt
+   nLV5EUBDge0qIs/1CQ1aDolWCEVMMpFbkzq46sdlWe4oSecdDutCmd+Wb
+   3tvSBKa69o5gWMamGv3nANJBWiUH3UhQATdlULcUyl04okLDFdhqmo0jN
+   Q==;
+X-CSE-ConnectionGUID: NKrTR4tURD+2lqyZoOg3Gw==
+X-CSE-MsgGUID: ngLe42u8TC6S+5gkaCqn6g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6753796"
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="6753796"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 11:59:18 -0800
+X-CSE-ConnectionGUID: FOXAwH6DTImk7SIHZlCbtw==
+X-CSE-MsgGUID: aKQQvst6QL+CWrlJDOC6vg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="18226530"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa006.jf.intel.com with ESMTP; 19 Dec 2026 11:59:15 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xf0aF-00000000Tsp-0CiE;
+	Sat, 19 Dec 2026 19:59:11 +0000
+Date: Sun, 20 Dec 2026 03:58:14 +0800
+From: kernel test robot <lkp@intel.com>
+To: ShanShanZhang <shanshanzhang711@gmail.com>, gregkh@linuxfoundation.org,
+	jirislaby@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+	rostedt@goodmis.org, andriy.shevchenko@intel.com,
+	hvilleneuve@dimonoff.com, u.kleine-koenig@baylibre.com,
+	ilpo.jarvinen@linux.intel.com, whiteberg@arista.com,
+	john.ogness@linutronix.de, ansuelsmth@gmail.com,
+	wangfushuai@baidu.com, crescentcy.hsieh@moxa.com, matwey@sai.msu.ru,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Cc: oe-kbuild-all@lists.linux.dev, baijiaju1990@gmail.com,
+	ShanShanZhang <shanshanzhang711@gmail.com>
+Subject: Re: [PATCH] serial: 8250: Fix RS485 timer cancellation deadlock
+Message-ID: <20261220034942.1DJfTBcX-lkp@intel.com>
+References: <20261213030458.123667-1-shanshanzhang711@gmail.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -64,95 +90,38 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-x86-sha1-fpu-chunking-v1-2-ce54b69423ab@mailbox.org>
-References: <20261219-x86-sha1-fpu-chunking-v1-0-ce54b69423ab@mailbox.org>
-In-Reply-To: <20261219-x86-sha1-fpu-chunking-v1-0-ce54b69423ab@mailbox.org>
-To: Eric Biggers <ebiggers@kernel.org>, 
- "Jason A. Donenfeld" <Jason@zx2c4.com>, Ard Biesheuvel <ardb@kernel.org>
-Cc: linux-crypto@vger.kernel.org, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- linux-rt-devel@lists.linux.dev, x86@kernel.org, 
- Lukas Beckmann <lbckmnn@mailbox.org>
-X-Mailer: b4 0.15.2
-X-MBO-RS-ID: 283d7d731607725f5b2
-X-MBO-RS-META: r8xpo9fkqketkdpsrzy4as7omud4ea3j
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213030458.123667-1-shanshanzhang711@gmail.com>
 
-Move the choice between AVX2 and AVX into an inline function so
-the AVX2 path can reuse the same FPU handling and chunking loop
-as the other implementations. No functional change.
+Hi ShanShanZhang,
 
-Signed-off-by: Lukas Beckmann <lbckmnn@mailbox.org>
----
- lib/crypto/x86/sha1.h | 42 ++++++++++++++++++------------------------
- 1 file changed, 18 insertions(+), 24 deletions(-)
+kernel test robot noticed the following build errors:
 
-diff --git a/lib/crypto/x86/sha1.h b/lib/crypto/x86/sha1.h
-index e3b5b85d8868..ee6d27ecaec3 100644
---- a/lib/crypto/x86/sha1.h
-+++ b/lib/crypto/x86/sha1.h
-@@ -9,9 +9,16 @@
- 
- DEFINE_STATIC_CALL(sha1_blocks_x86, sha1_blocks_generic);
- 
-+asmlinkage void sha1_transform_ssse3(struct sha1_block_state *state,
-+				     const u8 *data, size_t nblocks);
-+asmlinkage void sha1_transform_avx(struct sha1_block_state *state,
-+				   const u8 *data, size_t nblocks);
-+asmlinkage void sha1_ni_transform(struct sha1_block_state *state,
-+				  const u8 *data, size_t nblocks);
-+asmlinkage void sha1_transform_avx2(struct sha1_block_state *state,
-+				    const u8 *data, size_t nblocks);
-+
- #define DEFINE_X86_SHA1_FN(c_fn, asm_fn)                           \
--	asmlinkage void asm_fn(struct sha1_block_state *state,     \
--			       const u8 *data, size_t nblocks);    \
- 	static void c_fn(struct sha1_block_state *state,           \
- 			 const u8 *data, size_t nblocks)           \
- 	{                                                          \
-@@ -38,31 +45,18 @@ DEFINE_X86_SHA1_FN(sha1_blocks_ni, sha1_ni_transform);
- 
- #define SHA1_AVX2_BLOCK_OPTSIZE 4 /* optimal 4*64 bytes of SHA1 blocks */
- 
--asmlinkage void sha1_transform_avx2(struct sha1_block_state *state,
--				    const u8 *data, size_t nblocks);
--static void sha1_blocks_avx2(struct sha1_block_state *state,
--			     const u8 *data, size_t nblocks)
-+static inline void sha1_transform_avx2_or_avx(struct sha1_block_state *state,
-+					      const u8 *data, size_t nblocks)
- {
--	if (unlikely(!irq_fpu_usable())) {
--		sha1_blocks_generic(state, data, nblocks);
--		return;
--	}
--	do {
--		/* Allow rescheduling every 4 KiB. */
--		size_t n = min_t(size_t, nblocks, 4096 / SHA1_BLOCK_SIZE);
--
--		kernel_fpu_begin_mask(0);
--		/* Select the optimal transform based on the number of blocks */
--		if (n >= SHA1_AVX2_BLOCK_OPTSIZE)
--			sha1_transform_avx2(state, data, n);
--		else
--			sha1_transform_avx(state, data, n);
--		kernel_fpu_end();
--		data += n * SHA1_BLOCK_SIZE;
--		nblocks -= n;
--	} while (nblocks);
-+	/* Select the optimal transform based on the number of blocks */
-+	if (nblocks >= SHA1_AVX2_BLOCK_OPTSIZE)
-+		sha1_transform_avx2(state, data, nblocks);
-+	else
-+		sha1_transform_avx(state, data, nblocks);
- }
- 
-+DEFINE_X86_SHA1_FN(sha1_blocks_avx2, sha1_transform_avx2_or_avx);
-+
- static void sha1_blocks(struct sha1_block_state *state,
- 			const u8 *data, size_t nblocks)
- {
+[auto build test ERROR on tty/tty-linus]
+[also build test ERROR on usb/usb-testing usb/usb-next usb/usb-linus linus/master v7.4-rc7 next-20261218]
+[cannot apply to tty/tty-testing tty/tty-next]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/ShanShanZhang/serial-8250-Fix-RS485-timer-cancellation-deadlock/20261213-110458
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-linus
+patch link:    https://lore.kernel.org/r/20261213030458.123667-1-shanshanzhang711%40gmail.com
+patch subject: [PATCH] serial: 8250: Fix RS485 timer cancellation deadlock
+config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261220/20261220034942.1DJfTBcX-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261220/20261220034942.1DJfTBcX-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261220034942.1DJfTBcX-lkp@intel.com/
+
+All errors (new ones prefixed by >>, old ones prefixed by <<):
+
+>> ERROR: modpost: drivers/tty/serial/8250/8250.ko: symbol 'serial8250_em485_destroy_flush' undefined!
 
 -- 
-2.56.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
