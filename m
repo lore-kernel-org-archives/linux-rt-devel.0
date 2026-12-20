@@ -1,67 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797773844;
-	b=aKamG+TU0S3Cm1Oa4CLBMxm3Gf0qBWdKYJPS2Z83m4y9GBPjLRRG/qh49h+KiG2Gp0l8
-	 D4cFUNK7BsyZQCuydSIzcRLl4WgSUiUvr+uTLrzeNNmwnwJNGdpNe+59ODaDlTw/bO3hs
-	 b+1W8RhD31YPKKWO2EpFw4tAyh3YotPMP1JcYkyBqZXs2NNKRL+08adBBlrW8zWYyUlsf
-	 KDfhnhXmQs79pEmoqYfPCaYXGPYGxkPugDcm5O8ScvkJ86ioMhMQ8TJfWBIWS22h0I01B
-	 cz8o0BMKOTpOJjz/mMYsWr/xA3zp1MznhS4ri8ALva17T2ouYToDLXGuT8on2dgWBUQ==
+	t=1797789383;
+	b=XGmvmlbeUlR3gHaIyWnlUo0aVF3d8//QkZDClFgT5Ub4BBvJ7LN9E7PCeSd3BnbA7pVN
+	 orZcZV/YqmXKojjisAKMU/jdob5YCft52BFqmQI1aR1uYxnrYX8Os6fAuVwCCu4ph8Gyl
+	 OgivG/nZUMjgx1oVlOOw9ox9zpF2a/7kEmSDlOlyc0R01K1sXTLlJNaErfW+t14+LiLR3
+	 1Ze2m59iUOtyhp7U5UkMSYOQ74ipxuDhDE31UuY+i/sxriyRoHs86yS1qWl1kFYa2//Jf
+	 FDWRAIq1poI2n6LF//XOo0D6vXGAHJJxISpQnTZY7CTwcZ8oPPTuYKmFP1XxIkhQ2lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797773844;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=U644ya4RDiJ+FBAhBwLbVrwcmMYcSfcykps+H5SIbfk=;
-	b=FiTUREspb3vgdMrURcrgh+rygpNhIF86P7GH7HHxqTNYy1RqA3IJNUqJUVTwjKHuvETE
-	 1YP5cfgnzA8AMgs7h+YWuJ/mw5zBXoFjQrdSUwwZD1xGhmJiECShy1RESfriLk2OC1uIW
-	 5Cbib1V9VdK9naMxVwNX4Q0F3DTE/dJcRa58ZUlscn8rZerw5rTAbVprGIRq12OwkU5XE
-	 6w0VNNzSwxuXntc572gi+ZzXkYvVxOMErYMNkF4Xi1HExIs93592UfV+y6yXBqTk58B4/
-	 CZ0ZgNpcKvW0lV78EFzajWxsP+9lBHnrYoNXqrr519aZbRy2NyGPfdG3AayDaK5mHaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797789383;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=pUlsTSiVaY+oVjbkKxYhlarvK9iX9T2NcEzq6twe94Q=;
+	b=KHtp0/e2ftefTSd5IEfcYHWlKqVu4F1DyoPjz5d1Ys9Cjcgx2KbHBDrfEfRWOMFDirXW
+	 p49Y3j62AM9y0M8vEr6ImQ5BILlX2guGzAOJmK8aTUoMsR99zlcVWXV10+7tZrwk+VwRk
+	 I0ZS4aa3h2YoEnf8of5QGvX7khpgQP7ak8n+f5UOSx3nbf+FX+B5Cr3zmaiUN/hR2wHzj
+	 xnDEg1K3G4u8eM4fAWAKrUGLuifVbECQKH/jyE3Yp3TlLOqUrV5xTwWjnn+/lw/nwgLWF
+	 VBHfsqlUz2h57eKQpwRbqpPHeDxenA4phen5QkgAe93GUcaXzRHvqCah2qbC4HZLqoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1TljaBZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGwUBXu6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 561F1606A31A;
-	Sun, 20 Dec 2026 13:37:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DEE0606A31A;
+	Sun, 20 Dec 2026 17:56:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1TljaBZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB6BB1F000D9;
-	Sun, 20 Dec 2026 13:37:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGwUBXu6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD6FE1F000D9;
+	Sun, 20 Dec 2026 17:56:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797773843;
-	bh=U644ya4RDiJ+FBAhBwLbVrwcmMYcSfcykps+H5SIbfk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e1TljaBZABEc5N2z9ZRtyFJCvQu58BeF9DAruQr1mGmzab65+zKsLejaYJbiZyraP
-	 MAd7l0Mnm1pNAkbyNBzRDMWHc11VM0jqZSNK889gK4UZZMJXxEJfP785o3eFsdKlvI
-	 hAnHY/dCyzGfMfwyvYBOb1nbz/JV+hqjJSs1wgt5ArKn1A9gg8EqWgaRYsqXH4Rr8N
-	 oRpWoJTYHOZDkDXLUfkQ0Yhs/brXWsQ2X8maCGuV/GW5Y7E7FOcNQ0U80F1CSv8sJv
-	 hod9z5Xio98EO8sgLbEH51Aw7rwkpoe4dbhZlm99kbPbBpo2ANHw3OsCLMaN8vWuwH
-	 REd33+tKwRVfQ==
-Date: Sun, 20 Dec 2026 14:37:16 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
-	Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
-Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
- locks
-Message-ID: <20261220-allzeit-gastgewerbe-trugbild-02806702af73@brauner>
-References: <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
- <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
- <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
- <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
- <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
- <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
- <CAHk-=wiga0c0GSkx4ZEGN86BT=aE-83K9Pyy+u-==MavJuhPtQ@mail.gmail.com>
- <20261215-degradieren-barrikaden-beflissen-1e23cab20140@brauner>
- <20261216-verbal-kakao-unbefangen-d31537778a62@brauner>
- <20261217120203.TVg4xz6O@linutronix.de>
+	s=k20260515; t=1797789382;
+	bh=pUlsTSiVaY+oVjbkKxYhlarvK9iX9T2NcEzq6twe94Q=;
+	h=From:To:Cc:Subject:Date;
+	b=cGwUBXu6BMjY8UjvPPJUew0ErOAFS2ujEPZ2+ojt4+o/y1zhr20mRr30BSRXFfks5
+	 XS9axQavr2ktweJbpgOXZXsy0Oc5NOBSJpZVZjs+tHz4Uc1Dkaq6Dob9qEdoddC6Jt
+	 /5h0A9HeWYq7RwxujaXrzkcWUcitHwjxXqBIIvEaGw1N/NHGdaw19V8soF9knB4F08
+	 X2BO8UwguWsp8qEsE4QaiBnfDDXkSFCKDu/2yinjoJx4yUbaV398umCAH9nexFP3JY
+	 HZ99elMvwsHx88Xs1tUgN7fBp/9ImITKl6iC2Rm14RzzhHzCBXxeHp+UKikoFBIHAc
+	 InufLcpuwIqdg==
+From: Sasha Levin <sashal@kernel.org>
+To: Ulf Hansson <ulfh@kernel.org>
+Cc: Robert Jarzmik <robert.jarzmik@free.fr>,
+	Daniel Mack <daniel@zonque.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-mmc@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH] mmc: pxamci: do not complete the request from the DMA callback
+Date: Sun, 20 Dec 2026 12:56:20 -0500
+Message-ID: <20261220175620.3713638-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -71,41 +61,52 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261217120203.TVg4xz6O@linutronix.de>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 01:02:03PM +0100, Sebastian Andrzej Siewior wrote:
-> On 2026-12-16 17:07:32 [+0100], Christian Brauner wrote:
-> > Fwiw, I've PoCed another approach that allows us to catch this at
-> > compile time using clang 23's context analysis. It's quite obviously
-> > limited to one compiler right now and a rather new one at that but it
-> > does catch it during compilation which I find quite appealing. I guess
-> > we could also do this via the script though.
-> 
-> I was about to suggest this while started to read the thread but you did
-> already. I take this as we don't proceed the lockep approach any
-> further.
-> While context analysis is clang only it is a bit better than what sparse
-> did and generally the preferred way.
-> That lockdep suggestion would be probably limited to architectures
-> supporting PREEMPT_RT (due to PROVE_RAW_LOCK_NESTING) while this
-> (context analysis) does not have this limitation.
+On PXA boards, SD/MMC and SDIO writes under interrupt load can make
+lockdep report recursive locking on host->lock, hang the MMC host on a
+PREEMPT_RT kernel, or complete a request while it is still in progress.
+A tx DMA callback that runs late can find the next request's DMA in
+progress; it then calls pxamci_data_done() with host->lock held, which
+takes it again in pxamci_disable_irq().
 
-I'm fighting with myself on whether to push this forward or not because
-context analysis is still limited.
+Only mark the data with -EIO in the callback and leave completing the
+request to the controller interrupt.
 
-The ideal is this:
+Found with slockdep.
 
-I slap __might_fault onto copy_to_user() and then mark some function
-high up the callchain as __cannot_take_fault foo_me_foo_you() (dumb
-names for the sake of the argument). Then I want to be notified about
-foo_me_foo_you() being held around copy_to_user() without having to
-annotate all callers of copy_to_user() as well.
+Fixes: 6464b7140951 ("mmc: pxamci: switch over to dmaengine use")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+Based on mmc.git next (7cc687aec9c3); does not depend on any other patch.
+Also applies as is to mainline (1e61db4fe7c3) and to next-20261218.
 
-But we can't get this. So the only option is to annotate _every_
-function that calls a __might_fault function which sucks ass.
+Build-tested only (arm clang, pxa_defconfig plus MACH_PXA27X_DT, with
+lockdep and with PREEMPT_RT); current QEMU no longer has PXA machines.
 
-If it's confined to a single file and doesn't have external callers then
-it is feasible but if it's a helper available to multiple files it gets
-ugly. So I'm not super enthusiastic about my current solution either...
+The branch does run on real hardware: in 2017 Petr Cvek reported
+"mmc0: DMA error on tx channel" on a PXA272 under interrupt load, with
+the late callback seeing the next write's cookie still in progress, and
+Robert Jarzmik suggested then to drop the pxamci_data_done() call from
+pxamci_dma_irq(), which is what this does. Unlike the January 2026 patch
+that dropped host->lock before that call, it leaves completion to
+pxamci_irq() alone, so the two cannot both finish the same request.
+
+ drivers/mmc/host/pxamci.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/drivers/mmc/host/pxamci.c b/drivers/mmc/host/pxamci.c
+index 2d94844b7c762..cf860688c46c8 100644
+--- a/drivers/mmc/host/pxamci.c
++++ b/drivers/mmc/host/pxamci.c
+@@ -549,7 +549,6 @@ static void pxamci_dma_irq(void *param)
+ 		pr_err("%s: DMA error on %s channel\n", mmc_hostname(host->mmc),
+ 			host->data->flags & MMC_DATA_READ ? "rx" : "tx");
+ 		host->data->error = -EIO;
+-		pxamci_data_done(host, 0);
+ 	}
+ 
+ out_unlock:
+-- 
+2.53.0
+
