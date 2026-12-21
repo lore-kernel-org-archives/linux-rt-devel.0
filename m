@@ -1,109 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797866440;
-	b=U77A+ditzgrDB74vbLR6xWo0w/2cSUUgZks4x0IbyH3+3t8r+4hKM2hGZtX39WavweD4
-	 dX5yHG1ZqtxC+Brz8f8qbR3juBAFyCPUXHqMBjrKRQkOVdQeBeihv+Qh05jWPxrjfZyAo
-	 4n+4kAcNQIRCxMj/XdVnHka+PbNyfOQxj2D/25uTl5ZcazwmRlS5eYzH336kKftCe11TJ
-	 8hjQjetE9i5f1+BI6KSEjYnKJaDqqX2HZeAdPfYAjVxmznDIoluXaTK28AmduOp4QdFkx
-	 rAYox2uo4R9MMkSuKtM5MFHKT6dRtBuSNtg0LjfUDXPkRzXCvXXcg/hwB5Gv00Gaq6g==
+	t=1797867003;
+	b=vECqlNP0Rvc3lWinazuTqw/zePaXVoP80DWpjk7K3xKuZz97hY4JKCKnaahH6FDewYLG
+	 HP7oyr0gi4413wznQ+yZoVQXVzaTAv2H08556O2vTwayPO3AnTEuaVfDWegJCVrImznde
+	 9Bz+QDMYIcfZeaneqa6HaJPwhkCdcB8yfvqPBSTWqQstVTLQxsaKzuF0uk2VHro1VZOKI
+	 PlcAP7DyBwye29UNzWmpTssjsiyYTNX2fKQ0a3+rbvr9V1ZWYB3GjJQ+0cJKbQHClBFrY
+	 VNjH3FofYDjs69odsk7gNj60/o1hwGTU2grJOM0hvwTmDCr3hvdVxhmdvRl/s+ceY+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797866440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867003;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=mJC4WoGldBfEuyvdUXi7Kw6YabuQDfsUk0FIpJaY6TY=;
-	b=fomAhgGsfC80zRYLd1wVVZ7LgRJip5UfEs9u1cQgF3sLhCkrTQDQ0Wad600gkZGV4zYb
-	 2HXXAW+aTaCfz8fRY+es8l8siiOlWcD5XveM79ESbsrUMFIacyjoK5CKCe4CEx5N3fhNN
-	 K8MCd3AsUfV4hdg5VPJjQ1k6CS+4wngCUaxWKzHYY0wtYiAotAb1TR1eQdmtDCYTP6zX1
-	 klVswA9dvV5Uo6de6jW8/4HhrDNW2GZVU8/DE+ZSx1AzYcFeI87fwmKMaWCZKmqM93HZh
-	 HwhW9lLQYDo9LUHCdIhPI6tNtQP+cI4K0EY6g5p0Rzpnz/w27d8QTyfgh9rb/3WNDkw==
+	bh=evAMSAtum9sxL7i7cAAbwtxqfBaBUJEKCZnc2aLKOoA=;
+	b=n622F0YR0sPcg9zRRd9Co8RRW/p+BZy/3IcyLPYcPJfjrj2gJvY3dWrd8hcj2AAvb+ns
+	 t+iB70q3zs9zcjI50//qfw+tbnnFY7X6Fxx8wJ2nY7bY0euzwlg7W5aXLNnP03qkY6OLz
+	 a3do/QaOIreULDdGLql27BUF94tPwg3IAKfxQhLoaAS6vdi7GT6F8ApJ3zviHlYygzm29
+	 w4MaD4fULvn+29p3Jpj2pUbM2DEp6z3k0UoqfJeTb1uK59XMGTpH2rQ/wQrHP6JLme5QV
+	 IqHk322V65ftpHrG3EPFu5hWLFcPuJ8RjmDQ/zP1QD86QJFMFxEReoit9R6MZqkHwBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NQGBcuuV;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZrSPQ8v4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=B1ixKZ9R;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=O+PkGIWa;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8876D606A31A
-	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 15:20:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8876D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D33F3606A334
+	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 15:30:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D33F3606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NQGBcuuV;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZrSPQ8v4
-Date: Mon, 21 Dec 2026 16:20:35 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=B1ixKZ9R;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=O+PkGIWa
+Date: Mon, 21 Dec 2026 16:29:59 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797866437;
+	s=2020; t=1797867000;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=mJC4WoGldBfEuyvdUXi7Kw6YabuQDfsUk0FIpJaY6TY=;
-	b=NQGBcuuVemeYoxN4iuPmmLiIhM6fbqjdnH/J/G2szWOg5/T3pzWIMw6mO5pABicujHdCjU
-	IZGxlRo5pxVqo9m/uT3j6j0M2H66EqG9k8+v3mAJk5C+svxJ0C+gxyi3ICX3ZlazRsZmyS
-	gMf+kbsB64z5nQAFzNOOGINX32XIBOrcHvF8oQWhcP/C4HSnqZyN5KiArBq9Wek56iud99
-	IYcSp0HthlhjzEBBFZXUwgoYkaTWwp4JEaD625h7274ZTqIJ9th3iX0zk0mK+WkimyN2RU
-	hiZEZGYT9QGFRIKVFpcVF/o5pIqq+8bKkhS324qAftOPbeB48yMVqoqtKwBi8A==
+	bh=evAMSAtum9sxL7i7cAAbwtxqfBaBUJEKCZnc2aLKOoA=;
+	b=B1ixKZ9RYZEMMtqYRZSibbUgY/Q4rmDSj5Xl8s6lTmmtFnFpbR5XBC004JZhU8ynolGz61
+	mSsNjRC/4vz1Umgogz8QIvhN0liiR+TVeC1gchV9KeyKsyryTav2c+MpvhSI0ZhtOeEDE7
+	ZuuRCPKN4UZwT2JpcEdy+w+Dt0odsnoZgR0GUeogklNBuqgK0QJHownihVl0Zs/cFkVLFA
+	bHJqz01/vXsL3SXc+/pba9GppO9cbPr4NFQAGTSG2Oohsn6rW4zi+o3DpXZrLgDBmlYRcv
+	Vgs/lwF4Faip1nhFMx+NDjeRIen7zPi/ymQWCqPz09/eccACtP/IsxSg9ykyCQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797866437;
+	s=2020e; t=1797867000;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=mJC4WoGldBfEuyvdUXi7Kw6YabuQDfsUk0FIpJaY6TY=;
-	b=ZrSPQ8v4uo3O0UL2r1fFniU8YDEWdx49mOzDiHFcm2ZQf1MSUUFDAxrsLlXeoTux1q6NPK
-	o553ZYpzqoCSXZDw==
+	bh=evAMSAtum9sxL7i7cAAbwtxqfBaBUJEKCZnc2aLKOoA=;
+	b=O+PkGIWaqxNy91AAXU99wSy77idGIqu2j4VukOHMHNa+tZ8v+5ZnWWg07qCFEJF+uCBc48
+	5X9E62tVlvNxygAg==
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+To: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>,
 	Clark Williams <clrkwllms@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
-	Paul Burton <paulburton@kernel.org>,
-	James Hogan <jhogan@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Dengcheng Zhu <dzhu@wavecomp.com>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Kevin Cernekee <cernekee@gmail.com>,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
-	Jiaxun Yang <jiaxun.yang@flygoat.com>,
-	Wu Zhangjin <wuzhangjin@gmail.com>,
-	David Daney <ddaney@caviumnetworks.com>,
-	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sanjay Lal <sanjayl@kymasys.com>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Qi Zheng <qi.zheng@linux.dev>, linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
-	Gregory CLEMENT <gregory.clement@bootlin.com>,
-	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
-	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH 02/21] MIPS: module: make dbe_lock a raw spinlock
-Message-ID: <20261221152035.s6BMsdoY@linutronix.de>
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-2-860f28dc63e9@bootlin.com>
- <20261221142052.JW1Pm4ks@linutronix.de>
- <DNQI87I47YMA.31IUZSEBR7S1X@bootlin.com>
+	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin@pqrs.dk>,
+	Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
+ chip lock
+Message-ID: <20261221152959.HiZq2KVY@linutronix.de>
+References: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
+ <20261221104157.h6xlZXrT@linutronix.de>
+ <aykVh8J11xxxQ1zX@analog.com>
+ <20261221132144.SvCD0Gyu@linutronix.de>
+ <ayk8_HSykGRE4dbd@monoceros>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -116,31 +85,25 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <DNQI87I47YMA.31IUZSEBR7S1X@bootlin.com>
+In-Reply-To: <ayk8_HSykGRE4dbd@monoceros>
 
-On 2026-12-21 16:09:36 [+0100], Th=C3=A9o Lebrun wrote:
-> Hello Sebastian,
-Hi,
-
-> > I hope this dbe thingy isn't used a lot or else it won't scale well with
-> > an increased usage of modules.
+On 2026-12-21 15:58:28 [+0100], Uwe Kleine-K=C3=B6nig wrote:
+> > non_block_start()/end() is probably to catch drivers which use a
+> > mutex_lock() (or something similar) while having chip->atomic set. This
+> > will only work if that lock is contended forcing a schedule.  lockdep on
+> > the other needs only to observe the lock chain in hardirq and will yell.
 >=20
-> The list of events grabbing dbe_lock is pretty small:
->=20
->  1. data bus error in kernel mode
->  2. module load with __dbe_table section (only ms02-nv.ko upstream)
->  3. module unload
->  4. module load which failed after relocation
->=20
-> All that doesn't sound like a lot of contention.
-> Some people might disagree (?).
+> lockdep only catches sleeping in atomic sections. The purpose of this
+> code is to catch a driver claiming to be atomic that actually isn't even
+> if the current context allows sleeping. I didn't test however if that
+> code (reliably) fulfills that.
 
-I wasn't aware how many modules populate this. My point is if you have
-to iterate over 50+ modules to find the right entry then it is not very
-efficient. do_be() is the critical one since it runs with disabled
-interrupts/ in the exception. Load/free and not "critical" as it simply
-adds/ removes the entry.
+If you acquire a spinlock_t instead non_block_start() then it will
+complain if there is a mutex_t down the road even if not contended.
 
-But if it is just that one module then it shouldn't matter.
+> I'm open for better alternatives.
+>=20
+> Best regards
+> Uwe
 
 Sebastian
