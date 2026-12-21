@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.240.192.165
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797837177;
-	b=aBFB66IIbUzEcPwCgCGCq7MrdF9cQvmv3XNZr+WBXlTMHfn8XKDefArt2obrDyp5Vohf
-	 F07yufYHdHadjnc7Q1fPwtJZBcWbqydeRCNRVXcj2w9G0mHSUM7OmvukHXGTBTU3Tsr6j
-	 VazptwXdbIaZouOq0yjVOLIxmumTj5QwiibRiiDq+mr+Jx+fsDZYtbc5tezgguc/dRDdG
-	 8r5lR7J9jt7HsFkz/npDIKCRs+T6P6qsCs671JiRBUuZgkKjDgbPYcfn6VJyOq02kuLsj
-	 L+heRZQjVLlgBBLJ0AVRTDfW8I1v0WEypsniinFp8mjkrK4oDXNntb5tZdfbmgTZGaw==
+	t=1797838902;
+	b=1MDbvX91YhUyjEs2w5eZGB0QFHCSST3y+df/Dwz4L1kih58IRhSUa2vHlmsCnI5spvdM
+	 J/Fe4cGdcxydthUUuXyjWxcpIw1AE4IbDlizyT6PGmafVi9uLm/WebhQsLOkXXBhXV74l
+	 8Hx3lXQ9wcqLUX+GE0hq7wAGwHY/vpdy5S1JskacY32ZMHuVGn2S7NEWb7aErQblZhK02
+	 Fy8pxGzUnny3FAvupVyL5sbiLMuwG/JWk39HWNPBwtkO4zH9RYljezSNbQsVLy/3Qp1rw
+	 KrYbvOxRlZV9C2X+vO5PleyKspqekQVyrb/8n9I0qshyNfvnNbgTW5F67SAKkKu0qwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797837177;
-	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=/G57FRC9m7qFLnaXBl5KGMZP06WNOyfDYRI0fTsQ0g8=;
-	b=TwwIr7NMUUyFuNaPfRH7wGa+OQ6ovHJvzeTcX29osTVHlIN28/dYU9YZgncq4XrHtsZ8
-	 r68kLSXHXaQZowJUNqd/WNTu64fvTBssaoZtVz1mz70lzbwEthW0zkYDUQREu13BiQ+dj
-	 NRCCC7PMLvBrXCbERGYtWViSLT7UO1ySNbF6USrOA8lDI7p160jHzGrilAQJ8RbAyVCGF
-	 fzIbqVpde5lU5qjwTm8PYX7BABuGZZCvPyghFbsbQK+6prNp1fidD6XKyPt6yHuy8Usod
-	 20DM/gBzxUpuaHVNXJsqId7+b7RLhL0ay3e+x92RvzdqX0vWo+pO6eOK/hCFfUhSeGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838902;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wIfXhSfIhkdemFf+/EFNS/gGnnvRUj3JExZega0iHz0=;
+	b=IBbXygEtCWDhn3zartKlwxm1bOghvamoENAOGaa6AKCdw+kfHMYsSlT4t1osdLqJoqIW
+	 tHDQmtUo681pzhNUJryM+UjsvQz5qU3fTGWdY02MwfYlltnEbmceBPENKq6XB486c4pWY
+	 4AOfi4HeSKx/LK/0Qh0SVDGwsnPHyaSrVG41cLz3nGseeoWfgx2bSBK02PV1Y9ze+TF9T
+	 3UM5p9Q54JqlCRZRlpW9PkFELFhyiHAzGd7gNliAnEQpYw+24KjwVBuguPzKaGZz9tkZW
+	 KqINMx0gkISLPwL6wiO8m6FFAb/YGd/xdhcNaMeu+wby+HlingwvUv7gEHk7/hVKYcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=siengine.com;
-	spf=pass smtp.mailfrom=siengine.com;
-	arc=none smtp.remote-ip=43.240.192.165
-Received: from mail03.siengine.com (mail03.siengine.com [43.240.192.165])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1GKj7ma;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C2D606A31A;
-	Mon, 21 Dec 2026 07:12:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C2D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=siengine.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siengine.com
-Received: from dsgsiengine01.siengine.com ([10.8.1.61])
-	by mail03.siengine.com with ESMTPS id 6BL7BU1p000559
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Mon, 21 Dec 2026 15:11:30 +0800 (+08)
-	(envelope-from yao.yuan@siengine.com)
-Received: from SEEXMB03-2019.siengine.com (SEEXMB03-2019.siengine.com [10.8.1.33])
-	by dsgsiengine01.siengine.com (SkyGuard) with ESMTPS id 4jt8VV2WY8z4W7GW;
-	Mon, 21 Dec 2026 15:08:18 +0800 (CST)
-Received: from SEEXMB03-2019.siengine.com (10.8.1.33) by
- SEEXMB03-2019.siengine.com (10.8.1.33) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 15:11:29 +0800
-Received: from SEEXMB03-2019.siengine.com ([fe80::23e0:1bbb:3ec9:73fe]) by
- SEEXMB03-2019.siengine.com ([fe80::23e0:1bbb:3ec9:73fe%16]) with mapi id
- 15.02.2562.058; Mon, 21 Dec 2026 15:11:29 +0800
-From: =?gb2312?B?WXVhbiBZYW8v1KzSog==?= <yao.yuan@siengine.com>
-To: Peter Zijlstra <peterz@infradead.org>
-CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-        "linux-rt-devel@lists.linux.dev" <linux-rt-devel@lists.linux.dev>
-Subject: [RFC] sched/core: Large discrepancy in reported CPU usage on
- PREEMPT_RT
-Thread-Topic: [RFC] sched/core: Large discrepancy in reported CPU usage on
- PREEMPT_RT
-Thread-Index: Ad2RFYtr0YUkvjpsR2+ibZ1IzEU61A==
-Date: Mon, 21 Dec 2026 07:11:29 +0000
-Message-ID: <5d30931cc8d747d68e3210ea2c16e682@siengine.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Content-Type: text/plain; charset="gb2312"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA0E606A31A;
+	Mon, 21 Dec 2026 07:41:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1GKj7ma
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 982EA1F000D9;
+	Mon, 21 Dec 2026 07:41:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797838902;
+	bh=wIfXhSfIhkdemFf+/EFNS/gGnnvRUj3JExZega0iHz0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=g1GKj7maONuQTUUChglXp8MaCMzcjBDB8lAkVZu4rL17UozSZ8vWHRdU8GdIfn1xe
+	 r+4DtK7j+g6gQ0PCIcTtcwrzExo6vMViBQytBD02dmllqkvdHD3BjY3D3Xw/g7/3RU
+	 ofGxOn6ssp2qWm/XELIE0ltZXJ2JCaUGawmwjGNN1DBDihKECJ/Pc0b6cgxd7gArfG
+	 ponHs+0b9BlfFeLmVJmCWo3S+pz/iguhjlXJ7bPVD3U6bfX7V1a4sV7GmNwvIOmQ6Z
+	 Bt3+VHB3ywfhSLje8m8xu/Ai+L0vIYBVw9B8zmJQh62/Qe0mOBJPcoVOIbZbl4C5zx
+	 +hpYlus5mt8gA==
+Date: Mon, 21 Dec 2026 08:41:39 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin@pqrs.dk>, Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
+ chip lock
+Message-ID: <ayjVtBhhDXiFiv4e@monoceros>
+References: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
+ <20261220115059.b3ca24f37e62f09c@analog.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -73,43 +61,111 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-DKIM-Results: [10.8.1.61]; dkim=none;
-X-DNSRBL: 
-X-SPAM-SOURCE-CHECK: pass
-X-MAIL:mail03.siengine.com 6BL7BU1p000559
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="mvvhuatodbaedpe6"
+Content-Disposition: inline
+In-Reply-To: <20261220115059.b3ca24f37e62f09c@analog.com>
 
-SGkgUGV0ZXIgYW5kIGFsbCwNCg0KSSByZWNlbnRseSBub3RpY2VkIGEgbGFyZ2UgZGlzY3JlcGFu
-Y3kgaW4gQ1BVIHVzYWdlIG9uIGFuIGFybTY0IGtlcm5lbCBiYXNlZCBvbiA2LjYuODctcnQ1NC4g
-DQpUaGUgc2FtZSBhcHBsaWNhdGlvbiBzaG93ZWQgMTEtMTIlIENQVSB1c2FnZSBpbiBhIExpbnV4
-IGd1ZXN0IHJ1bm5pbmcgb24gTDRSZSBhbmQgMjEtMjMlIG9uIGJhcmUgbWV0YWwuDQoNCldlIHJl
-cHJvZHVjZWQgdGhlIG92ZXJjaGFyZ2Ugb24gYmFyZSBtZXRhbCB3aXRoIFBSRUVNUFRfUlQgZW5h
-YmxlZCBhbmQgVFRXVV9RVUVVRSBkaXNhYmxlZC4gDQpJbiBhIHBpcGUgdGVzdCB3aXRoIHRoZSBy
-ZWFkZXIgYW5kIHdyaXRlciBwaW5uZWQgdG8gZGlmZmVyZW50IENQVXMsIHRoZSByZWFkZXIgc3Bl
-bnQgYSBtZWRpYW4gb2YgMjAgdXMgYmV0d2VlbiBzd2l0Y2gtaW4gYW5kIHN3aXRjaC1vdXQgYnV0
-IHdhcyBjaGFyZ2VkIGEgbWVkaWFuIG9mIDE2NyB1cy4NCg0KSSBzdXNwZWN0IHRoZSB3YWtpbmcg
-Q1BVIHVwZGF0ZXMgdGhlIHRhcmdldCBycSBjbG9jayB3aGlsZSB0aGUgdGFyZ2V0IENQVSBpcyBz
-dGlsbCBpZGxlLiANCklmIF9fc2NoZWR1bGUoKSB0aGVuIHNraXBzIHRoZSBjbG9jayB1cGRhdGUs
-IHRoZSByZWFkZXIgbWF5IGJlIGNoYXJnZWQgZm9yIHRpbWUgc3BlbnQgd2FpdGluZyBmb3IgdGhh
-dCBDUFUgdG8gbGVhdmUgaWRsZS4NCg0KSSB0cmllZCB0aGUgZm9sbG93aW5nIGNoYW5nZSBpbiB3
-YWtldXBfcHJlZW1wdCgpLg0KDQpgYGBkaWZmDQotCWlmICh0YXNrX29uX3JxX3F1ZXVlZChycS0+
-Y3VycikgJiYNCisJaWYgKHJxLT5jdXJyICE9IHJxLT5pZGxlICYmDQorCSAgICB0YXNrX29uX3Jx
-X3F1ZXVlZChycS0+Y3VycikgJiYNCgkgICAgdGVzdF90c2tfbmVlZF9yZXNjaGVkKHJxLT5jdXJy
-KSkNCgkJcnFfY2xvY2tfc2tpcF91cGRhdGUocnEpOw0KYGBgDQoNClRoZSBtZWRpYW4gY2hhcmdl
-IGRyb3BwZWQgdG8gYWJvdXQgMjAgdXMuIFRoZSBtZWRpYW4gdGltZSBmcm9tIHNjaGVkX3dha2lu
-ZyB0byBzd2l0Y2gtaW4gc3RheWVkIGF0IDE1MiB1cy4NClNvLCBJIHRoaW5rIHRoZXNlIHJlc3Vs
-dHMgc3VnZ2VzdCB0aGF0IHdoZW4gYW4gaWRsZSBDUFUgaXMgd29rZW4gcmVtb3RlbHksIHBhcnQg
-b2YgaXRzIGlkbGUtZXhpdCBsYXRlbmN5IG1heSBiZSBjaGFyZ2VkIHRvIHRoZSB3YWtlZS4NCg0K
-RG8geW91IHRoaW5rIHRoaXMgc2hvdWxkIGJlIGZpeGVkIGluIHRoZSBzY2hlZHVsZXI/DQpJZiBz
-bywgaXMgdGhlIGlkbGUgY2hlY2sgYWJvdmUgYXBwcm9wcmlhdGUsIG9yIHNob3VsZCBpdCBiZSBs
-aW1pdGVkIHRvIGRpcmVjdCByZW1vdGUgd2FrZXVwcz8gDQpUaGUgYnJvYWRlciBjaGVjayBjYW4g
-YWRkIGEgY2xvY2sgcmVhZCBvbiBsb2NhbCBpZGxlIHdha2V1cHMuDQoNCkkgYWxzbyBjYW1lIGFj
-cm9zcyBhIE5vdmVtYmVyIDIwMjYgcmVwb3J0IGJ5IFJhZHUgVG9hZGVyIChXaXRoIEdQVCkgOg0K
-aHR0cHM6Ly9sa21sLnJlc2Nsb3VkLml1LmVkdS9oeXBlcm1haWwvbGludXgva2VybmVsLzI2MTEu
-MC8xNjM3NS5odG1sDQphYm91dCBpZGxlIHRpbWUgYmVpbmcgY2hhcmdlZCB0byBhIHRhc2sgdW5k
-ZXIgc2NoZWRfZXh0IGluIGEgMTYtdkNQVSB4ODZfNjQgS1ZNIGd1ZXN0Lg0KSW4gb25lIHRlc3Qs
-IHRoZSByYXRpbyBvZiBjZ3JvdXAgQ1BVIHRpbWUgdG8gbWVhc3VyZWQgYnVzeSB0aW1lIGZlbGwg
-ZnJvbSAyLjAwIHRvIDAuOTYgd2l0aCB0aGUgZml4Lg0KDQpUaGF0IGZpeCB3ZW50IGludG8gdGlw
-L3NjaGVkL2NvcmUgYXMgYjI1MTM2MGNiMmU2ICgic29mdGlycTogVHJlYXQgYW4gaW50ZXJydXB0
-ZWQgaWRsZSB0YXNrIGFzIGlkbGUgaW4gdGlja19pcnFfZXhpdCgpIikuIA0KQnV0IGl0IGFkZHJl
-c3NlcyBzY2hlZF9jbG9jayByZXN5bmNocm9uaXphdGlvbiBvbiBpZGxlIGV4aXQsIHNvIEkgc3Vz
-cGVjdCB0aGUgY2F1c2UgaXMgZGlmZmVyZW50IGhlcmUuDQoNClJlZ2FyZHMsDQpZYW8NCg==
+
+--mvvhuatodbaedpe6
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
+ chip lock
+MIME-Version: 1.0
+
+Hello,
+
+On Sun, Dec 20, 2026 at 11:50:59AM +0000, Nuno S=C3=A1 wrote:
+> On Fri, 18 Dec 2026 16:00:21 +0100, Alvin =C5=A0ipraga wrote:
+> > PWM chips' .ops calls are serialized through a per-chip lock in the
+> > core. If the chip advertises pwm_chip::atomic =3D true, an atomic_lock =
+of
+> > type spinlock_t is used. These locks were introduced in the blamed
+> > commit below.
+> >
+> > pwm_apply_atomic() may be called from any context, including hardirq.
+> > Indeed, of the few users of this API, pwm-ir-tx does exactly that: it
+> > calls pwm_apply_atomic() from a hrtimer callback which - on
+> > non-PREEMPT_RT kernels - runs in hardirq context.
+> >
+> > pwm_apply_might_sleep() is basically the same function, except that it's
+> > not allowed to be called in atomic context and contains a might_sleep().
+> > Internally, both can call ops->apply(), wrapped with the equivalent of a
+> > spin_lock(&chip->atomic_lock).
+> >
+> > This situation can lead to a deadlock. Consider an atomic PWM chip with
+> > two channels, one consumed by a user (P) in process context, and the
+> > other by a user (Q) in hardirq context (like pwm-ir-tx):
+> >
+> >   (P) pwm_apply_might_sleep()
+> >   (P)   spin_lock(&chip->atomic_lock);
+> >         // IRQ fires for (Q) on the same CPU
+> >   (Q)     pwm_apply_atomic()
+> >   (Q)       spin_lock(&chip->atomic_lock); // deadlock
+> >
+> > The problem is that (P)'s spin_lock() didn't disable interrupts, so it
+> > got interrupted by (Q).
+> >
+> > There are other APIs besides pwm_apply_*() which lock in the same way,
+> > and for which the above scenario can be rephrased.
+> >
+> > With a synthetic reproducer in QEMU, lockdep rightly complains with:
+> >
+> >   inconsistent {HARDIRQ-ON-W} -> {IN-HARDIRQ-W} usage.
+> >   pwm-dl/0/64 [HC1[1]:SC0[0]:HE0:SE1] takes:
+> >   ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply_atom=
+ic+0x35/0xb0
+> >   ...
+> >   locks held by pwm-dl/0/64: 1, on CPU#0:
+> >    #0: ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply=
+_might_sleep+0x46/0xb0
+
+When you write about a synthetic reproducer, does that mean that you
+found the problem using some static checker or AI, or did that hit you
+"in real life"?
+
+> > Fix this by using the spin_lock_irqsave() variant instead. While it can
+> > arguably lead to longer irqsoff periods triggered from process context,
+> > the underlying PWM chip is atomic anyway, so it should be relatively
+> > brisk in its ->apply() op and the impact should be quite minimal.
+> >
+> > On PREEMPT_RT this change has no effect, since spin_lock_irqsave()
+> > doesn't disable interrupts there (it's exactly the same as spin_lock()).
+
+So on PREEMPT_RT there is no issue, or on PREEMPT_RT this patch doesn't
+help? I think it's the former, right?
+
+> > Fixes: 1cc2e1faafb3 ("pwm: Add more locking")
+> > Signed-off-by: Alvin =C5=A0ipraga <alvin.sipraga@analog.com>
+> > ---
+>=20
+> IIRC, we should have ways to see if we're already in IRQ (or user) contex=
+t so we
+> could, in theory, decide what API to use based on that. But likely not
+> worth the trouble. So...
+
+I think you cannot. (P) above runs in user context and so would choose
+the non-irqsave variant yielding exactly the deadlock this patch should
+fix.
+
+Best regards
+Uwe
+
+--mvvhuatodbaedpe6
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmso2CgACgkQj4D7WH0S
+/k6vLQf/a7fYdq51fzGQLRTyaLKohH00xpg6D+w8YvGtFBJPSx661Kj53gWMahzl
+tcYweb63NNKcKc+FFMrT/fPCpiaUk6qGfmiEHp7kBgeomXRjbnHSGkpq7r4vNZn0
+OzcC8arB1ppLE7760iVSgmrmrj3fDplkmgeyLOwYao1OAefRgG92ROvERsP3xiUk
+s/n13uncft7y/ZwiqxcShdzz5NsuKHtF6GZV3S81FsEuwS20H9oVRGy9KTYxwTQX
+ZJWuKtw4MYdFQVV521zvMhHN3zVIr9qm+/flDEkz3v/YHBFyBZIUWHHHH1o3wSTM
+xDHBPsPO7rYyOYYcuNMS0HlF6D5ITA==
+=PfEJ
+-----END PGP SIGNATURE-----
+
+--mvvhuatodbaedpe6--
