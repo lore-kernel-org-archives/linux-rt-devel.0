@@ -1,55 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860941;
-	b=NoVRFisFWBFEkc4CHQ1oG1Yn92WTPpLDUrNF9S2V3oqaHpoWik7BHWWdApTBNYlq6GEe
-	 4xl324l6821aJSdujvIeTuXp22yOP5WxLyrzRanucwA4I8eWhcPfGvjp1j9n2ai4DKLGX
-	 wlSW7qtsS2qKADMD9HsXBJDAFO6uNWsBuoagnUi4lsONZ9wDRY9qinhKels4DdM5S5bYq
-	 nTYQ2tLel1ZDmwva9yRW34OjMF5CH8m9SXpwQCOtMQT1q+Mpbu0aCmzAMhm6EjNeG3CrI
-	 UZbhg2J713Ubu/9GNBUgQf/WR39/e49KLLBo8/4nAHjH3lcLlWaptybx1+T4GXS9Xfg==
+	t=1797861797;
+	b=xMBFW+Iv94rFnPhR23KjjE0tIDJvsxomF1brBzZ+kSobv6tEB97RoOVBl0R9O4qkAlJS
+	 SXgduPvw8T+HZoCmebWWIJbqweZxI5f5E2qYcox+P7TS0DzVQeGPDPpChFfjCo7G655wk
+	 mw/KFmM/nLV4EunhyFrIBHDBB6r2gypvk3Lye8SyTivCEymR6AJkI98vGPoFAzfBdrET5
+	 iMqmHuZB1pDH7P7+DrkKgU1xxcH4a/gqyQzeE37f/LCf4Tv7dgX/LuOJIJA8wTFy2NJHi
+	 Orz8uIcV0PMYgQLt5Wu4yAPZtKqfXh27s8hMqvdFqGbGGmFJmrrwOK26C6MkDvKzbYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860941;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:Subject:
-	 Cc:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=F4psvu6bUYf88uziESjXZC5fU6OxGNf9Js96GYeSZfA=;
-	b=Rln/SGlhnSx6zNXTCxwmyrxJyEonCH83eKI4DVHO+a8YFn0AOc9AxnkSCzKM8ASMt4P6
-	 I+OaLjZfbsSm1O7F5DpY0QdZQXq1hy0vIsKfcfXai4YCMh9umr+kj5+wWhJjORNkRc7Hg
-	 bf5c+oxU9FoLMyLQiDLThdMzOivov65uGXFcHaLKV2ij4zcRfxV/QsUjOGOYGxu2fxDSJ
-	 quH4f+/LKavtg6nP1SDvpny6L+8mDOqV9vAoXGPwRRRg2W2OwQw4cFH58xKzefMPs5nBw
-	 GJrN/lZUEhQFjjTP/LeP5Tnip0rxFS7nhUYj3ggSgc7taOc3hkILvhgOSsBu8E5pB1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861797;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=w2Q4sjwRUkugaRQE/mCL/EooJUFf68fn8BICXWpMEbI=;
+	b=HBmhcryBmz/RIqnrkXISXKVzdDbfaByfPinhh0pSjROxgu/8q1LVafpBTVHwVLoQKa9J
+	 DWXF+4mJ5wWp+Qi7sWwyS6i8LvRgwqM0+0mRgQmFymgna5NvjCEAs2vC/Rya+4DImriKL
+	 ypnEiv9qOQMxvKCK9nSTR/VqwtO+8dlMaAJf78o+40RiplGl5jn93QOY/OCaftM4D8MOK
+	 0r0sxcyMRYMxXkd4pTGEd7JwTCLLQll0TxJvVdOHQHGP9PkvKY6+B/fHXhB0swcASFlMt
+	 5xriwvrG1flMhz5c88q3/rxuJiALCXWqeegLCULFVSxnDdLTJOO2HL3g+CaGrIDxWqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CNNB7wT4;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=flygoat.com;
+	spf=pass smtp.mailfrom=flygoat.com;
+	dkim=pass header.d=flygoat.com header.i=@flygoat.com header.a=rsa-sha256 header.s=fm2 header.b=AtdoWgXN;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="FgI/OpNY";
+	arc=none smtp.remote-ip=202.12.124.139
+Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2B1606A334
-	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 13:48:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C2B1606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB053606A31A
+	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 14:03:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB053606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=flygoat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flygoat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CNNB7wT4
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id A76C84E41A75;
-	Mon, 21 Dec 2026 13:48:57 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6931260360;
-	Mon, 21 Dec 2026 13:48:57 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 833AD103C10CD;
-	Mon, 21 Dec 2026 14:48:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797860930; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=F4psvu6bUYf88uziESjXZC5fU6OxGNf9Js96GYeSZfA=;
-	b=CNNB7wT4B9eFM1CoqVOHbjulmii8kPFIaz7P23IILcrrGd2DcZP/4F+0F/5gAqbda38RvM
-	Hd33hlPpdeTVAEXknKJXqL1n1Cst67oaYTgQ1WMRlMyCBG5lX7LRicZ0Oij7mI1nXgL1zP
-	bcepACEuM7vaivaf2LTg/L9P+xmBvBRhAZ7mCqm1Xla2x9eImmnjm/eIRRlPTrAz+O4U4e
-	IxqSb1z4CLLK7hbBYYPT1PqyrTT8J147Lmc0n2QXPL2uwdmXAwB8bJudW+ToK03F9C7jb5
-	847xZ/HjvLAZMf/27Iw1yDGqpXwxwuNU+H6i7epuLhM10yIiNc17fAwhAiZwdQ==
+	dkim=pass (2048-bit key, unprotected) header.d=flygoat.com header.i=@flygoat.com header.a=rsa-sha256 header.s=fm2 header.b=AtdoWgXN;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FgI/OpNY
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id C219113009CA
+	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 09:03:15 -0500 (EST)
+Received: from ams-imap-19 ([10.64.2.39])
+  by ams-compute-02.internal (MEProxy); Mon, 21 Dec 2026 09:03:15 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flygoat.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1797861774;
+	 x=1797868974; bh=w2Q4sjwRUkugaRQE/mCL/EooJUFf68fn8BICXWpMEbI=; b=
+	AtdoWgXNnGsn/rH8aZj4dfa0yxY4NSXpOzalDSo4Glffdil718bxfNPGoXJ+2j0E
+	JU0mOau5GDOeNRGO1AtbC4PEhEZLaVlJT7P9vvmqAyomTKzr9aT4QrV6ui2UNONG
+	TjoqJWFzcySGJX4UkxruS6SCwuOxK5TglbEar7qlmUGKKIEBrcvssF/vX1d0yDW+
+	9Exa0A4KS/OBN72NGeQuXhOpsCbVnxP4DyJjw31kWTgAQKFJO/+nBMjthFZLpm6o
+	tE3+0+EIAZo30EqzOqlWILRfn7Vi4p5ov8kR3Nj4jhk4FzIdRY07cYhRn8DDylE3
+	g+Rk2XXy9c6RbTVx/BurIg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797861774; x=
+	1797868974; bh=w2Q4sjwRUkugaRQE/mCL/EooJUFf68fn8BICXWpMEbI=; b=F
+	gI/OpNYZO6gFk5giryMMKKckvl9SPwyR1OrCh/gIIfgRGXA+Rdg6inOGj2WvozRc
+	BcGzU1FgEIyqx115aoY5xtK+vNv/11LciyS+qh/9OjIQOrp1y3rfz/Rg3z+TOlTx
+	8CQJb4Qp9foCD9IUL6ksvZ58w9fkIjgeBmivutcywcQvm3IbzIiojlFzB/tczCET
+	rAk/f5n0p8q7IdRpMyDq97m3UDPpY+AJETdAcVJpAnLAD8vEdfcges/cC56Tm5DU
+	MpWITWFHimIqBRs/+jGL314PTZeTEzWxvItB6KlaRh2xnAGWwUxj39s/5aW9Azee
+	Uz/we5eIoohvTKEqIynsQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=flygoat.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797861774; d=flygoat.com;
+	mf=PGppYXh1bi55YW5nQGZseWdvYXQuY29tPg==;
+	rt=PGxpbnV4LXJ0LWRldmVsQGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm2:rsa-sha256:kyJuwL9D1LLzP+VFIJQdpSNGo2+rlHxlGItvpHS2QdlrA8v
+	DVqmh2yF4HznsXFsP6rLbsTHV8HK6Ro5SA7YZxWFMvUuGM5sru4vCXqr+K+yyi6j
+	18yBFigpB9fZ1Su3nHXkKG/vznqOwshAszA+5Ml4jXr5AYenyfus6okPktQhDnFt
+	Gh++vYfQSnsT+/jhdTOZWLQVJrhLOv43bxPZYWbj2koTEZFjaTXq1rVwjIsxsiF5
+	EbaNnVw3IfekDDYopgQNkfal9LOnC0H87fxrn/mCqcbdsPvutZCRXw1d1emVdtPu
+	2xAL6gX0iZhriPCtcTcsDzY7DVLtz2pWkd7zm1w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:oVrmwocnl0RGbFecjHgbritoP2XOBMohr6e1QAvdXqI=:IGx2tjtwS4DM5xxxO+dCiCRmIOcAHOg+t1+tBX6zZ8Q=;
+X-ME-Sender: <xms:fjEpa2fAGLOcDD__C438_B48McMITOBlRbKHjOJ3WhsBAJz_DQ0ZTw>
+    <xme:fjEpa7BJ6QrqGZFMoNyJQuN6amDpOGxgFYcdHu9Tl_Q5xg9lWktkUx4uReq5b2m-v
+    G5BV--FEBiS6KdWsTflw89SPPIFxfb4q5FVwX52CrTftcHV4Sl7RpDo>
+X-ME-Proxy-Cause: dmFkZTE1rc/X58f2JDICbi7ZtwAU0fp+ZhTS66A6GFES1PpRMw85EBtpv7SqKajx7Mb6zL
+    13L4Szy/b0bAQ2XF5quc20pa3nupevtgFf7eky2Qjr+8l2PVsqhtxy1YY6m3wRq9GQWhwB
+    GnBsx9jKlmdCk33ZmPyhpL5XIH4YxaI0s1kjrUljiXGqCVg35EbxWmyQqt3SxrFybH7YBF
+    exHyb1I7rCfHPZo/S0PfOprl1HsecrX4NH2h1qUbdJ7VpYGPWnBSI279U+Y2B2kH7cq7k2
+    DoT8zBNYoWMd9ydvkO7rdQcXM3tJ1CVwNk/KJkOJmRcyC5jwy6BGaMVNzpDHyceSzFLuEn
+    zGy5jcOldCldAP9HelWG6rzkcti7bzglB40gbwxXCzPkQYJop8ZIzIYtjAR/EUHQLnsO6H
+    M2SJ46tK8Kx230Ueamwn5MuytXz7aoHD6Xs1Kk3spgt4+w9qtN5jYVd+1iDLX2XSOO3Z/C
+    mevD4DqgoAJ/grrBYKLcXLzUed4RtWchy/+9D8GhDPQyRe/tUCkD1pbODCx9h0Q9IoaSty
+    bZ/5Hid0g29yVO7SpNdSm0HTjKhiirz5j4x4TD12Zirzmavk3+iavVV5QtQlTkDOseM7Og
+    dXjcsC52ONH7WYL48T4uWlH6sDgXH6mRkrYUo/1P0XoK9bEfN7q6eAMdur7w
+X-ME-Proxy: <xmx:hTEpa0LG-b2fFcmlVutqHpA15QpvV339lErL2cftF-4fcfnal-uwaA>
+    <xmx:hTEpa7X7Kw8W5SvAFkI3YoWp5kki-FJSb6NFXnZXk3yzrwQk2jZt-g>
+    <xmx:hTEpa5HAGaM5v3b40bNtdf5KtF4nORafRCVRFl2KlaA2oXy_xfhSSw>
+    <xmx:hTEpa6GtJ_NQDwMRP6-isxvkF2j1bciiqIpuD27xl-E3NUAN15ro3Q>
+    <xmx:jjEpa4jxQoVbILVqoL-obEMZqW0jrDkkJghgZoHYTiAKXLgUxtXN7XRp>
+Feedback-ID: ifd894703:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 1E5FA2F8005C; Mon, 21 Dec 2026 09:02:38 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -58,73 +114,200 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 14:48:31 +0100
-Message-Id: <DNQGI4MKUDJ7.2NN66L7YPZ0AJ@bootlin.com>
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Subject: Re: [PATCH 00/21] MIPS: add PREEMPT_RT support
-Cc: <linux-mips@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-rt-devel@lists.linux.dev>, <linux-perf-users@vger.kernel.org>,
- <kvm@vger.kernel.org>, "Vladimir Kondratiev"
- <vladimir.kondratiev@mobileye.com>, "Gregory CLEMENT"
- <gregory.clement@bootlin.com>, =?utf-8?q?Beno=C3=AEt_Monin?=
- <benoit.monin@bootlin.com>, "Tawfik Bayouk" <tawfik.bayouk@mobileye.com>,
+MIME-Version: 1.0
+X-ThreadId: AEJ5MKW44eAV
+Date: Mon, 21 Dec 2026 14:00:46 +0000
+From: "Jiaxun Yang" <jiaxun.yang@flygoat.com>
+To: =?UTF-8?Q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>,
+ "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
+ "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>,
+ "Clark Williams" <clrkwllms@kernel.org>,
+ "Steven Rostedt" <rostedt@goodmis.org>,
+ "paulburton@kernel.org" <paulburton@kernel.org>,
+ "James Hogan" <jhogan@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>,
+ "Ingo Molnar" <mingo@redhat.com>,
+ "Arnaldo Carvalho de Melo" <acme@kernel.org>,
+ "Namhyung Kim" <namhyung@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>,
+ "Alexander Shishkin" <alexander.shishkin@linux.intel.com>,
+ "Jiri Olsa" <jolsa@kernel.org>, "Ian Rogers" <irogers@google.com>,
+ "Adrian Hunter" <adrian.hunter@intel.com>,
+ "James Clark" <james.clark@linaro.org>, "Dengcheng Zhu" <dzhu@wavecomp.com>,
+ "Maciej W. Rozycki" <macro@orcam.me.uk>,
+ "Florian Fainelli" <florian.fainelli@broadcom.com>,
+ "Broadcom internal kernel review list" <bcm-kernel-feedback-list@broadcom.com>,
+ "Kevin Cernekee" <cernekee@gmail.com>,
+ "Jonas Gorski" <jonas.gorski@gmail.com>, "John Crispin" <john@phrozen.org>,
+ "Petr Cvek" <petrcvekcz@gmail.com>, "Wu Zhangjin" <wuzhangjin@gmail.com>,
+ "David Daney" <ddaney@caviumnetworks.com>,
+ "Atsushi Nemoto" <anemo@mba.ocn.ne.jp>,
+ "Huacai Chen" <chenhuacai@kernel.org>, "Paolo Bonzini" <pbonzini@redhat.com>,
+ "Sanjay Lal" <sanjayl@kymasys.com>, "Kevin Brodsky" <kevin.brodsky@arm.com>,
+ "Alexander Gordeev" <agordeev@linux.ibm.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>, "Qi Zheng" <qi.zheng@linux.dev>
+Cc: "linux-mips@vger.kernel.org" <linux-mips@vger.kernel.org>,
+ linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
+ "Vladimir Kondratiev" <vladimir.kondratiev@mobileye.com>,
+ "Gregory CLEMENT" <gregory.clement@bootlin.com>,
+ =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>,
+ "Tawfik Bayouk" <tawfik.bayouk@mobileye.com>,
  "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>,
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>,
- <stable+noautosel@kernel.org>
-To: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, "Sebastian Andrzej
- Siewior" <bigeasy@linutronix.de>, "Clark Williams" <clrkwllms@kernel.org>,
- "Steven Rostedt" <rostedt@goodmis.org>, "Paul Burton"
- <paulburton@kernel.org>, "James Hogan" <jhogan@kernel.org>, "Peter
- Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>, "Namhyung Kim"
- <namhyung@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Alexander
- Shishkin" <alexander.shishkin@linux.intel.com>, "Jiri Olsa"
- <jolsa@kernel.org>, "Ian Rogers" <irogers@google.com>, "Adrian Hunter"
- <adrian.hunter@intel.com>, "James Clark" <james.clark@linaro.org>,
- "Dengcheng Zhu" <dzhu@wavecomp.com>, "Maciej W. Rozycki"
- <macro@orcam.me.uk>, "Florian Fainelli" <florian.fainelli@broadcom.com>,
- "Broadcom internal kernel review list"
- <bcm-kernel-feedback-list@broadcom.com>, "Kevin Cernekee"
- <cernekee@gmail.com>, "Jonas Gorski" <jonas.gorski@gmail.com>, "John
- Crispin" <john@phrozen.org>, "Petr Cvek" <petrcvekcz@gmail.com>, "Jiaxun
- Yang" <jiaxun.yang@flygoat.com>, "Wu Zhangjin" <wuzhangjin@gmail.com>,
- "David Daney" <ddaney@caviumnetworks.com>, "Atsushi Nemoto"
- <anemo@mba.ocn.ne.jp>, "Huacai Chen" <chenhuacai@kernel.org>, "Paolo
- Bonzini" <pbonzini@redhat.com>, "Sanjay Lal" <sanjayl@kymasys.com>, "Kevin
- Brodsky" <kevin.brodsky@arm.com>, "Alexander Gordeev"
- <agordeev@linux.ibm.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Qi
- Zheng" <qi.zheng@linux.dev>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ stable+noautosel@kernel.org
+Message-Id: <86a9675b-1c87-4d31-a970-0fac742e6f85@app.fastmail.com>
 In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+Subject: Re: [PATCH 00/21] MIPS: add PREEMPT_RT support
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri Dec 18, 2026 at 9:42 PM CET, Th=C3=A9o Lebrun wrote:
-> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
+
+
+On Fri, 18 Dec 2026, at 8:42 PM, Th=C3=A9o Lebrun wrote:
+> Hello all,
+>
+> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6=
+H.
 > They have clocked a few hours~days each, running part time with runtime
 > checks (to detect bugs) and part time without (to measure latency).
+>
+> Cyclictest worst latency numbers are good, going from 12ms to 115=C2=B5s
+> worst case on EyeQ5. EyeQ6H goes from 35ms to 190=C2=B5s. System workl=
+oad
+> was a mix of idle / hackbench / mbw / iperf3 both ways.
+>
+>    # cyclictest -m -S -p90 -i200 -h400 -q -D600
+>
+> Please note that a good chunk of this series is not strictly required
+> for *my usecase*. The goal was to make a read-through arch/mips/ and
+> fix glaring issues. Hopefully others can test and report back; I can
+> give pointers to anyone unfamiliar if needed.
+>
+> Below is a list of patches. A star means it is code I can run on my
+> targets. The rest is all theoretical (because platform-specific code).
 
-You might have noticed this series got sent over a 4 days window. Sorry
-about that; the initial batch triggered our email provider's outbound
-rate limit.
+For the whole series:
 
-Now everything is available publicly on lore. However some recipients
-might have missed patch 10/21; I preferred that approach rather than
-duplicating it on the mailing list archive.
+Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 
-Hopefully 2027 will be the year of the emails.
+I took a close look on generic part and KVM, as well as Loongson/Octeon,
+while loosely looked at other targets.
 
-Patch 10 mbox:
-https://lore.kernel.org/all/20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@=
-bootlin.com/raw
+Will test on Loongson64/2EF, Octeon. I assume you tested on I-6500? I'll
+also try boston if I got a chance.
 
-Thanks,
+>
+>    # Raw spinlocks
+>    mips: {cm,cpc}: Make cm_core_lock, cpc_core_lock raw spinlocks    *
+>    MIPS: module: make dbe_lock a raw spinlock                        *
+>    MIPS: sysrq: make show_lock a raw spinlock                        *
+>    MIPS: perf: convert pmuint_rwlock to a raw spinlock
+>    MIPS: BMIPS: make ipi_lock a raw spinlock
+>    MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
+>    MIPS: lantiq: irq: fix irq_set_handler API misuse
+>    MIPS: lantiq: irq: make ltq_eiu_lock a raw spinlock
+>    MIPS: Loongson2EF: lemote-2f: make the EC locks raw spinlocks
+>
+>    # Atomic context fixes
+>    MIPS: traps: enable interrupts before sending SIGBUS on bus error  *
+>    MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
+>    MIPS: SGI-IP28: drop the uninitialised spinlock in prom_cleanup()
+>
+>    # IRQ threading fixes
+>    MIPS: Octeon: mark the PCI MSI demultiplexing interrupts IRQF_NO_TH=
+READ
+>    MIPS: SNI: fix the ISA cascade interrupts with forced threading
+>    MIPS: TXx9: fix the i8259 cascade interrupt with forced threading
+>    MIPS: SGI-IP22: mark the EISA cascade interrupt IRQF_NO_THREAD
+>
+>    # KVM
+>    MIPS: KVM: free GPA page tables with free_page()
+>    MIPS: KVM: make the CP0_Count hrtimer expire in hard interrupt cont=
+ext
+>    MIPS: KVM: handle pending work before entering the guest
+>
+>    # Config
+>    MIPS: select HAVE_POSIX_CPU_TIMERS_TASK_WORK                       *
+>    MIPS: Allow to enable PREEMPT_RT                                   *
+>
+> Note about the first patch: it comes from Vladimir Kondratiev's
+> series [0]. It is here to make sure the series is standalone and we can
+> discuss patches needed for PREEMPT_RT easily, as it is key.
+>
+> My testing was done with more patches than that:
+>  - some fixes on gpio-nomadik [1], the platform's GPIO controller.
+>  - MIPS hotplug fixes, to be sent soon.
+>  - MACB patches to improve IRQ management, to be sent soon.
+>
+> [0]:=20
+> https://lore.kernel.org/lkml/20261123-i6500-cm3-pmu-v4-1-5a9f5351688f@=
+mobileye.com/
+> [1]:=20
+> https://lore.kernel.org/all/20261218-rt-gpio-nomadik-v1-0-20f2845369c3=
+@bootlin.com/
+>
+> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+> ---
+> Paul Burton (1):
+>       mips: {cm,cpc}: Make cm_core_lock, cpc_core_lock raw spinlocks
+>
+> Th=C3=A9o Lebrun (20):
+>       MIPS: module: make dbe_lock a raw spinlock
+>       MIPS: sysrq: make show_lock a raw spinlock
+>       MIPS: perf: convert pmuint_rwlock to a raw spinlock
+>       MIPS: BMIPS: make ipi_lock a raw spinlock
+>       MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
+>       MIPS: lantiq: irq: fix irq_set_handler API misuse
+>       MIPS: lantiq: irq: make ltq_eiu_lock a raw spinlock
+>       MIPS: Loongson2EF: lemote-2f: make the EC locks raw spinlocks
+>       MIPS: traps: enable interrupts before sending SIGBUS on bus error
+>       MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
+>       MIPS: SGI-IP28: drop the uninitialised spinlock in prom_cleanup()
+>       MIPS: Octeon: mark the PCI MSI demultiplexing interrupts IRQF_NO=
+_THREAD
+>       MIPS: SNI: fix the ISA cascade interrupts with forced threading
+>       MIPS: TXx9: fix the i8259 cascade interrupt with forced threading
+>       MIPS: SGI-IP22: mark the EISA cascade interrupt IRQF_NO_THREAD
+>       MIPS: KVM: free GPA page tables with free_page()
+>       MIPS: KVM: make the CP0_Count hrtimer expire in hard interrupt c=
+ontext
+>       MIPS: KVM: handle pending work before entering the guest
+>       MIPS: select HAVE_POSIX_CPU_TIMERS_TASK_WORK
+>       MIPS: Allow to enable PREEMPT_RT
+>
+>  arch/mips/Kconfig                            |  2 +
+>  arch/mips/bcm63xx/irq.c                      | 32 +++++++--------
+>  arch/mips/include/asm/kvm_host.h             |  1 +
+>  arch/mips/kernel/mips-cm.c                   | 20 ++++-----
+>  arch/mips/kernel/mips-cpc.c                  | 12 +++---
+>  arch/mips/kernel/module.c                    | 14 +++----
+>  arch/mips/kernel/perf_event_mipsxx.c         | 14 +++----
+>  arch/mips/kernel/smp-bmips.c                 | 10 ++---
+>  arch/mips/kernel/sysrq.c                     |  6 +--
+>  arch/mips/kernel/traps.c                     |  1 +
+>  arch/mips/kvm/Kconfig                        |  1 +
+>  arch/mips/kvm/emulate.c                      |  5 ++-
+>  arch/mips/kvm/mips.c                         | 61 +++++++++++++++++++=
++++------
+>  arch/mips/kvm/mmu.c                          | 37 +++++++++++++++--
+>  arch/mips/lantiq/irq.c                       |  8 ++--
+>  arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c | 16 ++++----
+>  arch/mips/mm/tlb-r4k.c                       | 35 +++++++++++-----
+>  arch/mips/pci/msi-octeon.c                   | 24 +++++++----
+>  arch/mips/sgi-ip22/ip22-eisa.c               |  3 +-
+>  arch/mips/sgi-ip22/ip22-mc.c                 |  7 ++--
+>  arch/mips/sni/a20r.c                         |  4 ++
+>  arch/mips/sni/irq.c                          |  3 +-
+>  arch/mips/sni/pcit.c                         |  8 ++--
+>  arch/mips/sni/rm200.c                        |  6 +--
+>  arch/mips/txx9/generic/pci.c                 |  2 +-
+>  25 files changed, 215 insertions(+), 117 deletions(-)
+> ---
+> base-commit: da5c1bea5c12208394c0c1ec005aa60618563de1
+> change-id: 20261216-rt-mips-preempt-rt-2a145693e14d
+>
+> Best regards,
+> -- =20
+> Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
---
-Th=C3=A9o Lebrun, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+--=20
+- Jiaxun
