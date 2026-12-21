@@ -1,106 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857714;
-	b=Mov0PRRyhLyM4GFJzhcbeVeMsp4jK2VO3UNMjhJpz9+15W9TdfqeUyb6Gr/eyYJc215/
-	 V34Qfw3eSM+6H0vnTwpTqJNRebGVlBBzTMQMMb4Z6dARe76Z0WbnnqK8rMHLQ92eNOEEs
-	 nPhMrVRjmZGld/A8/DNFvnh0lH3CsAi77KxAK01dfaSUodhNJct3o5WAGWgJeORXZLanu
-	 49MPWP1tcku4XZkLvb6TlopYbGeacf6EW3VQ9mOtSoRhxd+NH5Q7H/j+wC5GfC3X9O4wW
-	 wHUHBncmQsdVxQq2h93dcnd90bkgNki8NZR+JyUJmp9siDwU3R+vFSAPvJ8rqkTF+PQ==
+	t=1797858258;
+	b=cyxxdUS7YRRMwG3P8dhWKmXs6fYb3FlEQ1PMAYIWNXfylEwRA3ZMOi+gDasZzKUPizb/
+	 IoZNVNg/GD5dSMJSY9SYhnnCV2T9PkuIbpv4ZsTYSXLXIVtidRCW6wR2fgFPe3S2J65+b
+	 zn1u0SRRD14CqS2+wq2fUxi5A5wxPnmNiAB8r8GLusIKJuR11yr7qmHJsIZxJYlCdUIdi
+	 gSJ+cZ/2J8cAKU0ijRxluQfpW3eSFEOvZw2mU0GEHolvm84NB6MR4nrTw3P5ZABUK+Xuz
+	 JXkhAMvzRs/vxrhk9hzJUGmWymeNJttVCLjcPk756Og7aWtduO0piNOhyEh3lFMJ03w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857714;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YRRv4tuss8m2Nx5h3gWBhh49zRC/zg5YmYrtnlF1Y8Q=;
-	b=BMQbggsLp8EI6jVP7Wk8fFg7sbOEt9jdskV4ZNaN6unHgyE3pAdq89oMuTffVNcEL4xK
-	 oW78E+uH29hONWs9/SaAFpjY5Q0QTg9+1Kwg9QwxT+GSyJzhGu3SsujOxL7wH2uOKeSwb
-	 hCrPfgoHoU76Gmur5Q98m6LAhimBjEYwrfL2NGgVIYpA8y3GLM4a6m/Jfet0g3k0ksVK2
-	 QMyjMqxMZTeVPhZHKQiD7UILSSJ4vwE5323PI3lWW7mKYT+tWBErSHIVHCpJxlWyrN+8X
-	 Nlc7v3bb7FrOnAJermDe3SQ1knf8xHx3V38md97zkhZ1yUrxK92iIrj9QsKcr2uCgCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858258;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Type:X-Mailer:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=LGJBueT8u5bCcKFBfY+PmU9Vi2a0PJjyqEePBg0FbqM=;
+	b=zipX9+pmfuKYj4Gb70nFbKil/6hqRm/HWkWF38RUztyA6qwFujVHWwZX/bfAf1zmv4M4
+	 YRjCaKOocrLrBZex08w1Wk0zim1w7TmgS/8U2Xt5hXykJxPbRyXKdAAmsANleCRxJJ3xB
+	 9dHoR6nFohIm47+8vx59ncSpXKYY4UiNR0fepWKPUsWQxKzjWWdZSN8zB7DC/wf6F75kq
+	 fW61d3GR20f0VJwNUa20zfV4QC8UUUVX4OGQvA+xA/0ckJ+DYO3oYCHn6rffM/c8ZTaix
+	 G87lk7Jl2GncJhx3omFIRy9gPpqCH5e4biy9gBbEAvEOFdt9mciH4J3d7LQlz8jGiig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wD6tE/VA";
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IS1DyjWU;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DDF0606A31A
-	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 12:55:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DDF0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E040606A339
+	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 13:04:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E040606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wD6tE/VA
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386bd881d39so8860938eec.1
-        for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 04:55:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797857713; x=1798462513; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YRRv4tuss8m2Nx5h3gWBhh49zRC/zg5YmYrtnlF1Y8Q=;
-        b=wD6tE/VAvlj86y9NB9pgw4fJVha378GDm892C/p4ChQiD3Qkzts1Fau5Ml9j6cl1eC
-         FLh21vNsMmJLrw0pchSDEgA/Cfebi3nadoz/JL1K/dAMJulMY6Oj3x+SmxWRA5luigMG
-         l4KkzvEZjs41YobZTEK+nAeEdykCtd5wlqGoeNdrcnhPsjdpMCVuxdEM2WbOryrSOmFz
-         cq/CTGxb0ejqgjPRUlL/RMgmIxYfU0qInkNC7fqujZs6dIg4uR1c3mYHXWiPwiRqHEZL
-         hGdj+fyriWbUaeG4Q/Qrb5Rs2Lgx0tUREdiOoYheqY/XIutYRjmQumDR4tn4kORwjdIz
-         weyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797857713; x=1798462513;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=YRRv4tuss8m2Nx5h3gWBhh49zRC/zg5YmYrtnlF1Y8Q=;
-        b=h2nv+mgHVVxc1CWWzRpzJ1jhAuTaEllHriiQp/bn1zVT1Pvgf2qatZSBuTtJtalicC
-         hLPMtbGBSeZ2TogXdS2eGtXYon6w+tOYJJMoojm884SyH9V6EERIb6Agcz6Aza7MzDVn
-         PIONQB+8Of/s9+g8LzNmxT85wvTnJj8Dqpq4TdGHjxGhwlYl5lsbYd30RxLTmx0qMFR8
-         JyyfWEQ2rPrNCp/3/C+eVDRt4v+HvJ4fncDptRpQ3RWrWlONuEfBIrn+3JIWOnuM8pki
-         pc8kEIEPmAFMQiAwXkOYYY448vdiB7CjOdFcMHB3vNH8VHXNI00LMam4C1lnW1TOmFh3
-         SdIw==
-X-Forwarded-Encrypted: i=1; AL+hErEJgZVM7IjHg+5+bX4YTXReYvasqi52lp6IxCYLsqcJzUbxEvipmgk2q963/7tEWtlpnSGSmyE3XTKmcn6dtw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEsKDWMkW+uAho2eHaPy1uoQGIRjonhTx0u5m5WiAlD++/uD6DZ
-	ZpJOLlp7Mxlhtuyj2T2fsx+1nAuqBAlF1OV1HP6Ew0ZYWJ1mjYs3JFLk
-X-Gm-Gg: AZFdTZek4SyPu/jWYmIINz5jnF1rI5mBK/xZNh1nPheMlAOQLzi7DymG/GE1W1sE9wF
-	yfE2BB+YnebFVFDHwRDFY0rGA0uE6xscehFC/yHUK7i3w4ByuzoKIWdYKfEtATyVU+6GXQKiOQI
-	0fN/9u0dnLmYGRvydyYTjucQTTA0NizaAsqSeaYwZaMEEVTMgFr3K8Pm3JM4KkuCwmMvKveyKJr
-	lCPX15fnWuyDUE+19qb3RK+695PREiqOFVDgBD5N6EjIRLuzF8+UFfNyZA2EKeS0Y5RcNWsQ+bD
-	4FK9cVzAcf9P6KApoQQNlVZU3da6HXNLhp3mL0Q9sFgTppEcg4xxk4BuMVNeFBQKeWLrlG569GE
-	HNz+XznFXlsHZumJyPJqWLyN/Ter5l326IPuroIe6WhMb5BtSDbA0hKXo/+8HAG15idH82BA3FE
-	tef1D0p8JPGKIShgM2DJLGzWbITtLcJBBgjzlA+GPvIWQXiPNAMNqYWn59dztDJwcBP9J/Dknvy
-	O5ongz6kllXcK9FR5MYhlGILxUPX86OgBS1D9bNweUqloUDCwtUCYBdvQCsUbFeVAD/gI6A8qnV
-	yFHc/wUoTWC6LARaiV4KxgFGG7QfebG9YAkbor+t5wlL8Ruy6Nd4hkMvtCvZcL3Dknyz3dqgW/A
-	//039k6eHXOFPmE1Z1fUl8kQssD4X0BxyLmi9mbU5fEQ=
-X-Received: by 2002:a05:7300:220b:b0:386:bb1a:bd09 with SMTP id 5a478bee46e88-38a9cf769fcmr10430089eec.12.1797857712802;
-        Mon, 21 Dec 2026 04:55:12 -0800 (PST)
-Received: from li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com ([49.207.201.152])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3c46ccsm24271304eec.28.2026.12.21.04.55.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 04:55:12 -0800 (PST)
-From: "Mukesh Kumar Chaurasiya (IBM)" <mkchauras@gmail.com>
-To: maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	ritesh.list@gmail.com,
-	sshegde@linux.ibm.com,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	mkchauras@gmail.com,
-	msuchanek@suse.de,
-	atrajeev@linux.ibm.com,
-	renzo@cs.unibo.it,
-	agordeev@linux.ibm.com,
-	bwiedemann@suse.de,
-	mchauras@linux.ibm.com,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-rt-devel@lists.linux.dev
-Subject: [PATCH V3] powerpc: Support for generic TIF bits
-Date: Mon, 21 Dec 2026 18:25:02 +0530
-Message-ID: <20261221125502.609880-1-mkchauras@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IS1DyjWU
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 4EC961A1B7F;
+	Mon, 21 Dec 2026 13:04:16 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 151B660360;
+	Mon, 21 Dec 2026 13:04:16 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CE644103C10BC;
+	Mon, 21 Dec 2026 14:03:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797858252; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=LGJBueT8u5bCcKFBfY+PmU9Vi2a0PJjyqEePBg0FbqM=;
+	b=IS1DyjWUMueT/PqqanMTJvSPEXzuFEsXaGxaahorFh5YlP953IDK05FioDNx7mSgFxLJK3
+	tIY0aWlAwCko/8KbL32TJSKZcP5oN74DU/tePmkVHTKx5HVHfzUTFM639akf3M8RS1ti2i
+	V7pI9ZAo1d2GpxS/dIt4qHvd+Fyn5xOzRY1NHgWwJGu/7dCP7ft9Td62DO2OI9lCykMLRS
+	7P1LeX5mMPcqG5WuycUIKic07oARjd0M7URDhUZ0F+FJzVUSCiKOXTXz6KQ5+eTpyFAnGm
+	yKsUpjL73rTT9pYZjkPeNsuoIajqUoUN08xJ8/PSWw+GcVZO1S26XWfCoHO4eQ==
+From: =?UTF-8?q?Th=C3=A9o=20Lebrun?= <theo.lebrun@bootlin.com>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Paul Burton <paulburton@kernel.org>,
+	James Hogan <jhogan@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Dengcheng Zhu <dzhu@wavecomp.com>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Kevin Cernekee <cernekee@gmail.com>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	John Crispin <john@phrozen.org>,
+	Petr Cvek <petrcvekcz@gmail.com>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>,
+	Wu Zhangjin <wuzhangjin@gmail.com>,
+	David Daney <ddaney@caviumnetworks.com>,
+	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sanjay Lal <sanjayl@kymasys.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Qi Zheng <qi.zheng@linux.dev>
+Cc: linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	kvm@vger.kernel.org,
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	=?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>,
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	=?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+Subject: [PATCH 11/21] MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
+Date: Mon, 21 Dec 2026 14:03:36 +0100
+Message-ID: <20261218-rt-mips-preempt-rt-v1-11-860f28dc63e9@bootlin.com>
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -110,164 +112,103 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.16.0
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-powerpc already uses GENERIC_ENTRY for the irq entry/exit path.  That
-means the generic entry code handles all the arch-independent
-thread_info flags (TIF_SIGPENDING, TIF_NOTIFY_RESUME, TIF_NOTIFY_SIGNAL,
-TIF_NEED_RESCHED, TIF_NEED_RESCHED_LAZY, TIF_UPROBE, TIF_PATCH_PENDING,
-TIF_MEMDIE, TIF_RSEQ, TIF_HRTIMER_REARM, TIF_USER_RETURN_NOTIFY) on
-behalf of the arch.  The only remaining blocker was that powerpc defined
-its own bit numbers for those flags, which conflicted with the layout
-required by the common header include/asm-generic/thread_info_tif.h.
+On CPUs without EHINV, r4k_tlb_uniquify() allocates a buffer with
+kmalloc(GFP_ATOMIC) once the slab allocator is up. It runs once for the
+boot CPU then in two contexts with irqs off:
+- on secondary CPUs, from start_secondary() -> per_cpu_trap_init() ->
+  tlb_init();
+- on CPU PM exit, from the cpu_pm notifier.
 
-This patch selects HAVE_GENERIC_TIF_BITS and switches powerpc's
-thread_info.h over to include <asm-generic/thread_info_tif.h> for the
-arch-independent bits, using HAVE_TIF_NEED_RESCHED_LAZY to opt in to
-the lazy-preemption flag.  The powerpc-private bits (TIF_RESTORE_TM,
-TIF_SINGLESTEP, TIF_RESTOREALL, TIF_NOERROR, TIF_EMULATE_STACK_STORE,
-TIF_ELF2ABI, TIF_POLLING_NRFLAG, TIF_32BIT, TIF_SYSCALL_RET) are
-renumbered to start at bit 16, which is the reserved range for arch use.
+On PREEMPT_RT, the allocator uses sleeping locks meaning zero alloc is
+acceptable in this context. As the alloc is only a temporary buffer, it
+is pretty easy to fix: allocate with memblock_alloc_raw() on the first
+call and never free.
 
-Enabling HAVE_GENERIC_TIF_BITS unlocks the following features that were
-previously unavailable on powerpc because their Kconfig dependencies
-could not be satisfied:
+Use memblock_alloc_raw() rather than standard kmalloc() because SLAB
+isn't ready on the first call to r4k_tlb_uniquify().
 
-  1. RSEQ_SLICE_EXTENSION (CONFIG_RSEQ_SLICE_EXTENSION)
-     Allows userspace to register an RSEQ critical section and request
-     a limited time-slice extension when the task is about to be
-     preempted.  The kernel grants the extension (via the RSEQ shared
-     data ABI) so the critical section can complete, avoiding the
-     thundering-herd problem where many threads spin on the same
-     lock/resource after a preemption.  This feature requires a
-     dedicated TIF_RSEQ bit, which only exists when HAVE_GENERIC_TIF_BITS
-     is set.  Depends on: RSEQ && HIGH_RES_TIMERS && GENERIC_ENTRY &&
-     HAVE_GENERIC_TIF_BITS.
+Notice we introduce serialisation on secondary CPU boot or CPU PM exit.
+A different tradeoff could be to alloc one buffer per CPU to avoid the
+shared resource.
 
-  2. HRTIMER_REARM_DEFERRED (CONFIG_HRTIMER_REARM_DEFERRED)
-     Defers re-arming of the hrtimer interrupt to the return-to-user
-     path, using the dedicated TIF_HRTIMER_REARM bit.  This avoids
-     redundant hrtimer_interrupt() invocations within the same tick
-     period and reduces latency jitter for high-resolution timer users
-     (e.g., PREEMPT_RT workloads, audio, real-time tasks).  Depends on:
-     GENERIC_ENTRY && HAVE_GENERIC_TIF_BITS && HIGH_RES_TIMERS &&
-     SCHED_HRTICK.
+If a later CPU has more TLB entries than the boot CPU, skip the
+uniquification with a warning. Can that occur?!
 
-  3. Dedicated TIF_RSEQ flag (fast-path RSEQ handling)
-     Without HAVE_GENERIC_TIF_BITS, TIF_RSEQ falls back to aliasing
-     TIF_NOTIFY_RESUME, forcing the generic entry slow-path to run on
-     every return-to-user for all RSEQ-registered threads.  With the
-     dedicated bit, the fast path can skip RSEQ work unless the flag
-     is actually set, reducing overhead in the common case.
-
-  4. TIF_USER_RETURN_NOTIFY
-     The generic bit for the user-return-notifier subsystem
-     (kernel/user-return-notifier.c).  Used by KVM on x86 to lazily
-     restore guest MSRs; having the generic bit available means future
-     powerpc KVM work can use the same infrastructure.
-
-The arch-specific bits that do not exist in the generic header retain
-their private numbering in the powerpc-reserved range (bits 16+), so
-no existing powerpc functionality is affected.
-
-Tested on powerpc (POWER11 pSeries CONFIG_RSEQ=y +
-CONFIG_RSEQ_SLICE_EXTENSION=y + CONFIG_HRTIMER_REARM_DEFERRED=y):
-
-  * tools/testing/selftests/rseq/ -- all tests pass (basic_test,
-    param_test, basic_percpu_ops_test, syscall_errors_test,
-    slice_test via run_timeslice_test.sh)
-  * tools/testing/selftests/timers/hrtimer-rearm.sh -- deferred=1
-    events observed; no new dmesg warnings
-  * Boot and basic workload testing shows no regression
-
-Signed-off-by: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
+Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
-This patch is applicabe on powerpc/next-test
+ arch/mips/mm/tlb-r4k.c | 35 ++++++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
-Changelog:
-V2 -> V3:
- - Rebased to latest powerpc/next-test
-V2: https://lore.kernel.org/all/20261027074710.129819-1-mkchauras@gmail.com/
-
-V1 -> V2:
- - Commit message updated
-V1: https://lore.kernel.org/all/20261021144453.232372-2-mkchauras@gmail.com/
-
- arch/powerpc/Kconfig                   |  1 +
- arch/powerpc/include/asm/thread_info.h | 34 +++++++++-----------------
- 2 files changed, 12 insertions(+), 23 deletions(-)
-
-diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
-index c3b6cd655606..46e4b8398aa4 100644
---- a/arch/powerpc/Kconfig
-+++ b/arch/powerpc/Kconfig
-@@ -255,6 +255,7 @@ config PPC
- 	select HAVE_FUNCTION_GRAPH_TRACER
- 	select HAVE_FUNCTION_TRACER		if !COMPILE_TEST && (PPC64 || (PPC32 && CC_IS_GCC))
- 	select HAVE_GCC_PLUGINS
-+	select HAVE_GENERIC_TIF_BITS
- 	select HAVE_HARDLOCKUP_DETECTOR_ARCH	if PPC_BOOK3S_64 && SMP
- 	select HAVE_HARDLOCKUP_DETECTOR_PERF	if PERF_EVENTS && HAVE_PERF_EVENTS_NMI
- 	select HAVE_HW_BREAKPOINT		if PERF_EVENTS && (PPC_BOOK3S || PPC_8xx)
-diff --git a/arch/powerpc/include/asm/thread_info.h b/arch/powerpc/include/asm/thread_info.h
-index 8ea422efcff3..93e9e03a6454 100644
---- a/arch/powerpc/include/asm/thread_info.h
-+++ b/arch/powerpc/include/asm/thread_info.h
-@@ -93,43 +93,31 @@ void arch_setup_new_exec(void);
+diff --git a/arch/mips/mm/tlb-r4k.c b/arch/mips/mm/tlb-r4k.c
+index 288fcfb8990a..dd8d002aed78 100644
+--- a/arch/mips/mm/tlb-r4k.c
++++ b/arch/mips/mm/tlb-r4k.c
+@@ -751,6 +751,11 @@ static void __ref r4k_tlb_uniquify_write(struct tlbent *tlb_vpns, int tlbsize)
+ 	}
+ }
  
- #endif /* __ASSEMBLER__ */
- 
-+#define HAVE_TIF_NEED_RESCHED_LAZY
++/* Uniquification buffer, shared by all CPUs and protected by tlb_vpns_lock. */
++static struct tlbent *tlb_vpns_buf;
++static int tlb_vpns_buf_entries;
++static DEFINE_RAW_SPINLOCK(tlb_vpns_lock);
 +
-+#include <asm-generic/thread_info_tif.h>
  /*
-  * thread information flag bit numbers
-  */
--#define TIF_SIGPENDING		1	/* signal pending */
--#define TIF_NEED_RESCHED	2	/* rescheduling necessary */
--#define TIF_NOTIFY_SIGNAL	3	/* signal notifications exist */
--#define TIF_RESTORE_TM		5	/* need to restore TM FP/VEC/VSX */
--#define TIF_PATCH_PENDING	6	/* pending live patching update */
--#define TIF_SINGLESTEP		8	/* singlestepping active */
--#define TIF_NEED_RESCHED_LAZY	9       /* Scheduler driven lazy preemption */
--#define TIF_RESTOREALL		11	/* Restore all regs (implies NOERROR) */
--#define TIF_NOERROR		12	/* Force successful syscall return */
--#define TIF_NOTIFY_RESUME	13	/* callback before returning to user */
--#define TIF_UPROBE		14	/* breakpointed or single-stepping */
--#define TIF_EMULATE_STACK_STORE	16	/* Is an instruction emulation
-+#define TIF_RESTORE_TM		16	/* need to restore TM FP/VEC/VSX */
-+#define TIF_SINGLESTEP		17	/* singlestepping active */
-+#define TIF_RESTOREALL		18	/* Restore all regs (implies NOERROR) */
-+#define TIF_NOERROR		19	/* Force successful syscall return */
-+#define TIF_EMULATE_STACK_STORE	20	/* Is an instruction emulation
- 						for stack store? */
--#define TIF_MEMDIE		17	/* is terminating due to OOM killer */
- #if defined(CONFIG_PPC64)
--#define TIF_ELF2ABI		18	/* function descriptors must die! */
-+#define TIF_ELF2ABI		21	/* function descriptors must die! */
- #endif
--#define TIF_POLLING_NRFLAG	19	/* true if poll_idle() is polling TIF_NEED_RESCHED */
--#define TIF_32BIT		20	/* 32 bit binary */
-+#define TIF_POLLING_NRFLAG	22	/* true if poll_idle() is polling TIF_NEED_RESCHED */
-+#define TIF_32BIT		23	/* 32 bit binary */
+  * Initialise all TLB entries with unique values that do not clash with
+  * what we have been handed over and what we'll be using ourselves.
+@@ -758,17 +763,27 @@ static void __ref r4k_tlb_uniquify_write(struct tlbent *tlb_vpns, int tlbsize)
+ static void __ref r4k_tlb_uniquify(void)
+ {
+ 	int tlbsize = current_cpu_data.tlbsize;
+-	bool use_slab = slab_is_available();
+-	phys_addr_t tlb_vpn_size;
+ 	struct tlbent *tlb_vpns;
++	unsigned long flags;
  
- /* as above, but as bit values */
--#define _TIF_SIGPENDING		(1<<TIF_SIGPENDING)
--#define _TIF_NEED_RESCHED	(1<<TIF_NEED_RESCHED)
--#define _TIF_NEED_RESCHED_LAZY	(1<<TIF_NEED_RESCHED_LAZY)
--#define _TIF_NOTIFY_SIGNAL	(1<<TIF_NOTIFY_SIGNAL)
- #define _TIF_POLLING_NRFLAG	(1<<TIF_POLLING_NRFLAG)
- #define _TIF_32BIT		(1<<TIF_32BIT)
- #define _TIF_RESTORE_TM		(1<<TIF_RESTORE_TM)
--#define _TIF_PATCH_PENDING	(1<<TIF_PATCH_PENDING)
- #define _TIF_SINGLESTEP		(1<<TIF_SINGLESTEP)
- #define _TIF_RESTOREALL		(1<<TIF_RESTOREALL)
- #define _TIF_NOERROR		(1<<TIF_NOERROR)
--#define _TIF_NOTIFY_RESUME	(1<<TIF_NOTIFY_RESUME)
--#define _TIF_UPROBE		(1<<TIF_UPROBE)
- #define _TIF_EMULATE_STACK_STORE	(1<<TIF_EMULATE_STACK_STORE)
+-	tlb_vpn_size = tlbsize * sizeof(*tlb_vpns);
+-	tlb_vpns = (use_slab ?
+-		    kmalloc(tlb_vpn_size, GFP_ATOMIC) :
+-		    memblock_alloc_raw(tlb_vpn_size, sizeof(*tlb_vpns)));
+-	if (WARN_ON(!tlb_vpns))
++	/*
++	 * The boot CPU gets here before the slab allocator is up, so the
++	 * buffer comes from memblock. It is kept for the secondary CPUs and
++	 * for CPU PM exit, which get here with interrupts disabled, where
++	 * memory cannot be allocated on PREEMPT_RT.
++	 */
++	if (!tlb_vpns_buf && !slab_is_available()) {
++		tlb_vpns_buf = memblock_alloc_raw(tlbsize * sizeof(*tlb_vpns),
++						  sizeof(*tlb_vpns));
++		if (tlb_vpns_buf)
++			tlb_vpns_buf_entries = tlbsize;
++	}
++	if (WARN_ON(tlbsize > tlb_vpns_buf_entries))
+ 		return; /* Pray local_flush_tlb_all() is good enough. */
  
- #define _TIF_USER_WORK_MASK	(_TIF_SIGPENDING | _TIF_NEED_RESCHED | \
++	raw_spin_lock_irqsave(&tlb_vpns_lock, flags);
++	tlb_vpns = tlb_vpns_buf;
++
+ 	htw_stop();
+ 
+ 	r4k_tlb_uniquify_read(tlb_vpns, tlbsize);
+@@ -782,10 +797,8 @@ static void __ref r4k_tlb_uniquify(void)
+ 	tlbw_use_hazard();
+ 	htw_start();
+ 	flush_micro_tlb();
+-	if (use_slab)
+-		kfree(tlb_vpns);
+-	else
+-		memblock_free(tlb_vpns, tlb_vpn_size);
++
++	raw_spin_unlock_irqrestore(&tlb_vpns_lock, flags);
+ }
+ 
+ /*
+
 -- 
 2.56.1
 
