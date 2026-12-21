@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797858267;
-	b=P1KYSFb1iMFLDtawUVJRLRuQ69zgEx5xgQKy4BYZd0LeQG72KuZLFYIAIAIaUDIoU2VX
-	 oZYXRn98YsYSpk0t0+2+9dbUYVUKxWlw/IxvCIuQNmRbvs0XAinaAhzmOGH4dy4FhP6O5
-	 /FAK5HBO6pCaIsdSvqp+aWC2TEX/d45AKp7/tNCivN4YemyzkOk92z85tq84JYrDgMr4U
-	 An0gjxoeT75Dg4hcSb99EqgzDHJs1k7fVt/4yTs6VM+1l5xpZJCvHNDwt9aozDFKywctf
-	 QczyqWcjkX1oCt1vSuA/6qDY8iBybsqATQPP3bOCgBE4LDI/GeXTX/Fw+NahTIscq/A==
+	t=1797858274;
+	b=lP3qQZxiGU6SdTugmcOWtAslK8IeJWaXDO9KG/BZD7p58bwqorsJVPj5JTq+tAKb/8Eh
+	 lxlrBuxKALR0U1QUb8G4GvtvC1oBAs9LpiaDZIRNSA3OJGDA4cN3TK0OsgjUq/E9X4IpK
+	 Hgddez775SI+UFukoxajmnhEayVxBiU3Kg/zsST+idCSNwCaX2gwErW/iyWjj59d7yses
+	 QlE2XwsUYTUHkVFp9zqSg7rBa4T/75ThO7zWsGVS22Y6dRc/perTUvwKfXnG4glSXmSIp
+	 7uIqx4lcEeLAI4zoCU0UtX9yj3yVKLzM41yRxRj3PeAlWjXUOGslVwpV2PcWXQnVYQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858274;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Type:X-Mailer:Content-Transfer-Encoding:
 	 X-Last-TLS-Session-Version;
-	bh=Pn97RrjTxoawJ28LNlrfDUB7qqUMYKiM4rNfMbpy9h4=;
-	b=ewq7Bc8pvDLcdn+CtmWl5wkj50Vk9CRzdOUVgv8p57NUOVNoVrupxMkoEoyyx3pAAVE0
-	 yGuGLlzaDsBQquII08FPIr6AAWKCgF4qEvXRNJ9vOp61ab025yNmdJ4iyhn5ej/w62P8K
-	 vEf2XQ10XfaBFmy0dvH8F2Z0ZD03GiEkvdZhoUsvOQSC2fghPjdhr6efHKqPkPlDmVGyb
-	 ffjaNUdRfXpT/lZ6Gqas9uVuj/qSBs9Oe36S82Ni2Mn9RIGr2AePHI/w4BwA7tqjYEgv0
-	 u4//UV573qe1632mIk2gC9T0BpcpCNg3pIdIKBp9QJIb9jTgO0XnqkgCOpYzWYqqgog==
+	bh=JGJYyYIg0nqW7OuHnCxcZqCh4W7EDvO0ei6JzRIsM+Q=;
+	b=Cl7u+75hYaRF25jFbvXoLEV5TIJwdfstyaAcb9nz4h+tmFlnO77o7OBivsV7zQ9qK2Mu
+	 227fnXbJnXZhg3ralYGM8wGnBWpYp8YZI0x+EFDKgaXokhsHhI749pQoz2zNAVDSHYWZh
+	 AJtRovocYtyNLrb1qKEAFhju1ZlxM4mf71tuTo97o4BowbONq8ZhazHrW0e72uyPbLQd8
+	 rqu3Rg9S2u7wYDFk+UAIthyhIfyVu22i9z44Jd4BJh62StrjhtR0I5/ilgO4lgvaVUekF
+	 FdmCNMHbw2Ym7daiz8VjyBRmYGt/Ajb1UEf88wL0O21twWRQLEjGEheFE/FPFqA0R3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YlYn2cdC;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="hZY/aQ+m";
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A5E4606A336
-	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 13:04:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A5E4606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17138606A335
+	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 13:04:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17138606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YlYn2cdC
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hZY/aQ+m
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id C33B91A1B82;
-	Mon, 21 Dec 2026 13:04:24 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id E4260C10B73;
+	Mon, 21 Dec 2026 13:04:51 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8EF7C60360;
-	Mon, 21 Dec 2026 13:04:24 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 36BF9103C1251;
-	Mon, 21 Dec 2026 14:04:13 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9ACA860360;
+	Mon, 21 Dec 2026 13:04:32 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 94C49103C0FB2;
+	Mon, 21 Dec 2026 14:04:21 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797858261; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797858269; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=Pn97RrjTxoawJ28LNlrfDUB7qqUMYKiM4rNfMbpy9h4=;
-	b=YlYn2cdCTTEu/KYrEOrCPXjaQHIw95s/pmn3Qz7pYd7MQirJgakrsfFm6qwuMRSoPhTETV
-	37CYLqnQ3c9XDSr4nIVeZrD3KG4eQDZUubNOCn31fPFWkq8u1aGXo8enwWq7T0qcOYicQP
-	Dl7vmtSmadNXP1MQi/6qNp1F8wEcq/r0fNc8LRzGg8x6nN+sQs18WX0wqSmcthYvoLzNeM
-	3kk6XNXzHwfFiukzpHBA8nOdPgZzWChiyDQDRN4tzj53xTrCk6zj5x2YVZ9r6BFmPgeQ6v
-	3bGahE/Zsemns5nCofY8dvVmUt9IGcT8rOt74MJQHzUvLzSiz/LOjp4xzWDFrw==
+	bh=JGJYyYIg0nqW7OuHnCxcZqCh4W7EDvO0ei6JzRIsM+Q=;
+	b=hZY/aQ+mALUxUpd9k0tNpw2vE7Dxnkbi2/Ia/7Guv0wMTqi+5r0zZ1FsKIuo5cwAEsjjK2
+	ZLxWutkyeBvwIseX88w3fBTxPDWPkUVTze19nYplI4NZGRzx8Je9U9JP1nL0me5HLJb07u
+	20qm+/G4qSoWnxdpkXoFTLuM9/Fjw/qp+giyG0pIMZybyETcIoCxj/LVUL2Nure2f7tCQA
+	4WSdybyZ+X1tZjXthtpJYQYjpy7qlLBWVoVhpYwnsrzpP3Lm4cbEyY9B6eFsaajjc1gNFr
+	DOlleqmLuuHn/jTPAeXQ73tlUpDEEg78gV9AxT/pi/Y+Yo2H4TSikaP+pN8Xog==
 From: =?UTF-8?q?Th=C3=A9o=20Lebrun?= <theo.lebrun@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
@@ -99,9 +99,9 @@ Cc: linux-mips@vger.kernel.org,
 	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 	=?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>,
 	stable+noautosel@kernel.org
-Subject: [PATCH 12/21] MIPS: SGI-IP28: drop the uninitialised spinlock in prom_cleanup()
-Date: Mon, 21 Dec 2026 14:03:37 +0100
-Message-ID: <20261218-rt-mips-preempt-rt-v1-12-860f28dc63e9@bootlin.com>
+Subject: [PATCH 13/21] MIPS: Octeon: mark the PCI MSI demultiplexing interrupts IRQF_NO_THREAD
+Date: Mon, 21 Dec 2026 14:03:38 +0100
+Message-ID: <20261218-rt-mips-preempt-rt-v1-13-860f28dc63e9@bootlin.com>
 In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
 References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -118,53 +118,79 @@ X-Mailer: b4 0.16.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-prom_cleanup() uses an uninitialised spinlock from its stack to disable
-irqs using spin_lock_irqsave(). We can do better.
+octeon_msi_interrupt0-3() handlers demultiplex the MSI summary
+interrupts: they read the pending MSIs, acknowledge the highest one and
+call do_IRQ() on it. That type of irq demultiplexing was designed to be
+done in hard irq context, which needs to be explicitly requested using
+IRQF_NO_THREAD for PREEMPT_RT systems.
 
-Fixes: 7a2852e49fe2 ("[MIPS] IP28: switch to "normal" mode after PROM no longer needed")
-Cc: <stable+noautosel@kernel.org> # did the code even work?
+While at it, fix typo "MSI[127:191]" -> "MSI[128:191]".
+
+Fixes: e8635b484f64 ("MIPS: Add Cavium OCTEON PCI support.")
+Cc: <stable+noautosel@kernel.org> # MIPS doesn't support PREEMPT_RT yet
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/sgi-ip22/ip22-mc.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ arch/mips/pci/msi-octeon.c | 24 ++++++++++++++++--------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-diff --git a/arch/mips/sgi-ip22/ip22-mc.c b/arch/mips/sgi-ip22/ip22-mc.c
-index 74e5b9e27d6c..a9a1638ecad8 100644
---- a/arch/mips/sgi-ip22/ip22-mc.c
-+++ b/arch/mips/sgi-ip22/ip22-mc.c
-@@ -12,7 +12,7 @@
- #include <linux/export.h>
- #include <linux/kernel.h>
- #include <linux/memblock.h>
--#include <linux/spinlock.h>
-+#include <linux/irqflags.h>
+diff --git a/arch/mips/pci/msi-octeon.c b/arch/mips/pci/msi-octeon.c
+index 4ac6bed3175b..20f2b7a8779f 100644
+--- a/arch/mips/pci/msi-octeon.c
++++ b/arch/mips/pci/msi-octeon.c
+@@ -375,37 +375,45 @@ static int __init octeon_msi_initialize(void)
  
- #include <asm/io.h>
- #include <asm/bootinfo.h>
-@@ -177,14 +177,13 @@ void __init prom_cleanup(void)
- {
- 	u32 mconfig1;
- 	unsigned long flags;
--	spinlock_t lock;
+ 	if (octeon_has_feature(OCTEON_FEATURE_PCIE)) {
+ 		if (request_irq(OCTEON_IRQ_PCI_MSI0, octeon_msi_interrupt0,
+-				0, "MSI[0:63]", octeon_msi_interrupt0))
++				IRQF_NO_THREAD, "MSI[0:63]",
++				octeon_msi_interrupt0))
+ 			panic("request_irq(OCTEON_IRQ_PCI_MSI0) failed");
  
- 	/*
- 	 * because ARCS accesses memory uncached we wait until ARCS
- 	 * isn't needed any longer, before we switch from slow to
- 	 * normal mode
- 	 */
--	spin_lock_irqsave(&lock, flags);
-+	local_irq_save(flags);
- 	mconfig1 = sgimc->mconfig1;
- 	/* map ECC register */
- 	sgimc->mconfig1 = (mconfig1 & 0xffff0000) | 0x2060;
-@@ -198,6 +197,6 @@ void __init prom_cleanup(void)
- 	/* restore old config */
- 	sgimc->mconfig1 = mconfig1;
- 	iob();
--	spin_unlock_irqrestore(&lock, flags);
-+	local_irq_restore(flags);
- }
- #endif
+ 		if (request_irq(OCTEON_IRQ_PCI_MSI1, octeon_msi_interrupt1,
+-				0, "MSI[64:127]", octeon_msi_interrupt1))
++				IRQF_NO_THREAD, "MSI[64:127]",
++				octeon_msi_interrupt1))
+ 			panic("request_irq(OCTEON_IRQ_PCI_MSI1) failed");
+ 
+ 		if (request_irq(OCTEON_IRQ_PCI_MSI2, octeon_msi_interrupt2,
+-				0, "MSI[127:191]", octeon_msi_interrupt2))
++				IRQF_NO_THREAD, "MSI[128:191]",
++				octeon_msi_interrupt2))
+ 			panic("request_irq(OCTEON_IRQ_PCI_MSI2) failed");
+ 
+ 		if (request_irq(OCTEON_IRQ_PCI_MSI3, octeon_msi_interrupt3,
+-				0, "MSI[192:255]", octeon_msi_interrupt3))
++				IRQF_NO_THREAD, "MSI[192:255]",
++				octeon_msi_interrupt3))
+ 			panic("request_irq(OCTEON_IRQ_PCI_MSI3) failed");
+ 
+ 		msi_irq_size = 256;
+ 	} else if (octeon_is_pci_host()) {
+ 		if (request_irq(OCTEON_IRQ_PCI_MSI0, octeon_msi_interrupt0,
+-				0, "MSI[0:15]", octeon_msi_interrupt0))
++				IRQF_NO_THREAD, "MSI[0:15]",
++				octeon_msi_interrupt0))
+ 			panic("request_irq(OCTEON_IRQ_PCI_MSI0) failed");
+ 
+ 		if (request_irq(OCTEON_IRQ_PCI_MSI1, octeon_msi_interrupt0,
+-				0, "MSI[16:31]", octeon_msi_interrupt0))
++				IRQF_NO_THREAD, "MSI[16:31]",
++				octeon_msi_interrupt0))
+ 			panic("request_irq(OCTEON_IRQ_PCI_MSI1) failed");
+ 
+ 		if (request_irq(OCTEON_IRQ_PCI_MSI2, octeon_msi_interrupt0,
+-				0, "MSI[32:47]", octeon_msi_interrupt0))
++				IRQF_NO_THREAD, "MSI[32:47]",
++				octeon_msi_interrupt0))
+ 			panic("request_irq(OCTEON_IRQ_PCI_MSI2) failed");
+ 
+ 		if (request_irq(OCTEON_IRQ_PCI_MSI3, octeon_msi_interrupt0,
+-				0, "MSI[48:63]", octeon_msi_interrupt0))
++				IRQF_NO_THREAD, "MSI[48:63]",
++				octeon_msi_interrupt0))
+ 			panic("request_irq(OCTEON_IRQ_PCI_MSI3) failed");
+ 		msi_irq_size = 64;
+ 	}
 
 -- 
 2.56.1
