@@ -1,57 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838902;
-	b=1MDbvX91YhUyjEs2w5eZGB0QFHCSST3y+df/Dwz4L1kih58IRhSUa2vHlmsCnI5spvdM
-	 J/Fe4cGdcxydthUUuXyjWxcpIw1AE4IbDlizyT6PGmafVi9uLm/WebhQsLOkXXBhXV74l
-	 8Hx3lXQ9wcqLUX+GE0hq7wAGwHY/vpdy5S1JskacY32ZMHuVGn2S7NEWb7aErQblZhK02
-	 Fy8pxGzUnny3FAvupVyL5sbiLMuwG/JWk39HWNPBwtkO4zH9RYljezSNbQsVLy/3Qp1rw
-	 KrYbvOxRlZV9C2X+vO5PleyKspqekQVyrb/8n9I0qshyNfvnNbgTW5F67SAKkKu0qwg==
+	t=1797839959;
+	b=zGAdUDntNoDJNQPjDMC2n3xWTSwpvbu0pXf73v2UuWjiTAQ/rlHpK/uLMI0fb2oQ6wKI
+	 gYgIYXwOPfmPxkD/Vz0P7liJMdH845kvxajsvxXlulaJE/O8Dm5MiQEi5DrH05wSnN6G1
+	 tIXsOdpIDe/oiLDj/vQYiZ0npA9skOWwF3s6EfVCt0vNkdupD2k5c47kzF7hMYAvZiOvr
+	 fNyhJgOxaqPlWiIhcj45NQ/7jsHzfZqinGrjcz++MI8BWzLZdyHJ2W7ZNDclJ4g/MRJ9L
+	 Lp4DugRrHB8JoAy+fAPbUPLO1f2DKUCIF+vxl6iFZNHgjAJZzGQ7TNrhOV/p07BVb8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838902;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wIfXhSfIhkdemFf+/EFNS/gGnnvRUj3JExZega0iHz0=;
-	b=IBbXygEtCWDhn3zartKlwxm1bOghvamoENAOGaa6AKCdw+kfHMYsSlT4t1osdLqJoqIW
-	 tHDQmtUo681pzhNUJryM+UjsvQz5qU3fTGWdY02MwfYlltnEbmceBPENKq6XB486c4pWY
-	 4AOfi4HeSKx/LK/0Qh0SVDGwsnPHyaSrVG41cLz3nGseeoWfgx2bSBK02PV1Y9ze+TF9T
-	 3UM5p9Q54JqlCRZRlpW9PkFELFhyiHAzGd7gNliAnEQpYw+24KjwVBuguPzKaGZz9tkZW
-	 KqINMx0gkISLPwL6wiO8m6FFAb/YGd/xdhcNaMeu+wby+HlingwvUv7gEHk7/hVKYcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839959;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=nTpALvGUKAat4zKeNXDQns1bzbVMjSP32id3RkXiAh0=;
+	b=00oEZJkulEOjjbeAAWosSLMTj95PnuA2L69wHkK1ofbsR7/y0qXdh2dhY0lhM6tdx3sf
+	 Vgo//vJ03bFD6k3n1xLjP0jPncyojyppjASKQ1RWCagF9ycpIIc3pA6uWeZ8Tp/x2U29Z
+	 co6/MhjJWjgNlTTk50xGvD/K37yp2pSRr511YzaXiqLE3Cg140fF8dQub5RN9dtJ9SGPH
+	 CTojBLWycMzhpXRTmCoy76+sLnP346b6klo8oO0O61T8xM78lemsMto0hE6njswFtCL+h
+	 6XQqLSDeugE9BmiT2kRzWhOFKwGqCMRKLNAZvciFc/6WcMkG2jr3/VvgJsuLOwbdBhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1GKj7ma;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gC8Ap9fu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA0E606A31A;
-	Mon, 21 Dec 2026 07:41:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7518F606A33A;
+	Mon, 21 Dec 2026 07:59:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1GKj7ma
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 982EA1F000D9;
-	Mon, 21 Dec 2026 07:41:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gC8Ap9fu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C19EC1F000D9;
+	Mon, 21 Dec 2026 07:59:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797838902;
-	bh=wIfXhSfIhkdemFf+/EFNS/gGnnvRUj3JExZega0iHz0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=g1GKj7maONuQTUUChglXp8MaCMzcjBDB8lAkVZu4rL17UozSZ8vWHRdU8GdIfn1xe
-	 r+4DtK7j+g6gQ0PCIcTtcwrzExo6vMViBQytBD02dmllqkvdHD3BjY3D3Xw/g7/3RU
-	 ofGxOn6ssp2qWm/XELIE0ltZXJ2JCaUGawmwjGNN1DBDihKECJ/Pc0b6cgxd7gArfG
-	 ponHs+0b9BlfFeLmVJmCWo3S+pz/iguhjlXJ7bPVD3U6bfX7V1a4sV7GmNwvIOmQ6Z
-	 Bt3+VHB3ywfhSLje8m8xu/Ai+L0vIYBVw9B8zmJQh62/Qe0mOBJPcoVOIbZbl4C5zx
-	 +hpYlus5mt8gA==
-Date: Mon, 21 Dec 2026 08:41:39 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
-	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin@pqrs.dk>, Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
- chip lock
-Message-ID: <ayjVtBhhDXiFiv4e@monoceros>
-References: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
- <20261220115059.b3ca24f37e62f09c@analog.com>
+	s=k20260515; t=1797839959;
+	bh=nTpALvGUKAat4zKeNXDQns1bzbVMjSP32id3RkXiAh0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gC8Ap9fupgzR3eYzbitPYS6U+EAgVkhZZnA8TX9XEIgjGwbGuhlJKDMlPjRUmjW0M
+	 av0ihNCfu833171Jm1X+XBbHblkukVPXZ9TZyDDsX/8mzJh39lhaqZtXdLWpIUmH9z
+	 zKcC5ECg+egjeBGMZZc7r6qWN6doBN6LhIe3b89rDpSgx4UWsZDfmqTETLewBm+sFO
+	 6qzo5K1ZcpX6WpQ8fisIRRdFgRm3xRfdryPX+ETvsAillvxD24jH3Xx6qyIPJEG2vE
+	 B5DjYxW/A7FAYWVoxeKoYjEAEADCcHf+o2lkZQuP2HolfGVyBanAvCL0y2w6eZrXTM
+	 5HU/3cSE81zvg==
+Subject: Re: [PATCH v6 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA reset
+ timeout after safety error
+From: netdev-bot+sashiko@kernel.org
+To: hongmei.xu@oss.qualcomm.com
+Cc: mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, brgl@kernel.org,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
+ linux@armlinux.org.uk, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, fancer.lancer@gmail.com,
+ andrew@lunn.ch, netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+ bpf@vger.kernel.org
+Date: Mon, 21 Dec 2026 07:59:17 +0000
+Message-ID: <179783995732.3147.10385315819650287785@kernel.org>
+In-Reply-To: <20261217-stmmac-safety-fixes-v6-1-faa1ed842f2e@oss.qualcomm.com>
+References: <20261217-stmmac-safety-fixes-v6-1-faa1ed842f2e@oss.qualcomm.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -61,111 +71,125 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="mvvhuatodbaedpe6"
-Content-Disposition: inline
-In-Reply-To: <20261220115059.b3ca24f37e62f09c@analog.com>
 
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
---mvvhuatodbaedpe6
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
- chip lock
-MIME-Version: 1.0
+Low priority / nit picks for your consideration:
 
-Hello,
+- [Low] The commit message understates where the fix applies and
+  misdescribes what the code does.
+- [Low] After this patch, the comment in ethqos_scmi_setup() (dwmac-qcom-
+  ethqos.c lines 848-859) no longer explains why the code is there.
 
-On Sun, Dec 20, 2026 at 11:50:59AM +0000, Nuno S=C3=A1 wrote:
-> On Fri, 18 Dec 2026 16:00:21 +0100, Alvin =C5=A0ipraga wrote:
-> > PWM chips' .ops calls are serialized through a per-chip lock in the
-> > core. If the chip advertises pwm_chip::atomic =3D true, an atomic_lock =
-of
-> > type spinlock_t is used. These locks were introduced in the blamed
-> > commit below.
-> >
-> > pwm_apply_atomic() may be called from any context, including hardirq.
-> > Indeed, of the few users of this API, pwm-ir-tx does exactly that: it
-> > calls pwm_apply_atomic() from a hrtimer callback which - on
-> > non-PREEMPT_RT kernels - runs in hardirq context.
-> >
-> > pwm_apply_might_sleep() is basically the same function, except that it's
-> > not allowed to be called in atomic context and contains a might_sleep().
-> > Internally, both can call ops->apply(), wrapped with the equivalent of a
-> > spin_lock(&chip->atomic_lock).
-> >
-> > This situation can lead to a deadlock. Consider an atomic PWM chip with
-> > two channels, one consumed by a user (P) in process context, and the
-> > other by a user (Q) in hardirq context (like pwm-ir-tx):
-> >
-> >   (P) pwm_apply_might_sleep()
-> >   (P)   spin_lock(&chip->atomic_lock);
-> >         // IRQ fires for (Q) on the same CPU
-> >   (Q)     pwm_apply_atomic()
-> >   (Q)       spin_lock(&chip->atomic_lock); // deadlock
-> >
-> > The problem is that (P)'s spin_lock() didn't disable interrupts, so it
-> > got interrupted by (Q).
-> >
-> > There are other APIs besides pwm_apply_*() which lock in the same way,
-> > and for which the above scenario can be rephrased.
-> >
-> > With a synthetic reproducer in QEMU, lockdep rightly complains with:
-> >
-> >   inconsistent {HARDIRQ-ON-W} -> {IN-HARDIRQ-W} usage.
-> >   pwm-dl/0/64 [HC1[1]:SC0[0]:HE0:SE1] takes:
-> >   ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply_atom=
-ic+0x35/0xb0
-> >   ...
-> >   locks held by pwm-dl/0/64: 1, on CPU#0:
-> >    #0: ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply=
-_might_sleep+0x46/0xb0
+--
 
-When you write about a synthetic reproducer, does that mean that you
-found the problem using some static checker or AI, or did that hit you
-"in real life"?
+net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety error
 
-> > Fix this by using the spin_lock_irqsave() variant instead. While it can
-> > arguably lead to longer irqsoff periods triggered from process context,
-> > the underlying PWM chip is atomic anyway, so it should be relatively
-> > brisk in its ->apply() op and the impact should be quite minimal.
-> >
-> > On PREEMPT_RT this change has no effect, since spin_lock_irqsave()
-> > doesn't disable interrupts there (it's exactly the same as spin_lock()).
+This patch adds a pre_reset hook to plat_stmmacenet_data, and
+stmmac_reset() calls it before the DMA reset. The Qualcomm ETHQOS glue
+uses the hook to turn on SGMII TX-to-RX loopback and the functional
+clock. Without this, the DMA soft reset can time out when the SerDes has
+just been powered back up after a safety error triggered
+dev_close()/dev_open().
 
-So on PREEMPT_RT there is no issue, or on PREEMPT_RT this patch doesn't
-help? I think it's the former, right?
+> After a functional safety error (TXUES), stmmac_reset_subtask() performs
+> dev_close()/dev_open(). During dev_close(), serdes_powerdown() shuts down
+> the SerDes. When dev_open() calls stmmac_reset() shortly after
+> serdes_powerup(), the external PHY has not yet recovered its CDR lock,
+> so the GMAC4 RX clock domain has no clock and the DMA soft reset hangs.
+>
+> Add a new pre_reset hook to plat_stmmacenet_data, and assign callback
+> in Qualcomm ETHQOS glue driver implementing pre-reset setup (SGMII loopback
+> and function clock enable), and performing the pre-reset check in
+> stmmac_reset() before the actual DMA reset in stmmac core.
 
-> > Fixes: 1cc2e1faafb3 ("pwm: Add more locking")
-> > Signed-off-by: Alvin =C5=A0ipraga <alvin.sipraga@analog.com>
-> > ---
->=20
-> IIRC, we should have ways to see if we're already in IRQ (or user) contex=
-t so we
-> could, in theory, decide what API to use based on that. But likely not
-> worth the trouble. So...
+[Severity: Low]
+Is the safety error path the only way to reach this timeout? Two
+userspace paths do the same release/open back to back:
+stmmac_reinit_ringparam() (ethtool -G) and stmmac_reinit_queues()
+(ethtool -L).
 
-I think you cannot. (P) above runs in user context and so would choose
-the non-irqsave variant yielding exactly the deadlock this patch should
+stmmac_reinit_ringparam()
+    if (netif_running(dev))
+        stmmac_release(dev);
+    ...
+    if (netif_running(dev))
+        ret = stmmac_open(dev);
+
+Both paths run the same sequence: serdes_powerdown(), serdes_powerup(),
+then stmmac_reset(). By then ethqos_mac_finish_serdes() has already
+cleared the SGMII loopback.
+
+stmmac_release() drops its runtime PM reference with the asynchronous
+pm_runtime_put(). stmmac_open() takes it back right away with
+pm_runtime_resume_and_get(). So ethqos_clks_config(true) never runs in
+between.
+
+The new hook in stmmac_reset() covers these paths too. The only caller
+of stmmac_reset() is stmmac_init_dma_engine(), so the hook runs before
+every DMA reset on every ETHQOS variant. That includes RGMII-only parts,
+where qcom_ethqos_set_sgmii_loopback() returns early and only
+RGMII_CONFIG_FUNC_CLK_EN gets set.
+
+Could the commit message mention these other paths? Someone bisecting an
+ethtool -G or -L "Failed to reset the dma" failure could then find this
 fix.
 
-Best regards
-Uwe
+Also, plat->pre_reset() returns void and only writes two wrapper
+registers. Would "pre-reset setup" be more accurate than "performing
+the pre-reset check"?
 
---mvvhuatodbaedpe6
-Content-Type: application/pgp-signature; name="signature.asc"
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index d24509a4b4d7f..6596b5b9d74ca 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> @@ -632,6 +632,20 @@ static void ethqos_fix_mac_speed_sgmii(void *bsp_priv,
+>  	ethqos_pcs_set_inband(ethqos, interface == PHY_INTERFACE_MODE_SGMII);
+>  }
+>  
+> +/* QCOM GMAC4 DMA soft reset requires an internal clock reference (SGMII
+> + * TX-to-RX loopback) when the external PHY clock is unavailable (e.g. after
+> + * a safety error brings the link down). Without this loopback, the DMA
+> + * reset bit never auto-clears and the reset times out.
+> + */
+> +static void qcom_ethqos_dma_pre_reset(struct stmmac_priv *priv)
+> +{
+> +	struct plat_stmmacenet_data *plat = priv->plat;
+> +	struct qcom_ethqos *ethqos = plat->bsp_priv;
+> +
+> +	qcom_ethqos_set_sgmii_loopback(ethqos, true);
+> +	ethqos_set_func_clk_en(ethqos);
+> +}
 
------BEGIN PGP SIGNATURE-----
+[Severity: Low]
+This isn't a bug, but should the comment in ethqos_scmi_setup() be
+updated? It still says the explicit ethqos_clks_config() call is what
+sets up the wrapper before the first DMA reset:
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmso2CgACgkQj4D7WH0S
-/k6vLQf/a7fYdq51fzGQLRTyaLKohH00xpg6D+w8YvGtFBJPSx661Kj53gWMahzl
-tcYweb63NNKcKc+FFMrT/fPCpiaUk6qGfmiEHp7kBgeomXRjbnHSGkpq7r4vNZn0
-OzcC8arB1ppLE7760iVSgmrmrj3fDplkmgeyLOwYao1OAefRgG92ROvERsP3xiUk
-s/n13uncft7y/ZwiqxcShdzz5NsuKHtF6GZV3S81FsEuwS20H9oVRGy9KTYxwTQX
-ZJWuKtw4MYdFQVV521zvMhHN3zVIr9qm+/flDEkz3v/YHBFyBZIUWHHHH1o3wSTM
-xDHBPsPO7rYyOYYcuNMS0HlF6D5ITA==
-=PfEJ
------END PGP SIGNATURE-----
+drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c:ethqos_scmi_setup() {
+    ...
+	 * whether the device has already gone through one real suspend/resume
+	 * cycle in the meantime. Call it here explicitly so the wrapper is
+	 * always configured before the first DMA reset regardless of that
+	 * timing.
+	 */
+	plat_dat->clks_config = ethqos_clks_config;
 
---mvvhuatodbaedpe6--
+	ret = ethqos_clks_config(ethqos, true);
+    ...
+}
+
+With this patch, stmmac_reset() sets the SGMII loopback and FUNC_CLK_EN
+bits through pre_reset before every DMA reset. That guarantee now comes
+from the hook. The rgmii_base mapping and the link_clk handling in
+clks_config are still needed.
+
+Neither comment mentions the other mechanism. Could the ethqos_scmi_setup()
+comment point to pre_reset, or the new comment mention the older path?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-stmmac-safety-fixes-v6-0-faa1ed842f2e%40oss.qualcomm.com
