@@ -1,108 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863574;
-	b=byHEUkQrWdV5/Rhnvkpbs5Guoq2l0SU6mcv/nabGTn6fao/upPbhyHjvtJpl5RzLMixl
-	 t6v9g1cAKRqFAKmgpzvXL6xX6J+o91irmSZ8nY2Mjru8WwVYSlJ6nuP7tasD2bVHLs5yo
-	 BVcExBSQGs8aLtpBsC/jaUj3fyL4kvoROxUTfTwZ+DnD/FEaen/WDlaL4CPc9zXt9rXn7
-	 enK8FQ81LIkLiRwRvAIQnyKhwrRCs+spO15a7ZEuKg+Q53HGw9iWANJwH3qX2TFEecfoi
-	 yuC29C3R2mL3cP3cUifOd1jgRG2EkX4LrmTQLGGryBoW3CXQ/JmAzsNH8I4Fn5POnjw==
+	t=1797863983;
+	b=ofBCuIllMr6FWuiK8wv1cwodqxafMpWgzWwJ8b1hIW8g7NWwz14D+vjdPmFflRjg5tYJ
+	 3JEEVMVT+KOajwQmxvslCbjQMqGKvbAAz7mX7SoDHq6X6XWcncwTQjmwNiebEFwE+F2mY
+	 Bg7EhxPH9kTEu7E9jGadYwOE8EU7vbsVMt1uLl/eFXBu8b0bIke8mKDlAE3SA8CYb80eo
+	 LTrmEVyjr2OlG5/eqpSx61IbUAab3q/fxZhPNeoD9jPh8lBomRWY3N8UjbCbz5n9HwVEc
+	 E5Zdc5r/D+VylwLbd6ng+0iJyYB1l99hgi6CXJVL1owmnxXpQ/flC0xZhBeazWbcWXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863574;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=4fwkAWSplPrIUB0L0YTpBU1UXpHQc9JxTvY1ICLhKe4=;
-	b=sG88BmklMmqlHHQNyjJUVMvk0kWiUKb8QTWz7pbkdUmbwvM5uZSuhCTI0xPKNSiNAu7J
-	 hY7AdFDJbOEEeJgcqkrETchO62grHSB5JrOiu/lSsXc/yCdzJR6Y3CLQgmQdzbtWiTpa6
-	 7IqNcWJoLwb2INbbBJGvpNzP0ojznu0cxKkEuIOxb2UECoRZkc8UNZozAMtD7HQQz4CFO
-	 DiiZ9aFZ03hdWCOqH92gXeP+kvsrJmjnEUtmNtto6nzFlACCC8JVXRrYkOue1p5KrJm3P
-	 hUjXHeltHvteHtiAHJQ4MxPVSb8ovdz83oKh1pB8I+vnOFAefsgM8lQVIxDEFLYQn2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863983;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=hWWD7g53/JYCcjQm+Qn/rcEI8PJp26OsbPnkJnjw9xI=;
+	b=l5AK7c7iX20lMGxirEUoohkfpaM2punrkO7G/Q3ZmPe+CbkRyHPXIcD0J4MgI+eOh56d
+	 5mfnDCky+naPPcaXZUH0P6vaLTfwubzwK+nX7WHjrWqe5ZDV53oW749JBkt4YSXi8brRx
+	 piuFofrVXvwNm3pnuwWG+k8PiS3VTHeOu7Fo2WuqyLFlWhj6pOvYCNEPxLRSsRakLskLy
+	 6Efu1AijVfWtMV30g/F5/jkr/mlCY1T0Kf8VPWNNYUGGeGd8MAZrSnndo+eqd1Pf+BBxb
+	 7q6IAqnI8gZoGc8capkZZognJo4gd1p7/45hYCdNjd6rHM6OjKTi0eR+kgaeF95oVPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=tA9UKclr;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+wK5sRov;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=blGYdxgG;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB1C606A333
-	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 14:32:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDB1C606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 876EC606A682
+	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 14:39:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 876EC606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=tA9UKclr;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+wK5sRov
-Date: Mon, 21 Dec 2026 15:32:48 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797863570;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4fwkAWSplPrIUB0L0YTpBU1UXpHQc9JxTvY1ICLhKe4=;
-	b=tA9UKclrlcqkNQInZdnxOoGbg7R4B6hEn3LVuU6QmW+37SAV9Bis8Kjqc2x2apKoPgcxao
-	wTdTRS4c1NvVwo7MUVWU8+1sBEuBijdAny9Snijs7jn7FYDJepygPE50lF48d0ko/bBjst
-	hn+bj8XfE0v1SL1DfLiud+xmro8qEHL5pb48zqehymZ5dgwdqQNW2Q+bOkPYQBzNO9HU75
-	OfE4AMpoDFpU9Sf+HLbi0hUOUzYyum/rVN9wM6Dyk0N+t6V8DFvIXx1cLZQLFwJ7SJV4Oo
-	+BxbAtaBXoQ5i+9E/p++002Yi4BIrXiJHGbHGn6+ETBdjBxvdP3qQk7IsW89Eg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797863570;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4fwkAWSplPrIUB0L0YTpBU1UXpHQc9JxTvY1ICLhKe4=;
-	b=+wK5sRovKPNa76twBoM1EOYAs9eAhx+3E8hBurz+ZCEtJmVSpmdm4aOBqi6r9gZj2WK4YX
-	0tfh8iIc3Hz6LTAg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Paul Burton <paulburton@kernel.org>,
-	James Hogan <jhogan@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Dengcheng Zhu <dzhu@wavecomp.com>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Kevin Cernekee <cernekee@gmail.com>,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
-	Jiaxun Yang <jiaxun.yang@flygoat.com>,
-	Wu Zhangjin <wuzhangjin@gmail.com>,
-	David Daney <ddaney@caviumnetworks.com>,
-	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sanjay Lal <sanjayl@kymasys.com>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Qi Zheng <qi.zheng@linux.dev>, linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
-	Gregory CLEMENT <gregory.clement@bootlin.com>,
-	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
-	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH 10/21] MIPS: traps: enable interrupts before sending
- SIGBUS on bus error
-Message-ID: <20261221143248.qYFbdX5B@linutronix.de>
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
+	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=blGYdxgG
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 481C0415E6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1797863976; bh=hWWD7g53/JYCcjQm+Qn/rcEI8PJp26OsbPnkJnjw9xI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=blGYdxgGgKkMpAvWmIDSF4Z/jOtL0NisY/3+Sgf8gOzhhiZqxZ/HFvrwJ6C7K8V61
+	 iU6WvDrP7Y2Zb5nSV7x4wSA+mG730tLcE6tP5ByCd3FXE0ER+IBZaQLtpp3SEP2/eZ
+	 6pomjHBWRP0Zp+yXMvpuwYe7Ufq2pBDE9jcqvi8JrQkNfj/0ruI2MPkGLaaSA33j3T
+	 8+ZHf2I1SlxUESQx1/bjPpgkrPAuq4J0OycQfL2u8X0cpCD9vRK/JyotfMNlhC7qiQ
+	 7Pw7NqyTp+U6hqQmp4kaRJp44oC2PGvS+KxhVS2bo0sQLg30ph0lymP35Z2lWHmsff
+	 lWxewq7pe95lA==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id 481C0415E6;
+	Mon, 21 Dec 2026 14:39:36 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, "Ahmed S. Darwish"
+ <darwi@linutronix.de>
+Cc: frederic@kernel.org, john.ogness@linutronix.de, clrkwllms@kernel.org,
+ rostedt@goodmis.org, Zixin Wang <w1355457260@gmail.com>, wagi@monom.org,
+ atomlin@atomlin.com, linux-doc@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8] Documentation: real-time: Add runtime tuning guide
+In-Reply-To: <20261221114824.brPnhKYD@linutronix.de>
+References: <20261201092418.804018-1-w1355457260@gmail.com>
+ <axbrtasNDcyFrK6G@lx-t490> <aykQx6J7LONT-M67@lx-t490>
+ <20261221114824.brPnhKYD@linutronix.de>
+Date: Mon, 21 Dec 2026 07:39:35 -0700
+Message-ID: <874ic6y9y0.fsf@trenco.lwn.net>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -112,25 +71,20 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
+Content-Type: text/plain
 
-On 2026-12-18 21:43:02 [+0100], Th=C3=A9o Lebrun wrote:
-> do_be() runs with interrupts disabled and ends by sending a SIGBUS
-> signal to userspace if the bus error came from User Mode.
->=20
-> Sending a signal on PREEMPT_RT systems must be done with interrupts
-> enabled because of sighand->siglock; re-enable them just before the
-> force_sig(SIGBUS) call. Notice this is already done by do_fpe() and
-> do_msa_fpe().
->=20
-> local_irq_enable() is put before die_if_kernel() to shrink the
-> irqs-off section a tiny bit.
+Sebastian Andrzej Siewior <bigeasy@linutronix.de> writes:
 
-This looks reasonable. You may have similar issues with breakpoints.
+> On 2026-12-21 12:43:03 [+0100], Ahmed S. Darwish wrote:
+>> For the people at "To:", will this be merged somewhere?
+>> 
+>> I have some patches I'd like to submit on top.
+>
+> There were no complains from Frederic, I would hope that Jonathan will
+> pick it up.
 
-> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+Will do, but after the merge window at this point.
 
-Sebastian
+Thanks,
+
+jon
