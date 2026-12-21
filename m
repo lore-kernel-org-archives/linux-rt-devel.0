@@ -1,57 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859238;
-	b=K4PSKFtZGycTyvU9gO6gUMnjzHFw7+nStvBIs5f/eqWIKJxNSK+mlSiwpPScjoXroMKy
-	 ml2QmHh8p/Mit9E1/ZwuBWl57TEM07NHX7kPP6paE3qQThHXRH0IwhNyzQ3+AAW3eUlcE
-	 Hm4RaYG0qryeaqhhJBaaSfQOjQ9wF2MWbCDEYXgFXRIzWHOg24Bax6oPkJp6ccfI1NdQj
-	 KGayXhfAQdK7kC+lcMArGswtULFWVI3067FrSwvO9eMQVNYALFA3NQr5d8oJmoVr2h4+o
-	 vBJdMeXnOQAqQG4lqiHcq6vS5M6wIb8ZAZqY1UWUVC8Nvt91BkI2CR5ZQoWyk5k9ddA==
+	t=1797859310;
+	b=2hZcCcjKJADB65VzZF5F3FPQRnOQLb/6LzOVWTMn8ZQLspZJH458iyqj9blN3ndgIP4h
+	 +zsDw3d8un03t6u0O6SngVYIz4XlWoeO9Tu5vrl71UyZcBsfaXmdld/L660hOiwQN0q1j
+	 jrhYoY+muK3GeCjiv2L5aH+k2DyLGQYQ+qQQ7XUudrfC80UOr8Ne0HlvFfqXpMLb7MFZ9
+	 odB8hanflzYDTTuRkmK9HDnVCasY7L4RWSdLBntDbLFuVLGzdR6ZIs9HqJ02hBTo6Lvnp
+	 qcNIjnKgZy3Z/QWDsE3IjAJRX7DVDeUTSJcprlZP5ctaekheQ6KA5fMXD0wVGKRZKnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859238;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1bUv8K8sE2QmU9Cl2XOBEFq4UYzvz5P84HH3szMHyHc=;
-	b=bAKnC35J131a9r7TkViNcYc2gkLsGsPlinWhdCI+W4rvLr1VOOfepmvFVssljqE5REVC
-	 SO34K4IykxYcx/bqedWCZvwiNxVCnDuC83aqweQ/Wi6ncJvpDNpP/JjoF7jcGBRlYHr9U
-	 O+BbFEwnBKpTZBCc91dgneh1D6IcRMQ2TwhcJwHIIlCA/I1+9ICpLX/GnGw9l5PXzNBw6
-	 bVbqdBS3g4rPJrVAwZA3DqfvBRVQkpst25zEs+I7Fps1pfVmlYyXwXNR2vmtTOVKr1KkN
-	 cw6n93SQpCpdEdlhb1kihQJVssPxvBLuUqls3e+OmzzEAwI+UZ1e5TDo4yVq0GL/G+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859310;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=B9N+PuhkmdFmYbB1GglxUaPBq5q3u/za7kMHJsUzt1Q=;
+	b=PJH7bklGvouVSzJ7u5YEPRl6ugn5yGBwp396KQWyaz5L+KjMLvVDC66jsJ0qL7zXEh5o
+	 LZiUChMQZqzHQjawCacHqFax6MDWI9Z1nFo0V0A3uQxTp2ho/YSZevpb79mEXEHztYi2+
+	 xql/4saw7zXpYmt4ukqa5sDHZxE/S9XycnJhWACVu7+XxujPNV9X4HIooMxRC/SPHzbQN
+	 2V9cqA7u078aZk1KWI7EiLFmfxkLka+do57aJwJuKlhCo4AOLVzkhVFc777EYd2TTTaTu
+	 2MMEwTRKLh/Aj103MLaQXDmyMjeqjGLYWybCuyCMgwIhgVDlznsIyLf8NeRuew4baXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avQ1dVy3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="DT2hlSI/";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=z2dt49vS;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB9F606A333;
-	Mon, 21 Dec 2026 13:20:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B9B606A31A
+	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 13:21:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1B9B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avQ1dVy3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2D041F000D9;
-	Mon, 21 Dec 2026 13:20:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797859237;
-	bh=1bUv8K8sE2QmU9Cl2XOBEFq4UYzvz5P84HH3szMHyHc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=avQ1dVy3UjbGHHJ3lwHIgfTTjCIBuLtgAQ3MeU5f/358dDPrDKHcHUisn0XpldtsD
-	 4sZ5cSfsVnokHGEE5QeImCQxMf7fbiQ5PniZcOxnUOHgWpiDaW7ISBeoav87BJ+Yab
-	 sbKAtRBkZuQPlm1Yh7JFHCCCzw/NG/V2Ntf4yeCIvi+ehAw3Bq85Akf4wodeMLKf2N
-	 /QJVRH4//UjI+tzECaHSrDdYuBXnHOgr3DJAgKb0+UN7D01Eu+O33/g9u3hXxatXbl
-	 7Sjq8nKY6r+na16B2S9mJv1H2t+0HY4N54Xof7SsP3phxr7I2geyqisAeQjABCjdq0
-	 BVfe29FNbkFIA==
-Message-ID: <sashiko-outbox-281680@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 14/21] MIPS: SNI: fix the ISA cascade interrupts with
- forced threading
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261218-rt-mips-preempt-rt-v1-14-860f28dc63e9@bootlin.com>
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-14-860f28dc63e9@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=DT2hlSI/;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=z2dt49vS
+Date: Mon, 21 Dec 2026 14:21:44 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797859306;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=B9N+PuhkmdFmYbB1GglxUaPBq5q3u/za7kMHJsUzt1Q=;
+	b=DT2hlSI/MyrahSJAYHOORjZtrOnqH9MKgKotOnw8G0BiC3uVGWn334Jn9562hZ3b4+b6SF
+	ul/Dq8SVV1iOZsCwK2d9YBricWd4fI6tNdN/64zpIPn7NFFmyRRPQ+E3/y8l8u+0+rGyjE
+	+jYBsqDmbrjeHjb5oUx+JmHxbalpb/SUZCSQ1bPoqqUJKZzOJDYZ+W+5Oy0wKFdWJY95Lk
+	QcY0+V9F2TBUNreRBDeEcqcdK6VEah0Fh05iaIzE2Psbnk78L2aiYQpmndUSKsJdOognR4
+	OfukoeDw399wKYtZuI+B5fRAvJFX/5IcbHYGhQ0VzSdXF9yDMR7K3UFqpJ1yug==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797859306;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=B9N+PuhkmdFmYbB1GglxUaPBq5q3u/za7kMHJsUzt1Q=;
+	b=z2dt49vSGmojJQH1D1AD3Mu4kGj8O3Yw74gsg2euzjwV+lsA4LQh3bZ6FqWz7q2lkLuG/j
+	CGWJqxWf7hvE1ACQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>
+Cc: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin@pqrs.dk>,
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
+ chip lock
+Message-ID: <20261221132144.SvCD0Gyu@linutronix.de>
+References: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
+ <20261221104157.h6xlZXrT@linutronix.de>
+ <aykVh8J11xxxQ1zX@analog.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -61,97 +81,65 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 13:20:37 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <aykVh8J11xxxQ1zX@analog.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] mips/sni: i8259A_lock taken with IRQs enabled in
-  sni_isa_irq_handler()
-- [Medium] mips/sni: threaded ISA cascade breaks i8259 IRQF_TIMER and
-  get_irq_regs()
---
+On 2026-12-21 13:16:17 [+0100], Alvin =C5=A0ipraga wrote:
+> On Mon, Dec 21, 2026 at 11:41:57AM +0100, Sebastian Andrzej Siewior wrote:
+> > On 2026-12-18 16:00:21 [+0100], Alvin =C5=A0ipraga wrote:
+> > > With a synthetic reproducer in QEMU, lockdep rightly complains with:
+> > >=20
+> > >   inconsistent {HARDIRQ-ON-W} -> {IN-HARDIRQ-W} usage.
+> > >   pwm-dl/0/64 [HC1[1]:SC0[0]:HE0:SE1] takes:
+> > >   ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply_at=
+omic+0x35/0xb0
+> > >   ...
+> > >   locks held by pwm-dl/0/64: 1, on CPU#0:
+> > >    #0: ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_app=
+ly_might_sleep+0x46/0xb0
+> >=20
+> > So the intention is to have an atomic user without any sleeping locks.
+> > Why is there non_block_start()? It has been clearly demonstrated that
+> > lockdep would catch any of those.
+>=20
+> Ah, indeed there is, but it's only toggled with CONFIG_PWM_DEBUG:
+>=20
+> int pwm_apply_might_sleep(struct pwm_device *pwm, const struct pwm_state =
+*state)
+> {
+> 	...
+>=20
+> 	if (IS_ENABLED(CONFIG_PWM_DEBUG) && chip->atomic) {
+> 		/*
+> 		 * Catch any drivers that have been marked as atomic but
+> 		 * that will sleep anyway.
+> 		 */
+> 		non_block_start();
+> 		err =3D __pwm_apply(pwm, state);
+> 		non_block_end();
+> 	} else {
+> 		err =3D __pwm_apply(pwm, state);
+> 	}
+>=20
+> 	return err;
+> }
+>=20
+> And this patch is about the _might_sleep() path not disabling IRQs at
+> the PWM core level, and getting preempted by the _atomic() path. The
+> non_block start/end section is for the PWM drivers' ops, which AFAICT
+> are well behaved and don't block. Or have I misunderstood your comment?
 
-commit 68a8ead0eb285595f8c5ec1353deda509178eb5c
-Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+Yes. This patch looks fine.
+I question the purpose of non_block_start().
 
-MIPS: SNI: fix the ISA cascade interrupts with forced threading
+non_block_start()/end() is probably to catch drivers which use a
+mutex_lock() (or something similar) while having chip->atomic set. This
+will only work if that lock is contended forcing a schedule.  lockdep on
+the other needs only to observe the lock chain in hardirq and will yell.
 
-This commit marks the SNI PCIT and RM200 ISA cascade interrupt handlers
-IRQF_NO_THREAD, while keeping the shared A20R ISA cascade handler
-force-threaded and switching sni_isa_irq_handler() to
-generic_handle_irq_safe().
+> Kind regards,
+> Alvin
 
-> diff --git a/arch/mips/sni/a20r.c b/arch/mips/sni/a20r.c
-> index eeeec18c420a6..fa1de0cac66b5 100644
-> --- a/arch/mips/sni/a20r.c
-> +++ b/arch/mips/sni/a20r.c
-> @@ -227,6 +227,10 @@ void __init sni_a20r_irq_init(void)
->  		irq_set_chip_and_handler(i, &a20r_irq_type, handle_level_irq);
->  	sni_hwint =3D a20r_hwint;
->  	change_c0_status(ST0_IM, IE_IRQ0);
-> +	/*
-> +	 * This line is shared with the 53c710 SCSI controller. IRQF_NO_THREAD
-> +	 * would prevent sharing it with a handler that is force-threaded.
-> +	 */
->  	if (request_irq(SNI_A20R_IRQ_BASE + 3, sni_isa_irq_handler,
->  			IRQF_SHARED, "ISA", sni_isa_irq_handler))
->  		pr_err("Failed to register ISA interrupt\n");
-
-[Severity: Medium]
-Can keeping the A20R ISA cascade force-threaded cause a NULL pointer
-dereference when the i8253 PIT timer fires?
-
-plat_time_init() registers timer_interrupt() on i8259 IRQ 0 with
-IRQF_TIMER via setup_pit_timer().  generic_handle_irq_safe() only disables
-local IRQs without calling irq_enter() or populating irq_regs, so child
-handlers run in the IRQ thread with get_irq_regs() returning NULL.
-
-When the PIT clockevent runs in periodic mode, timer_interrupt() ->
-tick_handle_periodic() -> tick_periodic() passes get_irq_regs() to
-user_mode(), which on MIPS dereferences regs->cp0_status.  In oneshot
-mode, tick_nohz_handler() sees NULL regs and skips tick_sched_handle().
-
-Demultiplexing the i8259 cascade in hardirq context, as in pcimt_hwint1(),
-would preserve hardirq context and get_irq_regs() for child interrupts.
-
-> diff --git a/arch/mips/sni/irq.c b/arch/mips/sni/irq.c
-> index dec89afc98863..8f4385ccfdc91 100644
-> --- a/arch/mips/sni/irq.c
-> +++ b/arch/mips/sni/irq.c
-> @@ -35,7 +35,8 @@ irqreturn_t sni_isa_irq_handler(int dummy, void *p)
->  	if (unlikely(irq < 0))
->  		return IRQ_NONE;
-> =20
-> -	generic_handle_irq(irq);
-> +	/* Force-threaded on A20R, see sni_a20r_irq_init() */
-> +	generic_handle_irq_safe(irq);
->  	return IRQ_HANDLED;
->  }
-
-[Severity: High]
-Does i8259_irq() acquire i8259A_lock with local IRQs enabled on A20R under
-CONFIG_PREEMPT_RT?
-
-irq_forced_thread_fn() leaves local IRQs enabled on CONFIG_PREEMPT_RT, and
-sni_isa_irq_handler() calls i8259_irq() before generic_handle_irq_safe()
-disables them.  i8259_irq() takes raw_spin_lock(&i8259A_lock) without
-disabling IRQs, whereas i8259A_chip callbacks take it in hardirq context:
-
-irq_forced_thread_fn()
-  sni_isa_irq_handler()
-    i8259_irq()
-      raw_spin_lock(&i8259A_lock)
-      <hardirq>
-        ...
-          disable_irq_nosync()
-            disable_8259A_irq()
-              raw_spin_lock_irqsave(&i8259A_lock, ...)  <-- spins forever
-
-This triggers a lockdep hardirq-safe to hardirq-unsafe warning on every
-A20R ISA interrupt and can deadlock the CPU.  Disabling local IRQs around
-both i8259_irq() and generic_handle_irq(), or using
-raw_spin_lock_irqsave() in i8259_irq(), would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-rt-mips-pr=
-eempt-rt-v1-0-860f28dc63e9@bootlin.com?part=3D14
+Sebastian
