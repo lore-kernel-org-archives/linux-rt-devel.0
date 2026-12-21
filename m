@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864634;
-	b=nM94CC0Zy4GPPd9OmQjJr9/AnWgeWAHXmH9B37PEZeYMqCt4OWgzR/RIuyg6mWgHwglK
-	 NjONuQROrEuGpEK9Ln4HEUiKNmKq+9ngsA0VYCKHR1dVK9Mwf83KdCqaPt17nHJhJoo/J
-	 kqOw4O3cYiFnQdtSQ4PD3p8pMjsoLRfcHREgnm2pHh79WENaUVZwM7KFk98feGUaY5PsU
-	 Ne7OmB34pFDDEf9Qi1KzYaESEXiByjNGq0lI1k3Sh4cYh/21/N3wWKAQ5zHzRBC5hTAXT
-	 gIvYQSuj08Fg8PYFHARwwcy5cCKI9McP5/hreNYi6E9F60qjGXFaSQeaU9udJT79MlA==
+	t=1797865110;
+	b=RsSCzyCipGDTuA8cHiumOMbM4pIKLHJwwQ3BPHsqZ9GMLiaw6S//nCvIozbjT4OQeaZU
+	 s7CfJOvPvvUSTJfaUs7latPHd6QUlg9vLn5K195LzvMRT9EzhDdVl5jWbLxvP61m8+bA/
+	 e+dc9WLvVlzs5lHdGmmjJFG+bhnVheNVHj7GepQyh58XyKtsialxT5DK9Rg/dxjVelvsh
+	 vUR0ixNfP4wIpcxVD1Dc58xF4bO//X8BUihORlccOnTf5nJU9wdkQeFBV8u8EqXU9k8M/
+	 1v6+q7ZLSgxL3LEbis5B9WgEguo8bBjzGcJpG06mc83lIiaOkdt1kXA7tcGYbX6bLlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864634;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
-	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=Cj7EjbpRTmzxyS0vzXNrw6bvZwTQSxrEYmP+odJlCl4=;
-	b=MO+m72HwbfhTCrJMPdlvbKbCA3dRNTlychSlG4Vrfrl0Uy8eQxQw+XMUWqKGR4MMjqgw
-	 gdUjsfRrXpGomEVJveyQ9u84P+P033yi5oJ2/67EZf7tubcTralTOa13K83FOOJCv6rWY
-	 x8TnpYXs1mhjabEFTp2expeyA0EPeR/CL4RztR/rd008mC3CV7FZGGhTK+z3dkUZv6gtV
-	 7udyC/BT9Z9Rb64EL2xfqPA2x24Li9x12+r0Gx1lONOXh/7okrXp2llsdWgr3ZgWeJ7gN
-	 j1HaR+AI0qPwxnztQJAKAHa7fANqvxUeRKeBgmCuJyJjzhyEwH42uUqN0ZvAKHViwug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865110;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=c67Xby7hN2vSDKFx50OpzhOWtuQDPhGEtTPfV/OLKlM=;
+	b=5jql1JTrN3ByI/sNXxPX2vEUIQY63Mfx7ajbEj7BzE8SmC6BZfO+/xoHVEAZwNVnGnnv
+	 tvfCr1Tf9r49eYusanosUo8vPLg9NNfExbMw/oA7/x2CcmJDrt0Y/nokANH+ex76JWsET
+	 YD1ze2XtfqHDZkx0U4Cjmeea87gL4mHCMEW6GhxFlzwBFomQo+vbMMwVkalH9+pZOU5ha
+	 mXe8GMmcWernhf1K4jjrnBUxNxDOv0FRnLI9K80IA64yKm+TmePohIrDM9VNzV9RiiL8y
+	 qdC7hyc4K5Ug5HYwpaeDSB2dgIjoH/6AogXw+NT9IzjhAUOmT98DG+c7qR2VW8Wp9BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jxtclxMO;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8cmL2Kk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C6F606A333
-	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 14:50:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0C6F606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB30B606A31A;
+	Mon, 21 Dec 2026 14:58:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jxtclxMO
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id CF86DC10B72;
-	Mon, 21 Dec 2026 14:50:49 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 75B6C60360;
-	Mon, 21 Dec 2026 14:50:30 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C6BC0103C10F8;
-	Mon, 21 Dec 2026 15:50:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797864628; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Cj7EjbpRTmzxyS0vzXNrw6bvZwTQSxrEYmP+odJlCl4=;
-	b=jxtclxMOnSf1gDvO6ivTxboQKGedL6wVKEuiZZGe49y3V8DZGp5jCTuiNj/1RFav1SIGpa
-	OzmJZ2oq5O+cAuvtZrXKW6BjR+TZ8jnpGU72AScCvv6YEtLDYTDwwxP6kvwCMQQOaOOZDg
-	OGkiH0OMqTgQ/Q6OiCLdTvbwMzQDtSYyp8owSTjChVI4zVnGu7qHwuPMAxg11VdwxHy8yS
-	xn1FNz+MvPQlgFntiXt0tmzPEDFc5HuuGNSfGOyUgL4WwXJgZeXQ0Diwpjl5haN9INQCAL
-	niBi/GmDHEv4BooDCFXg2zXOsTXtOMB1/GlocOASI4W3N0KaPIFT8pChV6jyHA==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8cmL2Kk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 629C21F000D9;
+	Mon, 21 Dec 2026 14:58:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797865110;
+	bh=c67Xby7hN2vSDKFx50OpzhOWtuQDPhGEtTPfV/OLKlM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=e8cmL2KkZYm8HZl3M8HZAHfcdVz3SdBtv0oB2UJOFIohxsGBQA8TIDR/RbTLG+G3G
+	 x73DW3hnD5pnb3xMrxgDQzc0sBBOkDXWSUt6ZCtmuF4+Ck17ycVt+yIWjva0ZRxmiO
+	 KJZCcX7UU4TPM1ysmWoXI00UGFizmGjHaYeCyeZc1sL6fAasSu6IOWSvE1M0NuIOMf
+	 twq1+tr9qOTwvC90yhsSDlSPUu1Dc26QJTADNvq2PgZ0BVKpbaluA3NT8gsQcrlFI3
+	 GOaeqyBJU19qaTb3GnVvk+ad144z2wNFU1Z5/KauKf0GzGYiQIUFpiwvUlsgfE0tRg
+	 EuW71EW+myeyw==
+Date: Mon, 21 Dec 2026 15:58:28 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin@pqrs.dk>, Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
+ chip lock
+Message-ID: <ayk8_HSykGRE4dbd@monoceros>
+References: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
+ <20261221104157.h6xlZXrT@linutronix.de>
+ <aykVh8J11xxxQ1zX@analog.com>
+ <20261221132144.SvCD0Gyu@linutronix.de>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -58,93 +61,99 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="w4rosfa64gacujsj"
+Content-Disposition: inline
+In-Reply-To: <20261221132144.SvCD0Gyu@linutronix.de>
+
+
+--w4rosfa64gacujsj
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 15:50:09 +0100
-Message-Id: <DNQHTBI2CM4Q.TG96OG05NV6Z@bootlin.com>
-Subject: Re: [PATCH 00/21] MIPS: add PREEMPT_RT support
-Cc: "linux-mips@vger.kernel.org" <linux-mips@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-rt-devel@lists.linux.dev>,
- <linux-perf-users@vger.kernel.org>, <kvm@vger.kernel.org>, "Vladimir
- Kondratiev" <vladimir.kondratiev@mobileye.com>, "Gregory CLEMENT"
- <gregory.clement@bootlin.com>, =?utf-8?q?Beno=C3=AEt_Monin?=
- <benoit.monin@bootlin.com>, "Tawfik Bayouk" <tawfik.bayouk@mobileye.com>,
- "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>,
- <stable+noautosel@kernel.org>
-To: "Jiaxun Yang" <jiaxun.yang@flygoat.com>, "Thomas Bogendoerfer"
- <tsbogend@alpha.franken.de>, "Sebastian Andrzej Siewior"
- <bigeasy@linutronix.de>, "Clark Williams" <clrkwllms@kernel.org>, "Steven
- Rostedt" <rostedt@goodmis.org>, "paulburton@kernel.org"
- <paulburton@kernel.org>, "James Hogan" <jhogan@kernel.org>, "Peter
- Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>, "Namhyung Kim"
- <namhyung@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Alexander
- Shishkin" <alexander.shishkin@linux.intel.com>, "Jiri Olsa"
- <jolsa@kernel.org>, "Ian Rogers" <irogers@google.com>, "Adrian Hunter"
- <adrian.hunter@intel.com>, "James Clark" <james.clark@linaro.org>,
- "Dengcheng Zhu" <dzhu@wavecomp.com>, "Maciej W. Rozycki"
- <macro@orcam.me.uk>, "Florian Fainelli" <florian.fainelli@broadcom.com>,
- "Broadcom internal kernel review list"
- <bcm-kernel-feedback-list@broadcom.com>, "Kevin Cernekee"
- <cernekee@gmail.com>, "Jonas Gorski" <jonas.gorski@gmail.com>, "John
- Crispin" <john@phrozen.org>, "Petr Cvek" <petrcvekcz@gmail.com>, "Wu
- Zhangjin" <wuzhangjin@gmail.com>, "David Daney"
- <ddaney@caviumnetworks.com>, "Atsushi Nemoto" <anemo@mba.ocn.ne.jp>,
- "Huacai Chen" <chenhuacai@kernel.org>, "Paolo Bonzini"
- <pbonzini@redhat.com>, "Sanjay Lal" <sanjayl@kymasys.com>, "Kevin Brodsky"
- <kevin.brodsky@arm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>,
- "Andrew Morton" <akpm@linux-foundation.org>, "Qi Zheng"
- <qi.zheng@linux.dev>
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <86a9675b-1c87-4d31-a970-0fac742e6f85@app.fastmail.com>
-In-Reply-To: <86a9675b-1c87-4d31-a970-0fac742e6f85@app.fastmail.com>
-X-Last-TLS-Session-Version: TLSv1.3
+Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
+ chip lock
+MIME-Version: 1.0
 
-Hello Jiaxun,
+On Mon, Dec 21, 2026 at 02:21:44PM +0100, Sebastian Andrzej Siewior wrote:
+> On 2026-12-21 13:16:17 [+0100], Alvin =C5=A0ipraga wrote:
+> > On Mon, Dec 21, 2026 at 11:41:57AM +0100, Sebastian Andrzej Siewior wro=
+te:
+> > > On 2026-12-18 16:00:21 [+0100], Alvin =C5=A0ipraga wrote:
+> > > > With a synthetic reproducer in QEMU, lockdep rightly complains with:
+> > > >=20
+> > > >   inconsistent {HARDIRQ-ON-W} -> {IN-HARDIRQ-W} usage.
+> > > >   pwm-dl/0/64 [HC1[1]:SC0[0]:HE0:SE1] takes:
+> > > >   ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply_=
+atomic+0x35/0xb0
+> > > >   ...
+> > > >   locks held by pwm-dl/0/64: 1, on CPU#0:
+> > > >    #0: ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_a=
+pply_might_sleep+0x46/0xb0
+> > >=20
+> > > So the intention is to have an atomic user without any sleeping locks.
+> > > Why is there non_block_start()? It has been clearly demonstrated that
+> > > lockdep would catch any of those.
+> >=20
+> > Ah, indeed there is, but it's only toggled with CONFIG_PWM_DEBUG:
+> >=20
+> > int pwm_apply_might_sleep(struct pwm_device *pwm, const struct pwm_stat=
+e *state)
+> > {
+> > 	...
+> >=20
+> > 	if (IS_ENABLED(CONFIG_PWM_DEBUG) && chip->atomic) {
+> > 		/*
+> > 		 * Catch any drivers that have been marked as atomic but
+> > 		 * that will sleep anyway.
+> > 		 */
+> > 		non_block_start();
+> > 		err =3D __pwm_apply(pwm, state);
+> > 		non_block_end();
+> > 	} else {
+> > 		err =3D __pwm_apply(pwm, state);
+> > 	}
+> >=20
+> > 	return err;
+> > }
+> >=20
+> > And this patch is about the _might_sleep() path not disabling IRQs at
+> > the PWM core level, and getting preempted by the _atomic() path. The
+> > non_block start/end section is for the PWM drivers' ops, which AFAICT
+> > are well behaved and don't block. Or have I misunderstood your comment?
+>=20
+> Yes. This patch looks fine.
+> I question the purpose of non_block_start().
+>=20
+> non_block_start()/end() is probably to catch drivers which use a
+> mutex_lock() (or something similar) while having chip->atomic set. This
+> will only work if that lock is contended forcing a schedule.  lockdep on
+> the other needs only to observe the lock chain in hardirq and will yell.
 
-On Mon Dec 21, 2026 at 3:00 PM CET, Jiaxun Yang wrote:
-> On Fri, 18 Dec 2026, at 8:42 PM, Th=C3=A9o Lebrun wrote:
->> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
->> They have clocked a few hours~days each, running part time with runtime
->> checks (to detect bugs) and part time without (to measure latency).
->>
->> Cyclictest worst latency numbers are good, going from 12ms to 115=C2=B5s
->> worst case on EyeQ5. EyeQ6H goes from 35ms to 190=C2=B5s. System workloa=
-d
->> was a mix of idle / hackbench / mbw / iperf3 both ways.
->>
->>    # cyclictest -m -S -p90 -i200 -h400 -q -D600
->>
->> Please note that a good chunk of this series is not strictly required
->> for *my usecase*. The goal was to make a read-through arch/mips/ and
->> fix glaring issues. Hopefully others can test and report back; I can
->> give pointers to anyone unfamiliar if needed.
->>
->> Below is a list of patches. A star means it is code I can run on my
->> targets. The rest is all theoretical (because platform-specific code).
->
-> For the whole series:
->
-> Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
+lockdep only catches sleeping in atomic sections. The purpose of this
+code is to catch a driver claiming to be atomic that actually isn't even
+if the current context allows sleeping. I didn't test however if that
+code (reliably) fulfills that.
 
-Thanks for the review!
+I'm open for better alternatives.
 
-> I took a close look on generic part and KVM, as well as Loongson/Octeon,
-> while loosely looked at other targets.
->
-> Will test on Loongson64/2EF, Octeon. I assume you tested on I-6500? I'll
-> also try boston if I got a chance.
+Best regards
+Uwe
 
-Indeed, I tested only on I6500-F cores, which are used by both EyeQ5
-and 6H. That isn't a great amount of variety.
+--w4rosfa64gacujsj
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Thanks,
+-----BEGIN PGP SIGNATURE-----
 
---
-Th=C3=A9o Lebrun, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmspPpEACgkQj4D7WH0S
+/k6Xdwf+MrfMWvA2Nm6CL6MudRy1dQJlYDPGiFZG2yDJ72vgxOyjb70l36v/K1qa
+hkC10mLbUOHBh/SoEhTx0biX6pN5rC6CVVHy2vyaxa/Z9w1/VMUV7uA9Pb5fO6yG
+52JHaBN5kWqC08jO1mqvwuEfcNE2tf2RrLPBXdB+tlmf5zoo0kXkrEc67QjhyZ1D
+q4UtzjAb46mdDtk1tHuNImNLc/eDaT2WonJCRJHSQlp1xHAa/pPx1c7KWjgycFZ7
+jV7jYQAZK9b8EPA/7O9AK4HblIkojpbKusenOEqTau2SdRva7jknfPtqry5aNF1A
+Vo8SbK25ZOTrswfIrL9JTsnQysaT2Q==
+=oPU2
+-----END PGP SIGNATURE-----
 
+--w4rosfa64gacujsj--
