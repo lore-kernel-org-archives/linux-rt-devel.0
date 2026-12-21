@@ -1,58 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865110;
-	b=RsSCzyCipGDTuA8cHiumOMbM4pIKLHJwwQ3BPHsqZ9GMLiaw6S//nCvIozbjT4OQeaZU
-	 s7CfJOvPvvUSTJfaUs7latPHd6QUlg9vLn5K195LzvMRT9EzhDdVl5jWbLxvP61m8+bA/
-	 e+dc9WLvVlzs5lHdGmmjJFG+bhnVheNVHj7GepQyh58XyKtsialxT5DK9Rg/dxjVelvsh
-	 vUR0ixNfP4wIpcxVD1Dc58xF4bO//X8BUihORlccOnTf5nJU9wdkQeFBV8u8EqXU9k8M/
-	 1v6+q7ZLSgxL3LEbis5B9WgEguo8bBjzGcJpG06mc83lIiaOkdt1kXA7tcGYbX6bLlQ==
+	t=1797865345;
+	b=PejLuH7yANfcNVGkkjsg+qobS4bApJJdClY6Crbz8LsoISB1bdU5XX5e44VAmlRcVqZb
+	 tZ9l2sv3/vN++1YHV80xC9GzyZ9MyRM09NQizx6y9lYwP+3i529jgpfnhAGx3VhdyekIn
+	 PPXz2jR2V9+vZhJib80jIq3Jar89qJyWqmk8VqjSL6Olu4ENaeqPFmF9O3ZJAhb5YYaGG
+	 LZ4L/uec7LnaEQLOhZ7w1jxFTISLy2V566nowLVgf0gqR7+b0BDoQ8J7ctUR3SiI+ZapD
+	 Y24eEItthH6kie3huzC18/GcgkrXlizaFi6V1B5I49/JRwDFOiikGBV+UtVcqeJ1Vdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865110;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=c67Xby7hN2vSDKFx50OpzhOWtuQDPhGEtTPfV/OLKlM=;
-	b=5jql1JTrN3ByI/sNXxPX2vEUIQY63Mfx7ajbEj7BzE8SmC6BZfO+/xoHVEAZwNVnGnnv
-	 tvfCr1Tf9r49eYusanosUo8vPLg9NNfExbMw/oA7/x2CcmJDrt0Y/nokANH+ex76JWsET
-	 YD1ze2XtfqHDZkx0U4Cjmeea87gL4mHCMEW6GhxFlzwBFomQo+vbMMwVkalH9+pZOU5ha
-	 mXe8GMmcWernhf1K4jjrnBUxNxDOv0FRnLI9K80IA64yKm+TmePohIrDM9VNzV9RiiL8y
-	 qdC7hyc4K5Ug5HYwpaeDSB2dgIjoH/6AogXw+NT9IzjhAUOmT98DG+c7qR2VW8Wp9BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865345;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=/WWaw8VbQm0vt3oQUo4BqUDgJ2mhyZbCBZJK0qjZAPI=;
+	b=xXCEneJSRvP1UuJTXSdPtVqrstzNyMZBhHIVBC6PqiOPHOMVMqyRhwzfZsicEd4vtWIu
+	 P44dXtUSdO1p7BSeuOnqXDKWxuJrky6bBIFkfrp+KklGCwZYyp73DfW26n1CVOlb1/Utw
+	 ygaDGzxVjbPVjms5iwLXAuFPm3q4jUxz/EnVEEN3i3VfQmlQcmFbVRXjHvzuGGtCDW8fc
+	 e1I16h7oCJe0gxKV2JVINWfTyqvbJbPdsWCBikDxi/TUg6cZGxzsrSKKW0UDKDhayHYkU
+	 tLSuAmR9Wam3CDPT15P3uk2z3M6XZKxd7xhVEFOOjZhF8tv7B0yxYTjLMip4oqdQW5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8cmL2Kk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=tppOUnBT;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=7bO1AZeW;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB30B606A31A;
-	Mon, 21 Dec 2026 14:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F52F606A68C
+	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 15:02:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F52F606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8cmL2Kk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 629C21F000D9;
-	Mon, 21 Dec 2026 14:58:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797865110;
-	bh=c67Xby7hN2vSDKFx50OpzhOWtuQDPhGEtTPfV/OLKlM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e8cmL2KkZYm8HZl3M8HZAHfcdVz3SdBtv0oB2UJOFIohxsGBQA8TIDR/RbTLG+G3G
-	 x73DW3hnD5pnb3xMrxgDQzc0sBBOkDXWSUt6ZCtmuF4+Ck17ycVt+yIWjva0ZRxmiO
-	 KJZCcX7UU4TPM1ysmWoXI00UGFizmGjHaYeCyeZc1sL6fAasSu6IOWSvE1M0NuIOMf
-	 twq1+tr9qOTwvC90yhsSDlSPUu1Dc26QJTADNvq2PgZ0BVKpbaluA3NT8gsQcrlFI3
-	 GOaeqyBJU19qaTb3GnVvk+ad144z2wNFU1Z5/KauKf0GzGYiQIUFpiwvUlsgfE0tRg
-	 EuW71EW+myeyw==
-Date: Mon, 21 Dec 2026 15:58:28 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin@pqrs.dk>, Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
- chip lock
-Message-ID: <ayk8_HSykGRE4dbd@monoceros>
-References: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
- <20261221104157.h6xlZXrT@linutronix.de>
- <aykVh8J11xxxQ1zX@analog.com>
- <20261221132144.SvCD0Gyu@linutronix.de>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=tppOUnBT;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=7bO1AZeW
+Date: Mon, 21 Dec 2026 16:02:20 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797865342;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/WWaw8VbQm0vt3oQUo4BqUDgJ2mhyZbCBZJK0qjZAPI=;
+	b=tppOUnBTHZDKvee+U8C4mHqUyDuCrEfhagOtYTDJjaZEPawC3a0LecsS6G/SALM2wen9wB
+	DH4E9O5hTIxRlO8tj7mm2eXhh+neicj0SdioM4K4/GMvxTkT5enZ2NBxn6oteOZ2vCB1R1
+	u/weIJUkM9Hl6TR+9g/CSdsVAZ4ymP9HoXITbQdaenWijHH0tH/9oaUCDJswnWTkyT/KSQ
+	HP+ridKGC8b/fOym9KnUNXwW4bJkP+7Rkp0e5rYfO/fwlVTKC4UUP4e3WP/B6/+Td9dgNU
+	uHArNUztlrQNpFZQ4qJTAW5MAKnvSUDgnvT+LAJ24Bh6gHy0Xwe9GGDoCOqsyQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797865342;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/WWaw8VbQm0vt3oQUo4BqUDgJ2mhyZbCBZJK0qjZAPI=;
+	b=7bO1AZeWqyJCRGEvl0I3MajyUnc/SbOXrkQW1jzBwksbQe7YxJjQWocL148vxXJsQIL+FN
+	DAJ3i4yhiBLhxZDg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Paul Burton <paulburton@kernel.org>,
+	James Hogan <jhogan@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Dengcheng Zhu <dzhu@wavecomp.com>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Kevin Cernekee <cernekee@gmail.com>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>,
+	Wu Zhangjin <wuzhangjin@gmail.com>,
+	David Daney <ddaney@caviumnetworks.com>,
+	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sanjay Lal <sanjayl@kymasys.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Qi Zheng <qi.zheng@linux.dev>, linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	stable+noautosel@kernel.org
+Subject: Re: [PATCH 13/21] MIPS: Octeon: mark the PCI MSI demultiplexing
+ interrupts IRQF_NO_THREAD
+Message-ID: <20261221150220.TautEY8o@linutronix.de>
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-13-860f28dc63e9@bootlin.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -62,98 +113,28 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="w4rosfa64gacujsj"
-Content-Disposition: inline
-In-Reply-To: <20261221132144.SvCD0Gyu@linutronix.de>
-
-
---w4rosfa64gacujsj
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
- chip lock
-MIME-Version: 1.0
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-13-860f28dc63e9@bootlin.com>
 
-On Mon, Dec 21, 2026 at 02:21:44PM +0100, Sebastian Andrzej Siewior wrote:
-> On 2026-12-21 13:16:17 [+0100], Alvin =C5=A0ipraga wrote:
-> > On Mon, Dec 21, 2026 at 11:41:57AM +0100, Sebastian Andrzej Siewior wro=
-te:
-> > > On 2026-12-18 16:00:21 [+0100], Alvin =C5=A0ipraga wrote:
-> > > > With a synthetic reproducer in QEMU, lockdep rightly complains with:
-> > > >=20
-> > > >   inconsistent {HARDIRQ-ON-W} -> {IN-HARDIRQ-W} usage.
-> > > >   pwm-dl/0/64 [HC1[1]:SC0[0]:HE0:SE1] takes:
-> > > >   ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply_=
-atomic+0x35/0xb0
-> > > >   ...
-> > > >   locks held by pwm-dl/0/64: 1, on CPU#0:
-> > > >    #0: ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_a=
-pply_might_sleep+0x46/0xb0
-> > >=20
-> > > So the intention is to have an atomic user without any sleeping locks.
-> > > Why is there non_block_start()? It has been clearly demonstrated that
-> > > lockdep would catch any of those.
-> >=20
-> > Ah, indeed there is, but it's only toggled with CONFIG_PWM_DEBUG:
-> >=20
-> > int pwm_apply_might_sleep(struct pwm_device *pwm, const struct pwm_stat=
-e *state)
-> > {
-> > 	...
-> >=20
-> > 	if (IS_ENABLED(CONFIG_PWM_DEBUG) && chip->atomic) {
-> > 		/*
-> > 		 * Catch any drivers that have been marked as atomic but
-> > 		 * that will sleep anyway.
-> > 		 */
-> > 		non_block_start();
-> > 		err =3D __pwm_apply(pwm, state);
-> > 		non_block_end();
-> > 	} else {
-> > 		err =3D __pwm_apply(pwm, state);
-> > 	}
-> >=20
-> > 	return err;
-> > }
-> >=20
-> > And this patch is about the _might_sleep() path not disabling IRQs at
-> > the PWM core level, and getting preempted by the _atomic() path. The
-> > non_block start/end section is for the PWM drivers' ops, which AFAICT
-> > are well behaved and don't block. Or have I misunderstood your comment?
+On 2026-12-21 14:03:38 [+0100], Th=C3=A9o Lebrun wrote:
+> octeon_msi_interrupt0-3() handlers demultiplex the MSI summary
+> interrupts: they read the pending MSIs, acknowledge the highest one and
+> call do_IRQ() on it. That type of irq demultiplexing was designed to be
+> done in hard irq context, which needs to be explicitly requested using
+> IRQF_NO_THREAD for PREEMPT_RT systems.
 >=20
-> Yes. This patch looks fine.
-> I question the purpose of non_block_start().
->=20
-> non_block_start()/end() is probably to catch drivers which use a
-> mutex_lock() (or something similar) while having chip->atomic set. This
-> will only work if that lock is contended forcing a schedule.  lockdep on
-> the other needs only to observe the lock chain in hardirq and will yell.
+> While at it, fix typo "MSI[127:191]" -> "MSI[128:191]".
 
-lockdep only catches sleeping in atomic sections. The purpose of this
-code is to catch a driver claiming to be atomic that actually isn't even
-if the current context allows sleeping. I didn't test however if that
-code (reliably) fulfills that.
+If it works. irqdomain and such might be the proper way to go. If you
+don't see any issues with threaded-interrupts.
+I would assume that __octeon_msi_do_interrupt() could report multiple
+interrupts in a while loop. This looks that if two are active it will
+return and fire again.
 
-I'm open for better alternatives.
+> Fixes: e8635b484f64 ("MIPS: Add Cavium OCTEON PCI support.")
+> Cc: <stable+noautosel@kernel.org> # MIPS doesn't support PREEMPT_RT yet
+> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-Best regards
-Uwe
-
---w4rosfa64gacujsj
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmspPpEACgkQj4D7WH0S
-/k6Xdwf+MrfMWvA2Nm6CL6MudRy1dQJlYDPGiFZG2yDJ72vgxOyjb70l36v/K1qa
-hkC10mLbUOHBh/SoEhTx0biX6pN5rC6CVVHy2vyaxa/Z9w1/VMUV7uA9Pb5fO6yG
-52JHaBN5kWqC08jO1mqvwuEfcNE2tf2RrLPBXdB+tlmf5zoo0kXkrEc67QjhyZ1D
-q4UtzjAb46mdDtk1tHuNImNLc/eDaT2WonJCRJHSQlp1xHAa/pPx1c7KWjgycFZ7
-jV7jYQAZK9b8EPA/7O9AK4HblIkojpbKusenOEqTau2SdRva7jknfPtqry5aNF1A
-Vo8SbK25ZOTrswfIrL9JTsnQysaT2Q==
-=oPU2
------END PGP SIGNATURE-----
-
---w4rosfa64gacujsj--
+Sebastian
