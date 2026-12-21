@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847555;
-	b=eOAzAF/9c70vq3RQDuheKqZlIs11R2ayZo/SOvJ9MPbMxXuY91BHrExyqYaFNk/iV5gk
-	 vNDyWPnkDWYRReE0MUGqJgReQytkbGxXGV2m5XdNrsFuAWIQ81q2HZhOQJaTpzyOHgwfI
-	 hoPPU9aOWUyfBBZ6/jQ1BS2UGJ0m7HivCDwgb0raheL9R+Lcp1BiCzpaJWm71n1JxOpMZ
-	 GuLICXONmoadYq33bfwU5w8ACZvUownp26RnMvAZX+oAC1mdX8dnCpxZJLNlR1lqQ431C
-	 JYgqYlXicWfg+a3U4J+12HEFXX1SEMVhFihrJbJUVD7l88uTFPeODuW/BiR89tO30ZQ==
+	t=1797847557;
+	b=DsKlhko/hM0VB+XiWfKHR/islfTlbR84mmAdT1xxJebgBujc4TZhyV8utOiHXQKXAr8f
+	 bD1sGdSCakm+cF1ySYJYjD+zjS+IZWkfw9l/KWFQJh8HVq/DomUi+TvTK+zjDKrLZoQV1
+	 P0QjoQTTSaAf+9HyM8lnFp+rmHQnhATaV3WnMQIQlc5dxc1X9i8O4HG//MKc/bBV86+F4
+	 wBFmWQvpZZ+zYMrGug8H/qePhfXAxSXeyfNoW9WzpkKf4GUdZLprqVi0UHej40AbqvoSy
+	 gFYMHM1yzr6qjO2Xth+QVSrsWGIOb/+uYmDT1YMG+WFVqeg749bk7XVjS9QYEQQ/32Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847557;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=MdE6cFZnXoUfdNmHploth2Y+ZINQS6cDhiWZoYYHpNo=;
-	b=YPA1bJm838YBOwNTYpVQCqnQOsQSFq7rzlSE4eHSjQDndsCGlXpcov1QkpOO+R8G7ClS
-	 KFgmeMlwe5v8fwChEjL0ROZvzLQx32NF8rqQzb/qSAv1yTYpCifQmDJ6rJo8LkOecJiXg
-	 dEUDrnZ97Ig5iycRYDmXifol2a6EKSqcPnkQUXxXPD3aiD5rqR6EqfaE7QB8qRNPL8GhS
-	 IcPA+UwB7ZmNpgJqeA38yi5APWPZBes0yQaYD7ciWeRfIbTBG8t3dGpqydYC4AMS3pi1l
-	 lgmab2MjxQ6K6H7O1W5BHOrN4m6KKvpNVqCJE8HSUSLM68msY7srRREsIenEWeNoauw==
+	bh=0fVsEhYsdVKypWoyAX4MRhYFKEITSTZ7HYw8pjB+mmk=;
+	b=16/Y6LpnguuMW+KWlzuUFpZU0Zw1a33guggAC+Cn5zm18Eq0x2aXkNvyDqS4E2uO9e6q
+	 1erjhis1KWcBVLjtq3EgncQRpiVomg+1ZA0VWa8cvDo93Ncva/Dhya/+FEEYh4e8mcR2E
+	 cyfxRUSfgbHruC6r3B3BYdj0xBs3ZP2dDqATzNGkEc5r3en/qimzWMaC0nIjIy7HsSVKN
+	 dEkgEAYeOP4U+mSeDVkDV4kvEFDu6ONwbTeuiZ0ToMQtPVrCqtncqt/Xp2rZ2Q8jbEQdU
+	 VnRR7gj+PKuitEciRW8PrT8JpxnVZRPOuKFFKcCulFZnu2EAi/k3fUSNuV3/F9/oTRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jWXLl/He";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2XLFYCy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 534D0606A31A;
-	Mon, 21 Dec 2026 10:05:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D1B6606A682;
+	Mon, 21 Dec 2026 10:05:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWXLl/He
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 742CF1F000DA;
-	Mon, 21 Dec 2026 10:05:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2XLFYCy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F5E1F000D9;
+	Mon, 21 Dec 2026 10:05:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797847554;
-	bh=MdE6cFZnXoUfdNmHploth2Y+ZINQS6cDhiWZoYYHpNo=;
+	s=k20260515; t=1797847557;
+	bh=0fVsEhYsdVKypWoyAX4MRhYFKEITSTZ7HYw8pjB+mmk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jWXLl/He6zNIwxdi1OBq79BX4NaBf065CPd7pRjmW6Kbsda978HjklqxEVC5M3BFL
-	 894NgrmgJs2C4e2y4SoKbZiFfOTOTeDQ4AHCyZJioTsfZrpnW3E/vtBan/fwQNJyEL
-	 s5G81y3/XTSckq0Uw93NGUOGZ/XEuLpds9xNl9k1rtNFF4g61J0fv5N+SL1dSH6L11
-	 mc4Qgrm8MQpWycC16NmlyFY+gmevrf46atfYwr4DDK++rVkw5+pIr/IvKDvt4F8lf4
-	 JdtEcXCElLVhCX3I6fJ+G40OzDAcJSdif7GxdZiz81nhT/P4R6KOnf9NAE8zBYuVHr
-	 Pdri9uJxtMnqA==
-Message-ID: <sashiko-outbox-281418@kernel.org>
+	b=E2XLFYCyFMnODhRDW29V+JTgxemuV7qmPWFIwle/jMbwOKsuWCzEhJgYfX5a1N5B2
+	 IoufU5IPc/RLTMyNf9/iSWP3L1HNXllYqWY5I1LjUrI39VdQOr5ld7ATLWGwzS1DPT
+	 +TmTr7iPesYDTnhoVU8JGEclAu15Kg/5kLk0qNgDAAKUcZvJ72ubNhZ7hsFEYMEqDh
+	 hwZIu8+NRryzvp3gcrcfBXIjGrU0gtJP6cjk/kkuW2bZR2brPBylEpOFd82O0pUaYq
+	 FRbs71h0BaKCeOxfYmoxNEEfkeXeTI0Zcomz6bAfoaOFRBPdLkk5BtcufKnXTiivgp
+	 0IoTzBBhCN8vA==
+Message-ID: <sashiko-outbox-281420@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 4/9] rust: xarray: add `find_next` and
- `find_next_mut`
+Subject: Re: [PATCH v8 6/9] rust: alloc: add abstractions for allocating
+ from a `sheaf`
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Tamir Duberstein" <tamird@kernel.org>, "Miguel
  Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
@@ -60,9 +60,9 @@ To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Tamir Duberstein" <tamird@kerne
  Williams" <clrkwllms@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>
 Cc: linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, "Daniel Gomez" <da.gomez@kernel.org>, "Philipp
  Stanner" <phasta@kernel.org>, "Mukesh Kumar Chaurasiya" <mkchauras@gmail.com>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261220-xarray-entry-send-v8-4-c04255faf9f8@kernel.org>
+In-Reply-To: <20261220-xarray-entry-send-v8-6-c04255faf9f8@kernel.org>
 References: <20261220-xarray-entry-send-v8-0-c04255faf9f8@kernel.org>
- <20261220-xarray-entry-send-v8-4-c04255faf9f8@kernel.org>
+ <20261220-xarray-entry-send-v8-6-c04255faf9f8@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -74,76 +74,108 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 10:05:52 +0000
+Date: Mon, 21 Dec 2026 10:05:54 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] rust: xarray: missing inline attribute on
-  XArrayState::load_next()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] rust: alloc: safe sheaf APIs allow IRQ reentrancy into
+  local_lock()
+- [Low] rust: alloc: sheaf.rs multi-item imports do not follow vertical
+  import style
 --
 
-commit b8c08597646cd9bea910fdb0c316b3e23c14d3b5
+commit 2598b6c9243b38e2ba71f8e920884d74819fc25e
 Author: Andreas Hindborg <a.hindborg@kernel.org>
 
-rust: xarray: add `find_next` and `find_next_mut`
+rust: alloc: add abstractions for allocating from a sheaf
 
-This commit adds Guard::find_next() and Guard::find_next_mut() to locate the
-next element in an XArray starting from a given index using xas_find().
+This commit adds Rust abstractions for slub sheaves in
+rust/kernel/alloc/sheaf.rs, introducing KMemCache, KMemCacheInit, Sheaf,
+and SBox along with a C helper for kmem_cache_alloc_from_sheaf().
 
-> diff --git a/rust/kernel/xarray.rs b/rust/kernel/xarray.rs
-> index 92483c4469e96..189ff34047f52 100644
-> --- a/rust/kernel/xarray.rs
-> +++ b/rust/kernel/xarray.rs
+> diff --git a/rust/kernel/alloc/sheaf.rs b/rust/kernel/alloc/sheaf.rs
+> new file mode 100644
+> index 0000000000000..e337df7129893
+> --- /dev/null
+> +++ b/rust/kernel/alloc/sheaf.rs
 
 [ ... ]
 
-> @@ -381,6 +466,30 @@ fn load(&mut self) -> Option<NonNull<c_void>> {
->          // SAFETY: `xa_zero_to_null` only inspects the value of `ptr`.
->          NonNull::new(unsafe { bindings::xa_zero_to_null(ptr) }.cast())
->      }
+> +//! use kernel::alloc::sheaf::{KMemCache, KMemCacheInit};
+> +//! use kernel::prelude::*;
+
+[ ... ]
+
+> +use kernel::prelude::*;
 > +
-> +    fn load_next(&mut self, max: usize) -> Option<(usize, NonNull<c_void=
->)> {
-> +        loop {
-> +            // SAFETY: `self.state` is a valid `xa_state` by the type in=
-variant. By the same
-> +            // invariant, `self.state.xa` aliases the xarray reachable t=
-hrough `self.guard`,
-> +            // whose lock we hold.
-> +            let ptr =3D unsafe { bindings::xas_find(&raw mut self.state,=
- max) };
-> +            if ptr.is_null() {
-> +                break None;
-> +            }
-> +
-> +            // Unlike the normal API, `xas_find` does not filter out int=
-ernal entries. Arrays
-> +            // created with [`AllocKind::Alloc1`] store `XA_ZERO_ENTRY` =
-at index 0 when they
-> +            // are expanded from empty. Skip zero entries and continue t=
-he search, like the
-> +            // `xas_retry` loop in `xa_find` does. Retry entries cannot =
-be observed here
-> +            // because they require concurrent modification of the array=
-, and we hold the
-> +            // lock.
-> +            //
-> +            // SAFETY: `xa_zero_to_null` only inspects the value of `ptr=
-`.
-> +            if let Some(ptr) =3D NonNull::new(unsafe { bindings::xa_zero=
-_to_null(ptr) }) {
-> +                break Some((self.state.xa_index, ptr));
-> +            }
-> +        }
-> +    }
+> +use crate::sync::{Arc, ArcBorrow};
 
 [Severity: Low]
-Should XArrayState::load_next() be marked #[inline]?
+This isn't a bug, but these multi-item imports use horizontal formatting
+instead of the kernel vertical import style (one item per line with a
+trailing // comment) from Documentation/rust/coding-guidelines.rst.
+Later commit "rust: alloc: sheaf: allow use of C initialized static
+caches" converts the crate::sync import to vertical style, while the
+module doctest import remains horizontal.
 
-Small helpers in the kernel crate that forward to C binding calls are
-conventionally annotated with #[inline], matching XArrayState::new(),
-XArrayState::load(), and Guard::load_next() here.
+[ ... ]
+
+> +    #[inline]
+> +    pub fn sheaf(
+> +        self: ArcBorrow<'_, Self>,
+> +        size: usize,
+> +        gfp: kernel::alloc::Flags,
+> +    ) -> Result<Sheaf<T>> {
+> +        // SAFETY: `self.as_raw()` returns a valid cache pointer, and `s=
+ize`
+> +        // has been validated to fit in a `c_uint`.
+> +        let ptr =3D unsafe {
+> +            bindings::kmem_cache_prefill_sheaf(self.as_raw(), gfp.as_raw=
+(), size.try_into()?)
+> +        };
+
+[Severity: High]
+Can safe Rust code trigger hardirq or softirq reentrancy into
+s->cpu_sheaves->lock through KMemCache::sheaf(), Sheaf::return_refill(),
+and Drop for Sheaf?
+
+KMemCache<T> is Sync and Sheaf<T> is Send, so safe code running in an
+interrupt or softirq handler (such as irq::Handler::handle() or a
+workqueue::system_bh() work item) can call sheaf() with GFP_NOWAIT or
+drop a Sheaf<T> there.  Both kmem_cache_prefill_sheaf() and
+kmem_cache_return_sheaf() acquire s->cpu_sheaves->lock with local_lock().
+
+On !CONFIG_PREEMPT_RT kernels, local_lock() only disables preemption and
+does not mask interrupts.  Without CONFIG_LOCKDEP, a same-CPU interrupt
+silently re-enters the critical section:
+
+kmem_cache_prefill_sheaf()
+  local_lock(&s->cpu_sheaves->lock)
+  sheaf =3D pcs->spare
+  <hardirq>
+    irq::Handler::handle()
+      cache.as_arc_borrow().sheaf(..., GFP_NOWAIT)
+        kmem_cache_prefill_sheaf()
+          local_lock(&s->cpu_sheaves->lock)  <-- re-enters lock
+          sheaf =3D pcs->spare                 <-- same slab_sheaf
+          pcs->spare =3D NULL
+          local_unlock(&s->cpu_sheaves->lock)
+  pcs->spare =3D NULL
+  local_unlock(&s->cpu_sheaves->lock)
+
+Two Sheaf<T> values can then own the same slab_sheaf, leading to
+unsynchronized mutation of sheaf->objects[], aliased &mut T references
+through SBox<T> (undefined behavior), and slab double free or heap
+corruption.  Under CONFIG_LOCKDEP this hits
+lockdep_assert(__tl->acquired =3D=3D 0), and under CONFIG_PREEMPT_RT it
+sleeps in atomic context or deadlocks.
+
+The Context doc comment warns against calling these in interrupt
+context, but documentation alone cannot uphold memory safety for safe
+Rust APIs.  Either the C sheaf prefill and return paths need to handle
+non-task or contended local_trylock() contexts safely, or the Rust APIs
+need to enforce the non-interrupt context requirement.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-xarray-ent=
-ry-send-v8-0-c04255faf9f8@kernel.org?part=3D4
+ry-send-v8-0-c04255faf9f8@kernel.org?part=3D6
