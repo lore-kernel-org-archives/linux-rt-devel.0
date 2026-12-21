@@ -1,69 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847562;
-	b=zcz1rAXW6I9mgIEd7ZFUddnssUSORiUp8j/goA6EClNaEKBqd6+0JFztpWNG/pYMTxnJ
-	 e3fyBLh6AiHX+o3fvhfd69VpqgEGJEDb9iPuDMHQ57+ARqii6toosCkjyQub7pACf/26F
-	 W89zvIespDPmrt0hYe7FHpPEGWNb/TwPhPcTvacJessixEARri8VS2YFXTBzPLb2x2tSf
-	 C3e9inG6ZQ9SqbGj+FtjsnRcIHYGWtuOh6LcUPDk1x5PoEcO8p6ah9CCpAq03rvEXs8Mg
-	 7vRhFI4QHTy4SbK6YxhCs5OsYPPg1K4zN4BdJMCIHOociHQMFvcRxiyXM9VWALMdDvQ==
+	t=1797849728;
+	b=20IReWJBi/H9Q1GaD+o0f3qRErxvZEOjUhNbBEYGKHSrVU2oBlBUGI8ZvuxysdjSseb3
+	 aKe3EnIn/U/KLz3+aOMYH2j+sAtvDixLwoVlmhff7UrcVy1R537d2SQifgOOJrwjt4zts
+	 8SWG8VkZJl9I7EtW5KcH0ISlXYF2fHDN07rUWCGS6/6a4jwzkQOm5hiUEV5L9p0cwd66K
+	 EX5GZqL2qiuUQLQYggjUnOFKKgeyAAW6yLEFUt080l+8TMidj6r9kj2H6bkC46+vBVFau
+	 xhiJC5+cNT9ZRAMakRN5TwR+ted+a24lrd+BwW2RX6neJq+UCxBPxzr74FmMUJ6s2gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847562;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9hp95B1ZUbdCVVW4Mt/vAtdg6NcNC+My1tinkCjciOE=;
-	b=X8ShWBD3supyk79r6nqXjd1mY1n6XGxjVt5170jEe23wWn6NlEVO950WDqAGPE9KncsZ
-	 WhfzR4Imocoy0X85shSPLeWbyNBqioOR/xzqCqLXvCnMSKVVWim4+gaKUmK9EdbzNRPKQ
-	 +W8kqPCXJhsLgV0oLdnQGGONXEraNo86a8Vef0a/6kiT5BDt5zGtFIg/dXyx8aFSoJjIK
-	 Sin4K4Peg/iQunr2CG5SP0UMHa898bEEAj51p6PHutGZ4YeDo0Ov9r7SzrTVFRHr1DG3s
-	 aUmTC/lWnvW333izKC5lf2JGPgzp6zLKYsag1MUnmtNcRxdE6nHllLohdIzCIHfvpEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849728;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=pG3nIJnfz2CNIFPKvjWBywNdeP2MRMP/vhggwCNj0RM=;
+	b=AQnwlSTylT1/F+sCD2mKkmJyp6e0Pzb9S1WbZx79uyHT++UembV2AbHdOMabXPrmwyeI
+	 NO7HD+IB7l6BAEv3jpXkib2kkcpr2FNZPhBF9+L15a/AIWN2f2E1imNyLzI2zo4MRuvQX
+	 8J9kSvqpNqQGZStJ9HU0+OIG12kaVjezo0lsiBjtSDM/txc/b+5fHf04inZPmJ09K7FKd
+	 fvFVTLsk5XhlLUwkeirPlNgEBuiVoIEEKfma7ODo3ACOgzRzEO89oQPW84isWh8jfPuhd
+	 mG4JUVscY6T48W4z0I06MnFXhYmq9YaDBEHwZLz2csCUGK/XOVDQTm67rreaZjWUl3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWytCKAM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=EpWQ6FfG;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=frixoFZR;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 285FD606A68B;
-	Mon, 21 Dec 2026 10:06:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88356606A337
+	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 10:42:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88356606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWytCKAM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB8EA1F000E4;
-	Mon, 21 Dec 2026 10:05:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797847561;
-	bh=9hp95B1ZUbdCVVW4Mt/vAtdg6NcNC+My1tinkCjciOE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oWytCKAMnjSB0GdaYxjHvXPz/C5s+mBjsX06NW+X87laOraNftAIRMyQ5HBJV10Q2
-	 mQ8dbvSY3QdwO0L0TXtLqi1s/vAiCpIfik8qlKW8IJb79cU3mvfcsWRCXo8G5kFlrY
-	 OqipBKJrFLfv31HNoNt0N7uHGRxR1Jo13yLxzgk4E/IY+IiVR5XMcRvxPwmzWO9iTj
-	 P32cQwjkdVll1xXt6yCk0xRrvfANc3qT+oiWWkchwEpoqhQB4mAt0UgQAN3KKLs3Qt
-	 W9qkveqsCqz+9vwDP5ft8LZU7RZHGWqbe0KdMjJCWPduFF4axkJkruKMvtsjwJDKPS
-	 TQAijxs94ofFw==
-Message-ID: <sashiko-outbox-281422@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 8/9] rust: xarray: add preload API
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Tamir Duberstein" <tamird@kernel.org>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
- Lossin" <lossin@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
- Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>, "Daniel
- Almeida" <daniel.almeida@collabora.com>, "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Matthew Wilcox" <willy@infradead.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
- R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Harry
- Yoo" <harry@kernel.org>, "Hao Li" <hao.li@linux.dev>, "Christoph Lameter" <cl@gentwo.org>, "David
- Rientjes" <rientjes@google.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Uladzislau
- Rezki" <urezki@gmail.com>, "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, "Clark
- Williams" <clrkwllms@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>
-Cc: linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, "Daniel Gomez" <da.gomez@kernel.org>, "Philipp
- Stanner" <phasta@kernel.org>, "Mukesh Kumar Chaurasiya" <mkchauras@gmail.com>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261220-xarray-entry-send-v8-8-c04255faf9f8@kernel.org>
-References: <20261220-xarray-entry-send-v8-0-c04255faf9f8@kernel.org>
- <20261220-xarray-entry-send-v8-8-c04255faf9f8@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=EpWQ6FfG;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=frixoFZR
+Date: Mon, 21 Dec 2026 11:41:57 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797849719;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pG3nIJnfz2CNIFPKvjWBywNdeP2MRMP/vhggwCNj0RM=;
+	b=EpWQ6FfGZVCVitiswIcIgPUeKKG9g31eimcCf0QoMO3MdREB2nC1emwZ2A6H95TlPDHw6y
+	up+HhDtZ3uXCNzkI1icsXbeqCb/tGTUAsfM2HRCcd2cCHTapVWnM1LbRK7ZszS+3Er8Tag
+	5Uy3AUaLFJ02qjy8BjcjadaH51bUBz20YnhorZHXW2E0GhrwSig5Aa3lzJ17wv1/3Le7Ah
+	2sZYwFSEcVkgKyvb5DM1pJLHtkyHNfVu2v9ApqE3jea4g6OGp1JFnfCZrlB1jqDIAvOjp1
+	zvOy1UKVLJfZdkjZpEgsrbgMnhKiE7Ceuay7lPZdUGzbbb7n1BUaxBgoL05FCw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797849719;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pG3nIJnfz2CNIFPKvjWBywNdeP2MRMP/vhggwCNj0RM=;
+	b=frixoFZRS1PK8UYR8NkosMjCQ38STXTtmgSPjFBCgw19NbfHnUDkfQwGYJSGpC9+um/BMp
+	2XHzA7/8VG5+rbBg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>
+Cc: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin@pqrs.dk>,
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
+ chip lock
+Message-ID: <20261221104157.h6xlZXrT@linutronix.de>
+References: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -73,189 +79,69 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 10:05:59 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] rust: xarray: insert() tries GFP_NOWAIT before sheaf and
-  repeats slowpath
-- [Low] radix-tree: export radix_tree_node_cachep with EXPORT_SYMBOL_GPL
-- [Low] radix-tree: set sheaf_capacity in radix_tree_init() for XArray
-  preload
---
+On 2026-12-18 16:00:21 [+0100], Alvin =C5=A0ipraga wrote:
+> PWM chips' .ops calls are serialized through a per-chip lock in the
+> core. If the chip advertises pwm_chip::atomic =3D true, an atomic_lock of
+> type spinlock_t is used. These locks were introduced in the blamed
+> commit below.
+>=20
+> pwm_apply_atomic() may be called from any context, including hardirq.
+> Indeed, of the few users of this API, pwm-ir-tx does exactly that: it
+> calls pwm_apply_atomic() from a hrtimer callback which - on
+> non-PREEMPT_RT kernels - runs in hardirq context.
+>=20
+> pwm_apply_might_sleep() is basically the same function, except that it's
+> not allowed to be called in atomic context and contains a might_sleep().
+> Internally, both can call ops->apply(), wrapped with the equivalent of a
+> spin_lock(&chip->atomic_lock).
+>=20
+> This situation can lead to a deadlock. Consider an atomic PWM chip with
+> two channels, one consumed by a user (P) in process context, and the
+> other by a user (Q) in hardirq context (like pwm-ir-tx):
+>=20
+>   (P) pwm_apply_might_sleep()
+>   (P)   spin_lock(&chip->atomic_lock);
+>         // IRQ fires for (Q) on the same CPU
+>   (Q)     pwm_apply_atomic()
+>   (Q)       spin_lock(&chip->atomic_lock); // deadlock
+>=20
+> The problem is that (P)'s spin_lock() didn't disable interrupts, so it
+> got interrupted by (Q).
+>=20
+> There are other APIs besides pwm_apply_*() which lock in the same way,
+> and for which the above scenario can be rephrased.
+>=20
+> With a synthetic reproducer in QEMU, lockdep rightly complains with:
+>=20
+>   inconsistent {HARDIRQ-ON-W} -> {IN-HARDIRQ-W} usage.
+>   pwm-dl/0/64 [HC1[1]:SC0[0]:HE0:SE1] takes:
+>   ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply_atomic=
++0x35/0xb0
+>   ...
+>   locks held by pwm-dl/0/64: 1, on CPU#0:
+>    #0: ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply_m=
+ight_sleep+0x46/0xb0
 
-commit 57ede4390c984634eeb3acb59b03863aecbe3bfb
-Author: Andreas Hindborg <a.hindborg@kernel.org>
+So the intention is to have an atomic user without any sleeping locks.
+Why is there non_block_start()? It has been clearly demonstrated that
+lockdep would catch any of those.
 
-rust: xarray: add preload API
+> Fix this by using the spin_lock_irqsave() variant instead. While it can
+> arguably lead to longer irqsoff periods triggered from process context,
+> the underlying PWM chip is atomic anyway, so it should be relatively
+> brisk in its ->apply() op and the impact should be quite minimal.
+>=20
+> On PREEMPT_RT this change has no effect, since spin_lock_irqsave()
+> doesn't disable interrupts there (it's exactly the same as spin_lock()).
+>=20
+> Fixes: 1cc2e1faafb3 ("pwm: Add more locking")
+> Signed-off-by: Alvin =C5=A0ipraga <alvin.sipraga@analog.com>
 
-This commit exports radix_tree_node_cachep and adds a Rust XArray preload A=
-PI
-(XArrayNode, XArraySheaf, xarray_kmem_cache(), MAX_NODES_PER_INSERT, and
-Guard::insert_entry()) so callers can preallocate nodes in a sheaf before
-acquiring the XArray lock.
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-> diff --git a/lib/radix-tree.c b/lib/radix-tree.c
-> index 976b9bd02a1b5..be27f4b2ed3c1 100644
-> --- a/lib/radix-tree.c
-> +++ b/lib/radix-tree.c
-> @@ -33,6 +33,7 @@
->   * Radix tree node cache.
->   */
->  struct kmem_cache *radix_tree_node_cachep;
-> +EXPORT_SYMBOL(radix_tree_node_cachep);
-
-[Severity: Low]
-Should radix_tree_node_cachep be exported with EXPORT_SYMBOL_GPL instead of
-EXPORT_SYMBOL?
-
-This slab cache pointer was previously private to lib/radix-tree.c and
-lib/xarray.c.  The advanced xas_* API it is paired with, the sibling
-radix_tree_preloads variable in lib/radix-tree.c, and the Rust kernel crate
-symbols are all GPL-only exports.
-
-[ ... ]
-
-> diff --git a/rust/kernel/xarray.rs b/rust/kernel/xarray.rs
-> index bfa717ac89e74..88953b92ccf21 100644
-> --- a/rust/kernel/xarray.rs
-> +++ b/rust/kernel/xarray.rs
-
-[ ... ]
-
-> @@ -60,6 +73,147 @@ macro_rules! new_xarray {
-
-[ ... ]
-
-> +/// The maximum height of the tree of an [`XArray`].
-> +///
-> +/// A node of the tree resolves `XA_CHUNK_SHIFT` bits of an index.
-> +const MAX_HEIGHT: usize =3D (usize::BITS as usize).div_ceil(bindings::XA=
-_CHUNK_SHIFT);
-> +
-> +/// The maximum number of nodes that the insertion of one entry into an =
-[`XArray`] allocates.
-> +///
-> +/// An insertion that finds this number of nodes in its [`XArraySheaf`] =
-does not fail with
-> +/// [`ENOMEM`]. Nodes that the insertion does not use stay in the sheaf.
-
-[ ... ]
-
-> +pub const MAX_NODES_PER_INSERT: usize =3D 2 * MAX_HEIGHT - 1;
-
-[Severity: Low]
-Does radix_tree_init() need to set kmem_cache_args.sheaf_capacity so that
-sheaves of size MAX_NODES_PER_INSERT stay on the SLUB fast path?
-
-On 64-bit builds with CONFIG_BASE_SMALL and CONFIG_KASAN_GENERIC enabled,
-MAX_NODES_PER_INSERT is 31 (matching RADIX_TREE_PRELOAD_SIZE), while KASAN's
-64-byte redzone bumps the 192-byte xa_node object size to 256 bytes.
-
-With args->sheaf_capacity left at 0, calculate_sheaf_capacity() sets the
-capacity to 28.  Every xarray_kmem_cache().sheaf(MAX_NODES_PER_INSERT, ...)
-call then takes the oversize sheaf slowpath instead of reusing per-CPU spare
-sheaves.
-
-Passing struct kmem_cache_args with .sheaf_capacity =3D RADIX_TREE_PRELOAD_=
-SIZE
-in radix_tree_init(), similar to maple_tree_init(), avoids this demotion.
-
-[ ... ]
-
-> @@ -645,34 +862,79 @@ fn replace(&mut self, new: *mut c_void) -> *mut c_v=
-oid {
->          old
->      }
-> =20
-> -    fn insert(&mut self, value: T) -> Result<*mut c_void, StoreError<T>>=
- {
-> +    fn insert(
-> +        &mut self,
-> +        value: T,
-> +        mut preload: Option<&mut XArraySheaf>,
-> +    ) -> Result<*mut c_void, StoreError<T>> {
->          build_assert!(
->              T::FOREIGN_ALIGN >=3D 4,
->              "pointers stored in XArray must be 4-byte aligned"
->          );
->          let new =3D T::into_foreign(value).cast();
-> =20
-> -        // SAFETY: `self.state` is a valid `xa_state` by the type invari=
-ant. By the same
-> -        // invariant, `self.state.xa` aliases the xarray reachable throu=
-gh `self.guard`,
-> -        // whose lock we hold. `new` came from `T::into_foreign`.
-> -        let old =3D unsafe { bindings::xas_store(&mut self.state, new) };
-> +        let result =3D loop {
-> +            // SAFETY: `self.state` is a valid `xa_state` by the type in=
-variant. By the same
-> +            // invariant, `self.state.xa` aliases the xarray reachable t=
-hrough `self.guard`,
-> +            // whose lock we hold. `new` came from `T::into_foreign`.
-> +            let old =3D unsafe { bindings::xas_store(&mut self.state, ne=
-w) };
-
-[ ... ]
-
-> +            unsafe { bindings::xas_clear_mark(&self.state, bindings::XA_=
-FREE_MARK) };
-> +
-> +            match self.status() {
-> +                Ok(()) =3D> break Ok(new),
-> +                Err(ENOMEM) =3D> {
-> +                    debug_assert!(self.state.xa_alloc.is_null());
-> +                    let node =3D match preload.as_mut().map(|sheaf| shea=
-f.alloc().ok_or(ENOMEM)) {
-> +                        None =3D> break Err(ENOMEM),
-> +                        Some(Err(e)) =3D> break Err(e),
-> +                        Some(Ok(node)) =3D> node,
-> +                    };
-> +
-> +                    let node =3D SBox::into_raw(node).cast::<bindings::x=
-a_node>();
-
-[ ... ]
-
-> +                    self.state.xa_alloc =3D node;
-> +
-> +                    // On allocation failure, `xas_store` leaves `XA_ERR=
-OR(-ENOMEM)` in
-> +                    // `self.state.xa_node`, which makes further operati=
-ons on the state fail
-> +                    // immediately without consuming `xa_alloc`. Reset t=
-he state so the retry
-> +                    // walks the tree again, as `xas_nomem` does.
-> +                    self.restart_at(self.state.xa_index);
-> +                    continue;
-> +                }
-> +                Err(e) =3D> break Err(e),
-> +            }
-> +        };
-
-[Severity: Medium]
-Can XArrayState::insert() avoid falling back to GFP_NOWAIT allocations and
-restarting from the root for every node when a preloaded sheaf is provided?
-
-Because self.state.xa_alloc starts as NULL even when preload is Some,
-xas_store() -> xas_alloc() tries kmem_cache_alloc_lru(..., GFP_NOWAIT) under
-xa->xa_lock before touching the sheaf, entering __pcs_replace_empty_main()
-whenever the per-CPU main sheaf is empty.
-
-Under memory pressure where GFP_NOWAIT fails, popping one node from the
-private sheaf does not refill SLUB, and xas_alloc() clears xas->xa_alloc
-after consuming it.  A multi-node insertion (up to 21 nodes on 64-bit) then
-repeats the SLUB/buddy slowpath and root restart per node under xa->xa_lock.
-
-bindings::xas_clear_mark() is also called on each ENOMEM iteration even
-though the store failed.
-
-Extending xas_alloc() to consume a preloaded sheaf or linked chain of nodes
-in xas->xa_alloc (as xas_split() does via parent) and moving xas_clear_mark=
-()
-into the Ok(()) branch would avoid both the repeated slowpaths and the
-quadratic tree restarts.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-xarray-ent=
-ry-send-v8-0-c04255faf9f8@kernel.org?part=3D8
+Sebastian
