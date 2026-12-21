@@ -1,128 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.77
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797856233;
-	b=EipMHRobqcjGfa7CWs6464L5mS9vEaMOaluiPnd96adOnz/EibPbStalBWsjpkWZYya/
-	 p/7AbWHveILIOR7OLl7tNjClOdXyBlqW/vWFGRLAbDAy9f2ipc2DnbFdeIa6wo5QIRn97
-	 OEeP/yRvBzWHCBxN2rK+mdXQM3/FHQrYMBewtM29aUPnoP36A1lQ1AHNpMcqpcOCVgO8w
-	 boYUEcs7/gO6ZeUCPGsokTJe4YU3Gl84CyFl+3TKtHZhrDFX4Kn6lUBmvYP+JxSp1aQop
-	 tl9WAt+3t7MsLyisl2rYpp8hnQ7o5GZn3t/RoRcatftoeng/g1iu3L94sLS16w7sa1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797856233;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=uB9cysCuiWB6gsqw43cwYs/4yFbeP+NtVN2J5F6LX2g=;
-	b=nxiKx7xZewgJ6ParlYUoljQ1QA61Dbdfkv7wVD39bOVCKxYB6ATxxIRYDbRLlmM42WvQ
-	 6mN7kC20DHcIAGaWr8cpbO98yp/IwU6Sr/TpLNDFVBspBIKE+RtCXHTweeuIFxOSFRzTs
-	 6GAgVL34/pjWBpcJ5VH0oTQ+Pz0YhhZIJgpjVx/bw1m2QllJhLAi6z6cotVi4m3rHoSvl
-	 JrMJFaOAYiZohB43FNxjdV1wn0yH9kYy+l3+/4QDxUWvX7LNPlOK7zFFQH4N8K59616k8
-	 2D+0EA2X9O7VRPJ/E89/TanLEWTBIZThHl2D1c9BUFv2uSqRDG5kMaiu/5+AG8Lz1RA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=gGDFDq1Q;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=m64bdM5b;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.77
-Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797857714;
+	b=Mov0PRRyhLyM4GFJzhcbeVeMsp4jK2VO3UNMjhJpz9+15W9TdfqeUyb6Gr/eyYJc215/
+	 V34Qfw3eSM+6H0vnTwpTqJNRebGVlBBzTMQMMb4Z6dARe76Z0WbnnqK8rMHLQ92eNOEEs
+	 nPhMrVRjmZGld/A8/DNFvnh0lH3CsAi77KxAK01dfaSUodhNJct3o5WAGWgJeORXZLanu
+	 49MPWP1tcku4XZkLvb6TlopYbGeacf6EW3VQ9mOtSoRhxd+NH5Q7H/j+wC5GfC3X9O4wW
+	 wHUHBncmQsdVxQq2h93dcnd90bkgNki8NZR+JyUJmp9siDwU3R+vFSAPvJ8rqkTF+PQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797857714;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YRRv4tuss8m2Nx5h3gWBhh49zRC/zg5YmYrtnlF1Y8Q=;
+	b=BMQbggsLp8EI6jVP7Wk8fFg7sbOEt9jdskV4ZNaN6unHgyE3pAdq89oMuTffVNcEL4xK
+	 oW78E+uH29hONWs9/SaAFpjY5Q0QTg9+1Kwg9QwxT+GSyJzhGu3SsujOxL7wH2uOKeSwb
+	 hCrPfgoHoU76Gmur5Q98m6LAhimBjEYwrfL2NGgVIYpA8y3GLM4a6m/Jfet0g3k0ksVK2
+	 QMyjMqxMZTeVPhZHKQiD7UILSSJ4vwE5323PI3lWW7mKYT+tWBErSHIVHCpJxlWyrN+8X
+	 Nlc7v3bb7FrOnAJermDe3SQ1knf8xHx3V38md97zkhZ1yUrxK92iIrj9QsKcr2uCgCw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wD6tE/VA";
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC935606A332
-	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 12:30:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC935606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DDF0606A31A
+	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 12:55:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DDF0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=gGDFDq1Q;
-	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=m64bdM5b
-Received: from pps.filterd (m0516787.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBTNNm1011667;
-	Mon, 21 Dec 2026 07:30:24 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=uB9cysCuiWB6gsqw43cwYs/4yFbeP+NtVN2J5F6LX2g=; b=gGDFDq1
-	QdciAJtPrfc6SZfrC7YfutEdeAepQ+n/HHLaWOAgeQq2p3W3mYFWMOSwXsHfdH8s
-	MRRDCnLtItr+VzNo06O7P/o55ro2p2Ybkyy7oZIF3fH0chONijiL6yniYvqdOLoj
-	GuptZvaInrnTioeJW9OWhAMV+VypLbJFfPRRW2GMesXIIE19H61nsPzhBweKd5Si
-	jNIwBusKjLvQXy7fY+Jq2YXJaCBeEPvLY4cQ9B2uzuuEQ1W4N3V4L12TJod3kMcL
-	nJNu15kYenT0VuKpW4K91l2sOxwra+h6eV40+ExJgvXc54FPFpzeu/iBCLEc+SV8
-	A0OnFMONf2Z3NEA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=uB9cy
-	sCuiWB6gsqw43cwYs/4yFbeP+NtVN2J5F6LX2g=; b=m64bdM5bX2OZtZ6MwLwPt
-	nip+WoCn+AMii1aKaJvx9HHOPAcYSTGamcLQYGfTXzlc/dvE1O3KcbTYgAH9Vl19
-	POLi+7ww+laECuAH7beQYU5Wuu94dqJKXdRXrgnrKFWQFphJ9ygXVbdDm/fw9RVG
-	b6szDWdDSbJuSMxaC/rRe0lv8iur4K4voRKUxI2TpnLAJFNybdzsrhttUQjxg/b/
-	dm/BgdHC1CNqLYEProqN9nE+CRQdpgqwddGwKrNeoYbuAm+NFEtxZZnndufgmT65
-	PeFppEQiF8gGNp/9XijneE/La7ZEWxNDBVal5V4i1lsscu9kWZxyd8QpI5og1GkS
-	w==
-Received: from ch4pr04cu002.outbound.protection.outlook.com (mail-northcentralusazon11013070.outbound.protection.outlook.com [40.107.201.70])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jpc4mwea8-2
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 07:30:23 -0500 (EST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=G3Cf6Um/jtLaunJH5AU4qN6I7BJZ4pFE47yJ1CaHUdky5l3LXQXSoUscFD/D6ZggTZ94h8TPoK5LgAK3pDnEvG7dFEeKqpgIM1PvYI69DjaGz/623dy4QUaNkKjxnMXrtAKjR/E/5m8/TG7v6Qr5kxFIQfele3w7rrN56SqY2sy8vXYeliSm+E0Cx/sEngCpH0B6Rei0Rcu8c0493/xsDemG/eT+y2ij+TueIn/TXzMdNHLzdcNpy5laOBBqj2GS0MHgjRWjZakYNBrC3AS/P9t5tPGABr6mXTTgf+TdWuuoJSWT9wcbk18CWlT2wDy5Ch9SRb6fSLNWKrLAEdIY2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uB9cysCuiWB6gsqw43cwYs/4yFbeP+NtVN2J5F6LX2g=;
- b=Mcb+Lciny6mF8wjjTVi1VXK4XsMkaFbY7qPPIwemUuZ2Cwps5VSptGFdmTfCDYsFdrJYIbn7HSWY+zxW0kSQWjgMlDUIAfgjkHMevaqEkzA/7bEgzjytmCNKVFOY22SyXQ/5af4qv+nt7q6rtn9ENa8E7+/A2QqXXJaZD4BbUgu1XXXbVwQcCL98WFC+iwcgzurJC0DeQWsziqdHMSJj3OUa0WrBnrapnV0/hhZ/yLfjBgAa1JD7rKd7N7HchmdUwhDoNgpZ3sJOeYHMQhn9WUBtjKIrvfQgyg6GVuboP3PVzQamCXJa7GQEnCMLjR1WkpSaE529sHdydz9HYoHFUw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=analog.com; dmarc=pass action=none header.from=analog.com;
- dkim=pass header.d=analog.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=analog.com;
-Received: from BN9PR03MB5977.namprd03.prod.outlook.com (2603:10b6:408:132::11)
- by BL1PR03MB6071.namprd03.prod.outlook.com (2603:10b6:208:31b::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Mon, 21 Dec
- 2026 12:30:20 +0000
-Received: from BN9PR03MB5977.namprd03.prod.outlook.com
- ([fe80::9687:b756:5de3:28f3]) by BN9PR03MB5977.namprd03.prod.outlook.com
- ([fe80::9687:b756:5de3:28f3%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 12:30:20 +0000
-Date: Mon, 21 Dec 2026 13:30:17 +0100
-From: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-        Clark Williams <clrkwllms@kernel.org>,
-        Steven Rostedt <rostedt@goodmis.org>,
-        Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin@pqrs.dk>,
-        Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-        Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
- chip lock
-Message-ID: <aykbinbZmA-XUefF@analog.com>
-References: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
- <20261221104157.h6xlZXrT@linutronix.de>
- <aykVh8J11xxxQ1zX@analog.com>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <aykVh8J11xxxQ1zX@analog.com>
-X-ClientProxiedBy: AS4P189CA0012.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:20b:5d7::15) To BN9PR03MB5977.namprd03.prod.outlook.com
- (2603:10b6:408:132::11)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wD6tE/VA
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386bd881d39so8860938eec.1
+        for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 04:55:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797857713; x=1798462513; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YRRv4tuss8m2Nx5h3gWBhh49zRC/zg5YmYrtnlF1Y8Q=;
+        b=wD6tE/VAvlj86y9NB9pgw4fJVha378GDm892C/p4ChQiD3Qkzts1Fau5Ml9j6cl1eC
+         FLh21vNsMmJLrw0pchSDEgA/Cfebi3nadoz/JL1K/dAMJulMY6Oj3x+SmxWRA5luigMG
+         l4KkzvEZjs41YobZTEK+nAeEdykCtd5wlqGoeNdrcnhPsjdpMCVuxdEM2WbOryrSOmFz
+         cq/CTGxb0ejqgjPRUlL/RMgmIxYfU0qInkNC7fqujZs6dIg4uR1c3mYHXWiPwiRqHEZL
+         hGdj+fyriWbUaeG4Q/Qrb5Rs2Lgx0tUREdiOoYheqY/XIutYRjmQumDR4tn4kORwjdIz
+         weyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797857713; x=1798462513;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=YRRv4tuss8m2Nx5h3gWBhh49zRC/zg5YmYrtnlF1Y8Q=;
+        b=h2nv+mgHVVxc1CWWzRpzJ1jhAuTaEllHriiQp/bn1zVT1Pvgf2qatZSBuTtJtalicC
+         hLPMtbGBSeZ2TogXdS2eGtXYon6w+tOYJJMoojm884SyH9V6EERIb6Agcz6Aza7MzDVn
+         PIONQB+8Of/s9+g8LzNmxT85wvTnJj8Dqpq4TdGHjxGhwlYl5lsbYd30RxLTmx0qMFR8
+         JyyfWEQ2rPrNCp/3/C+eVDRt4v+HvJ4fncDptRpQ3RWrWlONuEfBIrn+3JIWOnuM8pki
+         pc8kEIEPmAFMQiAwXkOYYY448vdiB7CjOdFcMHB3vNH8VHXNI00LMam4C1lnW1TOmFh3
+         SdIw==
+X-Forwarded-Encrypted: i=1; AL+hErEJgZVM7IjHg+5+bX4YTXReYvasqi52lp6IxCYLsqcJzUbxEvipmgk2q963/7tEWtlpnSGSmyE3XTKmcn6dtw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEsKDWMkW+uAho2eHaPy1uoQGIRjonhTx0u5m5WiAlD++/uD6DZ
+	ZpJOLlp7Mxlhtuyj2T2fsx+1nAuqBAlF1OV1HP6Ew0ZYWJ1mjYs3JFLk
+X-Gm-Gg: AZFdTZek4SyPu/jWYmIINz5jnF1rI5mBK/xZNh1nPheMlAOQLzi7DymG/GE1W1sE9wF
+	yfE2BB+YnebFVFDHwRDFY0rGA0uE6xscehFC/yHUK7i3w4ByuzoKIWdYKfEtATyVU+6GXQKiOQI
+	0fN/9u0dnLmYGRvydyYTjucQTTA0NizaAsqSeaYwZaMEEVTMgFr3K8Pm3JM4KkuCwmMvKveyKJr
+	lCPX15fnWuyDUE+19qb3RK+695PREiqOFVDgBD5N6EjIRLuzF8+UFfNyZA2EKeS0Y5RcNWsQ+bD
+	4FK9cVzAcf9P6KApoQQNlVZU3da6HXNLhp3mL0Q9sFgTppEcg4xxk4BuMVNeFBQKeWLrlG569GE
+	HNz+XznFXlsHZumJyPJqWLyN/Ter5l326IPuroIe6WhMb5BtSDbA0hKXo/+8HAG15idH82BA3FE
+	tef1D0p8JPGKIShgM2DJLGzWbITtLcJBBgjzlA+GPvIWQXiPNAMNqYWn59dztDJwcBP9J/Dknvy
+	O5ongz6kllXcK9FR5MYhlGILxUPX86OgBS1D9bNweUqloUDCwtUCYBdvQCsUbFeVAD/gI6A8qnV
+	yFHc/wUoTWC6LARaiV4KxgFGG7QfebG9YAkbor+t5wlL8Ruy6Nd4hkMvtCvZcL3Dknyz3dqgW/A
+	//039k6eHXOFPmE1Z1fUl8kQssD4X0BxyLmi9mbU5fEQ=
+X-Received: by 2002:a05:7300:220b:b0:386:bb1a:bd09 with SMTP id 5a478bee46e88-38a9cf769fcmr10430089eec.12.1797857712802;
+        Mon, 21 Dec 2026 04:55:12 -0800 (PST)
+Received: from li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com ([49.207.201.152])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3c46ccsm24271304eec.28.2026.12.21.04.55.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 04:55:12 -0800 (PST)
+From: "Mukesh Kumar Chaurasiya (IBM)" <mkchauras@gmail.com>
+To: maddy@linux.ibm.com,
+	mpe@ellerman.id.au,
+	npiggin@gmail.com,
+	chleroy@kernel.org,
+	ritesh.list@gmail.com,
+	sshegde@linux.ibm.com,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	mkchauras@gmail.com,
+	msuchanek@suse.de,
+	atrajeev@linux.ibm.com,
+	renzo@cs.unibo.it,
+	agordeev@linux.ibm.com,
+	bwiedemann@suse.de,
+	mchauras@linux.ibm.com,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH V3] powerpc: Support for generic TIF bits
+Date: Mon, 21 Dec 2026 18:25:02 +0530
+Message-ID: <20261221125502.609880-1-mkchauras@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -132,107 +110,164 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN9PR03MB5977:EE_|BL1PR03MB6071:EE_
-X-MS-Office365-Filtering-Correlation-Id: 509a8969-4e71-4d1d-8ec0-08df5f5e2d49
-X-LD-Processed: eaa689b4-8f87-40e0-9c6f-7228de4d754a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
- BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|22082099003|10067099003|261026140227099003|261022105027099003|261009223027099003|261026121527099003|261028144727099003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
- JnAmIZmsVEZcrtHiiBG/WP9bsH2dyC+JuPun26id5cJulAbBcehPVyaXOjbgz7Ak6MfO927/9QQUwohFMewH4Gg4j+AFLp0JXvrBgiDm8/LgEtSDZ6yxx4CWju0U2DYfOzGHe3GJaScES1+oF2KAzNrVQDiIGRsGgqlmoWEDxbJE9tseMPChEgzfSURTLdRRvugcKP2ewGRiHyrRDe/I/l2jQ4fs79K107+SOWJ2wQAyHAlTAKbTiX9+A+15tiVE8lK4wfPHAJ2pWA+xUrOnnmc14Oos2x5sh4T2TOcW31g/F1DfBD16wWzAZJyjD4n1FCJl0VQ2yDzpFcYGT77zAOxf8n1GTANUlxqlDJyFPzTjkxy7u1xVY3yuVZVkEAajWtuPKGfBHuOU90rriI4bAlisai8VxpsHAOmfZCAdtVOuaQ+tAl4TsNmelGLUudBeZP2Kpxips9pfMj9QeVujGHlztSu7Qj+RQSOy2NWUj/zLULMyL+yObYHrvC4Oj1GnDlVH9EOrWXUXhIdOUtMAJ7dv57W26BgzZvUt2ugJYAZkwKKK/JOoo8PPWAXXP3NAbDRKkMNFpHVXXycKvqYC9+cBzwFXr3kGYji55qlD8LBQ/w98OYmov9mRWao8siAmgv3UaGq+0K4jJ5e1O9ZyTcGiCfaKnyBM/i2dnt+6Ti0=
-X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN9PR03MB5977.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(261026140227099003)(261022105027099003)(261009223027099003)(261026121527099003)(261028144727099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
- =?utf-8?B?OVB4Y1hVNGp2T1A0K3JMdklXSWpUWXpKOXAxc2taa0hLeXVIbWZFdWlkY0dO?=
- =?utf-8?B?bUM1b3B6TWlDWmE0Z3J0VFdUaU9TeEIwSUF4Q2x6UzFZV05nN2tCVGNNeklS?=
- =?utf-8?B?eHpYUTRxYTVGNDhBdmlZbEFPRmF6d2xwRnhnaVpxeUpzTWxxTm5HU0tXRlB6?=
- =?utf-8?B?aXhUbGVITEVsZjRaeTJLMGF5MEdnVjdMVFF2ZnZuYVdpVGVwcnE1UllvRmNJ?=
- =?utf-8?B?QnBOK2hLeGVHeVQxMzQvblJuUzV0bHE5dS83cy8vZFI1VmZtODhFeG1KbGNa?=
- =?utf-8?B?Y2Q0akhLWFhNRFFvSTNnaXZwMUdiMWxTZ1h1bHhFSnR5NzUrOE00SGRPa01y?=
- =?utf-8?B?Q1pWK1Z2aGJjL09Od0Rub0VnbE5DN215bjIwZGhud05nY3NsZmxkYVFJQlBP?=
- =?utf-8?B?UXkvc1VNMjlkaWNVUFkwWWJzZlAvWGJzLzlETW5VNzZNN25pbWt3eDJYWElw?=
- =?utf-8?B?SXRocUdRQ2hxcWl6L0ZxTVZMbnhSdVUvY1p1MEhLSlR0ZG9US1JhSzRmcFFh?=
- =?utf-8?B?OTlhb1B4SWhyTERyVlpNVXFkYTJaaUp1RzVqTkZERTdhblJ0Sm1Uc0x6ZGVW?=
- =?utf-8?B?ZDJDNHhGVTJURmdEYjY0bUlBZTdTMEpWNURVZG1tT3d6d0Z4Tmw0QkNmWERR?=
- =?utf-8?B?aWpCY1JFdERMQmJWdXVEbEdTRXRTOExBREFvMlZ2aGpmSEdqQTFLV1N4Vjk1?=
- =?utf-8?B?M3lCQTdkSGZqaHJxQ2Z0cXNvb0F2emRoUlF3QW5GZVZkcG1SdXlydmpleE5v?=
- =?utf-8?B?ZmxvN0NkSGQxbndTUFc3SEluSnFSeW5FRnY3NjdDTlFaR1FXOWxKaVMxRjc1?=
- =?utf-8?B?ODliSzYrRmpBRkR2bEVCVG1tWTA0SC9mZ0I4bmViOU5SL0NvaDIvaXFXUXFm?=
- =?utf-8?B?NDlqTUdvMmJsVlh3UTUybndQY0FpUVVhQWhXaE03a1hhdm1qa3hwbFBtODBs?=
- =?utf-8?B?SndIRkxHYjBpSWdJUURNRjg3TEpXUEtscHJaNTZSTWU4VEFUNk1EK3daYzF4?=
- =?utf-8?B?MlRHVCsvQkZ0Q01QWW1rdCtKdE9WanpxZTJzNFBiTnpINXY4bC91VHFZSFpW?=
- =?utf-8?B?OUdvcVNJSHpGQytzcUVyYzRiQUtjV012YThkbG81RE1tLzNRRzV1UGlaWGpG?=
- =?utf-8?B?RHgxbzVvanZTSGRWQlpiblpSNEVrcjZJaGVKWGVoaytSOGd0V1VvZUI1aFQz?=
- =?utf-8?B?c2tDeWRpZUVnRk0wSm92U2M5RFpOQUh4YTlsTG1LS0s4Qk8zUDZ0b2ZxUDFz?=
- =?utf-8?B?NHZWMUxOUUxsUURoQzhvUXg0QkxEQnU1Wmg4UWVFc0p4ZXFubU1OZk13eWM3?=
- =?utf-8?B?UEUvakFETTFyTVdra3ZoU3VZUFFZa0tvaS9qTEJMTXVHamg4VHVxbWdrV1dU?=
- =?utf-8?B?K0pqNFhuZjU1elU0NE56aWtrcFpPVjVhWlpGcGlSeWU3TXVGVDNwZ2hHQzZj?=
- =?utf-8?B?V2pFeVdPa3ZmWlBYTUQ4ZFF0RUwxNmtWR0xMVWdXNGFtME9IcEkyekpsNVlH?=
- =?utf-8?B?ZEI2U1FDdHdob250d2J3TmVUKzBpMGZQclZiTnhOS25JNHB5NGVkNGRpamFz?=
- =?utf-8?B?ZnU0emNqMWxrdVRQODJDRjhhL2RXN1JFc2xpZjZPRHFsWkhxTlkvUWphbTdB?=
- =?utf-8?B?cDdRdVFIekF1L0g4RU1oemJIVlcrYldBUnpXNnpNNHlPZlgzSDdBRUEvWTZx?=
- =?utf-8?B?WVJ0TVM2TXd6blhHMno2TTZISEVXMnFsVjQvaDNFUHBtVU00eXU0YTFoWGdP?=
- =?utf-8?B?MGxMeURpSEtzN2hUVDROdjlOanFERTJER1dCNVRWWk5McU5odnNUYm5GbTF0?=
- =?utf-8?B?RmR3cThtRVJWUGExNUJabTVWTHNhRHNpMWxoWnJxclNURHJqamwza2tOZ084?=
- =?utf-8?B?YjFFQXh3Uk1xUk5zWlNESGEwVmlQNFNuZVkrRXk3MkQzUVVLVzlKL2VmUW1k?=
- =?utf-8?B?Rm1UMEhTaVB1bkNvTWdaaEMvSHpHNnRzdjBWVzlrRzhUa0liYnpIZEk2UVBy?=
- =?utf-8?B?QnJWUlVhOEdLek5reVNaZElIZnhTMVNSV3hnV3lsNmRXNXFtejUwampVRXE5?=
- =?utf-8?B?RU01eWxpbU9Qb3A2a29qTktPdTNoWmF0R2h5UCtCNjZaZWxMTUxHcGcwOGxH?=
- =?utf-8?B?c1NFZDRxN3c3YUpZdDFBc09tdjZLRU91UUFoT250SzJxa3BhTlkxTmFnRUFU?=
- =?utf-8?B?WE5NdWJjd200MUlPTSs3Qndiekdpcis0eFMxdWZ4OUFZem5ra2M4eDFhQnVH?=
- =?utf-8?B?Uk1UdXlpTkErdmNGN0RoQmFiYmgvODhHd25mRUsxN0MyWFVvLzFoakhFUS9M?=
- =?utf-8?B?WkhzcUpvWTZUeDdTYlI1TFp3NTJmd0Y4T0xTU0phanFjWllqZHU3UT09?=
-X-Exchange-RoutingPolicyChecked:
-	DtXw89W0pL4nWDtZ4NzAsMZAGOS9OmBnAatXgNpwUY+v+Lo0Wr1navjgxP8+gcX5dXydXhscy8Of2X8DLNStrWvWrDIxJ6ounb4/sbUKVrMm9HClXLjevShZ8lhE/rdBrCfunDfo6o2tcNym0yHIqowPmyAULEcPKmYJYxNYDQFdDmNkBydoAMlewYJ7C7kWV5Cl4XDp7Lm0zjQCIv9x/OWKuNl/v11qZc3mRy1dZ5UyIJeQPIjaMlm5f+GZCJKC1uBcNw91lucjTD8M1WmWIP4SD9FRiEePSAsxgYuubwnl6EgoJjTIRLt8oT35WYFT6XtWKbVGCERFH4gD1ZfFvQ==
-X-OriginatorOrg: analog.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 509a8969-4e71-4d1d-8ec0-08df5f5e2d49
-X-MS-Exchange-CrossTenant-AuthSource: BN9PR03MB5977.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 12:30:20.2188
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: eaa689b4-8f87-40e0-9c6f-7228de4d754a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EwQpqA4ua+r5HyhKnNH40nUQTNsqJKJtPuxgZ7q5UY4IkHwbVG5JM1AiIi8Sn/sCJHR67LgR2BTTpR+T5PSK6V+MOp6qdUeUbDAj12Wmqxw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR03MB6071
-X-Authority-Analysis: v=2.4 cv=YdUodARf c=1 sm=1 tr=0 ts=6b291bdf cx=c_pps
- a=TIrfisv4RLRSz7TGcqIxpA==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22 a=OmVn7CZJonkx5R5zMQLL:22
- a=q5erDPdlwyRtk-jmaagA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=QYH75iMubAgA:10
-X-Proofpoint-ORIG-GUID: cjvbTirFKjwXR4KidLw5M20hoebygYVY
-X-Proofpoint-GUID: cjvbTirFKjwXR4KidLw5M20hoebygYVY
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfXzI2BrYYsiFWJ
- q/AjxI7WhrwodPsp5a63+b3j8gFw2iiiVctBO5C1vLxzT5tosoUQK8gQrWk1D0+29ZXhbVXRtzK
- TUxagCG1OIJhAug/v5Ks7MLb2C9uctbi/ALc5Zm92I+rATDseI19
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfX5xJtW2QjhfqS
- xPbb1p70Nqv0rT3cIp8aybkuSkfxl2jhhj4k77/nCHdRqPSXDTPmpbTIiC/dvgTQWnX6UROafGu
- FsZMznX9nAzlRHYV/E2Tf2TCqWW6/lAHACzCUQFu685J4WcvQ+LR7TTKTNCqyvrCbDVVDUNKIBv
- w167L7D1ojJ/6LtxuZj3EC+TjdX9B/V0ycyyxf/WI6ADFU9fqB2mxaXYR5MYb5qR191ac9l00QE
- bxlaGTkqenACJDVZozK3jltT0Aw8N/SrecgwiJl4Eiusq6SWuAiv6b5+Q6N8mbDpvpXzAz3vxxg
- 2Ksc+JE/pVg612Ep++P9sNGUboQPxZX4uVbN4nt7xmKr5wvJebHcwwZNZGUip0k7PK/lkIxItY2
- CPOQN59aXDibL9+1X2wHXHECsS3QPmPrPrzE77aMbtlOajEFWWkZ4kt+tJMZGncW9ANdJtOcHhy
- ZJ7rQ5RqK/WVNXBCjDQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 malwarescore=0 bulkscore=0 adultscore=0
- suspectscore=0 priorityscore=1501 lowpriorityscore=0 clxscore=1015
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210031
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 01:16:17PM +0100, Alvin Šipraga wrote:
-> And this patch is about the _might_sleep() path not disabling IRQs at
-> the PWM core level, and getting preempted by the _atomic() path. The
+powerpc already uses GENERIC_ENTRY for the irq entry/exit path.  That
+means the generic entry code handles all the arch-independent
+thread_info flags (TIF_SIGPENDING, TIF_NOTIFY_RESUME, TIF_NOTIFY_SIGNAL,
+TIF_NEED_RESCHED, TIF_NEED_RESCHED_LAZY, TIF_UPROBE, TIF_PATCH_PENDING,
+TIF_MEMDIE, TIF_RSEQ, TIF_HRTIMER_REARM, TIF_USER_RETURN_NOTIFY) on
+behalf of the arch.  The only remaining blocker was that powerpc defined
+its own bit numbers for those flags, which conflicted with the layout
+required by the common header include/asm-generic/thread_info_tif.h.
 
-Sorry - s/preempted/interrupted/ - to be precise...
+This patch selects HAVE_GENERIC_TIF_BITS and switches powerpc's
+thread_info.h over to include <asm-generic/thread_info_tif.h> for the
+arch-independent bits, using HAVE_TIF_NEED_RESCHED_LAZY to opt in to
+the lazy-preemption flag.  The powerpc-private bits (TIF_RESTORE_TM,
+TIF_SINGLESTEP, TIF_RESTOREALL, TIF_NOERROR, TIF_EMULATE_STACK_STORE,
+TIF_ELF2ABI, TIF_POLLING_NRFLAG, TIF_32BIT, TIF_SYSCALL_RET) are
+renumbered to start at bit 16, which is the reserved range for arch use.
 
-> non_block start/end section is for the PWM drivers' ops, which AFAICT
-> are well behaved and don't block. Or have I misunderstood your comment?
+Enabling HAVE_GENERIC_TIF_BITS unlocks the following features that were
+previously unavailable on powerpc because their Kconfig dependencies
+could not be satisfied:
+
+  1. RSEQ_SLICE_EXTENSION (CONFIG_RSEQ_SLICE_EXTENSION)
+     Allows userspace to register an RSEQ critical section and request
+     a limited time-slice extension when the task is about to be
+     preempted.  The kernel grants the extension (via the RSEQ shared
+     data ABI) so the critical section can complete, avoiding the
+     thundering-herd problem where many threads spin on the same
+     lock/resource after a preemption.  This feature requires a
+     dedicated TIF_RSEQ bit, which only exists when HAVE_GENERIC_TIF_BITS
+     is set.  Depends on: RSEQ && HIGH_RES_TIMERS && GENERIC_ENTRY &&
+     HAVE_GENERIC_TIF_BITS.
+
+  2. HRTIMER_REARM_DEFERRED (CONFIG_HRTIMER_REARM_DEFERRED)
+     Defers re-arming of the hrtimer interrupt to the return-to-user
+     path, using the dedicated TIF_HRTIMER_REARM bit.  This avoids
+     redundant hrtimer_interrupt() invocations within the same tick
+     period and reduces latency jitter for high-resolution timer users
+     (e.g., PREEMPT_RT workloads, audio, real-time tasks).  Depends on:
+     GENERIC_ENTRY && HAVE_GENERIC_TIF_BITS && HIGH_RES_TIMERS &&
+     SCHED_HRTICK.
+
+  3. Dedicated TIF_RSEQ flag (fast-path RSEQ handling)
+     Without HAVE_GENERIC_TIF_BITS, TIF_RSEQ falls back to aliasing
+     TIF_NOTIFY_RESUME, forcing the generic entry slow-path to run on
+     every return-to-user for all RSEQ-registered threads.  With the
+     dedicated bit, the fast path can skip RSEQ work unless the flag
+     is actually set, reducing overhead in the common case.
+
+  4. TIF_USER_RETURN_NOTIFY
+     The generic bit for the user-return-notifier subsystem
+     (kernel/user-return-notifier.c).  Used by KVM on x86 to lazily
+     restore guest MSRs; having the generic bit available means future
+     powerpc KVM work can use the same infrastructure.
+
+The arch-specific bits that do not exist in the generic header retain
+their private numbering in the powerpc-reserved range (bits 16+), so
+no existing powerpc functionality is affected.
+
+Tested on powerpc (POWER11 pSeries CONFIG_RSEQ=y +
+CONFIG_RSEQ_SLICE_EXTENSION=y + CONFIG_HRTIMER_REARM_DEFERRED=y):
+
+  * tools/testing/selftests/rseq/ -- all tests pass (basic_test,
+    param_test, basic_percpu_ops_test, syscall_errors_test,
+    slice_test via run_timeslice_test.sh)
+  * tools/testing/selftests/timers/hrtimer-rearm.sh -- deferred=1
+    events observed; no new dmesg warnings
+  * Boot and basic workload testing shows no regression
+
+Signed-off-by: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
+---
+This patch is applicabe on powerpc/next-test
+
+Changelog:
+V2 -> V3:
+ - Rebased to latest powerpc/next-test
+V2: https://lore.kernel.org/all/20261027074710.129819-1-mkchauras@gmail.com/
+
+V1 -> V2:
+ - Commit message updated
+V1: https://lore.kernel.org/all/20261021144453.232372-2-mkchauras@gmail.com/
+
+ arch/powerpc/Kconfig                   |  1 +
+ arch/powerpc/include/asm/thread_info.h | 34 +++++++++-----------------
+ 2 files changed, 12 insertions(+), 23 deletions(-)
+
+diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
+index c3b6cd655606..46e4b8398aa4 100644
+--- a/arch/powerpc/Kconfig
++++ b/arch/powerpc/Kconfig
+@@ -255,6 +255,7 @@ config PPC
+ 	select HAVE_FUNCTION_GRAPH_TRACER
+ 	select HAVE_FUNCTION_TRACER		if !COMPILE_TEST && (PPC64 || (PPC32 && CC_IS_GCC))
+ 	select HAVE_GCC_PLUGINS
++	select HAVE_GENERIC_TIF_BITS
+ 	select HAVE_HARDLOCKUP_DETECTOR_ARCH	if PPC_BOOK3S_64 && SMP
+ 	select HAVE_HARDLOCKUP_DETECTOR_PERF	if PERF_EVENTS && HAVE_PERF_EVENTS_NMI
+ 	select HAVE_HW_BREAKPOINT		if PERF_EVENTS && (PPC_BOOK3S || PPC_8xx)
+diff --git a/arch/powerpc/include/asm/thread_info.h b/arch/powerpc/include/asm/thread_info.h
+index 8ea422efcff3..93e9e03a6454 100644
+--- a/arch/powerpc/include/asm/thread_info.h
++++ b/arch/powerpc/include/asm/thread_info.h
+@@ -93,43 +93,31 @@ void arch_setup_new_exec(void);
+ 
+ #endif /* __ASSEMBLER__ */
+ 
++#define HAVE_TIF_NEED_RESCHED_LAZY
++
++#include <asm-generic/thread_info_tif.h>
+ /*
+  * thread information flag bit numbers
+  */
+-#define TIF_SIGPENDING		1	/* signal pending */
+-#define TIF_NEED_RESCHED	2	/* rescheduling necessary */
+-#define TIF_NOTIFY_SIGNAL	3	/* signal notifications exist */
+-#define TIF_RESTORE_TM		5	/* need to restore TM FP/VEC/VSX */
+-#define TIF_PATCH_PENDING	6	/* pending live patching update */
+-#define TIF_SINGLESTEP		8	/* singlestepping active */
+-#define TIF_NEED_RESCHED_LAZY	9       /* Scheduler driven lazy preemption */
+-#define TIF_RESTOREALL		11	/* Restore all regs (implies NOERROR) */
+-#define TIF_NOERROR		12	/* Force successful syscall return */
+-#define TIF_NOTIFY_RESUME	13	/* callback before returning to user */
+-#define TIF_UPROBE		14	/* breakpointed or single-stepping */
+-#define TIF_EMULATE_STACK_STORE	16	/* Is an instruction emulation
++#define TIF_RESTORE_TM		16	/* need to restore TM FP/VEC/VSX */
++#define TIF_SINGLESTEP		17	/* singlestepping active */
++#define TIF_RESTOREALL		18	/* Restore all regs (implies NOERROR) */
++#define TIF_NOERROR		19	/* Force successful syscall return */
++#define TIF_EMULATE_STACK_STORE	20	/* Is an instruction emulation
+ 						for stack store? */
+-#define TIF_MEMDIE		17	/* is terminating due to OOM killer */
+ #if defined(CONFIG_PPC64)
+-#define TIF_ELF2ABI		18	/* function descriptors must die! */
++#define TIF_ELF2ABI		21	/* function descriptors must die! */
+ #endif
+-#define TIF_POLLING_NRFLAG	19	/* true if poll_idle() is polling TIF_NEED_RESCHED */
+-#define TIF_32BIT		20	/* 32 bit binary */
++#define TIF_POLLING_NRFLAG	22	/* true if poll_idle() is polling TIF_NEED_RESCHED */
++#define TIF_32BIT		23	/* 32 bit binary */
+ 
+ /* as above, but as bit values */
+-#define _TIF_SIGPENDING		(1<<TIF_SIGPENDING)
+-#define _TIF_NEED_RESCHED	(1<<TIF_NEED_RESCHED)
+-#define _TIF_NEED_RESCHED_LAZY	(1<<TIF_NEED_RESCHED_LAZY)
+-#define _TIF_NOTIFY_SIGNAL	(1<<TIF_NOTIFY_SIGNAL)
+ #define _TIF_POLLING_NRFLAG	(1<<TIF_POLLING_NRFLAG)
+ #define _TIF_32BIT		(1<<TIF_32BIT)
+ #define _TIF_RESTORE_TM		(1<<TIF_RESTORE_TM)
+-#define _TIF_PATCH_PENDING	(1<<TIF_PATCH_PENDING)
+ #define _TIF_SINGLESTEP		(1<<TIF_SINGLESTEP)
+ #define _TIF_RESTOREALL		(1<<TIF_RESTOREALL)
+ #define _TIF_NOERROR		(1<<TIF_NOERROR)
+-#define _TIF_NOTIFY_RESUME	(1<<TIF_NOTIFY_RESUME)
+-#define _TIF_UPROBE		(1<<TIF_UPROBE)
+ #define _TIF_EMULATE_STACK_STORE	(1<<TIF_EMULATE_STACK_STORE)
+ 
+ #define _TIF_USER_WORK_MASK	(_TIF_SIGPENDING | _TIF_NEED_RESCHED | \
+-- 
+2.56.1
+
