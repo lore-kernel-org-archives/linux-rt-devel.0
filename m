@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862858;
-	b=YybyX2ToeZYO1sovyQPN6VXCwTgxzCBYILm8iob/jlU1HgCkNT/bhifoiR/TcM209zYc
-	 wrIRYi3ZRDZuvMrSiJzDwoSdNWq5t6U8X/fu0acPdWk3g819QrmNAoJ+i7nEgv4IR9rSC
-	 rZftM2M4jpb43VCXJYKdzs9Yi4sw+1jwoHKUqVtpzbHQQkkLEBjAuhF6xdOS5CNR3/wuY
-	 vAOwtrcIF7p2lnGJ5zI/Af/c4w7UvyEuKVGebkkvfNUYJu6fgP3e8UDkp12zjSknoFWsW
-	 HUF9HLFU7dbpqS+wCtIi7fN3pZJj+yzURpG/UqTP5mTxHPHD2ilX9Bobudr2xY1ponQ==
+	t=1797863574;
+	b=byHEUkQrWdV5/Rhnvkpbs5Guoq2l0SU6mcv/nabGTn6fao/upPbhyHjvtJpl5RzLMixl
+	 t6v9g1cAKRqFAKmgpzvXL6xX6J+o91irmSZ8nY2Mjru8WwVYSlJ6nuP7tasD2bVHLs5yo
+	 BVcExBSQGs8aLtpBsC/jaUj3fyL4kvoROxUTfTwZ+DnD/FEaen/WDlaL4CPc9zXt9rXn7
+	 enK8FQ81LIkLiRwRvAIQnyKhwrRCs+spO15a7ZEuKg+Q53HGw9iWANJwH3qX2TFEecfoi
+	 yuC29C3R2mL3cP3cUifOd1jgRG2EkX4LrmTQLGGryBoW3CXQ/JmAzsNH8I4Fn5POnjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863574;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=3V46Y/W08iy5u0xYG1dGomVDpMEHKajDt4rZnrlNHDg=;
-	b=30zopvrkwG04tvKhaF9+VupwPZNG80z0dZu+hqhOl0pVB2Y5HIBo7SBnYogP0WQd4k3z
-	 0muTbgUp8fL9R8EyMaiCg2rsPaoQaNVoGiCKxUKmdmaGMFc6SNOp91UYNKBTaAzm3ScTM
-	 Ct4DInseBN16uOnW8Frbeu1mc02Qta2NxpZRUbQ6VsvbYBG1l82cmMz/KOGdGy2LZzUN0
-	 WBtfW/AmsXP4BaVyiT6KnvHJsJbaRCsAqdgINHMRP0MVA7VocmOLMGZjIAuUYHy2LvH57
-	 Og37cjzX3x9qMtl9FyTMNqBceCf6XdYGDmluca/fW4nbpbCmMtJKojPVPwR3KSn/rmg==
+	bh=4fwkAWSplPrIUB0L0YTpBU1UXpHQc9JxTvY1ICLhKe4=;
+	b=sG88BmklMmqlHHQNyjJUVMvk0kWiUKb8QTWz7pbkdUmbwvM5uZSuhCTI0xPKNSiNAu7J
+	 hY7AdFDJbOEEeJgcqkrETchO62grHSB5JrOiu/lSsXc/yCdzJR6Y3CLQgmQdzbtWiTpa6
+	 7IqNcWJoLwb2INbbBJGvpNzP0ojznu0cxKkEuIOxb2UECoRZkc8UNZozAMtD7HQQz4CFO
+	 DiiZ9aFZ03hdWCOqH92gXeP+kvsrJmjnEUtmNtto6nzFlACCC8JVXRrYkOue1p5KrJm3P
+	 hUjXHeltHvteHtiAHJQ4MxPVSb8ovdz83oKh1pB8I+vnOFAefsgM8lQVIxDEFLYQn2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="i8d7UcW/";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Htr7b7dl;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=tA9UKclr;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+wK5sRov;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E0D606A31A
-	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 14:20:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7E0D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB1C606A333
+	for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 14:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDB1C606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=i8d7UcW/;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Htr7b7dl
-Date: Mon, 21 Dec 2026 15:20:52 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=tA9UKclr;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+wK5sRov
+Date: Mon, 21 Dec 2026 15:32:48 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797862855;
+	s=2020; t=1797863570;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3V46Y/W08iy5u0xYG1dGomVDpMEHKajDt4rZnrlNHDg=;
-	b=i8d7UcW/9lZPgWiYzK8bprPNFw+6e01yyw7+Jxr4WR0kYnhWqByRd2QjGIp4W0nTu3Pe/Q
-	YcBp7KT7vy2Rq9rUyrMFrEgwZ/MB/crpjJxxX5GvWd42mxifYpDw3sA0nUf5fCEXYOsqa3
-	yzd/WMT+6XWVMkMZr/HIbvLHAKvp5ZPuECDsJp1jY1pSpIkzGjPDDp0O1//7lA/Z0XQhyk
-	O8zYkl6K5Rv2FaxjIPG9DCL18wK4WX5S/LagPurBoiI0DAMWtf5n24gn/9Y6c1J3lZFvko
-	pKicQvFl9QSV0TjY+4Qb7Kj3dm2lzOt8dxg1016E1GaBAZSmzTlp8Sh/YOLR4A==
+	bh=4fwkAWSplPrIUB0L0YTpBU1UXpHQc9JxTvY1ICLhKe4=;
+	b=tA9UKclrlcqkNQInZdnxOoGbg7R4B6hEn3LVuU6QmW+37SAV9Bis8Kjqc2x2apKoPgcxao
+	wTdTRS4c1NvVwo7MUVWU8+1sBEuBijdAny9Snijs7jn7FYDJepygPE50lF48d0ko/bBjst
+	hn+bj8XfE0v1SL1DfLiud+xmro8qEHL5pb48zqehymZ5dgwdqQNW2Q+bOkPYQBzNO9HU75
+	OfE4AMpoDFpU9Sf+HLbi0hUOUzYyum/rVN9wM6Dyk0N+t6V8DFvIXx1cLZQLFwJ7SJV4Oo
+	+BxbAtaBXoQ5i+9E/p++002Yi4BIrXiJHGbHGn6+ETBdjBxvdP3qQk7IsW89Eg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797862855;
+	s=2020e; t=1797863570;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3V46Y/W08iy5u0xYG1dGomVDpMEHKajDt4rZnrlNHDg=;
-	b=Htr7b7dlP1kCU/5ADBNzBV6/52R51Kx2BHlQHdasu2YJAOgPXFkurYvXjPm8I6exfsiUuB
-	9yBqGDZ37AJuTTBA==
+	bh=4fwkAWSplPrIUB0L0YTpBU1UXpHQc9JxTvY1ICLhKe4=;
+	b=+wK5sRovKPNa76twBoM1EOYAs9eAhx+3E8hBurz+ZCEtJmVSpmdm4aOBqi6r9gZj2WK4YX
+	0tfh8iIc3Hz6LTAg==
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
 Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
@@ -98,10 +98,11 @@ Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
 	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
 	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH 02/21] MIPS: module: make dbe_lock a raw spinlock
-Message-ID: <20261221142052.JW1Pm4ks@linutronix.de>
+Subject: Re: [PATCH 10/21] MIPS: traps: enable interrupts before sending
+ SIGBUS on bus error
+Message-ID: <20261221143248.qYFbdX5B@linutronix.de>
 References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-2-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -114,18 +115,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261218-rt-mips-preempt-rt-v1-2-860f28dc63e9@bootlin.com>
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
 
-On 2026-12-18 21:42:54 [+0100], Th=C3=A9o Lebrun wrote:
-> dbe_lock protects dbe_list, shared between module_finalize(),
-> module_arch_cleanup() and do_be(), the bus error exception handler.
+On 2026-12-18 21:43:02 [+0100], Th=C3=A9o Lebrun wrote:
+> do_be() runs with interrupts disabled and ends by sending a SIGBUS
+> signal to userspace if the bus error came from User Mode.
 >=20
-> On PREEMPT_RT kernels, a sleeping spinlock_t is not the right lock:
-> switch to using a raw spinlock. Critical sections are short loops over
-> the dbe_list linked list.
+> Sending a signal on PREEMPT_RT systems must be done with interrupts
+> enabled because of sighand->siglock; re-enable them just before the
+> force_sig(SIGBUS) call. Notice this is already done by do_fpe() and
+> do_msa_fpe().
+>=20
+> local_irq_enable() is put before die_if_kernel() to shrink the
+> irqs-off section a tiny bit.
 
-I hope this dbe thingy isn't used a lot or else it won't scale well with
-an increased usage of modules.
+This looks reasonable. You may have similar issues with breakpoints.
 
 > Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
