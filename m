@@ -1,58 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930554;
-	b=X5WVzkcjSxIeCNL055Wp96uY2RvMV6Ajx9y6UCx/otuOAfTcoaZ7pcJUESzJshtIZstl
-	 ihWq6ywr7IJnlI62f15p7Bcvow45n6o2NAI9g8CgoKpatJXckts3S/iK7K3IYGowinIxm
-	 s7PCdUUp8h3hCOuQCC5Ks1QjBWMv53zRkt1HH9DlIvZL13Ff3QOHGXZvXu92hXD76TLh9
-	 AiIyr8keUZyHa5UcY+fFotfHUWoeH/uLTt5yOO8HLT5I0U7F5658u8vtsQCS1OsO6phGB
-	 sQ41Kg9ekAJRa25TJEyYg0mpJXQDZ7/w51RtzO9d2dm36puU6zT8Yj0lBgsYF63u5Bw==
+	t=1797930872;
+	b=CZ7xVuRcWKDY2RFV4Qk8Ray6sMOFJ88bKMKtEdkA74f+j7lYqgdOwqsrEiAXkQrsHjde
+	 4JjFOF2sbwshpicpsxOdGYkaDWdO5zzp0t77OpC/3Z+H7asKbRZe62JXDXuSDlViODlLF
+	 xvm0V6PKWDDfQEh+Oi/gFpmQ5GMGb1HJUf5DT5EM2CGHcSIJz5JMulo2lgEgi+Ncrjnbr
+	 7BYk0Tgamax60pGG5FG2E94AwXZEoUrNvo4ANXJMjBqNpqSldu5JR/GJXRB1Rp9mQu8st
+	 PUTBFI7a6PJi22gugE641H/5IIOtiXOkWUNEVkmxu2Y+QxRxXlnOwNlIGnyOVwFvC5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930554;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=2JGz2uQcHYdVKi3FfS9WR6NQ05FERfZJK0mDO2Ovms0=;
-	b=Ig8BU1bJtdMWm2PbunYEa0y161xofS1NqohnTsTcTcj2eaJ92Gp6Tq0QQqHuNiHJ2e4o
-	 mU5L9Uwb9BAIEDcu3R147+hPjDuHtUK91a6bWs6GIZh3tyekXhrRfQqMu29z5ja+F5ucw
-	 vyNDOYM0Zl6UHqhziByvZlMqOFZ+o2qOkCNTcXH6k7aUOY3TaLuYjRJ264H022zPKAWV0
-	 s2iXqXFTyQ6tmnmOiyVK0oBh6Etm87I8EXvB1Wbp1R4/9Sr33/LAowea01/CSipWU+9Oh
-	 Wfy2hVjynZBQlcYEKBCGeEmsIn/T6uhVIBlPPEoKGD+nxQImcdoOsnjazAyr6DLvFXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797930872;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=sI77cBtrPV3fVNy+B+DTzFhno6npAGA42mbPpwHNK7E=;
+	b=CrcqniXJbWzVUg4e5diNgoQNFQAxRz4mFgW2l/Al1axIb8h94l9yKk+thPAeITIENPUR
+	 E2QRmg5ISr4DhQrJLRIcX+u6LzwljzKwPFb/cqbC+/soFEDwxDt94RV6jOHyxsYnBK3i5
+	 CZL1Wl6xjAv+tMXACDyQZMd4g/naZn7FHKmwEyxfM/HxzafR/6WwAIH2lBh5SWp9y7pLK
+	 uainVW58h/DbEbhK+X1NGVz3WlFhp1qBGvYO8dS9zfcv6lXbrNAAoL2MrScWss6Tbu2oZ
+	 9tq4ZBuYwKisc7EHW7hRIOMCGlzSo/J8hqINJT+oITG3ljR6MtOMQ5ScMr3nPYjEsLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lZ2BFILf;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BKqtbFBH;
+	arc=none smtp.remote-ip=74.125.227.129
+Received: from mail-pj2-f1.google.com (mail-pj2-f1.google.com [74.125.227.129])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A7A606A333
-	for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 09:09:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75A7A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CE4606A333
+	for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 09:14:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61CE4606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lZ2BFILf
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 7C1DFC0728F;
-	Tue, 22 Dec 2026 09:09:10 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0B7D4602E5;
-	Tue, 22 Dec 2026 09:09:11 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5CEF1103C1A6A;
-	Tue, 22 Dec 2026 10:08:54 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797930548; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=2JGz2uQcHYdVKi3FfS9WR6NQ05FERfZJK0mDO2Ovms0=;
-	b=lZ2BFILf+o9OpTdySifk/HNd2CkV3C224TUI4Sg5YxZrJ3vqikNzuGHbIpPR0V1ibeV3iI
-	LvOATUp1n82jIgmnowSRaPZt7MYGxDyrTUuRgeEKeshlzoQboDBOH8vmN1cfcLwgT8FG3F
-	ALhD1GaqEycvSKl9I0zPG3s5p7fFjkgGEOKpAJ9yahvnYsiKH/1o+2+TmXLkY4GvnUbjUj
-	0EMa3scfWXrccv3a2hyi/GZavkSD498VRzdjXQ0dU/IOBxsHgKT9vfbPlXO9FPhMQRx+n3
-	Hc9we+Wy89sn5rbk0gGrFoIF2lb5KgZvb0lM7ISVb+r+cvPSV9Tg5MBkc9snFw==
-Message-ID: <00d516dc-9f8b-4ca5-8c6a-37df7ed47f03@bootlin.com>
-Date: Tue, 22 Dec 2026 10:08:53 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BKqtbFBH
+Received: by mail-pj2-f1.google.com with SMTP id d9443c01a7336-2f7779e325dso1098585ad.0
+        for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 01:14:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797930872; x=1798535672; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sI77cBtrPV3fVNy+B+DTzFhno6npAGA42mbPpwHNK7E=;
+        b=BKqtbFBHfZu93akSl02Os9NdIelxRHQANaYmD3uOV2MQanWRrc79WFAAjx5AVRJp8S
+         tBkTr7h1B3YjbVwrD2IhT7q+CjZ2QgumQzXlh4ihDECvNXRpitBSQTymA2CSZxeIh+iQ
+         8NiNXTDsuBWSEyHnjvf1MoYGyXkj4fSbCipEFpC/jqSoWSmmJYqXVhjNONwlfSCl60Ca
+         UkTexd6o7fnqtmMQ+xcq8Eob1rx0zaE6fX0YyDE2VV7OmVv01lfshcjMtD6YYbEfeyTl
+         84BqWMzWX0D7MdEsN3USVPkYgxYv3x7DUI87wM3aTizGiARTVKmTY4ekzuVGaLDs+GNK
+         srMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797930872; x=1798535672;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sI77cBtrPV3fVNy+B+DTzFhno6npAGA42mbPpwHNK7E=;
+        b=pg5aQhYyao4OhHIAn872uLmEtVgtmTZQwFdvkFgp1mEl4BSQsgU0cwh8JgfcLZ5lPF
+         GLmtKJW3381SWc4Z4jyjx94QfuS7rWT3ySHdcDfZJurlCfpH1N+ehsLuyIp03NCAOAlf
+         dfguSV6+UwyGaRC3RJtU4QzWrNYOG47y+0kxYnNxHz1HCwrTA9lMQWqIM5uwfM5qFk43
+         K7jrqBiurJV137x/ov+GKpyCeSRpd6CY14b1l38GYS4Il1KngOaswnOPqsGT28wafPQU
+         ERVI6SgH8sA9afCEY5pQJ9bsI9KA5ulBdPVu3xS9au/m0fz+Awjs9fTgkWw4lX7TAExi
+         J+BQ==
+X-Forwarded-Encrypted: i=1; AL+hErFAqX2WSqKc+07Nbq6Z59uu+7FiMUJpGi3kwdhc43zo/gddkc8o+bHlcQczWZ3ttgbyHFQWx/g+5r1+5ZCQjQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEcpw0BX0T+LLX7ZS9s99ajXSW5MpW4DDEm9uM7Y7WHxIHbw1HV
+	p0sXuygy3ooJ7hxUSH1vopBH/sNnxWDJ+Nzz/kXzS7BezK63m2XZnP/0
+X-Gm-Gg: AZFdTZe6whc4Few0/J/2iN/bwy13baes9iT+vf1VQhc4JiZrqory/fhrBYyBRDEoZ+F
+	wDmWfcSKeEWFR/wNAqkoIk53hxrHeJVWnT14fs98mq2/826oiDf0X0Dnbksod7D4WImF/QzmW09
+	M+CPF5+kBwUTeLBAKTck1ew1RSnxcOh7Pk+LfzizDXZqv9ns9I/kAfL3HxC6I41TOWKsEM0+ZIa
+	9ZO1Sgj7on6ZLsuwkoTIY219fyeHoRMqaV5Y2ncAoBkdJRfFvwlB6D+PQUMCy5t0LhEIn1Mid8X
+	DmS00GlbLzb+jvtuNOsKCFbVmoAlWvRLyZedLKycQbkfrv6x14Oxvoh1XXKwXm1eJ7csoxboUGG
+	lSWprxsovW9kQxydmNDtVmAtILzQRMgHDidbn+CTa50imQ5emht3Mv+1qXNQd62moHBIMo0qX6P
+	57uQgECZNOksMyuOnqKhBqDrnhy3rOYPVaj9rorUTarRBnR7Vs7fTxboU1FfZsnxmmyBHyn5pgL
+	LKvFeCorI/i4Gu+rfwLiQ5/T2ON6dBa4N53LlhuD7KPAe5MQ3KcrRKCdzOVf0nFykjo7weEUxk+
+	F9GYgI82JTV5FZVnreAqZxf9+CBzKapyKNWKEFq4eXoYZKF7HG9nvTBjpg==
+X-Received: by 2002:a17:902:e805:b0:2f5:358a:79b5 with SMTP id d9443c01a7336-2f7720fd60emr13826355ad.3.1797930871447;
+        Tue, 22 Dec 2026 01:14:31 -0800 (PST)
+Received: from [10.125.112.22] ([122.11.210.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50f66asm65085715ad.45.2026.12.22.01.14.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 01:14:30 -0800 (PST)
+Message-ID: <49ba5b7b-e8be-438f-8330-a72f3c3ca7b4@gmail.com>
+Date: Tue, 22 Dec 2026 17:14:15 +0800
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -63,503 +93,296 @@ List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v8 2/2] net: stmmac: fix MAC safety IRQ storm before
- handler registration
-To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>,
- Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
- Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Bartosz Golaszewski <brgl@kernel.org>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- Russell King <linux@armlinux.org.uk>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Serge Semin <fancer.lancer@gmail.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, netdev@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
- bpf@vger.kernel.org
-References: <20261222-stmmac-safety-fixes-v8-0-b9c81659dd5d@oss.qualcomm.com>
- <20261222-stmmac-safety-fixes-v8-2-b9c81659dd5d@oss.qualcomm.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Subject: Re: [PATCH v3 0/3] mm: avoid migration stalls when accessing mlocked
+ memory
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, vbabka@kernel.org,
+ rostedt@goodmis.org, hannes@cmpxchg.org, akpm@linux-foundation.org,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, hughd@google.com,
+ Alexander.Krabler@kuka.com, liam@infradead.org, rppt@kernel.org,
+ mhocko@suse.com, mingo@redhat.com, peterz@infradead.org,
+ juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, surenb@google.com, brendan.jackman@linux.dev,
+ ziy@nvidia.com, matthew.brost@intel.com, joshua.hahnjy@gmail.com,
+ byungchul@sk.com, gourry@gourry.net, apopple@nvidia.com,
+ shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com,
+ riel@surriel.com, harry@kernel.org, lance.yang@linux.dev,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev
+References: <20261216041725.3378564-1-chenwandun1@gmail.com>
+ <54060580-ec54-41e9-a89e-5c63afdc5fd4@kernel.org> <ayPyoqXi8Z_zhnge@gremlin>
+ <aySY0jrZGreL6wat@PC-Lenovo> <ayUnQHCBBqsf8IdM@gremlin>
 Content-Language: en-US
-In-Reply-To: <20261222-stmmac-safety-fixes-v8-2-b9c81659dd5d@oss.qualcomm.com>
+From: Wandun Chen <chenwandun1@gmail.com>
+In-Reply-To: <ayUnQHCBBqsf8IdM@gremlin>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
 
-On 12/22/26 05:27, Hongmei Xu wrote:
-> MAC fault HW interrupt is enabled by default at power-on. Stale status
-> accumulated during boot asserts the HW interrupt line before the handler
-> is registered. When the safety IRQ is registered in stmmac_open() on
-> ifconfig up, the IRQ fires immediately. On a PREEMPT_RT system, ifconfig
-> is preempted continuously, leading to RCU stalls and a watchdog crash.
+
+On 12/18/26 20:35, Lorenzo Stoakes (ARM) wrote:
+> On Fri, Dec 18, 2026 at 10:25:19AM +0800, Wandun Chen wrote:
+>> I have no problem with you disagreeing with my design or even
+>> rejecting my patches. But I don't think the sarcasm are necessary.
+>>
+>> Can we please stick to the technical discussion?
 > 
-> Rework dwxgmac3_safety_feat_config() and dwmac5_safety_feat_config() to
-> mask all FuSa interrupt enables and drain stale status registers when
-> called with any non-NULL safety_cfg. dwxgmac3_safety_feat_config() also
-> introduces per-field gating based on safety_cfg flags. Add such a call
-> in stmmac_hw_setup() before request_irq(). When called with NULL, skip
-> disable/drain and re-enable all features directly (the platform provides
-> no per-feature config).
+> I'm sorry excuse me? There's no sarcasm here, what on earth are you talking
+> about?
 > 
-> Rework stmmac_safety_feat_configuration() to accept a boolean enable
-> parameter. Call it with false in stmmac_hw_setup() to drain and suppress
-> safety interrupts before the safety IRQ handler is registered, and with
-> true in stmmac_mac_link_up() to re-enable safety features after link is
-> established. Also call it with false in stmmac_mac_link_down() to
-> suppress safety interrupts during link-down/up cycles.
-
-It doesn't seem to apply, it depends on commits that are in net-next
-
-> Additional changes:
-> - dwxgmac3_handle_mac_err() checks XGMAC_RCWE in XGMAC_MAC_CSR_SW_CTRL
->   before writing back XGMAC_MAC_DPP_FSM_INT_STATUS
-> - struct stmmac_safety_feature_cfg gains mrxfee and hdmaee fields;
->   dwxgmac2.h adds XGMAC_MTL_ECC_CONTROL bits and XGMAC_RXFCEIE;
-
->   dwxgmac3_mtl_errors[] exposes new ethtool -S counters: RXFCES, SCES,
->   SAMS, SUES, RXFAMS, RXFUES
-
-This should definitely go to net-next after it re-opens.
-
-> - stmmac_safety_feat_configuration() downgrades netdev_info() logs to
->   netdev_dbg() to avoid log spam on every link down/up cycle
-> - reorder phylink_start() and stmmac_vlan_restore() after
->   stmmac_request_irq() in __stmmac_open(); remove phylink_stop() from
->   irq_error: label as a consequence of the reorder
-> - early return in stmmac_safety_feat_interrupt() when !dma_cap.asp
-
-Can you split this up a bit ? Focus on the error you need fixing, the rest
-can wait for net-next :)
-
-Maxime
-
-> Fixes: 5c2215167d12 ("net: stmmac: Add driver support for common safety IRQ")
-> Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-> ---
->  drivers/net/ethernet/stmicro/stmmac/dwmac5.c       |  39 +++++-
->  drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h     |  10 ++
->  .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    | 135 +++++++++++++++++----
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  |  53 +++++---
->  include/linux/stmmac.h                             |  20 +--
->  5 files changed, 206 insertions(+), 51 deletions(-)
+> I maintain mlock.c, I and my co-maintainers specify the requirements for
+> changes to this code. You do them or stuff doesn't get merged. Simple.
 > 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> index f1bb981cab7c..36e1de772a1a 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> @@ -202,8 +202,45 @@ int dwmac5_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
->  	if (!asp)
->  		return -EINVAL;
->  
-> -	if (!safety_feat_cfg)
-> +	if (safety_feat_cfg) {
-> +		/* 1. Disable and drain ECC interrupt sources */
-> +		writel(0x0, ioaddr + MTL_ECC_INT_ENABLE);
-> +		writel(0x0, ioaddr + DMA_ECC_INT_ENABLE);
-> +
-> +		value = readl(ioaddr + MTL_ECC_CONTROL);
-> +		value &= ~(TSOEE | MRXPEE | MESTEE | MRXEE | MTXEE);
-> +		writel(value, ioaddr + MTL_ECC_CONTROL);
-> +
-> +		value = readl(ioaddr + MTL_ECC_INT_STATUS);
-> +		writel(value, ioaddr + MTL_ECC_INT_STATUS);
-> +
-> +		value = readl(ioaddr + DMA_ECC_INT_STATUS);
-> +		writel(value, ioaddr + DMA_ECC_INT_STATUS);
-> +
-> +		/* 2. Disable FSM parity/timeout and DPP */
-> +		if (asp > 0x1) {
-> +			value = readl(ioaddr + MAC_FSM_CONTROL);
-> +			value &= ~(PRTYEN | TMOUTEN);
-> +			writel(value, ioaddr + MAC_FSM_CONTROL);
-> +
-> +			value = readl(ioaddr + MTL_DPP_CONTROL);
-> +			value &= ~(EPSI | EDPP);
-> +			writel(value, ioaddr + MTL_DPP_CONTROL);
-> +
-> +			value = readl(ioaddr + MAC_DPP_FSM_INT_STATUS);
-> +			writel(value, ioaddr + MAC_DPP_FSM_INT_STATUS);
-> +		}
-> +
-> +		/* All-zero cfg: disable-only path, return without re-enabling */
-> +		if (!safety_feat_cfg->tsoee && !safety_feat_cfg->mestee &&
-> +		    !safety_feat_cfg->mrxee && !safety_feat_cfg->mtxee &&
-> +		    !safety_feat_cfg->mrxpee && !safety_feat_cfg->prtyen &&
-> +		    !safety_feat_cfg->tmouten && !safety_feat_cfg->edpp &&
-> +		    !safety_feat_cfg->epsi)
-> +			return 0;
-> +	} else {
->  		safety_feat_cfg = &all_safety_feats;
-> +	}
->  
->  	/* 1. Enable Safety Features */
->  	value = readl(ioaddr + MTL_ECC_CONTROL);
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> index f8ab347f7b5b..c7bb4d3d215c 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> @@ -274,10 +274,20 @@
->  #define XGMAC_ADDR			GENMASK(9, 0)
->  #define XGMAC_MTL_RXP_IACC_DATA		0x000010b4
->  #define XGMAC_MTL_ECC_CONTROL		0x000010c0
-> +#define XGMAC_MTL_ECC_CONTROL_MTXED	BIT(0)   /* MTL Tx FIFO ECC Checker Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MRXED	BIT(1)   /* MTL Rx FIFO ECC Checker Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MGCLED	BIT(2)   /* MTL GCL ECC Checker Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MRXPED	BIT(3)   /* MTL Rx Parser ECC Checker Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_TSOED	BIT(4)   /* TSO Memory ECC Checker Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_HDMAED	BIT(6)   /* HDMA ECC Checker Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_RXFED	BIT(16)  /* MAC RXF Memory ECC Checker Disable */
-> +#define XGMAC_MAC_CSR_SW_CTRL		0x00000290
-> +#define XGMAC_RCWE			BIT(0)
->  #define XGMAC_MTL_SAFETY_INT_STATUS	0x000010c4
->  #define XGMAC_MEUIS			BIT(1)
->  #define XGMAC_MECIS			BIT(0)
->  #define XGMAC_MTL_ECC_INT_ENABLE	0x000010c8
-> +#define XGMAC_RXFCEIE			BIT(16)
->  #define XGMAC_RPCEIE			BIT(12)
->  #define XGMAC_ECEIE			BIT(8)
->  #define XGMAC_RXCEIE			BIT(4)
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> index c43e8c597a09..cd19210258fb 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> @@ -684,10 +684,12 @@ static void dwxgmac3_handle_mac_err(struct net_device *ndev,
->  				    void __iomem *ioaddr, bool correctable,
->  				    struct stmmac_safety_stats *stats)
->  {
-> +	bool w1c = !!(readl(ioaddr + XGMAC_MAC_CSR_SW_CTRL) & XGMAC_RCWE);
->  	u32 value;
->  
->  	value = readl(ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
-> -	writel(value, ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
-> +	if (w1c)
-> +		writel(value, ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
->  
->  	dwxgmac3_log_error(ndev, value, correctable, "MAC",
->  			   dwxgmac3_mac_errors, STAT_OFF(mac_errors), stats);
-> @@ -710,13 +712,13 @@ static const struct dwxgmac3_error_desc dwxgmac3_mtl_errors[32]= {
->  	{ true, "RPAMS", "MTL RX Parser Memory Address Mismatch Error" },
->  	{ true, "RPUES", "MTL RX Parser Memory Error" },
->  	{ false, "UNKNOWN", "Unknown Error" }, /* 15 */
-> -	{ false, "UNKNOWN", "Unknown Error" }, /* 16 */
-> -	{ false, "UNKNOWN", "Unknown Error" }, /* 17 */
-> -	{ false, "UNKNOWN", "Unknown Error" }, /* 18 */
-> +	{ true, "SCES", "MTL SGF GCL Memory Correctable Error" }, /* 16 */
-> +	{ true, "SAMS", "MTL SGF GCL Memory Address Mismatch Error" }, /* 17 */
-> +	{ true, "SUES", "MTL SGF GCL Memory Uncorrectable Error" }, /* 18 */
->  	{ false, "UNKNOWN", "Unknown Error" }, /* 19 */
-> -	{ false, "UNKNOWN", "Unknown Error" }, /* 20 */
-> -	{ false, "UNKNOWN", "Unknown Error" }, /* 21 */
-> -	{ false, "UNKNOWN", "Unknown Error" }, /* 22 */
-> +	{ true, "RXFCES", "MAC RXF Memory Correctable Error" }, /* 20 */
-> +	{ true, "RXFAMS", "MAC RXF Memory Address Mismatch Error" }, /* 21 */
-> +	{ true, "RXFUES", "MAC RXF Memory Uncorrectable Error" }, /* 22 */
->  	{ false, "UNKNOWN", "Unknown Error" }, /* 23 */
->  	{ false, "UNKNOWN", "Unknown Error" }, /* 24 */
->  	{ false, "UNKNOWN", "Unknown Error" }, /* 25 */
-> @@ -837,26 +839,113 @@ static int
->  dwxgmac3_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
->  			    struct stmmac_safety_feature_cfg *safety_cfg)
->  {
-> +	/* all_safety_feats is used when safety_cfg is NULL (enable everything) */
-> +	struct stmmac_safety_feature_cfg all_safety_feats = {
-> +		.mrxfee = 1,
-> +		.hdmaee = 1,
-> +		.tsoee = 1,
-> +		.mrxpee = 1,
-> +		.mestee = 1,
-> +		.mrxee = 1,
-> +		.mtxee = 1,
-> +		.edpp = 1,
-> +		.prtyen = 1,
-> +		.tmouten = 1,
-> +	};
->  	u32 value;
->  
->  	if (!asp)
->  		return -EINVAL;
->  
-> -	/* 1. Enable Safety Features */
-> -	writel(0x0, ioaddr + XGMAC_MTL_ECC_CONTROL);
-> +	if (safety_cfg) {
-> +		/* 1. Disable and drain ECC interrupt sources */
-> +		writel(0x0, ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
-> +		writel(0x0, ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
-> +		value = readl(ioaddr + XGMAC_MTL_ECC_CONTROL);
-> +		value |= XGMAC_MTL_ECC_CONTROL_MTXED | XGMAC_MTL_ECC_CONTROL_MRXED |
-> +			 XGMAC_MTL_ECC_CONTROL_MGCLED | XGMAC_MTL_ECC_CONTROL_MRXPED |
-> +			 XGMAC_MTL_ECC_CONTROL_TSOED | XGMAC_MTL_ECC_CONTROL_HDMAED |
-> +			 XGMAC_MTL_ECC_CONTROL_RXFED;
-> +		writel(value, ioaddr + XGMAC_MTL_ECC_CONTROL);
-> +
-> +		value = readl(ioaddr + XGMAC_MTL_ECC_INT_STATUS);
-> +		writel(value, ioaddr + XGMAC_MTL_ECC_INT_STATUS);
-> +
-> +		value = readl(ioaddr + XGMAC_DMA_ECC_INT_STATUS);
-> +		writel(value, ioaddr + XGMAC_DMA_ECC_INT_STATUS);
-> +
-> +		/* 2. Disable and drain FSM/DPP interrupt sources */
-> +		if (asp != 0x4) {
-> +			bool w1c = !!(readl(ioaddr + XGMAC_MAC_CSR_SW_CTRL) & XGMAC_RCWE);
-> +
-> +			value = readl(ioaddr + XGMAC_MAC_FSM_CONTROL);
-> +			value &= ~(XGMAC_PRTYEN | XGMAC_TMOUTEN);
-> +			writel(value, ioaddr + XGMAC_MAC_FSM_CONTROL);
-> +
-> +			value = readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
-> +			value |= XGMAC_DPP_DISABLE;
-> +			writel(value, ioaddr + XGMAC_MTL_DPP_CONTROL);
-> +
-> +			value = readl(ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
-> +			if (w1c)
-> +				writel(value, ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
-> +
-> +			value = readl(ioaddr + XGMAC_DMA_DPP_INT_STATUS);
-> +			writel(value, ioaddr + XGMAC_DMA_DPP_INT_STATUS);
-> +		}
-> +
-> +		/* All-zero cfg: disable-only path, return without re-enabling */
-> +		if (!safety_cfg->mrxfee && !safety_cfg->hdmaee &&
-> +		    !safety_cfg->tsoee && !safety_cfg->mrxpee &&
-> +		    !safety_cfg->mestee && !safety_cfg->mrxee &&
-> +		    !safety_cfg->mtxee && !safety_cfg->prtyen &&
-> +		    !safety_cfg->tmouten && !safety_cfg->edpp)
-> +			return 0;
-> +	} else {
-> +		safety_cfg = &all_safety_feats;
-> +	}
->  
-> -	/* 2. Enable MTL Safety Interrupts */
-> +	/* 3. Enable ECC control based on safety_cfg */
-> +	value = readl(ioaddr + XGMAC_MTL_ECC_CONTROL);
-> +	value |= XGMAC_MTL_ECC_CONTROL_MTXED | XGMAC_MTL_ECC_CONTROL_MRXED |
-> +		 XGMAC_MTL_ECC_CONTROL_MGCLED | XGMAC_MTL_ECC_CONTROL_MRXPED |
-> +		 XGMAC_MTL_ECC_CONTROL_TSOED | XGMAC_MTL_ECC_CONTROL_HDMAED |
-> +		 XGMAC_MTL_ECC_CONTROL_RXFED;
-> +	if (safety_cfg->mtxee)
-> +		value &= ~XGMAC_MTL_ECC_CONTROL_MTXED;
-> +	if (safety_cfg->mrxee)
-> +		value &= ~XGMAC_MTL_ECC_CONTROL_MRXED;
-> +	if (safety_cfg->mestee)
-> +		value &= ~XGMAC_MTL_ECC_CONTROL_MGCLED;
-> +	if (safety_cfg->mrxpee)
-> +		value &= ~XGMAC_MTL_ECC_CONTROL_MRXPED;
-> +	if (safety_cfg->tsoee)
-> +		value &= ~XGMAC_MTL_ECC_CONTROL_TSOED;
-> +	if (safety_cfg->hdmaee)
-> +		value &= ~XGMAC_MTL_ECC_CONTROL_HDMAED;
-> +	if (safety_cfg->mrxfee)
-> +		value &= ~XGMAC_MTL_ECC_CONTROL_RXFED;
-> +	writel(value, ioaddr + XGMAC_MTL_ECC_CONTROL);
-> +
-> +	/* 4. Enable MTL Safety Interrupts */
->  	value = readl(ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
-> -	value |= XGMAC_RPCEIE; /* RX Parser Memory Correctable Error */
-> -	value |= XGMAC_ECEIE; /* EST Memory Correctable Error */
-> -	value |= XGMAC_RXCEIE; /* RX Memory Correctable Error */
-> -	value |= XGMAC_TXCEIE; /* TX Memory Correctable Error */
-> +	if (safety_cfg->mrxfee)
-> +		value |= XGMAC_RXFCEIE; /* RXF Memory Correctable Error */
-> +	if (safety_cfg->mrxpee)
-> +		value |= XGMAC_RPCEIE; /* RX Parser Memory Correctable Error */
-> +	if (safety_cfg->mestee)
-> +		value |= XGMAC_ECEIE;  /* EST Memory Correctable Error */
-> +	if (safety_cfg->mrxee)
-> +		value |= XGMAC_RXCEIE; /* RX Memory Correctable Error */
-> +	if (safety_cfg->mtxee)
-> +		value |= XGMAC_TXCEIE; /* TX Memory Correctable Error */
->  	writel(value, ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
->  
-> -	/* 3. Enable DMA Safety Interrupts */
-> +	/* 5. Enable DMA Safety Interrupts */
->  	value = readl(ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
->  	value |= XGMAC_DCEIE; /* Descriptor Cache Memory Correctable Error */
-> -	value |= XGMAC_TCEIE; /* TSO Memory Correctable Error */
-> +	if (safety_cfg->tsoee)
-> +		value |= XGMAC_TCEIE; /* TSO Memory Correctable Error */
->  	writel(value, ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
->  
->  	/* 0x4: Only ECC Protection for External Memory feature is
-> @@ -865,16 +954,18 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
->  	if (asp == 0x4)
->  		return 0;
->  
-> -	/* 4. Enable Parity and Timeout for FSM */
-> +	/* 6. Enable Parity and Timeout for FSM */
->  	value = readl(ioaddr + XGMAC_MAC_FSM_CONTROL);
-> -	value |= XGMAC_PRTYEN; /* FSM Parity Feature */
-> -	value |= XGMAC_TMOUTEN; /* FSM Timeout Feature */
-> +	if (safety_cfg->prtyen)
-> +		value |= XGMAC_PRTYEN; /* FSM Parity Feature */
-> +	if (safety_cfg->tmouten)
-> +		value |= XGMAC_TMOUTEN; /* FSM Timeout Feature */
->  	writel(value, ioaddr + XGMAC_MAC_FSM_CONTROL);
->  
-> -	/* 5. Enable Data Path Parity Protection */
-> +	/* 7. Enable Data Path Parity Protection */
->  	value = readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
-> -	/* already enabled by default, explicit enable it again */
-> -	value &= ~XGMAC_DPP_DISABLE;
-> +	if (safety_cfg->edpp)
-> +		value &= ~XGMAC_DPP_DISABLE;
->  	writel(value, ioaddr + XGMAC_MTL_DPP_CONTROL);
->  
->  	return 0;
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 39a65e9753ab..74f8eafc035b 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -1085,11 +1085,32 @@ static int stmmac_mac_finish(struct phylink_config *config, unsigned int mode,
->  	return 0;
->  }
->  
-> +static void stmmac_safety_feat_configuration(struct stmmac_priv *priv, bool en)
-> +{
-> +	if (priv->dma_cap.asp) {
-> +		if (en) {
-> +			netdev_dbg(priv->dev, "Enabling Safety Features\n");
-> +			stmmac_safety_feat_config(priv, priv->ioaddr, priv->dma_cap.asp,
-> +						  priv->plat->safety_feat_cfg);
-> +		} else {
-> +			struct stmmac_safety_feature_cfg disable_cfg = {};
-> +
-> +			netdev_dbg(priv->dev, "Disabling Safety Features\n");
-> +			stmmac_safety_feat_config(priv, priv->ioaddr,
-> +						  priv->dma_cap.asp, &disable_cfg);
-> +		}
-> +	} else {
-> +		netdev_dbg(priv->dev, "No Safety Features support found\n");
-> +	}
-> +}
-> +
->  static void stmmac_mac_link_down(struct phylink_config *config,
->  				 unsigned int mode, phy_interface_t interface)
->  {
->  	struct stmmac_priv *priv = netdev_priv(to_net_dev(config->dev));
->  
-> +	stmmac_safety_feat_configuration(priv, false);
-> +
->  	stmmac_mac_set(priv, priv->ioaddr, false);
->  	if (priv->dma_cap.eee)
->  		stmmac_set_eee_pls(priv, priv->hw, false);
-> @@ -1199,6 +1220,8 @@ static void stmmac_mac_link_up(struct phylink_config *config,
->  
->  	if (priv->plat->flags & STMMAC_FLAG_HWTSTAMP_CORRECT_LATENCY)
->  		stmmac_hwtstamp_correct_latency(priv, priv);
-> +
-> +	stmmac_safety_feat_configuration(priv, true);
->  }
->  
->  static void stmmac_mac_disable_tx_lpi(struct phylink_config *config)
-> @@ -3099,6 +3122,9 @@ static bool stmmac_safety_feat_interrupt(struct stmmac_priv *priv)
->  {
->  	int ret;
->  
-> +	if (!priv->dma_cap.asp)
-> +		return false;
-> +
->  	ret = stmmac_safety_feat_irq_status(priv, priv->dev,
->  			priv->ioaddr, priv->dma_cap.asp, &priv->sstats);
->  	if (ret && (ret != -EINVAL)) {
-> @@ -3652,17 +3678,6 @@ static void stmmac_mtl_configuration(struct stmmac_priv *priv)
->  		stmmac_mac_config_rss(priv);
->  }
->  
-> -static void stmmac_safety_feat_configuration(struct stmmac_priv *priv)
-> -{
-> -	if (priv->dma_cap.asp) {
-> -		netdev_info(priv->dev, "Enabling Safety Features\n");
-> -		stmmac_safety_feat_config(priv, priv->ioaddr, priv->dma_cap.asp,
-> -					  priv->plat->safety_feat_cfg);
-> -	} else {
-> -		netdev_info(priv->dev, "No Safety Features support found\n");
-> -	}
-> -}
-> -
->  /* STM32MP25xx (dwmac v5.3) states "Do not enable time-based scheduling for
->   * channels on which the TSO feature is enabled." If we have a skb for a
->   * channel which has TBS enabled, fall back to software GSO.
-> @@ -3734,8 +3749,10 @@ static int stmmac_hw_setup(struct net_device *dev)
->  			return ret;
->  	}
->  
-> -	/* Initialize Safety Features */
-> -	stmmac_safety_feat_configuration(priv);
-> +	/* Disable and drain FuSa HW before IRQ registration to prevent
-> +	 * a default-enabled safety IRQ storm during request_irq().
-> +	 */
-> +	stmmac_safety_feat_configuration(priv, false);
->  
->  	ret = stmmac_rx_ipc(priv, priv->hw);
->  	if (!ret) {
-> @@ -4226,14 +4243,14 @@ static int __stmmac_open(struct net_device *dev,
->  
->  	stmmac_init_coalesce(priv);
->  
-> -	phylink_start(priv->phylink);
-> -
-> -	stmmac_vlan_restore(priv);
-> -
->  	ret = stmmac_request_irq(dev);
->  	if (ret)
->  		goto irq_error;
->  
-> +	phylink_start(priv->phylink);
-> +
-> +	stmmac_vlan_restore(priv);
-> +
->  	stmmac_enable_all_queues(priv);
->  	netif_tx_start_all_queues(priv->dev);
->  	stmmac_enable_all_dma_irq(priv);
-> @@ -4241,8 +4258,6 @@ static int __stmmac_open(struct net_device *dev,
->  	return 0;
->  
->  irq_error:
-> -	phylink_stop(priv->phylink);
-> -
->  	stmmac_stop_all_dma(priv);
->  
->  	for (chan = 0; chan < priv->plat->tx_queues_to_use; chan++)
-> diff --git a/include/linux/stmmac.h b/include/linux/stmmac.h
-> index 528da651ed7f..dda37b711eb2 100644
-> --- a/include/linux/stmmac.h
-> +++ b/include/linux/stmmac.h
-> @@ -159,15 +159,17 @@ struct stmmac_txq_cfg {
->  };
->  
->  struct stmmac_safety_feature_cfg {
-> -	u32 tsoee;
-> -	u32 mrxpee;
-> -	u32 mestee;
-> -	u32 mrxee;
-> -	u32 mtxee;
-> -	u32 epsi;
-> -	u32 edpp;
-> -	u32 prtyen;
-> -	u32 tmouten;
-> +	u32 mrxfee;   /* XGMAC3: enable MAC RXF memory ECC */
-> +	u32 hdmaee;   /* XGMAC3: enable HDMA memory ECC */
-> +	u32 tsoee;    /* enable TSO memory ECC */
-> +	u32 mrxpee;   /* enable MTL RX parser memory ECC */
-> +	u32 mestee;   /* enable MTL EST (GCL) memory ECC */
-> +	u32 mrxee;    /* enable MTL RX FIFO memory ECC */
-> +	u32 mtxee;    /* enable MTL TX FIFO memory ECC */
-> +	u32 epsi;     /* GMAC4: enable parity port for external interface */
-> +	u32 edpp;     /* enable data path parity protection */
-> +	u32 prtyen;   /* enable FSM parity checking */
-> +	u32 tmouten;  /* enable FSM timeout feature */
->  };
->  
->  /* Addresses that may be customized by a platform */
+> I did a technical review of your v2.
 > 
+> Several points I raised on that technical review were not addressed in v3.
+> 
+> So why should we bother to review your code if you don't actually listen to
+> the review?
+
+1. Your objection to using compact_unevictable_allowed in v3
+---------------------------------------------------------
+
+> For one you've kept the sysctl that I argued against strongly (...!)
+
+In v2 2/4, you asked why mlock() should consult a compaction sysctl
+when migration entries can have other causes. In v2 4/4, you
+objected to using the same sysctl as an RT check for CMA migration.
+
+I replied to both points [1] [2]. I used compact_unevictable_allowed=0
+(the default on PREEMPT_RT) as an indication that the workload is
+sensitive to migration stalls. With that setting, the mlock walk
+waits for any migration entry it encounters.
+
+Sebastian explained how waiting for migration on a later page fault
+could cause an RT task to miss its deadline [3]. In the CMA discussion,
+he also suggested moving pages out of CMA when locking a range,
+regardless of the sysctl setting [4].
+
+By the time I sent v3, I hadn't seen a follow-up from you on my
+replies about the sysctl or on Sebastian's CMA suggestion.
+(I personally prefer to keep the compact_unevictable_allowed check,
+but I think Sebastian's suggestion is also reasonable.)
+
+My understanding was that we hadn't reached agreement on whether
+to use this sysctl to decide when mlock() should wait.
+
+This doesn't mean I ignored your feedback.
+
+
+2. Status of your v2 review comments
+------------------------------------
+
+As noted in the v3 cover letter, I reworked the first two patches
+of v2, dropped the tracepoint and deferred the CMA changes.
+(I hope I haven't missed anything. It was a really detailed review.)
+
+v2 1/4 -> v3 1/3 and 2/3
+
+1. [Done] Shorten the subject.
+
+2. [Done] don't reference legacy VMA flags in the subject.
+
+3. [Done] Use VMA_LOCKED_BIT instead of VM_LOCKED in the commit message.
+
+4. [Done] Why did the Fixes tag point to 90d07210ab55?
+   That commit was a folio conversion. In my v2 reply [5], I
+   mentioned 2fbb0c10d1e8, which introduced mlock batching, and
+   6923aa0d8c62, which set compact_unevictable_allowed to 0 by
+   default on RT. On further review, I couldn't attribute all
+   the cases to a single commit, so I dropped the tag, as noted
+   in the v3 changelog.
+
+5. [Done] Avoid mixing fixes and non-fixes in the same series.
+   I dropped the tracepoint and deferred CMA to a separate series.
+
+6. [Done] Drop the extern on compaction_allow_unevictable().
+
+7. [No longer needed] Avoid VM_LOCKED in the TTU_RESPECT_MLOCK
+   comment.
+   The rework removed the flag and its comment.
+
+8. [Unchanged] Fold folio_test_mlocked() into is_unevictable.
+   I initially agreed, but the mapping_inaccessible() check also
+   uses is_unevictable. Merging the checks would add a folio_trylock()
+   for file folios with PG_mlocked set. A failed trylock would skip
+   the folio, so I kept the checks separate.
+
+9. [Done] Use compaction_allow_unevictable() helper in isolate_migratepages().
+
+10. [No longer needed] Move ttu into the if block.
+    The rework removed the variable.
+
+11. [Done] Factor out the repeated checks.
+    The migration, split and rmap paths now use should_skip_mlocked().
+
+12. [Unchanged] Convert VM_BUG_ON_FOLIO() to VM_WARN_*().
+    The reworked patch no longer touches that block.
+
+13. [Done] Reuse the helper from item 11 for the second compaction check.
+    In v3, I moved the second policy check to try_to_migrate_one().
+    Both sites now use should_skip_mlocked()
+
+14. [Reworked] Reconsider the name TTU_RESPECT_MLOCK.
+    v3 drops the flag.
+
+15. [Explained] Why isn't PG_mlocked sufficient?
+    I described a race in my v2 reply [5].
+
+16. [Done] use the modern API for VMA flags.
+    vma_test_any_mask(vma, VMA_LOCKED_MASK) also covers the temporary
+    VMA_LOCKONFAULT_BIT state during the mlock walk.
+
+17. [No longer needed] replace VM_LOCKED with VMA_LOCKED_BIT in comment.
+    I dropped TTU_RESPECT_MLOCK in v3 and left the original comment
+    unchanged.
+
+18. [Reworked] Refine the helper suggested in item 11.
+    In v3, try_to_migrate_one() calls should_skip_mlocked() to check
+    the compaction sysctl. I used a per-task context instead of
+    TTU_MIGRATION because the anonymous folio split path can call
+    try_to_migrate() without knowing migrate reason [6].
+
+19. [Explained] Could we rely on PG_mlocked alone?
+    I described a race in my v2 reply [5].
+
+20. [Partial] Document the race between mlock() and compaction.
+    I described one race in my v2 reply [5]. On further analysis,
+    I found other races that could also lead compaction to install
+    migration entries in locked VMAs. I documented all of these cases
+    in the v3 cover letter and the commit message for patch 2/3.
+    The commit message also links to [5] for the original race.
+    I missed your request to explain in a code comment.
+
+
+v2 2/4 -> v3 3/3
+
+21. [Explained] Is the latency noticeable and measurable?
+    In my v2 reply [1], I cited Alexander Krabler's report of
+    latency spikes of up to 1.1 ms on PREEMPT_RT. Sebastian also
+    explained how waiting for compaction could cause an RT thread
+    to miss its deadline [3].
+
+22. [Done] Use the sysctl name in the commit message.
+    In v3, I replaced sysctl_compact_unevictable_allowed with
+    compact_unevictable_allowed in the commit message for patch 3/3.
+
+23. [Done] Why use 90d07210ab55 as the Fixes target for this patch?
+    I removed the tag. As explained in the v3 cover letter, I
+    couldn't attribute this longstanding issue to a single commit.
+
+24. [Explained] Why keep this patch separate?
+    Patch 2 checks for locked VMAs before compaction installs new
+    entries. Patch 3 handles existing entries.
+
+25. [Done] Remove #t from the Link tag.
+
+26. [No longer needed] Use vma_test(vma, VMA_LOCKED_BIT) instead of
+    (vma->vm_flags & VM_LOCKED).
+    The new code no longer reads the VMA flags here.
+
+27. [Done] Remove unlikely() in the PMD path.
+
+28. [Reworked] Why test VMA_LOCKED_BIT during the mlock walk?
+    As explained in [1], mlock() and munlock() share
+    mlock_pte_range(), but munlock() does not need to wait for
+    migration to complete.
+
+    In v3, I reused the lock variable introduced by your commit
+    aea83f2694ed.
+
+29. [Explained] Why check compact_unevictable_allowed before waiting
+    for migration entries during mlock()? Does it matter if we
+    don't wait for these migration entries?
+
+    As I explained in [1], I took this setting (the default on PREEMPT_RT)
+    as an indication that the system is latency-sensitive.
+    If the walk skips a migration entry, an RT task may have to
+    wait for migration on a subsequent page fault. That wait lacks
+    priority inheritance, which can lead to priority inversion
+    and latency spikes [1] [3].
+
+30. [Done] Use pmd_is_migration_entry() and pmdp_get().
+
+31. [Reworked] Simplify the duplicated and nested wait logic.
+    I factored out the common checks into wait_migration and
+    simplified the PMD and PTE paths using pmd_is_migration_entry()
+    and pte_is_migration_entry(), respectively.
+
+
+3. Three important correctness fixes in v3
+------------------------------------------
+
+In addition to the changes I made in response to your review, v3
+fixes three important issues that were present in v2.
+
+Two issues in v2 could still allow compaction to install migration
+entries in locked VMAs. Another could cause the mlock walk to count
+the same mapping more than once.
+
+a) Cover the anonymous folio split path
+
+   When compaction splits a mapped anonymous folio, unmap_folio()
+   can call try_to_migrate(), so the split path could still install
+   migration entries in locked VMAs.
+
+   In v3, the per-task compaction context lets both paths apply
+   the same mlock policy.
+
+b) Avoid incrementing folio->mlock_count twice for the same mapping
+
+   In v2, mlock_pte_range() set ACTION_AGAIN after waiting for a
+   PTE migration entry. This restarted the walk at the beginning
+   of the current PMD range. As Sashiko also pointed out [7], this
+   could cause the same mapping to be counted twice.
+
+   In v3, the walk retries at the current address, so it doesn't
+   revisit the PTEs it has already processed.
+
+c) Close the race between the VMA check and migration entry installation
+
+   In v2, try_to_migrate_one() checked VM_LOCKED before taking the
+   page table lock (PTL). A concurrent mlock() walk could process
+   the mapping after that check but before compaction installed a
+   migration entry.
+
+   In v3, try_to_migrate_one() checks VMA_LOCKED_MASK inside the
+   page_vma_mapped_walk() loop while holding the PTL. This keeps
+   the mlock walk from processing the same entry between the check
+   and the page table update.
+
+[1] https://lore.kernel.org/lkml/66a0b183-825d-43e8-8a03-8ab98728c153@gmail.com/
+[2] https://lore.kernel.org/lkml/11416999-ee51-4775-b346-c9b9d5ee42d4@gmail.com/
+[3] https://lore.kernel.org/lkml/20260709084247.HJNrqVk8@linutronix.de/
+[4] https://lore.kernel.org/lkml/20260709091316.TFgtBZlE@linutronix.de/
+[5] https://lore.kernel.org/lkml/c372e68f-2bfc-45b6-a431-01bf55717247@gmail.com/
+[6] https://lore.kernel.org/linux-mm/aySOW6bAP9rbm1X_@PC-Lenovo/
+[7] https://lore.kernel.org/lkml/20260707131353.104F51F000E9@smtp.kernel.org/
+
+> 
+> Sending a new revision in -rc7 is already annoying, but even more so given
+> the cycle we just had [0].
+> 
+> Have a re-think, an empathy check, and try to respect the time of
+> over-stretched kernel reviewers, please.
+
+I had missed David's email. When you first pointed this out,
+I realized that I had made a mistake by sending v3 at that point
+in the release cycle, especially so close to the holidays.
+
+That's why I suggested in my reply that we continue the technical
+discussion after the holidays, as I didn't want to bother you again
+during your break.
+
+I had originally planned to send this email after the holidays
+as well.
+
+Thanks,
+Wandun
+> 
+> --
+> Cheers, Lorenzo
+> 
+> [0]: https://lore.kernel.org/linux-mm/78c81b25-b867-4825-babe-329090390415@kernel.org/
 
