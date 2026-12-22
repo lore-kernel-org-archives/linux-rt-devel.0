@@ -1,123 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797912478;
-	b=v7z80lMyzUYiLUAShQrzfKsLNj/zDx/4N4eX1Ul/kKg6QIq7LKGUnauBN8GwPVlMPu+T
-	 QA2Vsp9oEu1aeqIbJGhPhCH/E7QEMfZK3YSiEmpSlGPRhRcqVVOLgHe/bHay7PKUChMti
-	 omZ+r26a/fNYsf2yBu6p+W9C/WAZEnCuihWGJm0pM5tIqRayO5BAVS9iiGcK4oAsIm+ot
-	 Ltavps11n0UA8Cx8cUIhNvfsJngSGRUhS80WOr7uguQRClML1QtUFB5yITixPbES5UR+U
-	 jiPAFGgwIsaGxOf07fKg+Hnz/YqrG8B9p1FGoFOUg6QZ8dHrvWqbrwDTqtGaoKzmkfQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797912478;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797913690;
+	b=2f/zzgKUkmOI35CKcD+ItVev1PJmIUOKIti50W17BGOQSHDjrYNOY1MlWAI7cbR4SN+n
+	 EjSd5FaS5NItYBSOebYQQOZpam6XGjweFrmVd5QP2okQ9HIE7LlrSNDaYyRtdL5YP/5YE
+	 MSuzIsXgm0B27BW1104iUZ1NIylDHv4GxUAv+rUSusVegB5JfgpRwb68XFQwhvImloGqG
+	 QqU+jaUov2mLfXUYwmt3iHIWSrbukWC8lfF0VFoHqVQmYAXb1cmX0FI+zmPiUjROKxbZW
+	 oMNPhtN79ldXIMmiGcV+7bf6Moei+gEfrcerc58kU1gQ5XhcYbPfnO5t2Ou4CD64Fiw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797913690;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=D0hUg0yGSBY3sSVp67/Me9VqImC9RgUhSTJk6Xnjs3M=;
-	b=HK7feDDkKnu+i5WeG/XLStCQuBtbea5eoJbaUfF35YqfxEPZV9NBlRbxKXOYPK+ZPKfB
-	 +A7eELFvPGzg23pEPQVPlMDagmj0kHFcLycCx3Oz4XP96rFYnHS8I2MxKBH6KBIsDhipq
-	 lHYgXuRklrTKUQbVCdz4U8yPPXObF/eUQVVZx8eDhTuscPjWIeZ0HznJlp8kt1Yg0PrMf
-	 wW4eWxcuiwzM7pffZ26S2mDBXkKSCZVPvlEzAi81MABtHogWr1tyWnXHR9EBhTQw8EsGN
-	 n6mFMLmiqFGBectatml8FBloLwr180ZsqFp+MpOe39bKN0wBN8o1UlJfx65ZQRFmwVw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=2ym93YGaw6en99o+NeeD98/SVp+bYfoFweQl9LMnzH0=;
+	b=wWeldkR/Rvz3mvGihYM6AG4zLvO462+y+zxy8M93pXV256wlCyc+mRo9kZhqTDRBMRma
+	 Gr/K/KxuQj+5zhSn1XvOj1OmeSy6OiZWmaZBAky5b9Tkz01WN5WLI7+8kWmX9Obk3tTov
+	 +fjxrRiftSRwxDiA+gVRquhMgA6ABPDs/fF9reVvSibbXQhuZge2zQmDa0Uy9QtUMDapT
+	 bpfEOVycE+tQ72J2A0QRUGV/QkPEWixwTxCsCDcCfv5awFNk2P9iqe/LWsLg4m3taqAPG
+	 nmFLbpo8BHk5TdkXK2Vb4lsqyDehndacFuH+SqLEuiLVnfoAPUtR6YE7JwNdTEhfTAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Z5Orop25;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ScLN2t6l;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ArMx5GC8;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OxZQ79Yx;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A1E606A695
-	for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 04:07:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9A1E606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0BBD606A68A
+	for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 04:28:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0BBD606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Z5Orop25;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ScLN2t6l
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM0kKtx831032
-	for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 04:07:56 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ArMx5GC8;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OxZQ79Yx
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM0k5MW2183709
+	for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 04:28:06 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	D0hUg0yGSBY3sSVp67/Me9VqImC9RgUhSTJk6Xnjs3M=; b=Z5Orop25OPijHhIN
-	HQtsEL6D7S3G0cdUKWtZpJUMhDvSe8Aa9HpDYMezYxS58pYGCiGLVY+DN8SmGMHy
-	Ot+8yGHpF71sxCt6NtCdDkFSHUDnQAym/L7YSpL4PhZn0IBnjJ59sqVsP/9f0OE5
-	TQthALVnNtzXlrXpguItKSiuzZOaTB8XbG5BZT3EU4nzPGGFTwaEzgFAG2a7xGAJ
-	peINt/KkXrapWjcEV2YUNjGh6gI4wBgXZoPwvnMI4Fax94KhkN7CJnn0kx7rKvZb
-	PCv07UKa/HRaY/LVEHjVXD1fgiXJ6EkBwfKQGeflCLwqyJaAHcaAdWcq/iHptQC9
-	5+6cOw==
-Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com [209.85.128.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq64s2n53-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=2ym93YGaw6en99o+NeeD98
+	/SVp+bYfoFweQl9LMnzH0=; b=ArMx5GC8n7pdbaNlEenlDid65S9hLcFPg+nUTH
+	f11F+jpR/50oRJCAJr3UaSztRIe+LJnaopero53fAmY2f4+GR13O4nhM8zLY3NfK
+	P4Zxo1xT532Y47foUn3g5gMVfOmzJgF4Z7twW7HefYVgnb86gUtdQcRp+u19jTfV
+	BVIrY6Xq94WFZQY2p41zVK5J6Im1BI8U231DGNUMS5DuMO19kKhx9kg7LTR13f8y
+	P3PleCnsxer6l/HFo8gRIQdExmveotfBQ4/znObYO5+lf0GribRa7yYICHbmCc+C
+	e9OgqwI9BXEcXPX7OS90my+52ATuGP3bEDzbUrWHPmWdO/Bw==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq3geb7s7-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 04:07:55 +0000 (GMT)
-Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b919289b25so2909357b3.1
-        for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 20:07:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797912475; cv=none;
-        d=google.com; s=arc-20260327;
-        b=H+0avVhg0/l8MagiaOGK8vzuO7oU5fFgyEFHNke24YKxZf8KVqaJKS1wGd2lbtAheQ
-         Co4RCpq3dQ0X0MFnMvCvRNRQGl4j1ymH84D9zbiPdtvYJzULykYuc2NgW0aizHpYyrcM
-         UU0L2Cygk15Yyi7pSBQRbwOYuSxik+suH3pHNYndf2BqGLPO4jel/xTm+CcfnvAu9YBo
-         gQH4P2U6yWOOplAr7CpP43k7VBeKlTHhy7erjH9VGcwqG1zff2O3FsvtXTdi7JDGOk6I
-         FQbB5ZUCWy/5OXkC7PAvVBgbCl5jC2nI5iF7xRPfxYW7VkIfPrfkvL0R0jMtq4D76iWe
-         XuUw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=D0hUg0yGSBY3sSVp67/Me9VqImC9RgUhSTJk6Xnjs3M=;
-        fh=MhtUk4uQKMxXkuIQ9ANE0vkaDSVmLNU+cknkGkKbhyg=;
-        b=Kl0T7bXAYeYH47BwKDtR/UnrPbYx9aLTH7HC6GDTZb3f8h3baY+6uqVVlG0PPB9Y9n
-         nvxdNW7XzsPqf4oO8Vbf+6NvmqRrkDtvy4AgWQa5tV1qt3kbKSDbw1im8YsbIXAJTI3a
-         GJ7w1NlTRnan1BMbM6Ynr7X6JcJrfohIUIAKCp+NtAnzI2N/vyWg8IGgg5WKXUrD+47f
-         wv0I+IuCQn607n7VCon11UNbuqgp4lLDR9G/ls7QcQgwn0ScmEG+dzAtZNQkAxeLzNEx
-         fFBVN6zbpP72epdeSHheKzuKyP6M4ZpwxE4skMOSZ5620mejH4gIFwBc/+O3nnBCfbey
-         cRdg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 04:28:06 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e273be9b1aso655859b3a.0
+        for <linux-rt-devel@lists.linux.dev>; Mon, 21 Dec 2026 20:28:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797912475; x=1798517275; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=D0hUg0yGSBY3sSVp67/Me9VqImC9RgUhSTJk6Xnjs3M=;
-        b=ScLN2t6lSYcvn5JRAoXtiwKpBro69BHTRYyEcxq3j4zHIC+Ygg7iQlqi9vmNSb8Vtc
-         A95c2MYN7UlzZy3tBCTlwN7X1k3gLBhM2QegN5dMWypxYixXavEY+PSGo/GqagVqxU3/
-         x+gtpyqSZpm7HCbT55OHSTYtcfyXrnxdBFo3MDrWbjlkqluzXaxAwVYAcU58+QPyeYal
-         36lcYC3zH/0B91jWvg9KOvL1RP4nernkCQk85lVUZTzo0J3IpMlau6/FRo78NEAxCRYc
-         K793RoSxkWonusLXo9Cn1NGF9ORcRtKb2Ev1DrVVC7aRwSdOTNpicf2/cwozj8RCf9Mx
-         Ugwg==
+        d=oss.qualcomm.com; s=google; t=1797913685; x=1798518485; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2ym93YGaw6en99o+NeeD98/SVp+bYfoFweQl9LMnzH0=;
+        b=OxZQ79YxNCKnNUp2XZpYADusYcZIXvVoqir49gHbKBlQDNwJuBbbBbSDPBCSkf9ODR
+         jdGcbB3+Q6kUugse/JCmIhMBFVezgIXTy0nv13BzcyKdsSTV5zbYWA947N/SwDJQ9buB
+         Tk04FqT1XqN0/EIU6W9iQ4u8mdjs+0tyc5BeftRrrEo1p6JYN/y7QwPm/8dZoRbhBAcA
+         pgr/DGaF/MwIC8GRMIdqjybx7Bgf7iRPWtRq7/3ayaVNvaXu9ofYylShtMi+GS/bnWtx
+         m7lDtPK1rDpQ4WYttd/OP0qEfKEsaU62xEXL5e8fxYzU+Ys8dN/vfHpOeoWBYSRkniD3
+         ycAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797912475; x=1798517275;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=D0hUg0yGSBY3sSVp67/Me9VqImC9RgUhSTJk6Xnjs3M=;
-        b=0UJuA7XhpCSNZaS86/jPAzqRa7eVSZujA1x0TQbOFgI74NGt73Y/FP+0m0To9tAZkg
-         IR7hhHc+5c1tY+BIU1tu+RuwPpAGEDOmhmKcNVxJFnuHayBiq/Bf3YzpTOM6PYy8iO1p
-         DSTjlECjR88bFUbI1yaZJ6BAtUhKU1kiYKQILDZRh+njUaRnAlfkWXlM+TeZMi3UgvTi
-         MMl//0PmFcUuROq6uEs/zS4EDCVREOR/+Hk3ZCC4C1EX8hU40Q8W47AFtthil1IXtxFF
-         eYDeZju28swG7PQz5kHfkS5o3eSu6ZDi9dPgE8wULP0ZIdWyZAjvYDdDNQXN7v5Cd3UF
-         vBaQ==
-X-Forwarded-Encrypted: i=1; AL+hErEYchUNMzhbLExdv61A40dkevJ4aR9czAZRKpqzcnZIOYs1NsFFrzyAupQIQTyOIS1MLbWw0QTgbAhGTZClTw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHPAhjVjS211m27aO0jSJ2//AUzznbpYcyvGLeYAzkR9HFCkRqj
-	Jh0oSNElJFjCyf3uoF5I5+FvDSFZBivyfsUuINgZtq2wVeERmF5VqWhhL9HFHwK23FATrxmyBYG
-	OKSY2vWSDX76PM0Y2G+cg24lmF2vBbA7Bv8/Ka/xDgHSqxFmuHCSFJJeE9Yj6V7EUPRRJT9Wm5/
-	/ML2xvHP4F9ZFfUF2WVaD2kQBrBmaRbo8fEca5k8XDkqRc
-X-Gm-Gg: AZFdTZejAAI2L1qJJzTWbe+4RGSDkGowra0HtQ6bUVlMDX9dDhx7mSbT4fPUGYHgCl9
-	sgFbbeCoT9R8Ba/7ztxn7wKK5jbPOHAbkIP/LwmteU/EP9jY9ZRkvwd4FQ5NtnnW+o/HvJviV5K
-	ej+P4CPfkn9ZwxksX9u/Wg5TdERAeLWhUMqDDT1UNc+QRP03B+hizPuY0quoeLTXwm3Lzp
-X-Received: by 2002:a05:690c:30a:b0:8b9:10aa:65fe with SMTP id 00721157ae682-8b919304495mr1664127b3.57.1797912474584;
-        Mon, 21 Dec 2026 20:07:54 -0800 (PST)
-X-Received: by 2002:a05:690c:30a:b0:8b9:10aa:65fe with SMTP id
- 00721157ae682-8b919304495mr1663997b3.57.1797912474018; Mon, 21 Dec 2026
- 20:07:54 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797913685; x=1798518485;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2ym93YGaw6en99o+NeeD98/SVp+bYfoFweQl9LMnzH0=;
+        b=nUnkixwKVEma/SSnJeoD91Dr7N2eu6Yc0Ry8CV2J0432sbSSE9+OM1QVdCB+Gyc4r1
+         WiLbKyie80BRMz1dBHuiSQA+9Lu8GXD1h4U1nfhUGb3dCzTK3GXkp9KDSSjS3rhEnvjZ
+         WuJ1Uat8XfN0xjaoTSoJk6QbDCBdbBpYM/d6OZjk0TJDd56sEGqlWq8GTqbUEBsdNB+b
+         YDaio86GpnYfXnf4dAHnjOlQXPqm3Stxk6g4N26LqppDAFRc54wzluIm49rwIvlZge9p
+         2LwNkdevOZM86nrGDbSAsoXqcMrOIJavDHECm9SsB48JMwC2WJkjeGKxMH/oyx6L3MQf
+         3uqQ==
+X-Forwarded-Encrypted: i=1; AL+hErHYRQR6TJwaQ2CiiBEXZ5RFnwHMwi6rnHXxQCpAUlZM6XS7wcre+ihlV0Kd0dNgp0i+aD6dBXzNJWktY4AdJg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHgTYjRFiKapCPUz+AnzzCkDiG3GV+mWO57Q4y5bUS8fAAfQ14C
+	CSNtTaZTiWQHPbaucB2ner+QV2fQYoNospEKvWtpBQ5hvhvW8/ypTzL9Zz+DrF9c4qj4lmr8mv7
+	8yBacowuinbaoOcTu5PfO+2ftgkc3M3aJXW601xy/uHslpj0/k7XsFCWESmmBBdeq6IA6jg==
+X-Gm-Gg: AZFdTZc8F74L2RGvGdkSFMkUwFE64aHZL6iJ5TbEcCxO2QoQiGVs+Seg9PMsd2YHzGX
+	k8F8zHy0/ODGgSNnXXQtAH3CqWvP+mQ4B2iWH4KSSdYiusMYobcD9Kxx68ah6R2afPq+oBreM72
+	4ea2Y/atVWejWQW8rk20fmdamu7kWqwhrkquKGjeqTq9td4g7Ifcjyav6qyC6k7wyr4bDdEPAeF
+	KZ26qKi0maReLFgZs/21VvdYsCCkZTNA5hXZyhIYRoSyygbnR10BWCDO7EqBWQtYSRHosnJAzuq
+	ljKolToWL3mvW6kNQykKhKb4N9IZbQaM00D4LCmohyRF1lh5Sh81MPRON8v5W6gFTEIcWnTOwpd
+	Ix+hoz41sF7kVVBvhBTxnBBNJvYUTog6z+RawsKLhOzcOPVOWGn5mZGiRCs8WI/V9xYdY9TOeBm
+	Jy1b7+igTox8Lr5oSY
+X-Received: by 2002:a05:6a00:2d89:b0:8df:49d8:9c9 with SMTP id d2e1a72fcca58-8f26fc37df0mr1284416b3a.31.1797913685004;
+        Mon, 21 Dec 2026 20:28:05 -0800 (PST)
+X-Received: by 2002:a05:6a00:2d89:b0:8df:49d8:9c9 with SMTP id d2e1a72fcca58-8f26fc37df0mr1284376b3a.31.1797913684330;
+        Mon, 21 Dec 2026 20:28:04 -0800 (PST)
+Received: from alfred-sh01-lnx.ap.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24629fba4sm7062759b3a.55.2026.12.21.20.27.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 20:28:03 -0800 (PST)
+From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Subject: [PATCH net v8 0/2] net: stmmac: Fix regressions from dedicated
+ safety IRQ support
+Date: Tue, 22 Dec 2026 12:27:22 +0800
+Message-Id: <20261222-stmmac-safety-fixes-v8-0-b9c81659dd5d@oss.qualcomm.com>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -127,599 +116,211 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-stmmac-safety-fixes-v6-2-faa1ed842f2e@oss.qualcomm.com> <179783995950.3147.7480842899765851564@kernel.org>
-In-Reply-To: <179783995950.3147.7480842899765851564@kernel.org>
-From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 12:07:42 +0800
-X-Gm-Features: Aa3M54qs0Q0MDBMUYQz0Dotv5uKknX6BHUBFJ2zYnzHdmm88GPVeY6pTTYLysAs
-Message-ID: <CAPTcHHQuC5mKLQN5V4YkPTAUj-SR5zpn65EBya2jHupSs3wtcA@mail.gmail.com>
-Subject: Re: [PATCH v6 2/2] net: stmmac: fix MAC safety IRQ storm before
- handler registration
-To: netdev-bot+sashiko@kernel.org
-Cc: mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
-        maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
-        davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-        pabeni@redhat.com, mcoquelin.stm32@gmail.com,
-        alexandre.torgue@foss.st.com, brgl@kernel.org, bigeasy@linutronix.de,
-        clrkwllms@kernel.org, rostedt@goodmis.org, linux@armlinux.org.uk,
-        ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
-        john.fastabend@gmail.com, sdf@fomichev.me, fancer.lancer@gmail.com,
-        andrew@lunn.ch, netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIACr8KWsC/32NwQ6CMBBEf8X0bAlbFIon/8N4KGUrNUK1W4iE8
+ O8WvHggXjaZnZk3EyP0FomddhPzOFiyrotC7ndMN6q7Ibd11EykIgcBBafQtkpzUgbDyI19I/G
+ iKgENlFUOwGLz6XE1YvHCOgzs+n1SX91Rh4W3xBpLwflx3R7yNfx3Zsh5yo1SgLU8CCPw7IiSV
+ 68e2rVtEs86NBS/KLmNKiIqk6WW6bHOMoQN1DzPHz/urucfAQAA
+X-Change-ID: 20261217-stmmac-safety-fixes-7b91ef19b611
+To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+        Clark Williams <clrkwllms@kernel.org>,
+        Steven Rostedt <rostedt@goodmis.org>,
+        Russell King <linux@armlinux.org.uk>,
+        Alexei Starovoitov <ast@kernel.org>,
+        Daniel Borkmann <daniel@iogearbox.net>,
+        Jesper Dangaard Brouer <hawk@kernel.org>,
+        John Fastabend <john.fastabend@gmail.com>,
+        Stanislav Fomichev <sdf@fomichev.me>,
+        Serge Semin <fancer.lancer@gmail.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, netdev@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org,
         linux-stm32@st-md-mailman.stormreply.com,
         linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
-        bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxMiBTYWx0ZWRfX/Lx57s7iFrHq
- JQwOl1CeMftlezQbDcX6WGauQuiIMskCGtl768/8z5CCPpVOxyq+/2D9mWw/PhSnh5cuQiu7noF
- 15m5n2625fW/hxpfIDZjCo4z4Ls1rN91eVhla9FGZFOVjaFfhrnvcKtmkLdy8VkzbZ9GRqkVW5I
- HLCvSliBiB06RMTuCD5GGIiEee//ISAyHimx7dN+qxR9RhK1LFFLeI6CjysKOGpNiHzJ3IIPMaG
- Ir43A4dQcQ5skSwN3oTbPOFQ+5aw+PkhdWDsBhmmAucIsCXxns0i+FhL2GbM5kYqK4rp96rnwIl
- pWQxL5Z2qUJHg09e+32qrqhH44tM1UFaK5KOJ1OFfnDEQOVGNaqzTeEdOvLbr7fyPXK8P7Yh/lP
- pRj6s/GtUZInsHwMSrNgo05kyl9YrG8AbpAGUVo4qVzfSvl8xqS12Gl5rbjGsbU7ZBXxpkJQjNo
- ZPlq6fsP6fZv4Dos19A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxMiBTYWx0ZWRfX0oyrVgQqb/9h
- eMnDRq8N+MFK5NQqqTRgHbvReiLRmmEcUgrtJKpq8rYOwwe96oQyfk6QF9TPO0UgyMpVdUovAoN
- Rpao5z87iNWNKhf/NS+fIZJPxxQx9Fk=
-X-Proofpoint-ORIG-GUID: AcKbj_k2PdKnzYcWDvL0hAQrag2qxe1W
-X-Proofpoint-GUID: AcKbj_k2PdKnzYcWDvL0hAQrag2qxe1W
-X-Authority-Analysis: v=2.4 cv=Yb8odARf c=1 sm=1 tr=0 ts=6b29f79c cx=c_pps
- a=0mLRTIufkjop4KoA/9S1MA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=eoimf2acIAo5FJnRuUoq:22 a=9R54UkLUAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8
- a=WRmmROwdyCZJTtl10OUA:9 a=QEXdDO2ut3YA:10 a=WgItmB6HBUc_1uVUp3mg:22
- a=YTcpBFlVQWkNscrzJ_Dz:22
+        bpf@vger.kernel.org, Hongmei Xu <hongmei.xu@oss.qualcomm.com>,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Jianrong Wu <jianrong.wu@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797913676; l=7129;
+ i=hongmei.xu@oss.qualcomm.com; s=20261217; h=from:subject:message-id;
+ bh=QEXmMPxgit1ZBHlZjrqUy8R7DekUGQ7SqYpQ/Rqw+qw=;
+ b=0Q0HtiCWFnxbazXgkubuEEEB5fb2Q2FsN6SLP19uEEfOZkZFOIlzMib0gY3a0s84r4G6LRq6p
+ ivaiQFmodrNCgMreqDlhJPH6qvP3fqb5hPOEAJkUUA2Q+xf1GesEfH8
+X-Developer-Key: i=hongmei.xu@oss.qualcomm.com; a=ed25519;
+ pk=rqnNBxkrL56yI2aoxg/FO85i7+bfMvJ7L9H6/wWidic=
+X-Proofpoint-ORIG-GUID: C6xvngfvV2hvsHItPYgZCZIV0yV2B3Gx
+X-Proofpoint-GUID: C6xvngfvV2hvsHItPYgZCZIV0yV2B3Gx
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxMyBTYWx0ZWRfX+sWgXi05Wpe+
+ mq83/CHISC6/qWiecQDNveIMy2VPIBq9VhgMZYiGD3qG9xYio0IemRF2fmQWHFDAvA5k64uycqZ
+ YobmFdgAvtiy3bp6miJK+QlpgUQUMidLkMqybiwjdvUxMtQTI3lAqIm0C3c6MVpBZxkqdwRTagD
+ ug5PxISLYRl7HixFz6N3mu5L8TSEMvMn59LsHTS36y6NagdI21DwsBGNeM+3EJrnzISxLoMwCGa
+ gWfG0rtlvwnq6OT/5EI3Shk1qBfzgaTFZcrhhAOR2nlsvK5hkt300YMe6bFB456R75cc0uxU3eU
+ 19hYKM+2OLs8NK0GCYoUuITfGZsKxNMeD30bSY/DJfT5TjihLKuPCkw9g2BbLCEDktRuAFNKU8I
+ uG4vdEFBmjRW+sqUYQK0dbEVVCbDEyOKciU67/CrWN7o2DWdh5BH3EzjoF15ucKwv3LCpvTAIhh
+ ziXyKxtFfeAHm7w9C5w==
+X-Authority-Analysis: v=2.4 cv=RecFmFtv c=1 sm=1 tr=0 ts=6b29fc56 cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=CF3XPJomW-8aXntL3OwA:9 a=QEXdDO2ut3YA:10
+ a=O8hF6Hzn-FEA:10 a=OpyuDcXvxspvyRM73sMx:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxMyBTYWx0ZWRfX+Zai5ZkMXQ6i
+ sj2q9v7h4Kz+K08Ji7QeWlyGWGKaS4VVLI8N8uL54Y60O7cz//X8fNGg0u6TTk7/XRVpswL9YB0
+ T2KRFh4bfqvmaWTvZXBAfUEkEkHaBKI=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_01,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 clxscore=1015 impostorscore=0 phishscore=0
- priorityscore=1501 adultscore=0 lowpriorityscore=0 suspectscore=0 bulkscore=0
+ spamscore=0 lowpriorityscore=0 adultscore=0 malwarescore=0 clxscore=1015
+ phishscore=0 impostorscore=0 priorityscore=1501 suspectscore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220012
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220013
 
-On Mon, Dec 21, 2026 at 3:59=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
-te:
->
-> Thank you for your contribution! Sashiko AI review found 9 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 7 =C2=B7 Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] With an XDP program attached, the FuSa safety features stay off
->   after every open, resume or reset.
-> - [Medium] The disable-and-drain step before request_irq() was added only
->   to stmmac_hw_setup(), which the __stmmac_open() path uses.
-> - [Medium] The commit message says the mask-and-drain happens 'when
->   called with a zeroed safety_cfg'.
-> - [Medium] A patch tagged Fixes: and therefore headed for stable also
->   adds features and user-visible ethtool -S strings, and the message=E2=
-=80=A6
-> - [Medium] XGMAC_RXFCEIE is defined as BIT(16) in
->   XGMAC_MTL_ECC_INT_ENABLE (dwxgmac2.h:290).
-> - [Medium] stmmac_mac_link_down() and stmmac_mac_link_up() each decide on
->   their own whether to touch the safety hardware, by reading=E2=80=A6
-> - [Medium] Memory ECC, data-path parity and FSM parity/timeout are now
->   switched off in stmmac_mac_link_down() before stmmac_mac_set(false),=E2=
-=80=A6
-> - [Medium] The disable/drain path in dwmac5_safety_feat_config() and
->   dwxgmac3_safety_feat_config() reads MTL_ECC_INT_STATUS,=E2=80=A6
-> - [Low] The new XGMAC_RCWE check (MAC_CSR_SW_CTRL bit 0) gates the write-
->   back only for XGMAC_MAC_DPP_FSM_INT_STATUS, in=E2=80=A6
->
-> --
->
-> net: stmmac: fix MAC safety IRQ storm before handler registration
->
-> This patch disables and drains the FuSa safety interrupt sources in
-> stmmac_hw_setup() before the safety IRQ is requested. Safety features are
-> re-enabled from stmmac_mac_link_up() and disabled again in
-> stmmac_mac_link_down(). It also reworks the dwmac5 and dwxgmac3
-> safety_feat_config callbacks, adds a safety_lock, adds new XGMAC RXF/HDMA
-> ECC controls and error table entries, and moves phylink_start() after
-> stmmac_request_irq() in __stmmac_open().
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c b/drivers/net=
-/ethernet/stmicro/stmmac/dwmac5.c
-> > index f1bb981cab7cd..36e1de772a1ac 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> > @@ -202,8 +202,45 @@ int dwmac5_safety_feat_config(void __iomem *ioaddr=
-, unsigned int asp,
-> >       if (!asp)
-> >               return -EINVAL;
-> >
-> > -     if (!safety_feat_cfg)
-> > +     if (safety_feat_cfg) {
-> > +             /* 1. Disable and drain ECC interrupt sources */
-> > +             writel(0x0, ioaddr + MTL_ECC_INT_ENABLE);
-> > +             writel(0x0, ioaddr + DMA_ECC_INT_ENABLE);
->
-> [Severity: Medium]
-> The commit message says the mask-and-drain happens "when called with a
-> zeroed safety_cfg". Is that accurate?
->
-> This block runs for any non-NULL safety_feat_cfg. The all-zero check
-> further down only decides whether to return early afterwards. The
-> if (safety_cfg) block in dwxgmac3_safety_feat_config() works the same way=
-.
->
-Commit message need to be updated. Any non-NULL safety_feat_cfg will
-do the disable and drain firstly.
+This series contains 2 patches, both fixing regressions introduced by
+commit 5c2215167d12 ("net: stmmac: Add driver support for common safety
+IRQ"), which added a dedicated sfty_irq line to the stmmac driver.
 
-> dwmac-intel.c, dwmac-mediatek.c and stmmac_pci.c all set
-> plat->safety_feat_cfg. On those platforms every
-> stmmac_mac_link_up()->stmmac_safety_feat_configuration(priv, true) call
-> first zeroes the interrupt enables. It then clears the MTL/DMA ECC and MA=
-C
-> DPP/FSM status by writing the values back, and only then re-enables.
->
-> Can errors latched at that moment be discarded without being logged or
-> counted?
->
-Per XGMAC propramming sequence guidance, FUSA should be enabled only
-after link is UP, fusa erros happened in link down should be ignored.
+Patch 1 fixes a DMA soft reset hang in dwmac-qcom-ethqos. After a
+functional safety error, stmmac_reset_subtask() performs
+dev_close()/dev_open(). During dev_close(), serdes_powerdown() shuts
+down the SerDes. When dev_open() calls stmmac_reset() shortly after
+serdes_powerup(), the external PHY has not yet recovered its CDR lock,
+so the GMAC4 RX clock domain has no clock and the DMA soft reset hangs.
+The fix registers a pre_reset hook that enables SGMII TX-to-RX loopback
+before each DMA reset, providing an internal clock reference independent
+of the external PHY. The loopback is cleared on subsequent link start
+via mac_finish(). This issue is reported from Qualcomm 8775 and 8255
+devices when performing FuSa error injecting test.
 
-> The meaning of a zero field also changes. In dwmac5 a zero field used to
-> mean "do not enable" and left the hardware alone. Now TSOEE, MRXPEE,
-> MESTEE, MRXEE, MTXEE, PRTYEN, TMOUTEN, EPSI and EDPP are actively cleared=
-.
-> For example, dwmac-intel sets edpp, prtyen and tmouten to 0, and mrxpee t=
-o
-> 0 on some SKUs:
->
-> drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c:
->         plat->safety_feat_cfg->edpp =3D 0;
->
-> dwxgmac3_safety_feat_config() also starts honouring safety_cfg fields,
-> which it ignored before.
->
-> Could the commit message describe these semantics accurately?
->
-Yes, wiil add.
+Patch 2 fixes a watchdog crash on PREEMPT_RT kernels caused by an IRQ
+storm on the dedicated safety IRQ line. The XGMAC MAC fault hardware
+interrupt is enabled by default at power-on and stale status accumulates
+during boot. When stmmac_open() registers the safety IRQ, the interrupt
+fires immediately. On PREEMPT_RT, ifconfig is preempted repeatedly by the
+safety IRQ handle looping through stmmac_global_err() ->
+stmmac_reset_subtask() -> dev_close()/dev_open() again, leading to
+RCU stalls and a watchdog crash. The fix masks all FuSa interrupt enables
+and drains stale status registers in stmmac_hw_setup() before IRQ
+registration, and re-enables them after link is established. This issue is
+reported in Qualcomm 8797 device when performing device reboot loop test.
 
-> > +
-> > +             value =3D readl(ioaddr + MTL_ECC_CONTROL);
-> > +             value &=3D ~(TSOEE | MRXPEE | MESTEE | MRXEE | MTXEE);
-> > +             writel(value, ioaddr + MTL_ECC_CONTROL);
-> > +
-> > +             value =3D readl(ioaddr + MTL_ECC_INT_STATUS);
-> > +             writel(value, ioaddr + MTL_ECC_INT_STATUS);
-> > +
-> > +             value =3D readl(ioaddr + DMA_ECC_INT_STATUS);
-> > +             writel(value, ioaddr + DMA_ECC_INT_STATUS);
-> > +
-> > +             /* 2. Disable FSM parity/timeout and DPP */
-> > +             if (asp > 0x1) {
-> > +                     value =3D readl(ioaddr + MAC_FSM_CONTROL);
-> > +                     value &=3D ~(PRTYEN | TMOUTEN);
-> > +                     writel(value, ioaddr + MAC_FSM_CONTROL);
-> > +
-> > +                     value =3D readl(ioaddr + MTL_DPP_CONTROL);
-> > +                     value &=3D ~(EPSI | EDPP);
-> > +                     writel(value, ioaddr + MTL_DPP_CONTROL);
-> > +
-> > +                     value =3D readl(ioaddr + MAC_DPP_FSM_INT_STATUS);
-> > +                     writel(value, ioaddr + MAC_DPP_FSM_INT_STATUS);
->
-> [Severity: Medium]
-> This drain clears MTL_ECC_INT_STATUS, DMA_ECC_INT_STATUS and
-> MAC_DPP_FSM_INT_STATUS by writing back what it reads. It does not go
-> through the safety_feat_irq_status() callback, so nothing is logged, ssta=
-ts
-> is not updated and stmmac_global_err() is not called. The XGMAC version
-> does the same for XGMAC_MTL_ECC_INT_STATUS, XGMAC_DMA_ECC_INT_STATUS,
-> XGMAC_MAC_DPP_FSM_INT_STATUS and XGMAC_DMA_DPP_INT_STATUS.
->
-> That seems fine in stmmac_hw_setup() before request_irq(). However, the
-> same sequence now also runs at runtime:
->
->   - from stmmac_mac_link_down() on every link down
->   - on every link up when plat->safety_feat_cfg is non-NULL
->
-> What happens if an uncorrectable ECC, DPP or FSM error has latched and th=
-e
-> safety IRQ is raised, but the handler is waiting on safety_lock on anothe=
-r
-> CPU, or is a pending threaded handler on PREEMPT_RT?
->
-> CPU1                                   CPU2
-> stmmac_mac_link_down()
->   spin_lock_irqsave(&priv->safety_lock)
->   drain clears status
->                                        stmmac_safety_feat_interrupt()
->                                          spin_lock(&priv->safety_lock)
->   spin_unlock_irqrestore()
->                                          irq_status sees a clear summary
->                                          returns 0, no stmmac_global_err(=
-)
->
-> Would the uncorrectable error be lost and the recovery reset never happen=
-?
->
-> > +             }
-> > +
->
-There is no safety_lock in v7 now.
+Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+---
+Changes in v8:
+- Remove !stmmac_xdp_is_enabled(priv) guard in stmmac link down and up
+  before doing safety configuration.
+- Add target tree name in the subject.
+- Link to v7: https://patch.msgid.link/20261218-stmmac-safety-fixes-v7-0-389c805d33e1@oss.qualcomm.com
 
-> [ ... ]
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/n=
-et/ethernet/stmicro/stmmac/dwxgmac2.h
-> > index f8ab347f7b5b9..c7bb4d3d215cb 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> > @@ -274,10 +274,20 @@
->
-> [ ... ]
->
-> >  #define XGMAC_MTL_ECC_INT_ENABLE     0x000010c8
-> > +#define XGMAC_RXFCEIE                        BIT(16)
-> >  #define XGMAC_RPCEIE                 BIT(12)
-> >  #define XGMAC_ECEIE                  BIT(8)
-> >  #define XGMAC_RXCEIE                 BIT(4)
->
-> [Severity: Medium]
-> Is BIT(16) the right position for the RXF correctable error interrupt
-> enable?
->
-> The new dwxgmac3_mtl_errors[] entries put the SGF GCL correctable error a=
-t
-> bit 16 and the MAC RXF correctable error at bit 20:
->
->         { true, "SCES", "MTL SGF GCL Memory Correctable Error" }, /* 16 *=
-/
->         ...
->         { true, "RXFCES", "MAC RXF Memory Correctable Error" }, /* 20 */
->
-> The existing enables follow the 4-bits-per-memory status layout:
->
->   TXCEIE BIT(0)  / TXCES bit 0
->   RXCEIE BIT(4)  / RXCES bit 4
->   ECEIE  BIT(8)  / ECES bit 8
->   RPCEIE BIT(12) / RPCES bit 12
->
-> By that layout the RXF enable would be BIT(20).
->
-> No XGMAC platform passes a safety_feat_cfg. So dwxgmac3_safety_feat_confi=
-g()
-> uses all_safety_feats with mrxfee =3D 1 and sets BIT(16) on every XGMAC3
-> device.
->
-> Would this enable SGF GCL correctable error interrupts, which were never
-> enabled before? Meanwhile RXF correctable errors would latch in status bi=
-t
-> 20 without raising an interrupt. The define and the table can't both be
-> right.
->
-The MTL_ECC_INTERRUPT_ENABLE and MTL_ECC_INTERRUPT_STATUS registers have
-different bit layouts, so the bit positions are not 1:1 between the two.
-Per the XGMAC databook:
-  MTL_ECC_INTERRUPT_ENABLE (0x10C8):
-    bit 16: RXFCEIE - RXF Memory Correctable Error Interrupt Enable
-    bit  8: GCEIE   - GCL memory Correctable Error Interrupt Enable
-                      (covers both GCES and SCES in the status register)
+Changes in v7:
+- Use read-modify-write for XGMAC_MTL_ECC_CONTROL in both disable and
+  enable paths to avoid clobbering unrelated control bits
+- Remove safety_lock spinlock: in single-IRQ mode safety and DMA share
+  the same IRQ, the lock adds overhead to every TX/RX interrupt; the
+  drain/read race it protected against only risks missing one safety
+  event which is acceptable
+- Update commit message to accurately reflect all ABI changes: add
+  missing hdmaee field, full list of new ethtool -S counters, XDP gate,
+  and per-field safety_cfg gating; fix "zeroed safety_cfg" description
+- No changes in patch 1, resent for completeness
+- Link to v6: https://patch.msgid.link/20261217-stmmac-safety-fixes-v6-0-faa1ed842f2e@oss.qualcomm.com
 
-  MTL_ECC_INTERRUPT_STATUS (0x10CC):
-    bit 20: RXFCES  - MAC RXF Memory Correctable Error Status
-    bit 16: SCES    - MTL SGF GCL Memory Correctable Error Status
-                      (triggered when SCES and GCEIE are both set)
+Changes in v6:
+- Rebase onto latest net tree
+- Add Reviewed-by tag for patch 1
+- Link to v5: https://patch.msgid.link/20261216-safety_fix-v5-0-29d639b506a1@oss.qualcomm.com
 
-XGMAC_RXFCEIE =3D BIT(16) is the correct enable bit for RXF correctable
-error interrupts per the hardware spec.
-The bit indices in dwxgmac3_mtl_errors[] correspond to MTL_ECC_INTERRUPT_
-STATUS bit positions, not to MTL_ECC_INTERRUPT_ENABLE positions.
+Changes in v5:
+- All changes are in patch 2, no changes in patch 1, patch 1 got
+  reviewed-by tag from Bartosz Golaszewski
+- Update bits 16,17,18,20,21,22 in dwxgmac3_mtl_errors[]
+- Add hdmaee to stmmac_safety_feature_cfg structure and guard HDMA ECC
+  error enablement
+- Skip safety configuration for stmmac_xdp
+- Move safety_lock to its own cacheline
+- Link to v4: https://patch.msgid.link/20261214-safety_fix-v4-0-46e0555123c9@oss.qualcomm.com
 
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/driv=
-ers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> > index c43e8c597a09c..845037d972493 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> > @@ -684,10 +684,12 @@ static void dwxgmac3_handle_mac_err(struct net_de=
-vice *ndev,
-> >                                   void __iomem *ioaddr, bool correctabl=
-e,
-> >                                   struct stmmac_safety_stats *stats)
-> >  {
-> > +     bool w1c =3D !!(readl(ioaddr + XGMAC_MAC_CSR_SW_CTRL) & XGMAC_RCW=
-E);
-> >       u32 value;
-> >
-> >       value =3D readl(ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
-> > -     writel(value, ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
-> > +     if (w1c)
-> > +             writel(value, ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
->
-> [Severity: Low]
-> Is this RCWE check part of the storm fix, or a separate change? The commi=
-t
-> message lists it but gives no reason.
->
-> The gating only covers XGMAC_MAC_DPP_FSM_INT_STATUS. Three other status
-> registers are still written back unconditionally:
->
->   - XGMAC_MTL_ECC_INT_STATUS
->   - XGMAC_DMA_ECC_INT_STATUS
->   - XGMAC_DMA_DPP_INT_STATUS
->
-> That happens in dwxgmac3_handle_mtl_err(), dwxgmac3_handle_dma_err() and
-> the new drain block.
->
-> On dwmac5, dwmac5_handle_mac_err() and the new drain block in
-> dwmac5_safety_feat_config() also still write MAC_DPP_FSM_INT_STATUS back
-> unconditionally.
->
-> Should this be consistent across registers and cores? If not, could the
-> commit message explain why only this register needs it?
->
-For XGMAC:
-MAC_DPP_FSM_INTERRUPT_STATUS - databook  clearly says: clear method
-depends on RCWE bit in MAC_CSR_SW_Ctrl register.RCWE=3D1: W1C, RCWE=3D0:
-ROC
-DMA_DPP_INT_STATUS, databook  clearly says error is cleared when
-written to 1 which does not depends on RCWE.
-MTL_ECC_INT_STATUS/DMA_ECC_INT_STATUS, databook  does not mention if
-it depends on RCWE or not, so keep the behavior unchanged.
+Changes in v4:
+- Change in patch 1:
+  1. Replace fix_soc_reset with a new pre_reset hook in
+     plat_stmmacenet_data structure. And assign callback in the Qualcomm Ethqos
+     glue driver. The glue driver previously called stmmac_do_callback() via
+     fix_soc_reset, which is a core-internal macro not intended for platform
+     drivers. The pre_reset callback now only performs pre-reset setup, leaving
+     the DMA reset to the core.
+  2. Call pre_reset in stmmac_reset().
+- Change in patch 2:
+  1. Add drain of MAC_DPP_FSM_INT_STATUS in dwmac5_safety_feat_config() when
+     asp > 0x1
+  2. Add early return in stmmac_safety_feat_interrupt() when !dma_cap.asp to
+     skip spinlock acquisition on non-FuSa devices.
+  3. Remove unbalanced phylink_stop() from irq_error: in __stmmac_open(),
+     introduced by moving phylink_start() to after stmmac_request_irq().
+  4. Move safety_lock next to sfty_irq in stmmac_priv structure.
+- Link to v3: https://patch.msgid.link/20261211-safety_fix-v3-0-b083bfdba935@oss.qualcomm.com
 
-For dwmac5:
-MTL_ECC_INT_STATUS - databook does not mention if it depends on RCWE,
-so keep the behavior unchanged
-DMA_ECC_INT_STATUS  - databook does not mention if it depends on RCWE,
-so keep the behavior unchanged
-MAC_DPP_FSM_INT_STATUS -  databook does not mention if it depends on
-RCWE, so keep the behavior unchanged
+Changes in v3:
+- Update commit message for both patches with detail changes
+- Add disable and drain logic for dwmac5_safety_feat_config()
+- Add XGMAC_DCEIE back
+- Add a IRQ-safe spinlock to serializing safety status registers
+  accessing to avoid race between draining and hwirq safety reading
+- Move safety config call before phylink_start() to avoid safety being
+  re-enabled before IRQ registration.
+- Link to v2: https://patch.msgid.link/20261209-safety_fix-v2-0-4412819ed6ef@oss.qualcomm.com
 
-> >
-> >       dwxgmac3_log_error(ndev, value, correctable, "MAC",
-> >                          dwxgmac3_mac_errors, STAT_OFF(mac_errors), sta=
-ts);
-> > @@ -710,13 +712,13 @@ static const struct dwxgmac3_error_desc dwxgmac3_=
-mtl_errors[32]=3D {
-> >       { true, "RPAMS", "MTL RX Parser Memory Address Mismatch Error" },
-> >       { true, "RPUES", "MTL RX Parser Memory Error" },
-> >       { false, "UNKNOWN", "Unknown Error" }, /* 15 */
-> > -     { false, "UNKNOWN", "Unknown Error" }, /* 16 */
-> > -     { false, "UNKNOWN", "Unknown Error" }, /* 17 */
-> > -     { false, "UNKNOWN", "Unknown Error" }, /* 18 */
-> > +     { true, "SCES", "MTL SGF GCL Memory Correctable Error" }, /* 16 *=
-/
-> > +     { true, "SAMS", "MTL SGF GCL Memory Address Mismatch Error" }, /*=
- 17 */
-> > +     { true, "SUES", "MTL SGF GCL Memory Uncorrectable Error" }, /* 18=
- */
-> >       { false, "UNKNOWN", "Unknown Error" }, /* 19 */
-> > -     { false, "UNKNOWN", "Unknown Error" }, /* 20 */
-> > -     { false, "UNKNOWN", "Unknown Error" }, /* 21 */
-> > -     { false, "UNKNOWN", "Unknown Error" }, /* 22 */
-> > +     { true, "RXFCES", "MAC RXF Memory Correctable Error" }, /* 20 */
-> > +     { true, "RXFAMS", "MAC RXF Memory Address Mismatch Error" }, /* 2=
-1 */
-> > +     { true, "RXFUES", "MAC RXF Memory Uncorrectable Error" }, /* 22 *=
-/
->
-> [Severity: Medium]
-> The commit message only mentions "a new RXFCES ethtool -S counter". Six
-> entries change from valid =3D false to valid =3D true here: SCES, SAMS, S=
-UES,
-> RXFCES, RXFAMS and RXFUES.
->
-> dwxgmac3_safety_feat_dump() returns 0 when .valid is true. So
-> stmmac_get_strings() and the counters would now emit six new ethtool -S
-> entries on XGMAC cores with ASP. The commit message doesn't mention the
-> SGF GCL group at all.
->
-Six new entries are already mentioned in the commit message including
-the SCES/SUES which corresponding to the SGF GCL group.
+Changes in v2:
+- Rebase onto net incorporating commit ed3135d0881a ("net: stmmac: program
+  the FSM timeout timer") and 9c9863f9b9f1 ("net: stmmac: re-enable on-chip
+  parity checkers for XGMAC ASP 0x2")
+- Change in patch 1:
+  1. Call stmmac_do_callback() directly in qcom_ethqos_dma_reset() instead of
+     dereferencing priv->hw->dma->reset
+  2. Remove plat_dat->core_type check before assigning the fix_soc_reset
+     callback
+- Change in patch 2:
+  1. Change error status clear to be based on RCWE
+  2. Add mrxfee field to struct stmmac_safety_feature_cfg and guard
+     XGMAC_RXFCEIE enable on mrxfee
+  3. Disable MTL_ECC_CONTROL in the XGMAC safety disable path
+  4. Enable MTL_ECC_CONTROL based on safety_cfg settings in the XGMAC safety
+     enable path
+  5. Add early return in dwmac4 safety config when safety_feat_cfg is non-NULL
+     but all-zero
+  6. Remove stmmac_safety_irq_configuration(); HW-level FuSa interrupt masking
+     ensures no spurious IRQ fires before requesting irq
+  7. Check asp in xgmac safety disable path, skip DPP/FSM settings if
+     asp = 0x4 to align with enable path
+- Link to v1: https://patch.msgid.link/20261207-safety_fix-v1-0-ff8edc23f44c@oss.qualcomm.com
 
-> The patch also adds:
->
->   - MAC RXF and HDMA ECC checker control
->   - the RXFCEIE interrupt
->   - two new fields in include/linux/stmmac.h: mrxfee, and hdmaee, which
->     the commit message doesn't mention
->   - the RCWE write-back gating
->
-> This carries a Fixes: tag. Would it be better to split the IRQ ordering
-> fix from these additions?
->
-Would need maintainers' comments if this split is really needed.
+---
+Hongmei Xu (2):
+      net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety error
+      net: stmmac: fix MAC safety IRQ storm before handler registration
 
-> [ ... ]
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
-s/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > index 39a65e9753ab9..6efbec85b8ed9 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > @@ -1085,11 +1085,39 @@ static int stmmac_mac_finish(struct phylink_con=
-fig *config, unsigned int mode,
->
-> [ ... ]
->
-> >  static void stmmac_mac_link_down(struct phylink_config *config,
-> >                                unsigned int mode, phy_interface_t inter=
-face)
-> >  {
-> >       struct stmmac_priv *priv =3D netdev_priv(to_net_dev(config->dev))=
-;
-> >
-> > +     if (!stmmac_xdp_is_enabled(priv))
-> > +             stmmac_safety_feat_configuration(priv, false);
-> > +
-> >       stmmac_mac_set(priv, priv->ioaddr, false);
->
-> [Severity: Medium]
-> Memory ECC, data path parity and FSM parity/timeout are now switched off
-> here before stmmac_mac_set(false). The DMA channels started in
-> stmmac_hw_setup() are still running at this point.
->
-> They are switched back on at the end of stmmac_mac_link_up(). By then
-> stmmac_mac_set(priv, priv->ioaddr, true) has already re-enabled MAC Rx/Tx=
-.
->
-> On dwmac5 the MTL_ECC_CONTROL bits enable ECC itself, and EDPP/EPSI contr=
-ol
-> data path parity. On XGMAC, XGMAC_DPP_DISABLE is set here and cleared aga=
-in
-> on link up.
->
-> Can frames pushed into the MTL FIFO while protection is off fail the chec=
-ks
-> once the checkers are re-armed with traffic flowing? If so, the error wou=
-ld
-> go through stmmac_safety_feat_interrupt()->stmmac_global_err() and trigge=
-r
-> a full reset, possibly on every link flap under load.
->
-Per the databook, e.g.: RXFCEIE:
-When set to 1, generates an interrupt when an correctable error is
-detected at RXF Memory interface. It is indicated in RXFCES status bit
-of MTL_ECC_Interrupt_Status register. When set to 0, this event does
-not generate an interrupt.
-This means disabling safety features only masks interrupt reporting =E2=80=
-=94
-ECC detection hardware itself continues to operate on the data path.
-So this concern is not a valid issue.
+ .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    |  15 +++
+ drivers/net/ethernet/stmicro/stmmac/dwmac5.c       |  39 +++++-
+ drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h     |  10 ++
+ .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    | 135 +++++++++++++++++----
+ drivers/net/ethernet/stmicro/stmmac/hwif.c         |   3 +
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  |  53 +++++---
+ include/linux/stmmac.h                             |  21 ++--
+ 7 files changed, 225 insertions(+), 51 deletions(-)
+---
+base-commit: 11c49aab69561fecbf7640c5e0bd6c5d74f5fa84
+change-id: 20261217-stmmac-safety-fixes-7b91ef19b611
 
-> The old code programmed protection once, before stmmac_mac_set(true) and
-> stmmac_start_all_dma().
->
-> >       if (priv->dma_cap.eee)
-> >               stmmac_set_eee_pls(priv, priv->hw, false);
-> > @@ -1199,6 +1227,9 @@ static void stmmac_mac_link_up(struct phylink_con=
-fig *config,
-> >
-> >       if (priv->plat->flags & STMMAC_FLAG_HWTSTAMP_CORRECT_LATENCY)
-> >               stmmac_hwtstamp_correct_latency(priv, priv);
-> > +
-> > +     if (!stmmac_xdp_is_enabled(priv))
-> > +             stmmac_safety_feat_configuration(priv, true);
-> >  }
->
-> [Severity: High]
-> With an XDP program attached, do the safety features ever get re-enabled?
->
-> stmmac_hw_setup() now always calls stmmac_safety_feat_configuration(priv,
-> false). That clears all ECC, FSM parity/timeout and DPP enables, plus the=
-ir
-> interrupt enables.
->
-> This call in stmmac_mac_link_up() is the only one that turns them back on=
-.
-> It is skipped whenever priv->xdp_prog is set. Before this patch,
-> stmmac_hw_setup() enabled them whatever the XDP state.
->
-> Some ways to reach this:
->
->   Attach XDP while the interface is down, then bring it up:
->     __stmmac_open()->stmmac_hw_setup()       disables
->     phylink_start()->stmmac_mac_link_up()    skips the enable
->
->   Suspend and resume with XDP attached:
->     stmmac_resume()->stmmac_hw_setup()       disables
->     phylink_resume()->stmmac_mac_link_up()   skips the enable
->
->   A safety error calls stmmac_global_err() and the reset subtask reopens
->   the device, with the same result.
->
-> Detaching XDP afterwards doesn't restore them either.
-> stmmac_xdp_set_prog()->stmmac_xdp_release()/stmmac_xdp_open() never calls
-> stmmac_hw_setup() or the safety configuration, and phylink sees no link
-> change. The features only come back after a later link flap with no XDP
-> program attached.
->
-> The matching guard in stmmac_mac_link_down() also means the new link down
-> suppression does nothing while XDP is attached.
->
-> What is the reason for gating these calls on XDP? The commit message
-> doesn't mention it.
->
-After further investigation, this guard should be removed, it doesn
-not add any regression to XDP path.
+Best regards,
+--  
+Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
-> [Severity: Medium]
-> This is the same root cause, reached a different way.
-> stmmac_mac_link_down() and stmmac_mac_link_up() each read priv->xdp_prog
-> on their own, with no locking. Both run from phylink_resolve() under
-> pl->state_mutex but not RTNL. stmmac_xdp_set_prog() changes priv->xdp_pro=
-g
-> with xchg() under RTNL only.
->
-> Can the pair get unbalanced through ordinary ordering?
->
->   link goes down, no XDP          link_down disables and drains
->   XDP attached while link down    stmmac_xdp_open() does no safety config
->   link comes up                   link_up sees XDP, skips the enable
->
-> The link would then be up and passing traffic with every FuSa ECC, parity
-> and timeout feature masked.
->
-> The reverse order also breaks the pairing: link_down is skipped with XDP
-> attached, XDP is detached, then link_up enables without draining.
->
-Yes, this is the true issue, the guard must be removed.
-
-> [ ... ]
->
-> > @@ -3734,8 +3759,10 @@ static int stmmac_hw_setup(struct net_device *de=
-v)
-> >                       return ret;
-> >       }
-> >
-> > -     /* Initialize Safety Features */
-> > -     stmmac_safety_feat_configuration(priv);
-> > +     /* Disable and drain FuSa HW before IRQ registration to prevent
-> > +      * a default-enabled safety IRQ storm during request_irq().
-> > +      */
-> > +     stmmac_safety_feat_configuration(priv, false);
->
-> [Severity: Medium]
-> This disable and drain only covers paths that go through stmmac_hw_setup(=
-).
-> Can the same storm still happen when XDP is toggled on a running interfac=
-e?
->
-> stmmac_xdp_set_prog()
->   stmmac_xdp_release()
->     stmmac_free_irq(dev, REQ_IRQ_ERR_ALL, 0);
->     stmmac_stop_all_dma(priv);
->     free_dma_desc_resources(priv, &priv->dma_conf);
->     stmmac_mac_set(priv, priv->ioaddr, false);
->   stmmac_xdp_open()
->     ...
->     stmmac_mac_set(priv, priv->ioaddr, true);
->     stmmac_start_all_dma(priv);
->     ret =3D stmmac_request_irq(dev);
->
-> The hardware safety sources stay enabled across this sequence. Nothing
-> calls stmmac_safety_feat_configuration(priv, false) or drains the MTL/DMA
-> ECC and DPP/FSM status before stmmac_request_irq().
->
-> Any safety status latched between free_irq and request_irq would still be
-> pending when the handler is registered again. Isn't that the condition th=
-e
-> commit message describes as causing the storm?
->
-This is a pre-existing issue for XDP path, this patch will not cover
-it, a separate patch may needed to address this issue.
-
-pw-bot: cr
-Best Regards,
-Hongmei Xu
-> >
-> >       ret =3D stmmac_rx_ipc(priv, priv->hw);
-> >       if (!ret) {
->
-> [ ... ]
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261217-stmmac-safety-fixes-v6-0-faa1ed842f2e%40oss.qualcomm.com
