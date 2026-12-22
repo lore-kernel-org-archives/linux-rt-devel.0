@@ -1,88 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.129
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930872;
-	b=CZ7xVuRcWKDY2RFV4Qk8Ray6sMOFJ88bKMKtEdkA74f+j7lYqgdOwqsrEiAXkQrsHjde
-	 4JjFOF2sbwshpicpsxOdGYkaDWdO5zzp0t77OpC/3Z+H7asKbRZe62JXDXuSDlViODlLF
-	 xvm0V6PKWDDfQEh+Oi/gFpmQ5GMGb1HJUf5DT5EM2CGHcSIJz5JMulo2lgEgi+Ncrjnbr
-	 7BYk0Tgamax60pGG5FG2E94AwXZEoUrNvo4ANXJMjBqNpqSldu5JR/GJXRB1Rp9mQu8st
-	 PUTBFI7a6PJi22gugE641H/5IIOtiXOkWUNEVkmxu2Y+QxRxXlnOwNlIGnyOVwFvC5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930872;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sI77cBtrPV3fVNy+B+DTzFhno6npAGA42mbPpwHNK7E=;
-	b=CrcqniXJbWzVUg4e5diNgoQNFQAxRz4mFgW2l/Al1axIb8h94l9yKk+thPAeITIENPUR
-	 E2QRmg5ISr4DhQrJLRIcX+u6LzwljzKwPFb/cqbC+/soFEDwxDt94RV6jOHyxsYnBK3i5
-	 CZL1Wl6xjAv+tMXACDyQZMd4g/naZn7FHKmwEyxfM/HxzafR/6WwAIH2lBh5SWp9y7pLK
-	 uainVW58h/DbEbhK+X1NGVz3WlFhp1qBGvYO8dS9zfcv6lXbrNAAoL2MrScWss6Tbu2oZ
-	 9tq4ZBuYwKisc7EHW7hRIOMCGlzSo/J8hqINJT+oITG3ljR6MtOMQ5ScMr3nPYjEsLA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BKqtbFBH;
-	arc=none smtp.remote-ip=74.125.227.129
-Received: from mail-pj2-f1.google.com (mail-pj2-f1.google.com [74.125.227.129])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.77
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797934887;
+	b=W8TyJf7uGzBGuHAAUHZyuI3fNp/ou1OjZGjwpsktDxBFjdSni1UTDWquLCM1lBljGYKr
+	 6HbZH2SKyMgbcrPP9gRM3lVtry3Fm4yCvTaHjVVlN8jn1mjKU67wps/mBt6CTY+IITUAb
+	 RyqUHimZg75BsTTePCKVvlBqNZ86OR3cKU2TO4ODanFccmjf9UomuOb5DDgxuf5jGWb+c
+	 MEFX96VML1msI3zOHaegRxe+nyWMRGnWoRtN5vbWU/Re5j8Ex0qKPsT4TV0EztWVZ4DXM
+	 iKfoNURdJTnB5A5r46aagcAzES91xgSMg3I/zFiGilRUjv2of9btCqpHhz8Pwz8d7jg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934887;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=MkhcQb6dF7NZSPKpdPknilZlzeWh4pVL8lUGFd8u3LA=;
+	b=bT3k2oYG+fCQ8lv/qAdlzXbhsVbEJHL0chJKDc3gI54UIvertjgIet+UlWwzJQTXK4ZW
+	 dlFEBESYFwI8zuWUSBZIGXDRb7jxt8KJRrGKMgImmoejH+o6atUxLgMRD5zNykBoNnDKF
+	 5P2TjUH2DMoQBHCFe8J7XeOMiOu6rmhkgHh9h7i8aYVeEIhq6cmqiPz4lXrfP3KrI+VhZ
+	 ySmdqyQjO9WXbPblU2/2IYaFxMIZ6ihc3Ag9xw5KF3/JRX7yMaPe4kKA8rNI/+QYhvJGo
+	 RuxsJ5SGHzdZmtlWHJubp/hg98I2pPQn/d0UgTItl0Ei6KbSMFK5VCQQzuzrqkLRlnA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=DDdnbDAM;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=kJBRIqEc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.77
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CE4606A333
-	for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 09:14:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61CE4606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4151E606A31A
+	for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 10:21:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4151E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BKqtbFBH
-Received: by mail-pj2-f1.google.com with SMTP id d9443c01a7336-2f7779e325dso1098585ad.0
-        for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 01:14:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797930872; x=1798535672; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sI77cBtrPV3fVNy+B+DTzFhno6npAGA42mbPpwHNK7E=;
-        b=BKqtbFBHfZu93akSl02Os9NdIelxRHQANaYmD3uOV2MQanWRrc79WFAAjx5AVRJp8S
-         tBkTr7h1B3YjbVwrD2IhT7q+CjZ2QgumQzXlh4ihDECvNXRpitBSQTymA2CSZxeIh+iQ
-         8NiNXTDsuBWSEyHnjvf1MoYGyXkj4fSbCipEFpC/jqSoWSmmJYqXVhjNONwlfSCl60Ca
-         UkTexd6o7fnqtmMQ+xcq8Eob1rx0zaE6fX0YyDE2VV7OmVv01lfshcjMtD6YYbEfeyTl
-         84BqWMzWX0D7MdEsN3USVPkYgxYv3x7DUI87wM3aTizGiARTVKmTY4ekzuVGaLDs+GNK
-         srMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797930872; x=1798535672;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sI77cBtrPV3fVNy+B+DTzFhno6npAGA42mbPpwHNK7E=;
-        b=pg5aQhYyao4OhHIAn872uLmEtVgtmTZQwFdvkFgp1mEl4BSQsgU0cwh8JgfcLZ5lPF
-         GLmtKJW3381SWc4Z4jyjx94QfuS7rWT3ySHdcDfZJurlCfpH1N+ehsLuyIp03NCAOAlf
-         dfguSV6+UwyGaRC3RJtU4QzWrNYOG47y+0kxYnNxHz1HCwrTA9lMQWqIM5uwfM5qFk43
-         K7jrqBiurJV137x/ov+GKpyCeSRpd6CY14b1l38GYS4Il1KngOaswnOPqsGT28wafPQU
-         ERVI6SgH8sA9afCEY5pQJ9bsI9KA5ulBdPVu3xS9au/m0fz+Awjs9fTgkWw4lX7TAExi
-         J+BQ==
-X-Forwarded-Encrypted: i=1; AL+hErFAqX2WSqKc+07Nbq6Z59uu+7FiMUJpGi3kwdhc43zo/gddkc8o+bHlcQczWZ3ttgbyHFQWx/g+5r1+5ZCQjQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEcpw0BX0T+LLX7ZS9s99ajXSW5MpW4DDEm9uM7Y7WHxIHbw1HV
-	p0sXuygy3ooJ7hxUSH1vopBH/sNnxWDJ+Nzz/kXzS7BezK63m2XZnP/0
-X-Gm-Gg: AZFdTZe6whc4Few0/J/2iN/bwy13baes9iT+vf1VQhc4JiZrqory/fhrBYyBRDEoZ+F
-	wDmWfcSKeEWFR/wNAqkoIk53hxrHeJVWnT14fs98mq2/826oiDf0X0Dnbksod7D4WImF/QzmW09
-	M+CPF5+kBwUTeLBAKTck1ew1RSnxcOh7Pk+LfzizDXZqv9ns9I/kAfL3HxC6I41TOWKsEM0+ZIa
-	9ZO1Sgj7on6ZLsuwkoTIY219fyeHoRMqaV5Y2ncAoBkdJRfFvwlB6D+PQUMCy5t0LhEIn1Mid8X
-	DmS00GlbLzb+jvtuNOsKCFbVmoAlWvRLyZedLKycQbkfrv6x14Oxvoh1XXKwXm1eJ7csoxboUGG
-	lSWprxsovW9kQxydmNDtVmAtILzQRMgHDidbn+CTa50imQ5emht3Mv+1qXNQd62moHBIMo0qX6P
-	57uQgECZNOksMyuOnqKhBqDrnhy3rOYPVaj9rorUTarRBnR7Vs7fTxboU1FfZsnxmmyBHyn5pgL
-	LKvFeCorI/i4Gu+rfwLiQ5/T2ON6dBa4N53LlhuD7KPAe5MQ3KcrRKCdzOVf0nFykjo7weEUxk+
-	F9GYgI82JTV5FZVnreAqZxf9+CBzKapyKNWKEFq4eXoYZKF7HG9nvTBjpg==
-X-Received: by 2002:a17:902:e805:b0:2f5:358a:79b5 with SMTP id d9443c01a7336-2f7720fd60emr13826355ad.3.1797930871447;
-        Tue, 22 Dec 2026 01:14:31 -0800 (PST)
-Received: from [10.125.112.22] ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50f66asm65085715ad.45.2026.12.22.01.14.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 01:14:30 -0800 (PST)
-Message-ID: <49ba5b7b-e8be-438f-8330-a72f3c3ca7b4@gmail.com>
-Date: Tue, 22 Dec 2026 17:14:15 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=DDdnbDAM;
+	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=kJBRIqEc
+Received: from pps.filterd (m0167088.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM9AdNm3612428;
+	Tue, 22 Dec 2026 05:21:17 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	DKIM; bh=MkhcQb6dF7NZSPKpdPknilZlzeWh4pVL8lUGFd8u3LA=; b=DDdnbDA
+	M8nhGSiJMfVV9sSU5lTX3lE73nYCsT5u7zx+VR/iSfAybYUBgr1SDIgXxly7eTO2
+	C8/lg9KNagru5eOR+LHBQNcfeqZyrcYS+lFkdai3roli0PovvHURXTa5q5iUMOuJ
+	By5Jfmo/H7dywKbku1Rb/15SWDpSDv7kCkqSEBdK7KRohQjbdCFMKz9CYNLXYhTy
+	lKHIl/9VOQ5vIH+0DLTyAAtA2aew3Y6o6mXjZuyeN7RH6FyirLlkA3MDKFN4wbzV
+	skKCyavcD6ceKnvQCLcx+Nxxz2XFx4MWpYUfjSi4x8OmAGEyEyTW7gnyrRkTRXEL
+	fkJn5sVhfA8n2pQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=MkhcQ
+	b6dF7NZSPKpdPknilZlzeWh4pVL8lUGFd8u3LA=; b=kJBRIqEcUOucFzlXEV4r9
+	CXhi8Sl879j4ftDglsVguPxNfPJMX7TG5zJWejyTaSg9SWD45SDX7Tz2EeOuuwDu
+	nLk+AegodmKaOA/zzG+AGhX4InWhvZuBG9v1l8Z6p9TTrwpnfQ6AGoB29B7KfsMT
+	XQKAQy0tEi6cY6vSzeQjj5w4wKK40UYc8ad6wBSv52jOdujxRZgjw2/FusrG8eSy
+	ny7xedSvT2TQPxcQ/TSTp/hdvoo7n/9m2ctXW91bShNSQ8eswp/a2tPaZxd/eder
+	GQvs3g+AeyC49QbkANy5HPxIHNbhUBZt51CC3L+qZnROslFBkgnkWDzULy4ICLMI
+	g==
+Received: from mw6pr02cu001.outbound.protection.outlook.com (mail-westus2azon11012064.outbound.protection.outlook.com [52.101.48.64])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jpy3meg9j-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 22 Dec 2026 05:21:17 -0500 (EST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JGGrUOGSOgaHzJqxmo34HILKVCfm5mkpdT2iE1YcDuJZ0uQS7RgnEG0TFW8sXLajPkkpmG7vevlkjSHh7uacmxVFliobRpLjbCcu4xuIiFDInjVOYWC6/IaWCQUr3s9sUgQy6RI9m3VwAMUM5oqzj8ENYapWT9PEGMRUZ71IORJaMHDnISzzJq/l+Oo9tD1OWkjVLUjlVX2Q77GzNc6tmpoWiUYhgK4+dzxGkBQa/WI5e+DfTc4ozk2SwwBK99qo/Mjcbgb7lq7r550oAMmOCAGavw4M60YdVRIz5FVoXRumuRFqMGh+fJATumHJiwVw56rLOi1Gm8m59Ae+9e7Wfg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MkhcQb6dF7NZSPKpdPknilZlzeWh4pVL8lUGFd8u3LA=;
+ b=c1VgRPXRfHJR/OW/HtQKQZZKg56yjB6vTBVlmVc0z23oR7mUTX7TqIZjkZuGl+xJkvCHlRBB1TKff6VUHYUIJ267IXSEn+FD6sLziEKZYV3diWAeH/P7uAoK++2EMYPRz5kDFRGnzoqNYXB2mqSmtGQcHlTGiLEUwtZYGkGN1uBmsaIC6EPIrm1WM2VbIC69sal/p0feXN3CRyG72Nx56KwdKmPPDu1fdWc3AFa5tRASSsuCzHd1sd/XFx2r1B9q8IZ83N9ddLkWIp1aHKAci0T7f9gVKuCqOyjxq9GpmlG/ssGGIPtpsCj2Tbx688oSm+knh2yHrTLsp10vO+aIeg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=analog.com; dmarc=pass action=none header.from=analog.com;
+ dkim=pass header.d=analog.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=analog.com;
+Received: from SJ0PR03MB5469.namprd03.prod.outlook.com (2603:10b6:a03:28a::17)
+ by SACPR03MB474839.namprd03.prod.outlook.com (2603:10b6:806:542::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 10:21:15 +0000
+Received: from SJ0PR03MB5469.namprd03.prod.outlook.com
+ ([fe80::2a19:76b2:e731:8c5a]) by SJ0PR03MB5469.namprd03.prod.outlook.com
+ ([fe80::2a19:76b2:e731:8c5a%5]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 10:21:15 +0000
+Date: Tue, 22 Dec 2026 10:21:10 +0000
+From: =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>
+To: =?UTF-8?B?QWx2aW4gxaBpcHJhZ2E=?= <alvin.sipraga@analog.com>
+Cc: =?UTF-8?B?VXdlIEtsZWluZS1Lw7ZuaWc=?= <ukleinek@kernel.org>,
+        Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+        Clark Williams <clrkwllms@kernel.org>,
+        Steven Rostedt <rostedt@goodmis.org>,
+        =?UTF-8?B?QWx2aW4gxaBpcHJhZ2E=?= <alvin@pqrs.dk>,
+        Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic chip lock
+Message-ID: <20261222102110.8835455028174b23@analog.com>
+In-Reply-To: <ayj_bRarMD-CXFA7@analog.com>
+References: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
+ <20261220115059.b3ca24f37e62f09c@analog.com>
+ <ayjVtBhhDXiFiv4e@monoceros>
+ <ayj_bRarMD-CXFA7@analog.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MR1P264CA0092.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:501:3f::11) To SJ0PR03MB5469.namprd03.prod.outlook.com
+ (2603:10b6:a03:28a::17)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -92,297 +131,296 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/3] mm: avoid migration stalls when accessing mlocked
- memory
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, vbabka@kernel.org,
- rostedt@goodmis.org, hannes@cmpxchg.org, akpm@linux-foundation.org,
- bigeasy@linutronix.de, clrkwllms@kernel.org, hughd@google.com,
- Alexander.Krabler@kuka.com, liam@infradead.org, rppt@kernel.org,
- mhocko@suse.com, mingo@redhat.com, peterz@infradead.org,
- juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, surenb@google.com, brendan.jackman@linux.dev,
- ziy@nvidia.com, matthew.brost@intel.com, joshua.hahnjy@gmail.com,
- byungchul@sk.com, gourry@gourry.net, apopple@nvidia.com,
- shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com,
- riel@surriel.com, harry@kernel.org, lance.yang@linux.dev,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev
-References: <20261216041725.3378564-1-chenwandun1@gmail.com>
- <54060580-ec54-41e9-a89e-5c63afdc5fd4@kernel.org> <ayPyoqXi8Z_zhnge@gremlin>
- <aySY0jrZGreL6wat@PC-Lenovo> <ayUnQHCBBqsf8IdM@gremlin>
-Content-Language: en-US
-From: Wandun Chen <chenwandun1@gmail.com>
-In-Reply-To: <ayUnQHCBBqsf8IdM@gremlin>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
-
-
-On 12/18/26 20:35, Lorenzo Stoakes (ARM) wrote:
-> On Fri, Dec 18, 2026 at 10:25:19AM +0800, Wandun Chen wrote:
->> I have no problem with you disagreeing with my design or even
->> rejecting my patches. But I don't think the sarcasm are necessary.
->>
->> Can we please stick to the technical discussion?
-> 
-> I'm sorry excuse me? There's no sarcasm here, what on earth are you talking
-> about?
-> 
-> I maintain mlock.c, I and my co-maintainers specify the requirements for
-> changes to this code. You do them or stuff doesn't get merged. Simple.
-> 
-> I did a technical review of your v2.
-> 
-> Several points I raised on that technical review were not addressed in v3.
-> 
-> So why should we bother to review your code if you don't actually listen to
-> the review?
-
-1. Your objection to using compact_unevictable_allowed in v3
----------------------------------------------------------
-
-> For one you've kept the sysctl that I argued against strongly (...!)
-
-In v2 2/4, you asked why mlock() should consult a compaction sysctl
-when migration entries can have other causes. In v2 4/4, you
-objected to using the same sysctl as an RT check for CMA migration.
-
-I replied to both points [1] [2]. I used compact_unevictable_allowed=0
-(the default on PREEMPT_RT) as an indication that the workload is
-sensitive to migration stalls. With that setting, the mlock walk
-waits for any migration entry it encounters.
-
-Sebastian explained how waiting for migration on a later page fault
-could cause an RT task to miss its deadline [3]. In the CMA discussion,
-he also suggested moving pages out of CMA when locking a range,
-regardless of the sysctl setting [4].
-
-By the time I sent v3, I hadn't seen a follow-up from you on my
-replies about the sysctl or on Sebastian's CMA suggestion.
-(I personally prefer to keep the compact_unevictable_allowed check,
-but I think Sebastian's suggestion is also reasonable.)
-
-My understanding was that we hadn't reached agreement on whether
-to use this sysctl to decide when mlock() should wait.
-
-This doesn't mean I ignored your feedback.
-
-
-2. Status of your v2 review comments
-------------------------------------
-
-As noted in the v3 cover letter, I reworked the first two patches
-of v2, dropped the tracepoint and deferred the CMA changes.
-(I hope I haven't missed anything. It was a really detailed review.)
-
-v2 1/4 -> v3 1/3 and 2/3
-
-1. [Done] Shorten the subject.
-
-2. [Done] don't reference legacy VMA flags in the subject.
-
-3. [Done] Use VMA_LOCKED_BIT instead of VM_LOCKED in the commit message.
-
-4. [Done] Why did the Fixes tag point to 90d07210ab55?
-   That commit was a folio conversion. In my v2 reply [5], I
-   mentioned 2fbb0c10d1e8, which introduced mlock batching, and
-   6923aa0d8c62, which set compact_unevictable_allowed to 0 by
-   default on RT. On further review, I couldn't attribute all
-   the cases to a single commit, so I dropped the tag, as noted
-   in the v3 changelog.
-
-5. [Done] Avoid mixing fixes and non-fixes in the same series.
-   I dropped the tracepoint and deferred CMA to a separate series.
-
-6. [Done] Drop the extern on compaction_allow_unevictable().
-
-7. [No longer needed] Avoid VM_LOCKED in the TTU_RESPECT_MLOCK
-   comment.
-   The rework removed the flag and its comment.
-
-8. [Unchanged] Fold folio_test_mlocked() into is_unevictable.
-   I initially agreed, but the mapping_inaccessible() check also
-   uses is_unevictable. Merging the checks would add a folio_trylock()
-   for file folios with PG_mlocked set. A failed trylock would skip
-   the folio, so I kept the checks separate.
-
-9. [Done] Use compaction_allow_unevictable() helper in isolate_migratepages().
-
-10. [No longer needed] Move ttu into the if block.
-    The rework removed the variable.
-
-11. [Done] Factor out the repeated checks.
-    The migration, split and rmap paths now use should_skip_mlocked().
-
-12. [Unchanged] Convert VM_BUG_ON_FOLIO() to VM_WARN_*().
-    The reworked patch no longer touches that block.
-
-13. [Done] Reuse the helper from item 11 for the second compaction check.
-    In v3, I moved the second policy check to try_to_migrate_one().
-    Both sites now use should_skip_mlocked()
-
-14. [Reworked] Reconsider the name TTU_RESPECT_MLOCK.
-    v3 drops the flag.
-
-15. [Explained] Why isn't PG_mlocked sufficient?
-    I described a race in my v2 reply [5].
-
-16. [Done] use the modern API for VMA flags.
-    vma_test_any_mask(vma, VMA_LOCKED_MASK) also covers the temporary
-    VMA_LOCKONFAULT_BIT state during the mlock walk.
-
-17. [No longer needed] replace VM_LOCKED with VMA_LOCKED_BIT in comment.
-    I dropped TTU_RESPECT_MLOCK in v3 and left the original comment
-    unchanged.
-
-18. [Reworked] Refine the helper suggested in item 11.
-    In v3, try_to_migrate_one() calls should_skip_mlocked() to check
-    the compaction sysctl. I used a per-task context instead of
-    TTU_MIGRATION because the anonymous folio split path can call
-    try_to_migrate() without knowing migrate reason [6].
-
-19. [Explained] Could we rely on PG_mlocked alone?
-    I described a race in my v2 reply [5].
-
-20. [Partial] Document the race between mlock() and compaction.
-    I described one race in my v2 reply [5]. On further analysis,
-    I found other races that could also lead compaction to install
-    migration entries in locked VMAs. I documented all of these cases
-    in the v3 cover letter and the commit message for patch 2/3.
-    The commit message also links to [5] for the original race.
-    I missed your request to explain in a code comment.
-
-
-v2 2/4 -> v3 3/3
-
-21. [Explained] Is the latency noticeable and measurable?
-    In my v2 reply [1], I cited Alexander Krabler's report of
-    latency spikes of up to 1.1 ms on PREEMPT_RT. Sebastian also
-    explained how waiting for compaction could cause an RT thread
-    to miss its deadline [3].
-
-22. [Done] Use the sysctl name in the commit message.
-    In v3, I replaced sysctl_compact_unevictable_allowed with
-    compact_unevictable_allowed in the commit message for patch 3/3.
-
-23. [Done] Why use 90d07210ab55 as the Fixes target for this patch?
-    I removed the tag. As explained in the v3 cover letter, I
-    couldn't attribute this longstanding issue to a single commit.
-
-24. [Explained] Why keep this patch separate?
-    Patch 2 checks for locked VMAs before compaction installs new
-    entries. Patch 3 handles existing entries.
-
-25. [Done] Remove #t from the Link tag.
-
-26. [No longer needed] Use vma_test(vma, VMA_LOCKED_BIT) instead of
-    (vma->vm_flags & VM_LOCKED).
-    The new code no longer reads the VMA flags here.
-
-27. [Done] Remove unlikely() in the PMD path.
-
-28. [Reworked] Why test VMA_LOCKED_BIT during the mlock walk?
-    As explained in [1], mlock() and munlock() share
-    mlock_pte_range(), but munlock() does not need to wait for
-    migration to complete.
-
-    In v3, I reused the lock variable introduced by your commit
-    aea83f2694ed.
-
-29. [Explained] Why check compact_unevictable_allowed before waiting
-    for migration entries during mlock()? Does it matter if we
-    don't wait for these migration entries?
-
-    As I explained in [1], I took this setting (the default on PREEMPT_RT)
-    as an indication that the system is latency-sensitive.
-    If the walk skips a migration entry, an RT task may have to
-    wait for migration on a subsequent page fault. That wait lacks
-    priority inheritance, which can lead to priority inversion
-    and latency spikes [1] [3].
-
-30. [Done] Use pmd_is_migration_entry() and pmdp_get().
-
-31. [Reworked] Simplify the duplicated and nested wait logic.
-    I factored out the common checks into wait_migration and
-    simplified the PMD and PTE paths using pmd_is_migration_entry()
-    and pte_is_migration_entry(), respectively.
-
-
-3. Three important correctness fixes in v3
-------------------------------------------
-
-In addition to the changes I made in response to your review, v3
-fixes three important issues that were present in v2.
-
-Two issues in v2 could still allow compaction to install migration
-entries in locked VMAs. Another could cause the mlock walk to count
-the same mapping more than once.
-
-a) Cover the anonymous folio split path
-
-   When compaction splits a mapped anonymous folio, unmap_folio()
-   can call try_to_migrate(), so the split path could still install
-   migration entries in locked VMAs.
-
-   In v3, the per-task compaction context lets both paths apply
-   the same mlock policy.
-
-b) Avoid incrementing folio->mlock_count twice for the same mapping
-
-   In v2, mlock_pte_range() set ACTION_AGAIN after waiting for a
-   PTE migration entry. This restarted the walk at the beginning
-   of the current PMD range. As Sashiko also pointed out [7], this
-   could cause the same mapping to be counted twice.
-
-   In v3, the walk retries at the current address, so it doesn't
-   revisit the PTEs it has already processed.
-
-c) Close the race between the VMA check and migration entry installation
-
-   In v2, try_to_migrate_one() checked VM_LOCKED before taking the
-   page table lock (PTL). A concurrent mlock() walk could process
-   the mapping after that check but before compaction installed a
-   migration entry.
-
-   In v3, try_to_migrate_one() checks VMA_LOCKED_MASK inside the
-   page_vma_mapped_walk() loop while holding the PTL. This keeps
-   the mlock walk from processing the same entry between the check
-   and the page table update.
-
-[1] https://lore.kernel.org/lkml/66a0b183-825d-43e8-8a03-8ab98728c153@gmail.com/
-[2] https://lore.kernel.org/lkml/11416999-ee51-4775-b346-c9b9d5ee42d4@gmail.com/
-[3] https://lore.kernel.org/lkml/20260709084247.HJNrqVk8@linutronix.de/
-[4] https://lore.kernel.org/lkml/20260709091316.TFgtBZlE@linutronix.de/
-[5] https://lore.kernel.org/lkml/c372e68f-2bfc-45b6-a431-01bf55717247@gmail.com/
-[6] https://lore.kernel.org/linux-mm/aySOW6bAP9rbm1X_@PC-Lenovo/
-[7] https://lore.kernel.org/lkml/20260707131353.104F51F000E9@smtp.kernel.org/
-
-> 
-> Sending a new revision in -rc7 is already annoying, but even more so given
-> the cycle we just had [0].
-> 
-> Have a re-think, an empathy check, and try to respect the time of
-> over-stretched kernel reviewers, please.
-
-I had missed David's email. When you first pointed this out,
-I realized that I had made a mistake by sending v3 at that point
-in the release cycle, especially so close to the holidays.
-
-That's why I suggested in my reply that we continue the technical
-discussion after the holidays, as I didn't want to bother you again
-during your break.
-
-I had originally planned to send this email after the holidays
-as well.
-
-Thanks,
-Wandun
-> 
-> --
-> Cheers, Lorenzo
-> 
-> [0]: https://lore.kernel.org/linux-mm/78c81b25-b867-4825-babe-329090390415@kernel.org/
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ0PR03MB5469:EE_|SACPR03MB474839:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0ad48a70-4197-4bdc-6186-08df60154f41
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|10070799003|6133799003|10067099003|261009223027099003|18002099003|22082099003|261022113327099003|261022075727099003|261022105027099003|261028144727099003|261021130227099003|261026121527099003|261026140227099003|261021123027099003|261022115727099003|261021121427099003|261021135927099003|261026130827099003|5023799004|4143699003|11063799006|56012099006|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	mOwcNjd9wCblj6YAOMRiHNmLHgfiNO7RGAvR6xMCYSDzNxPMZYuBES4M6mhXgMpWUHAxjTdH0w/TfP9I5w/GAzxrd9L73q+0AZ9tyqmdm32SL54Kid9Xr5gr4I7SRr21oYmpwXutOhpIuIU4qI9tL9vBFxB2YUuth0DwFYekyreSY64dtexz2PiDXjGVnHjXVYIomDi8qfndHdPSf/XtBPvil9aSPd+kjEWLm5GaOhATtlzrQ6FNITDFMHU1aR8yuJmOJTTpWFgNtwJPan196K2jFou1gi+yg1y5dkVWKjoRe5CjLxGQEz1VdGoGYSN8sdcsIDikDQwZkKzU9SQhJ7gTp7PXaFaTS8yQkwqcyGiJKoNG29VH3qXVWUjLuFTHfS2S6H1vUnTj+/0LZkpOWbJGkinP9AlvUbKNf97F291AZ+GYAxCWh4Oq2oL/IL/rtcquYLcT6hIR1V/J3A309wmGG3e6ivf5nCOcb4p6DE89BobHwpoWhlxM6FysTCoBunIMbjuQ4Cfg1wFJGP/3afStc6S9rS8e+k+xDJAy79rrUPvU6gV2c9ZCNG63wZOTOI1UywhbCH6zBAI6c3Z/t+R7hYlAWZB9OHJzxUPxtOKiZNdSNCvMTehxInpU5OcE
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5469.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(10070799003)(6133799003)(10067099003)(261009223027099003)(18002099003)(22082099003)(261022113327099003)(261022075727099003)(261022105027099003)(261028144727099003)(261021130227099003)(261026121527099003)(261026140227099003)(261021123027099003)(261022115727099003)(261021121427099003)(261021135927099003)(261026130827099003)(5023799004)(4143699003)(11063799006)(56012099006)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cDhqcmt4VEVVY2lwalZHdmdNRHpyYXFKN0YrVzJKcTI1eFBPYitjVmdleElx?=
+ =?utf-8?B?aW5VOW12ZEM2YkJhZmVWZDBHUS9BSGRGQ1gxYXNHb2Y4UmlhYU96SHd2dmFw?=
+ =?utf-8?B?V0RyKzJiUm1PZ3ZBWkVhWnNENGlTcGEzc1haWS9nWUxBNHQvMjAvMWJEa0s2?=
+ =?utf-8?B?aHg4T2ZpR3lod0d3eHVjSkdHQWpqMlozWFZQbFFRQzJBTlpud1UvcmVkOEtj?=
+ =?utf-8?B?bkx5QnBkc1Y0S2J5azVmYm9vNllqRW5MWG15ODh5S0lhNnROWE9OZ0Y5MkFB?=
+ =?utf-8?B?a1d2NCs4ekJSVWhubHA3NGc1S1RrbmRqaU5zaDhJQkE3aERTcUgxRWpraktP?=
+ =?utf-8?B?MWtOTWhnVS83SWpVS1lCMzY2TUNhUlE1RFN5WllQMUhxaDllTlBDWTBnU0Zk?=
+ =?utf-8?B?dVU1dWxXMjRTZ3hZVHh0Smc0Z2tobDlXSlY0UTBQWWJxc1Q4TVB1SXluZWFu?=
+ =?utf-8?B?M2FLcElKK3hvSGxVZmd5ZnY3U1l0WHlvMGJUcldoK2xIWXlVd0IzOXFLdG5z?=
+ =?utf-8?B?STBIampKV2xpQ1YrNjJ6WS9xTm1zL3V3Z1VxQUdUUVVON0dZbjVGYy9TZEty?=
+ =?utf-8?B?K0ZlY2dwZWM5bGVPUnNFamkvZ0FQTWRoeWpESWM5ZGEyN1NXVkMrT1krU2RC?=
+ =?utf-8?B?TDcvaS9JWURSWVdmV0d0VS9kU2gzSXZmdG5oOGhRVVZtVkRCWWlVM0tHaG1p?=
+ =?utf-8?B?dHM3RytnUmhBa01lZkFVVzVFd1hOc2o4NHRTdEZPUmFLbStJbk5ndjFucDRh?=
+ =?utf-8?B?NXhKS09hZ01iQjNtbXpMQmlHVFY5QlRLUWJSd0hEbGs2T0FtOGdFN1gyb0lS?=
+ =?utf-8?B?Q2lOV3lsL2tibERGb2NPN1h2S0NkNDd5SC95eW1EY0JpTkNXS01NcXA3WGVT?=
+ =?utf-8?B?QXBQcFZXYjZzV3NQS2I2aEdkRnNMSFhENllWZWJ4SnRweG94aG81dXdpQWhH?=
+ =?utf-8?B?R09GWEVSVm1QaGFtOXJ4Tm9nLzBWc2dIMm5kYUhzWENWYm4wVlhuK2wzTCtu?=
+ =?utf-8?B?Zm5pYWsvM2hoS3hsMGxQdlpTZGFuZzBUYzlpdmxwSnBOR21mcmltdThxdUFP?=
+ =?utf-8?B?ZnRUcXhTZ3VBdjhiR2J4eDdFMGNZTnJJeGxxelRweXMyQXN4Ti9MdUR4WXI0?=
+ =?utf-8?B?UDhNVEtiZUx2VCs1RU9UWE9vN2tNNERaYkIxWGhqWmdsWU9mQS9zeXFaTW1X?=
+ =?utf-8?B?cXY3Tm9SWU9mT1NpMzViRzIwNTBKaWROczBYRGJTL2ZnNWl4dmxGSzcxTTNK?=
+ =?utf-8?B?YUNhYkMzNW5KNG0rekNETXZ0YnR6cXFtWE5ycU5JcE1EWm44OERieEhKcW8w?=
+ =?utf-8?B?R1FkY3RQd3hVVEJxVjZ6cXZ2OVk2V1luaTFvV1JtYk1LcWVXeit6UGRvM0k4?=
+ =?utf-8?B?aXRaOGNJOWFWbmpnaU8zU0NRY0dUdGc4OFMvd0FaRnBBa1NHNUhKaFFUSnNv?=
+ =?utf-8?B?Um8xUWxPUGhFcXplQ3BabjQwU003aDZueTF3Q01qVFVOa3NwR1RJTlE3aDQ0?=
+ =?utf-8?B?Q2syOU03WjQ1M3ZLQTVpV3dEUnJpN2dkYmkvQXFvZzhyeGJZSFpkajNaejBF?=
+ =?utf-8?B?VWxSdXFETHJmUHAremN6T1d6N0M2amttb0ZtQUkzM0pPNnJ2WnlrT0Q3UlNt?=
+ =?utf-8?B?MDMxekl1c0RhVFhhaDEwZ0ViVE10VFNmUk9YalNkdzBTOGdwYjd6aHVXUmdL?=
+ =?utf-8?B?NkJidmdFemR6enV4aEdYc2pNdkFZNzROL3FVQWNXK1V1YTlRTWRhTWVRb1la?=
+ =?utf-8?B?TjhzaC9LTTNVWjVhSWdZK2p6MTVteGRVUFpUNmFUZlR5cEJEZXoyaW9hZC9v?=
+ =?utf-8?B?Zk9SYUhyYVFzQ0VpZ3JCNTdNQnVFYi83NEVpaFNrQ3NWSGtBSlBuTHcySlpr?=
+ =?utf-8?B?OW5pbUxiVWhnQklNUDRHY1FMbDF5UHhLNytiV0hyZ0oyYUtFZGtWbmpkOUk2?=
+ =?utf-8?B?akFUd3UxUzUzcnh2RW1kUXJUM1FPWGFnQ0lBOGJ4ZXhYMlRWYnhYeVhIVEhO?=
+ =?utf-8?B?QmRBYUY4Yms4dFhsdWxDajlCME5qR1lJK0J0QnRzZXJMajRFV3pwclpPbHRD?=
+ =?utf-8?B?VW1GZ3RETXBkL0JpUy9GQkRFcnJqN0FCcHI3WllYTTBlZ3pIdlcvOGREdHd3?=
+ =?utf-8?B?c3RQNW1CclBqa2xQdCsrdWVvZHFhMThZRlZBWkxZcmNxU2pQaWtJWUg3Yng4?=
+ =?utf-8?B?SHZXWU1IYjhlREwzZ3VXaHhDTXlsQzlaaE03MXBGYVBaQzd6T3NJbjAvMU9k?=
+ =?utf-8?B?RU8zU3N4RGFLR1g0UEdKNzdRZmdSbG4ycUFWcFFhdytmUW93c2MxWWFuTDFL?=
+ =?utf-8?B?ckh5Ym9IbFI2c2hDRUtVNWdQTUlsSlo2eTI2SjZsR0VyQThFZ0lXT3lKc2Js?=
+ =?utf-8?Q?OnMAJTkVw9MPYk2v1RDkxiMi14tCARi5qH+fOpbyfUm0E?=
+X-MS-Exchange-AntiSpam-MessageData-1: EQYYqhkfdX42wQ==
+X-Exchange-RoutingPolicyChecked:
+	erKhF44AFWsOZLbV5cIHVCnxV/WucMgRZHiRCAZlhIU5L2sxPutUqePlRufjW8RX8T8S7OV41GVN18EBh++iW71041z3zLCzM9H58iI8Sb/tD++C266MK33c6kQVLSreCcDUA7iyR59AB6BcXWctbX1jctUOpIdFaRnyB4/I0VnFR/bt+9OlZX7lqLLXMeX5MjDDoK/996wgRn2FlhBMUMDFPNNkfFpo63qADvA/yXsvxcyN8iud/hUIkZ0h2vYjpNIf+nHz3zzm1ozI2gdpBK18mZOpixSrepAeTUmfZkgGDY6zvTkC8cu+pzzjgLPHS4yMhGuSvg4QWFCG5vWiHQ==
+X-OriginatorOrg: analog.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0ad48a70-4197-4bdc-6186-08df60154f41
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5469.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 10:21:15.3558
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: eaa689b4-8f87-40e0-9c6f-7228de4d754a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: g/YxU4hPFOMq4guqMZr8dwAN2TTrwljbvSkiwk/02tejRWsbbxb4ANQ7OOolzDlWhik0WDDL8K/Y77dNHXKteg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SACPR03MB474839
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAyNSBTYWx0ZWRfX/PNDayiO2yEf
+ L/maFaTeClFuMZ9r8QbFzXCG9QyLFzzpyA20k1bARc00H5/Bf+ehK2KJYKRj0AP8Mmndh5Vl0oW
+ W8QoRGsgfBfsTWkKO7ul8EgYSeru+7QWxuhHWaAkLgsWaMW3hG8AoVj2M7zDVXLPCnvffcmFhSU
+ jEbd1ACwK2HFFKr82/W3hVNZhYoOCCy5AhFOnz3as6w7bFD/+1L4mkfGqEfEYUGy5trmBV7xk5C
+ WBurFpanTGLLpk8wLKfKgw3wrDnYI7UMCvhFi+cTSvmFLWr2aFVUCUdDbiw8ftjfft7LB/xOKnO
+ J6bgki3vKWgfZgfP0PMeV6aGgOFI9rSVUXH4fuQgO5aZyW2yLoyoekSwrjGC3nhk70bqCC1RavD
+ Oj/SEq681g/c7KoCDW39lXp9RlDjRg/XSIbzMYhLpANlIw8zvyLblpHWckodzXQXIAAoZhp9Suo
+ o2ORTqKzFU0dwNtA72Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAyNSBTYWx0ZWRfX/wD0a6l5RS9I
+ m0IF+fZvSEdX8f6+i3AAAY1ITUEsiFtNr79DPO6a8CnBaxKv2RuW1Ocptutj9gjEmhywFUT5qSc
+ c3+9/LWEhtUHfWQI4FHpXKh/oQuhLL36fa7sKr+IKXpUu5fBWM21
+X-Proofpoint-GUID: ZuLDcqTVdOT7W2RBLZr1FL05FMlx05b8
+X-Authority-Analysis: v=2.4 cv=e6KT2qp/ c=1 sm=1 tr=0 ts=6b2a4f1d cx=c_pps
+ a=bXuiN9e40kCijJrvSl1c5A==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22 a=uXIjobp8t2wMuQ0fPvqm:22
+ a=VwQbUJbxAAAA:8 a=gAnH3GRIAAAA:8 a=pGLkceISAAAA:8 a=-K1S8L23FPbXc81eekkA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: ZuLDcqTVdOT7W2RBLZr1FL05FMlx05b8
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 clxscore=1015 impostorscore=0 adultscore=0 malwarescore=0
+ priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220025
+
+On Mon, 21 Dec 2026 13:00:57 +0100, Alvin Šipraga wrote:
+> Hi Uwe,
+>
+> On Mon, Dec 21, 2026 at 08:41:39AM +0100, Uwe Kleine-König wrote:
+> > Hello,
+> > 
+> > On Sun, Dec 20, 2026 at 11:50:59AM +0000, Nuno Sá wrote:
+> > > On Fri, 18 Dec 2026 16:00:21 +0100, Alvin Šipraga wrote:
+> > > > PWM chips' .ops calls are serialized through a per-chip lock in the
+> > > > core. If the chip advertises pwm_chip::atomic = true, an atomic_lock of
+> > > > type spinlock_t is used. These locks were introduced in the blamed
+> > > > commit below.
+> > > >
+> > > > pwm_apply_atomic() may be called from any context, including hardirq.
+> > > > Indeed, of the few users of this API, pwm-ir-tx does exactly that: it
+> > > > calls pwm_apply_atomic() from a hrtimer callback which - on
+> > > > non-PREEMPT_RT kernels - runs in hardirq context.
+> > > >
+> > > > pwm_apply_might_sleep() is basically the same function, except that it's
+> > > > not allowed to be called in atomic context and contains a might_sleep().
+> > > > Internally, both can call ops->apply(), wrapped with the equivalent of a
+> > > > spin_lock(&chip->atomic_lock).
+> > > >
+> > > > This situation can lead to a deadlock. Consider an atomic PWM chip with
+> > > > two channels, one consumed by a user (P) in process context, and the
+> > > > other by a user (Q) in hardirq context (like pwm-ir-tx):
+> > > >
+> > > >   (P) pwm_apply_might_sleep()
+> > > >   (P)   spin_lock(&chip->atomic_lock);
+> > > >         // IRQ fires for (Q) on the same CPU
+> > > >   (Q)     pwm_apply_atomic()
+> > > >   (Q)       spin_lock(&chip->atomic_lock); // deadlock
+> > > >
+> > > > The problem is that (P)'s spin_lock() didn't disable interrupts, so it
+> > > > got interrupted by (Q).
+> > > >
+> > > > There are other APIs besides pwm_apply_*() which lock in the same way,
+> > > > and for which the above scenario can be rephrased.
+> > > >
+> > > > With a synthetic reproducer in QEMU, lockdep rightly complains with:
+> > > >
+> > > >   inconsistent {HARDIRQ-ON-W} -> {IN-HARDIRQ-W} usage.
+> > > >   pwm-dl/0/64 [HC1[1]:SC0[0]:HE0:SE1] takes:
+> > > >   ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply_atomic+0x35/0xb0
+> > > >   ...
+> > > >   locks held by pwm-dl/0/64: 1, on CPU#0:
+> > > >    #0: ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply_might_sleep+0x46/0xb0
+> > 
+> > When you write about a synthetic reproducer, does that mean that you
+> > found the problem using some static checker or AI, or did that hit you
+> > "in real life"?
+>
+> I didn't hit the deadlock in "real life", but I stumbled on it due to
+> some related work. I am working on an RFC to deal with a pattern found
+> in some subsystems:
+>
+>   if (provider->atomic)
+>     spin_lock_init(&provider->spinlock);
+>   else
+>     mutex_init(&provider->mutex);
+>
+>   /* ... */
+>
+>   if (provider->atomic)
+>     spin_lock_irqsave(&provider->spinlock);
+>   else
+>     mutex_lock(&provider->mutex);
+>
+> ... by trying to collapsing it to a single object/lock like:
+>
+>   dynlock_init(&provider->dynlock, DYNLOCK_SPINLOCK / DYNLOCK_MUTEX);
+>   dynlock_acquire/release(&provider->dynlock).
+>
+> Why: because I found myself repeating the pattern in some other work for
+> the reset controller subsystem, see [1].
+>
+> [1] https://lore.kernel.org/all/atcf1PFVcn5pdsVO@analog.com/
+>
+> So as part of the RFC I thought I should show how the conversion looks
+> for existing cases: regmap, pmdomain, and PWM too.
+>
+> And when I got around to PWM, I noticed it's not using _irqsave, which
+> seemed a bit weird given the pwm_apply_atomic() API. I used AI to check
+> if there are any truly atomic users though, which found the pwm-ir-tx
+> driver as a relevant example. But the patch, blurb, and its provenance
+> are human :)
+>
+> I figured it's worth sending a patch outside the RFC because it seems
+> like a genuine fix. The reproducer was AI generated so that I could
+> convince myself that the problem is real, in leiu of real hardware. I've
+> attached it here if you're interested but it's nothing special.
+>
+> I didn't cc: stable here because I'm not entirely convinced that this is
+> an issue in any real setups right now. At least when I grepped the
+> mainline devicetrees for pwm-ir-tx compatible, I didn't see any
+> concurrent in-kernel users of a neighbouring channel on the same PWM
+> chip. But with the sysfs interface I suppose it's still possible.
+>
+> > 
+> > > > Fix this by using the spin_lock_irqsave() variant instead. While it can
+> > > > arguably lead to longer irqsoff periods triggered from process context,
+> > > > the underlying PWM chip is atomic anyway, so it should be relatively
+> > > > brisk in its ->apply() op and the impact should be quite minimal.
+> > > >
+> > > > On PREEMPT_RT this change has no effect, since spin_lock_irqsave()
+> > > > doesn't disable interrupts there (it's exactly the same as spin_lock()).
+> > 
+> > So on PREEMPT_RT there is no issue, or on PREEMPT_RT this patch doesn't
+> > help? I think it's the former, right?
+>
+> Yeah, I didn't want to get into the weeds on the details here because
+> the patch blurb was already getting quite long, but...
+>
+> On PREEMPT_RT it is - at least in theory - en even bigger issue if
+> pwm_apply_atomic() is called in hardirq context: not only does regular
+> spinlock_t sleep, so you have to use a raw spinlock, but the requirement
+> trickles down to the PWM chip drivers too (i.e. they also need raw
+> spinlocks). And I can see at least two atomic PWM chip examples using
+> normal spinlock_t: pwm-gpio.c and pwm-atmel-tcb.c.
+>
+> In practice I think it's fine though. Most hardirq stuff is threaded on
+> PREEMPT_RT anyway. And looking at the users of pwm_apply_atomic()
+> in-tree, I think it's not an issue in practice:
+>
+> (1) For pwm-ir-tx: It's using an hrtimer, which on PREEMPT_RT doesn't
+> normally run in hardirq context. See:
+>
+> static void __hrtimer_setup(struct hrtimer *timer, enum hrtimer_restart (*fn)(struct hrtimer *),
+> 			    clockid_t clock_id, enum hrtimer_mode mode)
+> {
+> 	bool softtimer = !!(mode & HRTIMER_MODE_SOFT);
+> 	struct hrtimer_cpu_base *cpu_base;
+> 	int base;
+>
+> 	/*
+> 	 * On PREEMPT_RT enabled kernels hrtimers which are not explicitly
+> 	 * marked for hard interrupt expiry mode are moved into soft
+> 	 * interrupt context for latency reasons and because the callbacks
+> 	 * can invoke functions which might sleep on RT, e.g. spin_lock().
+> 	 */
+> 	if (IS_ENABLED(CONFIG_PREEMPT_RT) && !(mode & HRTIMER_MODE_HARD))
+> 		softtimer = true;
+>
+> 	...
+> }
+>
+> But if you have an hrtimer with HRTIMER_MODE_HARD then it will still run
+> in hardirq on PREEMPT_RT. That not the case for pwm-ir-tx though.
+>
+> (2) For pwm-clk: It calls into pwm_apply_atomic() from its clk
+> .enable/disable ops, which the clk API also says have to be atomic. But
+> even the clk core uses a regular spinlock_t here:
+>
+> static DEFINE_SPINLOCK(enable_lock);
+>
+> So if we were in hardirq context on PREEMPT_RT, calling
+> pwm_apply_atomic() with a regular spinlock_t through the pwm-clk driver,
+> then the first offender would actually be the clk API not using a raw
+> spinlock, not PWM. So I think we are fine.
+>
+> Suffice to say, unless there's a genuine usecase for using PWM in
+> hardirq on PREEMPT_RT, the issue doesn't exist. And if there is, then
+> the PWM driver API has to require all atomic PWM chips to use raw
+> spinlocks too, and so does the PWM core. Which seems like something that
+> can be done if and when it is actually needed.
+>
+> > 
+> > > > Fixes: 1cc2e1faafb3 ("pwm: Add more locking")
+> > > > Signed-off-by: Alvin Šipraga <alvin.sipraga@analog.com>
+> > > > ---
+> > > 
+> > > IIRC, we should have ways to see if we're already in IRQ (or user) context so we
+> > > could, in theory, decide what API to use based on that. But likely not
+> > > worth the trouble. So...
+> > 
+> > I think you cannot. (P) above runs in user context and so would choose
+> > the non-irqsave variant yielding exactly the deadlock this patch should
+> > fix.
+>
+> Right, and I think it is also frowned upon to do stuff like that, here's
+> an example from Linus [2]:
+>
+> [2] https://lore.kernel.org/lkml/CAHk-=wht7kAeyR5xEW2ORj7m0hibVxZ3t+2ie8vNHLQfdbN2_g@mail.gmail.com/
+
+Nice reading. Actually there was some nice debate and Linus even states
+that using this kind of checks in core code makes sense. Still does not
+apply here :)
+
+And by looking at this more carefully I'm actually not 100% convinced on
+what we're doing (I'll reply on the patch again).
+
+- Nuno Sá
+
+>
+> Kind regards,
+> Alvin
 
