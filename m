@@ -1,122 +1,123 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797950612;
-	b=PggWNDq16UMaVY/AjZReO1yqiDitR1KXboFAXC5QQb2brUXGQPujQ8gNR1gflBbePqGN
-	 ojtlnBGL07s8gYucfKelQg/dWH6X8ofk0IAJNkd1gsreZxb5yn37HV5PBJtdLkfFGNXWr
-	 hKEFHs+c+6Y1mugWR+9bvauo+qSWu6MqKVAQO8UrgQQtokIWky9wPF7S2YYJZkdMYC9js
-	 6TcRSNPQh5/tgA7oYP7ZzqTlvSyQq/oYWRJ1zHu3CNLGgCLwX27y8VC6lNh1CiqGKdUiD
-	 O9j4sic+DeRIyK319xM1JTRK8lSpWbqgDG/5LvFC3SSNTmiCNLiFeAvdMx4JMBbS1EQ==
+	b=OkzEoBe1voOY51oyuiuZuPasUs3t/ryA0b+et0t5n4wzaIC5Zb/XeDu4BDpjLcKMIrtc
+	 ahzrJSgS0PSp142kjbsYOEgQDD/TTXZ9drmx9JU82f8LYj9NEPeRD4LbESTSpg/cnF3cb
+	 mkWwlhBwIE9a47+jPeW7yHW0rGQd0DknRdOZwZMxCSQhqTWE3gTlc3gmSvvapY38Q7gj/
+	 vkv9R3+VZpYddx+IHvDYuaf6lpzJ7Ud7HLbaIpzkC2ZMcPAO3YmS+M8IUCYL5yNwNrNAx
+	 JDObVoTRlQD08CAqTutF15uzCkUvHGWN8hLSrq8TbIsHaophoiFUrbtt07RMmr2D86w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797950612;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
 	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=f+eimBD2gLrgUgdyDuqlKojyxRk6Lex09Wfjb4ikAJE=;
-	b=FTNZBl5APY2D/TPKn46bBy4SeJweU3tCEG9cnU8gRf41eC7+kfzj9KqqirGo6MXdUxa7
-	 cLz9Ny4DebY/SYubVA6N4+GctGf9JUf/l5PSmA9ny1BElWrDf3DmEmdxKM2N48gijGxg1
-	 e/NNFSqM9+XUepYde4krth9Tnc+smkBCK+q2kiNpa95m8/6MFVTnw45W6yG2XzmCZnpLu
-	 2NagpvqAB4I+C0dXS+wtwWCS0ZaksqMBA4QKi41UUom1xiIz3/Y77eWPEstjfjBwY2kMN
-	 aii7W+FCQNGIzNq0mKf+R2b+uVjZC4D7Yz2po+ERGIQIJPQRrkF6O7+IOWIK8GA+gyA==
+	bh=ALuh/1kBQGx7S7YTU1VYfVypDYNMwxYRmpwib+Vcj3M=;
+	b=RVTm8lMtXNhWkK19RS5yQMs5SMbzGO4BC5MGuVzHOc4KzzIs8S7RrA0ctHFpD484h/s6
+	 yo4MB4OBo4U8pzQ+kwNvD8S3PhQ0koMbuufZ0U3YtRKQf2M0xkEhIBU31jCZoN5eNwAM+
+	 SStKRZi7ppcDckx8blI6VFwT1J1qORAHFul9SVcGibEvdl7hGZbIIZOOOfxmb5x9MYA9D
+	 1Q9lwjAom+9m1ROqiC2sLmZuMO/OB76W+jYsQ6UTt87aZ+n47NWAlxSrfEVaM0iukgrrU
+	 bk7lsiEY36sIfn64pAgHXiDoWAg92rglmLnsKTOxTlhFDIrOPDJAhruGffWxA/j12tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b="/6IJ3UZR";
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=mLkCP8Hx;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=NmBqc+dd;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=WNPvRxfO;
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC6C606A6A9
-	for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 14:43:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DC6C606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1214606A698
+	for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 14:43:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1214606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=/6IJ3UZR;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=mLkCP8Hx
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=NmBqc+dd;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=WNPvRxfO
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797950599; bh=f+eimBD2gLrgUgdyDuqlKoj
-	yxRk6Lex09Wfjb4ikAJE=; b=/6IJ3UZRa+yIuUP+q2cNYrofPhZ6yeI+HiW289jk0miA6VY1ie
-	h2xp4Q1tKJxoqa+2JWG3KlpIhUB9eJREc5CA==;
+	h=To:Message-Id:Subject:Date:From; t=1797950608; bh=ALuh/1kBQGx7S7YTU1VYfVy
+	pDYNMwxYRmpwib+Vcj3M=; b=NmBqc+ddu6OWBcBGg+grl851ygs+tsbNqfUM9msrAcpGBGpRPh
+	Vfx9Z/zw0JgqsI39Ca5PBtCXTBPNu4Cem/Dw==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797950599; bh=f+eimBD2gLrgUgdyDuqlKoj
-	yxRk6Lex09Wfjb4ikAJE=; b=mLkCP8Hx1SNEH+/MqmozJmnZ/2fXejal01bhsOPau6lbeZiKGc
-	h8k4gz45zdJvMrMDMJKWCIDh8q2KeNq3+7xv1MdJw1e/vizU2yhhQxxtnVYa+OahwsFdaKzYz+V
-	iTJDobN8vbUOXU4MfXLEdB1yX8G8UIg5EeztlGBaoLwDf2Axm4WE1XuG9JeypasXKtAdWeyo5Do
-	mnHorC6AK10I0vCFV/9GPcrIIslb5IwdmO+AnFNJ3GdmaowLU7hWp9bCmMYsRTRjy8LENnqhYQ3
-	y2KSfZsAmYCAMtiI1lvp6AoF89z5zpHBRK4Ug0eKBBHjJ9q0rblem/rFxg0DWJF2/Cw==;
-Message-Instance: m=1; h=sha256:GbF3aZLh+09PCEu7e1xaif0mAD7ePyjXiGG4gpe8
-	/mM=:+2nlx2YllHCSKZIgJY8ih9m+o+uWGCnQE5ad8RVW01k=;
-DKIM2-Signature: i=1; m=1; t=1797950599; d=mainlining.org; mf=PHNldG90YXVA
+	h=To:Message-Id:Subject:Date:From; t=1797950608; bh=ALuh/1kBQGx7S7YTU1VYfVy
+	pDYNMwxYRmpwib+Vcj3M=; b=WNPvRxfOm4QutyNZUNXsCGgRIx23b5eAkfPAYM4AY5zVNeC1vA
+	/r6KzyIHri8by2mjYJqM+lkuHOjgII16sfp/36iU/mXL87k/gdJdMFTP+3ynCH8wuu9+M+3rQA8
+	4Y7C7Lrv4pTlCYubifWd/BqL9Jl8RbtW+VtM3NmzGxNCiaV2pZENwG08NT9TanNr7x4UT5GO9VF
+	zGNQgjDOQ2VbFnlT4OZ5fuAz0u8lMaEOtU7m+2ex6l6Cih25hCkZSTZayiy4DWpmphiitEfBfsl
+	YqVhkwVsRsSJlm5NPId27QN8i32upiRP6jbRN3eTD+EhuomhGn6knHM5h85X2Aw4/GQ==;
+Message-Instance: m=1; h=sha256:UZCvR//Y2UvsxyeGy7nIESpvJMEJTQeFqmpw29Gb
+	IUg=:VQJGz6IjrJyN+LOTEWdG1dDMEwdToXz8pfCsbheLJaU=;
+DKIM2-Signature: i=1; m=1; t=1797950608; d=mainlining.org; mf=PHNldG90YXVA
 	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
-	QGdtYWlsLmNvbT4=,PHJvc3RlZHRAZ29vZG1pcy5vcmc+,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,
-	PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNscmt3bGxt
-	c0BrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5v
-	cmc+,PGVsZGVyQGtlcm5lbC5vcmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lv
-	QGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJv
-	YmhAa2VybmVsLm9yZz4=,PHZrb3VsQGtlcm5lbC5vcmc+,PGJpZ2Vhc3lAbGludXRyb25peC5k
-	ZT4=,PGxpbnV4LXJ0LWRldmVsQGxpc3RzLmxpbnV4LmRldj4=,PGFuZHJldytuZXRkZXZAbHVu
-	bi5jaD4=,PHNldG90YXVAbWFpbmxpbmluZy5vcmc+,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRl
-	dmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,
-	PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtl
-	cm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:
-	ed25519-sha256:yK6kg4J0mx2fnHMRP5VRdjIELhYTFKZKtsBY8CXcVAWFHTc1HaAb0UpRkFhz
-	MwETyMEkMd1dL1FO7NKu5uS8BA==|v2-mldsa44-20261206:mldsa44:KfCcRYJmOZx7ORbA
-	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|v2-rsa-20261206:rsa-sha256:
-	mVMwgQAoq+WcEHkr7mXUm4oQE87yNonQ3zXw0ui0aLwCqA3bDaPd0e5YJIgMbzixkZ16yn8J
-	hZZXfXwBAzT//mmxuERlB4atF1plwIMSU3jC+NkaJ+e6osbseGVDQl1uB9nUbjkcjc80CpCU
-	RMLR0gUd9BZkZR10Mxr3Cg+DLwhHXjzt4KWPAwQIL4UoqBh2ogyIi9USf93HnKfdOLlinSfu
-	dmQ7CiPVhUueXgRRoDSxEnl70ZGj1aOTUF15x9bxbc3OE7CsFCBiTkwrwnADso2HPAOzU3Rs
-	yix3/K6RHqolDET3qN64+ALwzQ3fKAex55ZM+luUWtaXVRhMQVyVIQ==;
+	QGdtYWlsLmNvbT4=,PHZsYWRpbWlyLmx5cGFrQGdtYWlsLmNvbT4=,PHJvc3RlZHRAZ29vZG1p
+	cy5vcmc+,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVy
+	c3NvbkBrZXJuZWwub3JnPg==,PGNscmt3bGxtc0BrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtl
+	cm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5vcmc+,PEZyYW5r
+	LkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVs
+	Lm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZrb3VsQGtlcm5l
+	bC5vcmc+,PGJpZ2Vhc3lAbGludXRyb25peC5kZT4=,PGxpbnV4LXJ0LWRldmVsQGxpc3RzLmxp
+	bnV4LmRldj4=,PGFuZHJldytuZXRkZXZAbHVubi5jaD4=,PHBhYmVuaUByZWRoYXQuY29tPg==,
+	PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5v
+	cmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2Vy
+	Lmtlcm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:
+	ed25519-sha256:08ffzCx1LevOOdQMlH/P3dlYlRZnN2dYsnMVe9E9iy/QeWQygqihj66kUSqg
+	N9PjtvOCTge5hd13qCBPtXRAAQ==|v2-mldsa44-20261206:mldsa44:sM4z2fK3Smaa9CfZ
+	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|v2-rsa-20261206:rsa-sha256:
+	MNYl6avnZ3y7OtBoTI84CzStVT8A5cCjJKXd7UbHPK1759kT9AZPsmeoUlAoJoYFBvWCT/o2
+	bdAYaBiZd+nQzj26//Ei98eDLOxVgktwlKp7S0ZZIEajFmrTiHAIiWBz7MKkZmqj081W2vPg
+	t67VJUeLvH5T7131kjjfKujv4Mfq+VSlsaoWg9F8kT48XNITQaqEvh39//ujyEgRRaMAPc+K
+	AZBw8X7HXkILkKX8ovUIK/pdjH+QkVauDRdAccln90qoO/11oO9rxhTo56O591X6G8dWlgXJ
+	TcO2sV9lZx9l42Sa4ityFEFaSg4Dru5b3DnjylaJwcArZZAFm3aScQ==;
 From: Nickolay Goppen <setotau@mainlining.org>
-Date: Tue, 22 Dec 2026 17:43:15 +0300
-Subject: [PATCH v4 01/16] net: ipa: add IPA v2.x version definitions
+Date: Tue, 22 Dec 2026 17:43:22 +0300
+Subject: [PATCH v4 08/16] net: ipa: add support for IPA v2.x commands and
+ table init
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -128,7 +129,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-qcom-ipa2-support-v4-1-ac7b6601260d@mainlining.org>
+Message-Id: <20261222-qcom-ipa2-support-v4-8-ac7b6601260d@mainlining.org>
 References: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
 In-Reply-To: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -144,186 +145,3633 @@ To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
  devicetree@vger.kernel.org, Nickolay Goppen <setotau@mainlining.org>, 
- linux-rt-devel@lists.linux.dev, Sireesh Kodali <sireeshkodali1@gmail.com>
+ linux-rt-devel@lists.linux.dev, Sireesh Kodali <sireeshkodali1@gmail.com>, 
+ Vladimir Lypak <vladimir.lypak@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797950597; l=7356;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797950597; l=123461;
  i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=+2nlx2YllHCSKZIgJY8ih9m+o+uWGCnQE5ad8RVW01k=;
- b=eXXxwE0QrK+TdOhEwnT4KT0LGF6sqkCB9oWfi3XxpJdckRH6Wlro3boRmBhNZtB8RGnB+KRRP
- QhqG3B0op9uBwAoaegyxVNwBI1pQy6NA02NPzh4K8RP2FKRwjZafFS5
+ bh=VQJGz6IjrJyN+LOTEWdG1dDMEwdToXz8pfCsbheLJaU=;
+ b=4X4DHNmRtdAAR5NYNbTfpvwOl9bIPVc2O2ekwyhUlAvioj7qMmcMEOE2SCHX4TtkEdha0DCbN
+ 3rDMVrRp4nMBs5tr4MpoUB6Z/H52QTdIN7/KSt0QdOAWeTza/cA7Zq3
 X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
  pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-IPA v2.x hardware uses BAM rather than GSI as its DMA transport, and its
-IPA-resident table entries and command fields are 32 bits wide, unlike
-the 64-bit GSI hardware that follows.
+IPA v2.x commands are different from later IPA revisions mostly because
+of the fact that IPA v2.x is 32 bit. There are also other minor
+differences some of the command structs.
 
-Add IPA_VERSION_2_0, IPA_VERSION_2_5 and IPA_VERSION_2_6L to enum
-ipa_version, together with predicate macros to tell the two apart.
-Extend struct ipa with the table and rule bookkeeping the v2.x table
-setup will need: separate filter and route tables (including IPv6 filter
-tables), per-IP-version uplink filter rule sets, a downlink match-all
-rule, a WAN route rule, a system header table and processing context,
-and a zeroed system window. Document the new struct ipa members with
-kernel-doc.
+The tables again are only different because of the fact that IPA v2.x is
+32 bit.  The v2.x filter and route tables live in system memory as
+DMA-coherent buffers, which the AP programs through command
+transactions; add the v2.x rule formats (filter and route rule buffers
+built from offset_meq_32 and friends) and the table init and reset
+paths.
+
+The modem installs per-bearer uplink filter rules over QMI (0x23
+INSTALL_FILTER_RULE) once the data call exists, so add the server-side
+handling: decode the specs, encode them into the hardware rule format,
+and publish the new table addresses.  Handle the filter-installed
+notification (0x24) and the config request (0x27) the modem sends
+over this service as well.  Downlink needs a default as well: install
+a match-all rule on the modem's TX pipe at setup time, so downlink
+works before (or without) the modem's QMI request.
+
+The WAN route toward the AP inserts a QMAP header taken from a system
+header table through a header handle; build the table and arm it with
+the new IPA_CMD_HDR_INIT_SYSTEM command.  The route rule references
+the header table entry directly - no header processing context is
+used.  If the arming transaction fails the table stays unarmed, so a
+later installation re-issues the command with the same buffer.
+
+The table reset, exception-endpoint reset, and memory zeroing on the
+modem SSR notifier, and the QMI filter install (server workqueue), all
+use the AP command TX channel, whose transaction allocator is not
+locked; serialize them with a mutex.  Filter table resets are split
+into batches bounded by the command channel's transaction size.  The
+reset also clears the v2.x defaults held in AP-owned memory, and
+setup_complete stays true across an SSR, so after a reset restore the
+default downlink filter and route entries: reload the route tables
+(ipa_ap_route_setup()) and load the filter table shadows back into
+hardware with the same TABLE_INIT commands setup used, since the reset
+cleared the IPA-local copies.
+
+The QMI filter handlers send requests on the client handle from the
+server workqueue.  The handle lifecycle is fixed accordingly: the
+client handle is initialized before the server publishes the IPA QMI
+service (the server's request handlers use it), the modem service
+lookup is added last (NEW_SERVER notifications schedule a worker that
+uses the client handle), and the server handle is released (draining
+its workqueue) before the client handle at teardown.  The modem's
+socket address is protected with a mutex, filter-rule requests that do
+not come from the modem's QRTR node are rejected (local sockets can
+reach AF_QIPCRTR services without privilege, and the nameserver does
+not authenticate service announcements), and the filter-message
+encoders get explicit maximum wire sizes so a full list of filters
+cannot overflow the encode buffer, and the v2.x QMI service uses larger
+receive buffers (16 KB server, 4 KB client) for the bigger filter and
+config messages.
+
+Finally, make ipa_cmd_pipeline_clear_wait() use a one-second
+wait_for_completion_timeout() instead of waiting forever.  v2.x needs
+this most, but an unbounded wait is unsafe on any version if a command
+completion is ever lost; report a timeout instead of hanging.
 
 Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+Co-developed-by: Vladimir Lypak <vladimir.lypak@gmail.com>
+Signed-off-by: Vladimir Lypak <vladimir.lypak@gmail.com>
 Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
- drivers/net/ipa/ipa.h         | 75 +++++++++++++++++++++++++++++++++++++++++++
- drivers/net/ipa/ipa_version.h | 15 +++++++++
- 2 files changed, 90 insertions(+)
+ drivers/net/ipa/ipa.h          |   30 +-
+ drivers/net/ipa/ipa_cmd.c      |  175 ++++--
+ drivers/net/ipa/ipa_cmd.h      |   11 +
+ drivers/net/ipa/ipa_endpoint.c |   40 +-
+ drivers/net/ipa/ipa_endpoint.h |    2 +-
+ drivers/net/ipa/ipa_main.c     |    1 +
+ drivers/net/ipa/ipa_mem.c      |   16 +-
+ drivers/net/ipa/ipa_modem.c    |   20 +-
+ drivers/net/ipa/ipa_qmi.c      |  531 ++++++++++++++++--
+ drivers/net/ipa/ipa_qmi.h      |   18 +
+ drivers/net/ipa/ipa_qmi_msg.c  |  561 +++++++++++++++++++
+ drivers/net/ipa/ipa_qmi_msg.h  |  152 +++++-
+ drivers/net/ipa/ipa_table.c    | 1159 ++++++++++++++++++++++++++++++++++++++--
+ drivers/net/ipa/ipa_table.h    |   24 +
+ 14 files changed, 2571 insertions(+), 169 deletions(-)
 
 diff --git a/drivers/net/ipa/ipa.h b/drivers/net/ipa/ipa.h
-index 7ef10a4ff35e..2cdba687dcb1 100644
+index f65ca52dbb89..4a379fdde58c 100644
 --- a/drivers/net/ipa/ipa.h
 +++ b/drivers/net/ipa/ipa.h
-@@ -33,6 +33,40 @@ struct ipa_smp2p;
-  * @power:		IPA power information
-  * @table_addr:		DMA address of filter/route table content
-  * @table_virt:		Virtual address of filter/route table content
-+ * @filter_table_addr:	DMA address of IPA v2.x IPv4 filter table content
-+ * @filter_table_virt:	Virtual address of IPA v2.x IPv4 filter table content
-+ * @filter_table_size:	Size (bytes) of IPA v2.x IPv4 filter table content
-+ * @filter_table_addr_v6:	DMA address of IPA v2.x IPv6 filter table content
-+ * @filter_table_virt_v6:	Virtual address of IPA v2.x IPv6 filter table content
-+ * @filter_table_size_v6:	Size (bytes) of IPA v2.x IPv6 filter table content
-+ * @ap_filter_rule_addr:	DMA address of the AP's match-all filter rule
-+ * @ap_filter_rule_virt:	Virtual address of the AP's match-all filter rule
-+ * @modem_flt_rule_virt:	Filter rule sets installed for the AP's uplink
-+ *				pipe, indexed by IP version
-+ * @modem_flt_rule_addr:	DMA addresses of the filter rule sets, indexed
-+ *				by IP version
-+ * @modem_flt_rule_size:	Sizes (bytes) of the filter rule sets, indexed
-+ *				by IP version
-+ * @dl_flt_rule_virt:	Virtual address of the match-all rule for the
-+ *			modem's TX pipe
-+ * @dl_flt_rule_addr:	DMA address of the match-all rule for the modem's
-+ *			TX pipe
-+ * @dl_flt_rule_size:	Size (bytes) of the match-all rule for the modem's
-+ *			TX pipe
-+ * @wan_route_rule_addr:	DMA address of the route rule that delivers
-+ *				downlink traffic to the AP WAN pipe
-+ * @wan_route_rule_virt:	Virtual address of the route rule that delivers
-+ *				downlink traffic to the AP WAN pipe
-+ * @proc_ctx_virt:		Virtual address of the processing context for
-+ *				the QMAP mux
-+ * @proc_ctx_addr:		DMA address of the processing context for the
-+ *				QMAP mux
-+ * @proc_ctx_size:		Size (bytes) of the QMAP processing context
-+ * @route_table_addr:	DMA address of IPA v2.x route table content
-+ * @route_table_virt:	Virtual address of IPA v2.x route table content
-+ * @route_table_size:	Size (bytes) of IPA v2.x route table content
-+ * @ap_route_rule_addr:	DMA address of the AP's match-all route rule
-+ * @ap_route_rule_virt:	Virtual address of the AP's match-all route rule
-  * @route_count:	Total number of entries in a routing table
-  * @modem_route_count:	Number of modem entries in a routing table
-  * @filter_count:	Maximum number of entries in a filter table
-@@ -54,6 +88,11 @@ struct ipa_smp2p;
-  * @zero_addr:		DMA address of preallocated zero-filled memory
-  * @zero_virt:		Virtual address of preallocated zero-filled memory
-  * @zero_size:		Size (bytes) of preallocated zero-filled memory
-+ * @system_hdr_addr:	DMA address of the IPA v2.x system header table
-+ * @system_hdr_virt:	Virtual address of the IPA v2.x system header table
-+ * @system_hdr_size:	Size (bytes) of the IPA v2.x system header table
-+ * @system_window_page:	Page for the zeroed window mapped at the IPA v2.x
-+ *			system table range
-  * @endpoint_count:	Number of defined bits in most bitmaps below
-  * @available_count:	Number of defined bits in the available bitmap
-  * @defined:		Bitmap of endpoints defined in config data
-@@ -82,6 +121,34 @@ struct ipa {
+@@ -57,11 +57,10 @@ struct ipa_smp2p;
+  *				downlink traffic to the AP WAN pipe
+  * @wan_route_rule_virt:	Virtual address of the route rule that delivers
+  *				downlink traffic to the AP WAN pipe
+- * @proc_ctx_virt:		Virtual address of the processing context for
+- *				the QMAP mux
+- * @proc_ctx_addr:		DMA address of the processing context for the
+- *				QMAP mux
+- * @proc_ctx_size:		Size (bytes) of the QMAP processing context
++ * @hdr_table_virt:	Virtual address of the QMAP header template table
++ * @hdr_table_addr:	DMA address of the QMAP header template table
++ * @hdr_table_size:	Size (bytes) of the QMAP header template table
++ * @hdr_table_armed:	True once the header table has been armed in hardware
+  * @route_table_addr:	DMA address of IPA v2.x route table content
+  * @route_table_virt:	Virtual address of IPA v2.x route table content
+  * @route_table_size:	Size (bytes) of IPA v2.x route table content
+@@ -108,6 +107,8 @@ struct ipa_smp2p;
+  * @modem_state:	State of modem (stopped, running)
+  * @modem_netdev:	Network device structure used for modem
+  * @qmi:		QMI information
++ * @cmd_lock:		Mutex serializing users of the IPA command TX channel;
++ *			its transaction allocator and pools are not locked
+  */
+ struct ipa {
+ 	struct ipa_dma dma_subsys;
+@@ -118,9 +119,10 @@ struct ipa {
+ 	void *notifier;
+ 	struct ipa_smp2p *smp2p;
+ 	struct ipa_power *power;
++	struct mutex cmd_lock;
  
  	dma_addr_t table_addr;
- 	__le64 *table_virt;
-+	/* Separate filter/route table content used on IPA v2.x */
-+	dma_addr_t filter_table_addr;
-+	void *filter_table_virt;
-+	size_t filter_table_size;
-+	dma_addr_t filter_table_addr_v6;
-+	void *filter_table_virt_v6;
-+	size_t filter_table_size_v6;
-+	dma_addr_t ap_filter_rule_addr;
-+	void *ap_filter_rule_virt;
-+	/* Rule sets installed for the AP's uplink pipe, indexed by IP version */
-+	void *modem_flt_rule_virt[2];
-+	dma_addr_t modem_flt_rule_addr[2];
-+	size_t modem_flt_rule_size[2];
-+	/* Match-all rule set for the modem's TX (downlink to AP) pipe */
-+	void *dl_flt_rule_virt;
-+	dma_addr_t dl_flt_rule_addr;
-+	size_t dl_flt_rule_size;
-+	dma_addr_t wan_route_rule_addr;
-+	void *wan_route_rule_virt;
-+	/* Processing context for the QMAP mux */
-+	void *proc_ctx_virt;
-+	dma_addr_t proc_ctx_addr;
-+	size_t proc_ctx_size;
-+	dma_addr_t route_table_addr;
-+	void *route_table_virt;
-+	size_t route_table_size;
-+	dma_addr_t ap_route_rule_addr;
-+	void *ap_route_rule_virt;
- 	u32 route_count;
- 	u32 modem_route_count;
- 	u32 filter_count;
-@@ -110,6 +177,14 @@ struct ipa {
- 	void *zero_virt;
- 	size_t zero_size;
+-	__le64 *table_virt;
++	void *table_virt;
+ 	/* Separate filter/route table content used on IPA v2.x */
+ 	dma_addr_t filter_table_addr;
+ 	void *filter_table_virt;
+@@ -140,10 +142,18 @@ struct ipa {
+ 	size_t dl_flt_rule_size;
+ 	dma_addr_t wan_route_rule_addr;
+ 	void *wan_route_rule_virt;
+-	/* Processing context for the QMAP mux */
+-	void *proc_ctx_virt;
+-	dma_addr_t proc_ctx_addr;
+-	size_t proc_ctx_size;
++	/* QMAP header template table used by the WAN route (IPA v2.x);
++	 * armed during filter rule installation.
++	 */
++	void *hdr_table_virt;
++	dma_addr_t hdr_table_addr;
++	size_t hdr_table_size;
++	/* True once the header table has been armed in hardware.  A
++	 * commit failure leaves it allocated but unarmed, so a later
++	 * installation re-issues the command with the same buffer (which
++	 * must not be freed: hardware may reference it).
++	 */
++	bool hdr_table_armed;
+ 	dma_addr_t route_table_addr;
+ 	void *route_table_virt;
+ 	size_t route_table_size;
+diff --git a/drivers/net/ipa/ipa_cmd.c b/drivers/net/ipa/ipa_cmd.c
+index 920676953acf..e6b11aa9fff1 100644
+--- a/drivers/net/ipa/ipa_cmd.c
++++ b/drivers/net/ipa/ipa_cmd.c
+@@ -7,6 +7,7 @@
+ #include <linux/bitfield.h>
+ #include <linux/bits.h>
+ #include <linux/device.h>
++#include <linux/iommu.h>
+ #include <linux/dma-direction.h>
+ #include <linux/types.h>
  
-+	/* System (DRAM) header table used by IPA v2.x */
-+	dma_addr_t system_hdr_addr;
-+	void *system_hdr_virt;
-+	size_t system_hdr_size;
-+
-+	/* Zeroed window mapped at the v2.x system table range */
-+	struct page *system_window_page;
-+
- 	/* Bitmaps indicating endpoint state */
- 	u32 endpoint_count;
- 	u32 available_count;
-diff --git a/drivers/net/ipa/ipa_version.h b/drivers/net/ipa/ipa_version.h
-index c157c72a5bad..b89210b6c2bb 100644
---- a/drivers/net/ipa/ipa_version.h
-+++ b/drivers/net/ipa/ipa_version.h
-@@ -10,6 +10,9 @@
+@@ -45,10 +46,16 @@ enum pipeline_clear_options {
  
- /**
-  * enum ipa_version
-+ * @IPA_VERSION_2_0:	IPA version 2.0
-+ * @IPA_VERSION_2_5:	IPA version 2.5
-+ * @IPA_VERSION_2_6L:	IPA version 2.6L
-  * @IPA_VERSION_3_0:	IPA version 3.0/GSI version 1.0
-  * @IPA_VERSION_3_1:	IPA version 3.1/GSI version 1.0
-  * @IPA_VERSION_3_5:	IPA version 3.5/GSI version 1.2
-@@ -29,8 +32,14 @@
-  *
-  * Defines the version of IPA (and GSI) hardware present on the platform.
-  * Please update ipa_version_string() whenever a new version is added.
-+ *
-+ * IPA v2.x hardware uses BAM rather than GSI as its DMA transport, and its
-+ * IPA-resident table entries and command fields are 32 bits wide.
-  */
- enum ipa_version {
-+	IPA_VERSION_2_0,
-+	IPA_VERSION_2_5,
-+	IPA_VERSION_2_6L,
- 	IPA_VERSION_3_0,
- 	IPA_VERSION_3_1,
- 	IPA_VERSION_3_5,
-@@ -49,6 +58,12 @@ enum ipa_version {
- 	IPA_VERSION_COUNT,			/* Last; not a version */
+ /* IPA_CMD_IP_V{4,6}_{FILTER,ROUTING}_INIT */
+ 
+-struct ipa_cmd_hw_ip_fltrt_init {
+-	__le64 hash_rules_addr;
+-	__le64 flags;
+-	__le64 nhash_rules_addr;
++union ipa_cmd_hw_ip_fltrt_init {
++	struct {
++		__le32 nhash_rules_addr;
++		__le32 flags;
++	} v2;
++	struct {
++		__le64 hash_rules_addr;
++		__le64 flags;
++		__le64 nhash_rules_addr;
++	} v3;
  };
  
-+/* IPA v2.x uses BAM; v3.0+ uses GSI as its DMA transport */
-+#define IPA_HAS_GSI(version)		((version) > IPA_VERSION_2_6L)
+ /* Field masks for ipa_cmd_hw_ip_fltrt_init structure fields */
+@@ -56,19 +63,36 @@ struct ipa_cmd_hw_ip_fltrt_init {
+ #define IP_FLTRT_FLAGS_HASH_ADDR_FMASK			GENMASK_ULL(27, 12)
+ #define IP_FLTRT_FLAGS_NHASH_SIZE_FMASK			GENMASK_ULL(39, 28)
+ #define IP_FLTRT_FLAGS_NHASH_ADDR_FMASK			GENMASK_ULL(55, 40)
++#define IP_V2_IPV4_FLTRT_FLAGS_SIZE_FMASK		GENMASK_ULL(11, 0)
++#define IP_V2_IPV4_FLTRT_FLAGS_ADDR_FMASK		GENMASK_ULL(27, 12)
++#define IP_V2_IPV6_FLTRT_FLAGS_SIZE_FMASK		GENMASK_ULL(15, 0)
++#define IP_V2_IPV6_FLTRT_FLAGS_ADDR_FMASK		GENMASK_ULL(31, 16)
+ 
+ /* IPA_CMD_HDR_INIT_LOCAL */
+ 
+-struct ipa_cmd_hw_hdr_init_local {
+-	__le64 hdr_table_addr;
+-	__le32 flags;
+-	__le32 reserved;
++union ipa_cmd_hw_hdr_init_local {
++	struct {
++		__le32 hdr_table_addr;
++		__le32 flags;
++	} v2;
++	struct {
++		__le64 hdr_table_addr;
++		__le32 flags;
++		__le32 reserved;
++	} v3;
+ };
+ 
+ /* Field masks for ipa_cmd_hw_hdr_init_local structure fields */
+ #define HDR_INIT_LOCAL_FLAGS_TABLE_SIZE_FMASK		GENMASK(11, 0)
+ #define HDR_INIT_LOCAL_FLAGS_HDR_ADDR_FMASK		GENMASK(27, 12)
+ 
++/* IPA_CMD_HDR_INIT_SYSTEM (IPA v2.x only) */
 +
-+/* IPA v2.x hardware is 32-bit; v3.0+ is 64-bit */
-+#define IPA_IS_64BIT(version)		((version) > IPA_VERSION_2_6L)
++struct ipa_cmd_hw_hdr_init_system {
++	__le32 hdr_table_addr;
++	__le32 reserved;
++};
 +
- /* Execution environment IDs */
- enum gsi_ee_id {
- 	GSI_EE_AP		= 0x0,
+ /* IPA_CMD_REGISTER_WRITE */
+ 
+ /* For IPA v4.0+, the pipeline clear options are encoded in the opcode */
+@@ -109,14 +133,37 @@ struct ipa_cmd_ip_packet_init {
+ #define DMA_SHARED_MEM_OPCODE_SKIP_CLEAR_FMASK		GENMASK(8, 8)
+ #define DMA_SHARED_MEM_OPCODE_CLEAR_OPTION_FMASK	GENMASK(10, 9)
+ 
+-struct ipa_cmd_hw_dma_mem_mem {
+-	__le16 clear_after_read; /* 0 or DMA_SHARED_MEM_CLEAR_AFTER_READ */
+-	__le16 size;
+-	__le16 local_addr;
+-	__le16 flags;
+-	__le64 system_addr;
++union ipa_cmd_hw_dma_mem_mem {
++	struct {
++		__le16 reserved;
++		__le16 size;
++		__le32 system_addr;
++		__le16 local_addr;
++		__le16 flags; /* see DMA_SHARED_MEM_FLAGS_* definitions */
++		__le32 padding;
++	} v2;
++	struct {
++		__le16 clear_after_read; /* 0 or DMA_SHARED_MEM_CLEAR_AFTER_READ */
++		__le16 size;
++		__le16 local_addr;
++		__le16 flags;
++		__le64 system_addr;
++	} v3;
+ };
+ 
++#define CMD_FIELD(_version, _payload, _field)			\
++	(*(((_version) > IPA_VERSION_2_6L) ?			\
++	   &(_payload)->v3._field :				\
++	   &(_payload)->v2._field))
++
++#define SET_DMA_FIELD(_ver, _payload, _field, _value)		\
++	do {							\
++		if ((_ver) >= IPA_VERSION_3_0)			\
++			(_payload)->v3._field = cpu_to_le64(_value);	\
++		else						\
++			(_payload)->v2._field = cpu_to_le32(_value);	\
++	} while (0)
++
+ /* Flag allowing atomic clear of target region after reading data (v4.0+)*/
+ #define DMA_SHARED_MEM_CLEAR_AFTER_READ			GENMASK(15, 15)
+ 
+@@ -132,15 +179,17 @@ struct ipa_cmd_ip_packet_tag_status {
+ 	__le64 tag;
+ };
+ 
+-#define IP_PACKET_TAG_STATUS_TAG_FMASK			GENMASK_ULL(63, 16)
++#define IPA_IP_PACKET_TAG_FMASK_V2			GENMASK_ULL(63, 32)
++#define IPA_IP_PACKET_TAG_FMASK_V3			GENMASK_ULL(63, 16)
+ 
+ /* Immediate command payload */
+ union ipa_cmd_payload {
+-	struct ipa_cmd_hw_ip_fltrt_init table_init;
+-	struct ipa_cmd_hw_hdr_init_local hdr_init_local;
++	union ipa_cmd_hw_ip_fltrt_init table_init;
++	union ipa_cmd_hw_hdr_init_local hdr_init_local;
++	struct ipa_cmd_hw_hdr_init_system hdr_init_system;
+ 	struct ipa_cmd_register_write register_write;
+ 	struct ipa_cmd_ip_packet_init ip_packet_init;
+-	struct ipa_cmd_hw_dma_mem_mem dma_shared_mem;
++	union ipa_cmd_hw_dma_mem_mem dma_shared_mem;
+ 	struct ipa_cmd_ip_packet_tag_status ip_packet_tag_status;
+ };
+ 
+@@ -179,7 +228,7 @@ bool ipa_cmd_table_init_valid(struct ipa *ipa, const struct ipa_mem *mem,
+ 	u32 size;
+ 
+ 	size = route ? ipa->route_count : ipa->filter_count + 1;
+-	size *= sizeof(__le64);
++	size *= IPA_TABLE_ENTRY_SIZE(ipa->version);
+ 
+ 	/* Size must fit in the immediate command field that holds it */
+ 	if (size > size_max) {
+@@ -364,18 +413,28 @@ void ipa_cmd_table_init_add(struct ipa_trans *trans,
+ 			    dma_addr_t hash_addr)
+ {
+ 	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
+-	struct ipa_cmd_hw_ip_fltrt_init *payload;
++	enum ipa_version version = ipa->version;
++	union ipa_cmd_hw_ip_fltrt_init *payload;
+ 	union ipa_cmd_payload *cmd_payload;
+ 	dma_addr_t payload_addr;
+ 	u64 val;
+ 
+ 	/* Record the non-hash table offset and size */
+ 	offset += ipa->mem_offset;
+-	val = u64_encode_bits(offset, IP_FLTRT_FLAGS_NHASH_ADDR_FMASK);
+-	val |= u64_encode_bits(size, IP_FLTRT_FLAGS_NHASH_SIZE_FMASK);
++	if (version >= IPA_VERSION_3_0) {
++		val = u64_encode_bits(offset, IP_FLTRT_FLAGS_NHASH_ADDR_FMASK);
++		val |= u64_encode_bits(size, IP_FLTRT_FLAGS_NHASH_SIZE_FMASK);
++	} else if (opcode == IPA_CMD_IP_V4_FILTER_INIT ||
++		   opcode == IPA_CMD_IP_V4_ROUTING_INIT) {
++		val = u64_encode_bits(offset, IP_V2_IPV4_FLTRT_FLAGS_ADDR_FMASK);
++		val |= u64_encode_bits(size, IP_V2_IPV4_FLTRT_FLAGS_SIZE_FMASK);
++	} else { /* IPA v2.x IPv6 */
++		val = u64_encode_bits(offset, IP_V2_IPV6_FLTRT_FLAGS_ADDR_FMASK);
++		val |= u64_encode_bits(size, IP_V2_IPV6_FLTRT_FLAGS_SIZE_FMASK);
++	}
+ 
+ 	/* The hash table offset and address are zero if its size is 0 */
+-	if (hash_size) {
++	if (hash_size && version >= IPA_VERSION_3_0) {
+ 		/* Record the hash table offset and size */
+ 		hash_offset += ipa->mem_offset;
+ 		val |= u64_encode_bits(hash_offset,
+@@ -388,10 +447,10 @@ void ipa_cmd_table_init_add(struct ipa_trans *trans,
+ 	payload = &cmd_payload->table_init;
+ 
+ 	/* Fill in all offsets and sizes and the non-hash table address */
+-	if (hash_size)
+-		payload->hash_rules_addr = cpu_to_le64(hash_addr);
+-	payload->flags = cpu_to_le64(val);
+-	payload->nhash_rules_addr = cpu_to_le64(addr);
++	if (hash_size && version >= IPA_VERSION_3_0)
++		payload->v3.hash_rules_addr = cpu_to_le64(hash_addr);
++	SET_DMA_FIELD(version, payload, flags, val);
++	SET_DMA_FIELD(version, payload, nhash_rules_addr, addr);
+ 
+ 	ipa_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
+ 			  opcode);
+@@ -403,7 +462,7 @@ void ipa_cmd_hdr_init_local_add(struct ipa_trans *trans, u32 offset, u16 size,
+ {
+ 	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
+ 	enum ipa_cmd_opcode opcode = IPA_CMD_HDR_INIT_LOCAL;
+-	struct ipa_cmd_hw_hdr_init_local *payload;
++	union ipa_cmd_hw_hdr_init_local *payload;
+ 	union ipa_cmd_payload *cmd_payload;
+ 	dma_addr_t payload_addr;
+ 	u32 flags;
+@@ -418,10 +477,32 @@ void ipa_cmd_hdr_init_local_add(struct ipa_trans *trans, u32 offset, u16 size,
+ 	cmd_payload = ipa_cmd_payload_alloc(ipa, &payload_addr);
+ 	payload = &cmd_payload->hdr_init_local;
+ 
+-	payload->hdr_table_addr = cpu_to_le64(addr);
++	SET_DMA_FIELD(ipa->version, payload, hdr_table_addr, addr);
+ 	flags = u32_encode_bits(size, HDR_INIT_LOCAL_FLAGS_TABLE_SIZE_FMASK);
+ 	flags |= u32_encode_bits(offset, HDR_INIT_LOCAL_FLAGS_HDR_ADDR_FMASK);
+-	payload->flags = cpu_to_le32(flags);
++	CMD_FIELD(ipa->version, payload, flags) = cpu_to_le32(flags);
++
++	ipa_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
++			  opcode);
++}
++
++/* Tell the IPA where the system (DRAM) header table resides (IPA v2.x) */
++void ipa_cmd_hdr_init_system_add(struct ipa_trans *trans, dma_addr_t addr)
++{
++	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
++	enum ipa_cmd_opcode opcode = IPA_CMD_HDR_INIT_SYSTEM;
++	struct ipa_cmd_hw_hdr_init_system *payload;
++	union ipa_cmd_payload *cmd_payload;
++	dma_addr_t payload_addr;
++
++	if (ipa->version > IPA_VERSION_2_6L)
++		return;
++
++	cmd_payload = ipa_cmd_payload_alloc(ipa, &payload_addr);
++	payload = &cmd_payload->hdr_init_system;
++
++	payload->hdr_table_addr = cpu_to_le32(addr);
++	payload->reserved = 0;
+ 
+ 	ipa_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
+ 			  opcode);
+@@ -462,13 +543,16 @@ void ipa_cmd_register_write_add(struct ipa_trans *trans, u32 offset, u32 value,
+ 
+ 		/* Extract the top 4 bits and encode it into the flags field */
+ 		flags = u16_encode_bits(offset_high,
+-				REGISTER_WRITE_FLAGS_OFFSET_HIGH_FMASK);
++					REGISTER_WRITE_FLAGS_OFFSET_HIGH_FMASK);
+ 		options = 0;	/* reserved */
+ 
+ 	} else {
+ 		flags = 0;	/* SKIP_CLEAR flag is always 0 */
+-		options = u16_encode_bits(clear_option,
+-					  REGISTER_WRITE_CLEAR_OPTIONS_FMASK);
++		if (ipa->version > IPA_VERSION_2_6L)
++			options = u16_encode_bits(clear_option,
++						  REGISTER_WRITE_CLEAR_OPTIONS_FMASK);
++		else
++			options = 0;
+ 	}
+ 
+ 	cmd_payload = ipa_cmd_payload_alloc(ipa, &payload_addr);
+@@ -513,8 +597,9 @@ void ipa_cmd_dma_shared_mem_add(struct ipa_trans *trans, u32 offset, u16 size,
+ 				dma_addr_t addr, bool toward_ipa)
+ {
+ 	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
++	enum ipa_version version = ipa->version;
+ 	enum ipa_cmd_opcode opcode = IPA_CMD_DMA_SHARED_MEM;
+-	struct ipa_cmd_hw_dma_mem_mem *payload;
++	union ipa_cmd_hw_dma_mem_mem *payload;
+ 	union ipa_cmd_payload *cmd_payload;
+ 	dma_addr_t payload_addr;
+ 	u16 flags;
+@@ -532,8 +617,8 @@ void ipa_cmd_dma_shared_mem_add(struct ipa_trans *trans, u32 offset, u16 size,
+ 	/* payload->clear_after_read was reserved prior to IPA v4.0.  It's
+ 	 * never needed for current code, so it's 0 regardless of version.
+ 	 */
+-	payload->size = cpu_to_le16(size);
+-	payload->local_addr = cpu_to_le16(offset);
++	CMD_FIELD(version, payload, size) = cpu_to_le16(size);
++	CMD_FIELD(version, payload, local_addr) = cpu_to_le16(offset);
+ 	/* payload->flags:
+ 	 *   direction:		0 = write to IPA, 1 read from IPA
+ 	 * Starting at v4.0 these are reserved; either way, all zero:
+@@ -543,8 +628,9 @@ void ipa_cmd_dma_shared_mem_add(struct ipa_trans *trans, u32 offset, u16 size,
+ 	 * since both values are 0 we won't bother OR'ing them in.
+ 	 */
+ 	flags = toward_ipa ? 0 : DMA_SHARED_MEM_FLAGS_DIRECTION_FMASK;
+-	payload->flags = cpu_to_le16(flags);
+-	payload->system_addr = cpu_to_le64(addr);
++	CMD_FIELD(version, payload, flags) = cpu_to_le16(flags);
++
++	SET_DMA_FIELD(version, payload, system_addr, addr);
+ 
+ 	ipa_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
+ 			  opcode);
+@@ -561,7 +647,13 @@ static void ipa_cmd_ip_tag_status_add(struct ipa_trans *trans)
+ 	cmd_payload = ipa_cmd_payload_alloc(ipa, &payload_addr);
+ 	payload = &cmd_payload->ip_packet_tag_status;
+ 
+-	payload->tag = le64_encode_bits(0, IP_PACKET_TAG_STATUS_TAG_FMASK);
++	/* The mask passed to le64_encode_bits() must be a compile-time
++	 * constant, so select it in each branch rather than in a variable.
++	 */
++	if (trans->dma_subsys->version <= IPA_VERSION_2_6L)
++		payload->tag = le64_encode_bits(0, IPA_IP_PACKET_TAG_FMASK_V2);
++	else
++		payload->tag = le64_encode_bits(0, IPA_IP_PACKET_TAG_FMASK_V3);
+ 
+ 	ipa_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
+ 			  opcode);
+@@ -616,7 +708,10 @@ u32 ipa_cmd_pipeline_clear_count(void)
+ 
+ void ipa_cmd_pipeline_clear_wait(struct ipa *ipa)
+ {
+-	wait_for_completion(&ipa->completion);
++	unsigned long timeout = msecs_to_jiffies(1000);
++
++	if (!wait_for_completion_timeout(&ipa->completion, timeout))
++		dev_err(ipa->dev, "%s timed out\n", __func__);
+ }
+ 
+ /* Allocate a transaction for the command TX endpoint */
+diff --git a/drivers/net/ipa/ipa_cmd.h b/drivers/net/ipa/ipa_cmd.h
+index 39675129d003..42c27429a4e3 100644
+--- a/drivers/net/ipa/ipa_cmd.h
++++ b/drivers/net/ipa/ipa_cmd.h
+@@ -21,6 +21,7 @@ struct ipa_mem;
+  * @IPA_CMD_IP_V4_ROUTING_INIT:	Initialize IPv4 routing table
+  * @IPA_CMD_IP_V6_ROUTING_INIT:	Initialize IPv6 routing table
+  * @IPA_CMD_HDR_INIT_LOCAL:	Initialize IPA-local header memory
++ * @IPA_CMD_HDR_INIT_SYSTEM:	Initialize IPA system (DRAM) header memory
+  * @IPA_CMD_REGISTER_WRITE:	Register write performed by IPA
+  * @IPA_CMD_IP_PACKET_INIT:	Set up next packet's destination endpoint
+  * @IPA_CMD_DMA_SHARED_MEM:	DMA command performed by IPA
+@@ -36,6 +37,7 @@ enum ipa_cmd_opcode {
+ 	IPA_CMD_IP_V4_ROUTING_INIT	= 0x7,
+ 	IPA_CMD_IP_V6_ROUTING_INIT	= 0x8,
+ 	IPA_CMD_HDR_INIT_LOCAL		= 0x9,
++	IPA_CMD_HDR_INIT_SYSTEM		= 0xa,
+ 	IPA_CMD_REGISTER_WRITE		= 0xc,
+ 	IPA_CMD_IP_PACKET_INIT		= 0x10,
+ 	IPA_CMD_DMA_SHARED_MEM		= 0x13,
+@@ -98,6 +100,15 @@ void ipa_cmd_table_init_add(struct ipa_trans *trans, enum ipa_cmd_opcode opcode,
+ void ipa_cmd_hdr_init_local_add(struct ipa_trans *trans, u32 offset, u16 size,
+ 				dma_addr_t addr);
+ 
++/**
++ * ipa_cmd_hdr_init_system_add() - Add a system header init command
++ * @trans:	GSI transaction
++ * @addr:	DMA address of the system (DRAM) header table
++ *
++ * Tell the IPA where its system header table resides (IPA v2.x).
++ */
++void ipa_cmd_hdr_init_system_add(struct ipa_trans *trans, dma_addr_t addr);
++
+ /**
+  * ipa_cmd_register_write_add() - Add a register write command to a transaction
+  * @trans:	GSI transaction
+diff --git a/drivers/net/ipa/ipa_endpoint.c b/drivers/net/ipa/ipa_endpoint.c
+index a57a5d1ac7b0..dea536ccc953 100644
+--- a/drivers/net/ipa/ipa_endpoint.c
++++ b/drivers/net/ipa/ipa_endpoint.c
+@@ -596,23 +596,39 @@ void ipa_endpoint_modem_pause_all(struct ipa *ipa, bool enable)
+ 	}
+ }
+ 
+-/* Reset all modem endpoints to use the default exception endpoint */
+-int ipa_endpoint_modem_exception_reset_all(struct ipa *ipa)
++/* Reset all modem endpoints to use the default exception endpoint.  The
++ * pipeline-clear confirmation is a status packet that travels through the
++ * modem-side pipeline; on a clean modem stop that pipeline is being torn
++ * down and the confirmation can never arrive, so wait_clear is false and
++ * the pipeline clear is not issued at all: issuing it would arm the
++ * completion, and a stray tag from this stop could then complete a later
++ * SSR's wait prematurely.
++ */
++int ipa_endpoint_modem_exception_reset_all(struct ipa *ipa, bool wait_clear)
+ {
+ 	struct ipa_trans *trans;
+ 	u32 endpoint_id;
+ 	u32 count;
+ 	int ret;
+ 
++	/* Command channel users must be serialized; see cmd_lock.  The
++	 * QMI filter rule install (server workqueue) can be running
++	 * concurrently on the modem SSR path.
++	 */
++	mutex_lock(&ipa->cmd_lock);
++
+ 	/* We need one command per modem TX endpoint, plus the commands
+-	 * that clear the pipeline.
++	 * that clear the pipeline (only when it will be waited for).
+ 	 */
+-	count = ipa->modem_tx_count + ipa_cmd_pipeline_clear_count();
++	count = ipa->modem_tx_count;
++	if (wait_clear)
++		count += ipa_cmd_pipeline_clear_count();
+ 	trans = ipa_cmd_trans_alloc(ipa, count);
+ 	if (!trans) {
+ 		dev_err(ipa->dev,
+ 			"no transaction to reset modem exception endpoints\n");
+-		return -EBUSY;
++		ret = -EBUSY;
++		goto out_unlock;
+ 	}
+ 
+ 	for_each_set_bit(endpoint_id, ipa->defined, ipa->endpoint_count) {
+@@ -635,15 +651,21 @@ int ipa_endpoint_modem_exception_reset_all(struct ipa *ipa)
+ 		ipa_cmd_register_write_add(trans, offset, 0, ~0, false);
+ 	}
+ 
+-	ipa_cmd_pipeline_clear_add(trans);
++	if (wait_clear)
++		ipa_cmd_pipeline_clear_add(trans);
+ 
+ 	ret = ipa_trans_commit_wait(trans);
+ 	if (ret)
+-		return ret;
++		goto out_unlock;
+ 
+-	ipa_cmd_pipeline_clear_wait(ipa);
++	if (wait_clear)
++		ipa_cmd_pipeline_clear_wait(ipa);
+ 
+-	return 0;
++	ret = 0;
++out_unlock:
++	mutex_unlock(&ipa->cmd_lock);
++
++	return ret;
+ }
+ 
+ static void ipa_endpoint_init_cfg(struct ipa_endpoint *endpoint)
+diff --git a/drivers/net/ipa/ipa_endpoint.h b/drivers/net/ipa/ipa_endpoint.h
+index 446334d26c6a..77d85b778fd3 100644
+--- a/drivers/net/ipa/ipa_endpoint.h
++++ b/drivers/net/ipa/ipa_endpoint.h
+@@ -173,7 +173,7 @@ void ipa_endpoint_modem_hol_block_clear_all(struct ipa *ipa);
+ 
+ void ipa_endpoint_modem_pause_all(struct ipa *ipa, bool enable);
+ 
+-int ipa_endpoint_modem_exception_reset_all(struct ipa *ipa);
++int ipa_endpoint_modem_exception_reset_all(struct ipa *ipa, bool wait_clear);
+ 
+ int ipa_endpoint_skb_tx(struct ipa_endpoint *endpoint, struct sk_buff *skb);
+ 
+diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
+index 1b74943353b6..334d49457d21 100644
+--- a/drivers/net/ipa/ipa_main.c
++++ b/drivers/net/ipa/ipa_main.c
+@@ -849,6 +849,7 @@ static int ipa_probe(struct platform_device *pdev)
+ 	ipa->power = power;
+ 	ipa->version = data->version;
+ 	ipa->modem_route_count = data->modem_route_count;
++	mutex_init(&ipa->cmd_lock);
+ 	init_completion(&ipa->completion);
+ 
+ 	ret = ipa_reg_init(ipa, pdev);
+diff --git a/drivers/net/ipa/ipa_mem.c b/drivers/net/ipa/ipa_mem.c
+index d09d5f6be343..9a98dd6fee0c 100644
+--- a/drivers/net/ipa/ipa_mem.c
++++ b/drivers/net/ipa/ipa_mem.c
+@@ -420,6 +420,13 @@ void ipa_mem_deconfig(struct ipa *ipa)
+ int ipa_mem_zero_modem(struct ipa *ipa)
+ {
+ 	struct ipa_trans *trans;
++	int ret;
++
++	/* Command channel users must be serialized; see cmd_lock.  The
++	 * QMI filter rule install (server workqueue) can be running
++	 * concurrently on the modem SSR path.
++	 */
++	mutex_lock(&ipa->cmd_lock);
+ 
+ 	/* Get a transaction to zero the modem memory, modem header,
+ 	 * and modem processing context regions.
+@@ -427,14 +434,19 @@ int ipa_mem_zero_modem(struct ipa *ipa)
+ 	trans = ipa_cmd_trans_alloc(ipa, 3);
+ 	if (!trans) {
+ 		dev_err(ipa->dev, "no transaction to zero modem memory\n");
+-		return -EBUSY;
++		ret = -EBUSY;
++		goto out_unlock;
+ 	}
+ 
+ 	ipa_mem_zero_region_add(trans, IPA_MEM_MODEM_HEADER);
+ 	ipa_mem_zero_region_add(trans, IPA_MEM_MODEM_PROC_CTX);
+ 	ipa_mem_zero_region_add(trans, IPA_MEM_MODEM);
+ 
+-	return ipa_trans_commit_wait(trans);
++	ret = ipa_trans_commit_wait(trans);
++out_unlock:
++	mutex_unlock(&ipa->cmd_lock);
++
++	return ret;
+ }
+ 
+ /**
+diff --git a/drivers/net/ipa/ipa_modem.c b/drivers/net/ipa/ipa_modem.c
+index 7c92ed8c1299..fc4c872b630e 100644
+--- a/drivers/net/ipa/ipa_modem.c
++++ b/drivers/net/ipa/ipa_modem.c
+@@ -19,6 +19,7 @@
+ #include "ipa_endpoint.h"
+ #include "ipa_mem.h"
+ #include "ipa_modem.h"
++#include "ipa_qmi.h"
+ #include "ipa_smp2p.h"
+ #include "ipa_table.h"
+ #include "ipa_uc.h"
+@@ -409,12 +410,23 @@ int ipa_modem_stop(struct ipa *ipa)
+ 	return 0;
+ }
+ 
+-/* Treat a "clean" modem stop the same as a crash */
+-static void ipa_modem_crashed(struct ipa *ipa)
++/* Handle the modem going away: a clean stop is treated like a crash,
++ * except that the pipeline clear is not issued, since the modem-side
++ * pipeline is being torn down and the confirmation can never arrive.
++ */
++static void ipa_modem_crashed(struct ipa *ipa, bool crashed)
+ {
+ 	struct device *dev = ipa->dev;
+ 	int ret;
+ 
++	/* The modem is going away: forget its QMI address before the table
++	 * reset, so that in-flight or delayed filter-rule requests from the
++	 * dying modem are rejected (they would otherwise republish its rules
++	 * after ipa_table_reset()).  The next boot's service announcement
++	 * repopulates it.
++	 */
++	ipa_qmi_modem_clear(ipa);
++
+ 	/* Prevent the modem from triggering a call to ipa_setup() */
+ 	ipa_smp2p_irq_disable_setup(ipa);
+ 
+@@ -434,7 +446,7 @@ static void ipa_modem_crashed(struct ipa *ipa)
+ 	if (ret)
+ 		dev_err(dev, "error %d flushing hash caches\n", ret);
+ 
+-	ret = ipa_endpoint_modem_exception_reset_all(ipa);
++	ret = ipa_endpoint_modem_exception_reset_all(ipa, crashed);
+ 	if (ret)
+ 		dev_err(dev, "error %d resetting exception endpoint\n", ret);
+ 
+@@ -475,7 +487,7 @@ static int ipa_modem_notify(struct notifier_block *nb, unsigned long action,
+ 		dev_info(dev, "received modem %s event\n",
+ 			 notify_data->crashed ? "crashed" : "stopping");
+ 		if (ipa->setup_complete)
+-			ipa_modem_crashed(ipa);
++			ipa_modem_crashed(ipa, notify_data->crashed);
+ 		break;
+ 
+ 	case QCOM_SSR_AFTER_SHUTDOWN:
+diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
+index d771f3a71f94..383120970993 100644
+--- a/drivers/net/ipa/ipa_qmi.c
++++ b/drivers/net/ipa/ipa_qmi.c
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include <linux/qrtr.h>
++#include <linux/slab.h>
+ #include <linux/string.h>
+ #include <linux/types.h>
+ 
+@@ -12,6 +13,7 @@
+ #include "ipa_mem.h"
+ #include "ipa_modem.h"
+ #include "ipa_qmi_msg.h"
++#include "ipa_table.h"
+ 
+ /**
+  * DOC: AP/Modem QMI Handshake
+@@ -76,21 +78,58 @@
+ 
+ #define QMI_INIT_DRIVER_TIMEOUT		60000	/* A minute in milliseconds */
+ 
++/* Take a consistent copy of the modem's socket address.  The address is
++ * written when the modem's service is announced and cleared when it goes
++ * away, from workqueues other than the ones sending to it; qmi_send_*()
++ * uses the address for the duration of the call, so senders must not
++ * read it directly.
++ *
++ * Return false if the modem's service is not currently available, or if
++ * the recorded address names the local node.  The latter can only happen
++ * if a local socket announced the service (QRTR does not authenticate
++ * announcements), and sending to such an address is never right.
++ */
++static bool ipa_qmi_modem_sq_get(struct ipa_qmi *ipa_qmi,
++				 struct sockaddr_qrtr *sq)
++{
++	u32 local_node;
++
++	mutex_lock(&ipa_qmi->modem_sq_lock);
++	*sq = ipa_qmi->modem_sq;
++	mutex_unlock(&ipa_qmi->modem_sq_lock);
++
++	/* The framework updates the client handle's bound address under
++	 * sock_lock (e.g. on ENETRESET), so read sq_node under that lock.
++	 */
++	mutex_lock(&ipa_qmi->client_handle.sock_lock);
++	local_node = ipa_qmi->client_handle.sq.sq_node;
++	mutex_unlock(&ipa_qmi->client_handle.sock_lock);
++
++	return sq->sq_family == AF_QIPCRTR && sq->sq_port &&
++	       sq->sq_node != local_node;
++}
++
+ /* Send an INIT_COMPLETE indication message to the modem */
+ static void ipa_server_init_complete(struct ipa_qmi *ipa_qmi)
+ {
+ 	struct ipa *ipa = container_of(ipa_qmi, struct ipa, qmi);
+ 	struct qmi_handle *qmi = &ipa_qmi->server_handle;
+-	struct sockaddr_qrtr *sq = &ipa_qmi->modem_sq;
++	struct sockaddr_qrtr sq;
+ 	struct ipa_init_complete_ind ind = { };
+ 	int ret;
+ 
+ 	ind.status.result = QMI_RESULT_SUCCESS_V01;
+ 	ind.status.error = QMI_ERR_NONE_V01;
+ 
+-	ret = qmi_send_indication(qmi, sq, IPA_QMI_INIT_COMPLETE,
+-				   IPA_QMI_INIT_COMPLETE_IND_SZ,
+-				   ipa_init_complete_ind_ei, &ind);
++	if (!ipa_qmi_modem_sq_get(ipa_qmi, &sq)) {
++		dev_warn(ipa->dev,
++			 "init complete indication: modem service unavailable\n");
++		return;
++	}
++
++	ret = qmi_send_indication(qmi, &sq, IPA_QMI_INIT_COMPLETE,
++				  IPA_QMI_INIT_COMPLETE_IND_SZ,
++				  ipa_init_complete_ind_ei, &ind);
+ 	if (ret)
+ 		dev_err(ipa->dev,
+ 			"error %d sending init complete indication\n", ret);
+@@ -147,27 +186,53 @@ static void ipa_qmi_ready(struct ipa_qmi *ipa_qmi)
+ 		dev_err(ipa->dev, "error %d starting modem\n", ret);
+ }
+ 
+-/* All QMI clients from the modem node are gone (modem shut down or crashed). */
++/* A QMI client from a remote node is gone (modem shut down or
++ * crashed, or an unrelated node such as WiFi or the audio DSP).
++ */
+ static void ipa_server_bye(struct qmi_handle *qmi, unsigned int node)
+ {
+ 	struct ipa_qmi *ipa_qmi;
+ 
+ 	ipa_qmi = container_of(qmi, struct ipa_qmi, server_handle);
+ 
+-	/* The modem client and server go away at the same time */
+-	memset(&ipa_qmi->modem_sq, 0, sizeof(ipa_qmi->modem_sq));
+-
+-	/* initial_boot doesn't change when modem reboots */
+-	/* uc_ready doesn't change when modem reboots */
+-	ipa_qmi->modem_ready = false;
+-	ipa_qmi->indication_requested = false;
+-	ipa_qmi->indication_sent = false;
++	mutex_lock(&ipa_qmi->modem_sq_lock);
++	/* QRTR broadcasts BYE when any remote node goes away; only the
++	 * modem's own BYE may touch this state.  sq_node == 0 means the
++	 * address was already cleared (e.g. by the SSR path), in which
++	 * case the matching BYE still needs to reset the handshake flags.
++	 */
++	if (ipa_qmi->modem_sq.sq_node == node ||
++	    ipa_qmi->modem_sq.sq_node == 0) {
++		/* The modem client and server go away at the same time */
++		memset(&ipa_qmi->modem_sq, 0, sizeof(ipa_qmi->modem_sq));
++
++		/* initial_boot doesn't change when modem reboots */
++		/* uc_ready doesn't change when modem reboots */
++		ipa_qmi->modem_ready = false;
++		ipa_qmi->indication_requested = false;
++		ipa_qmi->indication_sent = false;
++	}
++	mutex_unlock(&ipa_qmi->modem_sq_lock);
+ }
+ 
+ static const struct qmi_ops ipa_server_ops = {
+ 	.bye		= ipa_server_bye,
+ };
+ 
++/* Forget the modem's QMI socket address because the modem is going
++ * away (SSR or a clean shutdown).  Called before the table reset so
++ * that in-flight or delayed filter-rule requests from the dying modem
++ * are rejected; the next boot's service announcement repopulates it.
++ */
++void ipa_qmi_modem_clear(struct ipa *ipa)
++{
++	struct ipa_qmi *ipa_qmi = &ipa->qmi;
++
++	mutex_lock(&ipa_qmi->modem_sq_lock);
++	memset(&ipa_qmi->modem_sq, 0, sizeof(ipa_qmi->modem_sq));
++	mutex_unlock(&ipa_qmi->modem_sq_lock);
++}
++
+ /* Callback function to handle an INDICATION_REGISTER request message from the
+  * modem.  This informs the AP that the modem is now ready to receive the
+  * INIT_COMPLETE indication message.
+@@ -229,7 +294,242 @@ static void ipa_server_driver_init_complete(struct qmi_handle *qmi,
+ 	}
+ }
+ 
+-/* The server handles two request message types sent by the modem. */
++/* Generic success response for requests we acknowledge but do not parse */
++struct ipa_generic_rsp {
++	struct qmi_response_type_v01 rsp;
++};
++
++static const struct qmi_elem_info ipa_generic_rsp_ei[] = {
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof(struct qmi_response_type_v01),
++		.tlv_type	= 0x02,
++		.offset		= 0,
++		.ei_array	= qmi_response_type_v01_ei,
++	},
++	{ }
++};
++
++/* Element info that decodes no TLVs; the handler just acknowledges */
++static const struct qmi_elem_info ipa_ignore_ei[] = {
++	{ .data_type = QMI_EOTI },
++};
++
++static void ipa_server_ack(struct qmi_handle *qmi, struct sockaddr_qrtr *sq,
++			   struct qmi_txn *txn, u16 msg_id)
++{
++	struct ipa_qmi *ipa_qmi = container_of(qmi, struct ipa_qmi, server_handle);
++	struct ipa *ipa = container_of(ipa_qmi, struct ipa, qmi);
++	struct ipa_generic_rsp rsp = { };
++	int ret;
++
++	rsp.rsp.result = QMI_RESULT_SUCCESS_V01;
++	rsp.rsp.error = QMI_ERR_NONE_V01;
++
++	ret = qmi_send_response(qmi, sq, txn, msg_id, 64,
++				ipa_generic_rsp_ei, &rsp);
++	if (ret)
++		dev_err(ipa->dev, "error %d sending QMI 0x%02x response\n",
++			ret, msg_id);
++}
++
++/* Tell the modem which pipe the rules were installed on, as downstream
++ * does after handling the Q6 UL filter request.
++ */
++static void ipa_server_filter_notif(struct ipa *ipa, u32 source_pipe,
++				    const struct ipa_install_fltr_rule_req *req,
++				    u64 installed)
++{
++	struct ipa_qmi *ipa_qmi = &ipa->qmi;
++	struct ipa_fltr_installed_notif_req notif = { };
++	struct sockaddr_qrtr modem_sq;
++	struct qmi_response_type_v01 rsp = { };
++	struct qmi_txn txn;
++	u32 count;
++	u32 ndone;
++	u32 h = 0;
++	u32 i;
++	int ret;
++
++	if (!req->filter_spec_list_valid)
++		return;
++
++	ndone = hweight64(installed);
++	if (!ndone)
++		return;		/* nothing installed: nothing to report */
++
++	count = min_t(u32, req->filter_spec_list_len, IPA_QMI_MAX_FILTERS);
++	notif.source_pipe_index = source_pipe;
++	notif.install_status = QMI_RESULT_SUCCESS_V01;
++	notif.filter_index_list_len = ndone;
++	for (i = 0; i < count; i++) {
++		if (!(installed & BIT_ULL(i)))
++			continue;
++		notif.filter_index_list[h].filter_handle = h + 1;
++		notif.filter_index_list[h].filter_index = i;
++		h++;
++	}
++
++	if (!ipa_qmi_modem_sq_get(ipa_qmi, &modem_sq)) {
++		dev_warn(ipa->dev,
++			 "filter notification: modem service unavailable\n");
++		return;
++	}
++
++	ret = qmi_txn_init(&ipa_qmi->client_handle, &txn,
++			   ipa_fltr_installed_notif_rsp_ei, &rsp);
++	if (ret < 0) {
++		dev_warn(ipa->dev, "no QMI transaction for filter notif\n");
++		return;
++	}
++	ret = qmi_send_request(&ipa_qmi->client_handle, &modem_sq,
++			       &txn, IPA_QMI_FILTER_INSTALLED_NOTIF,
++			       IPA_QMI_FILTER_INSTALLED_NOTIF_REQ_SZ,
++			       ipa_fltr_installed_notif_req_ei, &notif);
++	if (ret) {
++		qmi_txn_cancel(&txn);
++		dev_warn(ipa->dev, "error %d sending filter notification\n",
++			 ret);
++		return;
++	}
++	/* On success qmi_txn_wait() returns the number of decoded bytes */
++	ret = qmi_txn_wait(&txn, msecs_to_jiffies(1000));
++	if (ret < 0)
++		dev_warn(ipa->dev, "filter notification not acknowledged: %d\n",
++			 ret);
++	else if (rsp.result != QMI_RESULT_SUCCESS_V01)
++		dev_warn(ipa->dev,
++			 "modem rejected filter notification: result %u error %u\n",
++			 rsp.result, rsp.error);
++}
++
++static void ipa_server_install_filter_rule(struct qmi_handle *qmi,
++					   struct sockaddr_qrtr *sq,
++					   struct qmi_txn *txn,
++					   const void *decoded)
++{
++	struct ipa_qmi *ipa_qmi = container_of(qmi, struct ipa_qmi, server_handle);
++	struct ipa *ipa = container_of(ipa_qmi, struct ipa, qmi);
++	const struct ipa_install_fltr_rule_req *req = decoded;
++	struct sockaddr_qrtr modem_sq;
++	struct ipa_install_fltr_rule_rsp rsp = { };
++	u64 installed;
++	u32 ndone;
++	u32 h = 0;
++	u32 count;
++	u32 i;
++	int ret;
++
++	if (ipa->version > IPA_VERSION_2_6L)
++		return;
++
++	/* Only the modem may install filter rules.  Local sockets can
++	 * reach AF_QIPCRTR services without privilege, and the
++	 * nameserver does not authenticate service announcements, so
++	 * require a valid modem address matching the source node.
++	 */
++	if (!ipa_qmi_modem_sq_get(ipa_qmi, &modem_sq) ||
++	    sq->sq_node != modem_sq.sq_node) {
++		dev_warn_ratelimited(ipa->dev,
++				     "rejecting filter rule request from node %u\n",
++				     sq->sq_node);
++		return;
++	}
++
++	dev_dbg(ipa->dev,
++		"received install filter rule request (%u specs)\n",
++		req->filter_spec_list_valid ? req->filter_spec_list_len : 0);
++
++	ret = ipa_table_install_filter_rules(ipa, req, &installed);
++	if (ret) {
++		dev_err(ipa->dev, "error %d installing filter rules\n", ret);
++		rsp.rsp.result = QMI_RESULT_FAILURE_V01;
++		rsp.rsp.error = QMI_ERR_INTERNAL_V01;
++	} else {
++		count = req->filter_spec_list_valid ?
++			req->filter_spec_list_len : 0;
++		count = min_t(u32, count, IPA_QMI_MAX_FILTERS);
++		ndone = hweight64(installed);
++		if (count && !ndone) {
++			/* The modem asked for rules, but none could be installed
++			 * (bad mux ID or route table index).
++			 */
++			rsp.rsp.result = QMI_RESULT_FAILURE_V01;
++			rsp.rsp.error = QMI_ERR_INVALID_ID_V01;
++		} else {
++			rsp.rsp.result = QMI_RESULT_SUCCESS_V01;
++			rsp.rsp.error = QMI_ERR_NONE_V01;
++			if (ndone) {
++				rsp.filter_handle_list_valid = 1;
++				rsp.filter_handle_list_len = ndone;
++				for (i = 0; i < count; i++) {
++					if (!(installed & BIT_ULL(i)))
++						continue;
++					rsp.filter_handle_list[h].filter_spec_identifier =
++						req->filter_spec_list[i].filter_spec_identifier;
++					/* Handles are only meaningful to this driver */
++					rsp.filter_handle_list[h].filter_handle = h + 1;
++					h++;
++				}
++			}
++		}
++	}
++
++	ret = qmi_send_response(qmi, sq, txn, IPA_QMI_INSTALL_FILTER_RULE,
++				IPA_QMI_INSTALL_FILTER_RULE_RSP_SZ,
++				ipa_install_fltr_rule_rsp_ei, &rsp);
++	if (ret) {
++		dev_err(ipa->dev,
++			"error %d sending filter rule response\n", ret);
++		return;
++	}
++
++	if (rsp.rsp.result != QMI_RESULT_SUCCESS_V01)
++		return;
++
++	/* Now tell the modem the rules are in place.  This is a separate
++	 * request in the other direction and must follow the response.
++	 */
++	if (ipa->name_map[IPA_ENDPOINT_AP_MODEM_TX]) {
++		u32 pipe;
++
++		pipe = ipa->name_map[IPA_ENDPOINT_AP_MODEM_TX]->endpoint_id;
++		ipa_server_filter_notif(ipa, pipe, req, installed);
++	}
++}
++
++static void ipa_server_filter_installed(struct qmi_handle *qmi,
++					struct sockaddr_qrtr *sq,
++					struct qmi_txn *txn,
++					const void *decoded)
++{
++	struct ipa_qmi *ipa_qmi = container_of(qmi, struct ipa_qmi, server_handle);
++	struct ipa *ipa = container_of(ipa_qmi, struct ipa, qmi);
++
++	if (ipa->version > IPA_VERSION_2_6L)
++		return;
++
++	dev_dbg(ipa->dev, "received filter installed notification\n");
++	ipa_server_ack(qmi, sq, txn, IPA_QMI_FILTER_INSTALLED_NOTIF);
++}
++
++static void ipa_server_config(struct qmi_handle *qmi, struct sockaddr_qrtr *sq,
++			      struct qmi_txn *txn, const void *decoded)
++{
++	struct ipa_qmi *ipa_qmi = container_of(qmi, struct ipa_qmi, server_handle);
++	struct ipa *ipa = container_of(ipa_qmi, struct ipa, qmi);
++
++	if (ipa->version > IPA_VERSION_2_6L)
++		return;
++
++	dev_dbg(ipa->dev, "received IPA config request\n");
++	ipa_server_ack(qmi, sq, txn, IPA_QMI_CONFIG);
++}
++
++/* The server handles request message types sent by the modem on all
++ * IPA versions.
++ */
+ static const struct qmi_msg_handler ipa_server_msg_handlers[] = {
+ 	{
+ 		.type		= QMI_REQUEST,
+@@ -248,6 +548,52 @@ static const struct qmi_msg_handler ipa_server_msg_handlers[] = {
+ 	{ },
+ };
+ 
++/* IPA v2.x modems send filter-rule and configuration requests over the
++ * IPA QMI service.  These handlers are kept out of the base table:
++ * the QMI framework allocates decoded_size and decodes the message
++ * before invoking the handler, so registering the large v2.x request
++ * formats unconditionally would expose that allocation/decode path on
++ * every IPA version.
++ */
++static const struct qmi_msg_handler ipa_server_msg_handlers_v2[] = {
++	{
++		.type		= QMI_REQUEST,
++		.msg_id		= IPA_QMI_INDICATION_REGISTER,
++		.ei		= ipa_indication_register_req_ei,
++		.decoded_size	= IPA_QMI_INDICATION_REGISTER_REQ_SZ,
++		.fn		= ipa_server_indication_register,
++	},
++	{
++		.type		= QMI_REQUEST,
++		.msg_id		= IPA_QMI_DRIVER_INIT_COMPLETE,
++		.ei		= ipa_driver_init_complete_req_ei,
++		.decoded_size	= IPA_QMI_DRIVER_INIT_COMPLETE_REQ_SZ,
++		.fn		= ipa_server_driver_init_complete,
++	},
++	{
++		.type		= QMI_REQUEST,
++		.msg_id		= IPA_QMI_INSTALL_FILTER_RULE,
++		.ei		= ipa_install_fltr_rule_req_ei,
++		.decoded_size	= sizeof(struct ipa_install_fltr_rule_req),
++		.fn		= ipa_server_install_filter_rule,
++	},
++	{
++		.type		= QMI_REQUEST,
++		.msg_id		= IPA_QMI_FILTER_INSTALLED_NOTIF,
++		.ei		= ipa_fltr_installed_notif_req_ei,
++		.decoded_size	= sizeof(struct ipa_fltr_installed_notif_req),
++		.fn		= ipa_server_filter_installed,
++	},
++	{
++		.type		= QMI_REQUEST,
++		.msg_id		= IPA_QMI_CONFIG,
++		.ei		= ipa_ignore_ei,
++		.decoded_size	= 1,
++		.fn		= ipa_server_config,
++	},
++	{ },
++};
++
+ /* Handle an INIT_DRIVER response message from the modem. */
+ static void ipa_client_init_driver(struct qmi_handle *qmi,
+ 				   struct sockaddr_qrtr *sq,
+@@ -296,32 +642,40 @@ init_modem_driver_req(struct ipa_qmi *ipa_qmi)
+ 	req.platform_type = IPA_QMI_PLATFORM_TYPE_MSM_ANDROID;
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_MODEM_HEADER);
+-	if (mem->size) {
++	if (mem && mem->size) {
+ 		req.hdr_tbl_info_valid = 1;
+ 		req.hdr_tbl_info.start = ipa->mem_offset + mem->offset;
+ 		req.hdr_tbl_info.end = req.hdr_tbl_info.start + mem->size - 1;
+ 	}
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V4_ROUTE);
+-	req.v4_route_tbl_info_valid = 1;
+-	req.v4_route_tbl_info.start = ipa->mem_offset + mem->offset;
+-	req.v4_route_tbl_info.end = modem_route_count - 1;
++	if (mem) {
++		req.v4_route_tbl_info_valid = 1;
++		req.v4_route_tbl_info.start = ipa->mem_offset + mem->offset;
++		req.v4_route_tbl_info.end = modem_route_count - 1;
++	}
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V6_ROUTE);
+-	req.v6_route_tbl_info_valid = 1;
+-	req.v6_route_tbl_info.start = ipa->mem_offset + mem->offset;
+-	req.v6_route_tbl_info.end = modem_route_count - 1;
++	if (mem) {
++		req.v6_route_tbl_info_valid = 1;
++		req.v6_route_tbl_info.start = ipa->mem_offset + mem->offset;
++		req.v6_route_tbl_info.end = modem_route_count - 1;
++	}
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V4_FILTER);
+-	req.v4_filter_tbl_start_valid = 1;
+-	req.v4_filter_tbl_start = ipa->mem_offset + mem->offset;
++	if (mem) {
++		req.v4_filter_tbl_start_valid = 1;
++		req.v4_filter_tbl_start = ipa->mem_offset + mem->offset;
++	}
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V6_FILTER);
+-	req.v6_filter_tbl_start_valid = 1;
+-	req.v6_filter_tbl_start = ipa->mem_offset + mem->offset;
++	if (mem) {
++		req.v6_filter_tbl_start_valid = 1;
++		req.v6_filter_tbl_start = ipa->mem_offset + mem->offset;
++	}
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_MODEM);
+-	if (mem->size) {
++	if (mem && mem->size) {
+ 		req.modem_mem_info_valid = 1;
+ 		req.modem_mem_info.start = ipa->mem_offset + mem->offset;
+ 		req.modem_mem_info.size = mem->size;
+@@ -334,7 +688,7 @@ init_modem_driver_req(struct ipa_qmi *ipa_qmi)
+ 	/* skip_uc_load_valid and skip_uc_load are set above */
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_MODEM_PROC_CTX);
+-	if (mem->size) {
++	if (mem && mem->size) {
+ 		req.hdr_proc_ctx_tbl_info_valid = 1;
+ 		req.hdr_proc_ctx_tbl_info.start =
+ 			ipa->mem_offset + mem->offset;
+@@ -345,7 +699,7 @@ init_modem_driver_req(struct ipa_qmi *ipa_qmi)
+ 	/* Nothing to report for the compression table (zip_tbl_info) */
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V4_ROUTE_HASHED);
+-	if (mem->size) {
++	if (mem && mem->size) {
+ 		req.v4_hash_route_tbl_info_valid = 1;
+ 		req.v4_hash_route_tbl_info.start =
+ 				ipa->mem_offset + mem->offset;
+@@ -353,7 +707,7 @@ init_modem_driver_req(struct ipa_qmi *ipa_qmi)
+ 	}
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V6_ROUTE_HASHED);
+-	if (mem->size) {
++	if (mem && mem->size) {
+ 		req.v6_hash_route_tbl_info_valid = 1;
+ 		req.v6_hash_route_tbl_info.start =
+ 			ipa->mem_offset + mem->offset;
+@@ -361,13 +715,13 @@ init_modem_driver_req(struct ipa_qmi *ipa_qmi)
+ 	}
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V4_FILTER_HASHED);
+-	if (mem->size) {
++	if (mem && mem->size) {
+ 		req.v4_hash_filter_tbl_start_valid = 1;
+ 		req.v4_hash_filter_tbl_start = ipa->mem_offset + mem->offset;
+ 	}
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V6_FILTER_HASHED);
+-	if (mem->size) {
++	if (mem && mem->size) {
+ 		req.v6_hash_filter_tbl_start_valid = 1;
+ 		req.v6_hash_filter_tbl_start = ipa->mem_offset + mem->offset;
+ 	}
+@@ -402,6 +756,7 @@ static void ipa_client_init_driver_work(struct work_struct *work)
+ {
+ 	unsigned long timeout = msecs_to_jiffies(QMI_INIT_DRIVER_TIMEOUT);
+ 	const struct ipa_init_modem_driver_req *req;
++	struct sockaddr_qrtr modem_sq;
+ 	struct ipa_qmi *ipa_qmi;
+ 	struct qmi_handle *qmi;
+ 	struct qmi_txn txn;
+@@ -415,6 +770,12 @@ static void ipa_client_init_driver_work(struct work_struct *work)
+ 	ipa = container_of(ipa_qmi, struct ipa, qmi);
+ 	dev = ipa->dev;
+ 
++	if (!ipa_qmi_modem_sq_get(ipa_qmi, &modem_sq)) {
++		dev_warn(dev,
++			 "modem service unavailable; skipping init driver\n");
++		return;
++	}
++
+ 	ret = qmi_txn_init(qmi, &txn, NULL, NULL);
+ 	if (ret < 0) {
+ 		dev_err(dev, "error %d preparing init driver request\n", ret);
+@@ -423,7 +784,7 @@ static void ipa_client_init_driver_work(struct work_struct *work)
+ 
+ 	/* Send the request, and if successful wait for its response */
+ 	req = init_modem_driver_req(ipa_qmi);
+-	ret = qmi_send_request(qmi, &ipa_qmi->modem_sq, &txn,
++	ret = qmi_send_request(qmi, &modem_sq, &txn,
+ 			       IPA_QMI_INIT_DRIVER, IPA_QMI_INIT_DRIVER_REQ_SZ,
+ 			       ipa_init_modem_driver_req_ei, req);
+ 	if (ret)
+@@ -451,12 +812,33 @@ ipa_client_new_server(struct qmi_handle *qmi, struct qmi_service *svc)
+ 
+ 	ipa_qmi = container_of(qmi, struct ipa_qmi, client_handle);
+ 
++	mutex_lock(&ipa_qmi->modem_sq_lock);
++
++	/* The modem is a remote processor: the nameserver does not
++	 * authenticate service announcements (any local socket can
++	 * announce any service, and the announcement is rewritten to
++	 * the sender's node), so an announcement from the local node
++	 * is never the modem - reject it rather than let it redirect
++	 * our modem-bound requests.  Also reject once teardown has
++	 * started: the worker would use the client handle, which
++	 * teardown releases.
++	 */
++	if (svc->node == qmi->sq.sq_node || ipa_qmi->teardown_started) {
++		mutex_unlock(&ipa_qmi->modem_sq_lock);
++		return -EINVAL;
++	}
++
+ 	ipa_qmi->modem_sq.sq_family = AF_QIPCRTR;
+ 	ipa_qmi->modem_sq.sq_node = svc->node;
+ 	ipa_qmi->modem_sq.sq_port = svc->port;
+ 
++	/* Schedule under the lock: checking the flag and scheduling must
++	 * be atomic with respect to ipa_qmi_teardown().
++	 */
+ 	schedule_work(&ipa_qmi->init_driver_work);
+ 
++	mutex_unlock(&ipa_qmi->modem_sq_lock);
++
+ 	return 0;
+ }
+ 
+@@ -468,9 +850,44 @@ static const struct qmi_ops ipa_client_ops = {
+ int ipa_qmi_setup(struct ipa *ipa)
+ {
+ 	struct ipa_qmi *ipa_qmi = &ipa->qmi;
++	const struct qmi_msg_handler *server_handlers =
++			     ipa_server_msg_handlers;
++	size_t max_recv = IPA_QMI_SERVER_MAX_RCV_SZ;
++	size_t max_client_recv = IPA_QMI_CLIENT_MAX_RCV_SZ;
+ 	int ret;
+ 
+ 	ipa_qmi->initial_boot = true;
++	mutex_init(&ipa_qmi->modem_sq_lock);
++
++	/* IPA v2.x modems send filter-rule and configuration requests over
++	 * the IPA QMI service; those messages are far larger than the
++	 * initialization messages the server handle was sized for.  The
++	 * client handle also has to receive the modem's responses to the
++	 * filter-rule requests sent in this direction.
++	 */
++	if (ipa->version <= IPA_VERSION_2_6L) {
++		/* qmi_handle_init() adds sizeof(struct qmi_header) to the
++		 * requested size; subtract it so the allocation lands in a
++		 * power-of-two slab instead of the next order up.
++		 */
++		max_recv = IPA_QMI_V2_SERVER_MAX_RCV_SZ - sizeof(struct qmi_header);
++		max_client_recv = IPA_QMI_V2_CLIENT_MAX_RCV_SZ - sizeof(struct qmi_header);
++		server_handlers = ipa_server_msg_handlers_v2;
++	}
++
++	/* Set up the client handle first: the server handle publishes the
++	 * IPA QMI service, and its request handlers use the client handle
++	 * (e.g. to send filter-rule notifications), so the client handle
++	 * must be fully initialized before any request can arrive.
++	 */
++	ret = qmi_handle_init(&ipa_qmi->client_handle,
++			      max_client_recv, &ipa_client_ops,
++			      ipa_client_msg_handlers);
++	if (ret)
++		return ret;
++
++	/* We need these ready before the service lookup is added */
++	INIT_WORK(&ipa_qmi->init_driver_work, ipa_client_init_driver_work);
+ 
+ 	/* The server handle is used to handle the DRIVER_INIT_COMPLETE
+ 	 * request on the first modem boot.  It also receives the
+@@ -479,43 +896,37 @@ int ipa_qmi_setup(struct ipa *ipa)
+ 	 * sent over the server handle if requested.
+ 	 */
+ 	ret = qmi_handle_init(&ipa_qmi->server_handle,
+-			      IPA_QMI_SERVER_MAX_RCV_SZ, &ipa_server_ops,
+-			      ipa_server_msg_handlers);
++			      max_recv, &ipa_server_ops,
++			      server_handlers);
+ 	if (ret)
+-		return ret;
++		goto err_client_handle_release;
+ 
+ 	ret = qmi_add_server(&ipa_qmi->server_handle, IPA_HOST_SERVICE_SVC_ID,
+ 			     IPA_HOST_SVC_VERS, IPA_HOST_SERVICE_INS_ID);
+ 	if (ret)
+ 		goto err_server_handle_release;
+ 
+-	/* The client handle is only used for sending an INIT_DRIVER request
+-	 * to the modem, and receiving its response message.
++	/* Add the modem service lookup last: NEW_SERVER notifications
++	 * schedule init_driver_work, and deferring the lookup until the
++	 * server handle is fully set up keeps that work from being
++	 * queued - and the error unwinds above from racing it - while
++	 * setup is still in progress.
+ 	 */
+-	ret = qmi_handle_init(&ipa_qmi->client_handle,
+-			      IPA_QMI_CLIENT_MAX_RCV_SZ, &ipa_client_ops,
+-			      ipa_client_msg_handlers);
+-	if (ret)
+-		goto err_server_handle_release;
+-
+-	/* We need this ready before the service lookup is added */
+-	INIT_WORK(&ipa_qmi->init_driver_work, ipa_client_init_driver_work);
+-
+ 	ret = qmi_add_lookup(&ipa_qmi->client_handle, IPA_MODEM_SERVICE_SVC_ID,
+ 			     IPA_MODEM_SVC_VERS, IPA_MODEM_SERVICE_INS_ID);
+ 	if (ret)
+-		goto err_client_handle_release;
++		goto err_server_handle_release;
+ 
+ 	return 0;
+ 
+-err_client_handle_release:
+-	/* Releasing the handle also removes registered lookups */
+-	qmi_handle_release(&ipa_qmi->client_handle);
+-	memset(&ipa_qmi->client_handle, 0, sizeof(ipa_qmi->client_handle));
+ err_server_handle_release:
+ 	/* Releasing the handle also removes registered services */
+ 	qmi_handle_release(&ipa_qmi->server_handle);
+ 	memset(&ipa_qmi->server_handle, 0, sizeof(ipa_qmi->server_handle));
++err_client_handle_release:
++	/* Releasing the handle also removes registered lookups */
++	qmi_handle_release(&ipa_qmi->client_handle);
++	memset(&ipa_qmi->client_handle, 0, sizeof(ipa_qmi->client_handle));
+ 
+ 	return ret;
+ }
+@@ -523,11 +934,23 @@ int ipa_qmi_setup(struct ipa *ipa)
+ /* Tear down IPA QMI handles */
+ void ipa_qmi_teardown(struct ipa *ipa)
+ {
+-	cancel_work_sync(&ipa->qmi.init_driver_work);
++	/* Stop NEW_SERVER notifications from scheduling init_driver_work:
++	 * the worker uses the client handle, which is released below, so
++	 * no new work may be queued from this point on.
++	 */
++	mutex_lock(&ipa->qmi.modem_sq_lock);
++	ipa->qmi.teardown_started = true;
++	mutex_unlock(&ipa->qmi.modem_sq_lock);
+ 
+-	qmi_handle_release(&ipa->qmi.client_handle);
+-	memset(&ipa->qmi.client_handle, 0, sizeof(ipa->qmi.client_handle));
++	cancel_work_sync(&ipa->qmi.init_driver_work);
+ 
++	/* Release the server handle first: releasing it drains its
++	 * workqueue, so no server callback can still be running - and
++	 * using the client handle - when the client handle goes away.
++	 */
+ 	qmi_handle_release(&ipa->qmi.server_handle);
+ 	memset(&ipa->qmi.server_handle, 0, sizeof(ipa->qmi.server_handle));
++
++	qmi_handle_release(&ipa->qmi.client_handle);
++	memset(&ipa->qmi.client_handle, 0, sizeof(ipa->qmi.client_handle));
+ }
+diff --git a/drivers/net/ipa/ipa_qmi.h b/drivers/net/ipa/ipa_qmi.h
+index fb15ea7f47e0..139b2bd2167c 100644
+--- a/drivers/net/ipa/ipa_qmi.h
++++ b/drivers/net/ipa/ipa_qmi.h
+@@ -8,6 +8,7 @@
+ 
+ #include <linux/types.h>
+ #include <linux/workqueue.h>
++#include <linux/mutex.h>
+ 
+ #include <linux/soc/qcom/qmi.h>
+ 
+@@ -18,7 +19,9 @@ struct ipa;
+  * @client_handle:	Used to send an QMI requests to the modem
+  * @server_handle:	Used to handle QMI requests from the modem
+  * @modem_sq:		QMAP socket address for the modem QMI server
++ * @modem_sq_lock:	Mutex protecting modem_sq
+  * @init_driver_work:	Work structure used for INIT_DRIVER message handling
++ * @teardown_started:	True once teardown has started (no new init_driver_work)
+  * @initial_boot:	True if first boot has not yet completed
+  * @uc_ready:		True once DRIVER_INIT_COMPLETE request received
+  * @modem_ready:	True when INIT_DRIVER response received
+@@ -31,8 +34,12 @@ struct ipa_qmi {
+ 
+ 	/* Information used for the client handle */
+ 	struct sockaddr_qrtr modem_sq;
++	struct mutex modem_sq_lock;
+ 	struct work_struct init_driver_work;
+ 
++	/* Set by ipa_qmi_teardown(): NEW_SERVER must not schedule work */
++	bool teardown_started;
++
+ 	/* Flags used in negotiating readiness */
+ 	bool initial_boot;
+ 	bool uc_ready;
+@@ -63,4 +70,15 @@ int ipa_qmi_setup(struct ipa *ipa);
+  */
+ void ipa_qmi_teardown(struct ipa *ipa);
+ 
++/**
++ * ipa_qmi_modem_clear() - Forget the modem's QMI socket address
++ * @ipa:		IPA pointer
++ *
++ * Called when the modem is going away (SSR or a clean shutdown) and
++ * before the tables are reset, so that in-flight or delayed filter-rule
++ * requests from the dying modem are rejected.  The next boot's service
++ * announcement repopulates the address.
++ */
++void ipa_qmi_modem_clear(struct ipa *ipa);
++
+ #endif /* !_IPA_QMI_H_ */
+diff --git a/drivers/net/ipa/ipa_qmi_msg.c b/drivers/net/ipa/ipa_qmi_msg.c
+index e2401d8475b6..603aec4b6fee 100644
+--- a/drivers/net/ipa/ipa_qmi_msg.c
++++ b/drivers/net/ipa/ipa_qmi_msg.c
+@@ -701,3 +701,564 @@ const struct qmi_elem_info ipa_init_modem_driver_rsp_ei[] = {
+ 		.data_type	= QMI_EOTI,
+ 	},
+ };
++
++/* Element info for struct ipa_ipfltr_range_eq_16 */
++static const struct qmi_elem_info ipa_ipfltr_range_eq_16_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_range_eq_16,
++					       offset),
++		.offset		= offsetof(struct ipa_ipfltr_range_eq_16,
++					   offset),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_2_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_range_eq_16,
++					       range_low),
++		.offset		= offsetof(struct ipa_ipfltr_range_eq_16,
++					   range_low),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_2_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_range_eq_16,
++					       range_high),
++		.offset		= offsetof(struct ipa_ipfltr_range_eq_16,
++					   range_high),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_ipfltr_mask_eq_32 */
++static const struct qmi_elem_info ipa_ipfltr_mask_eq_32_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_mask_eq_32,
++					       offset),
++		.offset		= offsetof(struct ipa_ipfltr_mask_eq_32,
++					   offset),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_mask_eq_32,
++					       mask),
++		.offset		= offsetof(struct ipa_ipfltr_mask_eq_32,
++					   mask),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_mask_eq_32,
++					       value),
++		.offset		= offsetof(struct ipa_ipfltr_mask_eq_32,
++					   value),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_ipfltr_eq_16 */
++static const struct qmi_elem_info ipa_ipfltr_eq_16_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_eq_16, offset),
++		.offset		= offsetof(struct ipa_ipfltr_eq_16, offset),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_2_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_eq_16, value),
++		.offset		= offsetof(struct ipa_ipfltr_eq_16, value),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_ipfltr_eq_32 */
++static const struct qmi_elem_info ipa_ipfltr_eq_32_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_eq_32, offset),
++		.offset		= offsetof(struct ipa_ipfltr_eq_32, offset),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_eq_32, value),
++		.offset		= offsetof(struct ipa_ipfltr_eq_32, value),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_ipfltr_mask_eq_128 */
++static const struct qmi_elem_info ipa_ipfltr_mask_eq_128_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_mask_eq_128,
++					       offset),
++		.offset		= offsetof(struct ipa_ipfltr_mask_eq_128,
++					   offset),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 16,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_mask_eq_128,
++					       mask[0]),
++		.array_type	= STATIC_ARRAY,
++		.offset		= offsetof(struct ipa_ipfltr_mask_eq_128, mask),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 16,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_mask_eq_128,
++					       value[0]),
++		.array_type	= STATIC_ARRAY,
++		.offset		= offsetof(struct ipa_ipfltr_mask_eq_128, value),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_filter_rule */
++const struct qmi_elem_info ipa_filter_rule_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_2_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       rule_eq_bitmap),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   rule_eq_bitmap),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       tos_eq_present),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   tos_eq_present),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule, tos_eq),
++		.offset		= offsetof(struct ipa_filter_rule, tos_eq),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       protocol_eq_present),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   protocol_eq_present),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       protocol_eq),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   protocol_eq),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       num_ihl_offset_range_16),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   num_ihl_offset_range_16),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 2,
++		.elem_size	= sizeof(struct ipa_ipfltr_range_eq_16),
++		.array_type	= STATIC_ARRAY,
++		.offset		= offsetof(struct ipa_filter_rule,
++					   ihl_offset_range_16),
++		.ei_array	= ipa_ipfltr_range_eq_16_ei,
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       num_offset_meq_32),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   num_offset_meq_32),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 2,
++		.elem_size	= sizeof(struct ipa_ipfltr_mask_eq_32),
++		.array_type	= STATIC_ARRAY,
++		.offset		= offsetof(struct ipa_filter_rule,
++					   offset_meq_32),
++		.ei_array	= ipa_ipfltr_mask_eq_32_ei,
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       tc_eq_present),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   tc_eq_present),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule, tc_eq),
++		.offset		= offsetof(struct ipa_filter_rule, tc_eq),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       flow_eq_present),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   flow_eq_present),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       flow_eq),
++		.offset		= offsetof(struct ipa_filter_rule, flow_eq),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       ihl_offset_eq_16_present),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   ihl_offset_eq_16_present),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof(struct ipa_ipfltr_eq_16),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   ihl_offset_eq_16),
++		.ei_array	= ipa_ipfltr_eq_16_ei,
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       ihl_offset_eq_32_present),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   ihl_offset_eq_32_present),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof(struct ipa_ipfltr_eq_32),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   ihl_offset_eq_32),
++		.ei_array	= ipa_ipfltr_eq_32_ei,
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       num_ihl_offset_meq_32),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   num_ihl_offset_meq_32),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 2,
++		.elem_size	= sizeof(struct ipa_ipfltr_mask_eq_32),
++		.array_type	= STATIC_ARRAY,
++		.offset		= offsetof(struct ipa_filter_rule,
++					   ihl_offset_meq_32),
++		.ei_array	= ipa_ipfltr_mask_eq_32_ei,
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       num_offset_meq_128),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   num_offset_meq_128),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 2,
++		.elem_size	= sizeof(struct ipa_ipfltr_mask_eq_128),
++		.array_type	= STATIC_ARRAY,
++		.offset		= offsetof(struct ipa_filter_rule,
++					   offset_meq_128),
++		.ei_array	= ipa_ipfltr_mask_eq_128_ei,
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       metadata_meq32_present),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   metadata_meq32_present),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof(struct ipa_ipfltr_mask_eq_32),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   metadata_meq32),
++		.ei_array	= ipa_ipfltr_mask_eq_32_ei,
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       ipv4_frag_eq_present),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   ipv4_frag_eq_present),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_filter_spec */
++const struct qmi_elem_info ipa_filter_spec_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_spec,
++					       filter_spec_identifier),
++		.offset		= offsetof(struct ipa_filter_spec,
++					   filter_spec_identifier),
++	},
++	{
++		.data_type	= QMI_SIGNED_4_BYTE_ENUM,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_spec, ip_type),
++		.offset		= offsetof(struct ipa_filter_spec, ip_type),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof(struct ipa_filter_rule),
++		.offset		= offsetof(struct ipa_filter_spec,
++					   filter_rule),
++		.ei_array	= ipa_filter_rule_ei,
++	},
++	{
++		.data_type	= QMI_SIGNED_4_BYTE_ENUM,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_spec,
++					       filter_action),
++		.offset		= offsetof(struct ipa_filter_spec,
++					   filter_action),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_spec,
++					is_routing_table_index_valid),
++		.offset		= offsetof(struct ipa_filter_spec,
++					   is_routing_table_index_valid),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_spec,
++					       route_table_index),
++		.offset		= offsetof(struct ipa_filter_spec,
++					   route_table_index),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_spec,
++					       is_mux_id_valid),
++		.offset		= offsetof(struct ipa_filter_spec,
++					   is_mux_id_valid),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_spec, mux_id),
++		.offset		= offsetof(struct ipa_filter_spec, mux_id),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_install_fltr_rule_req */
++const struct qmi_elem_info ipa_install_fltr_rule_req_ei[] = {
++	{
++		.data_type	= QMI_OPT_FLAG,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_install_fltr_rule_req,
++					       filter_spec_list_valid),
++		.tlv_type	= 0x10,
++		.offset		= offsetof(struct ipa_install_fltr_rule_req,
++					   filter_spec_list_valid),
++	},
++	{
++		.data_type	= QMI_DATA_LEN,
++		.elem_len	= 1,
++		/* The wire length is one byte; the u32 field type is
++		 * convention only - do not use sizeof_field() here.
++		 */
++		.elem_size	= sizeof(u8),
++		.tlv_type	= 0x10,
++		.offset		= offsetof(struct ipa_install_fltr_rule_req,
++					   filter_spec_list_len),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= IPA_QMI_MAX_FILTERS,
++		.elem_size	= sizeof(struct ipa_filter_spec),
++		.array_type	= VAR_LEN_ARRAY,
++		.tlv_type	= 0x10,
++		.offset		= offsetof(struct ipa_install_fltr_rule_req,
++					   filter_spec_list),
++		.ei_array	= ipa_filter_spec_ei,
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_filter_handle */
++static const struct qmi_elem_info ipa_filter_handle_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_handle,
++					       filter_spec_identifier),
++		.offset		= offsetof(struct ipa_filter_handle,
++					   filter_spec_identifier),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_handle,
++					       filter_handle),
++		.offset		= offsetof(struct ipa_filter_handle,
++					   filter_handle),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_install_fltr_rule_rsp */
++const struct qmi_elem_info ipa_install_fltr_rule_rsp_ei[] = {
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_install_fltr_rule_rsp,
++					       rsp),
++		.tlv_type	= 0x02,
++		.offset		= offsetof(struct ipa_install_fltr_rule_rsp,
++					   rsp),
++		.ei_array	= qmi_response_type_v01_ei,
++	},
++	{
++		.data_type	= QMI_OPT_FLAG,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_install_fltr_rule_rsp,
++					       filter_handle_list_valid),
++		.tlv_type	= 0x10,
++		.offset		= offsetof(struct ipa_install_fltr_rule_rsp,
++					   filter_handle_list_valid),
++	},
++	{
++		.data_type	= QMI_DATA_LEN,
++		.elem_len	= 1,
++		/* The wire length is one byte; the u32 field type is
++		 * convention only - do not use sizeof_field() here.
++		 */
++		.elem_size	= sizeof(u8),
++		.tlv_type	= 0x10,
++		.offset		= offsetof(struct ipa_install_fltr_rule_rsp,
++					   filter_handle_list_len),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= IPA_QMI_MAX_FILTERS,
++		.elem_size	= sizeof(struct ipa_filter_handle),
++		.array_type	= VAR_LEN_ARRAY,
++		.tlv_type	= 0x10,
++		.offset		= offsetof(struct ipa_install_fltr_rule_rsp,
++					   filter_handle_list),
++		.ei_array	= ipa_filter_handle_ei,
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_filter_handle_index */
++static const struct qmi_elem_info ipa_filter_handle_index_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_handle_index,
++					       filter_handle),
++		.offset		= offsetof(struct ipa_filter_handle_index,
++					   filter_handle),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_handle_index,
++					       filter_index),
++		.offset		= offsetof(struct ipa_filter_handle_index,
++					   filter_index),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_fltr_installed_notif_req */
++const struct qmi_elem_info ipa_fltr_installed_notif_req_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_fltr_installed_notif_req,
++					       source_pipe_index),
++		.tlv_type	= 0x01,
++		.offset		= offsetof(struct ipa_fltr_installed_notif_req,
++					   source_pipe_index),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_2_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_fltr_installed_notif_req,
++					       install_status),
++		.tlv_type	= 0x02,
++		.offset		= offsetof(struct ipa_fltr_installed_notif_req,
++					   install_status),
++	},
++	{
++		.data_type	= QMI_DATA_LEN,
++		.elem_len	= 1,
++		/* The wire length is one byte; the u32 field type is
++		 * convention only - do not use sizeof_field() here.
++		 */
++		.elem_size	= sizeof(u8),
++		.tlv_type	= 0x03,
++		.offset		= offsetof(struct ipa_fltr_installed_notif_req,
++					   filter_index_list_len),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= IPA_QMI_MAX_FILTERS,
++		.elem_size	= sizeof(struct ipa_filter_handle_index),
++		.array_type	= VAR_LEN_ARRAY,
++		.tlv_type	= 0x03,
++		.offset		= offsetof(struct ipa_fltr_installed_notif_req,
++					   filter_index_list),
++		.ei_array	= ipa_filter_handle_index_ei,
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for the response to the notification */
++const struct qmi_elem_info ipa_fltr_installed_notif_rsp_ei[] = {
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof(struct qmi_response_type_v01),
++		.tlv_type	= 0x02,
++		.offset		= 0,
++		.ei_array	= qmi_response_type_v01_ei,
++	},
++	{ .data_type = QMI_EOTI },
++};
+diff --git a/drivers/net/ipa/ipa_qmi_msg.h b/drivers/net/ipa/ipa_qmi_msg.h
+index 1924ac2dfa90..8d308e0999d7 100644
+--- a/drivers/net/ipa/ipa_qmi_msg.h
++++ b/drivers/net/ipa/ipa_qmi_msg.h
+@@ -18,6 +18,9 @@
+ #define IPA_QMI_INDICATION_REGISTER	0x20	/* modem -> AP request */
+ #define IPA_QMI_INIT_DRIVER		0x21	/* AP -> modem request */
+ #define IPA_QMI_INIT_COMPLETE		0x22	/* AP -> modem indication */
++#define IPA_QMI_INSTALL_FILTER_RULE	0x23	/* modem -> AP request */
++#define IPA_QMI_FILTER_INSTALLED_NOTIF	0x24	/* modem -> AP request */
++#define IPA_QMI_CONFIG			0x27	/* modem -> AP request */
+ #define IPA_QMI_DRIVER_INIT_COMPLETE	0x35	/* modem -> AP request */
+ 
+ /* The maximum size required for message types.  These sizes include
+@@ -37,6 +40,30 @@
+ #define IPA_QMI_SERVER_MAX_RCV_SZ		8
+ #define IPA_QMI_CLIENT_MAX_RCV_SZ		25
+ 
++/* IPA v2.x modems send filter-rule and configuration requests to the AP
++ * over the IPA QMI service; these are much larger than the init messages.
++ * The filter-rule request is a fixed array of filter specs and is over
++ * 4 KB, so the receive buffer must be comfortably larger than that.
++ */
++#define IPA_QMI_V2_SERVER_MAX_RCV_SZ		16384
++
++/* Maximum encoded sizes for the filter-rule messages the AP sends,
++ * including the type (1 byte) and length (2 bytes) TLV information for
++ * each field, as for the other *_SZ defines above.  For a full list of
++ * IPA_QMI_MAX_FILTERS entries: the notification is (3+4) + (3+2) +
++ * (3+1+64*8) = 528 bytes, and the response is (3+(3+2)+(3+2)) + (3+1) +
++ * (3+1+64*8) = 533 bytes; passing sizeof(struct) instead would make
++ * qmi_encode() fail with -ETOOSMALL.
++ */
++#define IPA_QMI_FILTER_INSTALLED_NOTIF_REQ_SZ	528
++#define IPA_QMI_INSTALL_FILTER_RULE_RSP_SZ	533
++
++/* The response to a filter-installed notification can be larger than
++ * the INIT_DRIVER response, so the v2.x client needs a larger receive
++ * buffer.
++ */
++#define IPA_QMI_V2_CLIENT_MAX_RCV_SZ		4096
++
+ /* Request message for the IPA_QMI_INDICATION_REGISTER request */
+ struct ipa_indication_register_req {
+ 	u8 master_driver_init_complete_valid;
+@@ -247,7 +274,130 @@ struct ipa_init_modem_driver_rsp {
+ 	u8				modem_driver_init_pending;
+ };
+ 
+-/* Message structure definitions defined in "ipa_qmi_msg.c" */
++/* === IPA v2.x filter rule installation ===
++ *
++ * IPA v2.x modems send an INSTALL_FILTER_RULE request containing the
++ * filter rules the modem wants the AP to install in the shared IPA
++ * hardware.  The rules apply to the AP's uplink pipe, and each one
++ * names the routing table entry used to forward a match.
++ */
++
++#define IPA_QMI_MAX_FILTERS		64
++
++/* IP type values used by the v2.x modem.  Note these differ from the
++ * published QMI service definition (which has INVALID=0, V4=1, V6=2);
++ * the modem sends 0 for IPv4 and 1 for IPv6.
++ */
++#define IPA_QMI_IP_TYPE_V4		0
++#define IPA_QMI_IP_TYPE_V6		1
++
++struct ipa_ipfltr_range_eq_16 {
++	u8 offset;
++	u16 range_low;
++	u16 range_high;
++};
++
++struct ipa_ipfltr_mask_eq_32 {
++	u8 offset;
++	u32 mask;
++	u32 value;
++};
++
++struct ipa_ipfltr_eq_16 {
++	u8 offset;
++	u16 value;
++};
++
++struct ipa_ipfltr_eq_32 {
++	u8 offset;
++	u32 value;
++};
++
++struct ipa_ipfltr_mask_eq_128 {
++	u8 offset;
++	u8 mask[16];
++	u8 value[16];
++};
++
++struct ipa_filter_rule {
++	u16 rule_eq_bitmap;
++	u8 tos_eq_present;
++	u8 tos_eq;
++	u8 protocol_eq_present;
++	u8 protocol_eq;
++	u8 num_ihl_offset_range_16;
++	struct ipa_ipfltr_range_eq_16 ihl_offset_range_16[2];
++	u8 num_offset_meq_32;
++	struct ipa_ipfltr_mask_eq_32 offset_meq_32[2];
++	u8 tc_eq_present;
++	u8 tc_eq;
++	u8 flow_eq_present;
++	u32 flow_eq;
++	u8 ihl_offset_eq_16_present;
++	struct ipa_ipfltr_eq_16 ihl_offset_eq_16;
++	u8 ihl_offset_eq_32_present;
++	struct ipa_ipfltr_eq_32 ihl_offset_eq_32;
++	u8 num_ihl_offset_meq_32;
++	struct ipa_ipfltr_mask_eq_32 ihl_offset_meq_32[2];
++	u8 num_offset_meq_128;
++	struct ipa_ipfltr_mask_eq_128 offset_meq_128[2];
++	u8 metadata_meq32_present;
++	struct ipa_ipfltr_mask_eq_32 metadata_meq32;
++	u8 ipv4_frag_eq_present;
++};
++
++struct ipa_filter_spec {
++	u32 filter_spec_identifier;
++	u32 ip_type;
++	struct ipa_filter_rule filter_rule;
++	u32 filter_action;
++	u8 is_routing_table_index_valid;
++	u32 route_table_index;
++	u8 is_mux_id_valid;
++	u32 mux_id;
++};
++
++/* Only the filter spec list is of interest; the modem does not send the
++ * other (optional) TLVs for the v2.x request.
++ */
++struct ipa_install_fltr_rule_req {
++	u8 filter_spec_list_valid;
++	u32 filter_spec_list_len;
++	struct ipa_filter_spec filter_spec_list[IPA_QMI_MAX_FILTERS];
++};
++
++struct ipa_filter_handle {
++	u32 filter_spec_identifier;
++	u32 filter_handle;
++};
++
++/* The response maps every spec identifier back to a rule handle */
++struct ipa_install_fltr_rule_rsp {
++	struct qmi_response_type_v01 rsp;
++	u8 filter_handle_list_valid;
++	u32 filter_handle_list_len;
++	struct ipa_filter_handle filter_handle_list[IPA_QMI_MAX_FILTERS];
++};
++
++/* FILTER_INSTALLED_NOTIF is sent by the AP after installing the rules */
++struct ipa_filter_handle_index {
++	u32 filter_handle;
++	u32 filter_index;
++};
++
++struct ipa_fltr_installed_notif_req {
++	u32 source_pipe_index;
++	u16 install_status;
++	u32 filter_index_list_len;
++	struct ipa_filter_handle_index filter_index_list[IPA_QMI_MAX_FILTERS];
++};
++
++extern const struct qmi_elem_info ipa_filter_rule_ei[];
++extern const struct qmi_elem_info ipa_filter_spec_ei[];
++extern const struct qmi_elem_info ipa_install_fltr_rule_req_ei[];
++extern const struct qmi_elem_info ipa_install_fltr_rule_rsp_ei[];
++extern const struct qmi_elem_info ipa_fltr_installed_notif_req_ei[];
++extern const struct qmi_elem_info ipa_fltr_installed_notif_rsp_ei[];
+ extern const struct qmi_elem_info ipa_indication_register_req_ei[];
+ extern const struct qmi_elem_info ipa_indication_register_rsp_ei[];
+ extern const struct qmi_elem_info ipa_driver_init_complete_req_ei[];
+diff --git a/drivers/net/ipa/ipa_table.c b/drivers/net/ipa/ipa_table.c
+index bed0304d71ec..6f7e2780fea4 100644
+--- a/drivers/net/ipa/ipa_table.c
++++ b/drivers/net/ipa/ipa_table.c
+@@ -9,7 +9,10 @@
+ #include <linux/device.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/io.h>
++#include <linux/iommu.h>
++#include <linux/pm_runtime.h>
+ #include <linux/types.h>
++#include <linux/unaligned.h>
+ 
+ #include "ipa_dma.h"
+ #include "ipa_trans.h"
+@@ -17,10 +20,15 @@
+ #include "ipa_cmd.h"
+ #include "ipa_endpoint.h"
+ #include "ipa_mem.h"
++#include "ipa_qmi_msg.h"
+ #include "ipa_reg.h"
+ #include "ipa_table.h"
+ #include "ipa_version.h"
+ 
++static int ipa_ap_route_setup(struct ipa *ipa);
++static void ipa_table_init_add(struct ipa_trans *trans, bool filter, bool ipv6);
++static int ipa_v2_dl_setup(struct ipa *ipa);
++
+ /**
+  * DOC: IPA Filter and Route Tables
+  *
+@@ -120,7 +128,8 @@
+  * 32-bit all-zero rule list terminator.  The "zero rule" is simply an
+  * all-zero rule followed by the list terminator.
+  */
+-#define IPA_ZERO_RULE_SIZE		(2 * sizeof(__le32))
++#define IPA_ZERO_RULE_SIZE(version)	\
++	(IPA_IS_64BIT(version) ? 2 * sizeof(__le32) : sizeof(__le32))
+ 
+ /* Check things that can be validated at build time. */
+ static void ipa_table_validate_build(void)
+@@ -133,12 +142,6 @@ static void ipa_table_validate_build(void)
+ 	 * initialize tables.
+ 	 */
+ 	BUILD_BUG_ON(sizeof(dma_addr_t) > sizeof(__le64));
+-
+-	/* A "zero rule" is used to represent no filtering or no routing.
+-	 * It is a 64-bit block of zeroed memory.  Code in ipa_table_init()
+-	 * assumes that it can be written using a pointer to __le64.
+-	 */
+-	BUILD_BUG_ON(IPA_ZERO_RULE_SIZE != sizeof(__le64));
+ }
+ 
+ static const struct ipa_mem *
+@@ -161,7 +164,7 @@ ipa_table_mem(struct ipa *ipa, bool filter, bool hashed, bool ipv6)
+ /* Return true if hashed tables are supported */
+ bool ipa_table_hash_support(struct ipa *ipa)
+ {
+-	return ipa->version != IPA_VERSION_4_2;
++	return ipa->version != IPA_VERSION_4_2 && ipa->version > IPA_VERSION_2_6L;
+ }
+ 
+ bool ipa_filtered_valid(struct ipa *ipa, u64 filtered)
+@@ -194,12 +197,13 @@ static dma_addr_t ipa_table_addr(struct ipa *ipa, bool filter_mask, u16 count)
+ 	if (!count)
+ 		return 0;
+ 
+-	WARN_ON(count > max_t(u32, ipa->filter_count, ipa->route_count));
++	/* filter_count excludes the filter map entry at the start */
++	WARN_ON(count > max_t(u32, ipa->filter_count + 1, ipa->route_count));
+ 
+ 	/* Skip over the zero rule and possibly the filter mask */
+ 	skip = filter_mask ? 1 : 2;
+ 
+-	return ipa->table_addr + skip * sizeof(*ipa->table_virt);
++	return ipa->table_addr + skip * IPA_TABLE_ENTRY_SIZE(ipa->version);
+ }
+ 
+ static void ipa_table_reset_add(struct ipa_trans *trans, bool filter,
+@@ -219,8 +223,8 @@ static void ipa_table_reset_add(struct ipa_trans *trans, bool filter,
+ 	if (filter)
+ 		first++;	/* skip over bitmap */
+ 
+-	offset = mem->offset + first * sizeof(__le64);
+-	size = count * sizeof(__le64);
++	offset = mem->offset + first * IPA_TABLE_ENTRY_SIZE(ipa->version);
++	size = count * IPA_TABLE_ENTRY_SIZE(ipa->version);
+ 	addr = ipa_table_addr(ipa, false, count);
+ 
+ 	ipa_cmd_dma_shared_mem_add(trans, offset, size, addr, true);
+@@ -233,32 +237,56 @@ static void ipa_table_reset_add(struct ipa_trans *trans, bool filter,
+ static int
+ ipa_filter_reset_table(struct ipa *ipa, bool hashed, bool ipv6, bool modem)
+ {
++	enum gsi_ee_id ee_id = modem ? GSI_EE_MODEM : GSI_EE_AP;
++	u32 channel_id = ipa->name_map[IPA_ENDPOINT_AP_COMMAND_TX]->channel_id;
++	u32 tre_max = min_t(u32,
++			    ipa->dma_subsys.channel[channel_id].trans_tre_max,
++			    IPA_COMMAND_TRANS_TRE_MAX);
++	struct ipa_trans *trans = NULL;
+ 	u64 ep_mask = ipa->filtered;
+-	struct ipa_trans *trans;
+-	enum gsi_ee_id ee_id;
+-
+-	trans = ipa_cmd_trans_alloc(ipa, hweight64(ep_mask));
+-	if (!trans) {
+-		dev_err(ipa->dev, "no transaction for %s filter reset\n",
+-			modem ? "modem" : "AP");
+-		return -EBUSY;
+-	}
++	u32 used = 0;
++	int ret;
+ 
+-	ee_id = modem ? GSI_EE_MODEM : GSI_EE_AP;
++	/* A transaction can hold at most trans_tre_max commands, which can
++	 * be fewer than the number of filtered endpoints, so reset the
++	 * table in batches of that size.
++	 */
+ 	while (ep_mask) {
+ 		u32 endpoint_id = __ffs(ep_mask);
+-		struct ipa_endpoint *endpoint;
+ 
+ 		ep_mask ^= BIT(endpoint_id);
+ 
+-		endpoint = &ipa->endpoint[endpoint_id];
+-		if (endpoint->ee_id != ee_id)
++		if (ipa->endpoint[endpoint_id].ee_id != ee_id)
+ 			continue;
+ 
++		if (!trans) {
++			trans = ipa_cmd_trans_alloc(ipa, tre_max);
++			if (!trans) {
++				dev_err(ipa->dev,
++					"no transaction for %s filter reset\n",
++					modem ? "modem" : "AP");
++				return -EBUSY;
++			}
++			used = 0;
++		}
++
+ 		ipa_table_reset_add(trans, true, hashed, ipv6, endpoint_id, 1);
++
++		if (++used == tre_max) {
++			ret = ipa_trans_commit_wait(trans);
++			if (ret)
++				return ret;
++			trans = NULL;
++		}
+ 	}
+ 
+-	return ipa_trans_commit_wait(trans);
++	if (trans) {
++		ret = ipa_trans_commit_wait(trans);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
+ }
+ 
+ /* Theoretically, each filter table could have more filter slots to
+@@ -326,8 +354,11 @@ void ipa_table_reset(struct ipa *ipa, bool modem)
+ {
+ 	struct device *dev = ipa->dev;
+ 	const char *ee_name;
++	struct ipa_trans *trans;
+ 	int ret;
+ 
++	mutex_lock(&ipa->cmd_lock);
++
+ 	ee_name = modem ? "modem" : "AP";
+ 
+ 	/* Report errors, but reset filter and route tables */
+@@ -340,6 +371,49 @@ void ipa_table_reset(struct ipa *ipa, bool modem)
+ 	if (ret)
+ 		dev_err(dev, "error %d resetting route table for %s\n",
+ 				ret, ee_name);
++
++	/* On IPA v2.x the reset above cleared the AP-owned default
++	 * downlink and route entries, and setup_complete stays true
++	 * across an SSR, so restore the defaults here; the modem
++	 * reinstalls its own rules via QMI when it comes back.
++	 */
++	if (ipa->version <= IPA_VERSION_2_6L) {
++		ret = ipa_v2_dl_setup(ipa);
++		if (ret)
++			dev_err(dev, "error %d restoring v2.x DL defaults\n",
++				ret);
++
++		/* ipa_v2_dl_setup() only rewrote the DRAM shadow tables;
++		 * reload them into hardware, or the modem TX pipe keeps
++		 * pointing at the zero rule and downlink traffic is
++		 * dropped until the modem reinstalls its rules via QMI.
++		 * (The route tables are reloaded below.)
++		 */
++		if (ipa->filter_table_virt && ipa->filter_table_virt_v6) {
++			trans = ipa_cmd_trans_alloc(ipa, 6);
++			if (!trans) {
++				dev_err(dev,
++					"no transaction for v2.x filter restore\n");
++				ret = -EBUSY;
++			} else {
++				ipa_table_init_add(trans, true, false);
++				ipa_table_init_add(trans, true, true);
++
++				ret = ipa_trans_commit_wait(trans);
++				if (ret)
++					dev_err(dev,
++						"error %d restoring v2.x filter table\n",
++						ret);
++			}
++		}
++
++		ret = ipa_ap_route_setup(ipa);
++		if (ret)
++			dev_err(dev, "error %d restoring v2.x route defaults\n",
++				ret);
++	}
++
++	mutex_unlock(&ipa->cmd_lock);
+ }
+ 
+ int ipa_table_hash_flush(struct ipa *ipa)
+@@ -416,13 +490,20 @@ static void ipa_table_init_add(struct ipa_trans *trans, bool filter, bool ipv6)
+ 		/* The size of a route table region determines the number
+ 		 * of entries it has.
+ 		 */
+-		count = mem->size / sizeof(__le64);
+-		hash_count = hash_mem ? hash_mem->size / sizeof(__le64) : 0;
++		count = mem->size / IPA_TABLE_ENTRY_SIZE(ipa->version);
++		hash_count = hash_mem ? hash_mem->size / IPA_TABLE_ENTRY_SIZE(ipa->version) : 0;
+ 	}
+-	size = count * sizeof(__le64);
+-	hash_size = hash_count * sizeof(__le64);
++	size = count * IPA_TABLE_ENTRY_SIZE(ipa->version);
++	hash_size = hash_count * IPA_TABLE_ENTRY_SIZE(ipa->version);
+ 
+ 	addr = ipa_table_addr(ipa, filter, count);
++	if (filter && ipa->filter_table_virt) {
++		addr = ipa->filter_table_addr;
++		if (ipv6 && ipa->filter_table_virt_v6)
++			addr = ipa->filter_table_addr_v6;
++	}
++	if (!filter && ipa->route_table_virt)
++		addr = ipa->route_table_addr;
+ 	hash_addr = ipa_table_addr(ipa, filter, hash_count);
+ 
+ 	ipa_cmd_table_init_add(trans, opcode, size, mem->offset, addr,
+@@ -433,21 +514,32 @@ static void ipa_table_init_add(struct ipa_trans *trans, bool filter, bool ipv6)
+ 	/* Zero the unused space in the filter table */
+ 	zero_offset = mem->offset + size;
+ 	zero_size = mem->size - size;
+-	ipa_cmd_dma_shared_mem_add(trans, zero_offset, zero_size,
+-				   ipa->zero_addr, true);
++	if (zero_size)
++		ipa_cmd_dma_shared_mem_add(trans, zero_offset, zero_size,
++					   ipa->zero_addr, true);
+ 	if (!hash_size)
+ 		return;
+ 
+ 	/* Zero the unused space in the hashed filter table */
+ 	zero_offset = hash_offset + hash_size;
+ 	zero_size = hash_mem->size - hash_size;
+-	ipa_cmd_dma_shared_mem_add(trans, zero_offset, zero_size,
+-				   ipa->zero_addr, true);
++	if (zero_size)
++		ipa_cmd_dma_shared_mem_add(trans, zero_offset, zero_size,
++					   ipa->zero_addr, true);
+ }
+ 
+ int ipa_table_setup(struct ipa *ipa)
+ {
+ 	struct ipa_trans *trans;
++	int ret;
++
++	/* Make sure the modem's TX pipe has a rule that delivers downlink
++	 * traffic to the AP before the tables are programmed, rather than
++	 * waiting for a QMI INSTALL_FILTER_RULE request from the modem.
++	 */
++	ret = ipa_v2_dl_setup(ipa);
++	if (ret)
++		return ret;
+ 
+ 	/* We will need at most 8 TREs:
+ 	 * - IPv4:
+@@ -473,7 +565,17 @@ int ipa_table_setup(struct ipa *ipa)
+ 	ipa_table_init_add(trans, true, false);
+ 	ipa_table_init_add(trans, true, true);
+ 
+-	return ipa_trans_commit_wait(trans);
++	ret = ipa_trans_commit_wait(trans);
++	if (ret)
++		return ret;
++
++	if (ipa->version <= IPA_VERSION_2_6L) {
++		ret = ipa_ap_route_setup(ipa);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
+ }
+ 
+ /**
+@@ -619,7 +721,7 @@ bool ipa_table_mem_valid(struct ipa *ipa, bool filter)
+ 		return false;
+ 
+ 	/* Compute and record the number of entries for each table type */
+-	count = mem_ipv4->size / sizeof(__le64);
++	count = mem_ipv4->size / IPA_TABLE_ENTRY_SIZE(ipa->version);
+ 	if (count < 2)
+ 		return false;
+ 	if (filter)
+@@ -704,14 +806,766 @@ bool ipa_table_mem_valid(struct ipa *ipa, bool filter)
+  *	  ---- zero rule address | /
+  *	     +-------------------+
+  */
++
++/* Write a value to the next entry in a table, and return the advanced
++ * pointer.  Table entries are 64 bits wide on IPA v3.0+ and 32 bits wide
++ * on IPA v2.x.
++ */
++static void *ipa_table_write(enum ipa_version version, void *virt, u64 value)
++{
++	if (IPA_IS_64BIT(version)) {
++		__le64 *ptr = virt;
++
++		*ptr = cpu_to_le64(value);
++	} else {
++		__le32 *ptr = virt;
++
++		*ptr = cpu_to_le32(value);
++	}
++
++	return virt + IPA_TABLE_ENTRY_SIZE(version);
++}
++
++#define IPA_AP_RULE_SIZE		(sizeof(__le32) * 5)
++/* Route table entry the AP uses for modem -> AP (WAN) downlink traffic */
++#define IPA_V2_WAN_RT			8
++#define IPA_AP_FILTER_RULE_SIZE		20
++#define IPA_V2_ENDP_INIT_ROUTE_OFFSET	0x370
++
++/* Install the match-all route used by the AP->modem TX endpoint.  The
++ * route table is split between the modem (low) and the AP (high)
++ * entries at ipa->modem_route_count; the hardware hashes packets into
++ * the AP's range, so every entry there must refer to a rule.
++ */
++static int ipa_ap_route_setup(struct ipa *ipa)
++{
++	const struct ipa_mem *mem;
++	struct ipa_trans *trans;
++	u32 endpoint_id;
++	u32 first;
++	u32 count;
++	u32 offset;
++	u32 i;
++	int ret;
++
++	if (ipa->version > IPA_VERSION_2_6L)
++		return 0;
++
++	if (!ipa->route_table_virt || !ipa->ap_route_rule_virt)
++		return 0;
++
++	first = ipa->modem_route_count;
++	count = ipa->route_count - first;
++	if (!count)
++		return 0;
++
++	/* v2.x hashes every packet over the whole route table, so the
++	 * modem's range must also resolve to a valid rule: fill the
++	 * entire table with the match-all rule.  The modem later
++	 * overwrites its own entries with its per-flow rules.
++	 */
++	for (i = 0; i < ipa->route_count; i++)
++		((__le32 *)ipa->route_table_virt)[i] =
++			cpu_to_le32((u32)ipa->ap_route_rule_addr);
++
++	/* The WAN downlink entry points at the AP WAN consumer rule */
++	if (ipa->wan_route_rule_virt)
++		((__le32 *)ipa->route_table_virt)[IPA_V2_WAN_RT] =
++			cpu_to_le32((u32)ipa->wan_route_rule_addr);
++
++	trans = ipa_cmd_trans_alloc(ipa, 2);
++	if (!trans) {
++		dev_err(ipa->dev, "no transaction for AP route table\n");
++		return -EBUSY;
++	}
++
++	mem = ipa_mem_find(ipa, IPA_MEM_V4_ROUTE);
++	ipa_cmd_table_init_add(trans, IPA_CMD_IP_V4_ROUTING_INIT,
++			       mem->size, mem->offset,
++			       ipa->route_table_addr, 0, 0, 0);
++
++	mem = ipa_mem_find(ipa, IPA_MEM_V6_ROUTE);
++	ipa_cmd_table_init_add(trans, IPA_CMD_IP_V6_ROUTING_INIT,
++			       mem->size, mem->offset,
++			       ipa->route_table_addr, 0, 0, 0);
++
++	ret = ipa_trans_commit_wait(trans);
++	if (ret)
++		return ret;
++
++	endpoint_id = ipa->name_map[IPA_ENDPOINT_AP_MODEM_TX]->endpoint_id;
++	offset = IPA_V2_ENDP_INIT_ROUTE_OFFSET + endpoint_id * sizeof(u32);
++	iowrite32(first, ipa->reg_virt + offset);
++
++	return 0;
++}
++
++/* === Legacy IPA v2.x filter rule installation ===
++ *
++ * A v2.x filter rule: a 32-bit header (equation bitmap bits 0..15,
++ * action 16..20, routing table index 21..25) followed by the enabled
++ * equations padded to 32-bit boundaries, ending with a zero word.  A
++ * route rule uses the same format; its header holds the destination
++ * pipe (16..20) and a "system memory" bit (21).
++ */
++#define IPA_V2_FLT_RULE_MAX_SIZE	256
++#define IPA_V2_ROUTE_RULE_SIZE		32
++
++static u8 *ipa_rule_pad(u8 *ptr)
++{
++	return (u8 *)ALIGN((unsigned long)ptr, sizeof(u32));
++}
++
++static u8 *ipa_flt_eq_meq32(u8 *ptr,
++			    const struct ipa_ipfltr_mask_eq_32 *eq)
++{
++	*ptr++ = eq->offset;
++	put_unaligned_le32(eq->mask, ptr);
++	ptr += sizeof(u32);
++	put_unaligned_le32(eq->value, ptr);
++	ptr += sizeof(u32);
++
++	return ipa_rule_pad(ptr);
++}
++
++/* Write the body of a filter rule, in the order the hardware expects */
++static u8 *ipa_flt_rule_write(u8 *buf, const struct ipa_filter_spec *spec,
++			      bool retain_hdr)
++{
++	const struct ipa_filter_rule *rule = &spec->filter_rule;
++	u8 *ptr = buf;
++	u32 hdr;
++	u32 count;
++	u32 i;
++
++	hdr = rule->rule_eq_bitmap;
++	hdr |= (spec->filter_action & 0x1f) << 16;
++	hdr |= (spec->route_table_index & 0x1f) << 21;
++	if (retain_hdr)
++		hdr |= BIT(26);
++	put_unaligned_le32(hdr, ptr);
++	ptr += sizeof(u32);
++
++	if (rule->tos_eq_present) {
++		*ptr++ = rule->tos_eq;
++		ptr = ipa_rule_pad(ptr);
++	}
++	if (rule->protocol_eq_present) {
++		*ptr++ = rule->protocol_eq;
++		ptr = ipa_rule_pad(ptr);
++	}
++	count = min_t(u32, rule->num_offset_meq_32, 2);
++	for (i = 0; i < count; i++)
++		ptr = ipa_flt_eq_meq32(ptr, &rule->offset_meq_32[i]);
++
++	count = min_t(u32, rule->num_ihl_offset_range_16, 2);
++	for (i = 0; i < count; i++) {
++		const struct ipa_ipfltr_range_eq_16 *eq;
++
++		eq = &rule->ihl_offset_range_16[i];
++		*ptr++ = eq->offset;
++		put_unaligned_le16(eq->range_high, ptr);
++		ptr += sizeof(u16);
++		put_unaligned_le16(eq->range_low, ptr);
++		ptr += sizeof(u16);
++		ptr = ipa_rule_pad(ptr);
++	}
++	if (rule->ihl_offset_eq_16_present) {
++		*ptr++ = rule->ihl_offset_eq_16.offset;
++		put_unaligned_le16(rule->ihl_offset_eq_16.value, ptr);
++		ptr += sizeof(u16);
++		ptr = ipa_rule_pad(ptr);
++	}
++	if (rule->ihl_offset_eq_32_present) {
++		*ptr++ = rule->ihl_offset_eq_32.offset;
++		put_unaligned_le32(rule->ihl_offset_eq_32.value, ptr);
++		ptr += sizeof(u32);
++		ptr = ipa_rule_pad(ptr);
++	}
++	if (rule->num_ihl_offset_meq_32)
++		ptr = ipa_flt_eq_meq32(ptr, &rule->ihl_offset_meq_32[0]);
++
++	count = min_t(u32, rule->num_offset_meq_128, 2);
++	for (i = 0; i < count; i++) {
++		const struct ipa_ipfltr_mask_eq_128 *eq;
++
++		eq = &rule->offset_meq_128[i];
++		*ptr++ = eq->offset;
++		memcpy(ptr, eq->mask, sizeof(eq->mask));
++		ptr += sizeof(eq->mask);
++		memcpy(ptr, eq->value, sizeof(eq->value));
++		ptr += sizeof(eq->value);
++		ptr = ipa_rule_pad(ptr);
++	}
++	if (rule->tc_eq_present) {
++		*ptr++ = rule->tc_eq;
++		ptr = ipa_rule_pad(ptr);
++	}
++	if (rule->flow_eq_present) {
++		put_unaligned_le32(rule->flow_eq, ptr);
++		ptr += sizeof(u32);
++		ptr = ipa_rule_pad(ptr);
++	}
++	if (rule->num_ihl_offset_meq_32 > 1)
++		ptr = ipa_flt_eq_meq32(ptr, &rule->ihl_offset_meq_32[1]);
++	if (rule->metadata_meq32_present)
++		ptr = ipa_flt_eq_meq32(ptr, &rule->metadata_meq32);
++	if (rule->ipv4_frag_eq_present)
++		ptr = ipa_rule_pad(ptr);
++
++	return ptr;
++}
++
++/* Match-all rule: a masked comparison with a zero mask matches anything.
++ * Equation layout as everywhere else in this file: one offset byte, then
++ * the mask and value, padded to a 32-bit boundary (the zero mask and value
++ * make the padding bytes indistinguishable from a word-aligned layout).
++ */
++static u8 *ipa_flt_rule_write_match_all(u8 *buf, u32 rt_index)
++{
++	u8 *ptr = buf;
++	u32 hdr;
++
++	hdr = 4;			/* one offset_meq_32 equation */
++	hdr |= (rt_index & 0x1f) << 21;
++	put_unaligned_le32(hdr, ptr);
++	ptr += sizeof(u32);
++
++	*ptr++ = 16;			/* offset (zero mask matches any) */
++	put_unaligned_le32(0, ptr);	/* mask */
++	ptr += sizeof(u32);
++	put_unaligned_le32(0, ptr);	/* value */
++	ptr += sizeof(u32);
++
++	return ipa_rule_pad(ptr);
++}
++
++static u8 *ipa_rt_rule_write_match_all(u8 *buf, u32 pipe)
++{
++	u8 *ptr = buf;
++	u32 hdr;
++
++	hdr = 4;			/* one offset_meq_32 equation */
++	hdr |= (pipe & 0x1f) << 16;
++	hdr |= BIT(21);			/* header/proc-ctx table in system memory */
++	put_unaligned_le32(hdr, ptr);
++	ptr += sizeof(u32);
++
++	*ptr++ = 16;
++	put_unaligned_le32(0, ptr);
++	ptr += sizeof(u32);
++	put_unaligned_le32(0, ptr);
++	ptr += sizeof(u32);
++
++	return ipa_rule_pad(ptr);
++}
++
++/* Return the filter table slot used for a filtering endpoint */
++static u32 ipa_filter_slot(struct ipa *ipa, u32 endpoint_id)
++{
++	u64 below;
++
++	below = ipa->filtered & (BIT_ULL(endpoint_id) - 1);
++
++	return 1 + hweight64(below);
++}
++
++/* Install the default downlink rules.
++ *
++ * Downlink packets enter the IPA from the modem's TX pipe (endpoint 6) and
++ * must be routed to the AP's WAN consumer pipe (endpoint 5).  Do this at
++ * set-up time, not only when the modem sends a QMI INSTALL_FILTER_RULE
++ * request: until such a request arrives the modem's pipe matches no filter
++ * rule and every downlink packet is dropped, which shows up as zero RX on
++ * rmnet_ipa0.  The modem's request, when it comes, re-installs the same
++ * rules and adds its per-mux uplink rules.
++ */
++static int ipa_v2_dl_setup(struct ipa *ipa)
++{
++	struct ipa_endpoint *dl_endpoint;
++	struct ipa_endpoint *rx_endpoint;
++	u8 *rule;
++	u32 slot;
++
++	if (ipa->version > IPA_VERSION_2_6L)
++		return 0;
++
++	dl_endpoint = ipa->name_map[IPA_ENDPOINT_MODEM_LAN_TX];
++	rx_endpoint = ipa->name_map[IPA_ENDPOINT_AP_MODEM_RX];
++	if (!dl_endpoint || !rx_endpoint ||
++	    !ipa->filter_table_virt || !ipa->filter_table_virt_v6 ||
++	    !ipa->route_table_virt)
++		return 0;	/* Nothing to do (or not IPA v2.x) */
++
++	slot = ipa_filter_slot(ipa, dl_endpoint->endpoint_id);
++	if (slot >= 1 + ipa->filter_count)
++		return -EINVAL;
++
++	if (!ipa->wan_route_rule_virt) {
++		rule = dma_alloc_coherent(ipa->dev, IPA_V2_ROUTE_RULE_SIZE,
++					  &ipa->wan_route_rule_addr,
++					  GFP_KERNEL);
++		if (!rule)
++			return -ENOMEM;
++		memset(rule, 0, IPA_V2_ROUTE_RULE_SIZE);
++		ipa->wan_route_rule_virt = rule;
++		rule = ipa_rt_rule_write_match_all(rule,
++						   rx_endpoint->endpoint_id);
++		put_unaligned_le32(0, rule);
++	}
++
++	if (!ipa->dl_flt_rule_virt) {
++		rule = dma_alloc_coherent(ipa->dev, IPA_V2_FLT_RULE_MAX_SIZE,
++					  &ipa->dl_flt_rule_addr, GFP_KERNEL);
++		if (!rule)
++			return -ENOMEM;
++		ipa->dl_flt_rule_size = IPA_V2_FLT_RULE_MAX_SIZE;
++		memset(rule, 0, ipa->dl_flt_rule_size);
++		ipa->dl_flt_rule_virt = rule;
++		rule = ipa_flt_rule_write_match_all(rule, IPA_V2_WAN_RT);
++		put_unaligned_le32(0, rule);
++	}
++
++	/* Both IP versions filter on the modem's TX pipe */
++	((__le32 *)ipa->filter_table_virt)[slot] =
++		cpu_to_le32((u32)ipa->dl_flt_rule_addr);
++	((__le32 *)ipa->filter_table_virt_v6)[slot] =
++		cpu_to_le32((u32)ipa->dl_flt_rule_addr);
++
++	/* Downlink packets matching the rule go to the AP WAN consumer */
++	((__le32 *)ipa->route_table_virt)[IPA_V2_WAN_RT] =
++		cpu_to_le32((u32)ipa->wan_route_rule_addr);
++
++	return 0;
++}
++
++/* Build the system QMAP header table.
++ *
++ * The WAN route toward the AP uses a header handle: a 4-byte QMAP
++ * header template with the mux id.  IPA v2.x keeps the table in
++ * DRAM, so it is armed with IPA_CMD_HDR_INIT_SYSTEM.  The route rule
++ * references the header table entry directly; no header processing
++ * context is used.
++ */
++
++static int ipa_hdr_table_setup(struct ipa *ipa, struct ipa_trans *trans)
++{
++	/* The table is allocated once and armed by the command below.
++	 * A commit failure leaves it allocated but unarmed - hardware may
++	 * or may not have received the command, and the buffer must not
++	 * be freed - so a later call re-issues the command with the same
++	 * buffer.
++	 */
++	if (ipa->hdr_table_virt && ipa->hdr_table_armed)
++		return 0;
++
++	if (!ipa->hdr_table_virt) {
++		ipa->hdr_table_virt = dma_alloc_coherent(ipa->dev, PAGE_SIZE,
++							 &ipa->hdr_table_addr,
++							 GFP_KERNEL);
++		if (!ipa->hdr_table_virt)
++			return -ENOMEM;
++		ipa->hdr_table_size = PAGE_SIZE;
++		/* QMAP header template: flags, mux_id, pkt_len (filled
++		 * by IPA).  The mux ID must match the rmnet link's mux
++		 * ID; the zeroed table gives the default mux ID 0.
++		 */
++		memset(ipa->hdr_table_virt, 0, ipa->hdr_table_size);
++	}
++
++	ipa_cmd_hdr_init_system_add(trans, ipa->hdr_table_addr);
++
++	return 0;
++}
++
++/* Install the filter rules sent by the modem for the AP's uplink pipe,
++ * and a match-all rule on the modem's TX pipe so downlink traffic is
++ * delivered to the AP.
++ */
++
++int ipa_table_install_filter_rules(struct ipa *ipa,
++				   const struct ipa_install_fltr_rule_req *req,
++				   u64 *installed)
++{
++	const struct ipa_filter_spec *spec;
++	const struct ipa_mem *mem;
++	struct ipa_endpoint *ul_endpoint;
++	struct ipa_endpoint *dl_endpoint;
++	struct ipa_trans *trans;
++	dma_addr_t wan_route_addr;
++	void *wan_route_virt;
++	void *old_virt[2] = { };
++	dma_addr_t old_addr[2] = { };
++	u32 old_size[2] = { };
++	void *dl_old_virt = NULL;
++	dma_addr_t dl_old_addr = 0;
++	u32 dl_old_size = 0;
++	u32 count[2] = { };
++	bool any_mux = false;
++	u32 ul_slot;
++	u32 dl_slot;
++	u32 wan_rt;
++	u32 nspecs;
++	u64 rt_mask;
++	u64 installed_mask = 0;
++	u32 i;
++	u32 j;
++	int ret;
++
++	if (!req || !req->filter_spec_list_valid || !req->filter_spec_list_len) {
++		*installed = 0;
++		return 0;
++	}
++
++	if (ipa->version > IPA_VERSION_2_6L ||
++	    !ipa->filter_table_virt || !ipa->filter_table_virt_v6 ||
++	    !ipa->route_table_virt)
++		return -EOPNOTSUPP;
++	if (!ipa->name_map[IPA_ENDPOINT_AP_COMMAND_TX])
++		return -ENODEV;
++
++	ret = pm_runtime_get_sync(ipa->dev);
++	if (ret < 0) {
++		pm_runtime_put_noidle(ipa->dev);
++		return ret;
++	}
++
++	mutex_lock(&ipa->cmd_lock);
++
++	ul_endpoint = ipa->name_map[IPA_ENDPOINT_AP_MODEM_TX];
++	dl_endpoint = ipa->name_map[IPA_ENDPOINT_MODEM_LAN_TX];
++	if (!ul_endpoint || !dl_endpoint) {
++		ret = -ENODEV;
++		goto out_power_put;
++	}
++	ul_slot = ipa_filter_slot(ipa, ul_endpoint->endpoint_id);
++	wan_rt = IPA_V2_WAN_RT;
++
++	dl_slot = ipa_filter_slot(ipa, dl_endpoint->endpoint_id);
++	if (ul_slot >= 1 + ipa->filter_count ||
++	    dl_slot >= 1 + ipa->filter_count) {
++		ret = -EINVAL;
++		goto out_power_put;
++	}
++
++	nspecs = min_t(u32, req->filter_spec_list_len, IPA_QMI_MAX_FILTERS);
++	for (i = 0; i < nspecs; i++) {
++		if (req->filter_spec_list[i].is_mux_id_valid) {
++			any_mux = true;
++			break;
++		}
++	}
++
++	/* Decode and select the specs to install.  A v2.x modem normally
++	 * leaves mux_id invalid, in which case the whole request belongs
++	 * to the bearer that triggered it and every spec applies.
++	 */
++	for (i = 0; i < nspecs; i++) {
++		u32 ip_type;
++
++		spec = &req->filter_spec_list[i];
++
++		/* ModemManager's bearer mux is 0 (qmapmux0.0), but the
++		 * modem's uplink filter specs have also been seen with the
++		 * on-wire mux 1.  Accept either rather than dropping the
++		 * uplink rule set entirely.
++		 */
++		if (any_mux && (!spec->is_mux_id_valid ||
++				(spec->mux_id != 0 && spec->mux_id != 1)))
++			continue;
++		if (!spec->is_routing_table_index_valid ||
++		    spec->route_table_index >= ipa->modem_route_count) {
++			dev_warn(ipa->dev, "spec %u has no valid route table\n",
++				 spec->filter_spec_identifier);
++			continue;
++		}
++		installed_mask |= BIT_ULL(i);
++		ip_type = spec->ip_type;
++		if (ip_type == IPA_QMI_IP_TYPE_V4)
++			count[0]++;
++		else if (ip_type == IPA_QMI_IP_TYPE_V6)
++			count[1]++;
++	}
++
++	*installed = installed_mask;
++
++	if (!count[0] && !count[1]) {
++		dev_warn(ipa->dev, "no installable filter rules\n");
++		ret = 0;
++		goto out_power_put;
++	}
++
++	/* Allocate replacement rule sets before publishing their addresses */
++	for (i = 0; i < 2; i++) {
++		old_virt[i] = ipa->modem_flt_rule_virt[i];
++		old_addr[i] = ipa->modem_flt_rule_addr[i];
++		old_size[i] = ipa->modem_flt_rule_size[i];
++	}
++
++	dl_old_virt = ipa->dl_flt_rule_virt;
++	dl_old_addr = ipa->dl_flt_rule_addr;
++	dl_old_size = ipa->dl_flt_rule_size;
++
++	for (i = 0; i < 2; i++) {
++		size_t size;
++
++		if (!count[i])
++			continue;
++		size = (count[i] + 1) * IPA_V2_FLT_RULE_MAX_SIZE +
++		       sizeof(u32);
++		ipa->modem_flt_rule_virt[i] =
++			dma_alloc_coherent(ipa->dev, size,
++					   &ipa->modem_flt_rule_addr[i],
++					   GFP_KERNEL);
++		if (!ipa->modem_flt_rule_virt[i]) {
++			ret = -ENOMEM;
++			ipa->modem_flt_rule_virt[i] = old_virt[i];
++			ipa->modem_flt_rule_addr[i] = old_addr[i];
++			ipa->modem_flt_rule_size[i] = old_size[i];
++			goto err_free;
++		}
++		ipa->modem_flt_rule_size[i] = size;
++		memset(ipa->modem_flt_rule_virt[i], 0, size);
++	}
++
++	ipa->dl_flt_rule_virt = dma_alloc_coherent(ipa->dev,
++						   IPA_V2_FLT_RULE_MAX_SIZE,
++						   &ipa->dl_flt_rule_addr,
++						   GFP_KERNEL);
++	if (!ipa->dl_flt_rule_virt) {
++		ret = -ENOMEM;
++		ipa->dl_flt_rule_virt = dl_old_virt;
++		ipa->dl_flt_rule_addr = dl_old_addr;
++		ipa->dl_flt_rule_size = dl_old_size;
++		goto err_free;
++	}
++	ipa->dl_flt_rule_size = IPA_V2_FLT_RULE_MAX_SIZE;
++	memset(ipa->dl_flt_rule_virt, 0, ipa->dl_flt_rule_size);
++
++	if (!ipa->wan_route_rule_virt) {
++		u8 *ptr;
++
++		wan_route_virt = dma_alloc_coherent(ipa->dev,
++						    IPA_V2_ROUTE_RULE_SIZE,
++						    &wan_route_addr, GFP_KERNEL);
++		if (!wan_route_virt) {
++			ret = -ENOMEM;
++			goto err_free;
++		}
++		memset(wan_route_virt, 0, IPA_V2_ROUTE_RULE_SIZE);
++		/* Stock uses a plain header-table entry for the WAN route
++		 * (hdr_offset into the system header table), not a header
++		 * processing context; follow it.  Pipe 5 is the AP's WAN
++		 * consumer (IPA_ENDPOINT_AP_MODEM_RX).
++		 */
++		ptr = ipa_rt_rule_write_match_all(wan_route_virt, 5);
++		put_unaligned_le32(0, ptr);
++		ipa->wan_route_rule_virt = wan_route_virt;
++		ipa->wan_route_rule_addr = wan_route_addr;
++	}
++
++	/* Uplink rule sets: the modem's rules plus a catch-all that keeps
++	 * normal traffic on its original route table (entry 2).
++	 */
++	for (i = 0; i < 2; i++) {
++		u8 *ptr;
++
++		if (!count[i])
++			continue;
++		ptr = ipa->modem_flt_rule_virt[i];
++		for (j = 0; j < nspecs; j++) {
++			spec = &req->filter_spec_list[j];
++			if (any_mux &&
++			    (!spec->is_mux_id_valid ||
++			     (spec->mux_id != 0 && spec->mux_id != 1)))
++				continue;
++			if (!spec->is_routing_table_index_valid ||
++			    spec->route_table_index >= ipa->modem_route_count)
++				continue;
++			if (spec->ip_type != (i ? IPA_QMI_IP_TYPE_V6
++						: IPA_QMI_IP_TYPE_V4))
++				continue;
++			ptr = ipa_flt_rule_write(ptr, spec, true);
++		}
++		ptr = ipa_flt_rule_write_match_all(ptr, 2);
++		put_unaligned_le32(0, ptr);
++	}
++
++	/* Downlink rule set for the modem TX pipe: everything to the AP.
++	 * The route table is in the AP-owned range (stock uses table 8,
++	 * ipa_dflt_wan_rt), not the modem-owned entries 0..6.
++	 */
++	{
++		u8 *ptr = ipa->dl_flt_rule_virt;
++
++		ptr = ipa_flt_rule_write_match_all(ptr, wan_rt);
++		put_unaligned_le32(0, ptr);
++	}
++
++	trans = ipa_cmd_trans_alloc(ipa, 8);
++	if (!trans) {
++		dev_err(ipa->dev, "no transaction for filter table update\n");
++		ret = -EBUSY;
++		goto err_free;
++	}
++
++	ret = ipa_hdr_table_setup(ipa, trans);
++	if (ret) {
++		ipa_trans_free(trans);
++		goto err_free;
++	}
++
++	mem = ipa_mem_find(ipa, IPA_MEM_V4_FILTER);
++	if (count[0]) {
++		((__le32 *)ipa->filter_table_virt)[ul_slot] =
++			cpu_to_le32((u32)ipa->modem_flt_rule_addr[0]);
++		ipa_cmd_dma_shared_mem_add(trans,
++					   mem->offset + ul_slot * sizeof(u32), sizeof(u32),
++					   ipa->filter_table_addr + ul_slot * sizeof(u32), true);
++	}
++	if (count[1]) {
++		((__le32 *)ipa->filter_table_virt_v6)[ul_slot] =
++			cpu_to_le32((u32)ipa->modem_flt_rule_addr[1]);
++		mem = ipa_mem_find(ipa, IPA_MEM_V6_FILTER);
++		ipa_cmd_dma_shared_mem_add(trans,
++					   mem->offset + ul_slot * sizeof(u32), sizeof(u32),
++					   ipa->filter_table_addr_v6 + ul_slot * sizeof(u32), true);
++	}
++
++	mem = ipa_mem_find(ipa, IPA_MEM_V4_FILTER);
++	((__le32 *)ipa->filter_table_virt)[dl_slot] =
++		cpu_to_le32((u32)ipa->dl_flt_rule_addr);
++	ipa_cmd_dma_shared_mem_add(trans,
++				   mem->offset + dl_slot * sizeof(u32), sizeof(u32),
++				   ipa->filter_table_addr + dl_slot * sizeof(u32), true);
++
++	mem = ipa_mem_find(ipa, IPA_MEM_V6_FILTER);
++	((__le32 *)ipa->filter_table_virt_v6)[dl_slot] =
++		cpu_to_le32((u32)ipa->dl_flt_rule_addr);
++	ipa_cmd_dma_shared_mem_add(trans,
++				   mem->offset + dl_slot * sizeof(u32), sizeof(u32),
++				   ipa->filter_table_addr_v6 + dl_slot * sizeof(u32), true);
++
++	ret = ipa_trans_commit_wait(trans);
++	if (ret)
++		goto out_power_put;
++
++	/* The header table arming command was delivered */
++	ipa->hdr_table_armed = true;
++
++	/* Free the replaced rule buffers.  If the commit above had
++	 * failed they are deliberately not freed (the hardware might
++	 * still reference them); they leak rather than hand hardware a
++	 * dangling pointer, and the next successful installation frees
++	 * whatever stayed current.
++	 */
++	for (i = 0; i < 2; i++) {
++		if (count[i] && old_virt[i])
++			dma_free_coherent(ipa->dev, old_size[i], old_virt[i],
++					  old_addr[i]);
++	}
++	if (dl_old_virt)
++		dma_free_coherent(ipa->dev, dl_old_size, dl_old_virt,
++				  dl_old_addr);
++
++	/* Point the WAN route entry at the WAN route rule.  The other
++	 * modem entries keep whatever the modem installed.
++	 */
++	rt_mask = BIT(wan_rt);
++	while (rt_mask) {
++		u32 batch[4];
++		u32 n = 0;
++		u32 rt;
++
++		while (rt_mask && n < ARRAY_SIZE(batch)) {
++			rt = __ffs(rt_mask);
++			rt_mask &= ~BIT(rt);
++			batch[n++] = rt;
++		}
++		trans = ipa_cmd_trans_alloc(ipa, 2 * n);
++		if (!trans) {
++			dev_err(ipa->dev,
++				"no transaction for route table update\n");
++			ret = -EBUSY;
++			goto out_power_put;
++		}
++		for (i = 0; i < n; i++) {
++			rt = batch[i];
++			((__le32 *)ipa->route_table_virt)[rt] =
++				cpu_to_le32((u32)ipa->wan_route_rule_addr);
++			mem = ipa_mem_find(ipa, IPA_MEM_V4_ROUTE);
++			ipa_cmd_dma_shared_mem_add(trans,
++						   mem->offset + rt * sizeof(u32), sizeof(u32),
++						   ipa->route_table_addr + rt * sizeof(u32),
++						   true);
++			mem = ipa_mem_find(ipa, IPA_MEM_V6_ROUTE);
++			ipa_cmd_dma_shared_mem_add(trans,
++						   mem->offset + rt * sizeof(u32), sizeof(u32),
++						   ipa->route_table_addr + rt * sizeof(u32),
++						   true);
++		}
++		ret = ipa_trans_commit_wait(trans);
++		if (ret)
++			goto out_power_put;
++	}
++
++	ret = 0;
++	goto out_power_put;
++
++err_free:
++	for (i = 0; i < 2; i++) {
++		if (!count[i] || ipa->modem_flt_rule_virt[i] == old_virt[i])
++			continue;
++		dma_free_coherent(ipa->dev, ipa->modem_flt_rule_size[i],
++				  ipa->modem_flt_rule_virt[i],
++				  ipa->modem_flt_rule_addr[i]);
++		ipa->modem_flt_rule_virt[i] = old_virt[i];
++		ipa->modem_flt_rule_addr[i] = old_addr[i];
++		ipa->modem_flt_rule_size[i] = old_size[i];
++	}
++	if (ipa->dl_flt_rule_virt != dl_old_virt) {
++		dma_free_coherent(ipa->dev, ipa->dl_flt_rule_size,
++				  ipa->dl_flt_rule_virt,
++				  ipa->dl_flt_rule_addr);
++		ipa->dl_flt_rule_virt = dl_old_virt;
++		ipa->dl_flt_rule_addr = dl_old_addr;
++		ipa->dl_flt_rule_size = dl_old_size;
++	}
++	mutex_unlock(&ipa->cmd_lock);
++	(void)pm_runtime_put_autosuspend(ipa->dev);
++
++	return ret;
++
++out_power_put:
++	mutex_unlock(&ipa->cmd_lock);
++	(void)pm_runtime_put_autosuspend(ipa->dev);
++
++	return ret;
++}
++
+ int ipa_table_init(struct ipa *ipa)
+ {
+ 	struct device *dev = ipa->dev;
++	enum ipa_version version = ipa->version;
++	u64 filtered = ipa->filtered;
+ 	dma_addr_t addr;
+-	__le64 le_addr;
+-	__le64 *virt;
++	dma_addr_t filter_addr;
++	dma_addr_t filter_rule_addr;
++	dma_addr_t route_addr;
++	dma_addr_t rule_addr;
++	void *virt;
++	void *filter_virt;
++	void *filter_virt_v6;
++	void *filter_rule_virt;
++	void *route_virt;
++	void *rule_virt;
++	dma_addr_t filter_addr_v6;
+ 	size_t size;
++	size_t filter_size;
++	size_t route_size;
+ 	u32 count;
++	u32 i;
++	u32 val;
+ 
+ 	ipa_table_validate_build();
+ 
+@@ -723,7 +1577,8 @@ int ipa_table_init(struct ipa *ipa)
+ 	 * by dma_alloc_coherent() is guaranteed to be a power-of-2 number
+ 	 * of pages, which satisfies the rule alignment requirement.
+ 	 */
+-	size = IPA_ZERO_RULE_SIZE + (1 + count) * sizeof(__le64);
++	size = IPA_ZERO_RULE_SIZE(version) +
++	       (1 + count) * IPA_TABLE_ENTRY_SIZE(version);
+ 	virt = dma_alloc_coherent(dev, size, &addr, GFP_KERNEL);
+ 	if (!virt)
+ 		return -ENOMEM;
+@@ -732,7 +1587,7 @@ int ipa_table_init(struct ipa *ipa)
+ 	ipa->table_addr = addr;
+ 
+ 	/* First slot is the zero rule */
+-	*virt++ = 0;
++	virt = ipa_table_write(version, virt, 0);
+ 
+ 	/* Next is the filter table bitmap.  The "soft" bitmap value might
+ 	 * need to be converted to the hardware representation by shifting
+@@ -740,26 +1595,234 @@ int ipa_table_init(struct ipa *ipa)
+ 	 * filtering, which is possible but not used.  IPA v5.0+ eliminated
+ 	 * that option, so there's no shifting required.
+ 	 */
+-	if (ipa->version < IPA_VERSION_5_0)
+-		*virt++ = cpu_to_le64(ipa->filtered << 1);
+-	else
+-		*virt++ = cpu_to_le64(ipa->filtered);
++	if (version < IPA_VERSION_5_0)
++		filtered = filtered << 1;
++	virt = ipa_table_write(version, virt, filtered);
+ 
+ 	/* All the rest contain the DMA address of the zero rule */
+-	le_addr = cpu_to_le64(addr);
+ 	while (count--)
+-		*virt++ = le_addr;
++		virt = ipa_table_write(version, virt, addr);
++
++	if (version > IPA_VERSION_2_6L)
++		return 0;
++
++	/* IPA v2.x route tables are installed from system memory.  Keep a
++	 * separate route table buffer so filter and route entries cannot
++	 * overlap, and so the route table can be re-installed as a whole.
++	 */
++	route_size = ipa->route_count * IPA_TABLE_ENTRY_SIZE(version);
++	route_virt = dma_alloc_coherent(dev, route_size, &route_addr,
++					GFP_KERNEL);
++	if (!route_virt) {
++		dma_free_coherent(dev, size, ipa->table_virt, ipa->table_addr);
++		ipa->table_addr = 0;
++		ipa->table_virt = NULL;
++		return -ENOMEM;
++	}
++	for (i = 0; i < ipa->route_count; i++)
++		((__le32 *)route_virt)[i] = cpu_to_le32((u32)addr);
++
++	rule_virt = dma_alloc_coherent(dev, IPA_AP_RULE_SIZE, &rule_addr,
++				       GFP_KERNEL);
++	if (!rule_virt) {
++		dma_free_coherent(dev, route_size, route_virt, route_addr);
++		dma_free_coherent(dev, size, ipa->table_virt, ipa->table_addr);
++		ipa->table_addr = 0;
++		ipa->table_virt = NULL;
++		return -ENOMEM;
++	}
++
++	/* Route rule: match-all, destination modem LAN RX pipe (Q6_LAN_CONS,
++	 * endpoint 8) - the modem's own UL route rules target the same pipe,
++	 * so the AP default must match.  The hardware does not treat an
++	 * equation-less rule as a match-all, so use one meq32 equation with
++	 * a zero mask: it matches any packet (and any IP version).
++	 */
++	val = ipa->name_map[IPA_ENDPOINT_MODEM_LAN_RX]->endpoint_id << 16;
++	val |= 1 << 21;			/* rule resides in system memory */
++	val |= 4;			/* IPA_OFFSET_MEQ32_0 */
++	((__le32 *)rule_virt)[0] = cpu_to_le32(val);
++	((__le32 *)rule_virt)[1] = cpu_to_le32(16);	/* IPv4 dst offset */
++	((__le32 *)rule_virt)[2] = 0;			/* mask: match any */
++	((__le32 *)rule_virt)[3] = 0;			/* value */
++	((__le32 *)rule_virt)[4] = 0;			/* rule terminator */
++
++	ipa->route_table_addr = route_addr;
++	ipa->route_table_virt = route_virt;
++	ipa->route_table_size = route_size;
++	ipa->ap_route_rule_addr = rule_addr;
++	ipa->ap_route_rule_virt = rule_virt;
++
++	/* AP filter rule: default match-all, pass to routing, route to the
++	 * AP's share of the route table.
++	 */
++	filter_rule_virt = dma_alloc_coherent(dev, IPA_AP_FILTER_RULE_SIZE,
++					      &filter_rule_addr, GFP_KERNEL);
++	if (!filter_rule_virt) {
++		dma_free_coherent(dev, IPA_AP_RULE_SIZE, rule_virt, rule_addr);
++		dma_free_coherent(dev, route_size, route_virt, route_addr);
++		dma_free_coherent(dev, size, ipa->table_virt, ipa->table_addr);
++		ipa->table_addr = 0;
++		ipa->table_virt = NULL;
++		return -ENOMEM;
++	}
++	/* Match-all IPv4 filter rule using meq32 at offset 12 with a zero
++	 * mask/value pair, then pass to routing with the AP route table.
++	 */
++	val = 4;					/* IPA_OFFSET_MEQ32_0 */
++	val |= ipa->modem_route_count << 21;
++	((__le32 *)filter_rule_virt)[0] = cpu_to_le32(val);
++	((u8 *)filter_rule_virt)[4] = 12;		/* IPv4 source address */
++	((__le32 *)filter_rule_virt)[4] = cpu_to_le32(0); /* rule terminator */
++
++	/* Filter table: bitmap plus one entry per filtered endpoint. */
++	filter_size = (1 + ipa->filter_count) *
++		      IPA_TABLE_ENTRY_SIZE(version);
++	filter_virt = dma_alloc_coherent(dev, filter_size, &filter_addr,
++					 GFP_KERNEL);
++	if (!filter_virt) {
++		dma_free_coherent(dev, IPA_AP_FILTER_RULE_SIZE, filter_rule_virt,
++				  filter_rule_addr);
++		dma_free_coherent(dev, IPA_AP_RULE_SIZE, rule_virt, rule_addr);
++		dma_free_coherent(dev, route_size, route_virt, route_addr);
++		dma_free_coherent(dev, size, ipa->table_virt, ipa->table_addr);
++		ipa->table_addr = 0;
++		ipa->table_virt = NULL;
++		return -ENOMEM;
++	}
++	val = (u32)ipa->filtered << 1;
++	((__le32 *)filter_virt)[0] = cpu_to_le32(val);
++	for (i = 1; i < 1 + ipa->filter_count; i++)
++		((__le32 *)filter_virt)[i] = cpu_to_le32((u32)addr);
++
++	/* Install the AP match-all filter rule on the AP->modem TX endpoint
++	 * so unmatched uplink traffic routes through the AP's share of the
++	 * route table (ENDP_INIT_ROUTE) instead of the zero rule.  This is
++	 * the effective default until the modem installs its own per-mux
++	 * METADATA_COMPARE rules via QMI 0x23.
++	 */
++	if (ipa->name_map[IPA_ENDPOINT_AP_MODEM_TX]) {
++		u32 ul_slot = ipa_filter_slot(ipa,
++			ipa->name_map[IPA_ENDPOINT_AP_MODEM_TX]->endpoint_id);
++
++		((__le32 *)filter_virt)[ul_slot] =
++			cpu_to_le32((u32)filter_rule_addr);
++	}
++
++	ipa->filter_table_addr = filter_addr;
++	ipa->filter_table_virt = filter_virt;
++	ipa->filter_table_size = filter_size;
++
++	/* The v4 and v6 filter tables have different rules for the modem's
++	 * TX pipe, so keep a separate copy for IPv6.
++	 */
++	filter_virt_v6 = dma_alloc_coherent(dev, filter_size,
++					    &filter_addr_v6, GFP_KERNEL);
++	if (!filter_virt_v6) {
++		dma_free_coherent(dev, filter_size, filter_virt,
++				  ipa->filter_table_addr);
++		dma_free_coherent(dev, IPA_AP_FILTER_RULE_SIZE, filter_rule_virt,
++				  filter_rule_addr);
++		dma_free_coherent(dev, IPA_AP_RULE_SIZE, rule_virt, rule_addr);
++		dma_free_coherent(dev, route_size, route_virt, route_addr);
++		dma_free_coherent(dev, size, ipa->table_virt, ipa->table_addr);
++		ipa->table_addr = 0;
++		ipa->table_virt = NULL;
++		ipa->filter_table_virt = NULL;
++		return -ENOMEM;
++	}
++	memcpy(filter_virt_v6, filter_virt, filter_size);
++	ipa->filter_table_addr_v6 = filter_addr_v6;
++	ipa->filter_table_virt_v6 = filter_virt_v6;
++	ipa->filter_table_size_v6 = filter_size;
++
++	ipa->ap_filter_rule_addr = filter_rule_addr;
++	ipa->ap_filter_rule_virt = filter_rule_virt;
+ 
+ 	return 0;
+ }
+ 
+ void ipa_table_exit(struct ipa *ipa)
+ {
+-	u32 count = max_t(u32, 1 + ipa->filter_count, ipa->route_count);
++	/* Must match the allocation in ipa_table_init() */
++	u32 count = max_t(u32, ipa->filter_count, ipa->route_count);
+ 	struct device *dev = ipa->dev;
+ 	size_t size;
++	u32 i;
++
++	size = IPA_ZERO_RULE_SIZE(ipa->version) +
++	       (1 + count) * IPA_TABLE_ENTRY_SIZE(ipa->version);
+ 
+-	size = IPA_ZERO_RULE_SIZE + (1 + count) * sizeof(__le64);
++	if (ipa->ap_filter_rule_virt) {
++		dma_free_coherent(dev, IPA_AP_FILTER_RULE_SIZE,
++				  ipa->ap_filter_rule_virt,
++				  ipa->ap_filter_rule_addr);
++		ipa->ap_filter_rule_virt = NULL;
++		ipa->ap_filter_rule_addr = 0;
++	}
++	if (ipa->filter_table_virt) {
++		dma_free_coherent(dev, ipa->filter_table_size,
++				  ipa->filter_table_virt,
++				  ipa->filter_table_addr);
++		ipa->filter_table_virt = NULL;
++		ipa->filter_table_addr = 0;
++		ipa->filter_table_size = 0;
++	}
++	if (ipa->filter_table_virt_v6) {
++		dma_free_coherent(dev, ipa->filter_table_size_v6,
++				  ipa->filter_table_virt_v6,
++				  ipa->filter_table_addr_v6);
++		ipa->filter_table_virt_v6 = NULL;
++		ipa->filter_table_addr_v6 = 0;
++		ipa->filter_table_size_v6 = 0;
++	}
++	for (i = 0; i < ARRAY_SIZE(ipa->modem_flt_rule_virt); i++) {
++		if (!ipa->modem_flt_rule_virt[i])
++			continue;
++		dma_free_coherent(dev, ipa->modem_flt_rule_size[i],
++				  ipa->modem_flt_rule_virt[i],
++				  ipa->modem_flt_rule_addr[i]);
++		ipa->modem_flt_rule_virt[i] = NULL;
++		ipa->modem_flt_rule_addr[i] = 0;
++		ipa->modem_flt_rule_size[i] = 0;
++	}
++	if (ipa->dl_flt_rule_virt) {
++		dma_free_coherent(dev, ipa->dl_flt_rule_size,
++				  ipa->dl_flt_rule_virt,
++				  ipa->dl_flt_rule_addr);
++		ipa->dl_flt_rule_virt = NULL;
++		ipa->dl_flt_rule_addr = 0;
++		ipa->dl_flt_rule_size = 0;
++	}
++	if (ipa->wan_route_rule_virt) {
++		dma_free_coherent(dev, IPA_V2_ROUTE_RULE_SIZE,
++				  ipa->wan_route_rule_virt,
++				  ipa->wan_route_rule_addr);
++		ipa->wan_route_rule_virt = NULL;
++		ipa->wan_route_rule_addr = 0;
++	}
++	if (ipa->hdr_table_virt) {
++		dma_free_coherent(dev, ipa->hdr_table_size,
++				  ipa->hdr_table_virt, ipa->hdr_table_addr);
++		ipa->hdr_table_virt = NULL;
++		ipa->hdr_table_addr = 0;
++		ipa->hdr_table_size = 0;
++	}
++	if (ipa->ap_route_rule_virt) {
++		dma_free_coherent(dev, IPA_AP_RULE_SIZE,
++				  ipa->ap_route_rule_virt,
++				  ipa->ap_route_rule_addr);
++		ipa->ap_route_rule_virt = NULL;
++		ipa->ap_route_rule_addr = 0;
++	}
++	if (ipa->route_table_virt) {
++		dma_free_coherent(dev, ipa->route_table_size,
++				  ipa->route_table_virt,
++				  ipa->route_table_addr);
++		ipa->route_table_virt = NULL;
++		ipa->route_table_addr = 0;
++		ipa->route_table_size = 0;
++	}
+ 
+ 	dma_free_coherent(dev, size, ipa->table_virt, ipa->table_addr);
+ 	ipa->table_addr = 0;
+diff --git a/drivers/net/ipa/ipa_table.h b/drivers/net/ipa/ipa_table.h
+index 16d4d15df9e9..26e174d1fbac 100644
+--- a/drivers/net/ipa/ipa_table.h
++++ b/drivers/net/ipa/ipa_table.h
+@@ -8,7 +8,14 @@
+ 
+ #include <linux/types.h>
+ 
++#include "ipa_version.h"
++
+ struct ipa;
++struct ipa_install_fltr_rule_req;
++
++/* The size of a filter or route table entry */
++#define IPA_TABLE_ENTRY_SIZE(version)	\
++	(IPA_IS_64BIT(version) ? sizeof(__le64) : sizeof(__le32))
+ 
+ /**
+  * ipa_filtered_valid() - Validate a filter table endpoint bitmap
+@@ -38,6 +45,23 @@ void ipa_table_reset(struct ipa *ipa, bool modem);
+  */
+ int ipa_table_hash_flush(struct ipa *ipa);
+ 
++/**
++ * ipa_table_install_filter_rules() - Install modem filter rules
++ * @ipa:	IPA pointer
++ * @req:	Decoded INSTALL_FILTER_RULE request
++ * @installed:Output: bitmask of the request's filter specs selected
++ *		for installation (bit i = spec i); only valid on success
++ *
++ * Install the filter rules sent by an IPA v2.x modem on the AP's uplink
++ * TX pipe, and point the WAN route table entry at the rules so that
++ * matching packets are forwarded to the AP.
++ *
++ * Return:	0 on success, or a negative error code
++ */
++int ipa_table_install_filter_rules(struct ipa *ipa,
++				   const struct ipa_install_fltr_rule_req *req,
++				   u64 *installed);
++
+ /**
+  * ipa_table_setup() - Set up filter and route tables
+  * @ipa:	IPA pointer
 
 -- 
 2.98.0
