@@ -1,66 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797958631;
-	b=Y+W24O/g+EosnxaUu788SE6BT8Q1NyHU7dMue786pK/ekbKnuUfA2fx8A3OHvonkcGBW
-	 admuQX5+CzMnbxl1MPqAp+17MfxeowwZOV1fdsKseO6rYRpU60ZP8S7qM8Kk38Gb9Rr6G
-	 8Crh18SsXDC0+4B/WzWAEP1zH8caSc3U3Mh8AmYbnvlqlrbqbiPz6e1F5CTciRxCt2q3F
-	 MupK3Bd+cvjQCbdzQKSR7112A5I7/tphQaiSG74SeM5vysdZOhPAvZNMiclrJopok23dm
-	 itsqPTnr5NNYVPR6V66Gn4DzQk8DANW3Iw1PrvadUIncjNwcIaOTIE6D6CxXu+zQ34w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797958631;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=RQDybCBJzqdYHXZ2KMmfhH2iskoHX4emHV0K25xnKqA=;
-	b=Rn07chdK/xu73U9fqsBWzONtlLhex7Y7ov+wdwne0OVrmeiHedsn+9Vd9SkNdxzjoNjU
-	 3sZgFmR5uYqcEOCvXOd0SZslJtGB0zXvrTDZKXME9vySgASw6VZAFllYdYTwGgy9qV8Rl
-	 KUkGxj6vGWbCCpeiLf9s/uqAw+v/sVzDI8sqapNXqa/IEuC7KzkG5vZNejt+IrPq1RhR3
-	 8/ynaHC1H95HD1d4GOpfuOPxC9lQioABbMm4L2fdEynMlGmFBdkRoGPg7Dx7cvxn+uOIa
-	 lfVLQIUAnWl/ocvhJaQBES4kzSpo+3WZShPUEZCvo/a6XPg4ILlH/ziBEZtESFKOGPA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMxj04H7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.166.238
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797958982;
+	b=Yw4bVF+tRkS5LakdcoZh47ujiVMTiVGF/NpUmakHgVj35dfqfUYzZwoniWWbH6TESR6h
+	 Hnvuwa4WLUD+R5CdTXGwm5h1NkmrOkVAfyqhzyB/h9Ih7uSsyqQFUFtdffiT1IsUW+rNh
+	 JqYZkdxyaaR2qqqHM2zO7qooT4IByM/22rMKgMJg3rfWX5/M6YoA27XtYbgS4YY3U7XpN
+	 oqkgWxwnWJAh8UdrfikKKBAmtChIbrSWiMR/dSo6lUl+ZrE7DretJB8zWeSQSMaaTFkwW
+	 Eo+bCXu9hdmelSr0gJCMnxt2idjEarggQebu2QJfK9hgaIX3kBFkMf2xhXUx8AIz0wA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797958982;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Qdo+Ee6Ad4CVdPnNyI6CF5tt0wxyAvkESJY0i0SoMi4=;
+	b=dYkPE0PU4RDy8YZH/GJGggYuGu6nzpFxmt0U5MeojlwEIrDn21ZIs5jKj0Sq5G3ABYcP
+	 l9D2LnNkrzfIpm0Yret1nxqpD6gB2F5jurGA7WZOotRE7IQTXqwtmKrkUvct7OJqYo1VG
+	 ffRqpwu9tIms6W5rogr3oJOcVhOKuiWaiJUt19J0gdw1EsNbM/ICy4dNnKjt0bIB3YkP0
+	 w7O6m9w+tJJov+PYFdtVSAgzl8k/MHFN5aDqTH+SstarUIuljZjrH4jBQPAxTtkFfLXzq
+	 Bl54FD0JepI2BQIzweNZ+X3mFvuBgAEoKHunJ8S4qVYA9kqRupqWV9s+VEGXDEFGMbQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=windriver.com;
+	spf=(null) smtp.mailfrom=windriver.com;
+	dkim=pass header.d=windriver.com header.i=@windriver.com header.a=rsa-sha256 header.s=PPS06212021 header.b=Zw0sDbuk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.166.238
+Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C21B606A31A;
-	Tue, 22 Dec 2026 16:57:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C1D2606A333
+	for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 17:03:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C1D2606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=windriver.com
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=windriver.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMxj04H7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81D6D1F000D9;
-	Tue, 22 Dec 2026 16:57:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797958631;
-	bh=RQDybCBJzqdYHXZ2KMmfhH2iskoHX4emHV0K25xnKqA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eMxj04H7zWHDyUsspXJIA5PmceGOCq4HeSSo0OnbbamYTP90RDGaTVplJMjCAO9Eg
-	 9NQ+b6vk6e3yrR15bHPhmEMo6IjFL3oSF4smfeCPLpUb6mvmq0LHtWXmA0BnPXc1zX
-	 pd4MDGfhesmq8dm/ZWhZn5aYxzFxPUtmZvz8FJz0nvV09IldOXbVqB3klDsTVFzYmL
-	 Q6HLFkYRzqUTQ4BLe+GsIJM2/H+Tr3hZYlNFyja9nFS/pfuoFDm35ZrxdI3pIEyrC3
-	 JyTrkS8HFj4RNAl0zxk+3BfA8FvqiF0ztqHr8TZa+b88T0cicSuGCsPDsPNdFGBquH
-	 /e+tvacegIGhA==
-Date: Tue, 22 Dec 2026 17:57:08 +0100
-From: Frederic Weisbecker <frederic@kernel.org>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: Yiyang Chen <cyyzero16@gmail.com>, Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH] sched/cputime: Account for softirq preemption on
- PREEMPT_RT
-Message-ID: <ayqr5O2W_lNdmbhN@localhost.localdomain>
-References: <61e7928eb0fd6d946528fd3d067e6a0446fd2b78.1796148059.git.cyyzero16@gmail.com>
- <ayW51e97LOUj2bL2@pavilion.home>
- <20261222084104.iyJ2x4-5@linutronix.de>
+	dkim=pass (2048-bit key) header.d=windriver.com header.i=@windriver.com header.a=rsa-sha256 header.s=PPS06212021 header.b=Zw0sDbuk
+Received: from pps.filterd (m0250810.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMENJQ8920839;
+	Tue, 22 Dec 2026 09:01:43 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:message-id:mime-version:subject:to; s=PPS06212021; bh=Qdo+Ee6Ad
+	4CVdPnNyI6CF5tt0wxyAvkESJY0i0SoMi4=; b=Zw0sDbuk7b5gZEViAcBl1Na+k
+	0jLdVyLdGag57yYPkIfIuO/N4rMKvrthHbBhLuDXuTGdMtIrVSFYp+uB30wrRmxp
+	XJy38TtYxPBBfmn+bpn470T2ComUDFVb1QcTzieg1LD4P6kaVPCHf256zE8jmbxx
+	FHynNnK2i6rkM2wAYtmsTMlrP6lq5qR8PPNAjRHwPeT5DL7BEh3SY/haZQfiOSEA
+	Dgki3guhoqNUdtvmfhatEMwX7y4AdlqOHroWDWSXo5aKYuN6OJOYTXBmabF7Q0v/
+	JV1aY432UzkGzaLwtcSADvydbH52LmJS9POz/XFwT0SWZlI7APwmsazfnUBSw==
+Received: from mw6pr02cu001.outbound.protection.outlook.com (mail-westus2azon11022087.outbound.protection.outlook.com [52.101.48.87])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jnp35bcyh-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 22 Dec 2026 09:01:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=EKxzb5zFx12urpay2vrUUtE2FGrtUFNNswBRESaqtO/tX/7ajlBchz1ZmcOTqvfkaVLHQAr6H0R32RFSW29MZ9MtjIf8bGs/0FAC+jr7if1UeF/taqzTdsdL/5RJEAAAF69ZAAn6JVJHpKvEtRLHppK7FYExZZb1n/NH7E+WfiYTf1UQ8I+a+vFAUfM44l8TdUpJ9WMWnEoq52ofCXKX8jkEf9cZtuRi6HR0CKSkG50OJekT4bZzhvPrVHT1B2BKHe6eUwsU10COvmF0lRGFunhU5q4AyimJQTNDgzpZKfvl91PkxoxoMp4DEbPPTelL5OmgJQwCT3+Q496wFG7CAQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Qdo+Ee6Ad4CVdPnNyI6CF5tt0wxyAvkESJY0i0SoMi4=;
+ b=V/BBJTaESjBVh3otDDx3kjhdeQfEEi+HZKnWOLfR5AmcC7bj5RLNW2fmf0swuw7F33Di4cA6H2M2cowqJlo5LzHNtQBXXDKKHe760vhKf9yxSdSppNqfUm9C815yecIXaXhRTXOkG7Nl6Q/visS7mn3SMXgdNYafsWqgXfcOmwBDdlZgf6OfvFI603mXaLm6Jwl1Xk6K+egwk91S74iGu1DyRRPRV0r5UmXS7V/TNssw4dB2+p7VzehXNV5WPsX04lbH/95E500fAiWlMf2+zZY8Ngk7EaMRhbiKeDcWNoGv/ODm+fgIGyab53v4WwPnPzi9QdaLNmewjl4eUp2SMg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=windriver.com; dmarc=pass action=none
+ header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=windriver.com;
+Received: from SJ2PR11MB7546.namprd11.prod.outlook.com (2603:10b6:a03:4cc::8)
+ by CY8PR11MB7267.namprd11.prod.outlook.com (2603:10b6:930:9a::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 17:01:38 +0000
+Received: from SJ2PR11MB7546.namprd11.prod.outlook.com
+ ([fe80::ca9b:dcf:8881:bced]) by SJ2PR11MB7546.namprd11.prod.outlook.com
+ ([fe80::ca9b:dcf:8881:bced%4]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
+ 17:01:38 +0000
+From: "Ionut Nechita (Wind River)" <ionut.nechita@windriver.com>
+To: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org
+Cc: Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+        Johannes Weiner <hannes@cmpxchg.org>,
+        Suren Baghdasaryan <surenb@google.com>,
+        Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
+        Harry Yoo <harry@kernel.org>, David Hildenbrand <david@kernel.org>,
+        "Liam R . Howlett" <liam@infradead.org>,
+        Mike Rapoport <rppt@kernel.org>,
+        Huang Ying <ying.huang@linux.alibaba.com>,
+        Marcelo Tosatti <mtosatti@redhat.com>,
+        Frederic Weisbecker <frederic@kernel.org>,
+        Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+        Clark Williams <clrkwllms@kernel.org>,
+        Steven Rostedt <rostedt@goodmis.org>, linux-rt-devel@lists.linux.dev,
+        linux-kernel@vger.kernel.org, ionut_n2001@yahoo.com,
+        sunlightlinux@gmail.com, Ionut Nechita <ionut.nechita@windriver.com>
+Subject: [PATCH v3 0/1] mm: pcp->high is never decayed on isolated CPUs
+Date: Tue, 22 Dec 2026 19:01:11 +0200
+Message-ID: <20261222170112.32786-1-ionut.nechita@windriver.com>
+X-Mailer: git-send-email 2.55.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: VI1PR04CA0107.eurprd04.prod.outlook.com
+ (2603:10a6:803:64::42) To SJ2PR11MB7546.namprd11.prod.outlook.com
+ (2603:10b6:a03:4cc::8)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -70,102 +121,194 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261222084104.iyJ2x4-5@linutronix.de>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ2PR11MB7546:EE_|CY8PR11MB7267:EE_
+X-MS-Office365-Filtering-Correlation-Id: 922f8c68-ebe8-4e88-d57d-08df604d3e20
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|52116014|23010399003|11063799006|5023799004|56012099006|261009223027099003|18002099003|260925022911599003|260925021911599003|260925021311599003|261021121427099003|261028144727099003|261022075727099003|261022105027099003|261102123227099003|261021123027099003|261026140227099003|261026121527099003|38350700014|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	6ugVYuNO5diccW/Q/nlXD07cjKzRYy0XPRscnxfddZsnv5+g4k9a/QCbDrpN7bpw4llf06ayzytfCUvLqwZoEtj0kfI41UDbIsxF1B9uOL8uQeqBazvDjJfGKM+sdsqetCNDF8qXHeWpcNWntGuN5fw8647894Qnapk5llrY7O75ayrztvFekV9Z09PMiWJwbQT1Ij8iVyFivrkbRrzlO6HMn3troo0eHcVcaJ2SV5pqGtcMJzoTgBYd82jdVHVBZm7JWffti+tOELTd/1ffsOcC/shB7XdZ5M+AMpejNwxUr0mvbiMCyhmDQDD5WluR3H9iUJcVaqxM5I4mWX/cD83Q0WWoCAOkZmm9boFQudgiuL8Y6Wo9+pWK/K35ACX969ZAYq+Y+TaHKCbScEB9kD1BMNqjTuko5YWXlfMRC1ak8SwuFwbDGQ722CIezMH+4ymwR/odGmvkUEJr/pkg9sex46IZpfvrJZTrCMWYRVWf1M0cuG0Aa1Gd09sbs5x64ubHFedoqswqCfUMEUsyf5fAwAlP4nKlUTxdsHYqEtEvw+5jMnseGU9YBjNwN/5Ng3ENG1Q/DD1wPfO0R76GgyIU7ZFo7AlX3Fj/onGi4UjewlVlsP3m/ltSqrIU+fwiPyUPn/3eRmSVjgk44UuFylaO/Xans8gf+/nJcTAe3GE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB7546.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(52116014)(23010399003)(11063799006)(5023799004)(56012099006)(261009223027099003)(18002099003)(260925022911599003)(260925021911599003)(260925021311599003)(261021121427099003)(261028144727099003)(261022075727099003)(261022105027099003)(261102123227099003)(261021123027099003)(261026140227099003)(261026121527099003)(38350700014)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?gtJsyA6Hb9hG/RlWxrZf+8xPZ7Xd/L4+q2LXe4/eKt23OoLy4RjZmK7dgnLX?=
+ =?us-ascii?Q?6OFNAOmMoAEELXWpNi2lILwkgKQbvc5y2kq2La+/SVynAwpaI5XO4k6LXHVb?=
+ =?us-ascii?Q?Jzv1yydQ18OOCAUZAJM120tiouLcH3d5oWIv78l3W4ITZk8f9MlEkJBcUTsU?=
+ =?us-ascii?Q?2WgGWVQkXrHjLK6WhjM4U/xKFkB6junQ5h9z8ZLFLu1aqa1KcMBvXRfdOxdp?=
+ =?us-ascii?Q?40GrheGDtG/72g4YFRCHwpkA3eIMKILSgVLOYY+WvMsxD8USfuvE5V7tqiQn?=
+ =?us-ascii?Q?sXF/OnYztdI5ZWQ/ehAalx6tGxDemhrET6dxiAMJZOeI9eBJbWuSdKNOKHw9?=
+ =?us-ascii?Q?aqmkBswU2tJxpW/kkvyvNE2JCXBsT8JrLpD/21KdMzaR3lJli+KL+nGLvjaK?=
+ =?us-ascii?Q?dcbEAr/7/RASoISKcVLdDhbealxEvJtZIW6lBcgRtYSVqeG+8ZDzFSygwQh7?=
+ =?us-ascii?Q?9tVbPu7uzXc1ERwP1zcTcCq/98eFB8m077tolBPliUWZRFt934MriPrMshV7?=
+ =?us-ascii?Q?2PNpeG+LA28rN1x2wIa3VNVmYfyuaBbcp3eXi+NVFqARL6SUlEoC5BKbuDk6?=
+ =?us-ascii?Q?NzgdQSwkQCVGxxBoDJPApoJlxx7vuZnlCCGeLXFi7wDVEezOTCvrJFJzykDc?=
+ =?us-ascii?Q?rhMZzsTpo38a8pyNZ16SWhHgfYVMOTmtpFxDeCNxJe1E6Au1toY6DKEx+CTX?=
+ =?us-ascii?Q?zK82Zbrz6MN4I5iIPUnh9+2o/274zfgRqFGEQQ3Ssw+Oo4Imn4ThW33hdo1b?=
+ =?us-ascii?Q?iJ1oQUZaOwBGNYSK58GUOO2p0WcEvPV44NTFArKydtwa2LLsU66BEN2n1UvI?=
+ =?us-ascii?Q?iAU2YZ5JjfEEIpab9cM2yqVk5av7XkJsZgXfXXsLJiD8hD80JozkA3CdrifG?=
+ =?us-ascii?Q?lYzsxGnK61o+pXaGo9TUIh+o5G7F36KNQJDTXrFozMQ3ISrnxfJTiovqb67V?=
+ =?us-ascii?Q?yENTeBUg8ekdJthmsQXGPSbGsSaBJ6InZkBD5cosxNxSykVN8b3boMICqVl+?=
+ =?us-ascii?Q?JbL+22IE+ejz8JIzOMlmfxVzLTd7wDKPh8Q4sijkJ+8y09ppFuoIgyo4L41q?=
+ =?us-ascii?Q?RVa8FlMpLx0IgPaQDuvYaWDI7E2nte4+OotKJSTFwLwhw37QGPtYCWMT8yCz?=
+ =?us-ascii?Q?uhaLOIl+SAVyrPRGxbWGdiDI3LcfaOQ98k1rchgGF1ooWVwPiIBg5iuOwzDn?=
+ =?us-ascii?Q?PthjLGUceSiUYMAU8agm0OAhsf3gzTFJLPGRTXvdm5lRcg+EORmz6SaWPOwG?=
+ =?us-ascii?Q?s2iOY6WgbcbabavvTfb2kZDlckXILZlEq0WNKjNGroD1lr2OnThUajBY7sge?=
+ =?us-ascii?Q?defpMt6ye439nYnodaq8w3c3j0XzryoGIrwMWIPEErtTfsWhUmGbS4tfDZwk?=
+ =?us-ascii?Q?vbQxoixHrKmiHwDW+sacGliMKI5BX8ll+znqB2D2+4J39IYRoJkp7fvyHRuN?=
+ =?us-ascii?Q?9l0FdQE2hLcdM6zMnx5uH+vo+s/gV2KThrHXGSWiAOk4ZyFT0oSK2uyrjvb2?=
+ =?us-ascii?Q?Q1+Aej/XELuvJsyMYV7tXbj41c2VFbCnl0TYnDUctY7TLmn8IJgMso64POE0?=
+ =?us-ascii?Q?ZAT1NpZ08TmGrkFqsGRdeDruW+DEB5g+p1e+ljDBw+jIUXe2S5cuVEKMRF5i?=
+ =?us-ascii?Q?9zyrAPT83JbScBs+vpOhpeCK/zFRbGleDf/tY3DLhKtDOFiuZXSq9hM1rzRM?=
+ =?us-ascii?Q?g0wj0ba8ez2eJbCWgR97xHAcjbvqQcl9k7WvVDtyO167cN6/BCqvspu3ne1W?=
+ =?us-ascii?Q?obuWbvqJj2+eSjHjito/QsgbOYV+bEE=3D?=
+X-Exchange-RoutingPolicyChecked:
+	awru69/kELkufSi/cxEKoSwjJtWcm15bbE/+4jfYZEAW/yg7eo15YH/J4t5u4WUqIUAZWUTK3KLbq7OOgopHMEKadmtSynbEIwDelWFXC4cHcmxx5OJldjhkFsjeOtlQJILOoEjBUahecd81b2B+9LF83mtDWQRR9KjWlyCQByszK++fwV8f2+i5sodHkMeh5WnSro1Zbb22L/ZCaTAdS3O0ZDPKY5q9mjbq/Ax5cEWsTZHeTSHNQHrMG3KgJk6J07mpmElIzn6MFZ+DGERknhZCrpvfT6RejUbFSzB7VkFgnkB5YX8KmvB5Yri+XGuFv85tK6e9vjsovr+/PZwZOg==
+X-OriginatorOrg: windriver.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 922f8c68-ebe8-4e88-d57d-08df604d3e20
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB7546.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 17:01:38.3953
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: GhA0buSQtUUH7Q8yb4/dHI1+YqXwabjPnFW6E29HIC3pfRfcRO4daEOSqZeDzTRiuIsXBzGCB4MblkjevYSQH3ihk4VUpRGbHFTv5spGP8c=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR11MB7267
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA1MSBTYWx0ZWRfX3YUKX0O+c8BG
+ 6uK7KRq/R25P/aAn6b4SfPA21LFqBPX4AN/+gzCdIJKfvvKMAlcPdKDlu8LT7ihpYtBuINBlDyI
+ Xl8XFIT+Z1HNiTTnCGz16jxFnNl7vubVqPLiqlQ2CkXrRUjZvq1BICwGLKZxJWJ8tpPTxhxtWqq
+ 881ijY0H3H9QVzYNO52luHAS5ulLgbA8VlZ8hknhxQFkhnhM76PbsTmesno33BxWhkrA9Bm78dr
+ c527IOkAlAhisrlaLwGpEmsEJcb0RLfN/neFcHfSEU08PSQySBygsuAaJ+XC5wQP0mNLK5x3TE7
+ DQfQO7oBdXAAb9O2MjMZ4P9PapJ5tO8WyKBzgf51EeUTtFbMvhN7sZU+NrZ1KBIXMTOffDUGjY3
+ sMGyGmzsUvBbWze3GHNGUOeL2Y6p1CeySIWozYXBxOiodfo2fKKacR2UyMWDWMQunLAO9McjKUz
+ bBmb/q9HfgWJU9Kdg/Q==
+X-Proofpoint-GUID: elvFo--qD8mPkqSZeS5MbpeUijAPvfYY
+X-Authority-Analysis: v=2.4 cv=QO/91QLL c=1 sm=1 tr=0 ts=6b2aacf7 cx=c_pps
+ a=uG80++rjBOzHqXi85Z+aBw==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=bi6dqmuHe4P4UrxVR6um:22 a=HK-ge7EqtdluswH-FwHe:22 a=VwQbUJbxAAAA:8
+ a=t7CeM3EgAAAA:8 a=9tWb1nHKs03Fr5V_cyUA:9 a=FdTzh2GWekK77mhwV6Dw:22
+X-Proofpoint-ORIG-GUID: elvFo--qD8mPkqSZeS5MbpeUijAPvfYY
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA1MSBTYWx0ZWRfX82PX9Cdp80e2
+ 9Jwmq7W7JWMILsq3jt5UgnBE2XSud9rC63GHrSocKanX8uLJaBaYmZc0W4PupvnKnimir2RUq1E
+ /ycR1zGgnh2VvdEMhglAF1p1PEJzZ64qJd0wOVSuwqQcnBitvs9V
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_04,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 suspectscore=0 lowpriorityscore=0 spamscore=0 adultscore=0
+ priorityscore=1501 malwarescore=0 impostorscore=0 phishscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220051
 
-Le Tue, Dec 22, 2026 at 09:41:04AM +0100, Sebastian Andrzej Siewior a écrit :
-> On 2026-12-18 23:55:17 [+0100], Frederic Weisbecker wrote:
-> > Le Wed, Dec 02, 2026 at 02:06:42AM +0800, Yiyang Chen a écrit :
-> > > IRQ time accounting uses a per-CPU timestamp and assumes that a task
-> > > serving a softirq cannot be scheduled out. On PREEMPT_RT, softirq
-> > > execution is preemptible, so another task can run on the CPU without
-> > > an intervening irqtime update.
-> > > 
-> > > If the softirq task resumes without an intervening hardirq or softirq,
-> > > time spent in the other task is charged to CPUTIME_SOFTIRQ. Conversely,
-> > > if a hardirq arrives while the other task runs, IRQ entry sees that the
-> > > interrupted task is not serving a softirq and advances the timestamp
-> > > without charging CPUTIME_SOFTIRQ, losing the prior softirq time.
-> > > 
-> > > Account the elapsed softirq time on entry to __schedule(), before
-> > > update_rq_clock() reads the IRQ time total. Advance the timestamp
-> > > before local interrupts are re-enabled when resuming a task serving a
-> > > softirq. Do this also when the scheduler picks the same task, so that
-> > > time spent selecting it is excluded from softirq time.
-> > > 
-> > > Fixes: 8b1c04acad08 ("softirq: Make softirq control and processing RT aware")
-> > > Signed-off-by: Yiyang Chen <cyyzero16@gmail.com>
-> > > ---
-> > >  include/linux/vtime.h | 17 +++++++++++++++++
-> > >  kernel/sched/core.c   |  3 +++
-> > >  2 files changed, 20 insertions(+)
-> > > 
-> > > diff --git a/include/linux/vtime.h b/include/linux/vtime.h
-> > > index 82825e775499..d8fe56bc9af6 100644
-> > > --- a/include/linux/vtime.h
-> > > +++ b/include/linux/vtime.h
-> > > @@ -176,4 +176,21 @@ static inline void account_hardirq_exit(struct task_struct *tsk)
-> > >  	irqtime_account_irq(tsk, 0);
-> > >  }
-> > >  
-> > > +#ifdef CONFIG_PREEMPT_RT
-> > > +static inline void account_softirq_sched_out(void)
-> > > +{
-> > > +	if (unlikely(in_serving_softirq()))
-> > > +		account_softirq_exit(current);
-> > > +}
-> > 
-> > Right, but then irqtime_account_irq() discards that time
-> > if current is ksoftirqd.
-> > 
-> > Does that mean softirq time is never accounted on RT?
-> > 
-> > The comment states that:
-> > 
-> > 	/*
-> > 	 * We do not account for softirq time from ksoftirqd here.
-> > 	 * We want to continue accounting softirq time to ksoftirqd thread
-> > 	 * in that case, so as not to confuse scheduler with a special task
-> > 	 * that do not consume any time, but still wants to run.
-> > 	 */
-> > 
-> > Not sure that makes sense, but assuming it does, then what about softirqs
-> > executing at the end of threaded hardirqs through
-> > irq_forced_thread_fn() -> local_bh_enable() ?
-> > 
-> > And what about timerds ?
-> > 
-> > I think this patch fixes the problem outlined in the comment above and then
-> > the current == ksoftirqd condition should be removed from irqtime_account_irq()
-> > 
-> > It's a bit of a semantic change to irqtime though, but probably for the best
-> > given that it was broken?
-> > 
-> > Sebastian, what do you think?
-> 
-> On !PREEMPT_RT you have a task running, a hard-IRQ comes in. The task is
-> on CPU but is not doing "its" work but the hard-IRQ is served instead.
-> After that the softirq-IRQ comes in and the task does nothing while it
-> still on CPU. By looking at the time of a task we see how much time it
-> spent doing its thing and how much did it do other things such serving
-> hard- or soft-IRQ.
-> 
-> On PREEMPT_RT we don't have the same situation. Hard-IRQs are mostly
-> reduced to waking the IRQ-thread. This is accounted properly.
-> Soft-IRQs never run as piggy-back on a user-task. Soft-IRQs run either
-> at the end of the interrupt-thread or within ksofirqd/ktimers and
-> *never* within an actual user task. Soft-IRQ does not steal time from an
-> actual task that was on the CPU by chance.
-> 
-> Therefore I don't think this needs to be accounted somehow or we miss
-> something.
+From: Ionut Nechita <ionut.nechita@windriver.com>
 
-Ok but then timersd and IRQ threads need similar treatments.
+Hi,
 
-Thanks.
+On isolated CPUs, pcp->high can be raised by PCP auto-tuning but is
+never lowered again, and the pages cached on those pcp lists are never
+given back: vmstat_shepherd() skips isolated CPUs since commit
+be5e015d107d, and decay_pcp_high() is only called from their
+vmstat_update(). On a 64-CPU telco system (6.18-rt,
+isolcpus=domain,nohz) this left about 28 GiB on the pcp lists after 8
+days. The patch lets vmstat_shepherd() run decay_pcp_high() remotely for
+isolated CPUs, under pcp->lock, only when there is something to decay.
 
+RFC v2 got no comments. This version drops RFC and adds results on
+hardware; the code is unchanged.
+
+Changes in v3:
+- Drop RFC. No code change since RFC v2; rebased on next-20261221
+  (only the context in mm/page_alloc.h moved).
+- Commit message: lowering vm.percpu_pagelist_high_fraction does not
+  give the pages back either; an allocation on the isolated CPU that
+  races with the decay falls back to zone->lock through
+  pcp_spin_trylock() instead of spinning; state the decay rate; add the
+  results on hardware. The QEMU reproduction from RFC v2 is left out of
+  the commit message.
+
+Testing on hardware (the patch backported to 6.18.70-rt, where it
+applies with the same code): AMD EPYC 9745, 128 CPUs, 8 nodes,
+PREEMPT_RT with lockdep (PROVE_LOCKING), nohz_full=8-63,72-127
+isolcpus=domain,managed_irq,8-63,72-127, vm.stat_interval=1, auto-tuning
+on (vm.percpu_pagelist_high_fraction=0). Same .config with and without
+the patch, fresh boot for each run, stress-ng --vm pinned with taskset.
+
+T1: one 8G burst on isolated CPU 20, then idle; node 2 Normal pageset
+
+                    pcp->count at +0/10/20/30/40/50/300 s after the burst
+  without the patch  64446 after 300 s (high stays at high_max, 64503)
+  with the patch     62475 41816 21656 6132 1616 643 643 (high_min 643)
+
+T2: 2G bursts on isolated CPUs 16-23 at the same time, then 300 s idle;
+    pages on the pcp lists of all 112 isolated CPUs
+
+  without the patch  2343 MiB
+  with the patch      113 MiB
+
+T3: lists raised on CPUs 16-23, then vm.percpu_pagelist_high_fraction=128
+    at run time (high = 4031 pages on these CPUs), 60 s idle
+
+  without the patch  2345 MiB (unchanged, nothing trims the lists)
+  with the patch      220 MiB (4031 pages per CPU)
+
+T4: 5 minutes of bursts on CPUs 16-23 while switching the sysctl between
+    0 and 128 every 7 s (remote decay racing with local alloc/free and
+    with pageset_update()), then 300 s idle with the sysctl at 0
+
+  without the patch  CPU 16 count 63343, high 64503
+  with the patch     CPU 16 count 643,   high 643 (high_min)
+
+lockdep: no reports on either kernel, debug_locks still 1 after all
+runs.
+
+Latency on another isolated CPU during T1-T4: memlat (a memory access
+loop that reports every gap above its threshold) on isolated CPU 40,
+SCHED_FIFO, 4G, normal pages. The rate of gaps outside the periodic
+platform events was the same with and without the patch (0.0092/s and
+0.0094/s); every gap above 100 us on both kernels fell on the 327.68 s
+grid of MCE polling, except one cluster of five 125-161 us gaps with
+the patch, about 110 s after CPU 20 was back at high_min, with nothing
+left to decay. The latency of the CPU that is being decayed itself was
+measured in RFC v2 (allocation latency, QEMU/KVM): no difference.
+
+On next-20261221 the patch is build-tested (W=1, PREEMPT_RT +
+NO_HZ_FULL + PROVE_LOCKING + NUMA, and !PREEMPT_RT without NUMA).
+
+Open questions from the RFC, still open:
+
+  1. Is remote decay from vmstat_shepherd() acceptable for isolated
+     CPUs? It sends no IPI and takes the remote pcp->lock only when
+     pcp->high is above high_min or pcp->count above pcp->high.
+
+  2. decay_pcp_high() now takes pcp->lock for the pcp->high update on
+     the local vmstat_update() path too. Taking it only for remote
+     pagesets would leave a window when a CPU becomes isolated at run
+     time (cpuset) while its own vmstat_update() is still queued.
+
+  3. The NUMA remote pageset expiry in refresh_cpu_vm_stats() has the
+     same problem on isolated CPUs. It is not addressed here.
+
+RFC v2: https://lore.kernel.org/r/20261201135542.44452-1-ionut.nechita@windriver.com
+RFC v1: https://lore.kernel.org/r/20261126134410.17447-1-ionut.nechita@windriver.com
+
+Thanks,
+Ionut
+
+Ionut Nechita (1):
+  mm/vmstat: decay pcp->high of isolated CPUs from vmstat_shepherd
+
+ mm/page_alloc.c | 64 ++++++++++++++++++++++++++++++++++++++++++-------
+ mm/page_alloc.h |  1 +
+ mm/vmstat.c     | 14 +++++++----
+ 3 files changed, 66 insertions(+), 13 deletions(-)
+
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 -- 
-Frederic Weisbecker
-SUSE Labs
+2.55.0
+
