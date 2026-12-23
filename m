@@ -1,65 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798045392;
-	b=mZLmhvb2gNgIpRstmo4IVJMeeyM+O/HVkGRwR/iuJr8t145sxGAN9xFxjivIV0BJgtrr
-	 A4qNif4ihYdSsC5Tj3UC5ZFdBWuSI94A6a42IqE03xWtPwSJn6HcjT+Tgx4sUCn4uY2dH
-	 yonlu8gs7QQ9Vl+k/B++QH1y6R5FqQPTvDlycWKPvxSh61lsVfUakJdU/oQd0mJ3YlW4N
-	 doZwjGd19mIvayJjTCT7fp1ujuhGRF/YFIaKcBJ1q1PNP6FSbse0qB5nUfzZ7sHWETGbW
-	 LxDup+43p/R8rBLWEVUpqVILbQgN+DsA6t4RwpoVJxw27RalPWdeScorSJpSZdabdbQ==
+	t=1798053246;
+	b=WShrC9XV+EHXcj4G3vtkWz18PFS6v4Y8inPjySONz0ED/X35ZnLGEaIiU3uX5li6A6v4
+	 4OZZlySzKzLC28oUWMqK7AR7iJDovTxeW93SESOi+SHU2UHe1uXdba796c259eDwA1mji
+	 0jmjrefZD3FIUJyZV3FdhvOI+bEUsuILGPtZV+9rAmSgnpXjYM/eR5tTA9qMsNNKJfkwW
+	 0QqlBDVWzJhAnr7JfeEo/WYiDyb+U633G/y2hMNuQ+YXfRRSvQOj1uUtt26cukfJZLsV2
+	 rmdyHua1x3CrO+qq6EYJlop4sdGKuSVZHUTHyl+3RfpHCPEI+oTpFR3WVMkmJeDYcYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798045392;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ITn4YLuGwYchq02++JZvJWW/8yw9hdybUKfadOoqUMM=;
-	b=pb8AAnhlNcTyI3naAHFPnjl92KThZ3jvKKjcFp3SnNbxd0G2ZfHhXU4V4Br6TT82vsi1
-	 4kst/bNUwzxYKOQJM/1+pglRYeiFXnqSmPm5erq9zJaoXkDwQQHUYiAnzZA7jFw9Yyskh
-	 ERqjAm6ApBqK0WzorZDg3V9+xTOHzz9Z4N7CK5C/EUutbhOhuvlTBOsKvSbA+sl+PZiS5
-	 SRhy0Vr1ixq/ceS6KIFsRK/rYs1j/U5qQlD/w5rKhfedCfL7Pu+ZoHOvVu5qs5QRgH9ZJ
-	 L8MdjR19cCEYvJ/PZkpUl1M0hahAJiuCC0StjlmWppviM1q1/aotY+mgI2bzGMjB1qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798053246;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=9Vs9zQec8UE3hTDA1gT2Bas0wOeZEMK5+lNcoiCiTK0=;
+	b=cT22Fu8uCe+N5ui4y7JMh5VO0LKPO22Ja0E7zCWHBXZ3WqvkfMfxWzd46V/vKECxvKpG
+	 9MDD9JXXReExgdPZW59hPIEgDpq3mkMWKPLElUmO2sPJidHj6jJ/8r1xYcJHbpJA/VSr/
+	 WYovjG5zW6uFdEZ3ZDVOWZduziZJtcfK+nB9Gz5z8pQg9mdl2p84d/ysyNGBf1QD35Xnh
+	 4Ve0npUWI3zPjOWi4N4z8wmXje3sqiGwGue2hh+N7ar5nV9u28tSlKMNGfRZ0tXon7/Gc
+	 yqsg4o8DSebUXMttM59mB2Xz7t370LMzdS34YzYWel7vC5kUQ2uXvl2t9zOKrUxn8RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FLfmic29;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UHxG0xbo;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4FD606A31A;
-	Wed, 23 Dec 2026 17:03:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E6B1606A33B
+	for <linux-rt-devel@lists.linux.dev>; Wed, 23 Dec 2026 19:14:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E6B1606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FLfmic29
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58D6C1F000D9;
-	Wed, 23 Dec 2026 17:03:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798045392;
-	bh=ITn4YLuGwYchq02++JZvJWW/8yw9hdybUKfadOoqUMM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FLfmic29Lckvjt0msKA4rjTpBW/G+MmGLl6aDgYp5jetP5Tn/WpLTIcfmr3upG0vK
-	 GqN5yeWGHORQffMfzzWw6oSJpB102Wg3Y5FTJ7CYG7MbzIPcdvxtfGLKEgK+K/Ee1G
-	 U9R/6ii49Jm3SnWYHR890LICD8Z57Eyak6aPjFBFZqBL0hEILEafMl0DjH3K8ddxA2
-	 7vqDLj7H3YXPNZ/2eb8yEPi5q53BgHBvU2Zp6GPSRjhn8K2CDihy2Xnh8RdAOQN4U8
-	 9k5lGb1taN1ziXspgSltW11d5oXs4Drj9qzvK4+NRSf3b9xoWMxfJx7T98YF8tPt17
-	 9lNBpHTES/rug==
-Message-ID: <sashiko-outbox-286447@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/1] mm/vmstat: decay pcp->high of isolated CPUs from
- vmstat_shepherd
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SW9udXQgTmVjaGl0YSAoV2luZCBSaXZlcik=?= <ionut.nechita@windriver.com>, "Andrew
- Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
-Cc: "Vlastimil Babka" <vbabka@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Suren Baghdasaryan" <surenb@google.com>, "Brendan
- Jackman" <brendan.jackman@linux.dev>, "Zi Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "David
- Hildenbrand" <david@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Huang Ying" <ying.huang@linux.alibaba.com>, "Marcelo
- Tosatti" <mtosatti@redhat.com>, "Frederic Weisbecker" <frederic@kernel.org>, "Sebastian
- Andrzej Siewior" <bigeasy@linutronix.de>, "Clark Williams" <clrkwllms@kernel.org>, "Steven
- Rostedt" <rostedt@goodmis.org>, linux-rt-devel@lists.linux.dev, ionut_n2001@yahoo.com, sunlightlinux@gmail.com, linux-kernel@vger.kernel.org
-In-Reply-To: <20261222170112.32786-2-ionut.nechita@windriver.com>
-References: <20261222170112.32786-1-ionut.nechita@windriver.com>
- <20261222170112.32786-2-ionut.nechita@windriver.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UHxG0xbo
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33713e5e6daso2917144eec.0
+        for <linux-rt-devel@lists.linux.dev>; Wed, 23 Dec 2026 11:14:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798053245; x=1798658045; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9Vs9zQec8UE3hTDA1gT2Bas0wOeZEMK5+lNcoiCiTK0=;
+        b=UHxG0xboXZt3lJy5DXPp60RSJ+dqwtSoXQzg/U6RWQTiYmYYERsVtnDNTmKkZ3ISu5
+         cu/Wq6kwZrbe+Db0+ncK8WkBtgewl6y+CTi/wfrFtB0tiLcnrn7B/RahVIyauFOHhcIs
+         ccg9GAlzYCdjtZxafm2Zin+1f5dpIJnJEjjxak4r6CDwVkm7z/DejCroeMzsVpeVoslt
+         MSoMXwLmt0uxtIt7PAuD0pGc6wnj/n8g6q3joo8L3USyWmTt8nGqpkX3qBrbA3SfqOFg
+         8ChoWYPWAeWeY441f+bRA9DEy8htaTknTO+dLgKJvB+5FrrJDGt5KJoUUq04QLA0YuRJ
+         TPVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798053245; x=1798658045;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9Vs9zQec8UE3hTDA1gT2Bas0wOeZEMK5+lNcoiCiTK0=;
+        b=m3pA/ADr1oLWX+TnYaHM1ej/f7OgYBcG8PFuMG9lyc2VcsFSG+uLZpeO/xs3xEE/aW
+         vssmnpiEpFHzTYnoY5Rl8uaKkv+TTgcWvzEkCc2LfHXk+baNA11dfK11m1l0Tlr5HA1N
+         9IpmIDzInkU+zsrR1CK/DuzQklQ7qLQwfB0JcjHdWkf+p7zFuyrchWCU0pZYe9UBGrP4
+         5dUzhoffyZHLtXHEEU3eXdqF5hyRLiPa3ksUDw3cEFPDFb1AljQy1X0X0pMTqpnIZL8q
+         Ljw7ZjapGf5wpgk9CJ8XSZcvA1biZfGhl9nqs6LyWX9Nn4V9Fi2SB/qmTKl/F12BFNr2
+         gbFw==
+X-Forwarded-Encrypted: i=1; AL+hErGDc5Re0NvZA37cpZgCrfNPjoEwmq6T7XMK2AMw0FROEsUgKfI/XOluVwstgs9JbT210WMEJRWgxcy0PMgQXA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFBY0nurvH+OZh5l5g+gWlNw3ovx412CwMmpMiIeVgCT3FmGe6L
+	jrcSwZ1DY8mfnOLujxhdWRtcJp5I4FVuaLflK05gTA114KB8c7YL08XmRk6UB3hvTZhD5nwwnsh
+	6KPT/+Be1A8RKd9Vs8A==
+X-Received: from dyrv48.prod.google.com ([2002:a05:7300:8ab0:b0:38a:dca6:1ac6])
+ (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:693c:2211:10b0:375:7be3:1bbd with SMTP id 5a478bee46e88-38b27915680mr5746441eec.23.1798053244745;
+ Wed, 23 Dec 2026 11:14:04 -0800 (PST)
+Date: Wed, 23 Dec 2026 11:14:04 -0800
+In-Reply-To: <ayi7wEk7gUHQGZx7@infradead.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -68,199 +77,47 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 17:03:10 +0000
+Mime-Version: 1.0
+References: <20261217170850.3003141-1-penghuang@google.com>
+ <20261217170850.3003141-2-penghuang@google.com> <ayi7wEk7gUHQGZx7@infradead.org>
+Message-ID: <20261223191404.518457-2-penghuang@google.com>
+Subject: Re: [RFC PATCH v3 1/6] locking/rwsem: Track held rwsems per task
+From: Peng Huang <penghuang@google.com>
+To: Christoph Hellwig <hch@infradead.org>
+Cc: Peng Huang <penghuang@google.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Waiman Long <longman@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, linux-btrfs@vger.kernel.org, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, linux-doc@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] mm: unbounded drain loop in decay_pcp_high() allows remote
-  livelock
-- [Medium] mm: decay_pcp_high() stalls below 8 and defeats remote
-  lockless skip
-- [Medium] mm: remote decay_pcp_high_cpu() causes zone->lock contention
-  on isolated CPUs
-- [Medium] mm/vmstat: vmstat_shepherd() drains isolated PCPs under
-  cpus_read_lock()
-- [Low] mm: decay_pcp_high() unconditionally locks pcp->lock on local
-  vmstat updates
---
+On Sun, Dec 20, 2026 at 09:40:16PM -0800, Christoph Hellwig wrote:
+> The disown/own API looks good, but it probably should be split into
+> a separate prep patch, with conversions to it right after.
+>
+> And from grepping for rwsem_acquire_read there seems to be a few
+> other candidates.
 
-commit cd455720acb40aed1852361c8fd58adc071e280c
-Author: Ionut Nechita <ionut.nechita@windriver.com>
+Hi Christoph,
 
-mm/vmstat: decay pcp->high of isolated CPUs from vmstat_shepherd
+Sounds good, I'll split rwsem_disown_read()/rwsem_own_read() into a
+standalone prep patch with the conversions right after it in v4.
 
-This commit makes vmstat_shepherd() remotely decay pcp->high and drain
-excess per-CPU pages for isolated CPUs via a new decay_pcp_high_cpu()
-helper, and updates decay_pcp_high() to take pcp->lock around the
-pcp->high adjustment and batch draining.
+I checked the other rwsem_acquire_read() and rwsem_release() callers in
+the tree: the rwsem_acquire_read() sites are all on synthetic lockdep
+maps or non-rw_semaphore locks (blk-core, tty_ldsem, jbd2, kernfs,
+ocfs2, percpu-rwsem, zsmalloc), while rwsem_release() turns up one more
+real rw_semaphore user in kernel/bpf/mmap_unlock_work.h (which defers
+mmap_read_unlock_non_owner() to irq_work). Converting that one to
+rwsem_disown_read() as well will also let me drop the irqs_disabled()
+check on the trylock path.
 
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index eb64be8f8848e..833533de742f3 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
-> @@ -2604,11 +2604,18 @@ static int rmqueue_bulk(struct zone *zone, unsign=
-ed int order,
->   */
->  bool decay_pcp_high(struct zone *zone, struct per_cpu_pages *pcp)
->  {
-> -	int high_min, to_drain, to_drain_batched, batch;
-> +	int high_min, to_drain, batch;
->  	bool todo =3D false;
-> =20
-> +	/* pageset_update() changes these without taking pcp->lock */
->  	high_min =3D READ_ONCE(pcp->high_min);
->  	batch =3D READ_ONCE(pcp->batch);
-> +
-> +	/*
-> +	 * pcp->lock is taken because the pageset may belong to a remote CPU,
-> +	 * see decay_pcp_high_cpu().
-> +	 */
-> +	pcp_spin_lock_nopin(pcp);
-
-[Severity: Low]
-Should the lockless early-return check from decay_pcp_high_cpu() live in
-decay_pcp_high() instead?
-
-refresh_cpu_vm_stats() calls decay_pcp_high() for every populated zone on
-local vmstat updates without that check, so this now takes pcp->lock even
-on idle zones where nothing needs decaying or draining.  Because
-pcp_spin_lock_nopin() leaves interrupts enabled, that also lets local IRQ
-or softirq allocations fail pcp_spin_trylock() and fall back to
-zone->lock.
-
-[ ... ]
-
-> +	while ((to_drain =3D pcp->count - pcp->high) > 0) {
-> +		free_pcppages_bulk(zone, min(to_drain, batch), pcp, 0);
->  		todo =3D true;
-> -
-> -		to_drain -=3D to_drain_batched;
-> +		if (pcp->count <=3D pcp->high)
-> +			break;
-> +		pcp_spin_unlock_nopin(pcp);
-> +		pcp_spin_lock_nopin(pcp);
->  	}
-> +	pcp_spin_unlock_nopin(pcp);
-
-[Severity: High]
-Can this loop livelock when called remotely on an active isolated CPU?
-
-Because to_drain is recomputed from pcp->count - pcp->high on every
-iteration with no upper bound and no cond_resched(), the isolated CPU can
-win pcp_spin_trylock() between unlock and relock and replenish pcp->count
-faster than one batch is drained.  For example, refilling an empty THP
-list in __rmqueue_pcplist() -> nr_pcp_alloc() allocates 2 order-9 pages
-(a net +512 pages) while each iteration here drains at most batch (<=3D 63)
-pages.
-
-Since vmstat_shepherd() calls decay_pcp_high_cpu() under cpus_read_lock(),
-a livelock here stalls vmstat_shepherd(), can trigger soft lockups on
-non-preemptible kernels, and blocks CPU hotplug and other
-cpus_write_lock() callers.  Keeping a monotonic remaining-page budget
-(draining min3(remaining, to_drain, batch)) and calling cond_resched()
-between batches would bound the loop without draining below pcp->high.
-
-[ ... ]
-
-> +void decay_pcp_high_cpu(unsigned int cpu)
-> +{
-> +	struct zone *zone;
-> +
-> +	for_each_populated_zone(zone) {
-> +		struct per_cpu_pages *pcp =3D per_cpu_ptr(zone->per_cpu_pageset, cpu);
-> +
-> +		/*
-> +		 * Lockless peek to avoid taking the remote pcp->lock when
-> +		 * there is nothing to decay; a stale value only delays the
-> +		 * decay until the next vmstat_shepherd() run.
-> +		 */
-> +		if (data_race(pcp->high <=3D pcp->high_min &&
-> +			      pcp->count <=3D pcp->high))
-> +			continue;
-
-[Severity: Medium]
-Does this lockless skip stop working on small populated zones such as
-x86_64 ZONE_DMA?
-
-When zone_batchsize() returns 1, zone_highsize() floors high_min at 4.
-Once auto-tuning raises pcp->high above 4, decay_pcp_high() reduces it by
-pcp->high >> 3, which truncates to 0 below 8 and leaves pcp->high stuck
-at 5..7.
-
-The check here then stays false and vmstat_shepherd() acquires the remote
-pcp->lock on every interval forever even with pcp->count =3D=3D 0.
-Subtracting max(pcp->high >> 3, 1) in decay_pcp_high() avoids the stall.
-
-> +		decay_pcp_high(zone, pcp);
-> +		cond_resched();
-> +	}
-> +}
-
-[Severity: Medium]
-Can remote decay_pcp_high() still cause the isolated CPU to contend on
-zone->lock and see periodic cacheline bouncing?
-
-The commit message notes that an isolated CPU racing with decay does not
-spin on pcp->lock because pcp_spin_trylock() falls back to zone->lock.
-However, free_pcppages_bulk() holds zone->lock for almost the entire time
-decay_pcp_high() holds pcp->lock, so the isolated CPU's fallback in
-rmqueue_buddy() or free_one_page() spins with IRQs disabled (or blocks on
-PREEMPT_RT) on that same zone->lock, and alloc_pages_bulk_noprof() falls
-back to a single-page allocation.
-
-Even when nothing needs draining, the lockless peek reads fields in the
-same cacheline as pcp->lock and lists[], downgrading the isolated CPU's
-hot per_cpu_pages cacheline on every vmstat_shepherd() run.
-
-> diff --git a/mm/vmstat.c b/mm/vmstat.c
-> index c6beac6be2bc7..e3257d8eaad90 100644
-> --- a/mm/vmstat.c
-> +++ b/mm/vmstat.c
-
-[ ... ]
-
-> @@ -2161,13 +2162,18 @@ static void vmstat_shepherd(struct work_struct *w)
->  		 * for all isolated CPUs to avoid interference with the isolated workl=
-oad.
->  		 */
->  		scoped_guard(rcu) {
-> -			if (cpu_is_isolated(cpu))
-> -				continue;
-> -
-> -			if (!work_busy(&dw->work) && need_update(cpu))
-> +			isolated =3D cpu_is_isolated(cpu);
-> +			if (!isolated && !work_busy(&dw->work) && need_update(cpu))
->  				queue_delayed_work_on(cpu, mm_percpu_wq, dw, 0);
->  		}
-> =20
-> +		/*
-> +		 * Isolated CPUs never run vmstat_update(), so the pcp->high
-> +		 * decay it performs has to be done remotely from here.
-> +		 */
-> +		if (isolated)
-> +			decay_pcp_high_cpu(cpu);
-> +
->  		cond_resched();
->  	}
->  	cpus_read_unlock();
-
-[Severity: Medium]
-Can running decay_pcp_high_cpu() synchronously under cpus_read_lock()
-stall CPU hotplug and delay vmstat updates for other CPUs?
-
-Previously vmstat_shepherd() only did lockless need_update() checks and
-queued work under cpus_read_lock().  On large multi-node systems with many
-isolated CPUs, this now serially drains pages across all isolated CPUs and
-populated zones on one worker, holding cpus_read_lock() across cross-NUMA
-free_pcppages_bulk() calls and cond_resched() points.
-
-That stalls concurrent cpus_write_lock() callers (CPU hotplug, suspend)
-and readers queued behind them, and delays vmstat_work queuing for
-higher-numbered housekeeping CPUs.  Since zone->per_cpu_pageset persists
-for all possible CPUs, the isolated CPUs could be drained after
-cpus_read_unlock().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222170112.3278=
-6-1-ionut.nechita@windriver.com?part=3D1
+Thanks,
+Peng
