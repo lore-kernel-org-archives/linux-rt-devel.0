@@ -1,105 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996221;
-	b=HqlfFr1k7Ph9BBfzx+exQlIDxfFZVT4K3oStnx6wuHqBtYPD5iOAdlZ4da2gWAAMZFWJ
-	 rwZx2JkkABfGATDr1Zr+VYUdDfGgcIzuTjTe711o7kmMYAidCy1xjcfU7HaVZb50CtKAL
-	 nE5Kz8xy+7MMMIjyehatKThnpw0xozzsKmiSIjGbB6D0D6cPKk600WuYIWZtDhSaJhkHt
-	 DQDJgYuVi7BLXV481/EpgLmKP/V0aaWLVslPRp8EMGws3SOTMK02EbkMkrhTBNwmgiBfC
-	 AKhxDAIHT1UMMlOthsqPXP9RuFpcOCMmulIE3y+eXKhmQa9i6HWT3B49dAFQvo2amzw==
+	t=1797997300;
+	b=aMnqonjbaqy933uhmaIMB48fnjlJZcYE/+BgLTpctI/jCMLPL4uHkbMiqJ3N3EtpJoca
+	 AD+0nyxMBEA1GXw0OgiAOsqPWcBT1wVzkkQhJLGvTBw/qpQMObT99RoW95HHmPTuDkbns
+	 J4sWb4jzcWF6c9YgSwrEi9q8KbpQ5SJP/D9rIw7IogLr8/96A0xH0gIT1/e1ht8v/ypt9
+	 /EFf/a5xHKj/ohmOBnskagl+RjlD8/Iml3p43Oh1ee7qb6J2NFt99jpUtTpgmdoyv3L8h
+	 dDms2Ikmy1MvcIsHrkKGqXfdCsARzVTnsNBngTyt07UUYwueHqrPFtC5Pe0Rd1rRF9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996221;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yCjvGjCh6seYEN0K3ftXlZ0g9avYJaZcqneTijwW2+4=;
-	b=DAeJqtifuoZT3OOuaugRSJUPyDXXD5MJXrwwmckmAGYwUt0SZl5BLnsVEERULeU+FM79
-	 m7AS9IXqZRalPo3V9jrx9cUhsA3L7LCp8ZBpEIhGRfPQGEVoHR5XS3Y7XNDhUTatdMb/6
-	 s99h+5uhufYe+1cp+dIZ80nMaZ0oSPFmjy8FgoaU1zAW8+9nlBYuzxTlloTx4deeJAlC2
-	 xKexDB3Xqtd3E4udn2dyzLry8hPrWnvffOuIhXEI+BIperZu58z1UCE/hVabz6ZcCvOpR
-	 8LP7i4QWayDI/2imNanzfeXgOupuZkzYUktoOJOB6kEGH4SPNJmglcytoIVw8RdlpAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997300;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=XSHtiy1/ZIafRHcGI7aLFFUx7YNwoCDS4NPql+DYRCA=;
+	b=dhiSF7V6tXZ6QW/u6eNZOXEJcis+qGug0nWqtMAhzbv8prJOh6H3DC9uyMSWis0kSYx7
+	 uuieJHzr6BmFDsRbj+TAXm6xAQoMmuhANU46SghC5M5EW6hVqQZzL2fOmt9HWYFAIbuNr
+	 +qkRgdCG0M+u5xT7N+D/ktMvfQUwA4t4fWHV44egj2je7+Xrvppss9K3S8GnAYvEvsyC3
+	 KtAmqcU3qdi9AJNbwYteP1qxVvPHO6fHo6hB5D7VUZmolRgfT4iPeuZS0of/FC74cwCXg
+	 4N63I0KSXCfD3ohrQ2BEDrwU7kpbRsCn8rU9WoJKdW4Kw7SsK3GGvufIYAiv7fMnp7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RPMKeoEl;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQQkPQW6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF446606A31A
-	for <linux-rt-devel@lists.linux.dev>; Wed, 23 Dec 2026 03:23:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF446606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D98606A336;
+	Wed, 23 Dec 2026 03:41:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RPMKeoEl
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so739189f8f.2
-        for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 19:23:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797996219; x=1798601019; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yCjvGjCh6seYEN0K3ftXlZ0g9avYJaZcqneTijwW2+4=;
-        b=RPMKeoEl1eZUE00fyfuksWvN+dyI4gwClW38VyZ4/d9inKkoBF5AN+g49W5mGTLYGC
-         SwzHOKhmI9yADF/4zp44Zx/jywaM21dogwx4ERArkZ+KT1AY81LGDM2wgyc62GZRgfWP
-         0jQNCBcwoCkRLDCI9iuML85g2HdIVh1g1OHmIcrqZNXg+6tULGEqNdcfz7Q3CP4N13Qg
-         ZKPIN6hxDnFWMM0fkvv0nm3y/EexfXz7f8NlBPKaRRFhVRRlpkv7pgnRuM6zs9fD9Kdn
-         /RWyPYFsM8cGtCMGriP7e6KfJ93dW4JtHaUiMmfzlJn8fseqxPo0z3YWACKWicr8QjW1
-         vmog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797996219; x=1798601019;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yCjvGjCh6seYEN0K3ftXlZ0g9avYJaZcqneTijwW2+4=;
-        b=wJ1ncdlEHWxuqsttAvwln7XW1atu9d8QbfyB06eXRsfEyK+2GNZ7GtXA+xVPmcluuc
-         tUt3jhgav2oDmkA56YF0S9dHoTjnD8QBgGwsaqm+9926XJiER3xR5yQUhMyHe97dHowh
-         +lSDoIQJWGKbWKe2qJMVXs8DN0JROsmc4Jnl/sKw2qkKrD/P3HJAGcdHfXeiy4sDWA96
-         07TPdOdl7IPEEre/E9L57f3P15BOB3K5SWe5yRVjzrzpqPwCTxbEWP1cxbIlzggR+GGp
-         HimgF0vtIB6yBWmKpTKAUbPaWwfJYhAUgelFlLQjCXiK3Ju2JXB2BTDWmG18w/vZdCUE
-         0MAg==
-X-Forwarded-Encrypted: i=1; AL+hErEZAEGBb2tx+7LnLjhBV/B8dXJtjuG3h0Ch5mXc6wZ4HIy6ypi7WYN+WieaQlzeqNTLgT+SISVzC+jN3f/93w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFHkpAcWuq1lq2v0/ZorjLVMDXY1vnFTXPkwfqH/0cDAu8pR8r/
-	kDG3lnEiP7a15L5dZdgio2hmHY3qmO/Xw/HH+Wl/RNbQzmARKvT3fXK3
-X-Gm-Gg: AZFdTZcXY0IX8ct9rJDVq/6Qs2F4Hs78ZMj3s02hX/XyynmzkLbJVsgNh3as+Qq1qCa
-	64fAWTJfV9wsRKOL0GfPCIbCbYD3+++e+HmGTVXOwUYqmZIIIIz+kOn23dkUYmpbhCzHoZIvX0x
-	yGVFoTY2M0o7SRrc1WfIYJy8sP5K3JAs9EQoSjD4lEQj68LX3IaaKAg/UtXSck3+6b44NkqUQNQ
-	dGyDQ4Vbt61Eighp3oFXlIJ3z3kBMKx8nGztq0e1lWgwfn8Hiz4fEyYU2cosJ/UYbFPd/+Q0/4p
-	2/FGjQOy96V8/dEl053Kfv7Y3PI+eqHwAAocDAtJi7uu0/LrpLsTJVyie7TRoPbKWTzqZs6GbYH
-	h6S+Pf5kz1jjdqptXkHaeMoHb6fR3K+R6dy1X5fYXzLmkeh5VvL3I0P0DG7372KUDY1Rm0l7cRP
-	UNxv1FNBZqrnrss/1drl2HBCWmDWeUpy5FHMyNaCUC7uFcy6kmrUd3iZaZdat7Kbum4aumbAPuV
-	Df8UdFqr6eG6CErICg8rkJ44KK4nEgYTiLx/hBuSOG9ob/UXbqqmGInIKea7UfGwXbD5+txvZGq
-	EUFtjIIn1As8cny1tfso+/igiAU1FxfRcL/GB5VJXCS8O7ICKCTI6V6nGRhR
-X-Received: by 2002:a05:6000:1887:b0:4eb:d1b:e52a with SMTP id ffacd0b85a97d-4effb7972admr7617501f8f.6.1797996219172;
-        Tue, 22 Dec 2026 19:23:39 -0800 (PST)
-Received: from shan-YTG-XXX.. ([191.40.27.22])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm1330037f8f.11.2026.12.22.19.23.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:23:38 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: ulfh@kernel.org
-Cc: neil.armstrong@linaro.org,
-	khilman@baylibre.com,
-	jbrunet@baylibre.com,
-	martin.blumenstingl@googlemail.com,
-	carlo@endlessm.com,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com,
-	ShanShanZhang <shanshanzhang711@gmail.com>
-Subject: [PATCH v3 2/2] mmc: meson-mx-sdio: Handle command IRQs in the IRQ thread
-Date: Wed, 23 Dec 2026 11:23:07 +0800
-Message-ID: <45cc385e0f4acb0495ead182cdf197e64780acda.1797996154.git.shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797996154.git.shanshanzhang711@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQQkPQW6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC31A1F000DC;
+	Wed, 23 Dec 2026 03:41:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797997300;
+	bh=XSHtiy1/ZIafRHcGI7aLFFUx7YNwoCDS4NPql+DYRCA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AQQkPQW6JOJ/sMVXSvkpVuYlA6b6qteX4vsW6NYSg0Cj20SQ8nEk6FbutOvbZtSgy
+	 gPury8BjXz2nG+5GRVbaN/9U2ys0c0QtLjDlUQ8Fu5XuB2rq1vmHZePj8TH4VnPvtn
+	 6POCFkL92CddFa/UxJBZUWWkpnPJZTMRw65siy5RwskIhbP9Wp2UgPRnQ607fkJPK3
+	 QeE0vilPbUtP6XgUT2/yVTXZd4qIbZb6CB4xXh3MyEvHcBmuLlW2/69Ih61Q8zZp3g
+	 WiPvHujx2Lk6giIQtXEyeUJfkGx/7q86IgLZJKJaulKE4m+pQ22d8bEYt7QQVg3m1n
+	 J2H6T2B8VhCrw==
+Message-ID: <sashiko-outbox-285395@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/2] mmc: meson-mx-sdio: Handle command IRQs in the
+ IRQ thread
+Reply-To: sashiko-reviews@lists.linux.dev
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: linux-amlogic@lists.infradead.org, linux-rt-devel@lists.linux.dev, neil.armstrong@linaro.org, linux-kernel@vger.kernel.org
+In-Reply-To: <45cc385e0f4acb0495ead182cdf197e64780acda.1797996154.git.shanshanzhang711@gmail.com>
 References: <cover.1797996154.git.shanshanzhang711@gmail.com>
+ <45cc385e0f4acb0495ead182cdf197e64780acda.1797996154.git.shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -109,98 +61,91 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 03:41:39 +0000
 
-The primary IRQ handler takes irq_lock and accesses an MMIO
-regmap protected by its own lock. Both are spinlock_t locks,
-which can sleep on PREEMPT_RT. Since the driver requests
-IRQF_ONESHOT, the IRQ core does not force-thread this primary
-handler on PREEMPT_RT, and those accesses remain in hard IRQ
-context.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mmc: meson-mx-sdio: regmap_set_bits() and threaded IRQ leave
+  stale CMD_INT
+--
 
-Use the default primary handler to wake the IRQ thread and keep
-IRQF_ONESHOT. Move status reads, response reads and interrupt
-acknowledgment into the IRQ thread, removing the command handoff
-between handlers. The IRQ thread still reads the response before
-acknowledging the interrupt and synchronizes with the timer
-before starting the next command.
+commit 77ea05615baeffc3251c42e2b744d86e46476838
+Author: ShanShanZhang <shanshanzhang711@gmail.com>
 
-Found by static analysis. No runtime trace is available.
+mmc: meson-mx-sdio: Handle command IRQs in the IRQ thread
 
-Fixes: ed80a13bb4c4 ("mmc: meson-mx-sdio: Add a driver for the Amlogic Meson8 and Meson8b SoCs")
-Fixes: 59472e8c2943 ("mmc: meson-mx-sdio: Switch to regmap for register access")
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
- drivers/mmc/host/meson-mx-sdio.c | 29 ++++++-----------------------
- 1 file changed, 6 insertions(+), 23 deletions(-)
+This commit removes the primary hardirq handler and moves IRQ status
+reading, response reading, and interrupt acknowledgment into the threaded
+IRQ handler so spinlock_t locks are no longer taken in hardirq context on
+PREEMPT_RT.
 
-diff --git a/drivers/mmc/host/meson-mx-sdio.c b/drivers/mmc/host/meson-mx-sdio.c
-index 1ee0d28db100..83ae13106092 100644
---- a/drivers/mmc/host/meson-mx-sdio.c
-+++ b/drivers/mmc/host/meson-mx-sdio.c
-@@ -119,7 +119,6 @@ struct meson_mx_mmc_host {
- 
- 	struct mmc_request		*mrq;
- 	struct mmc_command		*cmd;
--	struct mmc_command		*irq_cmd;
- 	int				error;
- };
- 
-@@ -401,38 +400,23 @@ static void meson_mx_mmc_process_cmd_irq(struct meson_mx_mmc_host *host,
- static irqreturn_t meson_mx_mmc_irq(int irq, void *data)
- {
- 	struct meson_mx_mmc_host *host = data;
--	struct mmc_command *cmd = NULL;
-+	struct mmc_command *cmd = NULL, *next_cmd;
-+	unsigned long flags;
- 	u32 irqs, send;
- 
--	spin_lock(&host->irq_lock);
-+	spin_lock_irqsave(&host->irq_lock, flags);
- 
- 	regmap_read(host->regmap, MESON_MX_SDIO_IRQS, &irqs);
- 	regmap_read(host->regmap, MESON_MX_SDIO_SEND, &send);
- 
- 	if (irqs & MESON_MX_SDIO_IRQS_CMD_INT) {
- 		cmd = meson_mx_mmc_take_cmd(host);
--		if (cmd) {
-+		if (cmd)
- 			meson_mx_mmc_process_cmd_irq(host, cmd, irqs, send);
--			host->irq_cmd = cmd;
--		}
- 	}
- 
- 	/* ACK pending interrupts even for a duplicate command interrupt. */
- 	regmap_write(host->regmap, MESON_MX_SDIO_IRQS, irqs);
--	spin_unlock(&host->irq_lock);
--
--	return cmd ? IRQ_WAKE_THREAD : IRQ_HANDLED;
--}
--
--static irqreturn_t meson_mx_mmc_irq_thread(int irq, void *data)
--{
--	struct meson_mx_mmc_host *host = data;
--	struct mmc_command *cmd, *next_cmd;
--	unsigned long flags;
--
--	spin_lock_irqsave(&host->irq_lock, flags);
--	cmd = host->irq_cmd;
--	host->irq_cmd = NULL;
- 	spin_unlock_irqrestore(&host->irq_lock, flags);
- 
- 	if (!cmd)
-@@ -681,9 +665,8 @@ static int meson_mx_mmc_probe(struct platform_device *pdev)
- 		goto error_unregister_slot_pdev;
- 	}
- 
--	ret = devm_request_threaded_irq(host->controller_dev, irq,
--					meson_mx_mmc_irq,
--					meson_mx_mmc_irq_thread, IRQF_ONESHOT,
-+	ret = devm_request_threaded_irq(host->controller_dev, irq, NULL,
-+					meson_mx_mmc_irq, IRQF_ONESHOT,
- 					NULL, host);
- 	if (ret)
- 		goto error_unregister_slot_pdev;
--- 
-2.43.0
+> diff --git a/drivers/mmc/host/meson-mx-sdio.c b/drivers/mmc/host/meson-mx=
+-sdio.c
+> index 1ee0d28db1005..83ae131060929 100644
+> --- a/drivers/mmc/host/meson-mx-sdio.c
+> +++ b/drivers/mmc/host/meson-mx-sdio.c
 
+[ ... ]
+
+> @@ -681,9 +665,8 @@ static int meson_mx_mmc_probe(struct platform_device =
+*pdev)
+>  		goto error_unregister_slot_pdev;
+>  	}
+> =20
+> -	ret =3D devm_request_threaded_irq(host->controller_dev, irq,
+> -					meson_mx_mmc_irq,
+> -					meson_mx_mmc_irq_thread, IRQF_ONESHOT,
+> +	ret =3D devm_request_threaded_irq(host->controller_dev, irq, NULL,
+> +					meson_mx_mmc_irq, IRQF_ONESHOT,
+>  					NULL, host);
+>  	if (ret)
+>  		goto error_unregister_slot_pdev;
+
+[Severity: Medium]
+Can deferring the MESON_MX_SDIO_IRQS read and ACK to the IRQ thread allow
+a delayed meson_mx_mmc_irq() to steal a newly started host->cmd?
+
+With handler set to NULL, irq_default_primary_handler() only masks the
+line and wakes the IRQ thread without claiming host->cmd or clearing
+MESON_MX_SDIO_IRQS_CMD_INT.  If a command completes right as its timeout
+fires, TIMER_SOFTIRQ can run before the woken IRQ thread is scheduled:
+
+CPU0                                  CPU1
+<hardirq>
+  irq_default_primary_handler()
+    wake irq thread (CMD_INT stays 1)
+<softirq>
+  meson_mx_mmc_timeout()
+    meson_mx_mmc_take_cmd(host) [cmd1]
+    regmap_clear_bits(..._CMD_INT_EN)
+    meson_mx_mmc_request_done(cmd1)
+meson_mx_mmc_start_cmd(cmd2)
+  host->cmd =3D cmd2
+  regmap_set_bits(..., CMD_INT)
+    /* tmp =3D=3D orig, write skipped */
+  regmap_write(..., MESON_MX_SDIO_SEND)
+                                      meson_mx_mmc_irq()
+                                        regmap_read(..., IRQS) [stale 1]
+                                        meson_mx_mmc_take_cmd() [cmd2]
+                                        dma_unmap_sg(...) <-- active DMA
+
+meson_mx_mmc_timeout() disables MESON_MX_SDIO_IRQC_ARC_CMD_INT_EN without
+ACKing MESON_MX_SDIO_IRQS_CMD_INT.
+
+In meson_mx_mmc_start_cmd(), regmap_set_bits() from 59472e8c2943 ("mmc:
+meson-mx-sdio: Switch to regmap for register access") passes
+force_write =3D false to _regmap_update_bits(), so the write-1-to-clear
+write is skipped whenever MESON_MX_SDIO_IRQS_CMD_INT is already 1.
+
+If meson_mx_mmc_soft_reset() does not clear MESON_MX_SDIO_IRQS_CMD_INT,
+the delayed IRQ thread sees the stale bit, takes cmd2 with stale status,
+calls dma_unmap_sg() while DMA is active, and completes the request
+prematurely, risking DMA use-after-free and data corruption.
+
+Using regmap_write_bits() in meson_mx_mmc_start_cmd() and ACKing
+MESON_MX_SDIO_IRQS_CMD_INT under host->irq_lock in meson_mx_mmc_timeout()
+would prevent a stale interrupt bit from surviving into the next command.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797996154.gi=
+t.shanshanzhang711@gmail.com?part=3D2
