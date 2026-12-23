@@ -1,49 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797978606;
-	b=ln7UewVXxIwwEJZlDv4SJ0qN9XFr2hJHgq9Y51vXGXadmZxdECrSNSJRtbKCr4VyEOkH
-	 +2LTYEwUoIcDhOiIFxMuQMOGiQn9nr4nDYTvWxcOWblYN1d2aGxqdIHpjs41TJZW4jYMo
-	 UQYPZNvZ1ulbgSKJgWy/CF09AOJzjUX+tN0/bo0JQobeQInZFLSn+tRYXBxZSytLCOVxz
-	 EgFj3q43DgthUZOul75iFJQp7hby8Iu2k7eOdrvTL0zhMqXA8IB2RYtY+ZZH+K6xe8+n5
-	 pVcAELAVaPDrPYi1Zxlb5F2Fyft45jAanuf6eN9sWRvc4v3zG/LbD23fR8UTSLU/ddQ==
+	t=1797985630;
+	b=y4n4qOh1NoTwmZNasBdpsCkd3ekJLuED+VDmMuL0ddN0SpSQGCVeVMdcRrDpvQpvhNzY
+	 eGfGmCPQVsJOflePVOT/ZzJ5fdRKWXA6qxDTewvuD/nq6P3UpiM/yQIVmBJpCg+ZJVMZU
+	 8YmZe86XPnyPCd1LAoIKOV4oo2sPtYJgL1BVfKTUesp50NCfDCLKRnRt7ndVEXMXRHfK1
+	 TkLUYmJ4RtSKW9tsfqfhfQfQgm3ZBR5zfMwt7B6fFuxwaPPwJOIkLwmOfeankel3LR+Oh
+	 in8pJe8YJXs7fdUBm5n7Tund0bxe6tMuqrlK+ZEqG//r1rlbq/YsJnBL033fEbG7FeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797978606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=G7QDxDGJSjuY1SOFfwzaz8gUTnvomIch3Xed+PbCIN4=;
-	b=uM30RZ8RO/0UX17NE2mof+VfAwvmI1SzvpMSJsgnp7RHZKmH56w7Cj9rEoURKnPIEy3E
-	 XMYaqm050elhEVMhgmACAIOLgSFw1FOfg4rxickIq5U4839CHRpUvSQCRsyijvPOZo/oZ
-	 FC3SzAQYfqdnH/knKPo6fBtMiXu4+N6C4dBSgF24UYinMNOmPENSFPwTx6lqhc6oWRN/E
-	 N5kzsQ7OQDhvz7dV3VLSxMfyIA4sLGCjN0hx16ZPKCUtuTuAZwDZhG9nSnkafNDMq0rx2
-	 GUk5rsqpVUsBf99oD89V1LGI8NSD5quvW02OLUm+30OePTp9Uxv69zq9/D9kwdb0JIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985630;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=48/1M+oo2kBqn/+MhJ0Y2GQXCOUhIrBwmEuL4lhkzTk=;
+	b=4LndhJwuf4kcNGHBpXGCLrD3xxefslTek5n1G/hknGxMsHolIGpU11pAQoQhqe1K6wxO
+	 CP8OqJWqWz5K9NkYFkL8ixqzUtBAlZgTs+EiC8chBTsBIdryBoI9jYCATTHJ8UTmsLDFe
+	 G6Hvk4tUqa+DUkw6tCZD/oGjCIhr1KADalYlQkdA5idSak0hdVjBFylAQilRVkwdIxExL
+	 nBdK+57AgRLB4LsP01HUMPEv3xIwk7yyj11J5D/xMl9remn4Z03BIgusARH1mOk/Y6kzh
+	 zQYStXDGQEH3khVElsBnuIwBYQ4V7gbVssoMZ5CswsuXe21CHBaG4EhY0XlLO3VkF1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHGegSne;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/L+ppDf";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E060606A334;
-	Tue, 22 Dec 2026 22:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3856606A31A;
+	Wed, 23 Dec 2026 00:27:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHGegSne
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6E401F000DA;
-	Tue, 22 Dec 2026 22:30:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/L+ppDf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 235791F000D9;
+	Wed, 23 Dec 2026 00:27:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797978605;
-	bh=G7QDxDGJSjuY1SOFfwzaz8gUTnvomIch3Xed+PbCIN4=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=cHGegSnebKExqGxW0WRoxVU2Dd4gg3kYt04YmavEt+coYzZ+wgyspngkvZZRzOJUk
-	 wHrfq1h+rg2PZ63MSSRnxYfWu1Cv7FeI4DwnKksFFEEFyZjZ4xlGk/4lsLJi6dNrS7
-	 eOdc+ocE5+xRAv+6DtrPFfRz+AlIq248c/Z9RJ0aDNzhWF8ozrk6nOnNYdMZgo5Z2s
-	 sZOEa5dXaJf9+j4SYYTiK1OeZ+qPrDjA0SU8g5cBsuhYW1id8bD7tRUNckP7yoQhYr
-	 rMpD32kTl47YEaRuVOO8qLMExW1tgpumKAQuwMbnhEMTlHBMx+rrVk7lBwCacyUnjt
-	 oDfIBmvFJSZoQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACB903808236;
-	Tue, 22 Dec 2026 22:30:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797985629;
+	bh=48/1M+oo2kBqn/+MhJ0Y2GQXCOUhIrBwmEuL4lhkzTk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=O/L+ppDf3HSaaD2y8LxaiUXN/KmLlCGV1acx3wAsxTVznjVxzGeFvq5BQovPBlmse
+	 ROf1Xn+njaxEae6WMpiqAZW3TkUQUexEIuNtL7YQW36o+lDL4MN3k6OV4iq7aF/Oc3
+	 f0q7GJYQnaNiSaUVmN7nCYuTSswfoiwmkG0bBjxSivxr7omeDRpLql+1xDuxZAIVwp
+	 pvBsMnhhg0g/sM6In4yUHHIuiY5RJZWwXnALDp/UfSk23cldCN5eQ9gxtWVAFNx1aM
+	 OMcWErmWI8qjIwZMRmHMeJUdLW13C9iY1vhGGxwQaaHUxAvpRBW8O7qdAuia8r74Zv
+	 YRD6sNmSY30Bw==
+Date: Tue, 22 Dec 2026 16:27:08 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Ioana Ciornei <ioana.ciornei@nxp.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Richard
+ Cochran <richardcochran@gmail.com>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, Steven
+ Rostedt <rostedt@goodmis.org>, netdev@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH net 0/3] dpaa2-eth: fix the one-step PTP Sync Tx path
+Message-ID: <20261222162708.545af641@kernel.org>
+In-Reply-To: <20261218164739.3543969-1-sashal@kernel.org>
+References: <20261218164739.3543969-1-sashal@kernel.org>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -53,50 +63,13 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] net/sched: sch_frag: keep the fragment state off
- the
- per-CPU lock
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179797860425.1319001.13221610550179095731.git-patchwork-notify@kernel.org>
-Date: Tue, 22 Dec 2026 22:30:04 +0000
-References: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
-In-Reply-To: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>
-Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
- rostedt@goodmis.org, linux-rt-devel@lists.linux.dev, stable@vger.kernel.org,
- victor@mojatatu.com, sashiko-bot@kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On Fri, 18 Dec 2026 11:47:35 -0500 Sasha Levin wrote:
+> The one-step PTP Sync Tx path added by commit c55211892f46 ("dpaa2-eth:
+> support PTP Sync packet one-step timestamping") has three problems.
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Mon, 14 Dec 2026 12:33:14 -0500 you wrote:
-> This is a followup of commit 975b5b067f52 ("ipv6: sr: restore network
-> header before routing and forwarding") as reported by Sashiko. That change
-> fixed the negative L2 length that could reach sch_fragment(); this patch
-> addresses a separate pre-existing bug in the same fragment path.
-> 
-> The issue:
-> sch_fragment() stores the per-packet fragment state in one per-CPU
-> sch_frag_data and protects it with a per-CPU local_lock_nested_bh() held
-> across ip_do_fragment()/ip6_fragment(). Their sch_frag_xmit() callback
-> calls data->xmit(), which is dev_queue_xmit() for a cascaded act_mirred
-> redirect and can re-enter TC egress on the same CPU:
-> 
-> [...]
-
-Here is the summary with links:
-  - [net,v3] net/sched: sch_frag: keep the fragment state off the per-CPU lock
-    https://git.kernel.org/netdev/net/c/11329569f37b
-
-You are awesome, thank you!
+does not apply please rebase & repost
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+pw-bot: cr
