@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.247.143.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028773;
-	b=GP5mQFev/Y/CxL+siNqbu7fBdnEGzinUJJkadnE8FbUWovPHBpP1cjT3WggtqYuxf4Oj
-	 KMSUVx7qD1t8+YD8Yneb/Qa49TGeIArVQufz/fxQuZUnmPjyzN5D3OvFrXowm48piuYAK
-	 Au4G8CGsCEo4vCAXNQZ8AQy9h4hlwPcXfFatLwEc7+Q41srMoRiGpz1KMJHYDjqTusWfv
-	 4Aqc4x1Z4bOfRkZ9FPt7yFIsu5OseS3m3HRnX4louIDxCdHxmlJzUJr9x4jWk+RMzwYRi
-	 ZUcudmdTDZVJHZHVGfW7tNOQCwNCmSdNwiqw0wUgCiW857wjJJgrzhC8PzOgxPnW+iQ==
+	t=1798030146;
+	b=s/hcXmeo0wkHXTscIuLjCK27keGgiRM7FCQEBDYNcPB0nK+3Xxgb3MwdRF+T8q2Z75Cg
+	 daTrrmRipoIlSJDr04x+ofZHTknFrch2Y4sqTxWrgYNq+g5fOLeY0eQ6zL88O9B4MJkXQ
+	 B2SYuQhVzOKV0iS1rtuj/t2XF4+c2CvwiUUN1OqxVwhVGLWa+EWp9JoiMF1Xzqkv9tZzx
+	 lsibPNI2SU82o4LEoJt6+YA25ov+uc3X+3bH4EnBq7/ryfT9X8W2RCAESi4fLMyAYsldn
+	 mUBiCJsqJlO5/ZvSALvojxd59nRCQ/QWqbSbSqGikoH90ZS1wD3VqpOm67TXFRgEnag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028773;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vKMHzWofisDOZks9r5J7Gwzr4qDbMZc5xpozHr7/CxI=;
-	b=BlYacVM/Zx40G6DyGcb+wXHxdJMxgz7KpStzFiGFH0FkXk7IQVueOWFllc2Gw8TYcZXO
-	 coJyjNHkFs2kVikqmWyhrw7NGLjV8Uq/fYBTDlgnmoLZL6qrWj3rFdZgfdc8xMeZEIHzw
-	 UgXxWUVNqncxKWNdfXLatGoGe0tEAn50Hr4XngLw4T7dD6bnrPad3GT2eOC7CeF66Yn0J
-	 4HB4zuwhW5I6JUX+dTL6IOoME/TBdCFVkQ1FYjQKHrjL9BITRXX5t0SqwpHLjPcSy5b20
-	 E5uNf7pnQc31sJDlAcmLyMMYRNdSwxc4w1cwXMZU/FP5qgqYpiM44K3HBlq63VCLjqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030146;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Content-Language:To:CC:From:Subject:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy:X-KSMG-AntiPhishing:X-KSMG-AntiSpam-Auth:
+	 X-KSMG-AntiSpam-Envelope-From:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Lua-Profiles:
+	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
+	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
+	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID:
+	 X-MS-Exchange-Organization-SCL;
+	bh=w6ouKxujuGr+5+r4SOYlN4b7PjgxGUStrCCUEq2WEXY=;
+	b=Owwkm/UzrRzC+Vbocl+Kvqgar+elzw/83ViXuVS6TXSg8Q6/FEvI/BfjNMkkHmiYzR2N
+	 t+1DjmYr5YnGY0i9k1yscX7WApeExDRP7IhN+I3uBFX9kEjGPyi2EmATAlPqV8NH0oNpd
+	 xUFDxzQAxlos2NRX8l7vPOwokZvA1rKxyffzdC2vBNO6KtNLjpD12az9WtQCvjqQ0sicK
+	 GV87b7vDvOyCkKdXtDdnpG9TrcM1rL7D1Fn5QV/+A6VRSr8dm0c4tsVdutSzQv+DIGJcY
+	 OHh/hhfbsN9MkRewAw9giHE1z9G8Ts7zBF8X+sj+Fmhjr5/wkOzc26D72ikB+tvGaWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVtu50on;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mcst.ru;
+	spf=pass smtp.mailfrom=mcst.ru;
+	dkim=pass header.d=mcst.ru header.i=@mcst.ru header.a=rsa-sha256 header.s=mail header.b=K2Xj0C86;
+	arc=none smtp.remote-ip=213.247.143.25
+Received: from relay.mcst.ru (relay.mcst.ru [213.247.143.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45435606A31A;
-	Wed, 23 Dec 2026 12:26:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE84606A31F
+	for <linux-rt-devel@lists.linux.dev>; Wed, 23 Dec 2026 12:49:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EE84606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mcst.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mcst.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVtu50on
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B02031F000D9;
-	Wed, 23 Dec 2026 12:26:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798028772;
-	bh=vKMHzWofisDOZks9r5J7Gwzr4qDbMZc5xpozHr7/CxI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RVtu50oncepIjBOq/pN5IbOvf2ICI5gOtjwY2Fzupg0aIv88hYob+2QHbwMB4igBa
-	 w2pqFkmJvo9vqbqvlZxJSf19+rcebl2qKEU2PZEpZO3AARROFD22rR4H6lI8v6ulOC
-	 unFruBhVZEVdwQOW2svDFyzBdMCjJs8CoXaNORIiaZ/Jv7/iN1iE4NXBm9ZqdvYmVc
-	 w0SuMa0KPXcyjFXF7pdUugOn3xPx61kyWQMx3fOlFnCaIHP7gyKqOl8rJBQHB05FbM
-	 LKWhzIWbidhH9V13f6wUzS/pro4a4BiKJwq+yB9NBEjoxROmiPg0ByK0t9jYaNi0QP
-	 Px5ujKZ9n1VCQ==
-Message-ID: <sashiko-outbox-286083@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH V4 1/2] powerpc: Support for generic TIF bits
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TXVrZXNoIEt1bWFyIENoYXVyYXNpeWEgKElCTSk=?= <mkchauras@gmail.com>, linux-rt-devel@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org
-In-Reply-To: <20261223120708.1426612-2-mkchauras@gmail.com>
-References: <20261223120708.1426612-1-mkchauras@gmail.com>
- <20261223120708.1426612-2-mkchauras@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=mcst.ru header.i=@mcst.ru header.a=rsa-sha256 header.s=mail header.b=K2Xj0C86
+Received: from ksmg01.lab.mcst.ru (localhost [127.0.0.1])
+	by relay.mcst.ru (Postfix) with ESMTP id 664B6100002;
+	Wed, 23 Dec 2026 15:48:55 +0300 (MSK)
+DKIM-Filter: OpenDKIM Filter v2.11.0 relay.mcst.ru 664B6100002
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mcst.ru; s=mail;
+	t=1798030135; bh=w6ouKxujuGr+5+r4SOYlN4b7PjgxGUStrCCUEq2WEXY=;
+	h=Message-ID:Date:MIME-Version:To:From:Subject:Content-Type:From;
+	b=K2Xj0C86IiBSrI7vKN6kh2ocX9J92bC5DEbL4LhopOWYUBQFu54jJBeNgF2/cc7hT
+	 bre+bFV7qetlS4QrkEsWpDDqJZqr6APjgviNkZZxGXb3AjmEA02LAjJ4fQA6izAZJ4
+	 qQgeO1cxRxRyW91MQ0vlrU8UI7N3D26P5C6IcVTvVNxvVwqcXNYCSbDcgnTraD509l
+	 DK1MAYN3wAiS660QzONjz1YrVzwKPxert9Q14QHy/p97h8YeICRngJsRT5UjQHIkCy
+	 ptUgiaej8k9iRGtYMl0d7oSvYmu0x2Zkw2js2Fy4SDWUqTjp0cNBBr9MnrKS8TQ1qp
+	 V06BOUFaBNdng==
+Message-ID: <95d282e2-3711-4e46-acbf-f6ca68d79b9d@mcst.ru>
+Date: Wed, 23 Dec 2026 15:48:54 +0300
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -60,119 +67,99 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 12:26:12 +0000
+User-Agent: Mozilla Thunderbird
+Content-Language: ru-RU
+To: <joel@joelfernandes.org>
+CC: <paulmck@kernel.org>, <rcu@vger.kernel.org>,<linux-rt-devel@lists.linux.dev>, <stable@vger.kernel.org>,<linux-kernel@vger.kernel.org>
+From: "Pavel V. Panteleev" <panteleev_p@mcst.ru>
+Subject: [REGRESSION] RCU deferred-QS soft-lockup on PREEMPT_RT !SMP without
+ self-IPI after b41642c87716
+Content-Type: text/plain;
+ charset="UTF-8";
+ format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: mx01.lab.mcst.ru (10.100.1.2) To mx01.lab.mcst.ru
+ (10.100.1.2)
+X-KSMG-AntiPhishing: NotDetected
+X-KSMG-AntiSpam-Auth: dkim=none
+X-KSMG-AntiSpam-Envelope-From: panteleev_p@mcst.ru
+X-KSMG-AntiSpam-Info: LuaCore: 139 0.3.139 774ac3deb691ec43dc651ed21a61d7679e3f8555
+X-KSMG-AntiSpam-Info: {reputation received: black}
+X-KSMG-AntiSpam-Info: {black received address: 176.16.6.7}
+X-KSMG-AntiSpam-Info: {BR_appl_silent}
+X-KSMG-AntiSpam-Info: {reputation_ip_first_received_silent}
+X-KSMG-AntiSpam-Info: {Tracking_from_domain_doesnt_match_to}
+X-KSMG-AntiSpam-Info: 176.16.6.7:7.1.2,7.7.5,7.1.3,7.1.4;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;127.0.0.199:7.1.2;mcst.ru:7.1.1;mail.mcst.ru:7.1.1
+X-KSMG-AntiSpam-Info: {Tracking_test_seen_urls_domains_negative}
+X-KSMG-AntiSpam-Info: FromAlignment: s
+X-KSMG-AntiSpam-Info: ApMailHostAddress: 176.16.6.7
+X-KSMG-AntiSpam-Interceptor-Info: scan successful
+X-KSMG-AntiSpam-Lua-Profiles: 208723 [Dec 23 2026]
+X-KSMG-AntiSpam-Method: none
+X-KSMG-AntiSpam-Rate: 0
+X-KSMG-AntiSpam-Status: not_detected
+X-KSMG-AntiSpam-Version: 6.1.1.29
+X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 3.1.0.9599, bases: 2026/12/23 12:12:00 #29038739
+X-KSMG-AntiVirus-Status: NotDetected, skipped
+X-KSMG-LinksScanning: NotDetected
+X-KSMG-Message-Action: skipped
+X-KSMG-Rule-ID: 6
+X-MS-Exchange-Organization-SCL: -1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] powerpc/kvm: missing hrtimer_rearm_deferred() in
-  kvmppc_restart_interrupt()
-- [Medium] powerpc: select HAVE_GENERIC_TIF_BITS before
-  timer_interrupt() fix
-- [Low] powerpc: undefined TIF_SYSCALL_AUDIT and TIF_SYSCALL_TRACEPOINT
-  macros
---
+Dear Joel, Paul, and RCU maintainers,
 
-commit 447248b63151764551b35b3fd5be8cad88c871f1
-Author: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
+We are seeing a soft-lockup on PREEMPT_RT 6.1-rt after b41642c87716
+("rcu: Fix rcu_read_unlock() deadloop due to IRQ work"), which came into
+v6.1.193-rt73 via sync commit f32fde594b.
 
-powerpc: Support for generic TIF bits
+Affected configuration:
+- CONFIG_PREEMPT_RT=y
+- CONFIG_SMP=n
+- arch_irq_work_has_interrupt() == false (no self-IPI)
+- CONFIG_RCU_STRICT_GRACE_PERIOD=n
+- an expedited grace period is active
+- the interrupted task is in an RCU read-side section
 
-This commit selects HAVE_GENERIC_TIF_BITS on powerpc and switches
-arch/powerpc/include/asm/thread_info.h to include
-<asm-generic/thread_info_tif.h>, renumbering powerpc-specific TIF bits to
-start at 16.
+Mechanism:
+b41642c87716 makes defer_qs_iw always IRQ_WORK_INIT_HARD and changes
+rcu_preempt_deferred_qs_handler() to clear defer_qs_pending only when
+rcu_preempt_depth() > 0.
 
-> diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
-> index 42ae97b0d16d0..b51ad7d479805 100644
-> --- a/arch/powerpc/Kconfig
-> +++ b/arch/powerpc/Kconfig
-> @@ -262,6 +262,7 @@ config PPC
->  	select HAVE_FUNCTION_GRAPH_TRACER
->  	select HAVE_FUNCTION_TRACER		if !COMPILE_TEST && (PPC64 || (PPC32 && CC=
-_IS_GCC))
->  	select HAVE_GCC_PLUGINS
-> +	select HAVE_GENERIC_TIF_BITS
->  	select HAVE_HARDLOCKUP_DETECTOR_ARCH	if PPC_BOOK3S_64 && SMP
->  	select HAVE_HARDLOCKUP_DETECTOR_PERF	if PERF_EVENTS && HAVE_PERF_EVENTS=
-_NMI
->  	select HAVE_HW_BREAKPOINT		if PERF_EVENTS && (PPC_BOOK3S || PPC_8xx)
+Without self-IPI, HARD work on raised_list is run from the timer tick in
+hardirq via irq_work_tick() -> irq_work_run_list(raised_list). Then
+irq_work_single() calls rcuwait_wake_up() because
+!arch_irq_work_has_interrupt(). rcuwait_wake_up() takes
+rcu_read_lock()/rcu_read_unlock(). The unlock reaches
+rcu_read_unlock_special() in hardirq, sees irqs_were_disabled,
+exp_deferred_qs, and IDLE (just set by the handler), and re-queues
+defer_qs_iw. Since the work is HARD, it goes back to raised_list; the
+next tick repeats the same path. The expedited GP cannot complete, so
+exp_deferred_qs stays set and the loop never stops.
 
-[Severity: Medium]
-Can enabling HAVE_GENERIC_TIF_BITS leave host hrtimers unrearmed when
-32-bit BookE KVM re-enters a guest after kvmppc_restart_interrupt()?
+Abbreviated stack:
+timer_interrupt
+   -> update_process_times()
+   -> irq_work_tick()
+   -> irq_work_run_list(raised_list)
+   -> irq_work_single(defer_qs_iw)
+      -> rcu_preempt_deferred_qs_handler()   // sets IDLE if depth > 0
+      -> rcuwait_wake_up()
+         -> rcu_read_lock()/rcu_read_unlock()
+         -> rcu_read_unlock_special()
+            -> irq_work_queue_on(defer_qs_iw) // requeue
 
-Selecting HAVE_GENERIC_TIF_BITS enables CONFIG_HRTIMER_REARM_DEFERRED.  In
-kvmppc_handle_exit(), kvmppc_restart_interrupt() runs with MSR_EE clear and
-populates synthetic pt_regs via kvmppc_fill_pt_regs() before calling
-do_IRQ() or doorbell_exception().  When a tick broadcast IPI invokes
-hrtimer_interrupt() without raising a softirq, hrtimer_interrupt_rearm()
-sets TIF_HRTIMER_REARM without programming the clockevent hardware.
+Before b41642c87716, defer_qs_iw was non-HARD and ran via lazy_list /
+irq_workd in preemptible context with IRQs enabled, so
+irqs_were_disabled was false and the requeue branch was unreachable.
+The handler also cleared pending unconditionally. No loop occurred.
 
-On CONFIG_PPC32, regs_irqs_disabled(&regs) is true for those synthetic
-regs, so irqentry_exit_to_kernel_mode_after_preempt() skips
-irqentry_hrtimer_rearm_deferred().  kvmppc_prepare_to_enter() then checks
-XFER_TO_GUEST_MODE_WORK, which does not include _TIF_HRTIMER_REARM, and
-re-enters the guest with the host hrtimer unrearmed until an unrelated host
-interrupt or reschedule occurs.
+A partial revert of only the HARD change is not sufficient: in irq_workd
+rcu_preempt_depth() == 0, so the conditional handler leaves
+defer_qs_pending stuck in PENDING and causes an RCU stall. A full revert
+of b41642c87716, or an equivalent fix, is needed.
 
-Calling hrtimer_rearm_deferred() after dispatching the interrupt in
-kvmppc_restart_interrupt(), similar to commit 5fcc48d52187 ("x86/kvm/vmx:
-Fix VMX vs hrtimer_rearm_deferred()"), would avoid this.
+Could you please advise and queue a full revert for stable/RT?
 
-[Severity: Medium]
-Does selecting HAVE_GENERIC_TIF_BITS here break bisectability by enabling
-CONFIG_HRTIMER_REARM_DEFERRED before timer_interrupt() keeps SPRN_DEC
-positive?
+Thanks,
+Pavel V. Panteleev
 
-At this commit, timer_interrupt() in arch/powerpc/kernel/time.c only resets
-SPRN_DEC to a positive value when should_hard_irq_enable(regs) is true,
-which is false unconditionally on CONFIG_PPC32 and by default on
-CONFIG_PPC_BOOK3S_64 when perf counters are inactive.  When a softirq-free
-rescheduling timer interrupt such as hrtick() defers hrtimer rearming,
-SPRN_DEC stays negative on Book3S and MPC8xx CPUs.
-
-As soon as __exit_to_user_mode_loop() calls local_irq_enable(), MSR_EE=3D1
-with a negative SPRN_DEC immediately triggers a spurious nested decrementer
-trap, doubling timer interrupts and under CONFIG_PREEMPTION preempting the
-task before rseq_grant_slice_extension() runs.
-
-This is fixed later in the series by commit "powerpc/time: Keep decrementer
-positive across deferred hrtimer rearm"; ordering that patch before this
-one (or folding it in) would keep the series bisectable.
-
-> diff --git a/arch/powerpc/include/asm/thread_info.h b/arch/powerpc/includ=
-e/asm/thread_info.h
-> index 8ea422efcff34..c0cfee6633110 100644
-> --- a/arch/powerpc/include/asm/thread_info.h
-> +++ b/arch/powerpc/include/asm/thread_info.h
-
-[ ... ]
-
->  /* as above, but as bit values */
-> -#define _TIF_SIGPENDING		(1<<TIF_SIGPENDING)
-> -#define _TIF_NEED_RESCHED	(1<<TIF_NEED_RESCHED)
-> -#define _TIF_NEED_RESCHED_LAZY	(1<<TIF_NEED_RESCHED_LAZY)
-> -#define _TIF_NOTIFY_SIGNAL	(1<<TIF_NOTIFY_SIGNAL)
-> -#define _TIF_POLLING_NRFLAG	(1<<TIF_POLLING_NRFLAG)
->  #define _TIF_32BIT		(1<<TIF_32BIT)
->  #define _TIF_RESTORE_TM		(1<<TIF_RESTORE_TM)
-> -#define _TIF_PATCH_PENDING	(1<<TIF_PATCH_PENDING)
-> +#define _TIF_SYSCALL_AUDIT	(1<<TIF_SYSCALL_AUDIT)
->  #define _TIF_SINGLESTEP		(1<<TIF_SINGLESTEP)
->  #define _TIF_RESTOREALL		(1<<TIF_RESTOREALL)
->  #define _TIF_NOERROR		(1<<TIF_NOERROR)
-> -#define _TIF_NOTIFY_RESUME	(1<<TIF_NOTIFY_RESUME)
-> -#define _TIF_UPROBE		(1<<TIF_UPROBE)
-> +#define _TIF_SYSCALL_TRACEPOINT	(1<<TIF_SYSCALL_TRACEPOINT)
->  #define _TIF_EMULATE_STACK_STORE	(1<<TIF_EMULATE_STACK_STORE)
-
-[Severity: Low]
-Are _TIF_SYSCALL_AUDIT and _TIF_SYSCALL_TRACEPOINT rebase leftovers?
-Neither TIF_SYSCALL_AUDIT nor TIF_SYSCALL_TRACEPOINT is defined in
-include/asm-generic/thread_info_tif.h or arch/powerpc (GENERIC_ENTRY uses
-SYSCALL_WORK_SYSCALL_AUDIT and SYSCALL_WORK_SYSCALL_TRACEPOINT instead), so
-expanding either macro would fail to compile.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223120708.1426=
-612-1-mkchauras@gmail.com?part=3D1
