@@ -1,63 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798016245;
-	b=TjVzAzUIFgexjbrLVDagZsclUT/P+YhMwCwR7Fwe3Nz68+GlaQO2ScxnHrFlCTgKngw+
-	 LM1/owm5glDly4/Q5z00Qq0bRrLJWmmXAolpDk46AuSCQnTddb+ccpjFNNg2VIQ41zdkn
-	 F+fdshq4qp6VEBoJ/TftvMrZYt5+h6lL9Euu6I0yDHzUMuKuwdnU6SMSeyoSmnweV4E4Z
-	 Hr986Tz25zPwohY5RLy+ITU0eB7dAQZHTHo7aU58R0kSDWjjwuU9XMd97KdMWsF76Lby2
-	 MC2juar0CgK0IooywbFlS9LquzHx7ZTjf3sRi3eZ26jfSUsyJbHui74Kiv+nUK/XcAA==
+	t=1798016902;
+	b=o031d8vc5L1c2j4nfscZlaG5hhVwF6MOlfBbrwp9rBLE3WqrubuDrNgY2yFnP452lu0S
+	 oxxnV3EVNjIWhIB9V6eXw9V+Oz6EAnVIUggW4xQl+wU0RaZJEF6pUqFn5JHCF1jcOHJoj
+	 2O7leakUsyHtXnJcGEZK+YvGV04pZ1mUzxln6/QYoshwthI/LSTQngxUjIg2w4NTmi+ry
+	 2aJgPB7/ntUKi7aBbfcQEMyglrSqzagKAhA2Dc2M0eoCYBPM0poP7QVcLu4W6ETCXUEHt
+	 k6TU8oQ3tUWLY4eJgRGhxEU7HSYZWyc8StvNzUw1vozzhnk4DgbUCkeyEOXICzXLcrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798016245;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cEjEiLw34oHJq89UaYBFjENabqJDLtdL2eytzCU+C3k=;
-	b=f4s88cgONqNiIWY60fA/tID/1Z0fSAtCCyixtuSPaNu6e74UenjJ74kxYdvUPmhAnUXa
-	 PoUBWbY3Q8F+CtwDGKUzLCM2HgrM8LjegpWky29A5gmQyFZyBbZgCZ/bYzCpYSAEwTPgK
-	 GfWBGFurxUrptNGgw8uMHRENuos6+tPrODTaiB3ivLGPIl917llGqjmt+c5nBXNv6ZW09
-	 Y3mUBTxrRbQOSzwVET4Tf528HnlC8Rjb86TNBg7/kVV/noVWijnSPLoM3X/PMrYrpKnBL
-	 R0t+kX0EqGu9bmigTDY3p+IOBZpoiqvoPeAcPeiaaVeMtY6GUV5FgYB9T3+iWacN+bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798016902;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
+	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=juNNxAkFaez4fTaEHMb2+k1E3vgy0Wj/Tdo4CIzCj3M=;
+	b=eZZlIGsKp+N8EWpUKboP2uX8eFYuSPjkB3VT6QbOUF0MaRMKd/xNEkn1T27LfkNjlrMY
+	 JTClEt2JF45U7fuSnVQgN65GB1bnLdzI7kVpVjGLHxQxuwDLuh2fFm2M3yloZUVxOkHGi
+	 nhqeg6B1P6rug3Vatfm/9W7U9KwaCJSFr17li8LJY1PNtjWN0/7LDSRulzDhAVZK+x3w8
+	 eTdICDPChQFq7N3P+IpFvjbDxPQ3lTbTCLLFFwEINHNwCUvJmyCPVpZZoQBzVQBnvzG2m
+	 P53hg9N0cl0fD8VXiD6F0ldvre0ZtwnxeE/XBG3sbpGYnYdGGyfGOW2AXJldmORIgtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjgcE1Ha;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JXAaxvEm;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD58F606A31A;
-	Wed, 23 Dec 2026 08:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B67606A339
+	for <linux-rt-devel@lists.linux.dev>; Wed, 23 Dec 2026 09:08:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63B67606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjgcE1Ha
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22EBD1F000D9;
-	Wed, 23 Dec 2026 08:57:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798016245;
-	bh=cEjEiLw34oHJq89UaYBFjENabqJDLtdL2eytzCU+C3k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kjgcE1HaCE/uXxnG6l6mGRLdRVAUimITwmCwD9LZp/FWdQTgsEdQV4t1gSRXtgwbQ
-	 PgQvJfEp9Yn5yO3VnszxcOmUjS6FUCBqhReYLHp3CAKodnYNftEv1ZNO7cmWjqSHbG
-	 kkOsRUfESaok/yIFejHIbipg50XvGVSYChqtdhMZPCj8BuV4GOC2/ePjYaEGw43FwJ
-	 n5iAqoKEw0OwVfNH6DrPKbxhwk+DCak3XbPXqL71xfH+EhzhbBSYCmIdZAuYa8p5ed
-	 FSSwoNKcolagzqJcHgX2DpHnFpALzBQyQoGWNFBRQ3KKRzTySyQwm/2cH8aIzz/pRe
-	 rusHOaB+xw2ig==
-Date: Wed, 23 Dec 2026 09:57:22 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Nickolay Goppen <setotau@mainlining.org>
-Cc: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>, 
-	Frank Li <Frank.Li@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Andy Gross <agross@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, Sireesh Kodali <sireeshkodali1@gmail.com>
-Subject: Re: [PATCH v4 14/16] dt-bindings: net: qcom,ipa: add support for
- MSM8953, MSM8996 and SDM630
-Message-ID: <20261223-mottled-rugged-lobster-08add7@quoll>
-References: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
- <20261222-qcom-ipa2-support-v4-14-ac7b6601260d@mainlining.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JXAaxvEm
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 11F8E1A1BBC;
+	Wed, 23 Dec 2026 09:08:19 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C40AE6088F;
+	Wed, 23 Dec 2026 09:08:18 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 38771103C1255;
+	Wed, 23 Dec 2026 10:07:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798016895; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=juNNxAkFaez4fTaEHMb2+k1E3vgy0Wj/Tdo4CIzCj3M=;
+	b=JXAaxvEmP/wIHcffVwHePaY305rirwmeph3WfO/WtLBDegWnDdW0TDwO7ozTRtQMxFW0B1
+	DvKHSEPa3Y4CT4FnaXzyC+99X2GzSr1cUjajJ/DcEIg7B/W6fBJrkIrsJc6yMdZf9zlzbU
+	8QySUd/xyLXAy8kB33iwiWSNc7frB0Ig9PYnBp6uIEGoRW3x/EQnjADc4jQma/czarWgnW
+	ZJdin40IvrVPNkHs6PlU6VKS6Gj7JxMy4/yS6pB4BRDmrVWWiPd4Nl3tHzkgO3kQ45ED0X
+	/H2uf9SPBUH75FyZ+xINYdcrNSzJtXX/jKMmAfAU5HwNX7yVOS676JjOlVt1sQ==
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -66,64 +58,93 @@ List-Subscribe: <mailto:linux-rt-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261222-qcom-ipa2-support-v4-14-ac7b6601260d@mainlining.org>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 23 Dec 2026 10:07:49 +0100
+Message-Id: <DNRZSAP0MLKP.38R5US57DCIB5@bootlin.com>
+Cc: <linux-mips@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-rt-devel@lists.linux.dev>, <linux-perf-users@vger.kernel.org>,
+ <kvm@vger.kernel.org>, "Vladimir Kondratiev"
+ <vladimir.kondratiev@mobileye.com>, "Gregory CLEMENT"
+ <gregory.clement@bootlin.com>, =?utf-8?q?Beno=C3=AEt_Monin?=
+ <benoit.monin@bootlin.com>, "Tawfik Bayouk" <tawfik.bayouk@mobileye.com>,
+ "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>,
+ <stable+noautosel@kernel.org>
+To: "Florian Fainelli" <f.fainelli@gmail.com>, "Thomas Bogendoerfer"
+ <tsbogend@alpha.franken.de>, "Sebastian Andrzej Siewior"
+ <bigeasy@linutronix.de>, "Clark Williams" <clrkwllms@kernel.org>, "Steven
+ Rostedt" <rostedt@goodmis.org>, "Paul Burton" <paulburton@kernel.org>,
+ "James Hogan" <jhogan@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>,
+ "Ingo Molnar" <mingo@redhat.com>, "Arnaldo Carvalho de Melo"
+ <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Mark Rutland"
+ <mark.rutland@arm.com>, "Alexander Shishkin"
+ <alexander.shishkin@linux.intel.com>, "Jiri Olsa" <jolsa@kernel.org>, "Ian
+ Rogers" <irogers@google.com>, "Adrian Hunter" <adrian.hunter@intel.com>,
+ "James Clark" <james.clark@linaro.org>, "Dengcheng Zhu"
+ <dzhu@wavecomp.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, "Florian
+ Fainelli" <florian.fainelli@broadcom.com>, "Broadcom internal kernel review
+ list" <bcm-kernel-feedback-list@broadcom.com>, "Kevin Cernekee"
+ <cernekee@gmail.com>, "Jonas Gorski" <jonas.gorski@gmail.com>, "John
+ Crispin" <john@phrozen.org>, "Petr Cvek" <petrcvekcz@gmail.com>, "Jiaxun
+ Yang" <jiaxun.yang@flygoat.com>, "Wu Zhangjin" <wuzhangjin@gmail.com>,
+ "David Daney" <ddaney@caviumnetworks.com>, "Atsushi Nemoto"
+ <anemo@mba.ocn.ne.jp>, "Huacai Chen" <chenhuacai@kernel.org>, "Paolo
+ Bonzini" <pbonzini@redhat.com>, "Sanjay Lal" <sanjayl@kymasys.com>, "Kevin
+ Brodsky" <kevin.brodsky@arm.com>, "Alexander Gordeev"
+ <agordeev@linux.ibm.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Qi
+ Zheng" <qi.zheng@linux.dev>
+From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+Subject: Re: [PATCH 00/21] MIPS: add PREEMPT_RT support
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <9936c351-53f6-4b1a-a5e3-f4264c70a005@gmail.com>
+In-Reply-To: <9936c351-53f6-4b1a-a5e3-f4264c70a005@gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, Dec 22, 2026 at 05:43:28PM +0300, Nickolay Goppen wrote:
-> IPA v2.x (qcom,msm8953-ipa and qcom,sdm630-ipa are v2.6L,
-> qcom,msm8996-ipa is v2.5) differs from the GSI-based revisions: there
-> is no GSI, no SMP2P, and no GSI firmware to load.  The AP talks to the
-> BAM DMA controller (a separate qcom,bam-dma node) through
-> dmas/dma-names channels, and the IPA node has a single "ipa" interrupt
-> (the BAM DMA interrupt belongs to the bam-dma node).
-> 
-> Add a separate binding file for the v2.x revisions; the GSI-based
-> qcom,ipa.yaml needs no changes: its compatible enum does not include
-> the v2.x values, so the two schemas do not overlap, and the
-> GSI-based nodes keep all of their existing constraints.  The new file
-> describes:
-> 
-> - reg/reg-names: two regions, the IPA registers and the IPA shared
->   memory; there is no GSI register region.
-> 
-> - clocks/clock-names: the "core" clock.
-> 
-> - interrupts/interrupt-names: a single "ipa" interrupt.
+Hello Florian,
 
-All three above are pointless. Do not describe the code which you just
-added. Your commit msgs should be short, precise, yet informative.
+On Wed Dec 23, 2026 at 2:03 AM CET, Florian Fainelli wrote:
+> On 12/18/26 12:42, Th=C3=A9o Lebrun wrote:
+>> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
+>> They have clocked a few hours~days each, running part time with runtime
+>> checks (to detect bugs) and part time without (to measure latency).
+>>=20
+>> Cyclictest worst latency numbers are good, going from 12ms to 115=C2=B5s
+>> worst case on EyeQ5. EyeQ6H goes from 35ms to 190=C2=B5s. System workloa=
+d
+>> was a mix of idle / hackbench / mbw / iperf3 both ways.
+>>=20
+>>     # cyclictest -m -S -p90 -i200 -h400 -q -D600
+>>=20
+>> Please note that a good chunk of this series is not strictly required
+>> for *my usecase*. The goal was to make a read-through arch/mips/ and
+>> fix glaring issues. Hopefully others can test and report back; I can
+>> give pointers to anyone unfamiliar if needed.
+>>=20
+>> Below is a list of patches. A star means it is code I can run on my
+>> targets. The rest is all theoretical (because platform-specific code).
+>
+> I gave this series a spin on a MIPS creator CI20 (JZ47xx), Sibyte=20
+> (SB1250), Cobalt Qube2 (RM5250) and MTX-1 (Au1500) and there were a=20
+> number of fixes that had to be done to be able to enable PREEMPT_RT, I=20
+> could submit the platform specific ones. You probably need to take this=
+=20
+> on your patch series since they are not platform specific:
+>
+> MIPS: cacheinfo: Use the CPU passed to the cacheinfo callbacks
+> MIPS: mm: Read the CPU number with interrupts off in R4K TLB flushes
+>
+> https://github.com/ffainelli/linux/tree/mips-preempt-rt-fixes-upstream
 
-Prose from LLM is a strong no-go.
+I'm taking those two patches for V2 and ignored the rest.
 
-> 
-> - dmas/dma-names: required; the driver requests the BAM channels by
->   name.  The GSI-based revisions use GSI instead, and qcom,ipa.yaml
->   does not define dmas, so they cannot use it.
-> 
-> - iommus: optional at the top level; IPA v2.x can run without an IOMMU
->   (SMEM is then accessed by physical address).  SDM630 (qcom,sdm630-ipa)
->   connects the IPA to two SMMU context banks instead of one, so require
->   exactly two iommus entries for it, and at most one for
->   qcom,msm8953-ipa and qcom,msm8996-ipa.
-> 
-> - interconnects/interconnect-names: as in qcom,ipa.yaml.
-> 
-> - memory-region: optional; IPA v2.x has no GSI firmware, and the region
->   reserves IOVA space for the IPA system table window (a reserved-memory
->   node with an iommu-addresses property that keeps the DMA allocator
->   away from it), rather than holding firmware.
-> 
-> - dma-coherent: the standard property; IPA v2.x on hardware-coherent
->   SoCs uses it to make the IOMMU mappings cacheable.
-> 
-> additionalProperties: false keeps the properties that only the
-> GSI-based revisions use (qcom,qmp, qcom,smem-states,
+> Thanks for doing this work!
 
-Really, I am not going further. Please focus on efficient patches to
-avoid maintainers wasting time on unnecesssary obvious parts.
+Thanks for testing and the patches!
 
-Best regards,
-Krzysztof
+--
+Th=C3=A9o Lebrun, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
