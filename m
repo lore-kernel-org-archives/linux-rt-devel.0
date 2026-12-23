@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798037063;
-	b=npYDuoIM2hez+/iWck7wOWog+1x4RXiAF8VrOoz6dwyNEOh4MC3oWlrMw/7ymoS4PFYa
-	 JDEIZgF9a1/Zz7tqM9oOipMkQSN4ZnKBekd02vkmE+RHUrHlxy1aihmhFGZgHNTyA3/R3
-	 50geHlKswC+AT1j5L/yF0l6oWEZ6nvF4hF8k2Nwq0/my/OwAMnTRCVEaDPUN9HQnPo7fI
-	 qA5JM8LBq4gDMkQ7JHatCtEi3dcoXiSUNtqD72gdiV4djVhfj9Z7wskqnj1fAz9NsJF6K
-	 kKEuKJyPSMVzO4pZ9b44JpRldjiD6R7EV3XvHaG5CAkFV69CO/dW99NF5L1HC48+6LQ==
+	b=H+v0osWkQuB4qbrlS1gDjmlNEnk6Qk3vi+vF20Q/Wsu7bKAihbypsyPZQ2XK8TyTE7jx
+	 FSFJRXmdYkzfyRhxLO3HCLr4KvpWG9CE3z7QrM/IwUtBs2vTGEfvu4eO98KYAufyAbuIf
+	 xqDx/VjIu/GElPLDlBYIx/IQQCnlzE+IeOzlMjqMIl8f/S26TCEBGDKUhYa6tfUCfhMkK
+	 DHeoHpeVxV5Y2+vEQxpyc/uXfGGQHS9Ngo9VYbLlzHPrJRrirOev7PhBPW+Q8Csrn7NWZ
+	 XNH68DLEfXMkovThPiMyDmRNodVM6YjI57LmEoz79xSFX0wjqchtdAeVgL/GE+FXbLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798037063;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=rcsjRV5WpXsiCls0EPcjF0dptV3/90NL8STGKFWhhmc=;
-	b=NP/M2bRvhix9ssTg72CP294CYmcYfwZ+5GdjXfUyOsYTKHZaBxuB4A+wuchFHXBQF0pH
-	 vyxhz2dRHxz4XIVk3qYFhlAKhOln0DmP9OqoGLexKoojAzxbVh/WBvuW/vghKV1syqHBJ
-	 fp4LXPrcBFTYX+0o7aU8GsmJ1rnaw//iTOGkwwIxs3xzFbtaNP0BpFLeGeyR2YPLcRk23
-	 MGKRC4Bga2RjXamgf+NmyK05+1nFPcRHY6B9ZmzY7aj5dJc5oFiaUrv0/HFFo4VBZOl6/
-	 5P19jalkg4xxYaqzQEjt5UqyjpiM/OpfupTL33hbMiA9suY0jIvmPlJRLrYZljzZ66A==
+	bh=DlLOjjoW1C8uA89HQ2SRy9UgSm99bqNbnrwXuKO5TG4=;
+	b=RJlbESeJys1XyPzvHa78ZB8onl/mMcu7+xb2G+fZ1Vr12rkrvehVJ6nosl+fEEGLk7ws
+	 5hTTLNRvePH67VluNJ641YJEJlKUjRba/1/UkCnrdPuV3gxEVdzp8U3gMzSMbEmRNxhrY
+	 5SpHQXmWF6GuiAld6907eATgfYXpqkVGDbmSLQql1AXHq2AECFlAB1YWVtLjEoWbkYEGy
+	 lbwLxBFIhiArDrNQYq3I7uShSFJLmlvOije8EP1MjURBu2PgC70RDHYAWjfEOj3ZCZ9Au
+	 gHA6/qmuik/r8oPgLAy7YMeQeHAwbcTzMC5hwPq4K+e4/xG10L2/BHXr/qenwnDCLlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CieSx3Ba;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDbZmlMv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07340606A339;
-	Wed, 23 Dec 2026 14:44:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2250606A33E;
+	Wed, 23 Dec 2026 14:44:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CieSx3Ba
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 081661F000DB;
-	Wed, 23 Dec 2026 14:44:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDbZmlMv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 265B21F000D9;
+	Wed, 23 Dec 2026 14:44:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798037062;
-	bh=rcsjRV5WpXsiCls0EPcjF0dptV3/90NL8STGKFWhhmc=;
+	s=k20260515; t=1798037063;
+	bh=DlLOjjoW1C8uA89HQ2SRy9UgSm99bqNbnrwXuKO5TG4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CieSx3BaMyqqOk+0GFd4x+gaV5i29p0o5mJic3SgJXpzJe7TjjXfYuMmoS80/q7Gk
-	 Ttgv9lySIAxOHUE296Hap1arcnEPAnRmHuU3XfCRUXnVuP6stOA43WSIY68oZo3T0r
-	 VfJ+5QQb7UJid0XiZL84nvCIah1QWhgyRAO+xRjRfFU3L2FGSL6mEzbsG9R9jYJwZD
-	 Me1KIj4SgT9Kg/b+hwoAuiOA9r52sHAV4GmULa1TvPERSYkxiXYgZWbuoyjS4oA135
-	 tHWIMEy/YxD8URpW9vKKjJ1I7ZBcxxN0HPgQGOe1i9C/YXrxW+AeXXBqWxqWUpxDgp
-	 2LobSyLGynrBg==
-Message-ID: <sashiko-outbox-286299@kernel.org>
+	b=EDbZmlMvcF6vUXAwxjcWeGuBf5mp5Jh16wj7UvHX8pv7dyY8A3ftO+mjlYwO8aq6y
+	 dBZXvHAOUCGPOPhoFxOC9Uz9rfahE9mVN+VfsSLLiKOfNTi9AnQzYsuPmaEmPWZCPi
+	 vT/kkO/y8ALP49Bcbilwx5pgIfjtCLCOo68/KTq/GpxmSYl8urNB1wZkdBbCnULs0i
+	 yi2WIi75fipWSOyo8i3ujF3ddi7OHIiQ4t8Pvb/F4kq48/ALITvE0vRGCX5XVNlVhr
+	 X6vYuVlUteMFaGGl1JHZaKvtG40bIfFbG6SZqWfKQuj8SeGeRz8MEJiSY5Opbfnr6h
+	 PEV5RS5ujHZLw==
+Message-ID: <sashiko-outbox-286300@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 04/16] dmaengine: qcom: bam_dma: add a runtime
- configuration API
+Subject: Re: [PATCH v4 05/16] dmaengine: qcom: bam_dma: add a polling API
+ for completed descriptors
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261222-qcom-ipa2-support-v4-4-ac7b6601260d@mainlining.org>
+In-Reply-To: <20261222-qcom-ipa2-support-v4-5-ac7b6601260d@mainlining.org>
 References: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
- <20261222-qcom-ipa2-support-v4-4-ac7b6601260d@mainlining.org>
+ <20261222-qcom-ipa2-support-v4-5-ac7b6601260d@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,153 +61,102 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 14:44:21 +0000
+Date: Wed, 23 Dec 2026 14:44:22 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] dmaengine: bam_dma: bam_dma_set_config() breaks =3Dy/=3Dm and
-  channel scoping
-- [Low] dmaengine: bam_dma: dead config code in bam_reset() and BAM_CTRL
-  mismatch
+- [Medium] dmaengine: bam_dma: bam_dma_poll() skips queued transfers if
+  uninitialized
+- [Low] dmaengine: qcom: bam_dma: silent void bam_dma_poll() stub
+  contradicts comment
 --
 
-commit 1698f927f08ca89c11364965fe61bf0e013e7a54
+commit eca4c78a58116d2bdd8b79f2b511fee2b460d7e1
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-dmaengine: qcom: bam_dma: add a runtime configuration API
+dmaengine: qcom: bam_dma: add a polling API for completed descriptors
 
-This commit adds bam_dma_set_config() to let DMA clients configure BAM
-workaround bits, descriptor and event thresholds, and RX interrupt
-descriptors at runtime instead of through device tree.
+This commit refactors BAM channel descriptor retirement out of the IRQ
+handler into bam_chan_process_done_locked() and exports bam_dma_poll() so
+clients can poll for completed descriptors on BAM instances that do not
+raise completion interrupts.
 
 > diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
-> index d3db2c0978a87..8bab23c2481a2 100644
+> index 8bab23c2481a2..22d45e5774e01 100644
 > --- a/drivers/dma/qcom/bam_dma.c
 > +++ b/drivers/dma/qcom/bam_dma.c
+> @@ -947,75 +947,163 @@ static void bam_update_rx_result(struct bam_chan *=
+bchan,
 
 [ ... ]
 
-> @@ -467,16 +430,20 @@ static void bam_reset(struct bam_device *bdev)
->  	/* make sure previous stores are visible before enabling BAM */
->  	wmb();
-> =20
-> +	if (bdev->config.ctrl_clr)
-> +		val &=3D ~bdev->config.ctrl_clr;
+> +void bam_dma_poll(struct dma_chan *chan)
+> +{
+> +	struct bam_chan *bchan =3D to_bam_chan(chan);
+> +	struct bam_device *bdev =3D bchan->bdev;
+> +	unsigned long flags;
+> +	bool work;
+> +	int ret;
 > +
->  	/* enable bam */
->  	val |=3D BAM_EN;
->  	writel_relaxed(val, bam_addr(bdev, 0, BAM_CTRL));
-> =20
-> -	/* set descriptor threshold, start with 4 bytes */
-> -	writel_relaxed(DEFAULT_CNT_THRSHLD,
-> -			bam_addr(bdev, 0, BAM_DESC_CNT_TRSHLD));
-> +	/* set the descriptor count threshold */
-> +	writel_relaxed(bdev->config.desc_threshold ?: DEFAULT_CNT_THRSHLD,
-> +		       bam_addr(bdev, 0, BAM_DESC_CNT_TRSHLD));
-> =20
-> -	/* Enable default set of h/w workarounds, ie all except BAM_FULL_PIPE */
-> -	writel_relaxed(BAM_CNFG_BITS_DEFAULT, bam_addr(bdev, 0, BAM_CNFG_BITS));
-> +	/* Enable the workaround bits the client configured */
-> +	writel_relaxed(bdev->config.cnfg_bits ?: BAM_CNFG_BITS_DEFAULT,
-> +			bam_addr(bdev, 0, BAM_CNFG_BITS));
-
-[ ... ]
-
+> +	spin_lock_irqsave(&bchan->vc.lock, flags);
+> +
 > +	/*
-> +	 * The global registers belong to the remote execution
-> +	 * environment, and the hardware may be unpowered from the
-> +	 * AP's point of view (the clock is optional in that case).
+> +	 * Don't wake the device for a channel with neither descriptors in
+> +	 * flight nor transfers queued.
 > +	 */
-> +	if (bdev->controlled_remotely || bdev->powered_remotely)
-> +		return -EOPNOTSUPP;
+> +	work =3D bchan->initialized &&
+> +	       (!list_empty(&bchan->desc_list) ||
+> +		!list_empty(&bchan->vc.desc_issued));
+> +
+> +	spin_unlock_irqrestore(&bchan->vc.lock, flags);
+> +
+> +	if (!work)
+> +		return;
+
+[Severity: Medium]
+Can gating work on bchan->initialized strand queued transfers?
+
+If pm_runtime_get_sync() fails on the first bam_issue_pending() ->
+bam_start_dma() call before bam_chan_init_hw() runs, descriptors stay
+queued on bchan->vc.desc_issued with bchan->initialized still 0.  Later
+bam_dma_poll() calls then return early and never start them.
+
+Dropping the bchan->initialized check here would let bam_dma_poll() start
+those transfers, since an idle uninitialized channel already has both
+lists empty, bam_chan_process_done_locked() checks bchan->initialized,
+and bam_start_dma() initializes the hardware on demand.
 
 [ ... ]
-
-> +	val =3D readl_relaxed(bam_addr(bdev, 0, BAM_CTRL));
-> +	val &=3D ~bdev->config.ctrl_clr;
-> +	writel_relaxed(val, bam_addr(bdev, 0, BAM_CTRL));
-
-[Severity: Low]
-Can any of the bdev->config branches in bam_reset() actually be reached?
-
-bam_reset() is only called from bam_init() during probe (before the device =
-is
-registered, when bdev->config is always zero) and from bam_alloc_chan() when
-bdev->powered_remotely is set.  Because bam_dma_set_config() rejects
-powered_remotely instances with -EOPNOTSUPP, bdev->config is always zero at
-every bam_reset() call site.
-
-Also, bam_reset() reads BAM_CTRL before asserting BAM_SW_RST and writes back
-that pre-reset value after deasserting it, so the ctrl_clr mask operates on
-stale pre-reset bits rather than post-reset hardware defaults.  In
-bam_dma_set_config(), passing ctrl_clr =3D 0 only executes val &=3D ~0 and =
-never
-restores BAM_CTRL bits cleared by an earlier call, even though the kernel-d=
-oc
-states that zero fields keep the defaults.  Finally, the comment above the
-remote check conflates controlled_remotely with powered_remotely, since
-powered_remotely instances are still reset locally in bam_alloc_chan().
 
 > diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_ba=
 m_dma.h
-> index 97e136a8d59a4..b600078a6a3bd 100644
+> index b600078a6a3bd..9ce1ee288db61 100644
 > --- a/include/linux/dma/qcom_bam_dma.h
 > +++ b/include/linux/dma/qcom_bam_dma.h
 
 [ ... ]
 
-> +struct bam_dma_config {
-> +	u32 ctrl_clr;		/* BAM_DMA_CTRL_* workaround bits to clear */
-> +	u32 cnfg_bits;		/* BAM_CNFG_BITS value (0 =3D engine default) */
-> +	u32 desc_threshold;	/* BAM_DESC_CNT_TRSHLD (0 =3D engine default) */
-> +	u32 event_threshold;	/* per-pipe BAM_P_EVNT_GEN_TRSHLD (0 =3D hw defaul=
-t) */
-> +	bool rx_int_desc;	/* RX pipes use interrupt descriptors, not EOT */
-> +};
+> @@ -88,6 +90,8 @@ int bam_dma_set_config(struct dma_device *dma_dev,
+>   * requires the engine at runtime must have CONFIG_QCOM_BAM_DMA=3Dy;
+>   * otherwise the stubs report failure.
+>   */
+> +static inline void bam_dma_poll(struct dma_chan *chan) { }
 > +
-> +#if IS_REACHABLE(CONFIG_QCOM_BAM_DMA)
-> +int bam_dma_set_config(struct dma_device *dma_dev,
-> +		       const struct bam_dma_config *config);
-> +#else
-> +/*
-> + * The engine is not built, or is a module that built-in code cannot
-> + * link against: provide stubs so that clients treating BAM as an
-> + * optional transport still compile and link.  A built-in client that
-> + * requires the engine at runtime must have CONFIG_QCOM_BAM_DMA=3Dy;
-> + * otherwise the stubs report failure.
-> + */
-> +static inline int bam_dma_set_config(struct dma_device *dma_dev,
-> +				     const struct bam_dma_config *config)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +#endif
+>  static inline int bam_dma_set_config(struct dma_device *dma_dev,
+>  				     const struct bam_dma_config *config)
+>  {
 
-[Severity: Medium]
-Does exporting bam_dma_set_config() under IS_REACHABLE(CONFIG_QCOM_BAM_DMA)
-break built-in clients when QCOM_BAM_DMA is built as a module?
+[Severity: Low]
+Does the void bam_dma_poll() stub contradict the comment directly above
+it?
 
-Both CONFIG_QCOM_BAM_DMA and CONFIG_QCOM_IPA are tristate with no Kconfig
-dependency between them.  With CONFIG_QCOM_IPA=3Dy and CONFIG_QCOM_BAM_DMA=
-=3Dm,
-built-in IPA compiles against the -EOPNOTSUPP stub and fails probe at runti=
-me
-even after qcom_bam_dma.ko loads and hands out live DMA channels.
+The comment says the stubs report failure when CONFIG_QCOM_BAM_DMA is not
+reachable, which holds for bam_dma_set_config() (-EOPNOTSUPP), while
+bam_dma_poll() returns void and silently does nothing.
 
-When both are built as modules, calling an exported symbol also adds a hard
-module dependency on qcom_bam_dma even on GSI-only platforms.  In addition,
-taking a generic struct dma_device * with an unchecked container_of() bypas=
-ses
-dmaengine dispatch, and storing per-pipe event_threshold and per-channel
-rx_int_desc in controller-global bdev->config leaves them without per-chann=
-el
-scoping or teardown.
-
-Passing this configuration through dmaengine_slave_config() via
-peripheral_config and peripheral_size, as drivers/dma/qcom/gpi.c and
-drivers/dma/qcom/qcom_adm.c do, would work across all =3Dy/=3Dm combinations
-without hard module coupling or unchecked container_of() casts.
+A built-in client calling bam_dma_poll() without first checking
+bam_dma_set_config() when CONFIG_QCOM_BAM_DMA=3Dm would silently drop polls.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-qcom-ipa2-=
-support-v4-0-ac7b6601260d@mainlining.org?part=3D4
+support-v4-0-ac7b6601260d@mainlining.org?part=3D5
