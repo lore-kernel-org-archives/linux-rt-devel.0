@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996215;
-	b=MR6XwGcHemHUzN62dRJXe7rB1Hs+ceX+Mg52lLv+vVtmgaUfwSnkwaaohqob/K1VuwAI
-	 B5IeHejHhbHhGJ8Eb5+YxXtuS6X1sVdiPOP1Khn30x6kcYFJ839V4km9eLrK0ToKAo7ke
-	 8rwyAxwoKi93h2Uxr8V1wsWkLCK4iSUhBBr5veKiOX5GfLMCgBginWziy30DlW4JLK+Pm
-	 VPJ7V6W3gbXSxgcLBgM8sQC1StkERXF3MryAXKG5ymC/v3JcxiM3PkEY3wGOz48wtAA5k
-	 e6bjoS0WQzcruNHYGmk68VLfjbmJ8t4tR0QTutLDW1m+eIzlNTcf/7NlulUaEhx/asg==
+	t=1797996221;
+	b=HqlfFr1k7Ph9BBfzx+exQlIDxfFZVT4K3oStnx6wuHqBtYPD5iOAdlZ4da2gWAAMZFWJ
+	 rwZx2JkkABfGATDr1Zr+VYUdDfGgcIzuTjTe711o7kmMYAidCy1xjcfU7HaVZb50CtKAL
+	 nE5Kz8xy+7MMMIjyehatKThnpw0xozzsKmiSIjGbB6D0D6cPKk600WuYIWZtDhSaJhkHt
+	 DQDJgYuVi7BLXV481/EpgLmKP/V0aaWLVslPRp8EMGws3SOTMK02EbkMkrhTBNwmgiBfC
+	 AKhxDAIHT1UMMlOthsqPXP9RuFpcOCMmulIE3y+eXKhmQa9i6HWT3B49dAFQvo2amzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996221;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NejvJ69xHO8njqPW5BWGLSLmB4KK2KPRItTmuGFn/R8=;
-	b=d8A2XpyKO/al8cvMwQnGMZN5ySRbIeXrqnoAiJTl3wXO4830nnFyA8X4AZyG1i8BmWPT
-	 ClYwP3beApwj+yzpf4wXatHwQk+c4VNEWCIkbrQfn3PpuI29XYSoQM88e7Q5WPNOxYyRr
-	 UEJ+NmuLcrTWve+2dcf+HpUcerB+ct9OzoN4RdCxCW06sgQVoThpui4b2KdM5XY2D4Xcr
-	 HnWocQ/55ucpW8EtbNsHtfBfjAuKDSPgzSGtHVDDuUiSQakHr2+CqiyiDlg0m2POl6roZ
-	 Yvpts9ADEyTSd/Fz0COXZiDZ8sj6DV1hrtxAva9pedxumHsC71bwR+wHiIFBhkPFzyA==
+	bh=yCjvGjCh6seYEN0K3ftXlZ0g9avYJaZcqneTijwW2+4=;
+	b=DAeJqtifuoZT3OOuaugRSJUPyDXXD5MJXrwwmckmAGYwUt0SZl5BLnsVEERULeU+FM79
+	 m7AS9IXqZRalPo3V9jrx9cUhsA3L7LCp8ZBpEIhGRfPQGEVoHR5XS3Y7XNDhUTatdMb/6
+	 s99h+5uhufYe+1cp+dIZ80nMaZ0oSPFmjy8FgoaU1zAW8+9nlBYuzxTlloTx4deeJAlC2
+	 xKexDB3Xqtd3E4udn2dyzLry8hPrWnvffOuIhXEI+BIperZu58z1UCE/hVabz6ZcCvOpR
+	 8LP7i4QWayDI/2imNanzfeXgOupuZkzYUktoOJOB6kEGH4SPNJmglcytoIVw8RdlpAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0BiUCxMi;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RPMKeoEl;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64666606A31A
-	for <linux-rt-devel@lists.linux.dev>; Wed, 23 Dec 2026 03:23:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64666606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF446606A31A
+	for <linux-rt-devel@lists.linux.dev>; Wed, 23 Dec 2026 03:23:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF446606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0BiUCxMi
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so739176f8f.2
-        for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 19:23:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RPMKeoEl
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so739189f8f.2
+        for <linux-rt-devel@lists.linux.dev>; Tue, 22 Dec 2026 19:23:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797996214; x=1798601014; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797996219; x=1798601019; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NejvJ69xHO8njqPW5BWGLSLmB4KK2KPRItTmuGFn/R8=;
-        b=0BiUCxMigVA5rvBHJaO7EKkSkaVF7WXTqsRjdTSIB1iNSjvQpigqB2De30VDOnvB7K
-         /jXfy55DdmSYQwJX+GVPFO980kUPc2VwDzyemk0w3cg1OA+4hfUqoW8MUkO450rCkjCT
-         nDQjljLP78oQxZ6C/yHdZ92vL+LUf5TYjrUayFqOcYDZG4rkcy/zQpaMMaXjfBa9qpUq
-         QFyhNVOyd4ajO5u8083URc/9LYjL7NSk0jYmwGK3GCQ0naeSgmdF4fZBwRHiSFmwMrFG
-         00WIiwtdX8eAcfSX/ZkcLwvxwGTBa0Cq6nmeKFBrHTCpmdrCPRH8+IbrF7IhMfvZln/p
-         VReg==
+        bh=yCjvGjCh6seYEN0K3ftXlZ0g9avYJaZcqneTijwW2+4=;
+        b=RPMKeoEl1eZUE00fyfuksWvN+dyI4gwClW38VyZ4/d9inKkoBF5AN+g49W5mGTLYGC
+         SwzHOKhmI9yADF/4zp44Zx/jywaM21dogwx4ERArkZ+KT1AY81LGDM2wgyc62GZRgfWP
+         0jQNCBcwoCkRLDCI9iuML85g2HdIVh1g1OHmIcrqZNXg+6tULGEqNdcfz7Q3CP4N13Qg
+         ZKPIN6hxDnFWMM0fkvv0nm3y/EexfXz7f8NlBPKaRRFhVRRlpkv7pgnRuM6zs9fD9Kdn
+         /RWyPYFsM8cGtCMGriP7e6KfJ93dW4JtHaUiMmfzlJn8fseqxPo0z3YWACKWicr8QjW1
+         vmog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797996214; x=1798601014;
+        d=1e100.net; s=20260707; t=1797996219; x=1798601019;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NejvJ69xHO8njqPW5BWGLSLmB4KK2KPRItTmuGFn/R8=;
-        b=2NeOeiEtogNtMPq9izuG//seQoizVpLWq6kMHeZzWeQvBpku6EYfdrjJwDK6anSR1y
-         qAK6KkEAxQMtWV+cYttGGgIfiirfx9RQqAMQ0/rGVBW+3mQJeZJA8njDCUfaF6jhGoFB
-         3eUBUX8cDdh1lfF2rhDrtr9TqFAXJsxxkAmsYRBBwf9Vhgj4eJQXm75IbxoQ/vOU9rV9
-         DHH9j0OR0VT65UonVyTuzHWsya7cYsdTpByB1vAqi75sTkobfRdhHrpeueZaYVgmi+B3
-         aMXAmJnnU/Q0MScQzDx07Q7Wts6M6Wt8G9SThGEdBnOfJz+FmltIw138gkO35iVWn3aK
-         ChaA==
-X-Forwarded-Encrypted: i=1; AL+hErGIjSpegTWeOrXdB1Z7ADAyLeKXLmayDS+eGX3PFfQw4jKeu9aGCP/StHZ2HC3n1lYKY7Pzj6PAY1MGtcOTOQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHRrbQptuxqWBC6j9OiaGeZm6N4f4zujgY7vasQDHFCOevHaMhE
-	qCzApuaMvormR5Z9yztpx6Gi938fNO9H93kjEWSDAZZ+hgro9eGS+Tc3
-X-Gm-Gg: AZFdTZfwo3KrgeqqBOoz9Ct4dG7NSmYPtAfCGB0gpXGaDNUgeYS1FMDUpRcshGoZwkm
-	9Z7YHFQ0+E3+1r1zdF6maXYAJuFVqaCmaqp3+TADSTh/Mg0YB4SDT8/QcsmqMi/XdGRaeGokzpu
-	1/t5EYxqPv2mUSPD4z7xt6oZWdYDCEwT1Ax+OFnrVsWIsHzebCCGSrpsUPvuiCDX5WpMupqCRat
-	85AYpqDOW4zpNlfDYMRbPFs845HJyENp7tic3RniBLQxdleuq+mpluIF0rdnw9HjGkQUtCQ5C3k
-	SSti5G5ZdpRxsoqn6I6RJpjd1wCST5L5olVx7gM6h/dy17a9uoi+luO61YymEHsFbnlPSwK231n
-	gQ+cBapcWNVAhjF1T0lka/81l5BFUPa+dMP0ZI9/ZD6NNtNrnwrYiUjqa/gzpsVa2SdVA7enn/P
-	aG+XRmtW7ba3OQl4aLshs0ngVPgfCUQR5U0C1GPZp9UiMtp+nMMaLMy8lA+9gRsp3Bp7zxNX8hv
-	OghkluFUmZxIYg3jm/BTQQbffrjpJjKzI5GodCn8uyPM00sG3pMt472oeWmzBMJd9M7lqYJMd7U
-	O9ErDZ5ddA7TnUUC3DAUMcZVh/KeaulesBWxK9x2FJ/Lun9sUf2oRHUqTgz7
-X-Received: by 2002:a05:6000:2903:b0:4ef:f233:bfaf with SMTP id ffacd0b85a97d-4effe7bda26mr6954622f8f.30.1797996213825;
-        Tue, 22 Dec 2026 19:23:33 -0800 (PST)
+        bh=yCjvGjCh6seYEN0K3ftXlZ0g9avYJaZcqneTijwW2+4=;
+        b=wJ1ncdlEHWxuqsttAvwln7XW1atu9d8QbfyB06eXRsfEyK+2GNZ7GtXA+xVPmcluuc
+         tUt3jhgav2oDmkA56YF0S9dHoTjnD8QBgGwsaqm+9926XJiER3xR5yQUhMyHe97dHowh
+         +lSDoIQJWGKbWKe2qJMVXs8DN0JROsmc4Jnl/sKw2qkKrD/P3HJAGcdHfXeiy4sDWA96
+         07TPdOdl7IPEEre/E9L57f3P15BOB3K5SWe5yRVjzrzpqPwCTxbEWP1cxbIlzggR+GGp
+         HimgF0vtIB6yBWmKpTKAUbPaWwfJYhAUgelFlLQjCXiK3Ju2JXB2BTDWmG18w/vZdCUE
+         0MAg==
+X-Forwarded-Encrypted: i=1; AL+hErEZAEGBb2tx+7LnLjhBV/B8dXJtjuG3h0Ch5mXc6wZ4HIy6ypi7WYN+WieaQlzeqNTLgT+SISVzC+jN3f/93w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFHkpAcWuq1lq2v0/ZorjLVMDXY1vnFTXPkwfqH/0cDAu8pR8r/
+	kDG3lnEiP7a15L5dZdgio2hmHY3qmO/Xw/HH+Wl/RNbQzmARKvT3fXK3
+X-Gm-Gg: AZFdTZcXY0IX8ct9rJDVq/6Qs2F4Hs78ZMj3s02hX/XyynmzkLbJVsgNh3as+Qq1qCa
+	64fAWTJfV9wsRKOL0GfPCIbCbYD3+++e+HmGTVXOwUYqmZIIIIz+kOn23dkUYmpbhCzHoZIvX0x
+	yGVFoTY2M0o7SRrc1WfIYJy8sP5K3JAs9EQoSjD4lEQj68LX3IaaKAg/UtXSck3+6b44NkqUQNQ
+	dGyDQ4Vbt61Eighp3oFXlIJ3z3kBMKx8nGztq0e1lWgwfn8Hiz4fEyYU2cosJ/UYbFPd/+Q0/4p
+	2/FGjQOy96V8/dEl053Kfv7Y3PI+eqHwAAocDAtJi7uu0/LrpLsTJVyie7TRoPbKWTzqZs6GbYH
+	h6S+Pf5kz1jjdqptXkHaeMoHb6fR3K+R6dy1X5fYXzLmkeh5VvL3I0P0DG7372KUDY1Rm0l7cRP
+	UNxv1FNBZqrnrss/1drl2HBCWmDWeUpy5FHMyNaCUC7uFcy6kmrUd3iZaZdat7Kbum4aumbAPuV
+	Df8UdFqr6eG6CErICg8rkJ44KK4nEgYTiLx/hBuSOG9ob/UXbqqmGInIKea7UfGwXbD5+txvZGq
+	EUFtjIIn1As8cny1tfso+/igiAU1FxfRcL/GB5VJXCS8O7ICKCTI6V6nGRhR
+X-Received: by 2002:a05:6000:1887:b0:4eb:d1b:e52a with SMTP id ffacd0b85a97d-4effb7972admr7617501f8f.6.1797996219172;
+        Tue, 22 Dec 2026 19:23:39 -0800 (PST)
 Received: from shan-YTG-XXX.. ([191.40.27.22])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm1330037f8f.11.2026.12.22.19.23.29
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm1330037f8f.11.2026.12.22.19.23.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:23:33 -0800 (PST)
+        Tue, 22 Dec 2026 19:23:38 -0800 (PST)
 From: ShanShanZhang <shanshanzhang711@gmail.com>
 To: ulfh@kernel.org
 Cc: neil.armstrong@linaro.org,
@@ -94,9 +94,9 @@ Cc: neil.armstrong@linaro.org,
 	linux-rt-devel@lists.linux.dev,
 	baijiaju1990@gmail.com,
 	ShanShanZhang <shanshanzhang711@gmail.com>
-Subject: [PATCH v3 1/2] mmc: meson-mx-sdio: Serialize IRQ and timeout completion
-Date: Wed, 23 Dec 2026 11:23:06 +0800
-Message-ID: <c108230bb8cab6b57146a66059f93e3d60230f3f.1797996154.git.shanshanzhang711@gmail.com>
+Subject: [PATCH v3 2/2] mmc: meson-mx-sdio: Handle command IRQs in the IRQ thread
+Date: Wed, 23 Dec 2026 11:23:07 +0800
+Message-ID: <45cc385e0f4acb0495ead182cdf197e64780acda.1797996154.git.shanshanzhang711@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1797996154.git.shanshanzhang711@gmail.com>
 References: <cover.1797996154.git.shanshanzhang711@gmail.com>
@@ -111,234 +111,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The IRQ thread reads host->cmd before calling timer_delete_sync().
-If the timeout callback is already running, it can complete the
-request and clear host->cmd while the thread waits. The thread
-then continues processing a command whose request has completed.
+The primary IRQ handler takes irq_lock and accesses an MMIO
+regmap protected by its own lock. Both are spinlock_t locks,
+which can sleep on PREEMPT_RT. Since the driver requests
+IRQF_ONESHOT, the IRQ core does not force-thread this primary
+handler on PREEMPT_RT, and those accesses remain in hard IRQ
+context.
 
-The driver also arms the timer after dropping irq_lock. A fast
-IRQ can complete the command before its timer has been armed,
-leaving the timer armed after completion.
+Use the default primary handler to wake the IRQ thread and keep
+IRQF_ONESHOT. Move status reads, response reads and interrupt
+acknowledgment into the IRQ thread, removing the command handoff
+between handlers. The IRQ thread still reads the response before
+acknowledging the interrupt and synchronizes with the timer
+before starting the next command.
 
-Have the primary IRQ handler and the timeout callback take and
-clear host->cmd under irq_lock, so only one can process the
-command. The primary handler passes the command it takes to the
-IRQ thread. If the IRQ took the command, the timeout callback
-returns without disabling the command interrupt.
-
-Arm the timer after writing SEND and before releasing irq_lock.
-In the IRQ thread, call timer_delete_sync() after releasing
-irq_lock so a running timeout callback can finish.
+Found by static analysis. No runtime trace is available.
 
 Fixes: ed80a13bb4c4 ("mmc: meson-mx-sdio: Add a driver for the Amlogic Meson8 and Meson8b SoCs")
+Fixes: 59472e8c2943 ("mmc: meson-mx-sdio: Switch to regmap for register access")
 Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
 ---
- drivers/mmc/host/meson-mx-sdio.c | 94 ++++++++++++++++----------------
- 1 file changed, 48 insertions(+), 46 deletions(-)
+ drivers/mmc/host/meson-mx-sdio.c | 29 ++++++-----------------------
+ 1 file changed, 6 insertions(+), 23 deletions(-)
 
 diff --git a/drivers/mmc/host/meson-mx-sdio.c b/drivers/mmc/host/meson-mx-sdio.c
-index bef5e843f449..1ee0d28db100 100644
+index 1ee0d28db100..83ae13106092 100644
 --- a/drivers/mmc/host/meson-mx-sdio.c
 +++ b/drivers/mmc/host/meson-mx-sdio.c
-@@ -119,6 +119,7 @@ struct meson_mx_mmc_host {
+@@ -119,7 +119,6 @@ struct meson_mx_mmc_host {
  
  	struct mmc_request		*mrq;
  	struct mmc_command		*cmd;
-+	struct mmc_command		*irq_cmd;
+-	struct mmc_command		*irq_cmd;
  	int				error;
  };
  
-@@ -148,8 +149,6 @@ static void meson_mx_mmc_start_cmd(struct mmc_host *mmc,
- 	unsigned long irqflags, timeout;
- 	u32 send = 0, ext = 0;
- 
--	host->cmd = cmd;
--
- 	if (cmd->busy_timeout)
- 		timeout = msecs_to_jiffies(cmd->busy_timeout);
- 	else
-@@ -202,6 +201,7 @@ static void meson_mx_mmc_start_cmd(struct mmc_host *mmc,
- 			   (0x40 | cmd->opcode));
- 
- 	spin_lock_irqsave(&host->irq_lock, irqflags);
-+	host->cmd = cmd;
- 
- 	regmap_update_bits(host->regmap, MESON_MX_SDIO_MULT,
- 			   MESON_MX_SDIO_MULT_PORT_SEL_MASK | BIT(31),
-@@ -219,23 +219,22 @@ static void meson_mx_mmc_start_cmd(struct mmc_host *mmc,
- 	regmap_write(host->regmap, MESON_MX_SDIO_ARGU, cmd->arg);
- 	regmap_write(host->regmap, MESON_MX_SDIO_EXT, ext);
- 	regmap_write(host->regmap, MESON_MX_SDIO_SEND, send);
-+	mod_timer(&host->cmd_timeout, jiffies + timeout);
- 
- 	spin_unlock_irqrestore(&host->irq_lock, irqflags);
--
--	mod_timer(&host->cmd_timeout, jiffies + timeout);
- }
- 
--static void meson_mx_mmc_request_done(struct meson_mx_mmc_host *host)
-+static void meson_mx_mmc_request_done(struct meson_mx_mmc_host *host,
-+				      struct mmc_command *cmd)
- {
- 	struct mmc_request *mrq;
- 
- 	mrq = host->mrq;
- 
--	if (host->cmd->error)
-+	if (cmd->error)
- 		meson_mx_mmc_soft_reset(host);
- 
- 	host->mrq = NULL;
--	host->cmd = NULL;
- 
- 	mmc_request_done(host->mmc, mrq);
- }
-@@ -371,19 +370,20 @@ static void meson_mx_mmc_read_response(struct mmc_host *mmc,
- 	}
- }
- 
--static irqreturn_t meson_mx_mmc_process_cmd_irq(struct meson_mx_mmc_host *host,
--						u32 irqs, u32 send)
-+/* Claim the command for either IRQ processing or timeout handling. */
-+static struct mmc_command *meson_mx_mmc_take_cmd(struct meson_mx_mmc_host *host)
- {
- 	struct mmc_command *cmd = host->cmd;
- 
--	/*
--	 * NOTE: even though it shouldn't happen we sometimes get command
--	 * interrupts twice (at least this is what it looks like). Ideally
--	 * we find out why this happens and warn here as soon as it occurs.
--	 */
--	if (!cmd)
--		return IRQ_HANDLED;
-+	lockdep_assert_held(&host->irq_lock);
-+	host->cmd = NULL;
-+
-+	return cmd;
-+}
- 
-+static void meson_mx_mmc_process_cmd_irq(struct meson_mx_mmc_host *host,
-+					 struct mmc_command *cmd, u32 irqs, u32 send)
-+{
- 	cmd->error = 0;
- 	meson_mx_mmc_read_response(host->mmc, cmd);
- 
-@@ -396,40 +396,46 @@ static irqreturn_t meson_mx_mmc_process_cmd_irq(struct meson_mx_mmc_host *host,
- 		      (send & MESON_MX_SDIO_SEND_RESP_WITHOUT_CRC7)))
- 			cmd->error = -EILSEQ;
- 	}
--
--	return IRQ_WAKE_THREAD;
- }
- 
+@@ -401,38 +400,23 @@ static void meson_mx_mmc_process_cmd_irq(struct meson_mx_mmc_host *host,
  static irqreturn_t meson_mx_mmc_irq(int irq, void *data)
  {
--	struct meson_mx_mmc_host *host = (void *) data;
-+	struct meson_mx_mmc_host *host = data;
-+	struct mmc_command *cmd = NULL;
+ 	struct meson_mx_mmc_host *host = data;
+-	struct mmc_command *cmd = NULL;
++	struct mmc_command *cmd = NULL, *next_cmd;
++	unsigned long flags;
  	u32 irqs, send;
--	irqreturn_t ret;
  
- 	spin_lock(&host->irq_lock);
+-	spin_lock(&host->irq_lock);
++	spin_lock_irqsave(&host->irq_lock, flags);
  
  	regmap_read(host->regmap, MESON_MX_SDIO_IRQS, &irqs);
  	regmap_read(host->regmap, MESON_MX_SDIO_SEND, &send);
  
--	if (irqs & MESON_MX_SDIO_IRQS_CMD_INT)
--		ret = meson_mx_mmc_process_cmd_irq(host, irqs, send);
--	else
--		ret = IRQ_HANDLED;
-+	if (irqs & MESON_MX_SDIO_IRQS_CMD_INT) {
-+		cmd = meson_mx_mmc_take_cmd(host);
-+		if (cmd) {
-+			meson_mx_mmc_process_cmd_irq(host, cmd, irqs, send);
-+			host->irq_cmd = cmd;
-+		}
-+	}
+ 	if (irqs & MESON_MX_SDIO_IRQS_CMD_INT) {
+ 		cmd = meson_mx_mmc_take_cmd(host);
+-		if (cmd) {
++		if (cmd)
+ 			meson_mx_mmc_process_cmd_irq(host, cmd, irqs, send);
+-			host->irq_cmd = cmd;
+-		}
+ 	}
  
--	/* finally ACK all pending interrupts */
-+	/* ACK pending interrupts even for a duplicate command interrupt. */
+ 	/* ACK pending interrupts even for a duplicate command interrupt. */
  	regmap_write(host->regmap, MESON_MX_SDIO_IRQS, irqs);
+-	spin_unlock(&host->irq_lock);
 -
- 	spin_unlock(&host->irq_lock);
- 
--	return ret;
-+	return cmd ? IRQ_WAKE_THREAD : IRQ_HANDLED;
- }
- 
--static irqreturn_t meson_mx_mmc_irq_thread(int irq, void *irq_data)
-+static irqreturn_t meson_mx_mmc_irq_thread(int irq, void *data)
- {
--	struct meson_mx_mmc_host *host = (void *) irq_data;
--	struct mmc_command *cmd = host->cmd, *next_cmd;
-+	struct meson_mx_mmc_host *host = data;
-+	struct mmc_command *cmd, *next_cmd;
-+	unsigned long flags;
- 
--	if (WARN_ON(!cmd))
-+	spin_lock_irqsave(&host->irq_lock, flags);
-+	cmd = host->irq_cmd;
-+	host->irq_cmd = NULL;
-+	spin_unlock_irqrestore(&host->irq_lock, flags);
-+
-+	if (!cmd)
- 		return IRQ_HANDLED;
- 
- 	timer_delete_sync(&host->cmd_timeout);
-@@ -445,7 +451,7 @@ static irqreturn_t meson_mx_mmc_irq_thread(int irq, void *irq_data)
- 	if (next_cmd)
- 		meson_mx_mmc_start_cmd(host->mmc, next_cmd);
- 	else
--		meson_mx_mmc_request_done(host);
-+		meson_mx_mmc_request_done(host, cmd);
- 
- 	return IRQ_HANDLED;
- }
-@@ -454,34 +460,30 @@ static void meson_mx_mmc_timeout(struct timer_list *t)
- {
- 	struct meson_mx_mmc_host *host = timer_container_of(host, t,
- 							    cmd_timeout);
-+	struct mmc_command *cmd;
- 	unsigned long irqflags;
- 	u32 irqs, argu;
- 
- 	spin_lock_irqsave(&host->irq_lock, irqflags);
-+	cmd = meson_mx_mmc_take_cmd(host);
-+	if (!cmd) {
-+		spin_unlock_irqrestore(&host->irq_lock, irqflags);
-+		return;
-+	}
- 
--	/* disable the CMD interrupt */
- 	regmap_clear_bits(host->regmap, MESON_MX_SDIO_IRQC,
- 			  MESON_MX_SDIO_IRQC_ARC_CMD_INT_EN);
+-	return cmd ? IRQ_WAKE_THREAD : IRQ_HANDLED;
+-}
 -
--	spin_unlock_irqrestore(&host->irq_lock, irqflags);
+-static irqreturn_t meson_mx_mmc_irq_thread(int irq, void *data)
+-{
+-	struct meson_mx_mmc_host *host = data;
+-	struct mmc_command *cmd, *next_cmd;
+-	unsigned long flags;
 -
--	/*
--	 * skip the timeout handling if the interrupt handler already processed
--	 * the command.
--	 */
--	if (!host->cmd)
--		return;
--
- 	regmap_read(host->regmap, MESON_MX_SDIO_IRQS, &irqs);
- 	regmap_read(host->regmap, MESON_MX_SDIO_ARGU, &argu);
-+	spin_unlock_irqrestore(&host->irq_lock, irqflags);
+-	spin_lock_irqsave(&host->irq_lock, flags);
+-	cmd = host->irq_cmd;
+-	host->irq_cmd = NULL;
+ 	spin_unlock_irqrestore(&host->irq_lock, flags);
  
- 	dev_dbg(mmc_dev(host->mmc),
- 		"Timeout on CMD%u (IRQS = 0x%08x, ARGU = 0x%08x)\n",
--		host->cmd->opcode, irqs, argu);
-+		cmd->opcode, irqs, argu);
+ 	if (!cmd)
+@@ -681,9 +665,8 @@ static int meson_mx_mmc_probe(struct platform_device *pdev)
+ 		goto error_unregister_slot_pdev;
+ 	}
  
--	host->cmd->error = -ETIMEDOUT;
-+	cmd->error = -ETIMEDOUT;
- 
--	meson_mx_mmc_request_done(host);
-+	meson_mx_mmc_request_done(host, cmd);
- }
- 
- static struct mmc_host_ops meson_mx_mmc_ops = {
+-	ret = devm_request_threaded_irq(host->controller_dev, irq,
+-					meson_mx_mmc_irq,
+-					meson_mx_mmc_irq_thread, IRQF_ONESHOT,
++	ret = devm_request_threaded_irq(host->controller_dev, irq, NULL,
++					meson_mx_mmc_irq, IRQF_ONESHOT,
+ 					NULL, host);
+ 	if (ret)
+ 		goto error_unregister_slot_pdev;
 -- 
 2.43.0
 
