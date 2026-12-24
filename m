@@ -1,101 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.214.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798053377;
-	b=Mu+Bcsn0g4IRQ603opVaRuUP/veMT1gVL7kFpUn6NDou9puaSqqYY9Cu752jkikEIxji
-	 0x67/NPGTjh5WSV4QC1P3h9wxrFITtck675OZb3bq6tYbCy7zPVTNnns3B8gjIk5pp2GC
-	 ZMoIezYLju7+Y4mX0qeLVl0tAfLcJi+NYqIS9AT30RPJ48OPjEg4FwFge7N+L5oL+NSDz
-	 wji4AINFS2jf4YQNTRw7ugKbP0ePwyFpUkIf6tGlPmC6+be41xH6j5yNAtgRb0vM2+9/M
-	 AJGoa2zxUOzJCUniDCr6RMVujtdA1VGy+AYpmjbL1HfA4caYAL2bO+D+IQHjrc6chOQ==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798101520;
+	b=oQWcDghmWc8BxvXlwYru2/F9bGKHFLZRUUpeJr4YWkBDAj+ByIyvL2Av44mGxDRDKQWl
+	 XCxPvOSb0DdCGpCpYRnP1jYRFpPrb7c8Y2I/KM0LeY2PvsIlBzREY6m5FF2y4NIBp5RDh
+	 LWztELUr2DNuQtGKnUloDBy6hhqhcer9SvrJBuoYA/4mTMSGewlavuSflGMxw1ZHi85Sj
+	 PFzu55edpE71AfSoZn6ZAkZsawmswLayeg9nc4ftCD551niOJp0ECqBxhbbgtLKAGm2M0
+	 nRYxMgcw+6n8WLiAjPm1rHjvtiYDsXHolPby0EA7wu7GStQ9K8Lt3klYYAUsH8RVIvQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798053377;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rP+gbDqi73YQS5wwQiHM0Ne7v12WtrwCy1+OmvEOK5U=;
-	b=LG/QThv5janyoo1aPq4/bAb1rbLEYczXsXDg/oYh2LF/j16F2WihaBX6gMt8arAJEZUE
-	 VlN2dVh4/Xt2WBHyzza+zAT7lkEaOGSibXCbQZt0D1VhPPqHvHRRcLiArD89oMHDPFjn2
-	 KDFxSnO52BGj2cZEEeEkxVygEWBtkoYFCSmLc+9iRgcHK410ABx6WSmH5qmUiOtfzxDF6
-	 9JJoqSzxFx4jKBxyvJ7CaodsHPCYz9zhVB51uZpoC5ovUW3TX0NgVuew6utHdVV5wuloW
-	 UdjTe77sKOy7NQ0ZD/zgzWYpJegrBNB4CeqlyqrELXCXERfbFOoNpTJ87WZ7FYCVS2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798101520;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=j0X8waA5fhkT2BqjATniuBwbdr/fREVSvpemyOV8nWg=;
+	b=SULMn3YjqLjKEh+sZM5Qy6fWL+xa+jfHBkcHK71KKp7EAt/ZmDjY+7eZXB3GVHC6s23G
+	 8533cz3ogDoVubUnMCQcHKo0kWULP9JVkDW2Lh9l1JJAfY9xztJvCMKdlPfkvvkuFcraI
+	 n13rQ7AJEuuE6QU/Pq5gf0WVjzmRMw9d7y9zgz9H0dsm47HstrAfJPVAaC6dzg3gmWFjD
+	 ndX+gZ/22evSDqDrfcf4socuz6OFJ4puovfMwUGEiZOQ7EAB+GMs01rKpqc1uCedn2nk+
+	 sz+VtlSRxzirheeMyzYEbqd+Qe5wyjarXqs67Mz2JtrHXtx2C2taOP05zd7UYid3UGA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hGimtMv3;
-	arc=fail smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=aem8DwLI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.3
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012003.outbound.protection.outlook.com [52.101.66.3])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97714606A31A
-	for <linux-rt-devel@lists.linux.dev>; Wed, 23 Dec 2026 19:16:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97714606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C0B9606A324;
+	Thu, 24 Dec 2026 08:38:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C0B9606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hGimtMv3
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f7763c26e0so8889855ad.0
-        for <linux-rt-devel@lists.linux.dev>; Wed, 23 Dec 2026 11:16:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798053376; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Q8m2pPlKN8+okenCVs1njg+7FNbLdDilBL3Sp9u2MoCgg4p9NCwHisqu1c5MmEkkU6
-         9+6/WAcqB/jTrxEoYpD7eqxPykDqjm80vTQmblzWBvQgdRvYYxcqr0pQfhqJRarJbhWR
-         aUG+9xZrOP25S/eBDKw0wp/fsCpeEHJumpmJ2y8LoC+1KUvdoHn7q28YmEU9WAcIfguz
-         tyDT29zzoRSTW2S8w2Xu/eiYWKwc7bmLKYpjfEjHXRUx9hGn6bV7FGX4IhbiEWsRYR7n
-         SLcX/m3AEd0OSvM7Hxfaj+K4mPjquttcUA/AD9o/MLG6zahzDKN2srf24Mu3l588FcMv
-         pIsA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rP+gbDqi73YQS5wwQiHM0Ne7v12WtrwCy1+OmvEOK5U=;
-        fh=w99eG2uScc2PMaPFCYStH3360RhJCzgo3ZE6AUPNiB8=;
-        b=KH4F1AFdVNdWBSFuu+6Rac/08mbTojZ2HPtO3cr6AnfdQLk5fAL4oa4biPPVetofiN
-         jD3bH8mUu7GhkMplqh8k4fOsSBXWX1h/vhlnTAFZOzbOR7r3Q0nM/AwUZ6SFF6oAy9if
-         OZAFV7y5pyS3kDtXWLHfLeHsF5XqCUAH4EgOG9vxB3V8AQZkiQuvfF7psdfWQkz+zke2
-         yGAhU8aMsTRDrsYLWBdWU+Ybl2Bk0j2CV0NwhkasNsc+g2pla97sPeUaBGPYI+GK10Mb
-         VRZmVOXJUCGbteauScXNvWaDEB7UkbuU97W5xHCPopXCT0IvhiH5wwNRvTY2C4VEBNJ6
-         QakQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798053376; x=1798658176; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rP+gbDqi73YQS5wwQiHM0Ne7v12WtrwCy1+OmvEOK5U=;
-        b=hGimtMv3yIdH1bzblK85h1P6uiLQY770aVfd4NyXEW20NnKKFiMHffkbyUfNXn78Hm
-         eMnrtzVCBE2ArAWAW2MFDf38b6t1yjEsU7XaUehTKJghGNbGIGETWwf9U0xoaQ3mhycW
-         5Mv01rOaX45hqlqff+riY0mD1ieEoYQmzR5/Yik153D5olxRyWO9Stf4eF1HpBo23uYq
-         IXXFhnbQjfvEj2qc7/tkiMYgc6MKsCgb1ZaJ+1BusyP94IzXs2STk/8MZfGmEXAI7BBY
-         mZFBRsaflnEXSEqm6nT9UEduh/MeXjr3nd2ARjWlgGIM65OMg6kfYRleHXyZtak2GPAB
-         dPMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798053376; x=1798658176;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rP+gbDqi73YQS5wwQiHM0Ne7v12WtrwCy1+OmvEOK5U=;
-        b=oJLSEr+5l75oxB7LIr20uzLzghns9ZtccLpdWJ660H2T3oOmx3hqWd1MxG2Tzyw3hC
-         fGH2XVMR+ZJmEhTYwaYOJ2ruo72wQMJ5zXas6LXQouCCgbjp/FZOKr61AzKLFnepIFDB
-         jSFckCIIoPbgv34MUoRSLnJ/oUWgaXJYSNBY9xB242wSTHUUAeQtIa7Wlc5RZdhR+gfB
-         ic96QnPHnsKFscHxG+te81Pf0OFtSpJA9ZFH9ysZzdwRAqyfNgBa6nNbcB8Qp9tbS867
-         PYMxHoJmHSKt7j6ydJ+fRWOjdOL+h80yretGJDUeIXmYdfDEv0JaoK9JXoGd9RqZaRFg
-         peyw==
-X-Forwarded-Encrypted: i=1; AL+hErEaof4gtO9SOT7j4k+aUSITWjqs0tOY9hu8/B6XGz9nMOlmKgQZDVBzDF0wz0YXLSUOs+AhjwyhKNGpkRNieQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGyknXzRlLJKabBCA8MmoU6XcncK3NRxeAto53CMKyibYLgiaDX
-	4F99T72toqaZiyxf40niVz+58HQdMKM1fpmbQPgn/fg2UdRJ8Pu9JUD7ivZanqUR9/KUS/5qvVp
-	2fsczBaDOkMV2gDU0ILyQ0F5t470bPLU=
-X-Gm-Gg: AZFdTZe4pHjcw6i0dButxsRvGwl1qMejnikGt3LMtFJB6UkAxMAkarMtYvboXBossUC
-	dUIH/DnQP5l2L1F49UKMrXmDk3MY/ATVVepNf+s3aNKfEnSp3PTPQ7A5yNwOGu1u2pyt2WKo0dd
-	ETEd47+xCUXyZT1p2IHT7z9cs2zOkV6ER8xvpnG7N/JrKZbZhwWfoh4MAveP+dCVP/skSOK2igd
-	nZQDr0WG8enQY5dQcxOV8kO71CR3g+r1A6Irjiy4RrIOH5Y5J0QIPmVjKz+q7aZKcuF4mgiXZ1W
-	uZFqWyfopb/XOgNBHVRvcJA/Ia5t+M6T5YNq6xDY5RtTUFmtmILTnQHy2Tzr9J/480a2O9J9+3U
-	7lsOfsBbrJfo7GNGbf5xFTTJOjveQ7Z3YECDtuphId36pQiuNuYOVg+oXw3Ieg4Z2EyI1sacMol
-	b7uaaGtS4fLbXMn22oQ0gauKGogf1LH4Ya2bAW2Q==
-X-Received: by 2002:a17:902:e54e:b0:2e8:e17d:c8c3 with SMTP id
- d9443c01a7336-2f7723891fbmr59550865ad.62.1798053375719; Wed, 23 Dec 2026
- 11:16:15 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=aem8DwLI
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=h/FJkzM5rqHDlPWaaF34EwsgQ/++EwBEcPl8DaQLI27veG6AueS3defxOru/OZtn9ciwFmydzmVQxTEGNxhUbbzXVjUMv4SiHecRzHqNAyu98HO4C495z3mtZ9AhA9EQez8Pi7eoMzzRBeZTSC6l08mT/FAu1s6ILcnUpGAyEEoIQRX/66j1WOSsZb7Way+ivc+zqEdBhw+Km+IRSho6Bg6/ae5FgXNaTjntBvHtgkwwHpbkFY35VXMPEES0RV91TmI4TwZH1dvFC0zr+ZojlnnoHuZw4Ce1mzR3tDk67R1y7AoKFXh7wGwZ1tKPwiqMjPTUTI4menRYRJ0LY0wdOQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=j0X8waA5fhkT2BqjATniuBwbdr/fREVSvpemyOV8nWg=;
+ b=WVzoHkviG/ZsD5kAjDDS2uPJsSOZTeItoUBbKBxcjxVD6FisOsDpFI+ug5phLdiTU6DY05OgMssC3SvgkhMU44kxyNnPWuvU4oWY/zOndQnGxSIWdZN6L0dMnwWCaQlhoRWovGhld7zNbOIEiiQKbP8jekcK4+LiJFndPkz8eUEEYT79aLh9REF+CGJxn+XfTd4HpSW0hTOoFjyCOfSJAr/x+6+6Dz52k2msEt/LLZui6sJyql+VBZ6v276kEwYDcRaVcRGYyavuN58Ufw/25crQm7HDeVbE0dzgts6c/AlWdkF6wZeS1Efsuqo7s//qYBoxH2GCowLTvS7xNXuepg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=j0X8waA5fhkT2BqjATniuBwbdr/fREVSvpemyOV8nWg=;
+ b=aem8DwLI3CD3iHU6C8+O7Y1ssPMQan5OTJS92ghf4SrU6VB//OnKJw6rLzA0DnO/cXmBPZz6gfCNuf4rR6Er7u0CAFSkvlrwPoFA6H/rQuF7Iw6L+Fl7Urf2ks3b/WJVxj5+73DEOlrLQNg49ILZ/2PYoESgYXOAkByod8f6rCvB8tvcLc+usGwptkyy3marcVzbF+TbfuJWaPSOV/TAtPWAvrtqrM5Oqn0GhcPdkvgoAdFFC6tlhruLyPATgVtlCUFDFrBoutFCVb/phyis9cEO4dVW6F0zj4Hp3x+CBGYw9XK7GckhydVlu/gNlY1PUtWgKkJ5ySxNnZqo70Pb9A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from MI9PR04MB350878.eurprd04.prod.outlook.com (2603:10a6:290:c0::7)
+ by VI0PR04MB11920.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 24 Dec
+ 2026 08:38:36 +0000
+Received: from MI9PR04MB350878.eurprd04.prod.outlook.com
+ ([fe80::8537:1cdd:6c49:6151]) by MI9PR04MB350878.eurprd04.prod.outlook.com
+ ([fe80::8537:1cdd:6c49:6151%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 08:38:36 +0000
+Date: Thu, 24 Dec 2026 16:40:24 +0800
+From: Liu Ying <victor.liu@nxp.com>
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	dri-devel@lists.freedesktop.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] drm/imx/dc: use raw spinlock for interrupt regmap
+Message-ID: <ayzaeM9hgqr2Kbo4@raspi>
+References: <20261209025046.221514-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209025046.221514-1-shanshanzhang711@gmail.com>
+X-ClientProxiedBy: SI3PR03CA0005.apcprd03.prod.outlook.com
+ (2603:1096:4:297::10) To MI9PR04MB350878.eurprd04.prod.outlook.com
+ (2603:10a6:290:c0::7)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -105,91 +103,83 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <61e7928eb0fd6d946528fd3d067e6a0446fd2b78.1796148059.git.cyyzero16@gmail.com>
- <ayW51e97LOUj2bL2@pavilion.home> <20261222084104.iyJ2x4-5@linutronix.de>
-In-Reply-To: <20261222084104.iyJ2x4-5@linutronix.de>
-From: Yiyang Chen <cyyzero16@gmail.com>
-Date: Thu, 24 Dec 2026 03:16:03 +0800
-X-Gm-Features: Aa3M54p3VFg22pFHBhGDYUqK8GLh_MqTX5lkNC0HSuFGpqBJk5DUeroGDtHoWLA
-Message-ID: <CAD_b053sp6XEdfbuHeJNkZ-m5NRSun4xV_58ptBrLKkuTjFBDw@mail.gmail.com>
-Subject: Re: [PATCH] sched/cputime: Account for softirq preemption on PREEMPT_RT
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: Frederic Weisbecker <frederic@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, Clark Williams <clrkwllms@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Ben Segall <bsegall@google.com>, 
-	Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
-	K Prateek Nayak <kprateek.nayak@amd.com>, linux-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: MI9PR04MB350878:EE_|VI0PR04MB11920:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 7260e438-b44d-442b-bcea-66d1eb000579
+request-id: d9a27066-21cb-465d-5561-08df61994d1d
+X-MS-Office365-Filtering-Correlation-Id: d9a27066-21cb-465d-5561-08df61994d1d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|19092799006|1800799024|23010399003|7416014|366016|376014|261026140227099003|261021121427099003|261022105027099003|261028144727099003|261102123227099003|56012099006|11063799006|10067099003|22082099003|18002099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	Nt3CMDoURVm/LD1AytCpxA/ERTbqA2J7Vgf3trfmDH23apVuXbA1torW8EvEtd70qjEBfg6KjZgHvWFtWGcgDrJPIwANDDhFjBA/UPhiE7Y5PpfuM/zNTXipCF1MmPkKvqauFAVuWr7/0eRhjTTZhMXy9ggtoFRDnpZpy5ddZ4x4VNjXqp81aQYePvrCZkXEYgrjtWoD75kQeaQXWsXq0PscjFryM78ttbW57jwi9LBkDfOpxlZlfSBTMqRLNLXALzh5y64Gm1Cf6ZKHr8YIl2UOn5tpqCgIXn8nXrHklgaBZtQoph79myoEEEgyocm+3qjiSFsa4vFCdvmUwikS0/kHJ445E6I1cyjk7ZIXt5Q8HkXhP9YE2vqBR5NoaDGBB/mphP9ZLCu75xGiQdL9USrD9GgR+a3ZAEJAC8Zf/0XCXF98lXNlMqDz6FqExH2PLIK7YWHTQUQ3Pj58a8rE4b+3xEejH1Bm9XvDzCj0bag7lQy/GJt8g9bdDt3fSm6kQXmeS9kv3PolAYgFVoBSiA+EYaYj5FfQQybk+wXfnVcpHmonnhNUSTd/cJO+y7CM37U6nAtdi5zahXxxA70c6QsVNQeFEdlUU4u7uz3le517YxpCraT96iGLZlJaM1LRH0pah+2enZVck7y0nH81juk+UewljJg7Q27b7IX+TAs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(19092799006)(1800799024)(23010399003)(7416014)(366016)(376014)(261026140227099003)(261021121427099003)(261022105027099003)(261028144727099003)(261102123227099003)(56012099006)(11063799006)(10067099003)(22082099003)(18002099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?dICxnvD2lHwVuLHtg9I1MtIAJAbnUf/B8NaRQV4E1/CWr5LltEyoE+vRv2z+?=
+ =?us-ascii?Q?J5JZhtQA9PslPcGrKkZCCm9T0W2lN+zgZE+a49kcoYBEWXBfXXRXXQeCpITq?=
+ =?us-ascii?Q?qx10D9aO0l3shZG2c/KtoS785r+qXdIIWz8c+lQL90OhA7f3LbMPrqQ+VE0/?=
+ =?us-ascii?Q?6pa/l5CbWTIJM3qu+1UfV+TUlLazrIVhGn0c9rTIid11EYB9CIIE5RQfawyy?=
+ =?us-ascii?Q?MtACYhzpnOGEdrMk3WBk+70H1oPHnMn9tI7zDm9OAAqh2vX8uegnbfGG/E+e?=
+ =?us-ascii?Q?UGswlBCbgNctvEQ77VQdZYSWjWyN6mvECAYZNVkTQSq5ybRHQMlzwgmS4jWG?=
+ =?us-ascii?Q?RNtzX5x2p3w6SSAtequNvelY0rMEfAefkg/p9InveM+T+Khe3xevLBpl/X0m?=
+ =?us-ascii?Q?GhTt0FX+WL79oPeV42Jn+dX3zZV4fRdiqnof+p+aGh4+Q4rM2paqVFmRwFKE?=
+ =?us-ascii?Q?VDG9khqpYpJ/2Y7IIMmaNJJKP3GU9wbjDy19qffPDfStYrdkAjOj3G/5wr9d?=
+ =?us-ascii?Q?bR29zVzTqNqBojz39hAKucX40JzIpCSUrMpD6eHlXHs29UPIyj8zkSLTynCh?=
+ =?us-ascii?Q?oj8stR2Z3zL5j5b/Jv+YVsyN3tYr1hE1x5rglJTOnGFnCrU0NmPJHpskJyPK?=
+ =?us-ascii?Q?ZuCBcWySzTtHBfUYkJwo1BBW/Zq+FuvRRnGKT6fyG8mYyIpfkcXNJYZ/1k5/?=
+ =?us-ascii?Q?7OJrMh6W4Z+Y7/dy7W+Wn4upWC0ElN9GzUp7rZ5Kmk78Dbj0inU9PdENXDvA?=
+ =?us-ascii?Q?04hjxB0vF/gGNRHdA1dkxsIVQVxpYSaNdR0N0HgQ2rN0mxRMDO37rN1/Nbiv?=
+ =?us-ascii?Q?fgxIOG8s17FZoCduBa94vXT/DvTZP566ceNn/VoSnbjYjuo8en34GlqoY3MQ?=
+ =?us-ascii?Q?cN3Y2PDm8+OVYsK9/yUX4Ox8cUFtUSRxaO2P+ehvTD/eU8BtsW6TPNFpbzfB?=
+ =?us-ascii?Q?9X7hAg2jp9Zk7jHW59GA9B3i+KCI2lYCYr7nt4O+WI4RM3GGL56m69bS9lj9?=
+ =?us-ascii?Q?7Qn2wuJDiblsPsya3kJh9lj8uDdTLIPMn897bF80yt+fMZqZVzG9sl1ueXFO?=
+ =?us-ascii?Q?BXsiYE7uoLMTRKaRn5q1akBOXcc12P+md1hI/IFtDWpPiMA5c75nHzjYjl4O?=
+ =?us-ascii?Q?0KCnMFkFavj6wKOvb+zgLex6RHEzg3Eb64S4gPaiLckW81Ze7Ba7SRsSFJ8R?=
+ =?us-ascii?Q?aMc8c1ZoM+y40FJscvSCi8fCkOxoQLjAJbGCBUJz2N3Brp/RCaz272LHzgEu?=
+ =?us-ascii?Q?uBf33NWT5oe2bksMJ8VP+Deg9r9IqptFFlA8w3FW7AuODLBWdQYm+Sx/yIES?=
+ =?us-ascii?Q?8Fa310c2KlwWdIqmrix81mARkiBcDTbe29Ajc12ohu72Crek/yVVVeREZ9SI?=
+ =?us-ascii?Q?4xOwlGFmGsC/enAwyPbnBSTjtHVeJbHf78IWW7TwoDaZywSGXUkop53hOVVI?=
+ =?us-ascii?Q?4/Fwz/dnco0L+qfajyG5NM7dL6bPytgRHJ2XHPrTz8lTqMJGbTY3pvHj19hs?=
+ =?us-ascii?Q?2XJfMna4X3/olN/BdXNnwil1quW/R2cBUhFkd7P30uxQRW40D1axNHdr9aCN?=
+ =?us-ascii?Q?CqFkxngVptbTA91dcaq9HQ8MmVnhIugYkZCKmaMnt5GqujJkobR7Pk4m7S1X?=
+ =?us-ascii?Q?MqYiocg2XnKBhRNv6KtzN3FUUuTwrMO16VdsJpNdRurNGO+xJQMu1RDow9XZ?=
+ =?us-ascii?Q?GdumpMc7D5qkzw5vvlQxF3SyxtGmrofCzxSRgMyw1qHU/8WvpzGkRLYzvepz?=
+ =?us-ascii?Q?+zkM1Qw8PQ=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d9a27066-21cb-465d-5561-08df61994d1d
+X-MS-Exchange-CrossTenant-AuthSource: MI9PR04MB350878.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 08:38:36.4089
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: RN836bgxpSBYold2pE2v7baHvgLGklVlrACwBjupKDZW7pH6OxIcNyF0W8ZvWFe6waZYWExIduu3HkyH9oChbQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB11920
 
-Hi Sebastian,
+On Wed, Dec 09, 2026 at 10:50:46AM +0800, ShanShanZhang wrote:
+> dc_ic_irq_handler() is installed as a chained interrupt handler with
+> irq_set_chained_handler_and_data(). Chained handlers run in hardirq
+> context. It reads interrupt status and enable registers through a
+> fast_io regmap.
+> 
+> Regmap implements fast_io with spinlock_t by default. On PREEMPT_RT,
+> spinlock_t is sleeping, so regmap_read() can sleep in this atomic
+> context.
+> 
+> Set .use_raw_spinlock so regmap uses a raw spinlock. The protected
+> accesses are MMIO register reads and are atomic-safe. Behavior is
+> unchanged without PREEMPT_RT.
+> 
+> Fixes: 37571feb6c08 ("drm/imx: Add i.MX8qxp Display Controller interrupt controller")
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+> ---
+>  drivers/gpu/drm/imx/dc/dc-ic.c | 1 +
+>  1 file changed, 1 insertion(+)
 
-On Tue, Dec 22, 2026 at 4:41=E2=80=AFPM Sebastian Andrzej Siewior
-<bigeasy@linutronix.de> wrote:
-> On !PREEMPT_RT you have a task running, a hard-IRQ comes in. The task is
-> on CPU but is not doing "its" work but the hard-IRQ is served instead.
-> After that the softirq-IRQ comes in and the task does nothing while it
-> still on CPU. By looking at the time of a task we see how much time it
-> spent doing its thing and how much did it do other things such serving
-> hard- or soft-IRQ.
->
-> On PREEMPT_RT we don't have the same situation. Hard-IRQs are mostly
-> reduced to waking the IRQ-thread. This is accounted properly.
-> Soft-IRQs never run as piggy-back on a user-task. Soft-IRQs run either
-> at the end of the interrupt-thread or within ksofirqd/ktimers and
-> *never* within an actual user task. Soft-IRQ does not steal time from an
-> actual task that was on the CPU by chance.
+Acked-by: Liu Ying <victor.liu@nxp.com>
 
-Thanks for your comments. I agree that softirqs are no longer
-processed on IRQ exit in the context of an arbitrary interrupted
-task on PREEMPT_RT.
-
-However, looking at __local_bh_enable_ip(), it seems that a user
-task can still process pending softirqs inline when leaving the
-outermost BH-disabled section in a preemptible context.
-
-For example, in the __dev_queue_xmit() path, __qdisc_run() can
-schedule NET_TX_SOFTIRQ via __netif_schedule() when its quota is
-exhausted. The subsequent rcu_read_unlock_bh() could then lead to
-__do_softirq() being called in the context of the sending task.
-
-Am I missing something here, or is this the intended behavior on
-PREEMPT_RT?
-
-> Therefore I don't think this needs to be accounted somehow or we miss
-> something.
-
->
-> > Thanks.
->
-> Sebastian
-
-Even setting user tasks aside, I think the accounting issue addressed
-by this patch still deserves attention.
-
-With IRQ time accounting enabled, softirqs processed by ktimers and
-forced IRQ threads are still accounted in irqtime_account_irq(),
-which only excludes ksoftirqd from softirq accounting.
-
-If a task serving softirqs is preempted or blocks and later resumes
-without any intervening irqtime updates, the time spent running
-other tasks will be incorrectly charged as softirq time.
-
-This has at least two consequences:
-1. It leads to incorrect CPUTIME_SOFTIRQ accounting in kcpustat,
-   skewing the softirq time reported through /proc/stat.
-2. The misattributed time is also added to irqtime->total and
-   subsequently deducted from the task clock in
-   update_rq_clock_task(). Since any excess IRQ time is carried
-   over to subsequent updates, this can lead to under-accounting
-   of other tasks' runtime and potentially affect scheduling
-   decisions, e.g. by causing vruntime to advance too slowly.
-
-I think this is worth fixing independently of how we decide to
-account for softirq time in ksoftirqd and ktimers.
-
-Thanks,
-Yiyang
+Thanks.
