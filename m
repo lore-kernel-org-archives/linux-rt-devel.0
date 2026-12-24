@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798140661;
-	b=d+PHCb3Ff9WJkcwByZXEuVJxnaBJ7MgbIh1OoYBrAv5wvhv2ZDWuQxj+leQ13KaxK6Aa
-	 cuKvvpxIRzQ74avVXndwHmgsiNztbSZVTIZT6664I9XxJLrz+uZbURJer8Pe0D+He4WLR
-	 29Eg34ufubFTemYJwG2Z0nci0S6/a+0v4ywjM6AqeNaZiS+HieN4nnY2mjtILlHgQ1A3s
-	 o7KBQiwVDc/0yGhq2pI2s5thd6Z0qhMRCRrdrO9Z0ddE2yjjxXItvGrFX6mJaUvVqJFZ/
-	 09PAeLpqXRiIAgZqtS6kZd31x43EPy9Y19QLLX6Rc3H8bTdFABscyJb/HOCnzEQxelA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798140661;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CCpK29BwTu4TSd/TnHhlIxhi0TT1kV2Ed81Iqsk7FDo=;
-	b=1XDRTjeeAOAgr10hNlfRrNMr3/hVwJIvEOsrMcUhJjS9HcJcS5olR4D7DUw0oCYs4JdW
-	 bVTKOm/nKHcpx8skpcwOVSAtcEnATL7xUA319wcTwCajLtDEPGZdltODCifzrb4O5K5Rw
-	 wg8WaI9LWYo0Z0FqarhxT1xXL1kcK6SqJkkawqsOcmNqzzNF6Rq8TVABGRf0FK7zkIFgz
-	 7XPOo7jWqO4coqJINi1tWwbibOM1MaODdWd/q/mDpbnK2EsE2Hq4Ol9hVJnJcqS0BnYV+
-	 or5ZIgqxUyP8GRPymh0mrO3wRGL2FiwaPrkPCHIqouwxagm3cMk5o+HV/gWHwd1whew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgluKewc;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798147818;
+	b=3ex6L/zOaUKIuI6JZb4rpRAjk+/ul6XH9xZuc9O0SD2QzEMZ0druxumwny4KkCZiZEZC
+	 YOzPVAKo9xJ4E+aQZfuSRRNWUPUd0+6NpQrKcmFVLhJ6fn6Lb7H48H7Vf9LG4kZEN+cvL
+	 cVp+5nWkqjdxVwA/FWMu5ePKNzDhYzMT7GDZWqbslHMca3osXCWXFOsjRze3WobIrpdB7
+	 Z+DM9dQVC/V6HV8DJ8La5b6/sSdS1bDmJwAF8C2JtkC1Po/N4TWIKV9Ef367gs5jJbNK5
+	 qnmRWTrzTgque+G80KWkE0sajuZxb6M76rYhB/l2YRNxe9NGyGgi1eXaKXZXp/v7qXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798147818;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iG7fSy1JYe2lxdiPCty0xDYVTVhFpc80UixjmF5myj8=;
+	b=0SEh7FJ7yHf1Jg3hG3Y2n5JLf3RgUqLfXNPKWU9YhjU4ZrjG8XibFYDbDLf4VQKbPaqR
+	 lc/FOcLgIQXCycuu5KeugLQCgorBeCpWusylf7/MKKRnURG5hSyPnhGMT7xZ0KLyjhJHm
+	 c4KC2IpCfyQZYb9C10qX9SjFsphqv9TjZm2E9YMriZxeRSscIywnh3uEBJuPVk/r+rzjJ
+	 OK4rxpTmLbndqH2opxRpxUyChxc0G426u1b6Zj8ZcRHmtL28ykRyBOmic6PCa1QUMyo9/
+	 /J+zo4YGEh5mfimXSlv2wlXJR8ttdKjB+wjoN5U/oPKBKpI9X4m+vN1yCjTZJ+cRCvw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MtHhw01x;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AE5A606A31A;
-	Thu, 24 Dec 2026 19:31:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E24F1606A31A;
+	Thu, 24 Dec 2026 21:30:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgluKewc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5FF51F000D9;
-	Thu, 24 Dec 2026 19:31:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MtHhw01x
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798147817;
+	b=H07o9RHEC3RHObq8ujmPAO3sY52kYdNcL6nfuB1BqHdKgGgVaO9LgKsuNMdpMO/KLSNa
+	 MSriUJjngRrPuFn5EdiqOg4W8oM33HzO8rY+B9orlaZBcaOxCDttfYtJV1Zqc+iGg2ffA
+	 BbTI4PvdlY490KpNDBgsqlVkIl7oYmTwkZ1hm60loLCdlpkYLoou4vvSpfTdicsMC+4gu
+	 fON3V/OApGHbCqF/ZCrjB6YEMq4coMT9QV1/SD6jDVFyaexwX1JTGPVMxA1PEvJDoMFz1
+	 8babmi/H6WZ97vhc9PjQtx1uDLdKCJNTrAfwwiUzTtXppJgQrR7AsaLSgiZh6LFILww==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798147817;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iG7fSy1JYe2lxdiPCty0xDYVTVhFpc80UixjmF5myj8=;
+	b=LFW6JiEDhBLg56T9zMovw7gVKlUIshtfLjKfH743mw/5Ii5YhdE915+KtrzsMoTm6s+s
+	 5LIAHLcylGlt1VAysw1j/e5Tsz0plJdcfFulByNVGV5ysz0jNesXTBWqUaGutttAN+KOe
+	 CPzD1URQIgvIXC1S0CG4vv21XSXC+yyHvIHUoP/H3wAqhsi4NsNIeJa5dfXMrLQNDtpej
+	 8Rtl+zd3ojW77Nnjzl2pSZpyP/6gWvQZuZhd+zQcDJmtXEmZ8Phz4buEyCqY+1E3aPCEe
+	 dGfa45d4mjfE58aSimNl9qEhDlPW3TLI8abngVLmBVtxFh6WEAUojEJZQr03wmuQ/Fg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0ABC51F000D9;
+	Thu, 24 Dec 2026 21:30:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798140661;
-	bh=CCpK29BwTu4TSd/TnHhlIxhi0TT1kV2Ed81Iqsk7FDo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KgluKewcuxptsdTV/9jJAJyprj6EbuACC77gA+vCwuw/feBtbMdOaQciCv71KxukM
-	 r0jNcb2Yqs6reZr3NurR/SK8xkOTKB92fp9U7pfhlg97ixZWw3EAORJLoprSsO2w1T
-	 Qgzizj06WM1U7YacJeZ75/zBo7Ah3PGWGnMSJn6gLDP1xYWnKIBUASw707VuqqI3fj
-	 sojtSgVCkjMxo1CMWfYq16F3ycwltawDLVwAmTrVwFYJKW4Pc+/zS2CNFhjOq7ttsn
-	 t1gJVxlXdpey+yq2WxAlDRBCylVW4CkWh+JCU+3rrabua99/Acz6TR77EC0XCfWgEx
-	 ZcVEz0kuoCt3g==
-Message-ID: <sashiko-outbox-287656@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 33/33] MIPS: Allow to enable PREEMPT_RT
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, linux-gpio@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-33-be8ce9341ef3@bootlin.com>
-References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
- <20261224-rt-mips-preempt-rt-v2-33-be8ce9341ef3@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798147817;
+	bh=iG7fSy1JYe2lxdiPCty0xDYVTVhFpc80UixjmF5myj8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=MtHhw01xFeELt/ztm2v7Ys0vu2A4igt9QIK3oHTwIprOou8gtlBCsmZb5B22oJKAa
+	 wZv62tZdyG69zoWKOe9PsjJCpbohKA1nYWxFX6Y8u8DzopozJdPbifi+dPQyIZ2EHF
+	 MFImtJb9vb0POTqdaQdBoZwZ1MWX+dcNvC16BIBlMnH/4uXtnGPZXUxBxFvu5cukmF
+	 PAK+AJ2mfdSbEC5FIyvo16eKuSp2l7ne5ZNtgpnkb7holaCBDxwS1ds5loZAOAe3qj
+	 mIdlJ93QioEaPfDu5K+hpyG4G8pB6T7n/caCA4bebdZcQbt4x9cWbva/ELyvya4wC7
+	 PQVSINu5GllmQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 77552576C1;
+	Thu, 24 Dec 2026 21:30:16 +0000 (UTC)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -60,92 +79,119 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 19:31:00 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-ipv6-rthdr-bound-v7-v7-1-c79b075e5a85@certik.com>
+X-B4-Tracking: v=1; b=H4sIAKmNLWsC/yWMSwoCMRAFrzL02gZtdQJeRVzk0zER6QxJJgjD3
+ N1El1W8VxsUzpEL3KYNMrdYYpIO6jCBDVqejNF1BjrSfCK6YFzajLkGl9GkVRw2hVftSZF3xtk
+ z9OeS2cfPr3oH4QqPvyyrebGtozdmRhdGk7XYMFRhcTWlNw4P+/4FNTaxmJwAAAA=
+X-Change-ID: 20261224-ipv6-rthdr-bound-v7-5af272fdbdc3
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Thu, 24 Dec 2026 21:28:27 +0000
+Subject: [PATCH net v7] ipv6: bound routing header recursion
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net, 
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+ horms@kernel.org, andrew+netdev@lunn.ch, david.lebrun@uclouvain.be, 
+ alex.aring@gmail.com, andrea.mayer@uniroma2.it, rostedt@goodmis.org, 
+ bigeasy@linutronix.de, clrkwllms@kernel.org, linux-rt-devel@lists.linux.dev, 
+ sdf.kernel@gmail.com, kuniyu@google.com, wang.zhan@smartx.com, 
+ mkarsten@uwaterloo.ca
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798147497; l=2847;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=pyuKZ7b/urVCQ61w29QpHfL/ZHnk8hWQm5E0t7FiFSo=;
+ b=2tlaIEsSIQcbxFBR40ed2XkpgelEpNtb6UFYTqiv0zOafIv55R1kOh69Hu6TT2L7645LYi5p6
+ 3zetqFdAVzCA/U0S5+iHWyQbf3ysK6r+SRxZyfTPhfbAP+Vsd26lQ/l
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] mips: preemptible smp_processor_id() in switch_mm() under
-  PREEMPT_RT
-- [Medium] mips: vpe_module_init() calls sleeping alloc_vpe() with IRQs
-  disabled
-- [Medium] mips: NULL get_irq_regs() deref in tx4927_pcierr_interrupt()
-  on RT
---
+From: Dickson Wu <dickson.wu@certik.com>
 
-commit f1e88b6b20f7c89013f17177b0d1ba3263dc7a7d
-Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+The SRH and RPL receivers call dst_input() after looking up each next
+segment. A non-loopback local route can re-enter ip6_input() without
+consuming Hop Limit, so a long routing header can exhaust the kernel
+stack.
 
-MIPS: Allow to enable PREEMPT_RT
+Bound these non-loopback handoffs with dev_xmit_recursion(), as
+lwtunnel_input() already does. At the limit, count an input discard and
+drop the packet with RECURSION_LIMIT.
 
-This commit selects ARCH_SUPPORTS_RT for MIPS, excluding MACH_DECSTATION,
-PCI_LANTIQ, SGI_IP22, and SGI_IP28.
+This bug was found and fixed with AI coding tools (OpenAI Codex agents,
+with review by Claude).
 
-> diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-> index 92d6c4f090c2b..a62b4d4f0e9d2 100644
-> --- a/arch/mips/Kconfig
-> +++ b/arch/mips/Kconfig
-> @@ -26,6 +26,7 @@ config MIPS
->  	select ARCH_USE_QUEUED_RWLOCKS
->  	select ARCH_USE_QUEUED_SPINLOCKS
->  	select ARCH_SUPPORTS_HUGETLBFS if CPU_SUPPORTS_HUGEPAGES
-> +	select ARCH_SUPPORTS_RT if !MACH_DECSTATION && !PCI_LANTIQ && !SGI_IP22=
- && !SGI_IP28
+Fixes: 1ababeba4a21 ("ipv6: implement dataplane support for rthdr type 4 (Segment Routing Header)")
+Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Changes in v7:
+- Return to the v4 approach using dev_xmit_recursion() (Ido).
+- Shorter commit message, testing notes moved here (Ido).
+- Rebased on current net.
+- v6: https://lore.kernel.org/r/20261217-ipv6-rthdr-bound-v6-1-e5e891496975@certik.com
+- v4: https://lore.kernel.org/r/20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff@certik.com
 
-[Severity: High]
-Can switch_mm() run preemptibly on PREEMPT_RT and corrupt mm_cpumask?
+Tested on net at 4fce10a18a46 in x86_64 KVM guests:
+- Without the patch, a 127-segment SRH or RPL header on an anycast
+  route hits the stack guard page. With it, the packet is dropped,
+  InDiscards goes up by one and the guest stays up.
+- SRH with local segments forwarded into an ip6tnl device, without
+  KASAN: 3, 4 and 5 segments are delivered as before. 6 and 7 are now
+  dropped at the tunnel, because its recursion limit reads the same
+  depth.
+- W=1 build of net/ipv6/exthdrs.o (normal and PREEMPT_RT), no warnings.
 
-In fs/exec.c:exec_mmap(), task_lock() is a sleeping lock on PREEMPT_RT
-and does not disable preemption.  Because MIPS does not select
-ARCH_WANT_IRQS_OFF_ACTIVATE_MM, exec_mmap() enables IRQs before calling
-activate_mm() -> switch_mm(), which reads smp_processor_id() too early:
+ net/ipv6/exthdrs.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-arch/mips/include/asm/mmu_context.h:switch_mm() {
-	unsigned int cpu =3D smp_processor_id();
-	unsigned long flags;
-	local_irq_save(flags);
-	...
-	check_switch_mmu_context(next);
-	...
-	cpumask_clear_cpu(cpu, mm_cpumask(prev));
-	cpumask_set_cpu(cpu, mm_cpumask(next));
-}
+diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+index 9e88a0e942f7..9cddc252b583 100644
+--- a/net/ipv6/exthdrs.c
++++ b/net/ipv6/exthdrs.c
+@@ -368,6 +368,20 @@ static void seg6_update_csum(struct sk_buff *skb)
+ 			   (__be32 *)addr);
+ }
+ 
++static void ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
++				 struct inet6_dev *idev)
++{
++	if (dev_xmit_recursion()) {
++		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
++		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
++		return;
++	}
++
++	dev_xmit_recursion_inc();
++	dst_input(skb);
++	dev_xmit_recursion_dec();
++}
++
+ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ {
+ 	struct inet6_skb_parm *opt = IP6CB(skb);
+@@ -481,7 +495,7 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 		goto looped_back;
+ 	}
+ 
+-	dst_input(skb);
++	ipv6_rthdr_dst_input(skb, net, idev);
+ 
+ 	return -1;
+ }
+@@ -647,7 +661,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 		goto looped_back;
+ 	}
+ 
+-	dst_input(skb);
++	ipv6_rthdr_dst_input(skb, net, idev);
+ 
+ 	return -1;
+ }
+-- 
+2.43.0
 
-With DEBUG_PREEMPT this triggers a preemptible smp_processor_id() bug on
-every execve().  On SMP, migrating between smp_processor_id() and
-local_irq_save() programs the new CPU's MMU context while updating
-mm_cpumask for the old CPU, so later TLB shootdown IPIs miss this CPU.
 
-Moving smp_processor_id() after local_irq_save(), as drop_mmu_context()
-already does, or selecting ARCH_WANT_IRQS_OFF_ACTIVATE_MM would close
-this race.
-
-[Severity: Medium]
-Does vpe_module_init() call sleeping locks in alloc_vpe() with IRQs
-disabled when MIPS_VPE_LOADER is enabled on PREEMPT_RT?
-
-In arch/mips/kernel/vpe-mt.c:vpe_module_init(), alloc_vpe() is called
-after local_irq_save(), dmt(), and dvpe().  alloc_vpe() in
-arch/mips/kernel/vpe.c calls kzalloc_obj(struct vpe) (GFP_KERNEL) and
-takes spin_lock(&vpecontrol.vpe_list_lock), which sleeps on PREEMPT_RT.
-
-This triggers sleeping-in-atomic-context warnings at boot/module load
-and can hang the system if allocation or lock acquisition blocks while
-other TCs and VPEs are halted.
-
-[Severity: Medium]
-Can tx4927_pcierr_interrupt() hit a NULL pointer dereference under
-PREEMPT_RT forced IRQ threading?
-
-Both tx4927_setup_pcierr_irq() (arch/mips/pci/pci-tx4927.c) and
-tx4938_setup_pcierr_irq() (arch/mips/pci/pci-tx4938.c) request
-tx4927_pcierr_interrupt without IRQF_NO_THREAD, so PREEMPT_RT forced
-threading runs it in thread context where get_irq_regs() returns NULL.
-
-In arch/mips/pci/ops-tx4927.c:tx4927_pcierr_interrupt(), regs->cp0_epc is
-dereferenced unconditionally under the default TXX9_PCI_ERR_REPORT action,
-crashing the kernel whenever a PCI error interrupt fires on TX4927 or
-TX4938.  Checking regs for NULL or adding IRQF_NO_THREAD would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-rt-mips-pr=
-eempt-rt-v2-0-be8ce9341ef3@bootlin.com?part=3D33
