@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138076;
-	b=D1xp2LD4Mi9Ok8i0BbW+4FHQArdR9UWd5UVCK7cxS98AZjFXGNImN05lQQM0+E6I169o
-	 6sZ4Rx4OO4jraEa1xFbLPdVhMiteMgZlw6/TdldolhxRfkuBW+Ow0nMoi0I15vbnLwlKN
-	 qUbpkYkCHIuvXZmFzsMd9+3kVs2QANdsYTXgX2iRFyT0s36HF6FqLexs2Gwks/tzyE5Eu
-	 oMY2jUheHP8LQYvnLbQT93fAUTHep6GBCVk6pvsH6BRYSmrq+j/DcShNH6GFBFUz4qQl5
-	 K3+Iu2ftWEeTY8w3nz3YFMtui6etxV5HcmnsqJ5bHtlc+dMP8LcOo+TOglkGJbeKOPg==
+	t=1798138086;
+	b=MwkOHSJKF8RG8ifT1v4I2DwaCpDwLR3m487dY1VRdIXo9iasP8VfRzeiQYEgzvqQV2+A
+	 kjUyaWWsZ7Qw/LAHaIPkFYhMKi3aTxlSlZju4Vvs4UckhoZoL6fMlC9agPe4smYgIN6U9
+	 BnYQ2v5ELPSmWRKFtBl+BsbYx3V9Cyq9LYJpjZ/2MbxnSHcmYw3P6ZTMDqD1is3wBga6h
+	 zKHR1X497UQp1gM3lgWjhvTEgbW7PYxPBRTCuGXQOvutcmUMraMHGfx7MIsgpTzY6sYmv
+	 fb6e79tEagLsYAPMXnx4nJy0Kpm0wPdfRD/4xfqaAJYzthk1cZAKBCvrTakZRjmMwvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138086;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=6Lp4hgUvQgfMxHw9hD0qofdCUq6kiw2ZdW0lbMysC5M=;
-	b=uS33hWo2aHU3eubrr7gbijHK7f6z63wz/Zduv5mytTbY+XdYDPQkJDzBCSpUPYEgGjqN
-	 OwIbMMSkNjUSsQ0Vn1BtQQOrsZmKRwGRRPMj0Zy0W+pn249nM3mMHaF/ZDuRhZ6HnDubq
-	 jFN+1tynppXb8w+q5PI9NbD5PWt3pY7FujUpqfj9RdCtzZRqzpeXF5xBbYuDJ+K8dDcZQ
-	 RIIbLDcisrVaZPiqZBtof6ZsY7j2rrwPRvec8+BejrLB0YaISphaWYjZRb3sTGb5LPQ4c
-	 J68Qv82sB/a/eQVvUgsviOKz+aXhEGCiDjbx3mRoeuttt/4kz+XBG6u0/kBoiRV1lrQ==
+	bh=+R2d+SPawyI6xYVoooXqf/VyBa9/WdbXCxZEiqe01DI=;
+	b=cJ56i7UXRdJMMq97n/PcESNPtJFZeJH1IwOJABqKcK41F9By7KPFAM8Xu6eb7Zp2W3Qo
+	 M3XwpWy5ZK8Ef1xbbcJCHw+xyFdofbKvxiHI01Z4gwym0gqszc7f0SbgQjYb4dc1twnQ8
+	 kChx5i1lsKNMThrrRqHcbINoPUG3K8UlCGr92FfdP828QKL1nBYd4WeXjAKEpO6pllEkX
+	 CV2MKMoq+Ys/JQTex5/5lKPuwq/aqekelWe53bj0Go/GgulZT/vYb45RQ7GcyvjOJtmFR
+	 zDcer8I9xmpz4B1E2eZ2sSnUX2kpexh2TPSpGKeu0sbdkJxZTJi9w/mMIIR7bwyHcRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ol9c6qRC;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0i4GEpgp;
 	arc=none smtp.remote-ip=185.246.84.56
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3515606A31F
-	for <linux-rt-devel@lists.linux.dev>; Thu, 24 Dec 2026 18:47:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3515606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B08D606A320
+	for <linux-rt-devel@lists.linux.dev>; Thu, 24 Dec 2026 18:48:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B08D606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ol9c6qRC
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0i4GEpgp
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 5E8631A1BEF;
-	Thu, 24 Dec 2026 18:47:54 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 172CD1A1BEF;
+	Thu, 24 Dec 2026 18:48:04 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 29707608A0;
-	Thu, 24 Dec 2026 18:47:54 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6D54011550169;
-	Thu, 24 Dec 2026 19:47:41 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D5633608A0;
+	Thu, 24 Dec 2026 18:48:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3ADE11155016A;
+	Thu, 24 Dec 2026 19:47:52 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798138067; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798138076; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=6Lp4hgUvQgfMxHw9hD0qofdCUq6kiw2ZdW0lbMysC5M=;
-	b=ol9c6qRC8yjj7el+e3k0tnJMPYwomotczDEchtmCrcWNsbECfCUUMdwSaP8BzzPKopKybU
-	UpbCU3XP3WPQJ819TLGsgxPA05gXM3Dxqpin4INM7enol2v1TRwuIngHBCkNE7XQslVStF
-	l5KDCp9Ze8yWj3Mcdy5sTEfLonbv9VhrmByZ7MA2YzjpI2kJ7W0g4Y07pC+TnzrI/EsNbN
-	ShGRpOycdfgsynvndbDQNghdwU5JZs+O0wAbwxkmYncZvZ0WY+k0c7qyl5htBAf4gY4KZi
-	9zUO6YNKfFmm9OPMEIXfzRLtgCRpIpV2ayDQ2KPoDlQmBSx2+CcuHRcuMBorig==
+	bh=+R2d+SPawyI6xYVoooXqf/VyBa9/WdbXCxZEiqe01DI=;
+	b=0i4GEpgpaQBzFRbFDsQE5jmsqHPz4NQcwgY/01yqB27TUkyCSLUYcxHB2khgCz92AW0/DK
+	udG36wQvlWAU3KrGV369mcS6eLXRQdoBJmnN/82kI27GGR0bM6PrhPVDvPu1lDFuzGJo5+
+	ZNBKd8dd2EE/aMBA4RaEIMBzQhkcv72eFAsN3pjApADETmlhtjRm5TAZibZE4pfSmIKm+v
+	S78KZmxopeY5BRwg6guyXjcBrklDbPMRwRIssOcUAxcO0Y4rP+joNGj/q1Ntbo9ucUXGMO
+	HQ85Xc2sPfu36tmML6QqIIsI/uTT2m9e2VjrGVPdbGe5DbtBq32E0xnPTuYS/A==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:49 +0100
-Subject: [PATCH v2 19/33] MIPS: cacheinfo: Use the CPU passed to the
- cacheinfo callbacks
+Date: Thu, 24 Dec 2026 19:45:50 +0100
+Subject: [PATCH v2 20/33] MIPS: SGI-IP28: drop the uninitialised spinlock
+ in prom_cleanup()
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-19-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-20-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -94,55 +94,58 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
  Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Florian Fainelli <f.fainelli@gmail.com>, 
- Justin Chen <justin.chen@broadcom.com>
+ stable+noautosel@kernel.org
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-From: Florian Fainelli <f.fainelli@gmail.com>
+prom_cleanup() uses an uninitialised spinlock from its stack to disable
+irqs using spin_lock_irqsave(). We can do better.
 
-init_cache_level() and populate_cache_leaves() use current_cpu_data
-to fill the cache information of the CPU passed to the callback.
-With DEBUG_PREEMPT on a uniprocessor MTX-1 the implicit call to
-smp_processor_id() warns because the online callback runs in a
-preemptible context.
-
-Index cpu_data with the same CPU number used by get_cpu_cacheinfo().
-This also makes the CPU whose cache attributes are read explicit.
-
-OpenAI Codex diagnosed the warnings on the MTX-1, prepared the fix
-and tested it on that board.
-
-Fixes: ef462f3b64e9 ("MIPS: Add cacheinfo support")
-Cc: Justin Chen <justin.chen@broadcom.com>
-Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+Fixes: 7a2852e49fe2 ("[MIPS] IP28: switch to "normal" mode after PROM no longer needed")
+Cc: <stable+noautosel@kernel.org> # did the code even work?
+Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/kernel/cacheinfo.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/mips/sgi-ip22/ip22-mc.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/arch/mips/kernel/cacheinfo.c b/arch/mips/kernel/cacheinfo.c
-index 495dd058231d..29adf88f764d 100644
---- a/arch/mips/kernel/cacheinfo.c
-+++ b/arch/mips/kernel/cacheinfo.c
-@@ -19,7 +19,7 @@ do {								\
+diff --git a/arch/mips/sgi-ip22/ip22-mc.c b/arch/mips/sgi-ip22/ip22-mc.c
+index 74e5b9e27d6c..a9a1638ecad8 100644
+--- a/arch/mips/sgi-ip22/ip22-mc.c
++++ b/arch/mips/sgi-ip22/ip22-mc.c
+@@ -12,7 +12,7 @@
+ #include <linux/export.h>
+ #include <linux/kernel.h>
+ #include <linux/memblock.h>
+-#include <linux/spinlock.h>
++#include <linux/irqflags.h>
  
- int init_cache_level(unsigned int cpu)
+ #include <asm/io.h>
+ #include <asm/bootinfo.h>
+@@ -177,14 +177,13 @@ void __init prom_cleanup(void)
  {
--	struct cpuinfo_mips *c = &current_cpu_data;
-+	struct cpuinfo_mips *c = &cpu_data[cpu];
- 	struct cpu_cacheinfo *this_cpu_ci = get_cpu_cacheinfo(cpu);
- 	int levels = 0, leaves = 0;
+ 	u32 mconfig1;
+ 	unsigned long flags;
+-	spinlock_t lock;
  
-@@ -76,7 +76,7 @@ static void fill_cpumask_cluster(int cpu, cpumask_t *cpu_map)
- 
- int populate_cache_leaves(unsigned int cpu)
- {
--	struct cpuinfo_mips *c = &current_cpu_data;
-+	struct cpuinfo_mips *c = &cpu_data[cpu];
- 	struct cpu_cacheinfo *this_cpu_ci = get_cpu_cacheinfo(cpu);
- 	struct cacheinfo *this_leaf = this_cpu_ci->info_list;
- 	int level = 1;
+ 	/*
+ 	 * because ARCS accesses memory uncached we wait until ARCS
+ 	 * isn't needed any longer, before we switch from slow to
+ 	 * normal mode
+ 	 */
+-	spin_lock_irqsave(&lock, flags);
++	local_irq_save(flags);
+ 	mconfig1 = sgimc->mconfig1;
+ 	/* map ECC register */
+ 	sgimc->mconfig1 = (mconfig1 & 0xffff0000) | 0x2060;
+@@ -198,6 +197,6 @@ void __init prom_cleanup(void)
+ 	/* restore old config */
+ 	sgimc->mconfig1 = mconfig1;
+ 	iob();
+-	spin_unlock_irqrestore(&lock, flags);
++	local_irq_restore(flags);
+ }
+ #endif
 
 -- 
 2.56.1
