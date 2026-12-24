@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119301;
-	b=goLih8MjxUbce9TMZODSNTH40Xb0U03j29zICgzswNXTDaVzlDJ5m23YjA+SuhGtpSyA
-	 wLm7QUxmcYnr5tLa3uNkEySqbr9UAODc4lLlifhvf0sZrbMNaxjApnRXRcLzcmZRXL7de
-	 4dafJto4KHuTCG914Mbmm72VB+l45OMgD4zMpl/anF/AogNf7SlILoKmMATASXU7mhHeR
-	 p9NnhTOiHUB+xC6MIKy23W9yVPnzLvbAllG+3Co82sLEnVrIEW961ueZXSojdKq04VJfj
-	 Urn1dGN36yydd3szJoVd26km6qQHLRmLM4xA305QXFEyNPp0C4HDiUxiJVBNfBZlxXw==
+	t=1798119337;
+	b=y6qhhL2GKU4E8yxXzmjLfh5ZAQ+QVOHEap09mgkwjV6YLJtDnRV82tOkg+iwg6k+tkRs
+	 ufQXsyFYFus9CtUMev0W8JNe8RSjy+J+Ov/Asi5pa1QTJMve6M+FZ+pdVet1FEUCqxOr+
+	 cOFHFybVsoSGfCE5FVhRq/GCvy418o4ScPagTAzeATSyXUV9hisA5zHXfnqSOA/AFvcx0
+	 EW7Tnb26MfALpieKYhOuEJyybq1IzOGeIrIEBCZPoXLl655Zuz8uL9IjIFqaLQGQuIzZT
+	 ac1WhEnLnTXh8tUYFA0jXMcc+AYB0IrStYwpHDf6gcwSStcfSEgwI2I+1v4Z6HpLbvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119337;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HI5brJ6CAfh79v4Ds9X3PzwsYDq+p4ZYbSuPMf7VSB0=;
-	b=EOGqB+Q9Va5t8Tnm1g3Bk/ZASAT+BQ9b3bAQ7Z3mgvBbdIcACURmltM57tu5iXBBcD6h
-	 dxznaQ2SvGfD9W/ggLmsQuY4eUznEwXxzv+Dvjh0GqM7aOGOo41/A4v7dujm5nB3ZGZpR
-	 buF0ok9eKdnGtFYu8qR6NPEdGugfHp753YsRLgahZZCnhLTCI2ix+6x4I8PUgGjW7Xb/I
-	 qavW4icm9rYcs5T1xWjLbItmDqNZc65DKNYRlKnhR1P0/AZAU6qD2iAkKaQj062BvYKaW
-	 YOAuvdWFWQkjZcKnl1oCtJVvVw470cR5LDVuumqSBL2+WOSTHUpe9GHaIywYzeRjwYQ==
+	bh=8tpy6m70XToWrx1mVtRJK5iHE4K4c0cW/EOqixrZsKA=;
+	b=YBtZXcM5F5MQjaaXTszJ/a8vqAlRCAlIiFO/vDIj7vckzYIccyZQcWWYR+d6YZ8TUTve
+	 bAwg1ZPnfiUgbkbBP7IGIxaD/yoEwCKuKg2yIq+rESyJvj+ji15hWDlbABrzAxpUB4lgl
+	 mZ/rkLdt2PUzkTqFQbTGhZJfyBf1M+A6bhaGro06dngW+S/TkswtTEHpqPUiwqWDeFZ0J
+	 j6Z0ctRvOo8l/P6UNmtRGxa4OewA8bf3sLHJs5qPAPFgN9WB+YNRMQJ0uNbX7bAVlOnsI
+	 ZUzaOVD5vAx27OvEkQLYa0xPwqHTnZFn7QKLYtieN1LMC7xLuDkmZD/kmGQYw907Syw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eckGQ6Bh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l82YGmVl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 336FD606A31A;
-	Thu, 24 Dec 2026 13:35:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B5AE606A31A;
+	Thu, 24 Dec 2026 13:35:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eckGQ6Bh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86F291F000D9;
-	Thu, 24 Dec 2026 13:35:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l82YGmVl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4A7A1F000D9;
+	Thu, 24 Dec 2026 13:35:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798119300;
-	bh=HI5brJ6CAfh79v4Ds9X3PzwsYDq+p4ZYbSuPMf7VSB0=;
+	s=k20260515; t=1798119337;
+	bh=8tpy6m70XToWrx1mVtRJK5iHE4K4c0cW/EOqixrZsKA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eckGQ6BhV3Jd6e//Z84I8/WhWieCzmBVDCFFId0F5/6KGJL4jIDsggRu2aomBPyW3
-	 5vu4Fq5QgFDFdO6nLtqYbNYHQwh4WVlBp5KQWRgmM6knLgGGRklSkkzz/yvlPT4AWo
-	 VoIGQLxGG98y/Ic0v8zIOnlVBe0454tAWrtmQ45SwjQbs1w9N6l2MHx5wpGTlJLuMe
-	 /8h8V5oNv8xEYCXOvdlj22sQUho5ve6/3hIFcN6Mkt/TNOzjzh61X8JPIJk1Mclx3A
-	 I97jbphH1K8jdjnn99ZVy5jgJryoDHbrBkMIYY8uBq/Q3nva84laik+so/2wwqAtFe
-	 D+dkkaPp6DUdA==
-Message-ID: <sashiko-outbox-287377@kernel.org>
+	b=l82YGmVloZmNY+NRcKcJFeMP/1SzvFm1cRor0qKyZnQVERKKjio3tLEiBKakvC0eL
+	 PmPNNHFY1HlVaXm6p5Vvj0KRlNaWaFPdYz+ETEO5qDtRY47IiJmNZzXIJm+SGG0Hri
+	 4eT/ChVYNvxbzscxDwfZCKtBsxmkvyiBaNbJnPsvK50lzepTT3968m8H0XEzvu5/VE
+	 h2kicutVqnzJYXTqCrM08EyHSxnCj/dX7Zay3roipYVGkc0RNq4GQoRoEkWOmvXA6K
+	 dkULyk5TuDHAV+aBHpLf4mT5knYqEaF3bzQz40BjT3DLha1RH6g7/FnQxaW2ItRsOo
+	 7q1q5zYv+Eh5g==
+Message-ID: <sashiko-outbox-287378@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 2/4] dt-bindings: mailbox: qcom-cpucp: add channel
- and region encoding macro
+Subject: Re: [PATCH RFC 1/4] dt-bindings: mailbox: qcom,cpucp-mbox: support
+ multiple regions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sivansh Gupta" <sivansh.gupta@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261224-mbox-v1-2-23822f62502a@oss.qualcomm.com>
+In-Reply-To: <20261224-mbox-v1-1-23822f62502a@oss.qualcomm.com>
 References: <20261224-mbox-v1-0-23822f62502a@oss.qualcomm.com>
- <20261224-mbox-v1-2-23822f62502a@oss.qualcomm.com>
+ <20261224-mbox-v1-1-23822f62502a@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -61,62 +61,97 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 13:35:00 +0000
+Date: Thu, 24 Dec 2026 13:35:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: qcom-cpucp: bit-packed cell ABI instead of
-  multi-cell #mbox-cells
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dt-bindings: mailbox: bitfield-packed #mbox-cells instead of
+  2-cell specifier
+- [Medium] dt-bindings: mailbox: ambiguous TX region base and RX
+  encoding in #mbox-cells
+- [Low] dt-bindings: mailbox: misuse of positional reg items and missing
+  narrowing
 --
 
-commit 70bc7de1c6be78ec94990c2c5faf06c15f003cf2
+commit 1f5b8f4a5d2d560a6884e72c9e025abcc8f10ccc
 Author: Sivansh Gupta <sivansh.gupta@oss.qualcomm.com>
 
-dt-bindings: mailbox: qcom-cpucp: add channel and region encoding macro
+dt-bindings: mailbox: qcom,cpucp-mbox: support multiple regions
 
-This commit adds include/dt-bindings/mailbox/qcom-cpucp.h with shift, mask,
-and encoding macros to pack a CPUCP mailbox channel and TX region into a
-single specifier cell, and adds the header to MAINTAINERS.
+This commit updates the qcom,cpucp-mbox devicetree binding to allow up to
+seven TX register regions after the shared RX region and documents a
+bitfield layout in the single mailbox specifier cell to select both the
+channel and TX region.
 
-> diff --git a/include/dt-bindings/mailbox/qcom-cpucp.h b/include/dt-bindin=
-gs/mailbox/qcom-cpucp.h
-> new file mode 100644
-> index 0000000000000..8961d9e3ff9e8
-> --- /dev/null
-> +++ b/include/dt-bindings/mailbox/qcom-cpucp.h
-> @@ -0,0 +1,11 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
-> +
-> +#ifndef __DT_BINDINGS_MAILBOX_QCOM_CPUCP_H
-> +#define __DT_BINDINGS_MAILBOX_QCOM_CPUCP_H
-> +
-> +#define QCOM_CPUCP_MBOX_CHAN_MASK		0xff
-> +#define QCOM_CPUCP_MBOX_REGION_SHIFT		8
-> +#define QCOM_CPUCP_MBOX_CHAN(region, channel) \
-> +	(((region) << QCOM_CPUCP_MBOX_REGION_SHIFT) | (channel))
-> +
-> +#endif
+> diff --git a/Documentation/devicetree/bindings/mailbox/qcom,cpucp-mbox.ya=
+ml b/Documentation/devicetree/bindings/mailbox/qcom,cpucp-mbox.yaml
+> index 2185920e1b5d2..9f27fe9c0cf3a 100644
+> --- a/Documentation/devicetree/bindings/mailbox/qcom,cpucp-mbox.yaml
+> +++ b/Documentation/devicetree/bindings/mailbox/qcom,cpucp-mbox.yaml
+> @@ -29,14 +29,20 @@ properties:
+>            - qcom,x1e80100-cpucp-mbox
+> =20
+>    reg:
+> +    minItems: 2
+> +    maxItems: 8
+> +    additionalItems: true
+>      items:
+>        - description: CPUCP rx register region
+> -      - description: CPUCP tx register region
+> +      - description: 1 or more CPUCP tx register region(s)
 
 [Severity: Low]
-Should this encoding use a second #mbox-cells cell instead of locking a
-software bit-packing layout into a new dt-bindings header?
+In JSON Schema and dtschema, items is positional, so the second entry only
+describes reg[1] rather than multiple regions.  Saying "1 or more" in its
+description also restates schema count constraints and leaves reg[2..7]
+undescribed under additionalItems: true.
 
-QCOM_CPUCP_MBOX_CHAN() packs two independent coordinates (TX region and
-channel) into one cell using arbitrary shift and mask values rather than
-hardware-defined IDs.
+With a fixed upper bound of 8, enumerating all 8 entries under items with
+minItems: 2 (and dropping maxItems and additionalItems) would document each
+slot cleanly, or items[1] could describe only the first TX region alongside
+a property-level description.
 
-Allowing #mbox-cells to be 1 or 2 (as in
-Documentation/devicetree/bindings/mailbox/arm,mhu.yaml), with 1 cell
-defaulting to region 0, preserves compatibility with existing DTBs and avoi=
-ds
-adding a permanent ABI header.
+This also widens reg to 2..8 entries across all listed compatibles, even
+though they all fall back to qcom,x1e80100-cpucp-mbox whose existing users
+have only two regions.  Should if/then blocks narrow reg for compatibles
+that only have a single TX region?
 
-Even if the single-cell bit-packed ABI is kept,
-Documentation/devicetree/bindings/mailbox/qcom,cpucp-mbox.yaml is not updat=
-ed
-in this commit or later in the series to reference or include
-dt-bindings/mailbox/qcom-cpucp.h.
+> =20
+>    interrupts:
+>      maxItems: 1
+> =20
+>    "#mbox-cells":
+> +    description: |
+> +      One cell encodes the channel in bits [7:0] and the TX region in
+> +      bits [31:8].
+>      const: 1
+
+[Severity: Medium]
+Should #mbox-cells use a two-cell specifier (enum: [1, 2]) instead of
+packing channel and TX region into bitfields of a single cell?
+
+Bitfield packing locks a software encoding into the devicetree ABI, caps
+channel IDs to 8 bits, and does not provide forward compatibility with
+existing kernels anyway: fw_mbox_index_xlate() in drivers/mailbox/mailbox.c
+rejects any specifier with non-zero bits [31:8] with -EINVAL.
+
+Allowing enum: [1, 2] (as in arm,mhu.yaml, with one cell defaulting to the
+first TX region and two cells passing channel and TX region separately)
+keeps backwards compatibility for existing single-region nodes without
+bit-packing.
+
+[Severity: Medium]
+Is the TX region value in bits [31:8] a 0-based index into the TX regions
+(0 mapping to reg[1], up to 6 for reg[7]) or a 1-based index into reg?
+
+Existing DTS consumers such as arch/arm64/boot/dts/qcom/hamoa.dtsi pass
+plain channel numbers with 0 in bits [31:8], so leaving the base and valid
+range unspecified risks off-by-one mismatches between DTS and driver.
+
+The description also does not state what bits [31:8] should hold for
+RX-only specifiers (mbox-names =3D "rx"), given there is only one shared RX
+region at reg[0].
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-mbox-v1-0-=
-23822f62502a@oss.qualcomm.com?part=3D2
+23822f62502a@oss.qualcomm.com?part=3D1
