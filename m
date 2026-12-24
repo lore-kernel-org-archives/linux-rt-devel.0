@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119568;
-	b=A8P/YhNKqnQHlBz0UQ9GSMzciLxlOH6v+OviPjhxbOuQWxKz/Iq70htqycmyaUr2kJK6
-	 VQq2dGph1WkQmiEP0T/rQ6qxPXdb1pe1lCmJsHc0G36Zma0m/gcOV3o0JnUTpBv1qptiX
-	 J2w7KWUJSOq+TYLMkTSJpPpx0E4g/k++1I9zyYomZfB+Ke7wKWZynZwtwfL/HXUb6iE18
-	 /g1J2XfdU1+C+mL+kfnnRSaMJF5pI1Em1Yu4PS/Up2g8dpCQSFLi3fz30x/xlTX69HevU
-	 z6Md1y2rNYgP+SIg9B/f9VG6kyFzjeIcJGOUmLTftfAGhYYznXMX4dRF8N5egEx0J4A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119568;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nBklFvd4LNdPr0EWjvNd42t7B85d4uVBle7oyMRuqBA=;
-	b=On6WBdtRzYzqVUzONTsnkHYtLYry2o5eQimdwdhCi1z7sgRrHvWI0Il1LCGGRoghnK8H
-	 xJwhxxcvnMjyIFnCnck1MltRzpUeWzr9ugGzx48QVdNPr6um0c3Ep302vZH3dzMq+QVgI
-	 o075UIobP7xuXj6BvzZDEjcgtgAm0/6IdnflP6C5jLaK3YGWjc35CTa5HkEl7YTPXBgEk
-	 r1PRIDC84bDppoNt3mQvjt+yZkAM+viBsKwkAoUpX5MQUCC+e6bcsmTxbeunxB3PMJbR7
-	 NdOdOU6APOGSY/WIdUCMEQsc0LMG8bcoZufskbWTK7V7xdKvdLVnnS7n7sKY24ZYL8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GWgZ7rZn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.55
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798127966;
+	b=p6mnWFkAxWxaQpW49xfvrUcvgC/v+Odhars+2eKXRSMHM06+U++l72NpKS68O1R1g3NO
+	 lPPj8MaaxCC02efQOD15b80B3SPGBa1PT35mZfkk53kkuMpWt3sZ6e/Qmwaazlkdw8ay5
+	 OX1TaYt3HXvBekYFhwk1YCEF15PX4yWoePxTef3wUoZP5CF8pTVGIs2qgarwanBo2h8yu
+	 YPzPRf9atrlBcuw/SU/iX5KEQYvicOKnlJ6BA7++5PTDg5Nwmtvxi4mS2Bk3guH/CnxtL
+	 eanX0zkM0cs/VH34e5uh1FbFErpBZF1RsWLmDdj+BYIcKhwt29JvTzSFOGklrzL7bQg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798127966;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dBWRtg3OdVDrB4IsclASA4oSlV+8uSMCOePoB1s9lGc=;
+	b=rA3gvENKqWzUFN+4rP5UTumPGrRAed1Pd3jjA00rbvoOgr7e2Fe1wKhL/XkAEBCakiQt
+	 95UtBV2la86lhkN6FtZHmfQX5R8CkeJsrXjeY86KN6y4eJkrDyMzesc18vVaxE3dPxd8Z
+	 zMzorz4mKYhZbGiGb22K8cHWCdsjT0oLxNkZ/+C5XOyrCeySe51OCAsVPIilVCLbFpoc9
+	 drsOcJS9U06TM38Y5Yyb3NNxC9d9ei7Ys3T5Xin8PM7tNqCW92ZEX99+Lgqjgp69ZOi7N
+	 iTz3ij2Wi2+OMgpgz4dCY1OFOOmmTKy36E1/Iw00KBieVqmNy/U5UIKGtbzC4hEL1gQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uO4KT+gq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.55
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010055.outbound.protection.outlook.com [52.101.46.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 801EA606A31A;
-	Thu, 24 Dec 2026 13:39:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A371606A320
+	for <linux-rt-devel@lists.linux.dev>; Thu, 24 Dec 2026 15:59:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A371606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GWgZ7rZn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1C2D1F000D9;
-	Thu, 24 Dec 2026 13:39:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798119568;
-	bh=nBklFvd4LNdPr0EWjvNd42t7B85d4uVBle7oyMRuqBA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GWgZ7rZnDBFFlDymiPfQLWjOsJ4lxIv15JmENg7we5DECoOrCCs3/twRu3PGiEI7V
-	 uAVgJQB/supsMzTENXJ7Zeso119iZIQNuI4KqwTSH4W0tu8ANbEMPQWV8r/u/AnYwm
-	 JV6Gzr4XFhhAV0QJKXqHtC8eA/RZIAlt6aUxcBmCiW+HlKHJHU18PVdxkFtucGSB86
-	 qyMvh/ZQOySWxEBh5GaVf2425+BILhkUKTNTg03eTBrOr2aG14kxvCED+f+fv0xJZw
-	 ra1b91eqPxoWueftV5jo4xPPaxNgyF8mHNz/6NHIbxBd857/x7w/k2Fy1wPY4TlkYx
-	 SD2sMCN3zdnmQ==
-Message-ID: <sashiko-outbox-287381@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 3/4] mailbox: qcom-cpucp: support multiple regions
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sivansh Gupta" <sivansh.gupta@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261224-mbox-v1-3-23822f62502a@oss.qualcomm.com>
-References: <20261224-mbox-v1-0-23822f62502a@oss.qualcomm.com>
- <20261224-mbox-v1-3-23822f62502a@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uO4KT+gq
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dJIQbTaUIWVfpFra8E6xAu/Dsc4LCzUmlF/lCg+6Vm1IZ2tlxCbCuBbuUGE7Eh7iTWxH21ff4x0gYVG3Qa6dXM5Cy7NoVBab2YsJblOe5gZopUUyToOcZSmaPMTAmiXy8SmsfN6IKhkpHA7Mj0XMpvSRGgrHaWFLeClkFGfwxHZaMacyk59M/hxu/Xw50aoxEp5OdwZYbr4bV/BNnRo0GH6DlLMD/mtRLLawErOEcnMYroLV+5hMvr80/tSDDhPVqvv+lMK8C++AcOVT9Cl4fyL9mYciLJas5DRc9W/cHBHwJVWScPnWvf0lYkzHABhPdCYsQuiFMQ5s/IcY8rTgaw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dBWRtg3OdVDrB4IsclASA4oSlV+8uSMCOePoB1s9lGc=;
+ b=QyfjjZRfWcMTWuZ/q7x0mHb4bQZPsHEcFz15HQAU8XO4mFT86mukj+Uv+lua4vFynyJfqfunFkcYtDt7uuAvuqaL4xKnZStSTZI+C/rOBg+ieuwQ1AOxqWhjJ1w7/HdLlrc2XJ0M4NV3r+7dN5vZwPHIZzwPZJzaNxDAPWdYzbsporpxpQvJIAcQCMRPqkeBBwWN7yqDVnIwyAoZFAnOw/3ho7YwjyCdSJt2jTMBYzWkH2aVi6yBU+X40iio4B7815B/cxLirSUq2ympBJcbZ60IQyi+9h7wJFn/KRLKfnonydT3BZ4m7yIuZ36AXRIGtx4NKCgHkpbpjQ3o70UVAw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dBWRtg3OdVDrB4IsclASA4oSlV+8uSMCOePoB1s9lGc=;
+ b=uO4KT+gq+cvYbRBLns5r5J8DOsskTzrPbKKCaYH7u3Wo942X0tyetJW8S1qozfd6CzCv2KBoXNZOt9eqOSU2yuNeHqJ0mw3pdWFaQ57LQfqC/PCrRp/WKxr2DWnDGEXdp082j6O61+eL/4dq3030Om7DrZ5isroQ5Rf5RdT/79HLgJDwO9YGvrejpYh2Oho7b12TnHyzKQRay5FvwJkTjIkpehD81+JsGe/Wq+Wh3RohEp8AtbvfcvOvbXV2Xy+BfTOPFsToKmrN0Jtuly0z7WpM2/iIb8hxbJRkxckj2g2SJJF4GNYdwF089yMAl+AOK4lM0VyuWcbHPoPnrWUVZA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by LY0PR12MB120611.namprd12.prod.outlook.com (2603:10b6:408:3b9::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
+ 2026 15:59:22 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 15:59:21 +0000
+Date: Thu, 24 Dec 2026 17:59:11 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	willemb@google.com, horms@kernel.org, andrew+netdev@lunn.ch,
+	david.lebrun@uclouvain.be, alex.aring@gmail.com,
+	andrea.mayer@uniroma2.it, rostedt@goodmis.org,
+	bigeasy@linutronix.de, clrkwllms@kernel.org,
+	linux-rt-devel@lists.linux.dev, sdf.kernel@gmail.com,
+	kuniyu@google.com, wang.zhan@smartx.com, mkarsten@uwaterloo.ca
+Subject: Re: [PATCH net v6] ipv6: bound routing header recursion
+Message-ID: <20261224155911.GA2637966@shredder>
+References: <20261217-ipv6-rthdr-bound-v6-1-e5e891496975@certik.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-ipv6-rthdr-bound-v6-1-e5e891496975@certik.com>
+X-ClientProxiedBy: TL2P290CA0004.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:2::13) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -60,321 +101,94 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 13:39:27 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|LY0PR12MB120611:EE_
+X-MS-Office365-Filtering-Correlation-Id: f7b85faf-1f18-45fe-c15d-08df61d6dfed
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|261223233116899003|18002099003|22082099003|10067099003|261021123027099003|261009223027099003|261021121427099003|261102123227099003|261021135927099003|261028144727099003|261026140227099003|261022105027099003|261026121527099003|6133799003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	8/gtkbgMnYlni6o58pKmKS/EWTYNBB7Eg0bCSevzHT2KV3eqWSOcWK4G0KT4Ro7tPKO5G97UOhOjwmSXOB4937K8b4fR5sHMokTFmJKAmOsjYDR1Q+nVYXY4O+NvSbGyw/uLZxHlhG0dXM0FkNOpkKwAkWoHpekrnQF6jP22RmTpawLgfTw2yfvbAIpRmPw3K3VIG5TTuBJDpZEhQmBi2JAPKE3LrR2zJxNx5hJFlIxte+12/vEeFvSKjF8d1EZq+w7CiUVnxNORX/Bg1M+RiTWaaDbsm17iPNh02kaMRh9/gYXVU5df1T4lA2ED869+qr93Wx8nL1T9PrBcCKum3ADXC5djsvvHG8LcPYQcWk1cGGqQCeWLpq8znQ3ezvC3quLNmSTY7TX/oyH2IhRgrwR8Qh/wVzNGAHNNCKbOU0ob06QAlwUmOXJy8eTqjtumfi7dZcW67cI0To8pG5BrRHccRqqM6XmsLqmyS3ch8d4MACsphgFpB34akWSz5P7tDZ2K00FT9rI2uF66Irg1sayFrrJeSqzbLkgrGUm1XfzOclq8uhshabS1VsCFsbIE9Q40NpnuzzmrfGmF0vCqxNUu3/iyvSHUfysvmB1S+tmu9YqayP96MXS+M+1mibmRnoigmyrn/OM5C9yARCNRgY1HWStejCcMtMgC3Uo2QNM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261021123027099003)(261009223027099003)(261021121427099003)(261102123227099003)(261021135927099003)(261028144727099003)(261026140227099003)(261022105027099003)(261026121527099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?WsTtdAjr483sDaS2RRJLAuiK45RkBx8Xy25TqdGdoF7CbW+FUlqnG6brGaJD?=
+ =?us-ascii?Q?YBLN1KZnBBZidDwcXbMOvZAChrfbSjHoFQcUKTwT37KfH/12OZLbnCK0g8Ub?=
+ =?us-ascii?Q?81igf40lphct3o24vJWaiE7R8mH9iGWfHFXJvhdvKz80/xMcr5WStzHLyixa?=
+ =?us-ascii?Q?s8IWeau8JOycFvwsDc6D1iKyULb0S+x8NQvXGRUnZj2kznd7afsHC5yKs7Xj?=
+ =?us-ascii?Q?gXJl0o2VTeyBhtg4TwpoIN9yyU9NWfeHzXAbggec1cgKLjgz4IBOBEvumg9G?=
+ =?us-ascii?Q?5BmyQcRGdUnPnbOkADl3v80bWHGg6VokWjD416C+ydXOoM5JNfw6D3tiFhy+?=
+ =?us-ascii?Q?EFdYJMG9l7yi1wZlZLdT77NOGf1uOtPxNjYO7HYwAJcqYgw+SIMnREe7lri8?=
+ =?us-ascii?Q?IPwqnVrQOOZDhgfU2ljo7MWersYIMUdYHjx3oJ7BHcb2etz+vOhq5XrBYGrv?=
+ =?us-ascii?Q?V3sZW3Ex4Che76XymuMpc4bd84nk1WLNBm+6bkJHIspp+47q+YHFqkSuoUHv?=
+ =?us-ascii?Q?p1NQLEciYsvT9+2WLm5E7v6z06v/eghXbILnvc8a/QmU2LOyRb2IhCGirCJW?=
+ =?us-ascii?Q?lawMgG44Tbd/XL3eohXeSG2egaJ157MbV+JX1vn+jpureMPIresO+hhmCsT8?=
+ =?us-ascii?Q?rdAL9dVa+xdO8XtZK+R3FVKusIh3mkh82dxpyA2OqufpIaFWvw0gLklltqSr?=
+ =?us-ascii?Q?PJtlcTHnu7XoRAd72Om9N2qoG6UCPUivSw0d70Nt44hWF5Vl8biQwjoOB+Hm?=
+ =?us-ascii?Q?p9/KdBsO+rPIbtYSkibfpPHdxmjeAJEymYxnkX3vEZtGyA742SmP767d4jg9?=
+ =?us-ascii?Q?lpfHPUqIuXGXMueCkGNXOjR5GL41BfdZVawyp0ONrEHKFsIoPWGe/xmkILF/?=
+ =?us-ascii?Q?HvwrvPER1jlUwp7H46l87QYfODWHcUKALOhXUW6yumHYWiRLSjth78LZJwHN?=
+ =?us-ascii?Q?9c3vAAfNSyZXqFgkzcVBRevhbPJNCxrzJwWbboT0VEbaETHWs+KrDSht8/fu?=
+ =?us-ascii?Q?veImvzN9/grBB/50+Hnt23coOBldoviEHGCl88Yy0I2IUWnOeg5DnpxcJTGH?=
+ =?us-ascii?Q?D5FBgGqiDkYpoXpayRQs49w4W8cNdHNGZfwZCHAZeDQW4BShVx8jYfUxX9lk?=
+ =?us-ascii?Q?ewsgtEaHROPQaECjBTZ9u4Z7TeKTwsFz7DN8k/K84Q/Pu5dUYC7hY4yzxITP?=
+ =?us-ascii?Q?k/bgfUPC0CHvDO3lZe5LNWMCGqX88FnGcBJd4+WcLXQaaRJrnvyrqBI+N8jb?=
+ =?us-ascii?Q?e4vgjD28xJqdaz6+aiNRxpLENSJW9RccpQzwwuUnwPp1ZRmSdcnRQXZ+lTLK?=
+ =?us-ascii?Q?m66DQX8gTt1TtYGq5eFT79IlIqs2zxpbf+Wqj++PN7g9MVnxMxWdEAJpDqU4?=
+ =?us-ascii?Q?WK4OfAHJZ8uLVULWcXELgtm8XU/akCPjLXhZT15esOfdXl8wB3+zbaU7UJ0y?=
+ =?us-ascii?Q?mZc4BhCVG4wjFX+NlfbbA+Ea0VXDY9DG81Htct/xW8629IQz2m35URfEk+jm?=
+ =?us-ascii?Q?aRxxtPGeyHTXMsPR/2php3yYN3ocutlh5n4Eyl1K0lRjVG48Qgg7pSWViWUs?=
+ =?us-ascii?Q?g8pUrdA8j6UlMThCIhvQd8TOtEIMcZQe74p+AOMgCv0kQqXmnm/As7GgQL+n?=
+ =?us-ascii?Q?D5OoheYoFnsWrnncwcG4KhsXEgEqsFtcHQsTAD3lIG2Bq1aDJxQ5dwKDeDOz?=
+ =?us-ascii?Q?taUY7fNvLiTttCRWmrg6gJMCVVViHJHyCy86SNVP/D0rC8F0+qze8Ww5te2+?=
+ =?us-ascii?Q?s5fXaLbWPQ=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f7b85faf-1f18-45fe-c15d-08df61d6dfed
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 15:59:21.8791
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nr8SI3y+2jZuhXvBYbkpgNtYC+reEAoPdc9F64892E8ETPOKFqjmrBBL1Ta03F+eaSQPVw9sMG6Jj0fj88WQkg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB120611
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] mailbox: qcom-cpucp: unowned or shut-down RX bits left
-  uncleared in irq_fn()
-- [Medium] mailbox: qcom-cpucp: sequential registration and -EINVAL
-  break probe deferral
-- [Medium] mailbox: qcom-cpucp: shared RX IRQ fans out to unrelated TX
-  regions
-- [Medium] mailbox: qcom-cpucp: UAF of controller->chans during devm
-  teardown
-- [Medium] mailbox: qcom-cpucp: per-controller spinlock and linear scan
-  in hardirq
-- [Low] mailbox: qcom-cpucp: registering one mbox_controller per TX
-  region breaks debugfs
-- [Low] mailbox: qcom-cpucp: redundant dev_err_probe() on
-  devm_request_irq() failure
---
+On Thu, Dec 17, 2026 at 05:54:11AM +0000, Dickson Wu via B4 Relay wrote:
+>  include/linux/netdevice.h      | 36 ++++++++++++++++++++++++++++++++--
+>  include/linux/netdevice_xmit.h |  1 +
+>  include/net/dropreason-core.h  |  5 ++---
+>  include/net/ip6_tunnel.h       | 13 +++++++++---
+>  net/core/dev.c                 |  8 ++++++--
+>  net/ipv4/ip_tunnel_core.c      | 13 +++++++++---
+>  net/ipv6/exthdrs.c             | 18 +++++++++++++++--
+>  7 files changed, 79 insertions(+), 15 deletions(-)
 
-commit 3ea04160547ffd8752419427d2cada57d496bd11
-Author: Sivansh Gupta <sivansh.gupta@oss.qualcomm.com>
+This seems like overkill. Version 4 [1] was:
 
-mailbox: qcom-cpucp: support multiple regions
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-This commit adds support for multiple TX regions sharing a single RX
-region in the Qualcomm CPUCP mailbox driver, encoding the region and
-channel in the mailbox cell and reference-counting shared RX channels.
+And we reached this size only to please some LLM.
 
-> diff --git a/drivers/mailbox/qcom-cpucp-mbox.c b/drivers/mailbox/qcom-cpu=
-cp-mbox.c
-> index b88ea2527265a..1122ae4b5f295 100644
-> --- a/drivers/mailbox/qcom-cpucp-mbox.c
-> +++ b/drivers/mailbox/qcom-cpucp-mbox.c
+lwtunnel_input() already uses dev_xmit_recursion_{inc,dec}(), so it
+should be fine to use it here as well.
 
-[ ... ]
+The comment from Sashiko [2] about using the transmit budget is
+technically correct, but legitimate traffic doesn't reach this limit.
 
-> @@ -33,90 +37,122 @@ struct qcom_cpucp_mbox_data {
+The other two comments don't require changes either: the side effects of
+raising the recursion level already exist with lwtunnel_input(), and the
+drop reason is already used for more than virtual device loops.
 
-[ ... ]
+Please resend v4 as v7, with a shorter commit message: describe the
+problem, then the solution, and keep the testing details below the
+"---".
 
-> +struct qcom_cpucp_mbox {
-> +	u64 num_controllers;
-> +	struct qcom_cpucp_mbox_controller *controllers;
-> +	u64 chan_users[MAX_SUPPORTED_CHANNELS];
-> +	void __iomem *rx_base;
-> +	// lock for shared RX
-> +	spinlock_t lock;
-> +};
-> =20
->  static irqreturn_t qcom_cpucp_mbox_irq_fn(int irq, void *data)
->  {
->  	struct qcom_cpucp_mbox *cpucp =3D data;
->  	u64 status;
-> -	int i;
-> +	u64 val;
-> +	int i, j;
-> +	bool is_owning =3D false, is_handled =3D false, is_channel_handled =3D =
-false;
-> +	struct qcom_cpucp_mbox_controller *controller;
-> +	struct mbox_chan *chan;
-> =20
->  	status =3D readq(cpucp->rx_base + APSS_CPUCP_RX_MBOX_STAT);
-> =20
-> -	for_each_set_bit(i, (unsigned long *)&status, cpucp->mbox.num_chans) {
-> -		u64 val =3D readq(cpucp->rx_base + APSS_CPUCP_RX_MBOX_CMD(i));
-> -		struct mbox_chan *chan =3D &cpucp->chans[i];
-> -		struct mbox_client *cl;
-> -		unsigned long flags;
-> -
-> -		/*
-> -		 * Provide mutual exclusion with changes to chan->cl.
-> -		 * Save cl locally and clear the HW interrupt inside the lock,
-> -		 * then invoke mbox_chan_received_data() outside the lock to
-> -		 * avoid a PREEMPT_RT self-deadlock: mbox_chan_received_data()
-> -		 * can call back into mbox_send_message() via scmi_rx_callback()
-> -		 * -> mailbox_clear_channel(), which re-acquires chan->lock
-> -		 * (converted to an rt_spinlock under PREEMPT_RT).
-> -		 */
-> -		spin_lock_irqsave(&chan->lock, flags);
-> -		cl =3D chan->cl;
-> -		writeq(BIT(i), cpucp->rx_base + APSS_CPUCP_RX_MBOX_CLEAR);
-> -		spin_unlock_irqrestore(&chan->lock, flags);
-> -
-> -		if (cl)
-> -			mbox_chan_received_data(chan, &val);
-> +	for_each_set_bit(i, (unsigned long *)&status, MAX_SUPPORTED_CHANNELS) {
-> +		is_channel_handled =3D false;
-> +		for (j =3D 0; j < cpucp->num_controllers; j++) {
-> +			unsigned long flags;
-> +			struct mbox_client *cl;
-> +
-> +			controller =3D &cpucp->controllers[j];
-> +			spin_lock_irqsave(&cpucp->lock, flags);
-> +			is_owning =3D controller->chan_mask & BIT_ULL(i);
-> +			spin_unlock_irqrestore(&cpucp->lock, flags);
-> +			if (!is_owning)
-> +				continue;
+Thanks
 
-[Severity: Medium]
-Can this hardirq loop avoid taking cpucp->lock and scanning every
-controller for each set status bit?
+[1] https://lore.kernel.org/all/20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff@certik.com/
+[2] https://lore.kernel.org/all/179735520752.3136.7988930761694782830@kernel.org/
 
-On every RX interrupt, this runs num_controllers spinlock acquire/release
-cycles per active bit just to read controller->chan_mask, and can stall
-behind startup or shutdown MMIO holding cpucp->lock on unrelated channels.
-Since QCOM_CPUCP_MBOX depends on 64BIT, chan_mask (or a per-channel mask
-of owning controllers) could be read locklessly with READ_ONCE() to drop
-both the lock and the linear scan in the SCMI RX hot path.
-
-In struct qcom_cpucp_mbox above, placing the 512-byte chan_users array
-between controllers and rx_base also puts rx_base on the same cacheline
-as the dirtied lock.
-
-> +
-> +			if (!is_channel_handled) {
-> +				val =3D readq(cpucp->rx_base + APSS_CPUCP_RX_MBOX_CMD(i));
-> +				writeq(BIT_ULL(i),
-> +				       cpucp->rx_base + APSS_CPUCP_RX_MBOX_CLEAR);
-> +				is_channel_handled =3D true;
-> +				is_handled =3D true;
-> +			}
-> +
-> +			chan =3D &controller->chans[i];
-> +
-> +			spin_lock_irqsave(&chan->lock, flags);
-> +			cl =3D chan->cl;
-> +			spin_unlock_irqrestore(&chan->lock, flags);
-> +
-> +			if (cl)
-> +				mbox_chan_received_data(chan, &val);
-> +		}
-
-[Severity: Medium]
-Should a shared RX interrupt on channel i be delivered to every TX region
-that has opened channel i?
-
-qcom_cpucp_mbox_startup() sets controller->chan_mask for every started
-channel, so when two TX regions open the same channel number, an RX
-interrupt for one region fans out via mbox_chan_received_data() to the
-other as well.  For the SCMI mailbox transport, which registers an
-rx_callback on both TX and RX channels, that spurious delivery logs
-spurious A2P IRQ warnings during active transfers or feeds stale shmem
-headers into scmi_rx_callback() when idle.
-
->  	}
-> -
-> -	return IRQ_HANDLED;
-> +	return is_handled ? IRQ_HANDLED : IRQ_NONE;
->  }
-
-[Severity: Medium]
-Can an unowned or recently shut-down RX bit be left uncleared in
-APSS_CPUCP_RX_MBOX_STAT, causing qcom_cpucp_mbox_irq_fn() to return
-IRQ_NONE?
-
-APSS_CPUCP_RX_MBOX_CLEAR is only written when some controller has bit i
-set in chan_mask, and qcom_cpucp_mbox_shutdown() clears chan_mask and
-APSS_CPUCP_RX_MBOX_EN without clearing APSS_CPUCP_RX_MBOX_CLEAR:
-
-CPU0                              CPU1
-qcom_cpucp_mbox_irq_fn()
-  readq(RX_MBOX_STAT) -> bit i
-                                  qcom_cpucp_mbox_shutdown()
-                                    spin_lock_irqsave(&cpucp->lock)
-                                    chan_mask &=3D ~BIT_ULL(i)
-                                    writeq(..., RX_MBOX_EN)
-                                    spin_unlock_irqrestore(&cpucp->lock)
-  spin_lock_irqsave(&cpucp->lock)
-  is_owning =3D 0
-  spin_unlock_irqrestore(&cpucp->lock)
-  return IRQ_NONE;  <-- bit i never cleared
-
-Because this interrupt is requested with IRQF_TRIGGER_HIGH, an uncleared
-status bit either latches a stale message for the next startup on that
-channel or storms with IRQ_NONE until the spurious IRQ detector disables
-the shared CPUCP interrupt.
-
-[ ... ]
-
-> +static struct mbox_chan *
-> +qcom_cpucp_mbox_of_xlate(struct mbox_controller *mbox,
-> +			 const struct of_phandle_args *sp)
-> +{
-> +	struct qcom_cpucp_mbox_controller *controller =3D
-> +		container_of(mbox, struct qcom_cpucp_mbox_controller, mbox);
-> +	u32 region_num, chan_num;
-> +
-> +	if (sp->args_count !=3D 1)
-> +		return ERR_PTR(-EINVAL);
-> +
-> +	region_num =3D sp->args[0] >> QCOM_CPUCP_MBOX_REGION_SHIFT;
-> +	chan_num =3D sp->args[0] & QCOM_CPUCP_MBOX_CHAN_MASK;
-> +	if (region_num >=3D controller->parent->num_controllers ||
-> +	    region_num !=3D controller - controller->parent->controllers ||
-> +	    chan_num >=3D mbox->num_chans)
-> +		return ERR_PTR(-EINVAL);
-> +
-> +	return &controller->chans[chan_num];
-> +}
-
-[Severity: Medium]
-Does returning -EINVAL for a non-matching region_num break probe deferral
-for clients requesting a later TX region?
-
-qcom_cpucp_mbox_probe() registers each controller separately in a loop
-sharing the same fwnode.  In drivers/mailbox/mailbox.c,
-mbox_request_channel() starts with -EPROBE_DEFER and overwrites it with
-each matching controller's of_xlate() return value.  If a client requests
-region k > 0 while only region 0 is registered (or during LIFO teardown),
-region 0 returns -EINVAL and callers like arm_scmi's mailbox_chan_setup()
-permanently fail probe instead of deferring.
-
-Returning ERR_PTR(-EPROBE_DEFER) when region_num and chan_num are in
-range for another controller, or registering a single mbox_controller,
-avoids this race.
-
-[ ... ]
-
-> @@ -173,21 +276,35 @@ static int qcom_cpucp_mbox_probe(struct platform_de=
-vice *pdev)
->  		return irq;
-> =20
->  	ret =3D devm_request_irq(dev, irq, qcom_cpucp_mbox_irq_fn,
-> -			       IRQF_TRIGGER_HIGH | IRQF_NO_SUSPEND, "apss_cpucp_mbox", cpucp);
-> +			       IRQF_TRIGGER_HIGH | IRQF_NO_SUSPEND,
-> +			       "apss_cpucp_mbox", cpucp);
->  	if (ret < 0)
-> -		return ret;
-> -
-> -	writeq(APSS_CPUCP_RX_MBOX_CMD_MASK, cpucp->rx_base + APSS_CPUCP_RX_MBOX=
-_MAP);
-> -
-> -	mbox =3D &cpucp->mbox;
-> -	mbox->dev =3D dev;
-> -	mbox->num_chans =3D data->num_chans;
-> -	mbox->chans =3D cpucp->chans;
-> -	mbox->ops =3D &qcom_cpucp_mbox_chan_ops;
-> -
-> -	ret =3D devm_mbox_controller_register(dev, mbox);
-> -	if (ret)
-> -		return dev_err_probe(dev, ret, "Failed to create mailbox\n");
-> +		return dev_err_probe(dev, ret, "Failed to register irq: %d\n",
-> +				     irq);
-
-[Severity: Low]
-Is this dev_err_probe() an unintended revert of commit c8235bbe5dd6
-("mailbox: Remove redundant dev_err()/dev_err_probe()")?
-
-devm_request_irq() already logs failures via dev_err_probe(), so this
-produces duplicate error messages on IRQ registration failure.
-
-> +
-> +	writeq(APSS_CPUCP_RX_MBOX_CMD_MASK,
-> +	       cpucp->rx_base + APSS_CPUCP_RX_MBOX_MAP);
-> +
-> +	for (u64 i =3D 0; i < cpucp->num_controllers; i++) {
-> +		controller =3D &cpucp->controllers[i];
-> +		controller->parent =3D cpucp;
-> +		controller->chans =3D devm_kcalloc(dev, data->num_chans,
-> +						 sizeof(*controller->chans),
-> +						 GFP_KERNEL);
-> +		if (!controller->chans)
-> +			return -ENOMEM;
-
-[Severity: Medium]
-Can allocating controller->chans after devm_request_irq() cause a
-use-after-free during devm teardown?
-
-Because devres releases resources in LIFO order, driver unbind (or a
-mid-loop probe failure) unregisters the mailbox controllers and frees
-controller->chans before free_irq() disables and synchronizes the IRQ.
-qcom_cpucp_mbox_shutdown() clears chan_mask without calling
-synchronize_irq():
-
-CPU0                              CPU1
-qcom_cpucp_mbox_irq_fn()
-  spin_lock_irqsave(&cpucp->lock)
-  is_owning =3D true
-  spin_unlock_irqrestore(&cpucp->lock)
-                                  devres_release_all()
-                                    mbox_controller_unregister()
-                                      qcom_cpucp_mbox_shutdown()
-                                    devm_kmalloc_release(chans)
-  chan =3D &controller->chans[i]
-  spin_lock_irqsave(&chan->lock)  <-- use-after-free
-                                    devm_irq_release() -> free_irq()
-
-Allocating controller->chans before devm_request_irq(), as the driver
-did previously, restores safe teardown order.
-
-> +		controller->rx_base =3D cpucp->rx_base;
-> +		controller->mbox.dev =3D dev;
-> +		controller->mbox.num_chans =3D data->num_chans;
-> +		controller->mbox.chans =3D controller->chans;
-> +		controller->mbox.ops =3D &qcom_cpucp_mbox_chan_ops;
-> +		controller->mbox.of_xlate =3D qcom_cpucp_mbox_of_xlate;
-> +
-> +		ret =3D devm_mbox_controller_register(dev, &controller->mbox);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret,
-> +					     "Failed to create mailbox\n");
-> +	}
-
-[Severity: Low]
-Does registering one mbox_controller per TX region break debugfs
-mailbox_summary output?
-
-mbox_seq_show() keys each section solely on dev_name(mbox->dev) and
-prints channel indices 0..num_chans-1, so multiple controllers sharing
-the same device produce indistinguishable duplicate sections.  Using a
-single mbox_controller with num_controllers * data->num_chans channels
-would give unambiguous debugfs output, O(1) of_xlate() lookup, and
-atomic registration.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-mbox-v1-0-=
-23822f62502a@oss.qualcomm.com?part=3D3
+pw-bot: cr
