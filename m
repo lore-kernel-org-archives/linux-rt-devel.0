@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138094;
-	b=F3ZhqBFhjS7CedW/fiPZ5i4ueDKL6K+foZZhL5fmzz7zyC2kHOK8eTEMPHAKjZytEhUo
-	 /QawWZzpCj2bnD2xORR0VlvogR9SDjRIZDd4DhIn060fGwgT6q8NxkotgcHMkmB4o8YCX
-	 KBM+PoBwbf9UBYwx65fkI98KpppSLXE5tin5e/XCGgp+1CLMttkIxpcwOWQR5QfZA9/9x
-	 Loz5vQBLCTpjb/jOs2qmU5ezQgHh7cjF1NDl5M6FWwJXcZye0HOgFgHnYLeoL7b03Yfg0
-	 Xl8bQrpDf2oP4eHUuMAgtiZO6f1+g6mtl0OK9FpenTVAKLF5sp4btT93kjehQezCj1Q==
+	t=1798138103;
+	b=LxL87saecet7bkccEvAagA5c5L4QhwsX5rJScMeMLmthq4x9SWRVEs/XDCOzWq9E58W5
+	 JuR5yVXLhz4NBAe21QvGS9PGbXELaVU7RrvwDclJCfRDc458KoXzrAj9ASliGCKi/PNs2
+	 wdLasZz6KTZdjKb1A8G2yKsV8t3HfvRcrNRi2fWNe/wYavksP2+1OwbqWucs86qxtV32b
+	 eL75cR4mIv5okE2aE0mcOl/bj1emCmBpaGvzXqOd7/6sXVHPxDkXrPftHWdLssLPs/5W/
+	 /fEzKw8OihlUPx1xTtKuTsxHNQyv4BCaBAQZOH0tTYXlqO/D6dBVCNGdV0DUxhP5MpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138103;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=jL/5wejUFGBT05tr47wYB1AyKf8JecYH7v4EsSFhvQU=;
-	b=seaH+7r5VPRo8VIJ+mIaT5v/kzhsV6R1bbyJYo1JLZ5wXYr0xA51jceyZQ5LVS6o8Ow5
-	 UEoMrjGBHdmJ20ClECPStZl6+Ur/1loa6coZMgNtLg+JZ0aVEU3ykurMVzozKqWP9pnwv
-	 Nxneqp17aZV13WC66JV2+bvFw0wuh5no8l4fcXxp5lHahZNxN1S1rsYtu4Kb+b0kxEuA5
-	 SLNklxRVzV1JqWe58yFQr2ItvFlYxC0dGrZSn9SQc0yju0UCXX/KGOAADM2KMS4T0yp5I
-	 w9a88LF5VuLS9uAbhOVdpvZG3QHH9gCVMcW+2k0ftacl1KD/xfmi/Ko/0Jj7l0ffYZQ==
+	bh=4y4rmWHVgeXv5dmyuEq6kmw+61CLPa8H5XiIV4AtKzI=;
+	b=kwvev57K6xSZBoOd32gwBelXKwobRthfwATw+B/1hRj19fCOvuLLUMFaIhsNf/1E1c62
+	 uVAcsoGUnqqmI54/+5Y8OBt7wvjluS315uaBB65xbtglKJNz1PnTOSxzm7gUezJsls8G0
+	 68I4RUka/0qWYv/YI4GB9ZqrlZ2xgNm8yMWjR2Z+yre+5f005fpYd+csWWyiomQaKS2c7
+	 NiJ0QptzUovACoaSjmEaE2KNjelLJ7Nlhd4NJCIHRDN1yFpCJAKIyNx0RWpGSpg2uocQP
+	 MZPFxTRTkbRtoiFCuDHSSoXxbPZq5z6IYBYWveYxcs8l6ec1zn7rbafYOkZz5/KSj9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Xl5792J7;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=G0kUgTNE;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7177B606A322
-	for <linux-rt-devel@lists.linux.dev>; Thu, 24 Dec 2026 18:48:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7177B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F8DE606A338
+	for <linux-rt-devel@lists.linux.dev>; Thu, 24 Dec 2026 18:48:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F8DE606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Xl5792J7
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=G0kUgTNE
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 2F72BC0D61E;
-	Thu, 24 Dec 2026 18:48:11 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 2843A4E41A97;
+	Thu, 24 Dec 2026 18:48:21 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0B278608A0;
-	Thu, 24 Dec 2026 18:48:12 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 106EB1155016B;
-	Thu, 24 Dec 2026 19:48:00 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EDEBB608A0;
+	Thu, 24 Dec 2026 18:48:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6CDF411550169;
+	Thu, 24 Dec 2026 19:48:10 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798138085; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798138095; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=jL/5wejUFGBT05tr47wYB1AyKf8JecYH7v4EsSFhvQU=;
-	b=Xl5792J7VT1ct1Ht0bR5Er3r3VjTFLiMuSycnoNmvhaxnduUOxm3q5U6x2NRI9hEnGP+e6
-	cv1EeleWdVZnq6p0Qcwhur+HR8/PAlDC0j/KgevRiL4NUhIjWmmrtDUBeAc2T3+C2ECBMQ
-	0jHuDl4GZByIFeUwzz3T6No+eYqO/+A3O68HO6hlinc+JU9m5cpOI3f5opzChX8vJeZGAL
-	80Tul9YnuxKTyXgcJlHmEujLH18pn4dw+Hy77PHYRywlx+oeK2sUa4zepW1O1YBNmZgnyg
-	tkm7eym2SxSDzFO10bRfjIQCfFe2kiJcFv1/UvzhFZO7T0+1CmXMGxY6c4mEcA==
+	bh=4y4rmWHVgeXv5dmyuEq6kmw+61CLPa8H5XiIV4AtKzI=;
+	b=G0kUgTNE5D14PBUjsAmpklIPqH48jim3GOxUova0B37pLykcUfUzer9e1g41aMxcpBX/m6
+	BZ7hwKvfbcrLstF6GpMQyLy/Alq6CG9JzkCvR1uVqRsWwNxEYmXszv2LtwjGcPMXnbdrvX
+	F4GEqfUlAoqZIvcNBxLdQ9ai64rAnEoIJSDz+QKpGHbA4BEGps/pY/oZj6xE04uPDe2vdP
+	WhQFit0vG/Dez2pPaZf6HaRM78ssB00Vy4SsUG5+drNUvmMcJUqal1LyhcXp6nhdr2+PMP
+	CCWW8YTDexsjILzgsVc6sTVtOwRxun2sYwJJ8ULE63Ky86gqT5nv9ClYaln/Iw==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:51 +0100
-Subject: [PATCH v2 21/33] MIPS: Octeon: mark the PCI MSI demultiplexing
- interrupts IRQF_NO_THREAD
+Date: Thu, 24 Dec 2026 19:45:52 +0100
+Subject: [PATCH v2 22/33] MIPS: SNI: fix the ISA cascade interrupts with
+ forced threading
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-21-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-22-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -98,80 +98,129 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-octeon_msi_interrupt0-3() handlers demultiplex the MSI summary
-interrupts: they read the pending MSIs, acknowledge the highest one and
-call do_IRQ() on it. That type of irq demultiplexing was designed to be
-done in hard irq context, which needs to be explicitly requested using
-IRQF_NO_THREAD for PREEMPT_RT systems.
+sni_isa_irq_handler() and sni_rm200_i8259A_irq_handler() demultiplex the
+i8259 interrupts and call generic_handle_irq() or do_IRQ() on the
+pending ISA interrupt.
 
-While at it, fix typo "MSI[127:191]" -> "MSI[128:191]".
+That type of irq demultiplexing was designed to be done in hard irq
+context, which needs to be explicitly requested using IRQF_NO_THREAD
+for PREEMPT_RT systems.
 
-Fixes: e8635b484f64 ("MIPS: Add Cavium OCTEON PCI support.")
+A20R is the exception: its ISA cascade shares a line with the 53c710
+SCSI controller, whose handler gets force-threaded, and handlers of a
+shared line must agree on IRQF_ONESHOT. There, drop the cascade action
+and demultiplex the i8259 from a20r_hwint(), like pcimt_hwint1() does.
+Unmask the line at init, as request_irq() no longer does it.
+
+Fixes: c066a32a890c ("[MIPS] Support for several more SNI RM models.")
+Fixes: 231a35d37293 ("[MIPS] RM: Collected changes")
 Cc: <stable+noautosel@kernel.org> # MIPS doesn't support PREEMPT_RT yet
-Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/pci/msi-octeon.c | 24 ++++++++++++++++--------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+ arch/mips/sni/a20r.c  | 23 +++++++++++++++++------
+ arch/mips/sni/pcit.c  |  8 ++++----
+ arch/mips/sni/rm200.c |  6 +++---
+ 3 files changed, 24 insertions(+), 13 deletions(-)
 
-diff --git a/arch/mips/pci/msi-octeon.c b/arch/mips/pci/msi-octeon.c
-index 4ac6bed3175b..20f2b7a8779f 100644
---- a/arch/mips/pci/msi-octeon.c
-+++ b/arch/mips/pci/msi-octeon.c
-@@ -375,37 +375,45 @@ static int __init octeon_msi_initialize(void)
+diff --git a/arch/mips/sni/a20r.c b/arch/mips/sni/a20r.c
+index eeeec18c420a..2225d4502c6b 100644
+--- a/arch/mips/sni/a20r.c
++++ b/arch/mips/sni/a20r.c
+@@ -14,6 +14,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/serial_8250.h>
  
- 	if (octeon_has_feature(OCTEON_FEATURE_PCIE)) {
- 		if (request_irq(OCTEON_IRQ_PCI_MSI0, octeon_msi_interrupt0,
--				0, "MSI[0:63]", octeon_msi_interrupt0))
-+				IRQF_NO_THREAD, "MSI[0:63]",
-+				octeon_msi_interrupt0))
- 			panic("request_irq(OCTEON_IRQ_PCI_MSI0) failed");
++#include <asm/i8259.h>
+ #include <asm/sni.h>
+ #include <asm/time.h>
  
- 		if (request_irq(OCTEON_IRQ_PCI_MSI1, octeon_msi_interrupt1,
--				0, "MSI[64:127]", octeon_msi_interrupt1))
-+				IRQF_NO_THREAD, "MSI[64:127]",
-+				octeon_msi_interrupt1))
- 			panic("request_irq(OCTEON_IRQ_PCI_MSI1) failed");
+@@ -199,6 +200,9 @@ static struct irq_chip a20r_irq_type = {
+ 	.irq_unmask	= unmask_a20r_irq,
+ };
  
- 		if (request_irq(OCTEON_IRQ_PCI_MSI2, octeon_msi_interrupt2,
--				0, "MSI[127:191]", octeon_msi_interrupt2))
-+				IRQF_NO_THREAD, "MSI[128:191]",
-+				octeon_msi_interrupt2))
- 			panic("request_irq(OCTEON_IRQ_PCI_MSI2) failed");
++/* Line shared by the 53c710 SCSI controller and the i8259 ISA cascade */
++#define SNI_A20R_IRQ_SCSI_ISA	(SNI_A20R_IRQ_BASE + 3)
++
+ /*
+  * hwint 0 receive all interrupts
+  */
+@@ -212,8 +216,18 @@ static void a20r_hwint(void)
+ 	cause = read_c0_cause();
  
- 		if (request_irq(OCTEON_IRQ_PCI_MSI3, octeon_msi_interrupt3,
--				0, "MSI[192:255]", octeon_msi_interrupt3))
-+				IRQF_NO_THREAD, "MSI[192:255]",
-+				octeon_msi_interrupt3))
- 			panic("request_irq(OCTEON_IRQ_PCI_MSI3) failed");
+ 	irq = ffs(((cause & status) >> 8) & 0xf8);
+-	if (likely(irq > 0))
+-		do_IRQ(SNI_A20R_IRQ_BASE + irq - 1);
++	if (likely(irq > 0)) {
++		irq += SNI_A20R_IRQ_BASE - 1;
++
++		if (irq == SNI_A20R_IRQ_SCSI_ISA) {
++			int isa_irq = i8259_irq();
++
++			if (isa_irq >= 0)
++				irq = isa_irq;
++		}
++
++		do_IRQ(irq);
++	}
  
- 		msi_irq_size = 256;
- 	} else if (octeon_is_pci_host()) {
- 		if (request_irq(OCTEON_IRQ_PCI_MSI0, octeon_msi_interrupt0,
--				0, "MSI[0:15]", octeon_msi_interrupt0))
-+				IRQF_NO_THREAD, "MSI[0:15]",
-+				octeon_msi_interrupt0))
- 			panic("request_irq(OCTEON_IRQ_PCI_MSI0) failed");
+ 	a20r_update_cause_ip();
+ 	set_c0_status(IE_IRQ0);
+@@ -226,10 +240,7 @@ void __init sni_a20r_irq_init(void)
+ 	for (i = SNI_A20R_IRQ_BASE + 2 ; i < SNI_A20R_IRQ_BASE + 8; i++)
+ 		irq_set_chip_and_handler(i, &a20r_irq_type, handle_level_irq);
+ 	sni_hwint = a20r_hwint;
+-	change_c0_status(ST0_IM, IE_IRQ0);
+-	if (request_irq(SNI_A20R_IRQ_BASE + 3, sni_isa_irq_handler,
+-			IRQF_SHARED, "ISA", sni_isa_irq_handler))
+-		pr_err("Failed to register ISA interrupt\n");
++	change_c0_status(ST0_IM, IE_IRQ0 | IE_IRQ1);
+ }
  
- 		if (request_irq(OCTEON_IRQ_PCI_MSI1, octeon_msi_interrupt0,
--				0, "MSI[16:31]", octeon_msi_interrupt0))
-+				IRQF_NO_THREAD, "MSI[16:31]",
-+				octeon_msi_interrupt0))
- 			panic("request_irq(OCTEON_IRQ_PCI_MSI1) failed");
+ void sni_a20r_init(void)
+diff --git a/arch/mips/sni/pcit.c b/arch/mips/sni/pcit.c
+index b331fe22c529..f565999eb537 100644
+--- a/arch/mips/sni/pcit.c
++++ b/arch/mips/sni/pcit.c
+@@ -244,8 +244,8 @@ void __init sni_pcit_irq_init(void)
+ 	*(volatile u32 *)SNI_PCIT_INT_REG = 0;
+ 	sni_hwint = sni_pcit_hwint;
+ 	change_c0_status(ST0_IM, IE_IRQ1);
+-	if (request_irq(SNI_PCIT_INT_START + 6, sni_isa_irq_handler, 0, "ISA",
+-			NULL))
++	if (request_irq(SNI_PCIT_INT_START + 6, sni_isa_irq_handler,
++			IRQF_NO_THREAD, "ISA", NULL))
+ 		pr_err("Failed to register ISA interrupt\n");
+ }
  
- 		if (request_irq(OCTEON_IRQ_PCI_MSI2, octeon_msi_interrupt0,
--				0, "MSI[32:47]", octeon_msi_interrupt0))
-+				IRQF_NO_THREAD, "MSI[32:47]",
-+				octeon_msi_interrupt0))
- 			panic("request_irq(OCTEON_IRQ_PCI_MSI2) failed");
+@@ -259,8 +259,8 @@ void __init sni_pcit_cplus_irq_init(void)
+ 	*(volatile u32 *)SNI_PCIT_INT_REG = 0x40000000;
+ 	sni_hwint = sni_pcit_hwint_cplus;
+ 	change_c0_status(ST0_IM, IE_IRQ0);
+-	if (request_irq(MIPS_CPU_IRQ_BASE + 3, sni_isa_irq_handler, 0, "ISA",
+-			NULL))
++	if (request_irq(MIPS_CPU_IRQ_BASE + 3, sni_isa_irq_handler,
++			IRQF_NO_THREAD, "ISA", NULL))
+ 		pr_err("Failed to register ISA interrupt\n");
+ }
  
- 		if (request_irq(OCTEON_IRQ_PCI_MSI3, octeon_msi_interrupt0,
--				0, "MSI[48:63]", octeon_msi_interrupt0))
-+				IRQF_NO_THREAD, "MSI[48:63]",
-+				octeon_msi_interrupt0))
- 			panic("request_irq(OCTEON_IRQ_PCI_MSI3) failed");
- 		msi_irq_size = 64;
- 	}
+diff --git a/arch/mips/sni/rm200.c b/arch/mips/sni/rm200.c
+index d84744ca871d..61eaac8c4c52 100644
+--- a/arch/mips/sni/rm200.c
++++ b/arch/mips/sni/rm200.c
+@@ -473,10 +473,10 @@ void __init sni_rm200_irq_init(void)
+ 	sni_hwint = sni_rm200_hwint;
+ 	change_c0_status(ST0_IM, IE_IRQ0);
+ 	if (request_irq(SNI_RM200_INT_START + 0, sni_rm200_i8259A_irq_handler,
+-			0, "onboard ISA", NULL))
++			IRQF_NO_THREAD, "onboard ISA", NULL))
+ 		pr_err("Failed to register onboard ISA interrupt\n");
+-	if (request_irq(SNI_RM200_INT_START + 1, sni_isa_irq_handler, 0, "ISA",
+-			NULL))
++	if (request_irq(SNI_RM200_INT_START + 1, sni_isa_irq_handler,
++			IRQF_NO_THREAD, "ISA", NULL))
+ 		pr_err("Failed to register ISA interrupt\n");
+ }
+ 
 
 -- 
 2.56.1
