@@ -1,105 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798105890;
-	b=XlcY0efNPXOhpQ3sYBcwe73ggK9mPIvu9Uc8vf0L9XuodMPB8jnGWDqo8iD9n3JymunH
-	 qsJIvUi3eVPfsLI+Q8aBMxE407I3JpCVeLrLR4JuqHEFPQ4M8HAr88JFK32UiMpq42Kw8
-	 XOjqgtzlTbVajiAS/g5jfkSn94JRpy5Sz+RBpMsAuwudkQj+aSh6UpZEcc2CIobvEvy1s
-	 wz+No0UaQw4ub7s9ziIsC7AbYhQ9cAg5eegN8tBclbvkKAvbUQf055YrbNZr9yQCoLhno
-	 1LhF5/AjfXT8bkJOwwf776qYsP+G+jXbZs09FAdxH+2K3XABKAkMPivNsPKuoFdcwdA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798105890;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VEyVTUGFnmZpa7XVk2rBwMexTXagm1XBVZ8Bqh9Z+tA=;
-	b=D2TM/IsiLEIE9ohja7OSjy31pA3UU+WTHCbxC13LRBgSrqcAi0m3YDYwmBoVn2TGBV4/
-	 iXqbzEj4tPPnIScI9DiPcvRDFg30xHdeaVywMwK+yL5MGf85ZlQP/KLW6wdwKtzp0ALDo
-	 JTHdVJNdBmlD/5ceMnDGfAbjoPo87/MB7Z+X1wseiMtWfX8EgP6L3+4wpY5YK0Brw0HVN
-	 2ZiYMk8RsnWiQVr8R1BBbIS+5b2uqKilEl5MnTQ60ThBLtjNeyprj38WcW9TT5lbEsQ8z
-	 aYkQp5glqYSmCL5unFQJjqUNoZR5kuLJDgsH8SJgSluxkt02aKmB5R89EFCH4mi+kxA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=SXke6AdB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.10
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010010.outbound.protection.outlook.com [52.101.69.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798107326;
+	b=EcjmcGn21/6QEwNuuXXjBawxYGsLsdkPu9KoSSgXRHcP06F2SDcNS2CDZWSpjiVA+oVP
+	 ciTwCu/RRRinP8KSTmEWDOXbD8tBH0J6V9oxTbnXW6hOLUGevs7fVdNrvFR3ALB/YhXEd
+	 efp3DIwrJMJQBfypVqDGpC+/ydYdeqtb0O6mdFcG4PNX+mddSgdFFu82HRcxcnvDF0tks
+	 F4awqKZ2vfz5pqDd2gOcNV6bBzEmCu2MWop5zRJ7QgNWHBsLJnlPUqrUVQE7krDDAsI+Y
+	 DTIWZZ55Tn0jmiFCb5w7IQcBeoTv9d5c0MB4vJT3hWymUc/3MBANdiq2GXNEI8opVfQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107326;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=rhgWctQ6H0z0e12XuMtgWc4a458YdhWkQ2ZffG3sCVs=;
+	b=VSI04b0cKMNda6zPYFaqlsbfYY6HFrxpxmrq6FEv/8WQNiYcAZy280bcfGZxLWmqSosG
+	 HjHHxbz1fkThVpnxgFSXiYZzDEie5BUcxMKg8jpS4nTUazvu90+2uvmzmCvAA37/sfipD
+	 JCEx8rikdvHhCJa8/vKE5BmK1byiOYU9G3zS8mWCJ2+W6PjH0TSNwCX1VgOAcE5Yw0fsl
+	 N4df2vCgJCR2H86q0DMc+66uR0J/UhEWlevAMKGg54pUUoc74DTxBPn8tKT0qSpUOXg28
+	 ++RtQ8gErhnn9jDcAS9ZQtjqqE2afx2na9/Mo/cDMJ2VDeZVEbr9pUT9BfPi75ctCnw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ud7ZwVcF;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NkxqyyK0;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBC8606A31A;
-	Thu, 24 Dec 2026 09:51:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBBC8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8740D606A320
+	for <linux-rt-devel@lists.linux.dev>; Thu, 24 Dec 2026 10:15:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8740D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=SXke6AdB
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bXKkCsKXbnFLxjZsxNR0jdaP4uFeVzTGQzlL6cfzLwkUfcPwUjpMKiNSQCmsvSYHu0Em8NiPJWxCcQ7zx5qr6tIdMNwWJwqAgyshAPu0nhDnaRh2Ia5Cxq0DF1yth9l/tySEMBkjP7mI3IPmIj7gBE9V4LsmPXqyJjgSQd3KlkxbGgwf+NJdFbv81zQeDpcRkig/yFQMe+8ZgacTqSLg5JWmp5xe59ukhtEFnaXwxF9zx3Rln91WrZ1uwtjw8IpKCxWuoF3TnDlDlwXOWdPzxs/8vIEmSIf0vdMNRdo+9IZmPWUY38PZbKEB2w+LLD7GwDwT9J+YtYmsknlN6UK8aQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VEyVTUGFnmZpa7XVk2rBwMexTXagm1XBVZ8Bqh9Z+tA=;
- b=A+4LF02IB/k0qia1piY9q9juTsT3qWXcBUBG+Oevgy0M4/dXwVT1NvdDwOHkFgjkpfVZZTCDSYgW2x9ed3Cp77jt99Q8jeO5ooo3w6ox17lEGHy5jPTfEfLydfk6TWu1+FpEGi1yhuNkxihSWeHZXXGswPrmJfCfNZZyL+LkbD5D6Q5lY6EZZ1C7NZmIgFipuS10LUC+qUCyyej2IrWKeiHIC2cuw1UEymUkz1/l9XFdVrL4wKqu9c/khzf2nNzwypTyLBo7bEIaZI3PQifl9eK2sF45NtiEcJtUYSIF7Py225ttjLA0l3BXDfyoeW8gpJyYa5ftA6SDMYPGUZLcTg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VEyVTUGFnmZpa7XVk2rBwMexTXagm1XBVZ8Bqh9Z+tA=;
- b=SXke6AdBtQuT2D0/sROmGx7GoxNkOjAHIoE4uo90So47dGbxdDGmHHF7jai+L/ngk7Mfq04kMGTt6IRHaPWq7yAFUPBQ/MCeafaty8dmG6IZSIzAwYGBJPGko34MSlyLrxwWZseEZg+XmSwCPDAAu5ZaaCvOWmlHhtcAv+dGebj/UEycftaykq1b1VjOMGrKnKI3Ij1a0XJSwju+6OcTOI0pq5f+5MQum+fM/FeBK8qLg0BDMwiqQuOgtcyTOzindlNfqyuC41MSUK+1WNTrfyuZbkrw2dMAaH6ajIDaJWxyb9mitJCHJ5fQvia+dX95lUw+umC/d3GkpOwQzVLYCg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from MI9PR04MB350878.eurprd04.prod.outlook.com (2603:10a6:290:c0::7)
- by AM0PR04MB12074.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 24 Dec
- 2026 09:51:27 +0000
-Received: from MI9PR04MB350878.eurprd04.prod.outlook.com
- ([fe80::8537:1cdd:6c49:6151]) by MI9PR04MB350878.eurprd04.prod.outlook.com
- ([fe80::8537:1cdd:6c49:6151%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 09:51:27 +0000
-From: Liu Ying <victor.liu@nxp.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Liu Ying <victor.liu@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	dri-devel@lists.freedesktop.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH] drm/imx/dc: use raw spinlock for interrupt regmap
-Date: Thu, 24 Dec 2026 17:51:39 +0800
-Message-ID: <179810582126.1092688.5003289422658648891.b4-ty@b4>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ud7ZwVcF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NkxqyyK0
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO93dmX143049
+	for <linux-rt-devel@lists.linux.dev>; Thu, 24 Dec 2026 10:15:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=rhgWctQ6H0z0e12XuMtgWc4a458YdhWkQ2Z
+	ffG3sCVs=; b=Ud7ZwVcFvemf5LJptqDoxJBSEszj3NU+rclrjCkt+Lv4+gFBi6A
+	C4LWrGpBgMQRRjwaNhF3MkjJY8eoxHSvWYio074WEtHV2c7cJGDpUrD8MfDZnRI8
+	G++ilLlNjWuU/ykVyvSNcWom0lzPQ8Lu5Nb0hKQvT5uQpsZDb4fA1XDym/zy0WjY
+	cCwyWnZFmuA5LnE7ohB5eJLPWXAV0FReTRhfaIQmksLPv9LFfug8jM/vRs/leApv
+	McdQeulH2yVw83IjkakmhOW2g3z+NgYNEeDbOoSpUY0/YkZgXujVzL2En9T8BAsm
+	rtTatElBg9kgc9TUF0IQ43JviIVNzg/Ocaw==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrmb2jbtj-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-rt-devel@lists.linux.dev>; Thu, 24 Dec 2026 10:15:24 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f53a47041bso24589365ad.2
+        for <linux-rt-devel@lists.linux.dev>; Thu, 24 Dec 2026 02:15:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798107323; x=1798712123; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rhgWctQ6H0z0e12XuMtgWc4a458YdhWkQ2ZffG3sCVs=;
+        b=NkxqyyK0e3CxgpvQSuIy3JZ4V/j1sloM+xgxE6sC1oUVvNh4q9VrYm0iSBzLlGbpED
+         XW3WbRPf4VX2GNMzjKdXCi2vk6bhRCENI+rF3KZDD9qRcqNNKOBJ7gZzA7pK8nf8eoQv
+         ClLr658HTr07+1uFFNjaFCtyzF+CR4rP6g03+50X/wAD1mR9ue45tyrXdskd+ZCLwlDE
+         EpwJNOVYV4jiiJt8DnWNDTbmNJXRIzEa/mlOq1fU2rKiW6CHfb70PPQrwTgnyUL5Pktc
+         60OYGOjFY810taZkil2DGqm+NZ4YReS4hsBpsxGdHScetFqD/E9zQ/A4owOoTlCHuPM0
+         udrw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798107323; x=1798712123;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rhgWctQ6H0z0e12XuMtgWc4a458YdhWkQ2ZffG3sCVs=;
+        b=z8MoKitZ1KcsawVpxU0gSpqYM7x6tDsLW+Uy6mXtGnz3OGwPXbdZgp5nWsGQNTlLt2
+         IUkfxTJg6L/uZWada/sEXxoUuWOorePIoPurdlh8DNP51GPUMrTn4FszgZGqd+HIgXge
+         MJkGmMoAIttwAEXL8N0ZxN4VsqhWa24URvCvsny6xLvYaQHtRA14EE8o+5wdRkv4aaD/
+         AlkpFIS6HoKunZ+yEi0YpQOF1S6wqdqqktmH8EvfVqtd0+qlOADQgbWHh6BvKbVHrk4G
+         g/klZ6YwWmfYymd1OZ5EjuVlm3uRsv5mP6RoIXH1bR9In4MkshYBGhmpP8swUIRP2F2j
+         S+iA==
+X-Forwarded-Encrypted: i=1; AL+hErGtqdrdUGPsQUUeXTWJYCxShmbpo5YoVSXc8AIrXS32WmHLvV2JcQJs9BquUkCTtFnCG1w6x7DuhaHEVfI2ew==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHbLLX9n7luxeqY92YqM6maaZd4GAytknMsrfDR87TLTQDixgse
+	vSgAwGOmOf6PtaK6bLGP7H6PLdIWEiuCpOF6wnXi3NRaKknymV4VsWuAa03mxxleXrzk/vuHNwB
+	nS1k5+ThlbLHT39w3IGP0foQpKhIQwicqV3NpRxzZ8XnM3oiDZ3RjEfmyRBhvPdmR7tJwRQ==
+X-Gm-Gg: AZFdTZdal2lhaNfvoXEQF9K4pXnKmSZRymqs1xdyyKEjcdOW7JoOafB274U6zm0Rh42
+	UctZ5fixE84KuVhp7JEiqZUA5z9w9/3GmqqNQtrxrDnSbDws/NdaZ+Y5IZNcBMTsTd6cREP57cV
+	7533QSOwS94zPVAVTBtE4KNvsIuQlLv5lPdYd2bYaXZFfZlB/hd/pw981OAg7m/jR77nwx8d2pd
+	nhv2DtPfpW3XAGyz5TmarXXd3VJGmNN86YoK562n3apI9MDDRfFWvKNZrbqW/akEY4Ek0Ala+Sn
+	Mfzdm5RbHGvxukrYW0PrM/zXvBDKA3XV7KbRIepEletBc4sDM2quMJ/E1jG/jLM5OUkRPt3zUjw
+	Dv/NQnITr7pY+y98CD+S4q7heXlH5sKf9NnFD3kyU4u/LTHTxlpaoJ+xgZkJr6DTifZEqrmN1SU
+	im5CE=
+X-Received: by 2002:a17:902:db07:b0:2f7:2f2e:4280 with SMTP id d9443c01a7336-2f7723d8ff1mr66080055ad.56.1798107323124;
+        Thu, 24 Dec 2026 02:15:23 -0800 (PST)
+X-Received: by 2002:a17:902:db07:b0:2f7:2f2e:4280 with SMTP id d9443c01a7336-2f7723d8ff1mr66079725ad.56.1798107322571;
+        Thu, 24 Dec 2026 02:15:22 -0800 (PST)
+Received: from le-cd01-lnx.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a0f80c0asm105993755ad.49.2026.12.24.02.15.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 02:15:22 -0800 (PST)
+From: Xin Liu <xin.liu@oss.qualcomm.com>
+To: sudeep.holla@kernel.org, cristian.marussi@arm.com
+Cc: arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-rt-devel@lists.linux.dev, bigeasy@linutronix.de,
+        rostedt@goodmis.org, clrkwllms@kernel.org, jenswi@kernel.org,
+        sumit.garg@oss.qualcomm.com, justin.chen@broadcom.com,
+        tingwei.zhang@oss.qualcomm.com, jie.gan@oss.qualcomm.com,
+        linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 0/3] firmware: arm: scmi: Fix Raw mode channel lock release on PREEMPT_RT
+Date: Thu, 24 Dec 2026 18:15:05 +0800
+Message-ID: <20261224101510.787235-1-xin.liu@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209025046.221514-1-shanshanzhang711@gmail.com>
-References: <20261209025046.221514-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SG2PR06CA0246.apcprd06.prod.outlook.com
- (2603:1096:4:c8::25) To MI9PR04MB350878.eurprd04.prod.outlook.com
- (2603:10a6:290:c0::7)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -109,90 +121,114 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI9PR04MB350878:EE_|AM0PR04MB12074:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: f697644b-800c-4360-bcb3-8e066c35d3c7
-request-id: 556037ea-c296-4581-9c40-08df61a37a63
-X-MS-Office365-Filtering-Correlation-Id: 556037ea-c296-4581-9c40-08df61a37a63
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|19092799006|376014|7416014|261223233116899003|18002099003|22082099003|10067099003|261022105027099003|261028144727099003|261026140227099003|261009223027099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	ot6f3mpbX/BXcTW6F75y+mksxaosabQRqa0gpuk6uoGwVZPJ0DALE3cc3aQrclISBLB4+AeFXkbDDSXWUZpeUnBg3z9wwzMYIZHu+oOolsr2GmOu6LIkhPxueu/o7ATahcUAM9ctdzlsbMHKWmsaFTEbt8JNv+YjF4a8XkUapq3qRa0QuVFR83GU54IPH530YlXWk9MgjSiRK+Ku9JsmG6SmKwOb1948H9Rdxr5T18eoTQBuGZuYiL53OchXKCYBkU4x4xf1NmZoTLzndUmq8aru9akow7pzPwnfmNelHhjI7LmrfI8F8/Fz/Dd1a5Ny68/nGt2v/hZ7uWSwJNkhhxxH9/k1fQmR/joLj/36vIhJmGpet7etYeZ/ZqWxSFamBsdGvL4z2EEYO6CRm9r08PuMrB9V6DSwSo1LMejoExnMbWdBqpNlpPwKxU0s4iFOEDXKAjGroeyy3Sn9hUGkdxB+JGNLS5+ssLPpVMtDrXX3Ht6med0KxYpYButCFMQDso3z09JBywc1INADO4PRI3OCbm2tzDj3/B8ouJ9Vkdl5Z99rsACitV+EQ7L4Z9bHSfefbVdWsn4HQxtmfayCFh5F0S4noscInn4LP7jicDj2bTznj1Qb0cl7oy1PC9ngv444ZWRVyyj7iiZyfZXCmTO7dBBAJWi24NBcTMru4Bk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(19092799006)(376014)(7416014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261022105027099003)(261028144727099003)(261026140227099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Qit2Y0dQcFRZNmM0OWhtcXdHMEY3RisxS2NoTzB0a1VJcnVreWoySXZseE0x?=
- =?utf-8?B?S01pWUk1djh5dGtsUE83RWhCanJJQWNUZ2kxVHRMWmR2RjgrdWc3NDlxcHZj?=
- =?utf-8?B?M0N6WVVhdkFaZDFWT3pXbm85ejBTblpnbURMOENLK1VZZ3ZIQ3ZtbEtrTjVX?=
- =?utf-8?B?SG9ERGJJWngxTmoyNS9ZdFhpWFJrMkRtUTJGVkpSZXlKOU9vNDAxWFl4UzVC?=
- =?utf-8?B?eTA0dFZiaEVXaFk1bVhHWFk5d1Q1Vm9hRUs3d1dmRkFnVmo4TEZnZldDWW9L?=
- =?utf-8?B?UDE3a1dhaUJPbE1vbG82NnI5Skk1Q2hGRWsydE5GU3BPcHpSSkRaSktjM2or?=
- =?utf-8?B?aUt4bExyMWE5aDRWR0NJdlNZMXBnQ0t5WkRRQXNBVFJjQ2RQRnExQUtkOS8x?=
- =?utf-8?B?Q05JQkNjVjJqYk8vQWtzanJyTlorU0ljSFFnQVYrU3VUd0NYYndWQ1NtRzZQ?=
- =?utf-8?B?ZWxJV1g5ejhtdk1qdnVuM0J5c2twa0dwNGE4Sk5nUWcxZU4vSWJ1cGFicEFv?=
- =?utf-8?B?U1Q2dlRrNUg0bmszai95dFVFZS9naXZQc2U4UkVweTlWL0JVMTdvTFh5bjRm?=
- =?utf-8?B?Um5XdS9XN1RhN1lTL2JLTUNpR3p5K3dQRC8wdmFYcXlhYWpiY2p3d1NmVlZM?=
- =?utf-8?B?bDdUZlRFMkE2WmxhbExJYnNRd1crdHVvVXVERHEwNUdUVEt3WFZwaHRUd0tM?=
- =?utf-8?B?NEpiZHFGY2dvSENKUUtXQzFVOGEwTGNRUzYwY3JlYUhiRVIvZHZ1UVhXSHJV?=
- =?utf-8?B?Rmx4YTJZSldRMk9sZU1Mdmkya2s2TmhvdjRrQ0Q0cm5ZNm41OUhlSDdFa1Ro?=
- =?utf-8?B?UnptMytVYXNKbVlwSWNrZWpDK01vVXBFd0R4M3lXQ3JnU3ZPR3FtOUxrMnYz?=
- =?utf-8?B?Q1VhdTVzdURVblQvbEpwSHNDdG11UUtLNEVnazYwM2ZvOTNFRFVDZ0c3dGJP?=
- =?utf-8?B?RW9hbDZVUTJOeVd5ckRFd091R1lQZCtIa3c0M3B6VHZmWTFhNkFRVnRsVUFy?=
- =?utf-8?B?OXlmOVo5S3BTckRCTXdvVFdGQzd1RXVYaE02OW16K2dFUTZsRGU4Z1JWbXc4?=
- =?utf-8?B?U2VJbnkzVkppaE96SVZ4RmdhU0JaR25BTXhFd3l3a2djTnppTU1tTFNFKzFP?=
- =?utf-8?B?SW10VGo0c0hBK01NS1FtdTYyUFEvYUZvVllmMm50V00wUmF2QXVCaU1mRHd3?=
- =?utf-8?B?elJQbmVSZitiUlpOaS9FNmRkRGxUUDdRNnZtU0x3Njc3ZzJzQ0lsRHk3c3hM?=
- =?utf-8?B?a1E0RzUwUkFQZ2pVWnhJQTlXRmF3djhTWGpYVWJlVkV4YlUydkhlMnArUXRt?=
- =?utf-8?B?NVBzSFhUaFJDSS9ER3ByZGNHbURhWENoRWlpTTY2ZE5iSnZRZ3N6RmJMWWt4?=
- =?utf-8?B?MTJKYUlhbDh0Wml6Mm1rNWtmditmTlFTSUFvWXE3UU9LcnpxOTBJb201aDg4?=
- =?utf-8?B?TDhSazExVU4rOWpGdHlIWXkwbXlhQ0dtcitxakluZld1dlh2MDFQaDcyM2NU?=
- =?utf-8?B?bTNHdGVqYVVsTkNjaGh2ZlpmV1FUbkxMcFpIUll5YzMwQURtRHNTN2c0eHBj?=
- =?utf-8?B?WlZHRGZ2SksvOFBwTlNpSGswaEtETHM1YXBxNGk2K3pTc3QwL3pPK2c5VURK?=
- =?utf-8?B?NVFSU0pRRVJWZmszaEoyanFzbzBhSkFiWjF4K3JkMy9kTTNJem9vdktWWHZB?=
- =?utf-8?B?K2pVNWRpUGZKQkNnN2Ntbkx4eVlQYlIzTU1BakRkVkJrZFd5blVIK29FTmIy?=
- =?utf-8?B?TTZPdVZpdGlvRUx0d1YwRWdSaE03TEhEcjZxV0tLZSs3NFJHL1BKKzlFTU5u?=
- =?utf-8?B?b3A5aTRza05OM0JWU0R5ODI4ZEJrc3hHVk14TmdHUkIwdlZKZUduVm4yMmh1?=
- =?utf-8?B?M0h0SUFhSVlSZFl6eTZFNTJ1K3Z4UlpLZjdEYUhZQkxVaWNCdWVKLy9wSk01?=
- =?utf-8?B?YzMyUHlwU3BDcktSM3dWK21CUFRxLy9vdTJhc2VSTEhEd2JVMGRCZEYrRGh0?=
- =?utf-8?B?L3BXSWdFcTYvZHNSSW42eGJhb1MxVWpDRGF2MlBmY3dQQzJyMHVhWE90dVZB?=
- =?utf-8?B?RHh3Z3hrdmY2R2NnNHZ5SGJPQUpuVEtuYmcrdlZneHNDNUVmOW5kZ05lUHJy?=
- =?utf-8?B?MlpXOFhMTDRUaGh0ODI1ZkxSS1VwSS9DdDQ0WEJBd0JPSmtHT3AxUW9iaVo5?=
- =?utf-8?B?c3RMaytSL0s4VlllcGxPeFhaTDUwcnB5SWNGTFdmYjEwb010RE5IdGdtbGFh?=
- =?utf-8?B?dmpDOTI2dGE3OGE4dEhDTVJ2SUlsbmY3dnFEZzJSNFk3cC9MdVZTYkliWTE4?=
- =?utf-8?B?THVicEN5eWs4S0JNTlVsZTl4Ynp3NTNJRElYQ1dpYnp0ZE9iN3l4dz09?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 556037ea-c296-4581-9c40-08df61a37a63
-X-MS-Exchange-CrossTenant-AuthSource: MI9PR04MB350878.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 09:51:27.3302
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: goy8UTP61TqupctJwZdPoP4oVbkulIA24nC+yGEW5vBjAJZ9Bl3SCfsx/vn1xQclXhLwVplcO+GNrA7tKAd0bQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB12074
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0MCBTYWx0ZWRfX0OTl/yYmDCYU
+ ub7I9HGIJhsvPHhY5pW2iTaCSQe4HbLKnZQOvvDV3jdWqk3HvVwtHCjwU1yKshaJh6FE4p2MTPl
+ oYsTkmMnhlx/XxApp1WfRI80GWTe1kb+pwI10Wfg3ug5raACMT/jli3WZY+/J0tZmc64q+hkveS
+ dQYE7UoxwP6AEm7Lt4PvSh5bAM5K6UsSGxRTJaiU0EPy29F3UBZtQh5S2Ks6HosYdRXDhfMo8Ll
+ pPjWiHb6R6zBgzHOYaabDB9Malbb0qAIAmvl+TqAQEfRI+G3mraBpIzV5rgFFe+OGnchUVQEoaX
+ mHV4L4K+FvTIFukKEJu5RCr/TYZOoKT5gsjIbE/3gM8Dw+hdmS4zLyfzznm1J3UkOyVg/6WqnHX
+ +WIDjIA8KiDpQOC6Fz9V7mIf0vhAiK3+5nu6GFJbtahe1fxOGK9huSX/y0+/uRxQ9Mzua4auYOf
+ 74NT8laq8cL22CVwPAw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0MCBTYWx0ZWRfX72gxvWSAbTfu
+ djwHAf0oT9zluVw1L4ptbovLJeyz2pCTCSYoLaR9CjtjsxPq6msu/8Zjthrmc+RLSdoiLOH3/5R
+ Lc22d7InHKYKK9qNR9LMXaiL9XWd1Lk=
+X-Proofpoint-GUID: q_q9RM31-SxrE-jP93mu-WcWuxuAKOqK
+X-Authority-Analysis: v=2.4 cv=P5ivFSAu c=1 sm=1 tr=0 ts=6b2cf0bc cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=Rrgid8c2OMFFLz05GL4A:9
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-ORIG-GUID: q_q9RM31-SxrE-jP93mu-WcWuxuAKOqK
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 phishscore=0 impostorscore=0 spamscore=0 priorityscore=1501
+ clxscore=1011 malwarescore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240040
 
-On Wed, 09 Dec 2026 10:50:46 +0800, ShanShanZhang wrote:
-> dc_ic_irq_handler() is installed as a chained interrupt handler with
-> irq_set_chained_handler_and_data(). Chained handlers run in hardirq
-> context. It reads interrupt status and enable registers through a
-> fast_io regmap.
-> 
-> Regmap implements fast_io with spinlock_t by default. On PREEMPT_RT,
-> spinlock_t is sleeping, so regmap_read() can sleep in this atomic
-> context.
-> 
-> [...]
+The mailbox, OP-TEE and (non-atomic) SMC transports all take a channel
+lock in .send_message() and release it in .mark_txdone(), and all use a
+mutex for it. That is fine on the regular path, where both calls are made
+by the task doing the transfer. SCMI Raw mode, however, calls
+.mark_txdone() from its deferred worker, scmi_xfer_raw_worker(), so the
+mutex is released by a task that does not own it.
 
-Applied to misc/kernel.git (drm-misc-fixes), thanks!
+On PREEMPT_RT this is a real hang: when one task writes two Raw messages
+back to back, before the worker has released the lock taken for the
+first one, the second .send_message() blocks on an rtmutex that the same
+task still owns, the rtmutex code prints "rtmutex deadlock detected" and
+the task never returns. On a Qualcomm Hamoa (x1e80100) board with the
+mailbox transport (CONFIG_ARM_SCMI_RAW_MODE_SUPPORT_COEX=y) two BASE
+PROTOCOL_VERSION commands written back to back from one task are enough:
 
-[1/1] drm/imx/dc: use raw spinlock for interrupt regmap
-      commit: 1c6eef694f835fe8d811f32a6857cfd8db050a9d
+  ( exec 3<>/sys/kernel/debug/scmi/0/raw/message
+    printf '\000\100\000\000' >&3; printf '\000\100\004\000' >&3 ) &
 
+The subshell is left in rt_mutex_schedule with the WARN shown in patch 1.
+The commands never read the replies, so after a few runs Raw mode also
+logs "RAW[0] - Buffers exhausted. Dropping report."; that is expected and
+unrelated.
+
+Without PREEMPT_RT the same sequence does not hang, but the release by
+the worker is still wrong, and CONFIG_DEBUG_MUTEXES reports it (also
+shown in patch 1).
+
+This series takes the smallest route: one patch per transport, replacing
+the mutex with a binary semaphore, which may be released from another
+context. The cost is that the lock is no longer tracked by lockdep and
+gets no priority inheritance on PREEMPT_RT; on the Raw path the lock is
+not released by its owner anyway, so PI could not work there. The PCC and
+virtio transports hold no lock across .send_message() and .mark_txdone()
+and are not affected.
+
+This is sent as RFC because the root cause is arguably in Raw mode: its
+.mark_txdone() call from another task breaks an assumption that three
+transports make. An alternative would be to keep send, wait and
+.mark_txdone() of a Raw transfer in the same task (for instance by moving
+the send into the worker), which would leave the transports alone but
+changes how Raw mode reports send errors. Feedback on which way is
+preferred is welcome; I can respin either way.
+
+Tested on a Qualcomm Hamoa IoT EVK with the mailbox transport and Raw
+mode with COEX, on PREEMPT_RT unless noted:
+- next-20261221 without this series: the two writes above hang at the
+  first try ("rtmutex deadlock detected", trace in patch 1, untainted
+  kernel);
+- next-20261221 with this series: the two writes 20 times in a row
+  complete, nothing left blocked, no WARN; SCMI cpufreq keeps working;
+- next-20261221 without PREEMPT_RT, CONFIG_DEBUG_MUTEXES=y: without this
+  series the two writes 20 times do not hang, but the first release in
+  mailbox_mark_txdone() from scmi_xfer_raw_worker() triggers
+  DEBUG_LOCKS_WARN_ON(__owner_task(owner) != get_current()); with this
+  series there is no warning;
+- the same three changes on a v7.0 based PREEMPT_RT kernel (before the
+  arm/ directory move): without them the two writes hang on 5 out of 5
+  boots, and a loop that opens, writes, reads and closes the Raw message
+  file per message hits it within its first 100 messages; with them the
+  two writes 20 times, the loop for 10000 and 100000 messages, and 200
+  bursts of four vendor protocol messages after each of three boots
+  complete, cpufreq and the downstream memlat devfreq driver keep
+  working, and a 2 minute cyclictest run under CPU and GPU load that sets
+  a DDR floor through Raw mode passes.
+
+Build tested on next-20261221: arm64, W=1, mailbox, SMC with atomic mode
+off, OP-TEE as a module. Not tested on OP-TEE or SMC hardware.
+
+Xin Liu (3):
+  firmware: arm: scmi: mailbox: Use a semaphore for chan_lock
+  firmware: arm: scmi: optee: Use a semaphore for the channel lock
+  firmware: arm: scmi: smc: Use a semaphore for shmem_lock
+
+ drivers/firmware/arm/scmi/transports/mailbox.c | 16 ++++++++++------
+ drivers/firmware/arm/scmi/transports/optee.c   | 16 ++++++++++------
+ drivers/firmware/arm/scmi/transports/smc.c     | 15 +++++++++------
+ 3 files changed, 29 insertions(+), 18 deletions(-)
+
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 -- 
-Regards,
-Liu Ying
+2.43.0
 
