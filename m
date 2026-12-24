@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138015;
-	b=25tVtkLoaGJWWQ85WpmZ913rtKbQxbA4Xz2YuTSAdQ8ZPmTDvKWhbNBaxn36gaxdNsSA
-	 IVXmUw/deWsnewkKCkGckcxVFQpKiaJQXuRXluH9x9f+aYQ3QPYe6QfnXvHtP1J+f93Km
-	 t6tGFPBzjWMaimzEKWm9kS+xHE2zjYYLku4E1+ZxqfNlfnZSvO6id1wB33mib/vXE3Epv
-	 p5qmBXTheqIAOzn476BFqlBhTFolBxld0QgBier3csqQiaNp24r8jcmayByGBiWHwECaO
-	 uYkIMTG1QYeQZt1WWNGIRQ9MpLY6w5BLMRUWVGJ38g7lrTITMSD6fuvphg0uZr8sEbQ==
+	t=1798138019;
+	b=nKzulwmEKDstL53aoD3phzXWDR9PlK0Yo7c8aNG/ZWjhrxqEa0zgp0UScEYWNrp9F4ys
+	 CvwPavc5gMj1UXL+FktramHo7yQ7wEgV7qSLmJxp+mJSIheIVSgarJ/+/roEHyggaQd8/
+	 sPLjW/A9O1J15Z0+GE6Iu6wmL/vhHytvRpVsbMBx6rGFKXEdcVCp/K7/a1OtjSg0i1Q77
+	 KK7XDgSzEoagyRWCk9hrNkkTZOM2zBYmSv4E5VDIIau+unFZFTzv4qVUkA8Ufi2H/u6oV
+	 hrXIZ0yfcrU5asxsnd+ebbjH8ymdJrdi5QMgEyjr7GMUXRnH3hoVzOTdTlNwCsj1Qqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138019;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=8h9cV643GYbrCAWaPq08pSu/DrC1nKaliKUg5qBzWUk=;
-	b=DsZhb6XETdrlkp8/J3Bt1fKwaBTVJ4fCgAm8d3DInKzlcEhdjTFwr2mONwGtJwllqR9R
-	 npvzF+C7hFUu6iKWqCWFvGlatVd6eJhNtn2MCqoNAMbH9yKTFxllxWtMP9U0L8ibsX+Ww
-	 cLfxmz/D5uZFunBVYbZIcMxS+Ch4GO95rzeI1oA1Lwb/uJkbmJqGQRPjExxszgSQlaYjQ
-	 zHqw+Foina130oAYpK8mi4cjMfgdMG6Xq1fOEiUGm4tf/f8uyoggGLVdzCYnFPI+l16QE
-	 NePSMY5MrvlUoKo/Ll9GcfaJ4sfT293vm3FZBnJOoX+B2kxgchL1yk/b3Zg7ko4mfXQ==
+	bh=R+J5ALxULSobQNzJQOAjYZupTd79tGC/UDvZA4a1mWk=;
+	b=V2a0GtgTCqHAu8FVTDfLfClowUbU6ZbS5Gwmfm8iVwZBwyS5ob6u7kPFLnM7HpPqO0Cm
+	 ZuttbkvGRNf9zlGMoUzrqMt4K/QctDlweaLjmkEVZ2lQZma0cle9a78Mkrk0x9VBFUaIB
+	 88JHtJVKNyD159pHvUBzL2RIyLg7VUNX4M6UqVAWQqEfiMxWBcCwfACRo6UOCXrN5vHXf
+	 Gj5t7ok3YjPm12wc2fM5Kcm43O302gqqBoIvGKJ+puigAbzpOZre7RYDy+Cxck240JZ07
+	 cFa8pz+MqnX1gG6JMX1grVccVg+Iw2b2xoDpvTjoKL0m+eteZKgwKEKw5GcNK9UEiCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GKPrDBsT;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CmGTi65J;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33AA9606A321
-	for <linux-rt-devel@lists.linux.dev>; Thu, 24 Dec 2026 18:46:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33AA9606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C27A606A320
+	for <linux-rt-devel@lists.linux.dev>; Thu, 24 Dec 2026 18:46:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C27A606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GKPrDBsT
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CmGTi65J
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id ED79A4E41A97;
-	Thu, 24 Dec 2026 18:46:52 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 64CCD1A1BEF;
+	Thu, 24 Dec 2026 18:46:57 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BFD9F608A0;
-	Thu, 24 Dec 2026 18:46:52 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1DE701155016A;
-	Thu, 24 Dec 2026 19:46:42 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 32248608A0;
+	Thu, 24 Dec 2026 18:46:57 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 505DC11550168;
+	Thu, 24 Dec 2026 19:46:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798138007; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798138015; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=8h9cV643GYbrCAWaPq08pSu/DrC1nKaliKUg5qBzWUk=;
-	b=GKPrDBsTIn/I2RvIi45a4FwdF3Ndyt0T2WesMId2NZLoeKUhijqDHJ1TuaxWLAhUaV/eq6
-	Ol8bNm+VDPHWJUrF14OROqXUqXnzcyNr1kfYFoZ06grJZLoxaT7dRuLi5UMosN6kRvrXVQ
-	yoKkDpeHsvffsu3ODnX/TYi85FxUJszWDuL0hUABQLoBT/9wQdhcBR2xwWMC4F2uR9ds0a
-	gf/11NOhbvK6TRyRSLs5zikjk94qqYL9tOFqXF5W9taI/vMNqANTRMLx9eeVn7TdBLg95Y
-	EZyLNgzthNflbmL6VLBi/+gsOmKq+c57eDx1C+RwgNb47mczxc4jWwhW8wWGYQ==
+	bh=R+J5ALxULSobQNzJQOAjYZupTd79tGC/UDvZA4a1mWk=;
+	b=CmGTi65JlwiQMYBQHtCeuc0gDpHGOfdvGyc9ApRxjR8PRqnLUptFeg7tzDgP4mRqmmEWYf
+	wCsidSzQOEGPMiHbqnc5r6XZMByptWhGfb67NyICh3LcdzpXrHUEGIr8/lGQaVJ0u4LTPN
+	4l02Cz7zxPSBMy8Wtv7fPwEZISUssMWBxV2ekAB+zXyVVfG8ecDN4WwHG58zjnKSi0DWV9
+	3vOStQXiud2Lk6kRuJSh1mzCK9qXpa2h91GIbr4bVHRuA6H3Ohk/NOf4zvDirRxThLkA/B
+	34rFzNS/1+F2carRD70RdAYBq4HkE0eDZLIAJIo2TAqDspHSjUYW5SJMOZc52Q==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:37 +0100
-Subject: [PATCH v2 07/33] MIPS: lantiq: irq: fix irq_set_handler API misuse
+Date: Thu, 24 Dec 2026 19:45:38 +0100
+Subject: [PATCH v2 08/33] MIPS: lantiq: irq: make ltq_eiu_lock a raw
+ spinlock
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -65,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-7-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-8-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -93,48 +94,51 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
  Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- stable+noautosel@kernel.org
+ Petr Cvek <petrcvekcz@gmail.com>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-Fix two bugs (with one stone):
+ltq_eiu_lock protects a register in ltq_eiu_settype(), the
+irq_chip::irq_set_type() callback, called with irqs off.
 
- - irq_desc is held but calling irq_set_handler() grabs it again, so we
-   risk a deadlock if both numbers are the same.
+On PREEMPT_RT kernels, a sleeping spinlock_t is not the right lock:
+switch to using a raw spinlock. The critical section is a single
+register read-modify-write.
 
-   Fix by replacing irq_set_handler() by irq_set_handler_locked().
-
- - ltq_eiu_settype() calls irq_set_handler() with a hw irq number, while
-   it expects a Linux irq number. If they differ, the handler of
-   another irq is changed.
-
-   Again using irq_set_handler_locked() helps us here because it takes
-   the struct irq_data pointer.
-
-This bug has *not* been reproduced. Being a good citizen here and fixing
-it while we touch IRQ and locking code in arch/mips/.
-
-Fixes: 26365625947f ("MIPS: lantiq: rework external irq code")
-Cc: <stable+noautosel@kernel.org> # no one ever noticed
+Cc: Petr Cvek <petrcvekcz@gmail.com>
 Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/lantiq/irq.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/mips/lantiq/irq.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/arch/mips/lantiq/irq.c b/arch/mips/lantiq/irq.c
-index 961c55933a6d..f54735653c6f 100644
+index f54735653c6f..7a691397ac81 100644
 --- a/arch/mips/lantiq/irq.c
 +++ b/arch/mips/lantiq/irq.c
-@@ -190,7 +190,7 @@ static int ltq_eiu_settype(struct irq_data *d, unsigned int type)
- 			}
+@@ -65,7 +65,7 @@ static u32 ltq_eiu_irq[MAX_EIU];
+ static void __iomem *ltq_icu_membase[NR_CPUS];
+ static void __iomem *ltq_eiu_membase;
+ static struct irq_domain *ltq_domain;
+-static DEFINE_SPINLOCK(ltq_eiu_lock);
++static DEFINE_RAW_SPINLOCK(ltq_eiu_lock);
+ static DEFINE_RAW_SPINLOCK(ltq_icu_lock);
+ static int ltq_perfcount_irq;
  
+@@ -192,11 +192,11 @@ static int ltq_eiu_settype(struct irq_data *d, unsigned int type)
  			if (edge)
--				irq_set_handler(d->hwirq, handle_edge_irq);
-+				irq_set_handler_locked(d, handle_edge_irq);
+ 				irq_set_handler_locked(d, handle_edge_irq);
  
- 			spin_lock_irqsave(&ltq_eiu_lock, flags);
+-			spin_lock_irqsave(&ltq_eiu_lock, flags);
++			raw_spin_lock_irqsave(&ltq_eiu_lock, flags);
  			ltq_eiu_w32((ltq_eiu_r32(LTQ_EIU_EXIN_C) &
+ 				    (~(7 << (i * 4)))) | (val << (i * 4)),
+ 				    LTQ_EIU_EXIN_C);
+-			spin_unlock_irqrestore(&ltq_eiu_lock, flags);
++			raw_spin_unlock_irqrestore(&ltq_eiu_lock, flags);
+ 		}
+ 	}
+ 
 
 -- 
 2.56.1
