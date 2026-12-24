@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138153;
-	b=A2BVqPVc7XVnaOW8ZJU2Sbbolkckn5uNgxa84n2DiqTJTUAQelw39JizJDGeH0Iq4xvg
-	 cVg5OjP8QIOE0JDmQN80fGCAbeLElfw/Eg5vtj/d/2O6bhSREmGUAuedBcdvvlrjCursZ
-	 Zkzlhj58ywjP/mYB7PKOX5TJj+Z3PsHTlni3dV3dubfoPO1mTcYwKKOrtlS8gyyjT7Ufq
-	 le3pV1UQN6Cnx/pgzRrYVWA9Vm/yS2WKKh7Tyy0iDO0ipQ9TpNvTz4jwaG8N9n8uNvkNC
-	 jrTmF+rX78a1IxrPExLpAMcqCEq3/ldHVfukvx1IwolmpxgtFjKTPQk/gouYh2sb+gg==
+	t=1798138161;
+	b=TxTsBl2HP6HynrWw0OFuLk5jzrFCXi5XvavoyneU4H8GuGvLP21Kzp1GCuS93ykuPd1S
+	 kgKKoYqF/r02gr/jfuabfaNIcyDY81NFAkLdTrdMN99UkWmpLK+6XTK8eNmhSMXS/NBoK
+	 A5i7WnGuuwENiFAG02E2jJ3I0DXKDN50vu2j0orwv7YSRLwD7Z6omtJCNWr6ZfXZK/mG0
+	 OS6h1pP2bNYOLg30C0JJ0EgzT2VIreGfXvws7tHv2ZtT5HOLT/MWLELScYUORnjMUUmYM
+	 t0nkX7T1UPPZqLGwkPwooTGJBw/YESx4sTaLV2G1NmcThRy21IH5Q/6bLkMuYVnWnsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138161;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=XEjYZALH1y3b5ONwgw8RwJsifQvpp/wEUl1y1gJ0M18=;
-	b=O1Ya65gAbg6esZgtKWmCrhLCWPapLQ3AEXLjfyqJA/MbZIJdtxB+/YwAn1wVFLgxco30
-	 FBfBL+xF2b+ckxMV/hnzm6jjEn956xtVfrdzes4YoKhE/pCHdzOyLwJM4jIesMOSgh48C
-	 M3Fi4ER8Xw1V975LOxvZL+Uc7Pr+552ha1eDEqXDTvJkeB9Lsh/SpO8O3VsXGUGktDuJN
-	 nvaWTRPtj3pV/sWyGzD0mrTDnG5eSwCnCKge6gTxqCnaq/ukZIwUWlTzT0Mqn0ieOIVys
-	 zPvHipIu60V8Yjiuq2ANj4wvBOVrI6eB0AKmHL1ikNzRivD/Ro/4QBQ2wpsireZoClQ==
+	bh=YEXERnsu4nE1AkGpOcU6IfgAxVX71MgHuzGhTnm0Tb4=;
+	b=Z7g6pEhKldUKje7J7DhGcc1Meg5q7mltqW2ooiy33ujrH9A7pSmoH/86ZENRzXzAgT00
+	 nZOjXmGmw56Qm9BDglym2qnUAkU6hrRBix3vTk4DVuJ4N5TZPtIflvjbPO5UIniaHtUsK
+	 AjYoL48pACE1bMt4MAKPSQpRlgfhhbWQnZoFb161lxj/dyPpovj15RpWEpUYip4ZM/ZLW
+	 SH1ad6WSMWXXU/whEnmA4+Y0EPW/A7oWUsPNo9l97WIlFoj+Ql7MFX+qyV029ILefsSkh
+	 HoDbkQmdULvHvdJD3mogLWYnGMo+Iy8S17JawD65ytHKrtGeSJVeLn8YbFMbtKk95jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BeLk2cUn;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s1lCFtcL;
 	arc=none smtp.remote-ip=185.246.85.4
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF75C606A68F
-	for <linux-rt-devel@lists.linux.dev>; Thu, 24 Dec 2026 18:49:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF75C606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24372606A336
+	for <linux-rt-devel@lists.linux.dev>; Thu, 24 Dec 2026 18:49:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24372606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BeLk2cUn
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s1lCFtcL
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id B6C1A4E41A97;
-	Thu, 24 Dec 2026 18:49:10 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id A0BA14E41A97;
+	Thu, 24 Dec 2026 18:49:19 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 84306608A0;
-	Thu, 24 Dec 2026 18:49:10 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5668E11550168;
-	Thu, 24 Dec 2026 19:49:03 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7491E608A0;
+	Thu, 24 Dec 2026 18:49:19 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CB0171155015C;
+	Thu, 24 Dec 2026 19:49:08 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798138148; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798138153; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=XEjYZALH1y3b5ONwgw8RwJsifQvpp/wEUl1y1gJ0M18=;
-	b=BeLk2cUn6el7IzsFJashGLhdFkfUtATu+XX/MTfTae0qb5289Ai2CHxytIhgzApu9bhbmm
-	ISnBQEwlNivcJ9CT8o4O95ah6aHWRA85+gMH837kzQf5fLv7dCnkLTu9tbNQbn8sAMOUfz
-	0IsKeO4h5tFrj6jPNtYO1z75PuLD9FzGxuOKIUCXAAJqw95oTJ5ccf9st/3MrwskWMwDkg
-	WfQG3rdmHcRejFhukJycqb/YFuedw4bAQwEsI8haGbMIJvtp7iwo16Pw5FqV0A2/0tM3sg
-	0E+ZW+iTevhhQxqten50Syk1ic4XUUDwAjdBdZrHD7sdMkGVWybhbyNlP7IPPw==
+	bh=YEXERnsu4nE1AkGpOcU6IfgAxVX71MgHuzGhTnm0Tb4=;
+	b=s1lCFtcL0a3jiRmPG8n4QmVC6DTyiyz0WCdVT1Sq9ZzJATH7VZoRkbwgllhJuTpD4ijmQ9
+	f56wO4wNFCvCSMGSKkdOsIKYzRgQb4FFOqUfYLadWj1KpnlKWRbwNF/cRvVH5GeCO+7plj
+	HVDVdpdqyhwOjxeCF4UKT4rr4knYJmJrm39aj4DuZ9DIJuFV4qX0Oh7h6b7r3cMl/fFQoK
+	kfIm6AuGtXPyhNFnfiqs0uUVUSXs+i93zJpL6tMlkibQ9L+8mvx2pBNGjX49qCPfWrZhS7
+	ZeSJWCH4vR6DohmAar7BnftqgnoRzk4SQBcSumL9Xoqa/WieysOi4qCrJrijjw==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:46:02 +0100
-Subject: [PATCH v2 32/33] MIPS: select HAVE_POSIX_CPU_TIMERS_TASK_WORK
+Date: Thu, 24 Dec 2026 19:46:03 +0100
+Subject: [PATCH v2 33/33] MIPS: Allow to enable PREEMPT_RT
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-32-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-33-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -96,9 +96,29 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-On PREEMPT_RT, run_posix_cpu_timers() cannot run from the timer
-interrupt as it takes the sleeping sighand->siglock. Move POSIX CPU
-timer expiry to task context.
+MIPS meets all requirements in
+Documentation/core-api/real-time/architecture-porting.rst:
+
+ - IRQ_FORCED_THREADING, with clockevent, PMU and IPI interrupts kept in
+   hard irq context.
+ - Kernel preemption.
+ - POSIX CPU timers expire in task context.
+ - Soft interrupts do not run on a separate stack.
+ - No FPU or MSA use by the kernel itself.
+ - Exception handlers enable irqs before sending signals.
+ - Locks taken in hard irq context are raw spinlocks.
+
+Allow to enable PREEMPT_RT, except with:
+
+ - MACH_DECSTATION: rtc_lock, a spinlock_t shared with other drivers, is
+   taken in the DS1287 clockevent callbacks.
+ - PCI_LANTIQ: ebu_lock, a spinlock_t shared with other drivers, is taken
+   with irqs disabled in the PCI configuration space accessors.
+ - SGI_IP22 and SGI_IP28: the bus error interrupt sends SIGBUS from hard
+   irq context.
+
+Lazy preemption is not supported yet, as MIPS does not use the generic
+entry code.
 
 Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
@@ -107,17 +127,17 @@ Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
  1 file changed, 1 insertion(+)
 
 diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-index 0b5f740518dc..b87def49930f 100644
+index b87def49930f..afddc38abeba 100644
 --- a/arch/mips/Kconfig
 +++ b/arch/mips/Kconfig
-@@ -88,6 +88,7 @@ config MIPS
- 	select HAVE_PERF_EVENTS
- 	select HAVE_PERF_REGS
- 	select HAVE_PERF_USER_STACK_DUMP
-+	select HAVE_POSIX_CPU_TIMERS_TASK_WORK
- 	select HAVE_REGS_AND_STACK_ACCESS_API
- 	select HAVE_RSEQ
- 	select HAVE_SPARSE_SYSCALL_NR
+@@ -26,6 +26,7 @@ config MIPS
+ 	select ARCH_USE_QUEUED_RWLOCKS
+ 	select ARCH_USE_QUEUED_SPINLOCKS
+ 	select ARCH_SUPPORTS_HUGETLBFS if CPU_SUPPORTS_HUGEPAGES
++	select ARCH_SUPPORTS_RT if !MACH_DECSTATION && !PCI_LANTIQ && !SGI_IP22 && !SGI_IP28
+ 	select ARCH_WANT_DEFAULT_TOPDOWN_MMAP_LAYOUT if MMU
+ 	select ARCH_WANT_IPC_PARSE_VERSION
+ 	select ARCH_WANT_LD_ORPHAN_WARN
 
 -- 
 2.56.1
