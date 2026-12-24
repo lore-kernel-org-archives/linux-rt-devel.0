@@ -1,97 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.55
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798127966;
-	b=p6mnWFkAxWxaQpW49xfvrUcvgC/v+Odhars+2eKXRSMHM06+U++l72NpKS68O1R1g3NO
-	 lPPj8MaaxCC02efQOD15b80B3SPGBa1PT35mZfkk53kkuMpWt3sZ6e/Qmwaazlkdw8ay5
-	 OX1TaYt3HXvBekYFhwk1YCEF15PX4yWoePxTef3wUoZP5CF8pTVGIs2qgarwanBo2h8yu
-	 YPzPRf9atrlBcuw/SU/iX5KEQYvicOKnlJ6BA7++5PTDg5Nwmtvxi4mS2Bk3guH/CnxtL
-	 eanX0zkM0cs/VH34e5uh1FbFErpBZF1RsWLmDdj+BYIcKhwt29JvTzSFOGklrzL7bQg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798127966;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=dBWRtg3OdVDrB4IsclASA4oSlV+8uSMCOePoB1s9lGc=;
-	b=rA3gvENKqWzUFN+4rP5UTumPGrRAed1Pd3jjA00rbvoOgr7e2Fe1wKhL/XkAEBCakiQt
-	 95UtBV2la86lhkN6FtZHmfQX5R8CkeJsrXjeY86KN6y4eJkrDyMzesc18vVaxE3dPxd8Z
-	 zMzorz4mKYhZbGiGb22K8cHWCdsjT0oLxNkZ/+C5XOyrCeySe51OCAsVPIilVCLbFpoc9
-	 drsOcJS9U06TM38Y5Yyb3NNxC9d9ei7Ys3T5Xin8PM7tNqCW92ZEX99+Lgqjgp69ZOi7N
-	 iTz3ij2Wi2+OMgpgz4dCY1OFOOmmTKy36E1/Iw00KBieVqmNy/U5UIKGtbzC4hEL1gQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uO4KT+gq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.55
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010055.outbound.protection.outlook.com [52.101.46.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798133776;
+	b=2cbX2RN6UJFSSuLFZME8LUzCVm1slSb36fJDv92UYvt9xnN0KeEih5fi79sluyD3sQ1S
+	 ZZGyinoika6FG8KQ+7zkpNXuceNs9Re0Y2dQp3uxvz1cdIK5klaTSgUCI0jQNu6scHCIN
+	 hHSxfAhvXIFchUSazX+9hibhT+mf2B3pcSYhQFSSyiLEfZTTNKSXLEdopwNPznlYNy/bx
+	 3yqfWPz8CMJepzXGil727ak29H00XTrRxuk65J93EMX00jUcbN56mUI9HuvA5pvwfP9Rg
+	 /GEQZpGe0pXCiRyU/GEBtyX2220eKVCROpCijNlaVhmIpkk3dRnhloxd/l3RhVRdgMA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798133776;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JaGhmWP0EqLrxqKyO+5nSsLl2UcvnUNAxTujhfIuvOI=;
+	b=q9EmRX4jXghN83T7htFL55vOJHxMbloY6uUARvxVsFWVozklAWUJK+9wJYVC+/5wHRFp
+	 xeLcV49eJ984rkdoZQjI8D0ZxbxLc+xs63gvpHcAGFhRpgTmMtNPsMpKx43k766jjnHR9
+	 cSPPFWxqegU4uyMeBC9KH9l8vSfDnRlXDpzjq4BkMWp1/fS4rtmtaE8Ofh7GEEqrMNJp0
+	 fYt6u63LJsii+ZfJGHDT8JIIC4MlmskYqt7pSTKIUo1fHaarTd6YW3GeabseDVAiFfjOQ
+	 Byy43PIKPRofDJRCqE12yADyqsqNj+o59NoIyC6RW4E7vf3yOaIlvUIgTmQWvnBDQRg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KkvobwfG;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A371606A320
-	for <linux-rt-devel@lists.linux.dev>; Thu, 24 Dec 2026 15:59:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A371606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF408606A320
+	for <linux-rt-devel@lists.linux.dev>; Thu, 24 Dec 2026 17:36:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF408606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uO4KT+gq
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dJIQbTaUIWVfpFra8E6xAu/Dsc4LCzUmlF/lCg+6Vm1IZ2tlxCbCuBbuUGE7Eh7iTWxH21ff4x0gYVG3Qa6dXM5Cy7NoVBab2YsJblOe5gZopUUyToOcZSmaPMTAmiXy8SmsfN6IKhkpHA7Mj0XMpvSRGgrHaWFLeClkFGfwxHZaMacyk59M/hxu/Xw50aoxEp5OdwZYbr4bV/BNnRo0GH6DlLMD/mtRLLawErOEcnMYroLV+5hMvr80/tSDDhPVqvv+lMK8C++AcOVT9Cl4fyL9mYciLJas5DRc9W/cHBHwJVWScPnWvf0lYkzHABhPdCYsQuiFMQ5s/IcY8rTgaw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dBWRtg3OdVDrB4IsclASA4oSlV+8uSMCOePoB1s9lGc=;
- b=QyfjjZRfWcMTWuZ/q7x0mHb4bQZPsHEcFz15HQAU8XO4mFT86mukj+Uv+lua4vFynyJfqfunFkcYtDt7uuAvuqaL4xKnZStSTZI+C/rOBg+ieuwQ1AOxqWhjJ1w7/HdLlrc2XJ0M4NV3r+7dN5vZwPHIZzwPZJzaNxDAPWdYzbsporpxpQvJIAcQCMRPqkeBBwWN7yqDVnIwyAoZFAnOw/3ho7YwjyCdSJt2jTMBYzWkH2aVi6yBU+X40iio4B7815B/cxLirSUq2ympBJcbZ60IQyi+9h7wJFn/KRLKfnonydT3BZ4m7yIuZ36AXRIGtx4NKCgHkpbpjQ3o70UVAw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dBWRtg3OdVDrB4IsclASA4oSlV+8uSMCOePoB1s9lGc=;
- b=uO4KT+gq+cvYbRBLns5r5J8DOsskTzrPbKKCaYH7u3Wo942X0tyetJW8S1qozfd6CzCv2KBoXNZOt9eqOSU2yuNeHqJ0mw3pdWFaQ57LQfqC/PCrRp/WKxr2DWnDGEXdp082j6O61+eL/4dq3030Om7DrZ5isroQ5Rf5RdT/79HLgJDwO9YGvrejpYh2Oho7b12TnHyzKQRay5FvwJkTjIkpehD81+JsGe/Wq+Wh3RohEp8AtbvfcvOvbXV2Xy+BfTOPFsToKmrN0Jtuly0z7WpM2/iIb8hxbJRkxckj2g2SJJF4GNYdwF089yMAl+AOK4lM0VyuWcbHPoPnrWUVZA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by LY0PR12MB120611.namprd12.prod.outlook.com (2603:10b6:408:3b9::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 15:59:22 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 15:59:21 +0000
-Date: Thu, 24 Dec 2026 17:59:11 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: dickson.wu@certik.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	willemb@google.com, horms@kernel.org, andrew+netdev@lunn.ch,
-	david.lebrun@uclouvain.be, alex.aring@gmail.com,
-	andrea.mayer@uniroma2.it, rostedt@goodmis.org,
-	bigeasy@linutronix.de, clrkwllms@kernel.org,
-	linux-rt-devel@lists.linux.dev, sdf.kernel@gmail.com,
-	kuniyu@google.com, wang.zhan@smartx.com, mkarsten@uwaterloo.ca
-Subject: Re: [PATCH net v6] ipv6: bound routing header recursion
-Message-ID: <20261224155911.GA2637966@shredder>
-References: <20261217-ipv6-rthdr-bound-v6-1-e5e891496975@certik.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-ipv6-rthdr-bound-v6-1-e5e891496975@certik.com>
-X-ClientProxiedBy: TL2P290CA0004.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:2::13) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KkvobwfG
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so20963185e9.0
+        for <linux-rt-devel@lists.linux.dev>; Thu, 24 Dec 2026 09:36:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798133774; x=1798738574; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JaGhmWP0EqLrxqKyO+5nSsLl2UcvnUNAxTujhfIuvOI=;
+        b=KkvobwfGGPqvy2/JmY3V5sbSMwIZaQv8y+3mVIpTm9rXbdGJ6T0zwurq0kk1Nm5Afn
+         NTpXhf1jP4vsMmSa/lYsByMsExqhNImArmfEK5afgl4U8T83HQtegk1qhByrpNdajs99
+         hqQOtR3MJqUuEIcxWrcOf/tzCZG5omvZIGmpcKl4O8EsxkPumkLsN4IFasdZ0YKrq2WQ
+         oBer4bwnAU+lUVhYRGP3vFg5EbtatySmd6HxU0m8Cci1xTzpgZKtLmtiao2pNnPxmZlp
+         xAWeAYsDpINAFv973lTMCz9OOVPdOc67+J6LENS9OnlsQVhzNGzBdyxHGnSOfnaUH0aR
+         eWXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798133774; x=1798738574;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JaGhmWP0EqLrxqKyO+5nSsLl2UcvnUNAxTujhfIuvOI=;
+        b=QsDfBIJdfnf1zeyLyTeskoEVvfF/Rts/f8nUGf1VJKDNBVkbZ17PUuSD2zZQ6syncq
+         xZoBUq6eCr29n0gMuxmjytuztfbQG9YWHVHf4nR788n1ZnL9zQufb9sDzzA77nCUbUld
+         P7vwRzaUbNtsXY7sROIwJrFKzzc5SAvq2JVwaUjJipWy2k89jYixzpJFbyHF3VocMR8p
+         LYGB6+ohSaCjmtUIIELbscvMDFIY7k5Zde1oeM227twKpykMQbkqRqZ8hMlrTYNRLM7j
+         vzTP7fRyAtUjtotcMIo5nMbjFUjwToz96Ys5RJmftAMdc6mch0EhVfyXXOCbU2QbIrSa
+         EsSA==
+X-Forwarded-Encrypted: i=1; AL+hErFjlCHs8DleTZ4MGNtKE/bmOXtp68iu8lK5TACLc1qhJUCSpeSBd+A4JqY6xf+utTBqYCoA5XUsUC4QuTJVBg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHS4ytl3GJIod7DNQpViphg83XMVADsV94w8lEhtUG0H8EeTZe8
+	kZFSz+nijRHESrdM2d83B3nC3MIKfCBvxCXcv79TXnV+DMO9yTJNkxg=
+X-Gm-Gg: AZFdTZdpLCirzwe4ZKap2v2LbSAgBGyviFPY7bqMWzOE7reltcWUcIn9g1l3qw6beJr
+	DNvB8uMkcTAzHf0oqOzlQKO06f3juVJkxFBzxpqcuJTDs9KnYmvJFmKZzIS7h88++4m64JE/ORo
+	EwQ+B1PXKqXGFCSTW6+aT/0kBXsOkqIQ1pqHcvECxG6QYoQfHbC6dKT+5khJoDy6zhH0wT4dcIY
+	0BKpCgadFDfZEiPsRgwfobQG8bhz7ZfZCf8KsXxIO2j9JUSfoFFDFtld5MEiSis4+nqC4YJyjq0
+	WzImjSweZR0i7q4vHUyaJIDGdvu1ouTiUgvQHLAOpvmMRwGemrbpMVzzt/GVjOREqYeZwkEANDN
+	s6AECK7b4dQ8tPB8+XfGpCbTeVkaNaPQ0tiKdEdYNF4YcQsPQRqbPvgnHAZJf5EC0nrY8lxI2C2
+	r5zGfDT4y/TDKmnLEuj1oGUiGjSwVzGuKpus63cdrrvd2g8LJgbeV/J5C71D4VH/M2oqAuUFhDf
+	BpcC0hY0xpf14eIUpEA4mvpgDP/rKUzjtzX5CpDxjKLvbJ2ZSLPQDGGE/KH/vSX4dabN38FNGV3
+	CADefs65wWQXFVxfOtoH5z+GaUFVn9rfxQ98
+X-Received: by 2002:a05:600c:e546:b0:4bd:ad09:abff with SMTP id 5b1f17b1804b1-4bdcf8b0943mr118349655e9.19.1798133773864;
+        Thu, 24 Dec 2026 09:36:13 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d53sm39532055f8f.56.2026.12.24.09.36.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 09:36:13 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: robin@protonic.nl,
+	o.rempel@pengutronix.de,
+	kernel@pengutronix.de,
+	socketcan@hartkopp.net,
+	mkl@pengutronix.de
+Cc: bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	linux-can@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH v4] can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
+Date: Thu, 24 Dec 2026 17:36:04 +0000
+Message-ID: <20261224173604.2361657-1-tristmd@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -101,94 +104,99 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|LY0PR12MB120611:EE_
-X-MS-Office365-Filtering-Correlation-Id: f7b85faf-1f18-45fe-c15d-08df61d6dfed
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|261223233116899003|18002099003|22082099003|10067099003|261021123027099003|261009223027099003|261021121427099003|261102123227099003|261021135927099003|261028144727099003|261026140227099003|261022105027099003|261026121527099003|6133799003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	8/gtkbgMnYlni6o58pKmKS/EWTYNBB7Eg0bCSevzHT2KV3eqWSOcWK4G0KT4Ro7tPKO5G97UOhOjwmSXOB4937K8b4fR5sHMokTFmJKAmOsjYDR1Q+nVYXY4O+NvSbGyw/uLZxHlhG0dXM0FkNOpkKwAkWoHpekrnQF6jP22RmTpawLgfTw2yfvbAIpRmPw3K3VIG5TTuBJDpZEhQmBi2JAPKE3LrR2zJxNx5hJFlIxte+12/vEeFvSKjF8d1EZq+w7CiUVnxNORX/Bg1M+RiTWaaDbsm17iPNh02kaMRh9/gYXVU5df1T4lA2ED869+qr93Wx8nL1T9PrBcCKum3ADXC5djsvvHG8LcPYQcWk1cGGqQCeWLpq8znQ3ezvC3quLNmSTY7TX/oyH2IhRgrwR8Qh/wVzNGAHNNCKbOU0ob06QAlwUmOXJy8eTqjtumfi7dZcW67cI0To8pG5BrRHccRqqM6XmsLqmyS3ch8d4MACsphgFpB34akWSz5P7tDZ2K00FT9rI2uF66Irg1sayFrrJeSqzbLkgrGUm1XfzOclq8uhshabS1VsCFsbIE9Q40NpnuzzmrfGmF0vCqxNUu3/iyvSHUfysvmB1S+tmu9YqayP96MXS+M+1mibmRnoigmyrn/OM5C9yARCNRgY1HWStejCcMtMgC3Uo2QNM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261021123027099003)(261009223027099003)(261021121427099003)(261102123227099003)(261021135927099003)(261028144727099003)(261026140227099003)(261022105027099003)(261026121527099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?WsTtdAjr483sDaS2RRJLAuiK45RkBx8Xy25TqdGdoF7CbW+FUlqnG6brGaJD?=
- =?us-ascii?Q?YBLN1KZnBBZidDwcXbMOvZAChrfbSjHoFQcUKTwT37KfH/12OZLbnCK0g8Ub?=
- =?us-ascii?Q?81igf40lphct3o24vJWaiE7R8mH9iGWfHFXJvhdvKz80/xMcr5WStzHLyixa?=
- =?us-ascii?Q?s8IWeau8JOycFvwsDc6D1iKyULb0S+x8NQvXGRUnZj2kznd7afsHC5yKs7Xj?=
- =?us-ascii?Q?gXJl0o2VTeyBhtg4TwpoIN9yyU9NWfeHzXAbggec1cgKLjgz4IBOBEvumg9G?=
- =?us-ascii?Q?5BmyQcRGdUnPnbOkADl3v80bWHGg6VokWjD416C+ydXOoM5JNfw6D3tiFhy+?=
- =?us-ascii?Q?EFdYJMG9l7yi1wZlZLdT77NOGf1uOtPxNjYO7HYwAJcqYgw+SIMnREe7lri8?=
- =?us-ascii?Q?IPwqnVrQOOZDhgfU2ljo7MWersYIMUdYHjx3oJ7BHcb2etz+vOhq5XrBYGrv?=
- =?us-ascii?Q?V3sZW3Ex4Che76XymuMpc4bd84nk1WLNBm+6bkJHIspp+47q+YHFqkSuoUHv?=
- =?us-ascii?Q?p1NQLEciYsvT9+2WLm5E7v6z06v/eghXbILnvc8a/QmU2LOyRb2IhCGirCJW?=
- =?us-ascii?Q?lawMgG44Tbd/XL3eohXeSG2egaJ157MbV+JX1vn+jpureMPIresO+hhmCsT8?=
- =?us-ascii?Q?rdAL9dVa+xdO8XtZK+R3FVKusIh3mkh82dxpyA2OqufpIaFWvw0gLklltqSr?=
- =?us-ascii?Q?PJtlcTHnu7XoRAd72Om9N2qoG6UCPUivSw0d70Nt44hWF5Vl8biQwjoOB+Hm?=
- =?us-ascii?Q?p9/KdBsO+rPIbtYSkibfpPHdxmjeAJEymYxnkX3vEZtGyA742SmP767d4jg9?=
- =?us-ascii?Q?lpfHPUqIuXGXMueCkGNXOjR5GL41BfdZVawyp0ONrEHKFsIoPWGe/xmkILF/?=
- =?us-ascii?Q?HvwrvPER1jlUwp7H46l87QYfODWHcUKALOhXUW6yumHYWiRLSjth78LZJwHN?=
- =?us-ascii?Q?9c3vAAfNSyZXqFgkzcVBRevhbPJNCxrzJwWbboT0VEbaETHWs+KrDSht8/fu?=
- =?us-ascii?Q?veImvzN9/grBB/50+Hnt23coOBldoviEHGCl88Yy0I2IUWnOeg5DnpxcJTGH?=
- =?us-ascii?Q?D5FBgGqiDkYpoXpayRQs49w4W8cNdHNGZfwZCHAZeDQW4BShVx8jYfUxX9lk?=
- =?us-ascii?Q?ewsgtEaHROPQaECjBTZ9u4Z7TeKTwsFz7DN8k/K84Q/Pu5dUYC7hY4yzxITP?=
- =?us-ascii?Q?k/bgfUPC0CHvDO3lZe5LNWMCGqX88FnGcBJd4+WcLXQaaRJrnvyrqBI+N8jb?=
- =?us-ascii?Q?e4vgjD28xJqdaz6+aiNRxpLENSJW9RccpQzwwuUnwPp1ZRmSdcnRQXZ+lTLK?=
- =?us-ascii?Q?m66DQX8gTt1TtYGq5eFT79IlIqs2zxpbf+Wqj++PN7g9MVnxMxWdEAJpDqU4?=
- =?us-ascii?Q?WK4OfAHJZ8uLVULWcXELgtm8XU/akCPjLXhZT15esOfdXl8wB3+zbaU7UJ0y?=
- =?us-ascii?Q?mZc4BhCVG4wjFX+NlfbbA+Ea0VXDY9DG81Htct/xW8629IQz2m35URfEk+jm?=
- =?us-ascii?Q?aRxxtPGeyHTXMsPR/2php3yYN3ocutlh5n4Eyl1K0lRjVG48Qgg7pSWViWUs?=
- =?us-ascii?Q?g8pUrdA8j6UlMThCIhvQd8TOtEIMcZQe74p+AOMgCv0kQqXmnm/As7GgQL+n?=
- =?us-ascii?Q?D5OoheYoFnsWrnncwcG4KhsXEgEqsFtcHQsTAD3lIG2Bq1aDJxQ5dwKDeDOz?=
- =?us-ascii?Q?taUY7fNvLiTttCRWmrg6gJMCVVViHJHyCy86SNVP/D0rC8F0+qze8Ww5te2+?=
- =?us-ascii?Q?s5fXaLbWPQ=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f7b85faf-1f18-45fe-c15d-08df61d6dfed
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 15:59:21.8791
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nr8SI3y+2jZuhXvBYbkpgNtYC+reEAoPdc9F64892E8ETPOKFqjmrBBL1Ta03F+eaSQPVw9sMG6Jj0fj88WQkg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB120611
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 05:54:11AM +0000, Dickson Wu via B4 Relay wrote:
->  include/linux/netdevice.h      | 36 ++++++++++++++++++++++++++++++++--
->  include/linux/netdevice_xmit.h |  1 +
->  include/net/dropreason-core.h  |  5 ++---
->  include/net/ip6_tunnel.h       | 13 +++++++++---
->  net/core/dev.c                 |  8 ++++++--
->  net/ipv4/ip_tunnel_core.c      | 13 +++++++++---
->  net/ipv6/exthdrs.c             | 18 +++++++++++++++--
->  7 files changed, 79 insertions(+), 15 deletions(-)
+From: Tristan Madani <tristan@talencesecurity.com>
 
-This seems like overkill. Version 4 [1] was:
+j1939_ecu_unmap_all() iterates priv->ents[] to unmap ECUs during
+NETDEV_UNREGISTER, but does not cancel the address-claim timers.
+ECUs that have started an address claim but whose timer has not yet
+fired are only on the priv->ecus list, not in priv->ents[], so they
+are missed by the unmap loop.
 
- 1 file changed, 16 insertions(+), 2 deletions(-)
+The pending timer holds a kref on the ECU, keeping the ECU, priv, and
+ndev structures pinned until the timer eventually fires.  While the
+rx_kref guard in j1939_ecu_map_locked() prevents re-mapping after
+teardown, the stale timer still delays resource release.
 
-And we reached this size only to please some LLM.
+Cancel the address-claim timers for all ECUs on priv->ecus.  To avoid
+an ABBA deadlock with softirq_expiry_lock on PREEMPT_RT, pin each ECU
+under the lock with an extra kref, then cancel the timers locklessly.
+Use list_for_each_entry_safe() when releasing the extra pins because
+j1939_ecu_put() may free and unlink the ECU.  Also reset ecu->addr to
+J1939_IDLE_ADDR so the address can be re-claimed cleanly.
 
-lwtunnel_input() already uses dev_xmit_recursion_{inc,dec}(), so it
-should be fine to use it here as well.
+Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+---
+Changes in v4:
+  - Cancel timers outside priv->lock to avoid ABBA deadlock with
+    softirq_expiry_lock on PREEMPT_RT [sashiko High]
+  - Reset ecu->addr to J1939_IDLE_ADDR under lock [sashiko Medium]
+  - Fix commit message: rx_kref guard prevents re-mapping, so the
+    issue is delayed resource release, not stale references [sashiko Low]
+  - Fix Fixes tag to 9d71dd0c7009 (original J1939 protocol code),
+    no stable backport dependency on 32ef7b4de77b since timers are
+    now cancelled locklessly [sashiko Low]
 
-The comment from Sashiko [2] about using the transmit budget is
-technically correct, but legitimate traffic doesn't reach this limit.
+Changes in v3:
+  - Use list_for_each_entry_safe(): j1939_ecu_timer_cancel() drops
+    the timer kref via j1939_ecu_put(), which may free the ECU and
+    unlink it from priv->ecus mid-iteration [sashiko Critical]
 
-The other two comments don't require changes either: the side effects of
-raising the recursion level already exist with lwtunnel_input(), and the
-drop reason is already used for more than virtual device loops.
+Changes in v2:
+  - Cancel timers for ALL ECUs via priv->ecus list, not just the
+    mapped ents[] entries [sashiko High]
 
-Please resend v4 as v7, with a shorter commit message: describe the
-problem, then the solution, and keep the testing details below the
-"---".
+ net/can/j1939/bus.c | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-Thanks
+diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
+index b045d5c177e37..b21c504abb50b 100644
+--- a/net/can/j1939/bus.c
++++ b/net/can/j1939/bus.c
+@@ -109,9 +109,40 @@ void j1939_ecu_unmap(struct j1939_ecu *ecu)
+ 
+ void j1939_ecu_unmap_all(struct j1939_priv *priv)
+ {
++	struct j1939_ecu *ecu, *tmp;
+ 	int i;
+ 
++	/*
++	 * Pin each ECU and reset its address under the lock.  The extra
++	 * kref prevents j1939_ecu_timer_cancel() -> j1939_ecu_put() from
++	 * freeing or unlinking the ECU while we iterate locklessly below.
++	 */
+ 	write_lock_bh(&priv->lock);
++	list_for_each_entry(ecu, &priv->ecus, list) {
++		ecu->addr = J1939_IDLE_ADDR;
++		j1939_ecu_get(ecu);
++	}
++	write_unlock_bh(&priv->lock);
++
++	/*
++	 * Cancel address-claim timers without holding priv->lock.
++	 * hrtimer_cancel() may wait for a running callback, and on
++	 * PREEMPT_RT that blocks on softirq_expiry_lock.  If another
++	 * soft hrtimer callback (e.g. j1939_tp_txtimer) tries to
++	 * acquire priv->lock from under the same softirq_expiry_lock,
++	 * holding priv->lock here would cause an ABBA deadlock.
++	 *
++	 * The list is stable during this traversal: rx_kref is zero,
++	 * so no new ECUs can be mapped, and the extra kref above
++	 * prevents any ECU from being freed and unlinked.
++	 */
++	list_for_each_entry(ecu, &priv->ecus, list)
++		j1939_ecu_timer_cancel(ecu);
++
++	write_lock_bh(&priv->lock);
++	list_for_each_entry_safe(ecu, tmp, &priv->ecus, list)
++		j1939_ecu_put(ecu);
++
+ 	for (i = 0; i < ARRAY_SIZE(priv->ents); i++)
+ 		if (priv->ents[i].ecu)
+ 			j1939_ecu_unmap_locked(priv->ents[i].ecu);
+-- 
+2.47.3
 
-[1] https://lore.kernel.org/all/20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff@certik.com/
-[2] https://lore.kernel.org/all/179735520752.3136.7988930761694782830@kernel.org/
-
-pw-bot: cr
