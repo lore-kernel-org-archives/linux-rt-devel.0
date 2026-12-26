@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798280871;
-	b=EIhzJK/B0XfnKNmQcqfbZBSJgIfVLOMPcejYPilUOVq47hi5sHdw/3bE/MYLtyhoet98
-	 Wy9LL4aSHpelAwqf1L3EgqNY8sguR+VFWV0fzmeMvfY7yiKOIbDN3Iqy/ZIF7ez4TXg03
-	 5iyyNgLITQyccPWLHDj4FeXt9vDfZXzyzum+ID2lu7v6xYLKahPhXliX3btEo5tA3UVEl
-	 RNhlz8T3ly2b/SrQiRrJkScqH4kTSu5ipXOtb0rvUI7ViWnenGV6B236wAzT01k8dC/w9
-	 dstVIMx2ETZET8ZYkNWeU+2O8m1vSKXXAciQrfNaU/fk+0/uYT9Pp0f0cmC6wfm/KYA==
+	t=1798302476;
+	b=3pfe6iVfcfhqU8DiFZiMvMrXNmrIJlx1OrrtdNqlRiCtnf/XT0MKZcflC6wK35Bu0z1p
+	 JsGTWBOROMPkqpu3IN1j/VtaBGV+7Gr1fGnr/1KAYsBJQxAWBOAkh/oDGxDCiKdw44p3f
+	 HArfo99FU4sEwhWLnMEOs3zgMZvaeNBaJYS2xUW4zRMVuubS7i3ynjJU/ymhJvg3ex1As
+	 CiYEwHoG+4MiC8/YY4BSApPvZWUME1bztxZA5u6N3ycAoANE4Q/E2HbR4WyQKzmS4PcoJ
+	 LrJIrv+yckJ+mNTlbTitibw/BTDo2fOlbVLKaC6phFGifd4DfLqNjgyuDDlDAPzpYdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798280871;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pXAjzvxcWcfNnz1agt6n6aI5NkxhgCnlUfXUZ+kYhbE=;
-	b=sVIO7nRGmnpdF/KRo8VG30Ettd3skCInO/1KS7AewQUp5P5V04sgkBSuovuoz84LS6DV
-	 UBlN8hJKI/ySqBqj5XcXcQ192PgB8xpqC1SFlkMrU5AUSrkfnSHoP0+1r+4vLYj79B9FW
-	 hbZDF58+akC+HAGcsxiirbILrDuqo7GR6B9Ld9pPs+O6t0iovMUNsj+a1B3jFc4imgMok
-	 yZR/ERhKqVmgOGsJdZxxTyCH2alyE+U3jOvpZNVW39GyFEUn9sUVu/Kr2UgyOeTGzsCJN
-	 1ON0g7Mgk57MvCBvBgn0TEezNqFloSZ4XXz5RAQG9Li46hESlfIjulJ5r4B70OSvGWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798302476;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xhe9AAgrlE/fRBjqkt8siwShWtjuzyaCuzqg4/e8p/I=;
+	b=GMhCmR8B+wv3oW0kxHqI/Wzh9GEQdf3JgIa2wN8zDh6rJfvlWyrxaf98XmBQ6R7u4x7q
+	 gJW5qvtFXxCMy1/AqbcAEXFaIz6r6wzGlSsYvdudJwIwJxtGXjihd3C8iebA4bJU0X4hF
+	 HGqxPvHgjmr3IZV8LvltiMfXVP++VXfyKZOptU1vu3+iJ0SAcM5MmxunMcjBiI83O0Ce0
+	 mEz0cOsM9pFLw7TE8zufRrEOmt8RxITwL+wA/92v4IGvXkYpcz+jTMzMww2ShyJJV7i9J
+	 V6JCpgkxXO+MkUJAv/2ImUJSVk79jmDmQlrNlS0XMkYbl56AOfsDDgjLrJm4GA8oIRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFZf2vQY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jLnSUGtN;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C339606A31A;
-	Sat, 26 Dec 2026 10:27:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7797606A31A
+	for <linux-rt-devel@lists.linux.dev>; Sat, 26 Dec 2026 16:27:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7797606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFZf2vQY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B6791F000D9;
-	Sat, 26 Dec 2026 10:27:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798280870;
-	bh=pXAjzvxcWcfNnz1agt6n6aI5NkxhgCnlUfXUZ+kYhbE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nFZf2vQY4rCC/BOlEh8MHU1ZBF6OH6PhuY3pN7f9wiTzKHsgxqYf9Wzp59Uz4fhMi
-	 AiXsDRnA8jOCkAmmVDH6OX78djBJ3MSnzvRtT9DP6WGCYjJzV+ECItPGdSA6mWKP0X
-	 UECq6KBGbyvCPSbTNQplRvRqFJGIurJLAQlBUSkd8wogcmW1hXzdEMu65etaMYLfBZ
-	 HVuxBglSHjCUw6/g3kI510PfrLXdQl4zk/VCyUYzB5S/5OrtTCJrw7OXD0eZoGA0Zg
-	 3PD6VTfl2b6leSpRMIaYbrS4uucBx1WNh/L32+bbneBh8XSPqOPpKWmCCSvvRW33pv
-	 zvJm3i0U3Zssg==
-Message-ID: <sashiko-outbox-288814@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v9 2/2] net: stmmac: fix MAC safety IRQ storm before
- handler registration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261225-stmmac-safety-fixes-v9-2-5545d6eacf21@oss.qualcomm.com>
-References: <20261225-stmmac-safety-fixes-v9-0-5545d6eacf21@oss.qualcomm.com>
- <20261225-stmmac-safety-fixes-v9-2-5545d6eacf21@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jLnSUGtN
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a3a7cb097so7929180eec.0
+        for <linux-rt-devel@lists.linux.dev>; Sat, 26 Dec 2026 08:27:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798302475; x=1798907275; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xhe9AAgrlE/fRBjqkt8siwShWtjuzyaCuzqg4/e8p/I=;
+        b=jLnSUGtNb5c+lpmVzFlISoRff6sLWqLsngMEoJYk8iLZe00srkm+JJjd6ZGLS6lLnU
+         JTnki1jBSHLnKnvVo7leo9vBdjVcRxCYv2EVaLAu9j3s+eClL7eZoGmHCqHmIviL6HRH
+         PZr2UpMW2frjw3p0o6BuCcQ4t2loU7srC0S9CfcgNA2zN5eJSA2Yy/8/fnXGs+ebujCH
+         SVP6179OH//9xnBpR02YCsIFXTGWU+9faI/DxJiRj30MT7PlYbij9iej7ujwaUf3J/Tu
+         PUHbrW9yH1Gaa7RlGKuT6Q7IwGsSMqWn6pgoV3w4S3gktBfJ3581qMaKxIyvnrSAKOqM
+         gjvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798302475; x=1798907275;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xhe9AAgrlE/fRBjqkt8siwShWtjuzyaCuzqg4/e8p/I=;
+        b=a9u2/oMcH9zp5ZxVSAfQfZKCODOWK96GE267vCoAFdQpIr/HeX3bBA06FwM9yqB1Uu
+         sh0XYRTfnWvDtfz2BbK7ot7uVGiwt29BTdOjFt816UIXfsjiuug2FtnS99h2rKh5d13l
+         AWlvWdwF1XXm6Z5MpXp3d5SZ9xB2k5RPeGIKQ/yv8q4LbI3Ha3yyeVUcSqp1Z0IexNF7
+         DIL1JEl0QY9WQHibP9pvB7bgaVwejIdFC11tUe8eI4rVpdjByL8j7x2md4rIzFU+3Krs
+         1/IU3zbaEhIxuYTdmPEWh3HgFptwILF7FC4QM3eIhCqLOQXMilXKD9+gZ8SkzvB5Mid2
+         5duw==
+X-Forwarded-Encrypted: i=1; AL+hErFJgiqlDfRPgDmFaPVMRLLgXLkfNmAuzfGeCPJR5H30JRsaPetR6lhzPCKUtcJovYqt0JLSuce88LcA7T3UAw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFO7iydYs9SzdDrCxYobFvuy/2YJrQfXAohysEiKLGhpULnYK4n
+	heQaV6KH9XrFJvKEbLCspA9ZMa3QVV7pQwY9pRSnU5o7myVn0ByN1YxQ
+X-Gm-Gg: AZFdTZf6O0Um+1cJy5E1SmRgXBVGPmJRclOPB/KCRwlt183T3D3PELgSgqxga88T+Bb
+	IIuk9wTMjIjJX3DTfrgejsiHCLm5LGPWRV1B+XjEbkNBVfbVW1cd47rw41qfAjmTvHlmbvag/Su
+	/Tu1aYp5HroN9Wgw5s6hkI63PzLmmG9yVa+d/flpcYez5SoErgDji2N5myhT+o7K1Jz8T2NrZeI
+	VfaQ5pru/U0uyW2NGusYB1HltsW4iAwsJ1duUvWSaesAEbr2mFWR1mGWejinpnFZvRgAC2hpwJd
+	3wIH6cdWNwsEioK3DhyYpSG4zpGy4D6Xmp96lPGnX2an2B6t8S/5fOUqePeTEOninRXYHP73xU+
+	b2dwgeRIgccwDckMTZzk1DXPug/SHuE420/jni6/tDCaDsy1ujMedZcSJC8EoB4KKnzlikADluy
+	EcbXtQaWvqeal9FIjTlz54+TSnx9kD4CIH68yOnMmg21H4nOxDJa2IF4ud6iMPZ19JLS4XAciRM
+	rpo5fp9ABvcZGaQcnKa7UC8b1trXyI18ANY7yDqiG7PhC6+wckiUsth/kDHNKJwXmS3rj0O8vse
+	EzMuFLtcVd1LVMvb++ufa6U0/OKmJ1+UhSYaApCwfnuRLgsxrDg=
+X-Received: by 2002:a05:7300:8c2c:b0:386:ab5a:d3f6 with SMTP id 5a478bee46e88-38b278e3623mr19537738eec.19.1798302474781;
+        Sat, 26 Dec 2026 08:27:54 -0800 (PST)
+Received: from eldorado ([2600:8802:b00:1f88::287])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm69603082eec.4.2026.12.26.08.27.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 08:27:53 -0800 (PST)
+From: Florian Fainelli <f.fainelli@gmail.com>
+To: linux-mips@vger.kernel.org
+Cc: kaloz@kernel.org,
+	theo.lebrun@bootlin.com,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	linux-kernel@vger.kernel.org (open list),
+	linux-rt-devel@lists.linux.dev (open list:Real-time Linux (PREEMPT_RT):Keyword:PREEMPT_RT)
+Subject: [PATCH] MIPS: Cobalt: Use level IRQ handling for directly connected devices
+Date: Sat, 26 Dec 2026 08:27:45 -0800
+Message-ID: <20261226162747.2673267-1-f.fainelli@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -61,325 +102,53 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 10:27:50 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [Medium] net: stmmac: dwxgmac3_safety_feat_config() never disables
-  XGMAC_CPEN
-- [Medium] net: stmmac: XGMAC_RXFCEIE enabled without
-  dwxgmac3_mtl_errors[] entry
-- [Medium] net: stmmac: unsynchronized safety status drain races with
-  safety ISR
-- [Medium] net: stmmac: XDP reopen cycles safety IRQs and races with
-  mac_link_up()
-- [Medium] net: stmmac: dwxgmac3_safety_feat_config() omits BIT(5) in
-  ECC disable mask
-- [Low] net: stmmac: dwxgmac3_safety_feat_config() programs FSM timer
-  without tmouten
-- [Low] net: stmmac: safety_feat_config() uses fragile all-zero struct
-  sentinel
-- [Low] net: stmmac: Fixes patch enables unmapped XGMAC_RXFCEIE and
-  unused fields
-- [Low] net: stmmac: dwxgmac3_safety_feat_config() does not disable
-  XGMAC_CPEN
---
+The CPU interrupt controller installs handle_percpu_irq() for all
+its inputs. On Cobalt, IP3 through IP5 carry device interrupts from
+Ethernet, SCSI or the UART. These are level interrupts on a single
+CPU.
 
-commit f98594bb526d8d3d0fa89d71159093237791d957
-Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+With forced threading, handle_percpu_irq() unmasks the line on EOI
+as soon as the primary handler wakes the thread. If the source is
+still asserted the CPU can take the same interrupt again before the
+thread gets to service it.
 
-net: stmmac: fix MAC safety IRQ storm before handler registration
+Use handle_level_irq() on these three lines to keep a oneshot IRQ
+masked until its thread finishes. Leave the two cascades and the
+CP0 timer alone.
 
-This commit disables and drains the FuSa safety checkers during hardware
-setup and on link-down, and only re-enables them on link-up after safety
-IRQs have been requested.  It also adds per-field safety_cfg gating and
-RXF/HDMA ECC fields for XGMAC3.
+Both 32-bit and 64-bit PREEMPT_RT kernels stopped before userspace
+on a Cobalt Qube 2. With this change both ran the serial console and
+bidirectional network tests with threaded handlers. OpenAI Codex
+diagnosed the boot failure, prepared the change and ran the tests.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c b/drivers/net/e=
-thernet/stmicro/stmmac/dwmac5.c
-> index 1d1a36930ddff..72ce95641b2bb 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> @@ -204,8 +204,45 @@ int dwmac5_safety_feat_config(void __iomem *ioaddr, =
-unsigned int asp,
+Fixes: 0f462e3c1281 ("MIPS: Allow forced irq threading")
+Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+---
+ arch/mips/cobalt/irq.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-[ ... ]
+diff --git a/arch/mips/cobalt/irq.c b/arch/mips/cobalt/irq.c
+index ead5ae41378d..d1aae343f2da 100644
+--- a/arch/mips/cobalt/irq.c
++++ b/arch/mips/cobalt/irq.c
+@@ -48,6 +48,15 @@ asmlinkage void plat_irq_dispatch(void)
+ void __init arch_init_irq(void)
+ {
+ 	mips_cpu_irq_init();
++
++	/*
++	 * IP3 through IP5 are wired directly to level-triggered devices.
++	 * Keep them masked until a threaded handler has cleared the source.
++	 */
++	irq_set_handler(ETH0_IRQ, handle_level_irq);
++	irq_set_handler(ETH1_IRQ, handle_level_irq);
++	irq_set_handler(SERIAL_IRQ, handle_level_irq);
++
+ 	gt641xx_irq_init();
+ 	init_i8259_irqs();
+ 
+-- 
+2.53.0
 
-> +		/* All-zero cfg: disable-only path, return without re-enabling */
-> +		if (!safety_feat_cfg->tsoee && !safety_feat_cfg->mestee &&
-> +		    !safety_feat_cfg->mrxee && !safety_feat_cfg->mtxee &&
-> +		    !safety_feat_cfg->mrxpee && !safety_feat_cfg->prtyen &&
-> +		    !safety_feat_cfg->tmouten && !safety_feat_cfg->edpp &&
-> +		    !safety_feat_cfg->epsi)
-> +			return 0;
-> +	} else {
->  		safety_feat_cfg =3D &all_safety_feats;
-> +	}
-
-[Severity: Low]
-Could safety_feat_config() take an explicit bool enable argument (or use a
-separate disable callback) instead of overloading an all-zero struct as a
-sentinel?
-
-stmmac_safety_feat_configuration() already receives bool en and is the only
-caller of this driver-private callback.  Both dwmac5_safety_feat_config()
-and dwxgmac3_safety_feat_config() now duplicate long field-by-field zero
-checks that can easily fall out of sync whenever struct
-stmmac_safety_feature_cfg changes.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net=
-/ethernet/stmicro/stmmac/dwxgmac2.h
-> index 0107c15e1d390..3114806fe8cdb 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> @@ -279,10 +279,18 @@
->  #define XGMAC_ADDR			GENMASK(9, 0)
->  #define XGMAC_MTL_RXP_IACC_DATA		0x000010b4
->  #define XGMAC_MTL_ECC_CONTROL		0x000010c0
-> +#define XGMAC_MTL_ECC_CONTROL_MTXED	BIT(0)   /* MTL Tx FIFO ECC Checker =
-Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MRXED	BIT(1)   /* MTL Rx FIFO ECC Checker =
-Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MGCLED	BIT(2)   /* MTL GCL ECC Checker Dis=
-able */
-> +#define XGMAC_MTL_ECC_CONTROL_MRXPED	BIT(3)   /* MTL Rx Parser ECC Check=
-er Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_TSOED	BIT(4)   /* TSO Memory ECC Checker D=
-isable */
-> +#define XGMAC_MTL_ECC_CONTROL_HDMAED	BIT(6)   /* HDMA ECC Checker Disabl=
-e */
-> +#define XGMAC_MTL_ECC_CONTROL_RXFED	BIT(16)  /* MAC RXF Memory ECC Check=
-er Disable */
-
-[Severity: Medium]
-Does XGMAC_MTL_ECC_CONTROL omit BIT(5) for DMA descriptor cache ECC?
-
-Both XGMAC_DMA_ECC_INT_ENABLE (XGMAC_DCEIE after XGMAC_TCEIE) and
-dwxgmac3_dma_errors[] (DCES/DAMS/DUES after TCES/TAMS/TUES) place DMA
-descriptor cache ECC immediately after TSO ECC.  On XGMAC3 cores where
-BIT(5) controls that checker, the disable-and-drain path in
-dwxgmac3_safety_feat_config() leaves BIT(5) cleared (enabled).  Since
-clearing XGMAC_DMA_ECC_INT_ENABLE only masks correctable errors,
-uncorrectable (DUES) or address-mismatch (DAMS) faults could still assert
-the safety IRQ before stmmac_request_irq() or while the link is down.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/driver=
-s/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> index 7f94b92125c35..032546abf0d88 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> @@ -851,26 +851,110 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, =
-unsigned int asp,
-
-[ ... ]
-
-> +		/* 2. Disable and drain FSM/DPP interrupt sources */
-> +		if (asp !=3D 0x4) {
-> +			value =3D readl(ioaddr + XGMAC_MAC_FSM_CONTROL);
-> +			value &=3D ~(XGMAC_PRTYEN | XGMAC_TMOUTEN);
-> +			writel(value, ioaddr + XGMAC_MAC_FSM_CONTROL);
-> +
-> +			value =3D readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
-> +			value |=3D XGMAC_DPP_DISABLE;
-> +			writel(value, ioaddr + XGMAC_MTL_DPP_CONTROL);
-> +
-> +			value =3D readl(ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
-> +			writel(value, ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
-> +
-> +			value =3D readl(ioaddr + XGMAC_DMA_DPP_INT_STATUS);
-> +			writel(value, ioaddr + XGMAC_DMA_DPP_INT_STATUS);
-> +		}
-
-[Severity: Medium]
-Does this disable-and-drain block omit clearing XGMAC_CPEN in
-XGMAC_MAC_SCSR_CONTROL before draining XGMAC_MAC_DPP_FSM_INT_STATUS?
-
-If CSR parity checking is enabled at boot or from a prior link-up, leaving
-XGMAC_CPEN set allows uncorrectable CSR parity errors (CPI) to keep
-asserting the safety IRQ while the link is down or before
-stmmac_request_irq().  Step 7 below also enables XGMAC_CPEN unconditionally
-with no gating field in struct stmmac_safety_feature_cfg.
-
-[ ... ]
-
-> +	/* 4. Enable MTL Safety Interrupts */
->  	value =3D readl(ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
-> -	value |=3D XGMAC_RPCEIE; /* RX Parser Memory Correctable Error */
-> -	value |=3D XGMAC_ECEIE; /* EST Memory Correctable Error */
-> -	value |=3D XGMAC_RXCEIE; /* RX Memory Correctable Error */
-> -	value |=3D XGMAC_TXCEIE; /* TX Memory Correctable Error */
-> +	if (safety_cfg->mrxfee)
-> +		value |=3D XGMAC_RXFCEIE; /* RXF Memory Correctable Error */
-> +	if (safety_cfg->mrxpee)
-> +		value |=3D XGMAC_RPCEIE; /* RX Parser Memory Correctable Error */
-> +	if (safety_cfg->mestee)
-> +		value |=3D XGMAC_ECEIE;  /* EST Memory Correctable Error */
-> +	if (safety_cfg->mrxee)
-> +		value |=3D XGMAC_RXCEIE; /* RX Memory Correctable Error */
-> +	if (safety_cfg->mtxee)
-> +		value |=3D XGMAC_TXCEIE; /* TX Memory Correctable Error */
->  	writel(value, ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
-
-[Severity: Medium]
-Should XGMAC_RXFCEIE be enabled here when dwxgmac3_mtl_errors[] has no
-valid entry for it?
-
-Because all_safety_feats sets mrxfee =3D 1, this newly enables XGMAC_RXFCEIE
-on every ASP-capable XGMAC3 platform (contradicting the commit message
-statement that a NULL cfg enables all features as before).  Entries 16
-through 31 in dwxgmac3_mtl_errors[] are all marked invalid UNKNOWN, so an
-RXF correctable ECC interrupt logs "UNKNOWN: Unknown Error" in
-dwxgmac3_log_error() and dwxgmac3_safety_feat_dump() hides the counter from
-ethtool -S.
-
-> @@ -879,10 +963,12 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, u=
-nsigned int asp,
->  	if (asp =3D=3D 0x4)
->  		return 0;
-> =20
-> -	/* 4. Enable Parity and Timeout for FSM */
-> +	/* 6. Enable Parity and Timeout for FSM */
->  	value =3D readl(ioaddr + XGMAC_MAC_FSM_CONTROL);
-> -	value |=3D XGMAC_PRTYEN; /* FSM Parity Feature */
-> -	value |=3D XGMAC_TMOUTEN; /* FSM Timeout Feature */
-> +	if (safety_cfg->prtyen)
-> +		value |=3D XGMAC_PRTYEN; /* FSM Parity Feature */
-> +	if (safety_cfg->tmouten)
-> +		value |=3D XGMAC_TMOUTEN; /* FSM Timeout Feature */
->  	writel(value, ioaddr + XGMAC_MAC_FSM_CONTROL);
-
-[Severity: Low]
-Should the XGMAC_MAC_FSM_ACT_TIMER programming immediately below this check
-safety_cfg->tmouten && csr_clk_mhz instead of only csr_clk_mhz?
-
-When safety_cfg->tmouten is 0, XGMAC_TMOUTEN is left disabled, yet the
-active timer is still programmed, unlike dwmac5_safety_feat_config().
-
-> @@ -899,15 +985,15 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, u=
-nsigned int asp,
->  		writel(value, ioaddr + XGMAC_MAC_FSM_ACT_TIMER);
->  	}
-> =20
-> -	/* 5. Enable CSR Parity Protection */
-> +	/* 7. Enable CSR Parity Protection */
->  	value =3D readl(ioaddr + XGMAC_MAC_SCSR_CONTROL);
->  	value |=3D XGMAC_CPEN; /* CSR Parity Feature */
->  	writel(value, ioaddr + XGMAC_MAC_SCSR_CONTROL);
-
-[Severity: Low]
-Once stmmac_mac_link_up() sets XGMAC_CPEN here, does __stmmac_release() ->
-phylink_stop() -> stmmac_mac_link_down() leave CSR parity checking active
-after stmmac_free_irq()?
-
-Because the disable path in dwxgmac3_safety_feat_config() never clears
-XGMAC_CPEN, a CSR parity mismatch after close or suspend can trigger an
-unexpected stmmac_global_err() reset while the link is down or an unhandled
-interrupt on a shared IRQ line after the handler is freed.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
-net/ethernet/stmicro/stmmac/stmmac_main.c
-> index c311f4e5d2d5d..fdaa3eccfc3c4 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -1085,12 +1085,40 @@ static int stmmac_mac_finish(struct phylink_confi=
-g *config, unsigned int mode,
-
-[ ... ]
-
->  static void stmmac_mac_link_down(struct phylink_config *config,
->  				 unsigned int mode, phy_interface_t interface)
->  {
->  	struct stmmac_priv *priv =3D netdev_priv(to_net_dev(config->dev));
-> =20
->  	stmmac_mac_set(priv, priv->ioaddr, false);
-> +
-> +	stmmac_safety_feat_configuration(priv, false);
-> +
-
-[Severity: Medium]
-Can the W1C status drain in stmmac_safety_feat_configuration() race with
-stmmac_safety_interrupt()?
-
-CPU0 (kworker)                    CPU1 (<hardirq>)
-stmmac_mac_link_down()            stmmac_safety_interrupt()
-  stmmac_safety_feat_config()       stmmac_safety_feat_irq_status()
-                                      readl(MTL_SAFETY_INT_STATUS)
-    readl(MTL_ECC_INT_STATUS)
-    writel(val, MTL_ECC_INT_STATUS)
-                                      dwxgmac3_handle_mtl_err()
-                                        readl(MTL_ECC_INT_STATUS) -> 0
-                                      stmmac_global_err() <-- no error logg=
-ed
-
-If CPU0 drains a latched uncorrectable fault before CPU1 reads the summary
-status, the fault and adapter reset are silently dropped instead.  In
-addition, returning from stmmac_mac_link_down() without synchronize_irq()
-allows an in-flight safety ISR to keep accessing registers across suspend
-or teardown.  Sharing an IRQ-safe lock with the safety ISR and calling
-synchronize_irq() after disabling on link-down would avoid both races.
-
-> @@ -1190,6 +1218,8 @@ static void stmmac_mac_link_up(struct phylink_confi=
-g *config,
->  				   phy_modes(interface), speed, ERR_PTR(ret));
->  	}
-> =20
-> +	stmmac_safety_feat_configuration(priv, true);
-> +
->  	stmmac_mac_set(priv, priv->ioaddr, true);
-
-[Severity: Medium]
-Can phylink_resolve() call stmmac_mac_link_up() and arm safety interrupts
-while stmmac_xdp_set_prog() is cycling the interface with no safety IRQ
-handler registered?
-
-CPU0 (rtnl_lock)                CPU1 (phylink_resolve)
-stmmac_xdp_set_prog()
-  stmmac_xdp_release()
-    stmmac_free_irq(...)
-                                stmmac_mac_link_up()
-                                  stmmac_safety_feat_configuration(..., tru=
-e)
-  stmmac_xdp_open()
-    stmmac_request_irq(...)     <-- safety IRQs already armed
-
-stmmac_xdp_set_prog() leaves phylink running and phylink_resolve() does not
-hold rtnl_lock().  Even without a concurrent link-up, stmmac_xdp_release()
-frees the safety IRQ while safety sources are still enabled and
-stmmac_xdp_open() requests it again without masking or draining them first
-(as noted in the commit message), reproducing the safety IRQ storm.
-
-> diff --git a/include/linux/stmmac.h b/include/linux/stmmac.h
-> index d01ab35bc7124..780b419cad638 100644
-> --- a/include/linux/stmmac.h
-> +++ b/include/linux/stmmac.h
-> @@ -159,15 +159,17 @@ struct stmmac_txq_cfg {
->  };
-> =20
->  struct stmmac_safety_feature_cfg {
-> -	u32 tsoee;
-> -	u32 mrxpee;
-> -	u32 mestee;
-> -	u32 mrxee;
-> -	u32 mtxee;
-> -	u32 epsi;
-> -	u32 edpp;
-> -	u32 prtyen;
-> -	u32 tmouten;
-> +	u32 mrxfee;   /* XGMAC3: enable MAC RXF memory ECC */
-> +	u32 hdmaee;   /* XGMAC3: enable HDMA memory ECC */
-
-[Severity: Low]
-As reported by Maxime Chevallier on v8 [1], should these new XGMAC3 fields
-and per-field safety_cfg gating be split out of this Fixes-tagged patch
-for net-next?
-
-No in-tree XGMAC platform populates plat->safety_feat_cfg, and bundling
-these additions together with the unmapped XGMAC_RXFCEIE enable widens the
-backport surface beyond the safety IRQ storm fix.
-
-[1] https://lore.kernel.org/r/00d516dc-9f8b-4ca5-8c6a-37df7ed47f03@bootlin.=
-com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-stmmac-saf=
-ety-fixes-v9-0-5545d6eacf21@oss.qualcomm.com?part=3D2
