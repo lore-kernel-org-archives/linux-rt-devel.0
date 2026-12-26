@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798302476;
-	b=3pfe6iVfcfhqU8DiFZiMvMrXNmrIJlx1OrrtdNqlRiCtnf/XT0MKZcflC6wK35Bu0z1p
-	 JsGTWBOROMPkqpu3IN1j/VtaBGV+7Gr1fGnr/1KAYsBJQxAWBOAkh/oDGxDCiKdw44p3f
-	 HArfo99FU4sEwhWLnMEOs3zgMZvaeNBaJYS2xUW4zRMVuubS7i3ynjJU/ymhJvg3ex1As
-	 CiYEwHoG+4MiC8/YY4BSApPvZWUME1bztxZA5u6N3ycAoANE4Q/E2HbR4WyQKzmS4PcoJ
-	 LrJIrv+yckJ+mNTlbTitibw/BTDo2fOlbVLKaC6phFGifd4DfLqNjgyuDDlDAPzpYdg==
+	t=1798302581;
+	b=xcLjxrh+uIt3koJ86zX9IshwsnbEpYf6FBKZBoNMk9+7deyFC4zuggvh6VEZZyqEWTYk
+	 IBeU6JUlEs4AB0puukbFD7pijqPKLrzKXugOMZlEMSXMS33WEPojkIBviwasEUYBktV1H
+	 kdBTKFWFE3v2HSx6Ke/Ydbb8vt+kDh1Cw5Ou9Q6sdPHifVeQGYZAAKft7uey4/FfSZW+w
+	 47pTv43FoFoX+2FoeMKK+xoS7Q8ZswGQzGkXbhAkMql4Lq19GTq3xI+Z0LZRM0eYZCz3p
+	 pZyVQvSM4DKu+Cnlkex5yjaSBWO+yW9leIO478goSxnivrIzKlMNT4dOvcAtYiAwl6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798302476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798302581;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xhe9AAgrlE/fRBjqkt8siwShWtjuzyaCuzqg4/e8p/I=;
-	b=GMhCmR8B+wv3oW0kxHqI/Wzh9GEQdf3JgIa2wN8zDh6rJfvlWyrxaf98XmBQ6R7u4x7q
-	 gJW5qvtFXxCMy1/AqbcAEXFaIz6r6wzGlSsYvdudJwIwJxtGXjihd3C8iebA4bJU0X4hF
-	 HGqxPvHgjmr3IZV8LvltiMfXVP++VXfyKZOptU1vu3+iJ0SAcM5MmxunMcjBiI83O0Ce0
-	 mEz0cOsM9pFLw7TE8zufRrEOmt8RxITwL+wA/92v4IGvXkYpcz+jTMzMww2ShyJJV7i9J
-	 V6JCpgkxXO+MkUJAv/2ImUJSVk79jmDmQlrNlS0XMkYbl56AOfsDDgjLrJm4GA8oIRg==
+	bh=1og5m0ZlUugylfhyGAyLlh1gxZPD+FJV8MSGf1wuOW8=;
+	b=fVhFlckIDSy7oKp/H5CVmb7wSUGUnMJ4OQtJjCuKKP6AJ1/DHezXMqc4sLJ9N+LgtpUE
+	 ChzCFCP/Fg7Qdq2S+3IA4a0MQEP1Ql4SJ184VuwpjrDKTvgtIHrW88hhN4zg2r5e6bfN5
+	 RYty5YyqcyJyoeW3wz5C2WgTlhcXiIHev2oGsVBRkttd3kMdVJWWb6ET4hzvjW7+4OOZ7
+	 H3SpDSfib7eQ9BoMUA4psxth43Og8nsszbrcWKMs/QM37RhgwDjFTSu4v2Ypj1Djn9zDe
+	 D58LMKVPdSDeTdwm2q7wxaIu8NApn308kCGW9jc8F9TyP88LFgjpmVa2eN0zCMO57lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jLnSUGtN;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HR2UCqV6;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7797606A31A
-	for <linux-rt-devel@lists.linux.dev>; Sat, 26 Dec 2026 16:27:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7797606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A16606A31A
+	for <linux-rt-devel@lists.linux.dev>; Sat, 26 Dec 2026 16:29:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0A16606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jLnSUGtN
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a3a7cb097so7929180eec.0
-        for <linux-rt-devel@lists.linux.dev>; Sat, 26 Dec 2026 08:27:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HR2UCqV6
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38abd922fc3so6313609eec.0
+        for <linux-rt-devel@lists.linux.dev>; Sat, 26 Dec 2026 08:29:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798302475; x=1798907275; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798302580; x=1798907380; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xhe9AAgrlE/fRBjqkt8siwShWtjuzyaCuzqg4/e8p/I=;
-        b=jLnSUGtNb5c+lpmVzFlISoRff6sLWqLsngMEoJYk8iLZe00srkm+JJjd6ZGLS6lLnU
-         JTnki1jBSHLnKnvVo7leo9vBdjVcRxCYv2EVaLAu9j3s+eClL7eZoGmHCqHmIviL6HRH
-         PZr2UpMW2frjw3p0o6BuCcQ4t2loU7srC0S9CfcgNA2zN5eJSA2Yy/8/fnXGs+ebujCH
-         SVP6179OH//9xnBpR02YCsIFXTGWU+9faI/DxJiRj30MT7PlYbij9iej7ujwaUf3J/Tu
-         PUHbrW9yH1Gaa7RlGKuT6Q7IwGsSMqWn6pgoV3w4S3gktBfJ3581qMaKxIyvnrSAKOqM
-         gjvw==
+        bh=1og5m0ZlUugylfhyGAyLlh1gxZPD+FJV8MSGf1wuOW8=;
+        b=HR2UCqV6VuUhRuMMIFShk+YDJb2Z7fPv2QDoGIOTTeE0Ri/dMuSCh5FbyfhjvWrVi3
+         7AgppXybyQm4RVc24m1tXcPkYzSO610Mo1ReTMuu8399JUECRFz5SnErWZAbgq3CGrIA
+         6QGGo/iBluXxPgi05X+cOJxSrV4hokqauavuFvk1JnLeTL92ysbyWc5c3X3vR+vwFbTs
+         8Bu6KkqxRqF8uCnVn3VncB7YG0RArjrXmhAjC1H3yzEx/p/c9k8ZbEtIxhj+PUXAhiaE
+         +e9wflM0FT/xhG+DJSE7ZyMDmBkabFH4KZoTk2UIxphQGz4/MyPEday8yKbcw8tCHkla
+         s1rQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798302475; x=1798907275;
+        d=1e100.net; s=20260707; t=1798302580; x=1798907380;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xhe9AAgrlE/fRBjqkt8siwShWtjuzyaCuzqg4/e8p/I=;
-        b=a9u2/oMcH9zp5ZxVSAfQfZKCODOWK96GE267vCoAFdQpIr/HeX3bBA06FwM9yqB1Uu
-         sh0XYRTfnWvDtfz2BbK7ot7uVGiwt29BTdOjFt816UIXfsjiuug2FtnS99h2rKh5d13l
-         AWlvWdwF1XXm6Z5MpXp3d5SZ9xB2k5RPeGIKQ/yv8q4LbI3Ha3yyeVUcSqp1Z0IexNF7
-         DIL1JEl0QY9WQHibP9pvB7bgaVwejIdFC11tUe8eI4rVpdjByL8j7x2md4rIzFU+3Krs
-         1/IU3zbaEhIxuYTdmPEWh3HgFptwILF7FC4QM3eIhCqLOQXMilXKD9+gZ8SkzvB5Mid2
-         5duw==
-X-Forwarded-Encrypted: i=1; AL+hErFJgiqlDfRPgDmFaPVMRLLgXLkfNmAuzfGeCPJR5H30JRsaPetR6lhzPCKUtcJovYqt0JLSuce88LcA7T3UAw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFO7iydYs9SzdDrCxYobFvuy/2YJrQfXAohysEiKLGhpULnYK4n
-	heQaV6KH9XrFJvKEbLCspA9ZMa3QVV7pQwY9pRSnU5o7myVn0ByN1YxQ
-X-Gm-Gg: AZFdTZf6O0Um+1cJy5E1SmRgXBVGPmJRclOPB/KCRwlt183T3D3PELgSgqxga88T+Bb
-	IIuk9wTMjIjJX3DTfrgejsiHCLm5LGPWRV1B+XjEbkNBVfbVW1cd47rw41qfAjmTvHlmbvag/Su
-	/Tu1aYp5HroN9Wgw5s6hkI63PzLmmG9yVa+d/flpcYez5SoErgDji2N5myhT+o7K1Jz8T2NrZeI
-	VfaQ5pru/U0uyW2NGusYB1HltsW4iAwsJ1duUvWSaesAEbr2mFWR1mGWejinpnFZvRgAC2hpwJd
-	3wIH6cdWNwsEioK3DhyYpSG4zpGy4D6Xmp96lPGnX2an2B6t8S/5fOUqePeTEOninRXYHP73xU+
-	b2dwgeRIgccwDckMTZzk1DXPug/SHuE420/jni6/tDCaDsy1ujMedZcSJC8EoB4KKnzlikADluy
-	EcbXtQaWvqeal9FIjTlz54+TSnx9kD4CIH68yOnMmg21H4nOxDJa2IF4ud6iMPZ19JLS4XAciRM
-	rpo5fp9ABvcZGaQcnKa7UC8b1trXyI18ANY7yDqiG7PhC6+wckiUsth/kDHNKJwXmS3rj0O8vse
-	EzMuFLtcVd1LVMvb++ufa6U0/OKmJ1+UhSYaApCwfnuRLgsxrDg=
-X-Received: by 2002:a05:7300:8c2c:b0:386:ab5a:d3f6 with SMTP id 5a478bee46e88-38b278e3623mr19537738eec.19.1798302474781;
-        Sat, 26 Dec 2026 08:27:54 -0800 (PST)
+        bh=1og5m0ZlUugylfhyGAyLlh1gxZPD+FJV8MSGf1wuOW8=;
+        b=hRi46QnUI2psOp+4eRbYJHdFIMHEhceHvckEecyZzuN/b5wFI5XHfmkPNFplPfxsZS
+         L1RfZr3A3xpfVziPqjHA8fNAew8fetnPYdB4j3xuQrDmybzoDcUTOGi36h6ra1S/NHpO
+         26cMUWUJkU9HSdUJM/ZM7i9nx/c+4xK2mEXgXtD+XNN/iKXrgk18G1pPe0+MA5Yi5ovJ
+         HwbCT6CzBSnox/9syCEGUYArimZQoxk/LQW0VXPZydluyTMoGUFcTrC3PfNGXq0SKsBT
+         godqcL29Z43m6f7d1ZP9QPrRvY9baP2TfdEhTzgYcV/kz+J3z7UTDj8Y/NkdB1ej7Gqv
+         232w==
+X-Forwarded-Encrypted: i=1; AL+hErE1hVPjdTqnjP+BqbqnwvfUSYNgLOp7d5LUvpDUo1u94HEutBAYCIsan/Y4wGO6uT5XIWPc9HRVrJR4QA0Mdw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uElzVxZBirgDTtbg21P9qWf1IPKN6V+dDHk50Jj8aTe8opviyFo
+	SSMJSVYdtLgbhNRTc3CpR4f+e23RnwMgGy9c6nbX27u13iaKj+ZLmowExTbDPA==
+X-Gm-Gg: AZFdTZemfbkJ96KOghKop992NKSIaGPQDS1AKAqu6a0p9uGkUIqoJLFULgWRVUhguY7
+	sJbCx/dBpLMhaWC9Xo+Zth7Cbou6OMIU21QCirBRSDVZK2+D6l5S2LKu67J8elOG1sDWDel+N3t
+	iCjw3nRc/Wc54nDj8jfTF8bAtCjtHs7kwpAptBDSjZXF5zO4ROBO9Yp9izu9OiJApLOF4iTZawy
+	4u2AOFZlV99m5oxuu3CInIYa2hxkM7fGB9IfgOWsPgkQl3AE9mPkk/hJE3WIk0heg4x9zOXmEZa
+	As69nLJdJoJ05bw/f91PhDQ3s4vYoUJjnOOZX5z/rEE+nz82H4OxAiunYdZFe7Cu0gaMXEwHviv
+	ZIxxm1V4JIjkxBvcC1G04jK13qt3P7gLh1UCJegba7T3LVGPCNM8X+XDW/5cALfpZ760N2/DHOe
+	q+rLnhXP3VxSViWV3yIY2lc4GeVXoJW0bQM216DHpHseLppTzOkS51zRQySD3QAOFHbR2Y7aLtl
+	7pJsgmQYHPA6AMjWyQl+7p0gn6q1POEPkqplX+f91nL0b7dZjl98SoD0w4T7XqgNgJiP3RRGwyW
+	KsUpO8NmNBYf59ZC8ixrci8tmg07d8M=
+X-Received: by 2002:a05:7300:238f:b0:386:b526:251e with SMTP id 5a478bee46e88-38b27845c59mr20402222eec.10.1798302579927;
+        Sat, 26 Dec 2026 08:29:39 -0800 (PST)
 Received: from eldorado ([2600:8802:b00:1f88::287])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm69603082eec.4.2026.12.26.08.27.53
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d267a474csm23380839eec.22.2026.12.26.08.29.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 08:27:53 -0800 (PST)
+        Sat, 26 Dec 2026 08:29:39 -0800 (PST)
 From: Florian Fainelli <f.fainelli@gmail.com>
 To: linux-mips@vger.kernel.org
 Cc: kaloz@kernel.org,
@@ -86,12 +86,12 @@ Cc: kaloz@kernel.org,
 	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Clark Williams <clrkwllms@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
-	Thomas Gleixner <tglx@kernel.org>,
+	Manuel Lauss <manuel.lauss@gmail.com>,
 	linux-kernel@vger.kernel.org (open list),
 	linux-rt-devel@lists.linux.dev (open list:Real-time Linux (PREEMPT_RT):Keyword:PREEMPT_RT)
-Subject: [PATCH] MIPS: Cobalt: Use level IRQ handling for directly connected devices
-Date: Sat, 26 Dec 2026 08:27:45 -0800
-Message-ID: <20261226162747.2673267-1-f.fainelli@gmail.com>
+Subject: [PATCH] MIPS: Alchemy: Serialize USB block control with a mutex
+Date: Sat, 26 Dec 2026 08:29:32 -0800
+Message-ID: <20261226162935.2673378-1-f.fainelli@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
@@ -104,51 +104,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The CPU interrupt controller installs handle_percpu_irq() for all
-its inputs. On Cobalt, IP3 through IP5 carry device interrupts from
-Ethernet, SCSI or the UART. These are level interrupts on a single
-CPU.
+During OHCI probe on an MTX-1, alchemy_usb_control() takes a
+spinlock before calling __au1xx0_ohci_control(). clk_get() then
+takes a mutex in clk_find_hw(). The clock prepare and unprepare
+operations may sleep too.
 
-With forced threading, handle_percpu_irq() unmasks the line on EOI
-as soon as the primary handler wakes the thread. If the source is
-still asserted the CPU can take the same interrupt again before the
-thread gets to service it.
+Use a mutex to serialize USB block control. The platform power
+callbacks run in sleepable context. The syscore suspend and resume
+paths access the registers separately and do not take this lock.
 
-Use handle_level_irq() on these three lines to keep a oneshot IRQ
-masked until its thread finishes. Leave the two cascades and the
-CP0 timer alone.
+OpenAI Codex reproduced the lockdep report with and without
+PREEMPT_RT, prepared the change and tested OHCI probe on the MTX-1.
 
-Both 32-bit and 64-bit PREEMPT_RT kernels stopped before userspace
-on a Cobalt Qube 2. With this change both ran the serial console and
-bidirectional network tests with threaded handlers. OpenAI Codex
-diagnosed the boot failure, prepared the change and ran the tests.
-
-Fixes: 0f462e3c1281 ("MIPS: Allow forced irq threading")
+Fixes: 3feae78416ae ("MIPS: Alchemy: usb: use clk framework")
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 ---
- arch/mips/cobalt/irq.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ arch/mips/alchemy/common/usb.c | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/arch/mips/cobalt/irq.c b/arch/mips/cobalt/irq.c
-index ead5ae41378d..d1aae343f2da 100644
---- a/arch/mips/cobalt/irq.c
-+++ b/arch/mips/cobalt/irq.c
-@@ -48,6 +48,15 @@ asmlinkage void plat_irq_dispatch(void)
- void __init arch_init_irq(void)
- {
- 	mips_cpu_irq_init();
-+
-+	/*
-+	 * IP3 through IP5 are wired directly to level-triggered devices.
-+	 * Keep them masked until a threaded handler has cleared the source.
-+	 */
-+	irq_set_handler(ETH0_IRQ, handle_level_irq);
-+	irq_set_handler(ETH1_IRQ, handle_level_irq);
-+	irq_set_handler(SERIAL_IRQ, handle_level_irq);
-+
- 	gt641xx_irq_init();
- 	init_i8259_irqs();
+diff --git a/arch/mips/alchemy/common/usb.c b/arch/mips/alchemy/common/usb.c
+index a55f32bf517c..4b74e60619eb 100644
+--- a/arch/mips/alchemy/common/usb.c
++++ b/arch/mips/alchemy/common/usb.c
+@@ -14,7 +14,7 @@
+ #include <linux/export.h>
+ #include <linux/init.h>
+ #include <linux/io.h>
+-#include <linux/spinlock.h>
++#include <linux/mutex.h>
+ #include <linux/syscore_ops.h>
+ #include <asm/cpu.h>
+ #include <asm/mach-au1x00/au1000.h>
+@@ -93,7 +93,7 @@
+ #define USB_INTEN_OHCI1			0x02
+ #define USB_INTEN_OHCI0			0x01
  
+-static DEFINE_SPINLOCK(alchemy_usb_lock);
++static DEFINE_MUTEX(alchemy_usb_lock);
+ 
+ static inline void __au1300_usb_phyctl(void __iomem *base, int enable)
+ {
+@@ -477,10 +477,9 @@ static inline int au1000_usb_control(int block, int enable, unsigned long rb,
+  */
+ int alchemy_usb_control(int block, int enable)
+ {
+-	unsigned long flags;
+ 	int ret;
+ 
+-	spin_lock_irqsave(&alchemy_usb_lock, flags);
++	guard(mutex)(&alchemy_usb_lock);
+ 	switch (alchemy_get_cputype()) {
+ 	case ALCHEMY_CPU_AU1000:
+ 	case ALCHEMY_CPU_AU1500:
+@@ -501,7 +500,6 @@ int alchemy_usb_control(int block, int enable)
+ 	default:
+ 		ret = -ENODEV;
+ 	}
+-	spin_unlock_irqrestore(&alchemy_usb_lock, flags);
+ 	return ret;
+ }
+ EXPORT_SYMBOL_GPL(alchemy_usb_control);
 -- 
 2.53.0
 
