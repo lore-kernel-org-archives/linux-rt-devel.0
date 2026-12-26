@@ -1,49 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798314610;
-	b=Q63MFzNR4M/JvsnFVotyqVKFyFn+YR1BqIDEcJkaTkCctdcrvTF4gsBSZh1YQRWKb2o+
-	 GMtX5CoT4e7zO3jPWuIVuV7k6nN+sfWSjlh0s2PSjt7QWYUooPnHnvjLazcOi2AqBkzGx
-	 Zr+m5FKpF47K2c+wep7FYYMX2jJCWpaKWGwhicTVertoxqVLYZnWj/GYkGXwyO8yCyFTs
-	 roGzP8k1NYUakIN7EMC+dRG0RBQ15tEHzwX6b3NWDPSPerZoVNRs87b9YgImoKlFIO405
-	 bqRm1o+XPcjO8JQk8CLEV6o+s5rXzK7RDbU0MatRWa6/YPG2wKqaBPeiAuNX7guvXHQ==
+	t=1798320374;
+	b=Limh7cLT/qL2jE+bzzBK1jOhrt+JBjt1ZyIxShN4Aw5Zkv7WTQrx1cc2tSe6YbtHx0i9
+	 uuQ7x7+VleAW4ye3LwD2wr1BT0lxMW6HaPxkd3j4StGyNby6HN7APV3tvtw2dB08NXTsE
+	 cVTj+WJPVAzVNVCG2ePDFAlSZAmAB8Nwzbry/SIn49U65AZPmDSdJ21xGzaH6gr1eLvAa
+	 2OD7KhPpRIelGovrU+DEobKmS+g5OrtT1yZb45JL5Wkz8CDZTWqOwvMy94pJ+gQNwzdzH
+	 dk9GoAqgMotegwCk9E0N5R+ucsBojnfxoV4mInIG18ijE7QhrX/7nRihxszA1oTYMZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798314610;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=KzM3/9hH6GoZDSWRMnzrLXlYx585Q93Wqca98srq6TA=;
-	b=VtDukoyco3DmgX9gk5rizyozk8jvSQFs96RqzaMfXc4LEgROh3n1b29qWh4I1yhydEYf
-	 il+nWsZnPgimqkKuphC5Sk/DFtBSEKeQALm3PS+4Wtmu0frkSWdg17kXZ7yZg+yM67M0Q
-	 8z8e4hG/crJsJtfhTDy21O7Md/kNwMYJlqn81Ef4bIHnfdulmZQfthGnbiwN/7c3imnzN
-	 rzxAQojcqkDxa3vyOyefXAFvbVTQDPmMpbCRxMxuAQX2aJ5ophN75SOpUU7AOvY3+hGoo
-	 WkC4iy7FYxIsL2A7P3CZ7d4fqmpGPcvBu+nbD2HNc0+2vHyhTEptHfw8vbL+KbulqGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798320374;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1WlKufrmiZoQRqGbcbkkBL0Cc4YPr2kRmAmerFnk1jI=;
+	b=2rV9+wmUt8fSunFUGAkZinB3vYTY8r52BS1gQr2CNozNQ6Ypy21Bwo9nWKz1d275AO8V
+	 GPCKmBRTJZLSISbBjVrzD1Z8sTM17bpgJHRC//aAhnE6PRsqc/U6JI3KaRLZKncnGyB3X
+	 nicVgzF2hI6Bdw+Az49Cq72jqRS2KQ7rEnWtWvbWQa9RmaXqG1YWU2tTr4WwIutN9COdq
+	 VMFnKLEY4VGqKt4F10nk4tEoow0CA4nO8/wXNBRJX5SKd4PCUaE4Rh/2g/hJ2UXIn+CLX
+	 bvjT4KEeLP3fCMPSM1MpMIJiQLLfyfngQyGXCGZhZTDPvUf+AmzB4/jez5l5Apy62Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AN0PrFGo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=gSq+f3vq;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=VV4tALfr;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF02D606A333;
-	Sat, 26 Dec 2026 19:50:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC08606A320
+	for <linux-rt-devel@lists.linux.dev>; Sat, 26 Dec 2026 21:26:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFC08606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AN0PrFGo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 486501F000D9;
-	Sat, 26 Dec 2026 19:50:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798314610;
-	bh=KzM3/9hH6GoZDSWRMnzrLXlYx585Q93Wqca98srq6TA=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=AN0PrFGohFyuDqfJjdYoE1Yudh4Crb4A+3is040T1q9yroRf7w9K/+3sF5Zei+95x
-	 j6s94ZJtiA+TyFgj3xy2+GTF+9t2wV4yJrcZMFVMf0o16ADSlNzeTmXduacPWo1Sh/
-	 qQy8rBumP+N7RiF5Fvoj/hoE2Re/haecXx2YIzLBpsEeU4VtWm7krFTyINOl6v90PQ
-	 VPaGJhMfnlTaQIHy1h+S5h5Atdwh0rrh20C00J1eh+4ueeYnkypzufKRRGDkI9wlps
-	 HMit0rW19r2zbobZ2j1H0K42WMmmbMx7fXWSnbiZ9feDawmBUDNFUvcd4ySTKnXIE3
-	 0ekGOVN4wq4JA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D17739253DF;
-	Sat, 26 Dec 2026 19:50:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=gSq+f3vq;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=VV4tALfr
+DKIM-Signature: a=rsa-sha256; b=gSq+f3vqZdg8OiTd8U0M2DkFDdylZqM5CONCZ7hfLzdJXfSNBhOqLNmwNijPJ3j0Rnd8MW0ne+YVuqcQBoH94/zbYc4OSfyI+nQGphOY2AUZAmRvRE7ES+p37OR1diNKnnQV5SVqzs5S6GV3ozU/J9KjoDxZh34R8sLSsM33XCSoFlFYDeadzM+zA6ucDJo47fBH0kbtRxkSIMoPtuA1B+Txh/q6kR0aMIsx7fNNCPeOLSsXPAaJfQDNnLvmHJMT+1JbBusU7odSzmiMA9laF6UsnNDdoMcMywnuWEJ+b0d7ERVHYkoZEghwHMVEh30q274Kq1qktOTGdN2DAWnEWw==; s=purelymail1; d=atomlin.com; v=1; bh=KLne1+cq7ddI+PKYVethQrRJE9HLhFXjc+uSt20YyVw=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=VV4tALfrX3LARRYkKybjYjlgNirgEq2OnQfiwVy5FtQxr4j53Ru7V4CIR3D3XuC1xR3ch5LV2WNOyI7mAREqla5s30AkoNGJeAJUxgdg1IRyO03/pPTZ5xlRJQpOUJ+YfTCmJhDUfVfrgdKbMH2s8lMGn9uYKZpanB0gxRg9L6h/EiZHsGeZdC71KhTCZuCH7u8llujg+U8bO8T3pacED8o4LAjECuxkAJxi6mEwX2EEUsSz3lSzyAuvazcqEVEpIwpIRrKrudgwiG9RQVEWDbH8Hj3+TQdXphC9Q/VCGpI6YkZB2yFzeHJ3OnCt8JH2ztYsFcm0mF2dSC+9KOhWoQ==; s=purelymail1; d=purelymail.com; v=1; bh=KLne1+cq7ddI+PKYVethQrRJE9HLhFXjc+uSt20YyVw=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-rt-devel@lists.linux.dev
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1536336880;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sat, 26 Dec 2026 21:24:56 +0000 (UTC)
+Date: Sat, 26 Dec 2026 16:24:55 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: Petr Mladek <pmladek@suse.com>
+Cc: john.ogness@linutronix.de, rostedt@goodmis.org, 
+	senozhatsky@chromium.org, mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
+	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, 
+	vschneid@redhat.com, kprateek.nayak@amd.com, akpm@linux-foundation.org, 
+	baoquan.he@linux.dev, rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org, 
+	ruirui.yang@linux.dev, david@kernel.org, ljs@kernel.org, liam@infradead.org, 
+	vbabka@kernel.org, surenb@google.com, mhocko@suse.com, kees@kernel.org, 
+	anna-maria@linutronix.de, frederic@kernel.org, tglx@kernel.org, mhiramat@kernel.org, 
+	mathieu.desnoyers@efficios.com, brendan.jackman@linux.dev, hannes@cmpxchg.org, ziy@nvidia.com, 
+	bigeasy@linutronix.de, clrkwllms@kernel.org, linux-kernel@vger.kernel.org, 
+	kexec@lists.infradead.org, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [RFC PATCH v2 4/5] printk, tracing: Support console flush
+ suppression and tail pinning
+Message-ID: <svarx5jwxnca52sekdv3ostsocdavilamj24frhpjsgwuije7y@gcavjc6bt6nl>
+References: <20261103024453.922373-1-atomlin@atomlin.com>
+ <20261103024453.922373-5-atomlin@atomlin.com>
+ <avs4igB_mEc9U-Yw@pathway.suse.cz>
+ <avtgx3WkeDvn7zoK@pathway.suse.cz>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -53,45 +74,146 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v7] ipv6: bound routing header recursion
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179831460878.1012555.9034972438178156561.git-patchwork-notify@kernel.org>
-Date: Sat, 26 Dec 2026 19:50:08 +0000
-References: <20261224-ipv6-rthdr-bound-v7-v7-1-c79b075e5a85@certik.com>
-In-Reply-To: <20261224-ipv6-rthdr-bound-v7-v7-1-c79b075e5a85@certik.com>
-To: Dickson Wu <dickson.wu@certik.com>
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, andrew+netdev@lunn.ch,
- david.lebrun@uclouvain.be, alex.aring@gmail.com, andrea.mayer@uniroma2.it,
- rostedt@goodmis.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
- linux-rt-devel@lists.linux.dev, sdf.kernel@gmail.com, kuniyu@google.com,
- wang.zhan@smartx.com, mkarsten@uwaterloo.ca
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <avtgx3WkeDvn7zoK@pathway.suse.cz>
 
-Hello:
-
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Thu, 24 Dec 2026 21:28:27 +0000 you wrote:
-> From: Dickson Wu <dickson.wu@certik.com>
+On Mon, Nov 16, 2026 at 09:00:07PM +0100, Petr Mladek wrote:
+> On Mon 2026-11-16 18:08:31, Petr Mladek wrote:
+> > On Mon 2026-11-02 21:44:52, Aaron Tomlin wrote:
+> > >     2.  Ring buffer tail pinning
+> > > 
+> > >         Provide printk_mark_panic_start(), printk_clear_panic_start(),
+> > >         printk_freeze_tail(bool), and printk_is_tail_full(). Recording
+> > >         the next reserved sequence number at the start of a crash (or
+> > >         clamping to prb_first_valid_seq(prb) if the crash output itself
+> > >         already wrapped the buffer) allows data_make_reusable() and
+> > >         desc_push_tail() to continue recycling older pre-crash records
+> > >         while refusing to advance the tail past the pinned crash
+> > >         sequence number. Once the watermark is reached, prb_reserve(),
+> > >         prb_reserve_in_last(), and ftrace_dump_one() finalize the last
+> > >         record and stop reserving descriptors or consuming trace entries
+> > >         so the primary crash context and remaining trace buffer remain
+> > >         intact.
+> > > 
+> > > --- a/kernel/printk/printk_ringbuffer.c
+> > > +++ b/kernel/printk/printk_ringbuffer.c
+> > > @@ -377,6 +377,90 @@ static struct prb_data_block *to_block(struct prb_data_ring *data_ring,
+> > >  	return (void *)&data_ring->data[DATA_INDEX(data_ring, begin_lpos)];
+> > >  }
+> > >  
+> > > +static atomic64_t printk_panic_seq = ATOMIC64_INIT(U64_MAX);
+> > > +static bool printk_tail_frozen;
+> > > +static bool printk_tail_full;
+> > > +
+> > > +/**
+> > > + * printk_mark_panic_start - record the ring buffer sequence at crash start
+> > > + *
+> > > + * Pin the next reserved sequence number at the beginning of a top-level Oops,
+> > > + * fatal warning, or panic so subsequent tail freezing can recycle older
+> > > + * pre-crash records without overwriting the primary crash output.
+> > >
+> > > + * Context: Any context.
+> > > + * Return: true if this call newly pinned the crash start sequence from
+> > > + *         U64_MAX, false if a crash start sequence was already active.
+> > > + */
+> > > +bool printk_mark_panic_start(void)
+> > > +{
+> > > +	s64 panic_seq = atomic64_read(&printk_panic_seq);
+> > > +	u64 first_seq, next_seq;
+> > > +	bool pinned;
+> > > +
+> > > +	do {
+> > > +		first_seq = prb_first_valid_seq(prb);
+> > > +		if ((u64)panic_seq == U64_MAX) {
+> > > +			next_seq = prb_next_reserve_seq(prb);
+> > > +			pinned = true;
+> > > +		} else if ((u64)panic_seq < first_seq) {
+> > > +			next_seq = first_seq;
+> > > +			pinned = false;
+> > 
+> > What scenario does this handle, please?
+> > Why do we need to move the "pin" when there are concurrent callers?
+> > What happens when the original caller clears the pin and
+> > the other racy caller continues with panic()?
+> > 
+> > > +		} else {
+> > > +			return false;
+> > > +		}
+> > 
+> > 
+> > 
+> > 
+> > > +	} while (!atomic64_try_cmpxchg(&printk_panic_seq, &panic_seq, next_seq));
+> > 
+> > Are the atomic64 operations safe in NMI? I would expect that they use
+> > some locking.
 > 
-> The SRH and RPL receivers call dst_input() after looking up each next
-> segment. A non-loopback local route can re-enter ip6_input() without
-> consuming Hop Limit, so a long routing header can exhaust the kernel
-> stack.
+> To make it clear. I think that it is not safe on 32-bit system.
+> This is why we used 32-bit lpos values internally in the ring buffer.
+> Also we use struct latched_seq for "clear_seq" in the printk code.
 > 
-> [...]
+> > I am afraid that we might need another approach.
+> > 
+> > IMHO, it would be much easier when the caller knows whether it will
+> > panic() or not. And the panicing caller would just freeze buffer so
+> > that the next_seq will always stay there.
+> 
+> I know that your proposed design make the new API easier for use.
+> You just remember next_seq at the beginning of a potential panic()
+> message. And you freeze the buffer when you realized that it really
+> ended in panic(), ...
+> 
+> But the proposed changes in the printk_ringbuffer code look complicated.
+> They are not easy to review, definitely.
+> 
+> I feel that there must be an easier solution. For example,
+> desc_push_tail() reads the state of the tail_id descriptor
+> including the @seq number. It should be enough to compare it
+> with the pinned sequence number and return failure when
+> it is greater or equal.
+> 
+> One more variable might be set when the pinned sequence is reached.
+> And prb_reserve() might then always fail at the very beginning
+> when we could not make any more space reusable.
+> 
+> I am not sure why you touched so many other locations. I guess that
+> you wanted to allow saving short strings when they would fit
+> into the remaining free space. But I think that it is not worth
+> the complexity. This feature should be used with a big log buffer
+> so using few more bytes is negligible. And it might even be misleading
+> when we store some random short string later.
 
-Here is the summary with links:
-  - [net,v7] ipv6: bound routing header recursion
-    https://git.kernel.org/netdev/net/c/c61150301906
+Hi Petr,
 
-You are awesome, thank you!
+Apologies for the late response.
+
+Yes, I agree. This approach is racy, and the ring buffer changes are more
+complex than needed.
+
+To simplify both sides:
+
+    - Drop printk_mark_panic_start(), printk_clear_panic_start(), and all
+      per-task Oops/WARN tracking. Instead, have printk_freeze_tail(true)
+      walk back from head_id to pin a trailing window of the existing ring
+      buffer (e.g. up to 1/4 of DATA_SIZE and DESCS_COUNT). Because this
+      only runs once on the panicking CPU, there are no concurrent writers,
+      and storing the pinned sequence in an atomic_long_t via
+      __u64seq_to_ulseq() keeps it NMI-safe on 32-bit. Freezing at next_seq
+      would still let sys_info() overwrite an Oops or watchdog report
+      printed just before panic/crash_kexec, whereas a trailing window
+      preserves both the primary crash context and recent pre-crash logs
+      while leaving 3/4 of the buffer for sys_info()
+
+    - Drop the partial tail_lpos advance in data_push_tail() and the
+      pre-check in prb_reserve(), and fail fast at the top of prb_reserve()
+      and prb_reserve_in_last() once the full flag is set. One detail:
+      because text_data_ring usually wraps before desc_ring (whenever
+      average messages exceed 32 bytes), we still need the same seq >=
+      pinned_seq check in both desc_push_tail() and data_make_reusable()
+
+Does the above seem reasonable?
+
+Kind regards,
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Aaron Tomlin
