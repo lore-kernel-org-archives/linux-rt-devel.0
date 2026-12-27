@@ -1,78 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798367822;
-	b=Hj/MMnikqSiXhO938sprHuc8U/nQEgNnXUmDQq/g/xb1uEvsIOKxTiiZTrGWG42VIVdN
-	 ZIfkWfcOntHukS9Tf4RiwMihC9mZqiUZcxpJgPSIRXc4X22LVRRcbCYJkWj8lUgGhlTxw
-	 gJo18XGh7rpJerQ3ZzyS6LnzVeCrAam5twctdSN4nHBHBf5BBPczBtgNvqz/KisX/1CkS
-	 4kVuWwxzW30liThGi+BQiuIEpBkEygmuBI5SaZBZWu0FC751jv5F31Gnw5TIkPR4a2UzQ
-	 lhhmQdLFU2Yb85ziuqN7Mz0/QQb/gAkMrZk0iZq7zVkZtT6/sYVngn/QLNT5qa+5CZw==
+	t=1798373336;
+	b=L09b1HwIU48L01xZ2n5jJoM7x/1AgznxkoX2m4m/kqWsclqUGdRD1h+Av4fPTk7wTfS1
+	 oSU7oYyNTJL1YhjhP4JWFbu5wU/KX1DqXhwhLLRXb5T9A2LmM1c3UjuepSw0QT/APMXkj
+	 ViF2+nJyh0k9dIp8lMzbPeqggvBc8WYY7npEmxYA+hSO/zh4JblEGyV08XVwDXmzU0jSE
+	 QLDogaT93s9bDhPREFxBkgMGvev0JEMjsp1tfAjZybgZjzB5vboTNzj1ZZ2WsUp7uHqDJ
+	 mpH2Yg4B08Ov+dhocsrl1DEkz48g9g8GojZ30kos+MDHDYyrnWE6gly7o9L7xRdzQDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798367822;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=llL4iDvc1lsJ9LzoymoxyPcIcdfew5uFFBHxoegj9W0=;
-	b=4IsH9JDgTKM65qIzZq1XYmZOSdw70NB/CXQiZqzqVoEQlM0rvTv8JYBzLQiRzJRZpJaw
-	 SSr4IO6ZUi9/2S3CCK3j0/DInDHzNmYkC051Z/EeiVedFZ10SAKTvTu/zTaGKzieTalsd
-	 NGFH8UJo24IxbI+CM7dhETv1Jl4tQC1T4LcudAjiVhpsxfdjfg7FSD6LXD2tC9F171iQo
-	 gijF5KOfw55D5jzBlDBANMab4s86IkmG9radoePEbF4DFRpmYy6yr7sJ6MlRuT5AcVcu5
-	 jGU23RrqB/Pu0GRtwCCBejg8bpJI0eSj2fyq9U5+/tDntLQOEZLLG6zKzfBKJKKZnug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798373336;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=r75tb4uifc5xNTTUKXEYQiyQn4kDhoevvyEfBIcwL40=;
+	b=rDvjFtbpYUD2BJPqzZWFsxQRm16ExEKOwZhPZFup9eYiijiB5CjvyhxnfJxn1Lg8M0Ay
+	 NEz3o7PiOV6RthPbNXwKtjZgn9zhAVTvAXM0mR4V7ozKrCHFyA8RoPWMkv5s3MAASPNPj
+	 I1qPgTtE9LatvCpwrAgiT/NpA85cJiGPyiMLUmmPnNpJMOfz9Qs+VkNW2gV+lQ8KLGBGK
+	 GkicTNGz4EsfeZ/vcitSMTQNxR3+KcZiJemi0VMjf5RwQDWeajpnNRGW/Xdll8o8sZH6K
+	 /tjfJIzL+ae2MMJYizVrF+VxqnNOzfAATy5Zi+MzubjWElYpafieOm1neCXiVlaumMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crapouillou.net;
-	spf=pass smtp.mailfrom=crapouillou.net;
-	dkim=pass header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=nKji2R5I;
-	arc=none smtp.remote-ip=185.119.170.32
-Received: from aposti.net (aposti.net [185.119.170.32])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYhY1uFb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EE11606A31F
-	for <linux-rt-devel@lists.linux.dev>; Sun, 27 Dec 2026 10:37:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EE11606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A2B606A31A;
+	Sun, 27 Dec 2026 12:08:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=nKji2R5I
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crapouillou.net;
-	s=mail; t=1798367812;
-	bh=R+RaJ42CVoFTjspwCclphb7Y6u29WUHhV8MhwciW7Cg=;
-	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
-	b=nKji2R5IQ6dVI+WJsXU1LHCh+oQZhhG6ZalNXTb9JsxY0ikr/5kNw09WaoD/WxXyZ
-	 9x7yjd16/3yEdxAHPWP70LauGkzGN/hKOnQwUbKrGWNlvkGcFaPm04vjZy6aJCUrxc
-	 wNTGbRx09yMAjwuOWMJhQsq8RAAvCY+r3XcscukY=
-Date: Sun, 27 Dec 2026 11:36:50 +0100
-From: Paul Cercueil <paul@crapouillou.net>
-To: =?ISO-8859-1?Q?Th=E9o_Lebrun?= <theo.lebrun@bootlin.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- James Clark <james.clark@linaro.org>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
- John Crispin <john@phrozen.org>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
- Huacai Chen <chenhuacai@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>,
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
- Linus Walleij <linusw@kernel.org>
-CC: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org,
- linux-gpio@vger.kernel.org, kvm@vger.kernel.org,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?ISO-8859-1?Q?Beno=EEt_Monin?= <benoit.monin@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Florian Fainelli <f.fainelli@gmail.com>
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2_12/33=5D_irqchip/ingenic-tcu=3A_U?=
- =?US-ASCII?Q?se_a_raw_spinlock_for_the_shared_TCU_regmap?=
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-12-be8ce9341ef3@bootlin.com>
-References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com> <20261224-rt-mips-preempt-rt-v2-12-be8ce9341ef3@bootlin.com>
-Message-ID: <755A2985-31CD-4170-A054-1C2B56FC2741@crapouillou.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYhY1uFb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9D121F000D9;
+	Sun, 27 Dec 2026 12:08:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798373335;
+	bh=r75tb4uifc5xNTTUKXEYQiyQn4kDhoevvyEfBIcwL40=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=LYhY1uFbxZOGNrUTELxYaKWJ2VUE2Lz3qSQqmfSVUWoZ5Kys3g02pJZq7rHUClQIc
+	 Kp3EdlDHjFdA8EDFjeyUPJzTQki7tCc/AAelCbegWSY0vahr9ULY7J6xytmEQUapLj
+	 44q0nxlPjuDOdUWa6cRIFA8P8alzOdo8Wlz1hye5q90nhxhn7A91pe8r6NXTMxjJMe
+	 292APQK4Ky+FpAG8atf6zdHkmL3BAhbFMzA+A7tNRDKcCQv8zlf/Rg9Vj6sL+fTRZe
+	 DH/8LrNZzGYJqnSQ1x4EEX0e/ybX7Jebd36J6tVxMQbW4vHSUgT7/wGeDAfUWfmk9W
+	 0Dir6AU0BbFWg==
+Subject: Re: [PATCH net v2 1/3] dpaa2-eth: release the one-step timestamp lock
+ on Tx error paths
+From: netdev-bot+sashiko@kernel.org
+To: sashal@kernel.org
+Cc: ioana.ciornei@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ richardcochran@gmail.com, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ rostedt@goodmis.org, vadim.fedorenko@linux.dev, netdev@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev
+Date: Sun, 27 Dec 2026 12:08:54 +0000
+Message-ID: <179837333439.179043.7695548070280868126@kernel.org>
+In-Reply-To: <20261223115247.1345122-2-sashal@kernel.org>
+References: <20261223115247.1345122-2-sashal@kernel.org>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -82,117 +65,249 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-Hi Th=C3=A9o,
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-What bothers me with this approach is that it loses the atomicity of regis=
-ter accesses across the TCU drivers, which was previously guaranteed with t=
-he use of a common regmap=2E
+Low priority / nit picks for your consideration:
 
-Cheers,
--Paul
+- [Low] The comments describing who releases onestep_tstamp_lock are
+  stale after this patch.
 
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but
+  __dpaa2_eth_tx() mishandles enqueue failure for software TSO frames…
+- [Critical] This problem wasn't introduced by this patch, but at this
+  commit dpaa2_eth_tx_onestep_tstamp() calls __dpaa2_eth_tx() from a…
+- [High] This problem wasn't introduced by this patch, but
+  onestep_tstamp_lock is a struct mutex that is locked in one context…
+- [High] This problem wasn't introduced by this patch, but in QDID
+  enqueue mode a full enqueue ring is reported as a successful…
+- [High] This problem wasn't introduced by this patch, but the one-step
+  timestamp worker is never quiesced before the resources it uses are…
 
-Le 24 d=C3=A9cembre 2026 19:45:42 GMT+01:00, "Th=C3=A9o Lebrun" <theo=2Ele=
-brun@bootlin=2Ecom> a =C3=A9crit :
->From: Florian Fainelli <f=2Efainelli@gmail=2Ecom>
->
->The TCU cascade reads the interrupt status and mask in hard IRQ
->context=2E The mask and acknowledge callbacks also access the same
->register map while holding the generic IRQ chip's raw spinlock=2E
->The default MMIO regmap spinlock can sleep on PREEMPT_RT=2E
->
->The TCU interrupt controller runs before the clock and timer drivers=2E
->Create the map here with use_raw_spinlock and register it with syscon=2E
->All TCU users then serialize register accesses through the same lock,
->including the clock event and clocksource callbacks=2E
->
->Sashiko flagged the TCU locking issue=2E On a CI20 keeping just the
->INTC cascade unthreaded still left the RT kernel unable to boot=2E
->With the TCU change it reached userspace and ran cyclictest on both
->CPUs=2E OpenAI Codex prepared and tested the change=2E
->
->Link: https://lore=2Ekernel=2Eorg/all/sashiko-outbox-281700@kernel=2Eorg/
->Fixes: 9536eba03ec7 ("irqchip: Add irq-ingenic-tcu driver")
->Signed-off-by: Florian Fainelli <f=2Efainelli@gmail=2Ecom>
->Signed-off-by: Th=C3=A9o Lebrun <theo=2Elebrun@bootlin=2Ecom>
->---
-> drivers/irqchip/irq-ingenic-tcu=2Ec | 41 +++++++++++++++++++++++++++++++=
-+++++++-
-> 1 file changed, 40 insertions(+), 1 deletion(-)
->
->diff --git a/drivers/irqchip/irq-ingenic-tcu=2Ec b/drivers/irqchip/irq-in=
-genic-tcu=2Ec
->index eebfdf107bd9=2E=2E1076a80d5832 100644
->--- a/drivers/irqchip/irq-ingenic-tcu=2Ec
->+++ b/drivers/irqchip/irq-ingenic-tcu=2Ec
->@@ -10,6 +10,7 @@
-> #include <linux/irqchip/chained_irq=2Eh>
-> #include <linux/mfd/ingenic-tcu=2Eh>
-> #include <linux/mfd/syscon=2Eh>
->+#include <linux/of_address=2Eh>
-> #include <linux/of_irq=2Eh>
-> #include <linux/regmap=2Eh>
->=20
->@@ -82,6 +83,44 @@ static void ingenic_tcu_gc_mask_disable_reg_and_ack(st=
-ruct irq_data *d)
-> 	regmap_write(map, ct->regs=2Edisable, mask);
-> }
->=20
->+/*
->+ * The irqchip is the first TCU user=2E Publish one regmap for the IRQ,
->+ * timer and clock drivers before they look it up through syscon=2E
->+ * The cascade and clock event paths must be able to use it in hard IRQs=
-=2E
->+ */
->+static struct regmap *__init ingenic_tcu_init_regmap(struct device_node =
-*np)
->+{
->+	static const struct regmap_config config =3D {
->+		=2Ereg_bits =3D 32,
->+		=2Eval_bits =3D 32,
->+		=2Ereg_stride =3D 4,
->+		=2Emax_register =3D TCU_REG_OST_CNTHBUF,
->+		=2Euse_raw_spinlock =3D true,
->+	};
->+	void __iomem *base;
->+	struct regmap *map;
->+	int ret;
->+
->+	base =3D of_iomap(np, 0);
->+	if (!base)
->+		return ERR_PTR(-ENOMEM);
->+
->+	map =3D regmap_init_mmio(NULL, base, &config);
->+	if (IS_ERR(map)) {
->+		iounmap(base);
->+		return map;
->+	}
->+
->+	ret =3D of_syscon_register_regmap(np, map);
->+	if (ret) {
->+		regmap_exit(map);
->+		iounmap(base);
->+		return ERR_PTR(ret);
->+	}
->+
->+	return map;
->+}
->+
-> static int __init ingenic_tcu_irq_init(struct device_node *np,
-> 				       struct device_node *parent)
-> {
->@@ -92,7 +131,7 @@ static int __init ingenic_tcu_irq_init(struct device_n=
-ode *np,
-> 	unsigned int i;
-> 	int ret, irqs;
->=20
->-	map =3D device_node_to_regmap(np);
->+	map =3D ingenic_tcu_init_regmap(np);
-> 	if (IS_ERR(map))
-> 		return PTR_ERR(map);
->=20
->
+--
+
+dpaa2-eth: release the one-step timestamp lock on Tx error paths
+
+This patch makes __dpaa2_eth_tx() release onestep_tstamp_lock when a
+one-step PTP Sync frame is dropped because skb_unclone_full() or building
+the frame descriptor fails. Previously the lock stayed held on those exits
+and the next Sync frame blocked the dpaa2_ptp_wq worker forever.
+
+> diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+> index 7c18de041e904..8520e22c7a34a 100644
+> --- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+> +++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
+> @@ -1400,6 +1400,7 @@ static int dpaa2_eth_build_gso_fd(struct dpaa2_eth_priv *priv,
+>  static netdev_tx_t __dpaa2_eth_tx(struct sk_buff *skb,
+>  				  struct net_device *net_dev)
+>  {
+> +	bool onestep = skb->cb[0] == TX_TSTAMP_ONESTEP_SYNC;
+>  	struct dpaa2_eth_priv *priv = netdev_priv(net_dev);
+>  	int total_enqueued = 0, retries = 0, enqueued;
+>  	struct dpaa2_eth_drv_stats *percpu_extras;
+
+[Severity: Critical]
+This is a pre-existing issue, but can a softirq transmit on the same CPU
+overwrite the per-CPU descriptor while the one-step worker is using it?
+
+dpaa2_eth_tx_onestep_tstamp() calls __dpaa2_eth_tx() from a workqueue
+worker with BH enabled, and __dpaa2_eth_tx() builds the descriptor in
+per-CPU storage:
+
+	fd = (this_cpu_ptr(priv->fd))->array;
+
+The device sets net_dev->lltx = true, so no Tx lock serializes the two
+senders. If the softirq runs between the descriptor build and the enqueue:
+
+worker
+__dpaa2_eth_tx()
+   builds fd[0] for the Sync frame
+
+softirq, same CPU
+dpaa2_eth_tx()
+   __dpaa2_eth_tx()
+      builds fd[0] for another frame
+      priv->enqueue()
+
+worker
+   priv->enqueue()   <- enqueues the other frame's descriptor again
+
+Would Tx confirmation then unmap and free the other frame's buffer twice,
+while the Sync skb leaks and onestep_tstamp_lock stays held?
+
+The per-CPU SGT cache used by dpaa2_eth_sgt_get() is exposed in the same
+way.
+
+This appears to be resolved later in the series by "dpaa2-eth: disable BH
+around the one-step Sync frame Tx".
+
+[ ... ]
+
+> @@ -1521,6 +1522,9 @@ static netdev_tx_t __dpaa2_eth_tx(struct sk_buff *skb,
+>  
+>  err_build_fd:
+>  	dev_kfree_skb(skb);
+> +err_unclone:
+> +	if (onestep)
+> +		mutex_unlock(&priv->onestep_tstamp_lock);
+
+[Severity: Low]
+This isn't a runtime bug, but should the comments describing who releases
+onestep_tstamp_lock be updated for this new release site?
+
+The comment in dpaa2_eth_tx_onestep_tstamp() in dpaa2-eth.c still says:
+
+	/* Lock just before TX one-step timestamping packet,
+	 * and release the lock in dpaa2_eth_free_tx_fd when
+	 * confirm the packet has been sent on hardware, or
+	 * when clean up during transmit failure.
+	 */
+
+When skb_unclone_full() or the descriptor build fails, the lock is now
+released directly in __dpaa2_eth_tx() instead.
+
+The onestep_tstamp_lock comment in struct dpaa2_eth_priv in dpaa2-eth.h
+also mentions release only through the Tx confirmation queue. A later patch
+in the series, "dpaa2-eth: use a semaphore for the one-step timestamp
+lock", rewords that comment from mutex lock to semaphore, but neither
+comment mentions the new release site at the end of the series.
+
+[Severity: High]
+This is a pre-existing issue, but is a struct mutex the right type for
+onestep_tstamp_lock, given that it is locked in one context and unlocked in
+another?
+
+For every one-step Sync frame that is sent and confirmed:
+
+dpaa2_ptp_wq kworker
+dpaa2_eth_tx_onestep_tstamp()
+   mutex_lock(&priv->onestep_tstamp_lock)
+   __dpaa2_eth_tx()
+
+NAPI poll
+dpaa2_eth_tx_conf()
+   dpaa2_eth_free_tx_fd(priv, ch, fq, fd, true)
+      mutex_unlock(&priv->onestep_tstamp_lock)
+
+A mutex has to be released by its owner and can't be used in softirq
+context. The worker can also call mutex_lock() on a mutex it still owns if
+a second Sync frame is queued before the first is confirmed.
+
+The mutex_unlock() added here is fine on its own, since it runs in the
+kworker that took the lock.
+
+This appears to be resolved later in the series by "dpaa2-eth: use a
+semaphore for the one-step timestamp lock".
+
+>  
+>  	return NETDEV_TX_OK;
+>  }
+
+[Severity: Critical]
+This isn't a bug introduced by this patch, but does the enqueue failure
+path in __dpaa2_eth_tx() handle software TSO frames that use several frame
+descriptors?
+
+The retry loop can end with err == -EBUSY after only some of the
+descriptors were accepted, because the enqueue ring is small and retries is
+not reset on progress. The error branch then does:
+
+	if (unlikely(err < 0)) {
+		percpu_stats->tx_errors++;
+		/* Clean up everything, including freeing the skb */
+		dpaa2_eth_free_tx_fd(priv, NULL, fq, fd, false);
+		netdev_tx_completed_queue(nq, 1, fd_len);
+	}
+
+This handles only fd[0] and ignores num_fds and total_enqueued.
+
+If total_enqueued > 0, the hardware already owns fd[0]. Can its SGT buffer
+and TSO header be unmapped and freed or recycled while still in flight, and
+then freed again on Tx confirmation?
+
+If total_enqueued == 0, do fd[1] to fd[num_fds - 1] leak their SGT buffers,
+TSO headers and DMA mappings? The skb would leak as well, since
+dpaa2_eth_free_tx_fd() frees it only for the descriptor with is_last_fd
+set.
+
+The full fd_len is also reported as completed here. Can later confirmations
+of the accepted descriptors then hit this check in dql_completed() in
+lib/dynamic_queue_limits.c?
+
+	BUG_ON(count > num_queued - dql->num_completed);
+
+[Severity: High]
+This is a pre-existing issue, but can the same permanent worker hang still
+happen in QDID enqueue mode when the enqueue ring is full?
+
+qbman_swp_enqueue_direct() and qbman_swp_enqueue_mem_back() in
+drivers/soc/fsl/dpio/qbman-portal.c both do:
+
+	if (ret >= 0)
+		ret = 0;
+	else
+		ret = -EBUSY;
+
+The underlying qbman_swp_enqueue_multiple_direct() and
+qbman_swp_enqueue_multiple_mem_back() return 0 when the ring has no free
+entry and nothing was submitted, so a full ring is reported as success.
+
+dpaa2_eth_enqueue_qd() then reports one enqueued frame:
+
+	if (!err && frames_enqueued)
+		*frames_enqueued = 1;
+
+__dpaa2_eth_tx() takes the success path for a frame that never reached the
+hardware, so neither the -EBUSY retry nor the new error labels run.
+
+Does this leak the skb and its DMA mapping? For a one-step Sync frame, no
+Tx confirmation would arrive to release onestep_tstamp_lock, and the
+dpaa2_ptp_wq worker would block on the next Sync frame.
+
+This mode is used for DPNI versions below 7.9, or when
+dpaa2_eth_update_tx_fqids() fails to read a Tx FQID.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but what stops the one-step
+timestamp worker before the resources it uses are torn down?
+
+dpaa2_eth_stop() disables the DPNI and NAPI without cancelling or flushing
+priv->tx_onestep_tstamp and without purging priv->tx_skbs.
+
+If the worker enqueues a Sync frame after the DPNI is disabled while
+another Sync skb is still queued, can device removal hang like this?
+
+dpaa2_eth_tx_onestep_tstamp()
+   __dpaa2_eth_tx()          <- confirmation never arrives
+   mutex_lock(&priv->onestep_tstamp_lock)   <- next skb, blocks forever
+
+dpaa2_eth_remove()
+   destroy_workqueue(priv->dpaa2_ptp_wq)    <- waits for the worker
+
+There also seems to be a use-after-free window in dpaa2_eth_remove(), since
+the workqueue is destroyed only after everything else is released:
+
+	free_percpu(priv->fd);
+	free_percpu(priv->sgt_cache);
+	free_percpu(priv->percpu_stats);
+	free_percpu(priv->percpu_extras);
+	...
+	dpaa2_eth_free_dpio(priv);
+	dpaa2_eth_free_dpni(priv);
+	...
+	fsl_mc_portal_free(priv->mc_io);
+
+	destroy_workqueue(priv->dpaa2_ptp_wq);
+
+If the worker is running in that window, can __dpaa2_eth_tx() use the freed
+per-CPU areas and the released DPIO state?
+
+The unlock added by this patch doesn't cover the hang, because the frame
+was enqueued and only its confirmation is missing. The rest of the series
+doesn't appear to change this either.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223115247.1345122-1-sashal%40kernel.org
