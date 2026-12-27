@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798373337;
-	b=A2naZOJqm/Z5xCTz/nESHgRE3kNtWepw8rx3m8Ez+NSWZULXqwBha9dDI3SwVqv1Zaim
-	 v4LU2h45KSVVM65n5WvVYMiH7UYMyS+FemCgtoljMp14tzytRVSUt0qxpJaaaXL2pAefb
-	 Rfu7Z+kiUAw1mtzgIdXKeTuXlf9yupYzH0dbQ/x5FJwIZiObM09M6twxwODNDJBcsxjem
-	 pDt/jc1I4VEKi5tZ48VkgMP0PAE2ZHHiKdmPXgaQBJt8bA/M3XngsPSjwvlwi5yCpHV8Z
-	 advrNbpPd1Ej+rzKju/GfjH+YVuKgvd4LfpjitMGGjxBkVNhUHtmzU3m/4X2J+Ie4Bg==
+	t=1798373339;
+	b=sYIiX909DT0yKCWZFzcmUZljB3r+JywjI69QLChlMvBhYrhd+Qho2E2fVTfFoKeRD/G0
+	 quM6KhGu1bslwAqs9oc2nBaGRHYC6OO3BzyiO3mSU4UKFa7R1eR51u+6hctPPPZ+1PWuD
+	 Qccbt+exBMlcv5OR0b3ZwyQEwEjEKACmXQMV8lsOoWaktN2JGcE9T8M/DN59g0Zt82Y+D
+	 4kpKn02i5enIVISbaoIiwrnw7P7T3hd9943cvGsXJJm9ha2sg+d3vzCyXx4OZ5FzkWXJO
+	 8B6LtcJMPS0LaIpeVGI0DvOyNcTYxkgOIucQaOn1RFOV/2CoPffFs1J5nUzsoKILnBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798373337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798373339;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=1XlJjbKnwZYVBHgQJkY4LWzkebIfupFwLFKdTKWJMDo=;
-	b=hn7PjaHlRIZzEg+wea5wwhw7NnAtJvT8Cbwpj15Qp0lPnaDHybuR5NIEzsLd4tnhc+tJ
-	 6HF5CisaC+ps7jG7x/2mO0yP3fkdLYKmQnU4Ifb962VB4HHIOr8cryKitZQT5rBs9NiR1
-	 sZdH6simzEFHuxbJB79DzqAg+gtzvauOElReNeMmMKTkM8TAw5c6emk/7BsC7maN4EUF5
-	 P4DSU85QVG3m8oODTEacqm7Ac7hITorT8332j91Mlyiey/wo4wjLCce28E8K3vzRMRIys
-	 FOFenWuR9xo/niX5p/PKl+ea76Td2B94yhXcE1UkL/3RJF93O1YJaN2abyCNqRqJynw==
+	bh=JzXYxYBfHBR57zkg7Zx0olLXRD77jY4ddk86HPA9eQk=;
+	b=WbX4VBGMZfFT+UFgJSxOFHP9WdBYbXbq3WuhmYhY1Ibm5IwUyy1OIMbRls/Dl30fww5A
+	 sZ+E20eMmoTcSm82J2rKUuvThj5va8SXFo/56waHHSlT0tjP4Nu6zsVtCe1gP4+CjgiuV
+	 8vl7IFSrmMJemso836AeIhGOvdeutSXmtFBtHI3wQxuHgE+F8xscNXm2y8kuZyl+YOY6J
+	 XYafaVTq2xpy7fdHm12/zoE3dbiqkxnu5r1FKFde1S5zIErjSSU1+kag2eMBtFRk6X07b
+	 vG9tQivw/xNqTsmE1Z4CI+v318YlUfMyXUV93EUah/VPKcGBQzGzfIfz9BPyS/dYhFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qh6p2Qx4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n227ZIa3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D386606A32C;
-	Sun, 27 Dec 2026 12:08:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 092A2606A329;
+	Sun, 27 Dec 2026 12:08:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qh6p2Qx4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FEBD1F000D9;
-	Sun, 27 Dec 2026 12:08:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n227ZIa3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FE731F000D9;
+	Sun, 27 Dec 2026 12:08:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798373337;
-	bh=1XlJjbKnwZYVBHgQJkY4LWzkebIfupFwLFKdTKWJMDo=;
+	s=k20260515; t=1798373338;
+	bh=JzXYxYBfHBR57zkg7Zx0olLXRD77jY4ddk86HPA9eQk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Qh6p2Qx4OUb1aSZuBIjBpPVk5MVbj2LV7GhqjjyDFOcJdVF9CHBPUcSqKUd0kDokB
-	 uUlwiKS6Rh0BIr00aVvvdxWfQe9lXYG/ywF4cOxthL9wi2S2e42l2HLk6cHtUE47JY
-	 /TeikeoM653ZaYnYBPZu0XfezNPgsiIoOCewdGKh9mAUff+7cjc315/64fJGxhNq/R
-	 7r7nrS1acCzVqdjWBdk5V1A7mBm3Z4ERFFxgFa6WqRdzFOGu6FbRJsgQo2lsmIX9p8
-	 Ky3zGgDMfKtxMyzzWu9VR9q+7dPTXkne1TFya7KQSmlQusEKInt3sCOfH5pJZyCjWe
-	 SDSqrJN5bpMjA==
-Subject: Re: [PATCH net v2 2/3] dpaa2-eth: use a semaphore for the one-step
- timestamp lock
+	b=n227ZIa3eByBiBggwZ+0lQrLTwGZe/Ndfl1ZZgCB13zP4C+ASCkZWwtSEppo85QyR
+	 6zrzfsbot/cjnwtPI+d/aVoGXHHs7nNjEiGf75k0WmKFV2GKSREon9EC9S8HlzzqIL
+	 6vWYNz4LrP1IYNLpnbYz3yXzY4R13+gmikKxY808vEe+NC/hAoTHjPBJNVCt9i3jaL
+	 IGNKlCLpaxxrVtwiQ2AiHgMXW2FXOJT8GUjnfiDHqzkcKlIVVe2RZdoghsVf+r+nae
+	 e4zhOjjzbFAUCq/xYb6P47oMVmtuYCiZsF6S1Q6f9Ujj66Tm8lD+hLvcGAvxHDi/9O
+	 IioqJXzAbXnfw==
+Subject: Re: [PATCH net v2 3/3] dpaa2-eth: disable BH around the one-step Sync
+ frame Tx
 From: netdev-bot+sashiko@kernel.org
 To: sashal@kernel.org
 Cc: ioana.ciornei@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -49,11 +49,11 @@ Cc: ioana.ciornei@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  richardcochran@gmail.com, bigeasy@linutronix.de, clrkwllms@kernel.org,
  rostedt@goodmis.org, vadim.fedorenko@linux.dev, netdev@vger.kernel.org,
  linux-rt-devel@lists.linux.dev
-Date: Sun, 27 Dec 2026 12:08:55 +0000
-Message-ID: <179837333580.179043.17224137923684587272@kernel.org>
-In-Reply-To: <20261223115247.1345122-3-sashal@kernel.org>
-References: <20261223115247.1345122-3-sashal@kernel.org>
-X-sashiko-severity: Low
+Date: Sun, 27 Dec 2026 12:08:57 +0000
+Message-ID: <179837333722.179043.7481019839818947125@kernel.org>
+In-Reply-To: <20261223115247.1345122-4-sashal@kernel.org>
+References: <20261223115247.1345122-4-sashal@kernel.org>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rt-devel@lists.linux.dev
@@ -66,412 +66,352 @@ List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 (1) · High: 2 (5) · Medium: 0 · Low: 0
 
-- [Low] Two comments describing where onestep_tstamp_lock is released are
-  incomplete.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The commit message says the patch fixes the deadlock on the
+  software portal's spinlock with QMan before 5.0.
+- [High] The commit message says disabling BH stops a softirq Tx on the
+  same CPU from overwriting the per-CPU frame descriptor array and SGT…
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but at this commit
-  dpaa2_eth_tx_onestep_tstamp() still calls __dpaa2_eth_tx() from a…
-- [High] This problem wasn't introduced by this patch, but a one-step
-  Sync skb that is also GSO takes onestep_tstamp_lock and never releases…
-- [High] This problem wasn't introduced by this patch, but the stop and
-  remove paths never quiesce the one-step worker, purge priv->tx_skbs,…
-- [High] This problem wasn't introduced by this patch, but the QDID-based
-  enqueue path reports success when no frame was submitted.
-- [High] This problem wasn't introduced by this patch, but
-  dpaa2_eth_remove() frees everything the one-step worker uses before it…
+- [Critical] This problem wasn't introduced by this patch, but
+  __dpaa2_eth_tx() mishandles a partially enqueued multi-FD (software…
 - [High] This problem wasn't introduced by this patch, but the one-step
-  worker updates BQL accounting concurrently with normal transmitters on…
-- [High] This problem wasn't introduced by this patch, but
-  dpaa2_eth_hwtstamp_set() publishes one-step mode before the callback…
-- [High] This problem wasn't introduced by this patch, but
-  dpaa2_eth_enable_tx_tstamp() writes the 10-byte PTP originTimestamp…
+  Tx worker is never quiesced on interface stop or device removal.
+- [High] This problem wasn't introduced by this patch, but the single-
+  frame QBMan enqueue wrappers report success when nothing was enqueued.
 - [High] This problem wasn't introduced by this patch, but the one-step
-  Sync path reads and writes the PTP header through linear skb pointers…
-- [Medium] This problem wasn't introduced by this patch, but
-  dpaa2_eth_enable_tx_tstamp() writes the hardware frame annotation and…
-- [Medium] This problem wasn't introduced by this patch, but a failed
-  single-step configuration is recorded as successful.
+  worker updates BQL state without any Tx queue serialization.
+- [High] This problem wasn't introduced by this patch, but
+  dpaa2_eth_hwtstamp_set() publishes priv->tx_tstamp_type =…
+- [High] This problem wasn't introduced by this patch, but
+  dpaa2_eth_enable_tx_tstamp() writes a 10-byte originTimestamp directly…
 
 --
 
-dpaa2-eth: use a semaphore for the one-step timestamp lock
+dpaa2-eth: disable BH around the one-step Sync frame Tx
 
-This commit converts onestep_tstamp_lock from a mutex to a semaphore
-initialized to 1. The lock is taken in a dpaa2_ptp_wq worker and usually
-released from the Tx confirmation NAPI poll on another task, which a mutex
-does not allow.
+This patch disables BH around the __dpaa2_eth_tx() call made by the one-step
+timestamping worker, dpaa2_eth_tx_onestep_tstamp(). The aim is to stop a
+softirq Tx on the same CPU from corrupting the per-CPU frame descriptor array
+and SGT cache, or from deadlocking on the software portal lock with QMan
+before 5.0. It also addresses lockdep and cant_migrate() reports from the
+same path.
 
 > diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
-> index 8520e22c7a34a..a0d644365c7f6 100644
+> index a0d644365c7f6..440a1541730a1 100644
 > --- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
 > +++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c
-> @@ -1241,7 +1241,7 @@ void dpaa2_eth_free_tx_fd(struct dpaa2_eth_priv *priv,
->  			shhwtstamps.hwtstamp = ns_to_ktime(ns);
->  			skb_tstamp_tx(skb, &shhwtstamps);
->  		} else if (skb->cb[0] == TX_TSTAMP_ONESTEP_SYNC) {
-> -			mutex_unlock(&priv->onestep_tstamp_lock);
-> +			up(&priv->onestep_tstamp_lock);
+> @@ -1546,7 +1546,9 @@ static void dpaa2_eth_tx_onestep_tstamp(struct work_struct *work)
+>  		 * when clean up during transmit failure.
+>  		 */
+>  		down(&priv->onestep_tstamp_lock);
 
 [Severity: High]
-This is a pre-existing issue, but can a one-step Sync skb that is also GSO
-take onestep_tstamp_lock and never release it?
+This is a pre-existing issue, but can this worker block forever in down(), or
+run on freed memory, when the interface is stopped or the device is removed?
 
-In drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c, dpaa2_eth_tx() queues
-Sync skbs to the worker without checking skb_is_gso(). For a GSO skb,
-dpaa2_eth_build_gso_fd() marks each FD as DPAA2_ETH_SWA_SW_TSO, and the up()
-in dpaa2_eth_free_tx_fd() sits inside this condition:
+dpaa2_eth_tx() queues the skb and schedules the work:
 
-	if (swa->type != DPAA2_ETH_SWA_SW_TSO) {
+	skb_queue_tail(&priv->tx_skbs, skb);
+	queue_work(priv->dpaa2_ptp_wq,
+		   &priv->tx_onestep_tstamp);
 
-The next Sync frame would then block the dpaa2_ptp_wq worker in down()
-forever, and destroy_workqueue() in dpaa2_eth_remove() would hang.
+The driver doesn't appear to have a matching cancel_work_sync() or
+flush_work(), and nothing purges priv->tx_skbs.
 
-The normal stack does not generate such a packet, but it looks like a packet
-socket using PACKET_VNET_HDR can build one when the interface is configured
-for HWTSTAMP_TX_ONESTEP_SYNC.
+The normal release of onestep_tstamp_lock is the up() in
+dpaa2_eth_free_tx_fd(), which runs from Tx confirmation. Once
+dpaa2_eth_stop() has disabled the DPNI and called
+dpaa2_eth_disable_ch_napi(), no more confirmations are processed.
 
-Would it make sense to keep skb_is_gso() skbs out of the one-step path in
-dpaa2_eth_tx()?
+If one Sync frame is unconfirmed at that point and another is queued, the
+worker sleeps in down() with no timeout. Would destroy_workqueue() in
+dpaa2_eth_remove() then never return?
 
->  		}
->  	}
->  
-> @@ -1524,7 +1524,7 @@ static netdev_tx_t __dpaa2_eth_tx(struct sk_buff *skb,
->  	dev_kfree_skb(skb);
->  err_unclone:
->  	if (onestep)
-> -		mutex_unlock(&priv->onestep_tstamp_lock);
-> +		up(&priv->onestep_tstamp_lock);
+If the work is instead still pending and the semaphore is free, the worker
+can run during or after these frees in dpaa2_eth_remove():
+
+	free_percpu(priv->fd);
+	free_percpu(priv->sgt_cache);
+	free_percpu(priv->percpu_stats);
+	free_percpu(priv->percpu_extras);
+	...
+	fsl_mc_portal_free(priv->mc_io);
+
+	destroy_workqueue(priv->dpaa2_ptp_wq);
+
+Can __dpaa2_eth_tx() then use priv->fd and priv->sgt_cache after they have
+been freed?
+
+dpaa2_eth_sgt_cache_drain(), called from dpaa2_eth_stop(), also walks every
+CPU's SGT cache without excluding the worker.
+
+> +		local_bh_disable();
 
 [Severity: High]
-This isn't a bug introduced by this patch, but can the token also be lost
-when __dpaa2_eth_tx() is told a frame was enqueued and it was not?
+The commit message says a softirq Tx can "deadlock on the software portal's
+spinlock with QMan before 5.0". Is that deadlock closed for the other users
+of the same portal lock?
 
-In drivers/soc/fsl/dpio/qbman-portal.c, qbman_swp_enqueue_multiple_direct()
-and qbman_swp_enqueue_multiple_mem_back() return 0 when the enqueue ring is
-still full:
+The BH disable covers this call site, but qbman_swp_enqueue_multiple_direct()
+in drivers/soc/fsl/dpio/qbman-portal.c still takes the lock with:
 
-	if (!s->eqcr.available) {
-		spin_unlock(&s->access_spinlock);
-		return 0;
-	}
+	spin_lock(&s->access_spinlock);
 
-The single-frame wrappers, qbman_swp_enqueue_direct() and
-qbman_swp_enqueue_mem_back(), turn that into success:
+CAAM and dpaa2-eth both get their portal from dpaa2_io_service_select(cpu),
+so they share the same per-CPU lock. The CAAM path predates this patch, and
+it can be reached from process context with BH enabled:
+
+xfrm_output_one()
+  spin_unlock_bh(&x->lock)
+  x->type->output()
+    esp_output()
+      crypto_aead_encrypt()
+        aead_encrypt()
+          dpaa2_caam_enqueue()
+            dpaa2_io_service_enqueue_fq()
+              qbman_swp_enqueue_direct()
+                qbman_swp_enqueue_multiple_direct()
+                  spin_lock(&s->access_spinlock)
+
+If a hardirq arrives while that lock is held, and softirq dpaa2-eth Tx runs
+on irq exit, can the softirq spin forever on the lock its own CPU holds?
+
+The memory-backed variant, qbman_swp_enqueue_multiple_mem_back(), already
+uses:
+
+	spin_lock_irqsave(&s->access_spinlock, irq_flags);
+
+Could the direct variant do the same, so that every caller is covered? The BH
+disable here would still be needed for the per-CPU FD array and SGT cache.
+
+[Severity: High]
+Does local_bh_disable() protect the per-CPU frame descriptor array and SGT
+cache on PREEMPT_RT?
+
+With CONFIG_PREEMPT_RT_NEEDS_BH_LOCK unset, which is the default,
+__local_bh_disable_ip() in kernel/softirq.c takes no per-CPU lock:
+
+	if (IS_ENABLED(CONFIG_PREEMPT_RT_NEEDS_BH_LOCK))
+		local_lock(&softirq_ctrl.lock);
+	else
+		migrate_disable();
+
+	/* Required to meet the RCU bottomhalf requirements. */
+	rcu_read_lock();
+
+The section stays preemptible, so this sequence looks possible on one CPU:
+
+worker
+  __dpaa2_eth_tx()
+    fd = (this_cpu_ptr(priv->fd))->array;
+    starts building the descriptor
+
+higher priority threaded interrupt preempts the worker
+  NAPI or NET_TX
+    dpaa2_eth_tx()
+      __dpaa2_eth_tx()
+        overwrites the same priv->fd array
+
+worker resumes
+  enqueues the overwritten descriptor
+
+The same preemption can race on this update in dpaa2_eth_sgt_get(), handing
+one SGT buffer to two frames:
+
+	sgt_buf = sgt_cache->buf[--sgt_cache->count];
+
+net_dev->lltx is set, so HARD_TX_LOCK takes no lock, and the driver has no
+local_lock for this state. The ordinary ndo_start_xmit() path has the same
+exposure and predates this patch.
+
+Would a local_lock_t taken with local_lock_nested_bh() around the per-CPU Tx
+state in all Tx paths be needed, in addition to this BH disable?
+
+>  		__dpaa2_eth_tx(skb, priv->net_dev);
+
+[Severity: Critical]
+This isn't a bug introduced by this patch, but does __dpaa2_eth_tx() free a
+frame descriptor that hardware already owns when a software TSO frame is only
+partially enqueued?
+
+qbman_swp_enqueue_multiple_direct() can accept fewer frames than requested:
+
+	num_enqueued = (s->eqcr.available < num_frames) ?
+			s->eqcr.available : num_frames;
+
+If the ring then stays full, dpaa2_eth_enqueue_fq_multiple() returns -EBUSY
+until the retry budget runs out. This loop in __dpaa2_eth_tx() can then exit
+with 0 < total_enqueued < num_fds and err == -EBUSY:
+
+	while (total_enqueued < num_fds && retries < max_retries) {
+
+The error branch ignores total_enqueued and cleans up only fd[0]:
+
+	dpaa2_eth_free_tx_fd(priv, NULL, fq, fd, false);
+	netdev_tx_completed_queue(nq, 1, fd_len);
+
+Will the later Tx confirmation for fd[0] free the same TSO header and SGT
+buffer a second time?
+
+The descriptors from total_enqueued onward are never cleaned up. The last one
+carries is_last_fd, so does this also leak the skb, along with those
+descriptors' buffers and DMA mappings?
+
+The full fd_len has been completed at this point as well, so later
+confirmations can over-complete BQL and reach the BUG_ON() in
+dql_completed().
+
+One-step Sync frames use a single descriptor and are not affected.
+
+[Severity: High]
+This is a pre-existing issue, but can a Sync frame be counted as sent when
+nothing was enqueued?
+
+qbman_swp_enqueue_multiple_direct() and qbman_swp_enqueue_multiple_mem_back()
+return 0 when the ring is full. The single-frame wrappers in
+drivers/soc/fsl/dpio/qbman-portal.c, qbman_swp_enqueue_direct() and
+qbman_swp_enqueue_mem_back(), treat that as success:
 
 	if (ret >= 0)
 		ret = 0;
 	else
 		ret = -EBUSY;
 
-dpaa2_eth_enqueue_qd() then sets *frames_enqueued = 1, so __dpaa2_eth_tx()
-neither retries nor calls dpaa2_eth_free_tx_fd().
+On the QDID path, dpaa2_eth_enqueue_qd() then reports one frame:
 
-For a one-step Sync frame, up() is never called and the worker blocks on the
-next Sync frame. For any other frame, does this leak the skb and leave its
-BQL bytes uncompleted?
+	if (!err && frames_enqueued)
+		*frames_enqueued = 1;
 
-This applies when dpaa2_eth_enqueue_qd() is in use, which is the case for
-DPNI versions before 7.9 and for the fallback in
-dpaa2_eth_update_tx_fqids(). dpaa2_eth_enqueue_fq_multiple() maps 0 to
--EBUSY and is not affected.
+That path is used when the DPNI version is below 7.9, or when
+dpaa2_eth_update_tx_fqids() fails to read the Tx FQIDs.
 
->  
->  	return NETDEV_TX_OK;
->  }
-> @@ -1545,7 +1545,7 @@ static void dpaa2_eth_tx_onestep_tstamp(struct work_struct *work)
->  		 * confirm the packet has been sent on hardware, or
->  		 * when clean up during transmit failure.
->  		 */
-> -		mutex_lock(&priv->onestep_tstamp_lock);
-> +		down(&priv->onestep_tstamp_lock);
+__dpaa2_eth_tx() then takes the success branch without retrying or freeing
+the frame. This leaks the skb and its DMA mapping, and the BQL bytes are never
+completed.
+
+For a one-step Sync frame, no confirmation arrives to release
+onestep_tstamp_lock. Would every later Sync frame then block in this worker,
+and destroy_workqueue() hang on removal?
+
+The wrappers are shared with other callers, including CAAM, whose -EBUSY
+retry loop is defeated in the same way.
 
 [Severity: High]
-This is a pre-existing issue, but what wakes this down() if the interface is
-stopped while Sync frames are still queued?
+This problem wasn't introduced by this patch, but what serializes the BQL
+update in __dpaa2_eth_tx() between this worker and ndo_start_xmit() on
+another CPU?
 
-The stop and remove paths in dpaa2-eth.c do not quiesce the worker, purge
-priv->tx_skbs, or recover an outstanding token. With Sync frame A in flight,
-the worker holding B in down(), and C still on tx_skbs:
+__dpaa2_eth_tx() calls netdev_tx_sent_queue(), which ends up in dql_queued()
+with a plain read-modify-write:
 
-dpaa2_eth_stop()
-    dpaa2_eth_wait_for_egress_fq_empty()
-    dpni_disable()
-        A is confirmed, dpaa2_eth_free_tx_fd() calls up()
-        the worker wakes and enqueues B on the disabled DPNI
-    dpaa2_eth_wait_for_ingress_fq_empty()
-    dpaa2_eth_disable_ch_napi()
-        B is not confirmed
-        the worker dequeues C and blocks in down()
+	dql->num_queued += count;
 
-dpaa2_eth_remove()
-    dpaa2_eth_free_dpni()
-    destroy_workqueue()
-        waits for the blocked worker
+The driver sets net_dev->lltx, so HARD_TX_LOCK takes no lock, and the worker
+bypasses the qdisc. priv->tx_skbs holds Sync skbs queued from every CPU, so
+the skb's queue_mapping may belong to a different CPU than the one running
+the worker:
 
-Can device removal hang in destroy_workqueue() here, with the skb for B and
-its DMA mapping leaked?
+CPU0 (worker)                     CPU3 (ndo_start_xmit)
+__dpaa2_eth_tx()                  __dpaa2_eth_tx()
+  netdev_tx_sent_queue(nq)          netdev_tx_sent_queue(nq)
+    num_queued += count               num_queued += count
 
->  		__dpaa2_eth_tx(skb, priv->net_dev);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but is it safe for
-dpaa2_eth_tx_onestep_tstamp() to call __dpaa2_eth_tx() with bottom halves
-enabled?
-
-__dpaa2_eth_tx() builds the frame descriptor in per-CPU storage:
-
-	fd = (this_cpu_ptr(priv->fd))->array;
-
-It also uses the per-CPU statistics, and the per-CPU SGT cache through
-dpaa2_eth_sgt_get(), with no exclusion.
-
-If a softirq or preempting transmitter on the same CPU enters
-dpaa2_eth_tx()->__dpaa2_eth_tx() before the worker enqueues, it can
-overwrite the first descriptor. Could the worker then enqueue the other
-frame a second time, leading to a double DMA unmap and double skb free,
-while the Sync frame and its semaphore token are lost?
-
-The later patch in this series, "dpaa2-eth: disable BH around the one-step
-Sync frame Tx", resolves this.
-
-[Severity: High]
-This is a pre-existing issue, but can the worker reach this call after
-dpaa2_eth_remove() has freed the resources it uses?
-
-There is no cancel_work_sync() or flush for priv->tx_onestep_tstamp in the
-driver, and tx_skbs is never purged. In dpaa2-eth.c, destroy_workqueue() is
-the first synchronization with the worker, and it comes after the frees:
-
-dpaa2_eth_remove() {
-	...
-	free_percpu(priv->fd);
-	free_percpu(priv->sgt_cache);
-	free_percpu(priv->percpu_stats);
-	free_percpu(priv->percpu_extras);
-	...
-	dpaa2_eth_free_dpio(priv);
-	dpaa2_eth_free_dpni(priv);
-	if (priv->onestep_reg_base)
-		iounmap(priv->onestep_reg_base);
-
-	fsl_mc_portal_free(priv->mc_io);
-
-	destroy_workqueue(priv->dpaa2_ptp_wq);
-	...
-}
-
-If work is pending when the device is removed or unbound, __dpaa2_eth_tx()
-could use the freed per-CPU data and fq->channel->dpio.
-
-It could also reach dpaa2_update_ptp_onestep_direct(). onestep_reg_base is
-not cleared after iounmap(), so would the NULL check there let the writel()
-go to an unmapped address?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but what serializes the worker
-against normal transmitters on the same Tx queue?
-
-The worker calls __dpaa2_eth_tx() outside the qdisc path, and
-dpaa2_eth_netdev_init() sets net_dev->lltx, so no Tx queue lock is held.
-Both senders reach:
-
-__dpaa2_eth_tx()
-    netdev_tx_sent_queue(nq, fd_len)
-        dql_queued()
-            dql->num_queued += count;
-
-tx_skbs and the work item are shared by all CPUs, so a worker on one CPU can
-send a Sync skb whose queue_mapping selects a queue that another CPU is
-using. If the two updates race, one increment is lost.
-
-With CONFIG_BQL, could the Tx confirmation poll then hit this check in
-dql_completed() in lib/dynamic_queue_limits.c?
+If one update is lost, can the confirmations later exceed num_queued and
+trigger this check in dql_completed()?
 
 	BUG_ON(count > num_queued - dql->num_completed);
 
-Normal transmitters do not take onestep_tstamp_lock, and disabling bottom
-halves in the later patch does not exclude senders on other CPUs.
+The enqueue failure path has a related race, because its
+netdev_tx_completed_queue() call can overlap NAPI completion for the same
+queue on another CPU.
+
+Disabling BH covers only the local CPU. Taking __netif_tx_lock() in the
+worker alone would not help either, since ndo_start_xmit() doesn't take that
+lock with lltx set.
 
 [Severity: High]
-This is a pre-existing issue, but can the worker call a NULL
-dpaa2_set_onestep_params_cb the first time one-step mode is enabled?
+This is a pre-existing issue, but can this call reach a NULL
+priv->dpaa2_set_onestep_params_cb the first time one-step mode is enabled?
 
-dpaa2_eth_hwtstamp_set() in dpaa2-eth.c publishes the mode before the
-callback is set, and does not take onestep_tstamp_lock:
+dpaa2_eth_hwtstamp_set() publishes the mode first and sets up the callback
+afterwards:
 
-dpaa2_eth_hwtstamp_set() {
-	...
 	case HWTSTAMP_TX_ONESTEP_SYNC:
 		priv->tx_tstamp_type = config->tx_type;
 		break;
 	...
 	if (priv->tx_tstamp_type == HWTSTAMP_TX_ONESTEP_SYNC)
 		dpaa2_ptp_onestep_reg_update_method(priv);
-	...
-}
 
-If a Sync frame is sent on another CPU between those two steps,
-dpaa2_eth_tx() sees one-step mode and queues it. ptp_correction_off is still
-0, so dpaa2_eth_enable_tx_tstamp() goes on to call:
+The Tx path is not stopped and shares no lock with this handler. Between the
+two steps, another CPU in dpaa2_eth_tx() can see HWTSTAMP_TX_ONESTEP_SYNC and
+queue a Sync skb.
+
+The worker then gets to dpaa2_eth_enable_tx_tstamp(), where
+ptp_correction_off is still 0 and doesn't match offset1:
+
+	if (priv->ptp_correction_off == offset1)
+		return;
 
 	priv->dpaa2_set_onestep_params_cb(priv, offset1, udp);
 
+There is also no memory ordering between the two stores in the handler.
 Should the callback be initialized before tx_tstamp_type is published, with
-suitable ordering between the two stores?
+suitable ordering?
 
 [Severity: High]
 This isn't a bug introduced by this patch, but can
-dpaa2_eth_enable_tx_tstamp(), called from __dpaa2_eth_tx(), write past the
-end of a truncated Sync message?
+dpaa2_eth_enable_tx_tstamp() write past the end of the packet data for a
+short Sync frame?
 
-It stores the 10-byte originTimestamp right after the 34-byte common PTP
+dpaa2_eth_ptp_parse() sets the originTimestamp offset to the end of the PTP
 header:
+
+	*origintimestamp_offset = (u8 *)hdr + sizeof(struct ptp_header) - base;
+
+dpaa2_eth_enable_tx_tstamp() then writes 10 bytes there:
 
 	*(__be16 *)(data + offset2) = htons(origin_timestamp.sec_msb);
 	*(__be32 *)(data + offset2 + 2) =
 		htonl(origin_timestamp.sec_lsb);
 	*(__be32 *)(data + offset2 + 6) = htonl(origin_timestamp.nsec);
 
-The only length check on this path is in ptp_parse_header() in
-net/core/ptp_classifier.c, and it covers just the common header:
+The only length check is in ptp_parse_header(), and it covers just the
+34-byte header:
 
 	if (ptr + sizeof(struct ptp_header) > skb->data + skb->len)
 		return NULL;
 
-With 34 to 43 bytes of PTP data, the stores go beyond the packet. In most
-configurations they land in unused tailroom.
+With 34 to 43 bytes of PTP payload, some or all of the write lands past
+skb_tail_pointer(). For ordinary UDP and AF_PACKET SOCK_RAW senders this
+stays in unused tailroom.
 
-With a small MAX_HEADER, for example without WLAN or the tunnel options, it
-looks like a frame from a packet socket can place the last bytes over
-skb_shared_info. That layout was calculated from the source and not
-reproduced.
+>From reading the source, and not reproduced, a crafted 106-byte AF_PACKET
+SOCK_DGRAM payload could put the tail at offset 250 with skb->end at 256.
+This needs arm64 with a small skb head, meaning no CONFIG_HYPERV_NET,
+CONFIG_WLAN or IP tunnel options.
 
-Could dpaa2_eth_tx() check that offset2 + 10 is within the packet before
-accepting it as a one-step Sync?
+Would the last 4 bytes then overwrite the start of skb_shared_info, including
+nr_frags?
 
-[Severity: High]
-This is a pre-existing issue, but is the PTP header guaranteed to be linear
-on the one-step path?
+Could the length be checked for sizeof(struct ptp_header) + 10 bytes before
+the frame is queued for one-step timestamping?
 
-The driver advertises NETIF_F_SG, and neither dpaa2_eth_tx() nor
-dpaa2_eth_ptp_parse() in dpaa2-eth.c calls pskb_may_pull().
-ptp_parse_header() compares against skb->len, which includes paged data, so
-its check passes when the header is in a page fragment.
-
-dpaa2_eth_ptp_parse() then reads stale bytes beyond skb_tail_pointer():
-
-	*msgtype = ptp_get_msgtype(hdr, ptp_class);
-	*twostep = hdr->flag_field[0] & 0x2;
-
-and dpaa2_eth_enable_tx_tstamp() writes the originTimestamp there, not into
-the fragment that is transmitted. In the same small-head configurations as
-above, can that write also reach skb_shared_info?
-
-If the skb is cloned, skb_unclone_full() copies it to a linear skb and the
-second parse sees the real header. Can that mismatch trigger the "Bad packet
-for one-step timestamping" WARN_ONCE()?
-
-A UDP socket using MSG_MORE and requesting hardware Tx timestamps appears
-able to build the non-linear layout once one-step mode is enabled.
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but is a DMA sync missing between
-dpaa2_eth_enable_tx_tstamp() and the enqueue in __dpaa2_eth_tx()?
-
-The build functions in dpaa2-eth.c, such as dpaa2_eth_build_single_fd() and
-dpaa2_eth_build_sg_fd(), map the buffers first. After that,
-dpaa2_eth_enable_tx_tstamp() writes to the mapped memory:
-
-	faead->ctrl = cpu_to_le32(ctrl);
-	...
-	fas->status = cpu_to_le32(DPAA2_FAS_PTP);
-	...
-	*(__be16 *)(data + offset2) = htons(origin_timestamp.sec_msb);
-
-There is no dma_sync_single_for_device() before the frame is enqueued. On a
-non-coherent or bounce-buffered mapping, could the hardware read stale
-annotations or a stale originTimestamp?
-
-The ls1088a and ls208xa device trees mark the fsl-mc node dma-coherent, so
-ordinary mappings on those parts would not be affected.
-
-[Severity: Medium]
-This is a pre-existing issue, but is a failed single-step configuration
-recorded as successful?
-
-dpaa2_update_ptp_onestep_indirect() in dpaa2-eth.c returns void and only
-warns once on failure:
-
-	if (dpni_set_single_step_cfg(priv->mc_io, 0, priv->mc_token, &cfg))
-		WARN_ONCE(1, "Failed to set single step register");
-
-dpaa2_eth_enable_tx_tstamp() caches the new offset regardless:
-
-	if (priv->ptp_correction_off == offset1)
-		return;
-
-	priv->dpaa2_set_onestep_params_cb(priv, offset1, udp);
-	priv->ptp_correction_off = offset1;
-
-If the firmware command fails, later Sync frames with the same offset take
-the early return. Would the hardware then keep the wrong correction offset
-until the offset changes?
-
+> +		local_bh_enable();
 >  	}
 >  }
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.h b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.h
-> index 8f6db8f69d431..978346d2519fa 100644
-> --- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.h
-> +++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.h
-
-[ ... ]
-
-> @@ -623,12 +624,12 @@ struct dpaa2_eth_priv {
->  	struct sk_buff_head	tx_skbs;
->  	/* The one-step timestamping configuration on hardware
->  	 * registers could only be done when no one-step
-> -	 * timestamping frames are in flight. So we use a mutex
-> -	 * lock here to make sure the lock is released by last
-> +	 * timestamping frames are in flight. So we use a semaphore
-> +	 * here to make sure the lock is released by last
->  	 * one-step timestamping packet through TX confirmation
->  	 * queue before transmit current packet.
->  	 */
-
-[Severity: Low]
-This isn't a runtime problem, but could this comment in struct
-dpaa2_eth_priv in dpaa2-eth.h, and the one above down() in
-dpaa2_eth_tx_onestep_tstamp() in dpaa2-eth.c, describe all of the release
-points?
-
-This one mentions only the Tx confirmation queue. The one above down() names
-only dpaa2_eth_free_tx_fd().
-
-When skb_unclone_full() or building the FD fails, __dpaa2_eth_tx() releases
-the semaphore directly from its err_unclone and err_build_fd exits, without
-calling dpaa2_eth_free_tx_fd():
-
-	err_build_fd:
-		dev_kfree_skb(skb);
-	err_unclone:
-		if (onestep)
-			up(&priv->onestep_tstamp_lock);
-
-> -	struct mutex		onestep_tstamp_lock;
-> +	struct semaphore	onestep_tstamp_lock;
-
-[ ... ]
+>
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223115247.1345122-1-sashal%40kernel.org
