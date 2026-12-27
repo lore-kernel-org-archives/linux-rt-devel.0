@@ -1,70 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798320374;
-	b=Limh7cLT/qL2jE+bzzBK1jOhrt+JBjt1ZyIxShN4Aw5Zkv7WTQrx1cc2tSe6YbtHx0i9
-	 uuQ7x7+VleAW4ye3LwD2wr1BT0lxMW6HaPxkd3j4StGyNby6HN7APV3tvtw2dB08NXTsE
-	 cVTj+WJPVAzVNVCG2ePDFAlSZAmAB8Nwzbry/SIn49U65AZPmDSdJ21xGzaH6gr1eLvAa
-	 2OD7KhPpRIelGovrU+DEobKmS+g5OrtT1yZb45JL5Wkz8CDZTWqOwvMy94pJ+gQNwzdzH
-	 dk9GoAqgMotegwCk9E0N5R+ucsBojnfxoV4mInIG18ijE7QhrX/7nRihxszA1oTYMZg==
+	t=1798367822;
+	b=Hj/MMnikqSiXhO938sprHuc8U/nQEgNnXUmDQq/g/xb1uEvsIOKxTiiZTrGWG42VIVdN
+	 ZIfkWfcOntHukS9Tf4RiwMihC9mZqiUZcxpJgPSIRXc4X22LVRRcbCYJkWj8lUgGhlTxw
+	 gJo18XGh7rpJerQ3ZzyS6LnzVeCrAam5twctdSN4nHBHBf5BBPczBtgNvqz/KisX/1CkS
+	 4kVuWwxzW30liThGi+BQiuIEpBkEygmuBI5SaZBZWu0FC751jv5F31Gnw5TIkPR4a2UzQ
+	 lhhmQdLFU2Yb85ziuqN7Mz0/QQb/gAkMrZk0iZq7zVkZtT6/sYVngn/QLNT5qa+5CZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798320374;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1WlKufrmiZoQRqGbcbkkBL0Cc4YPr2kRmAmerFnk1jI=;
-	b=2rV9+wmUt8fSunFUGAkZinB3vYTY8r52BS1gQr2CNozNQ6Ypy21Bwo9nWKz1d275AO8V
-	 GPCKmBRTJZLSISbBjVrzD1Z8sTM17bpgJHRC//aAhnE6PRsqc/U6JI3KaRLZKncnGyB3X
-	 nicVgzF2hI6Bdw+Az49Cq72jqRS2KQ7rEnWtWvbWQa9RmaXqG1YWU2tTr4WwIutN9COdq
-	 VMFnKLEY4VGqKt4F10nk4tEoow0CA4nO8/wXNBRJX5SKd4PCUaE4Rh/2g/hJ2UXIn+CLX
-	 bvjT4KEeLP3fCMPSM1MpMIJiQLLfyfngQyGXCGZhZTDPvUf+AmzB4/jez5l5Apy62Qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798367822;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=llL4iDvc1lsJ9LzoymoxyPcIcdfew5uFFBHxoegj9W0=;
+	b=4IsH9JDgTKM65qIzZq1XYmZOSdw70NB/CXQiZqzqVoEQlM0rvTv8JYBzLQiRzJRZpJaw
+	 SSr4IO6ZUi9/2S3CCK3j0/DInDHzNmYkC051Z/EeiVedFZ10SAKTvTu/zTaGKzieTalsd
+	 NGFH8UJo24IxbI+CM7dhETv1Jl4tQC1T4LcudAjiVhpsxfdjfg7FSD6LXD2tC9F171iQo
+	 gijF5KOfw55D5jzBlDBANMab4s86IkmG9radoePEbF4DFRpmYy6yr7sJ6MlRuT5AcVcu5
+	 jGU23RrqB/Pu0GRtwCCBejg8bpJI0eSj2fyq9U5+/tDntLQOEZLLG6zKzfBKJKKZnug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=gSq+f3vq;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=VV4tALfr;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=pass header.from=crapouillou.net;
+	spf=pass smtp.mailfrom=crapouillou.net;
+	dkim=pass header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=nKji2R5I;
+	arc=none smtp.remote-ip=185.119.170.32
+Received: from aposti.net (aposti.net [185.119.170.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC08606A320
-	for <linux-rt-devel@lists.linux.dev>; Sat, 26 Dec 2026 21:26:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFC08606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EE11606A31F
+	for <linux-rt-devel@lists.linux.dev>; Sun, 27 Dec 2026 10:37:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EE11606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=gSq+f3vq;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=VV4tALfr
-DKIM-Signature: a=rsa-sha256; b=gSq+f3vqZdg8OiTd8U0M2DkFDdylZqM5CONCZ7hfLzdJXfSNBhOqLNmwNijPJ3j0Rnd8MW0ne+YVuqcQBoH94/zbYc4OSfyI+nQGphOY2AUZAmRvRE7ES+p37OR1diNKnnQV5SVqzs5S6GV3ozU/J9KjoDxZh34R8sLSsM33XCSoFlFYDeadzM+zA6ucDJo47fBH0kbtRxkSIMoPtuA1B+Txh/q6kR0aMIsx7fNNCPeOLSsXPAaJfQDNnLvmHJMT+1JbBusU7odSzmiMA9laF6UsnNDdoMcMywnuWEJ+b0d7ERVHYkoZEghwHMVEh30q274Kq1qktOTGdN2DAWnEWw==; s=purelymail1; d=atomlin.com; v=1; bh=KLne1+cq7ddI+PKYVethQrRJE9HLhFXjc+uSt20YyVw=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=VV4tALfrX3LARRYkKybjYjlgNirgEq2OnQfiwVy5FtQxr4j53Ru7V4CIR3D3XuC1xR3ch5LV2WNOyI7mAREqla5s30AkoNGJeAJUxgdg1IRyO03/pPTZ5xlRJQpOUJ+YfTCmJhDUfVfrgdKbMH2s8lMGn9uYKZpanB0gxRg9L6h/EiZHsGeZdC71KhTCZuCH7u8llujg+U8bO8T3pacED8o4LAjECuxkAJxi6mEwX2EEUsSz3lSzyAuvazcqEVEpIwpIRrKrudgwiG9RQVEWDbH8Hj3+TQdXphC9Q/VCGpI6YkZB2yFzeHJ3OnCt8JH2ztYsFcm0mF2dSC+9KOhWoQ==; s=purelymail1; d=purelymail.com; v=1; bh=KLne1+cq7ddI+PKYVethQrRJE9HLhFXjc+uSt20YyVw=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-rt-devel@lists.linux.dev
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1536336880;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sat, 26 Dec 2026 21:24:56 +0000 (UTC)
-Date: Sat, 26 Dec 2026 16:24:55 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: Petr Mladek <pmladek@suse.com>
-Cc: john.ogness@linutronix.de, rostedt@goodmis.org, 
-	senozhatsky@chromium.org, mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
-	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, 
-	vschneid@redhat.com, kprateek.nayak@amd.com, akpm@linux-foundation.org, 
-	baoquan.he@linux.dev, rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org, 
-	ruirui.yang@linux.dev, david@kernel.org, ljs@kernel.org, liam@infradead.org, 
-	vbabka@kernel.org, surenb@google.com, mhocko@suse.com, kees@kernel.org, 
-	anna-maria@linutronix.de, frederic@kernel.org, tglx@kernel.org, mhiramat@kernel.org, 
-	mathieu.desnoyers@efficios.com, brendan.jackman@linux.dev, hannes@cmpxchg.org, ziy@nvidia.com, 
-	bigeasy@linutronix.de, clrkwllms@kernel.org, linux-kernel@vger.kernel.org, 
-	kexec@lists.infradead.org, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [RFC PATCH v2 4/5] printk, tracing: Support console flush
- suppression and tail pinning
-Message-ID: <svarx5jwxnca52sekdv3ostsocdavilamj24frhpjsgwuije7y@gcavjc6bt6nl>
-References: <20261103024453.922373-1-atomlin@atomlin.com>
- <20261103024453.922373-5-atomlin@atomlin.com>
- <avs4igB_mEc9U-Yw@pathway.suse.cz>
- <avtgx3WkeDvn7zoK@pathway.suse.cz>
+	dkim=pass (1024-bit key) header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=nKji2R5I
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crapouillou.net;
+	s=mail; t=1798367812;
+	bh=R+RaJ42CVoFTjspwCclphb7Y6u29WUHhV8MhwciW7Cg=;
+	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
+	b=nKji2R5IQ6dVI+WJsXU1LHCh+oQZhhG6ZalNXTb9JsxY0ikr/5kNw09WaoD/WxXyZ
+	 9x7yjd16/3yEdxAHPWP70LauGkzGN/hKOnQwUbKrGWNlvkGcFaPm04vjZy6aJCUrxc
+	 wNTGbRx09yMAjwuOWMJhQsq8RAAvCY+r3XcscukY=
+Date: Sun, 27 Dec 2026 11:36:50 +0100
+From: Paul Cercueil <paul@crapouillou.net>
+To: =?ISO-8859-1?Q?Th=E9o_Lebrun?= <theo.lebrun@bootlin.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ James Clark <james.clark@linaro.org>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+ John Crispin <john@phrozen.org>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ Huacai Chen <chenhuacai@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>,
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+ Linus Walleij <linusw@kernel.org>
+CC: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org,
+ linux-gpio@vger.kernel.org, kvm@vger.kernel.org,
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+ Gregory CLEMENT <gregory.clement@bootlin.com>,
+ =?ISO-8859-1?Q?Beno=EEt_Monin?= <benoit.monin@bootlin.com>,
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Florian Fainelli <f.fainelli@gmail.com>
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2_12/33=5D_irqchip/ingenic-tcu=3A_U?=
+ =?US-ASCII?Q?se_a_raw_spinlock_for_the_shared_TCU_regmap?=
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-12-be8ce9341ef3@bootlin.com>
+References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com> <20261224-rt-mips-preempt-rt-v2-12-be8ce9341ef3@bootlin.com>
+Message-ID: <755A2985-31CD-4170-A054-1C2B56FC2741@crapouillou.net>
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -74,146 +82,117 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <avtgx3WkeDvn7zoK@pathway.suse.cz>
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 16, 2026 at 09:00:07PM +0100, Petr Mladek wrote:
-> On Mon 2026-11-16 18:08:31, Petr Mladek wrote:
-> > On Mon 2026-11-02 21:44:52, Aaron Tomlin wrote:
-> > >     2.  Ring buffer tail pinning
-> > > 
-> > >         Provide printk_mark_panic_start(), printk_clear_panic_start(),
-> > >         printk_freeze_tail(bool), and printk_is_tail_full(). Recording
-> > >         the next reserved sequence number at the start of a crash (or
-> > >         clamping to prb_first_valid_seq(prb) if the crash output itself
-> > >         already wrapped the buffer) allows data_make_reusable() and
-> > >         desc_push_tail() to continue recycling older pre-crash records
-> > >         while refusing to advance the tail past the pinned crash
-> > >         sequence number. Once the watermark is reached, prb_reserve(),
-> > >         prb_reserve_in_last(), and ftrace_dump_one() finalize the last
-> > >         record and stop reserving descriptors or consuming trace entries
-> > >         so the primary crash context and remaining trace buffer remain
-> > >         intact.
-> > > 
-> > > --- a/kernel/printk/printk_ringbuffer.c
-> > > +++ b/kernel/printk/printk_ringbuffer.c
-> > > @@ -377,6 +377,90 @@ static struct prb_data_block *to_block(struct prb_data_ring *data_ring,
-> > >  	return (void *)&data_ring->data[DATA_INDEX(data_ring, begin_lpos)];
-> > >  }
-> > >  
-> > > +static atomic64_t printk_panic_seq = ATOMIC64_INIT(U64_MAX);
-> > > +static bool printk_tail_frozen;
-> > > +static bool printk_tail_full;
-> > > +
-> > > +/**
-> > > + * printk_mark_panic_start - record the ring buffer sequence at crash start
-> > > + *
-> > > + * Pin the next reserved sequence number at the beginning of a top-level Oops,
-> > > + * fatal warning, or panic so subsequent tail freezing can recycle older
-> > > + * pre-crash records without overwriting the primary crash output.
-> > >
-> > > + * Context: Any context.
-> > > + * Return: true if this call newly pinned the crash start sequence from
-> > > + *         U64_MAX, false if a crash start sequence was already active.
-> > > + */
-> > > +bool printk_mark_panic_start(void)
-> > > +{
-> > > +	s64 panic_seq = atomic64_read(&printk_panic_seq);
-> > > +	u64 first_seq, next_seq;
-> > > +	bool pinned;
-> > > +
-> > > +	do {
-> > > +		first_seq = prb_first_valid_seq(prb);
-> > > +		if ((u64)panic_seq == U64_MAX) {
-> > > +			next_seq = prb_next_reserve_seq(prb);
-> > > +			pinned = true;
-> > > +		} else if ((u64)panic_seq < first_seq) {
-> > > +			next_seq = first_seq;
-> > > +			pinned = false;
-> > 
-> > What scenario does this handle, please?
-> > Why do we need to move the "pin" when there are concurrent callers?
-> > What happens when the original caller clears the pin and
-> > the other racy caller continues with panic()?
-> > 
-> > > +		} else {
-> > > +			return false;
-> > > +		}
-> > 
-> > 
-> > 
-> > 
-> > > +	} while (!atomic64_try_cmpxchg(&printk_panic_seq, &panic_seq, next_seq));
-> > 
-> > Are the atomic64 operations safe in NMI? I would expect that they use
-> > some locking.
-> 
-> To make it clear. I think that it is not safe on 32-bit system.
-> This is why we used 32-bit lpos values internally in the ring buffer.
-> Also we use struct latched_seq for "clear_seq" in the printk code.
-> 
-> > I am afraid that we might need another approach.
-> > 
-> > IMHO, it would be much easier when the caller knows whether it will
-> > panic() or not. And the panicing caller would just freeze buffer so
-> > that the next_seq will always stay there.
-> 
-> I know that your proposed design make the new API easier for use.
-> You just remember next_seq at the beginning of a potential panic()
-> message. And you freeze the buffer when you realized that it really
-> ended in panic(), ...
-> 
-> But the proposed changes in the printk_ringbuffer code look complicated.
-> They are not easy to review, definitely.
-> 
-> I feel that there must be an easier solution. For example,
-> desc_push_tail() reads the state of the tail_id descriptor
-> including the @seq number. It should be enough to compare it
-> with the pinned sequence number and return failure when
-> it is greater or equal.
-> 
-> One more variable might be set when the pinned sequence is reached.
-> And prb_reserve() might then always fail at the very beginning
-> when we could not make any more space reusable.
-> 
-> I am not sure why you touched so many other locations. I guess that
-> you wanted to allow saving short strings when they would fit
-> into the remaining free space. But I think that it is not worth
-> the complexity. This feature should be used with a big log buffer
-> so using few more bytes is negligible. And it might even be misleading
-> when we store some random short string later.
+Hi Th=C3=A9o,
 
-Hi Petr,
+What bothers me with this approach is that it loses the atomicity of regis=
+ter accesses across the TCU drivers, which was previously guaranteed with t=
+he use of a common regmap=2E
 
-Apologies for the late response.
+Cheers,
+-Paul
 
-Yes, I agree. This approach is racy, and the ring buffer changes are more
-complex than needed.
 
-To simplify both sides:
-
-    - Drop printk_mark_panic_start(), printk_clear_panic_start(), and all
-      per-task Oops/WARN tracking. Instead, have printk_freeze_tail(true)
-      walk back from head_id to pin a trailing window of the existing ring
-      buffer (e.g. up to 1/4 of DATA_SIZE and DESCS_COUNT). Because this
-      only runs once on the panicking CPU, there are no concurrent writers,
-      and storing the pinned sequence in an atomic_long_t via
-      __u64seq_to_ulseq() keeps it NMI-safe on 32-bit. Freezing at next_seq
-      would still let sys_info() overwrite an Oops or watchdog report
-      printed just before panic/crash_kexec, whereas a trailing window
-      preserves both the primary crash context and recent pre-crash logs
-      while leaving 3/4 of the buffer for sys_info()
-
-    - Drop the partial tail_lpos advance in data_push_tail() and the
-      pre-check in prb_reserve(), and fail fast at the top of prb_reserve()
-      and prb_reserve_in_last() once the full flag is set. One detail:
-      because text_data_ring usually wraps before desc_ring (whenever
-      average messages exceed 32 bytes), we still need the same seq >=
-      pinned_seq check in both desc_push_tail() and data_make_reusable()
-
-Does the above seem reasonable?
-
-Kind regards,
--- 
-Aaron Tomlin
+Le 24 d=C3=A9cembre 2026 19:45:42 GMT+01:00, "Th=C3=A9o Lebrun" <theo=2Ele=
+brun@bootlin=2Ecom> a =C3=A9crit :
+>From: Florian Fainelli <f=2Efainelli@gmail=2Ecom>
+>
+>The TCU cascade reads the interrupt status and mask in hard IRQ
+>context=2E The mask and acknowledge callbacks also access the same
+>register map while holding the generic IRQ chip's raw spinlock=2E
+>The default MMIO regmap spinlock can sleep on PREEMPT_RT=2E
+>
+>The TCU interrupt controller runs before the clock and timer drivers=2E
+>Create the map here with use_raw_spinlock and register it with syscon=2E
+>All TCU users then serialize register accesses through the same lock,
+>including the clock event and clocksource callbacks=2E
+>
+>Sashiko flagged the TCU locking issue=2E On a CI20 keeping just the
+>INTC cascade unthreaded still left the RT kernel unable to boot=2E
+>With the TCU change it reached userspace and ran cyclictest on both
+>CPUs=2E OpenAI Codex prepared and tested the change=2E
+>
+>Link: https://lore=2Ekernel=2Eorg/all/sashiko-outbox-281700@kernel=2Eorg/
+>Fixes: 9536eba03ec7 ("irqchip: Add irq-ingenic-tcu driver")
+>Signed-off-by: Florian Fainelli <f=2Efainelli@gmail=2Ecom>
+>Signed-off-by: Th=C3=A9o Lebrun <theo=2Elebrun@bootlin=2Ecom>
+>---
+> drivers/irqchip/irq-ingenic-tcu=2Ec | 41 +++++++++++++++++++++++++++++++=
++++++++-
+> 1 file changed, 40 insertions(+), 1 deletion(-)
+>
+>diff --git a/drivers/irqchip/irq-ingenic-tcu=2Ec b/drivers/irqchip/irq-in=
+genic-tcu=2Ec
+>index eebfdf107bd9=2E=2E1076a80d5832 100644
+>--- a/drivers/irqchip/irq-ingenic-tcu=2Ec
+>+++ b/drivers/irqchip/irq-ingenic-tcu=2Ec
+>@@ -10,6 +10,7 @@
+> #include <linux/irqchip/chained_irq=2Eh>
+> #include <linux/mfd/ingenic-tcu=2Eh>
+> #include <linux/mfd/syscon=2Eh>
+>+#include <linux/of_address=2Eh>
+> #include <linux/of_irq=2Eh>
+> #include <linux/regmap=2Eh>
+>=20
+>@@ -82,6 +83,44 @@ static void ingenic_tcu_gc_mask_disable_reg_and_ack(st=
+ruct irq_data *d)
+> 	regmap_write(map, ct->regs=2Edisable, mask);
+> }
+>=20
+>+/*
+>+ * The irqchip is the first TCU user=2E Publish one regmap for the IRQ,
+>+ * timer and clock drivers before they look it up through syscon=2E
+>+ * The cascade and clock event paths must be able to use it in hard IRQs=
+=2E
+>+ */
+>+static struct regmap *__init ingenic_tcu_init_regmap(struct device_node =
+*np)
+>+{
+>+	static const struct regmap_config config =3D {
+>+		=2Ereg_bits =3D 32,
+>+		=2Eval_bits =3D 32,
+>+		=2Ereg_stride =3D 4,
+>+		=2Emax_register =3D TCU_REG_OST_CNTHBUF,
+>+		=2Euse_raw_spinlock =3D true,
+>+	};
+>+	void __iomem *base;
+>+	struct regmap *map;
+>+	int ret;
+>+
+>+	base =3D of_iomap(np, 0);
+>+	if (!base)
+>+		return ERR_PTR(-ENOMEM);
+>+
+>+	map =3D regmap_init_mmio(NULL, base, &config);
+>+	if (IS_ERR(map)) {
+>+		iounmap(base);
+>+		return map;
+>+	}
+>+
+>+	ret =3D of_syscon_register_regmap(np, map);
+>+	if (ret) {
+>+		regmap_exit(map);
+>+		iounmap(base);
+>+		return ERR_PTR(ret);
+>+	}
+>+
+>+	return map;
+>+}
+>+
+> static int __init ingenic_tcu_irq_init(struct device_node *np,
+> 				       struct device_node *parent)
+> {
+>@@ -92,7 +131,7 @@ static int __init ingenic_tcu_irq_init(struct device_n=
+ode *np,
+> 	unsigned int i;
+> 	int ret, irqs;
+>=20
+>-	map =3D device_node_to_regmap(np);
+>+	map =3D ingenic_tcu_init_regmap(np);
+> 	if (IS_ERR(map))
+> 		return PTR_ERR(map);
+>=20
+>
