@@ -1,101 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798446951;
-	b=OYomLS8S0N79TuLvuXBMXb2md+J4KqOtVXEVwKO+hWXxtFthlz+ftlPpac9lR0XLupSO
-	 n4J7TV9Z3NY0xsoFsnQKxv4f2B6LeWtBYjbbA1au5/2T2Vdz5G1yjsLHQOIx/AVkHoxqm
-	 5mFF6yqznOvM9vazbKBsPdvNDj3eRcNJjYN1iXmVJhFfnesufynS1HD2LVSLmNLivKxas
-	 alXrbZTk9dREDWXZxIFHPSPYqzUvHrpZFAmPBtWWhlYI/uAMggk0N/3mIm+lsf6eP25yJ
-	 pwnX6QSnCb9gO2zVOxBcWtnn3ZYyk0lgCeW/OFwCMW4KUbvNgEwwuAj/FuPSIiCXpvg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798446951;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798450394;
+	b=chTaQTrI7I2akoBq3DjinGYeaavbyBih8F6DM5DCdGO/sOgc6o7u90lcR/VgAN9iP1v3
+	 MR4xyaiC9747QtWLAqijkHya8qNEWCCoWlOtSOww3fxtUp6T7DvvVDub+PFBTbOJP1fYd
+	 wNAEaQoGbBgzdN2auYPu/R1POdZR9F1irLkzGg98J5PnGobcqupZO4bInzAgm4yyPcwud
+	 0qszfRySU5FgeV8yvBULHrhuPLJ1j615s0+79/Ix/LLCm6ysSpE0z0B6px70UkunGnxRl
+	 /xT+sGPIPBBkdOXmX6R5py/84QAX63P32NLQfEFUilUMLdBqEb0zDcnqKalNy57xFnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798450394;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WxQteLpr1xLVUKEUEoFwkv5V+NYmXXinEZ2ZfceIygE=;
-	b=FMQtqgnCL2D8L/2Lr0TLZ9c4COCQoSS3WLvZ3Ik9JJB6APdzIlLoaiIYJz4C/D44A4a3
-	 ANljD+EmA8xxAgJbO+rN5muhMSgMAx+8Wm10RiH70F5msdJ3b/S4mY7d0Cp4d9LCw7fCs
-	 GgIZ0F6Spef70bKBQZwtZ1pzojHUenOsQf/ocS+yzRTuEcEBzBetw8kZMCTKJveo0NkS5
-	 LKNPC+6qDvyV77g5xjQudan+oOi0eRamLolQcVoi1RyPsM+aaOwzcgFwGVCVrZNAptIx2
-	 qwCwV+v4GIGs1IosEGn6/80BnytYl0p5m39k8yvvcMLXwLL3QA6NWxo7Jv9PmhXFRbA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5mEEDd6lp+Emo23QKFVMO+hTYtKbjvNfdTGanBA1Y3c=;
+	b=CMk18yBmn4uBbVxeaWmBrWC3izxbAUm8/Ff3yDaIWRDEXqvoxje2zYOzYlgoGqKVE8sl
+	 TXFSfhbb3SDfoPpFyKNgf6bbhSU15J1teQeDsqAG+c//ZJ4Kv0A0rQkJYQbjg0hV0EkC4
+	 RNUkVDLHVv+kW5E3/Dv0TMQYBQ6Z8wWKWt9B6nLT9ORPYtPCl9mSNs8sGTZW3mUujIX3S
+	 1B4CWe5Bfshz/Q9j91jyPPnXhk/oDMVTdIoA1VSRe17fmqLV9nkC1COo5gY/F07TpB6oY
+	 o+94t1sOic/QWtRpJBd4AeCoHhWmXnyyqslJ3waC+5bn6/TIPZQ29S4cFOoWsy67oMQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQEtteP+;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qqRxLRz8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47023606A682
-	for <linux-rt-devel@lists.linux.dev>; Mon, 28 Dec 2026 08:35:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47023606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1796D606A685
+	for <linux-rt-devel@lists.linux.dev>; Mon, 28 Dec 2026 09:33:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1796D606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQEtteP+
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f720af013eso32177135ad.2
-        for <linux-rt-devel@lists.linux.dev>; Mon, 28 Dec 2026 00:35:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qqRxLRz8
+Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-681e3bfaee2so4444245d50.0
+        for <linux-rt-devel@lists.linux.dev>; Mon, 28 Dec 2026 01:33:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798450393; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QE3OZUpMtcu9IegYPoRok8UhxJMh3c3rZhqtMeDFNRcQRPD4d1k61Db4RjXPO3/1mH
+         JE2SBnPsYxXlqOWFrXwcNk/1NGfAguqFV3apghPn3a8QK2OrZHhpbeWS32NB8BE4rMdy
+         Xeih/j7ueKMOUEAdxC+NXS5knAYDTscFbsaQI/FoJBenNsma6OdXxpU0HYcVwXKF+moC
+         UxeKcTPU7niuLWbHBiRTlERHLOt3Mn9AF1Ucp4xe0JWnlPwegqb6gYEyFRp26MJLAabU
+         EOuKhJVoqKNFvtaXT7yvrFPjpGzTs3vaxUM45Z8IdTuZZGTuxKJ21gXmiNm3ic/Zxcqi
+         8/Hg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=5mEEDd6lp+Emo23QKFVMO+hTYtKbjvNfdTGanBA1Y3c=;
+        fh=Nl4Cl+ENxWZ0Gnw5pUQUSMJilqRSzeiLO8t1txMaIbU=;
+        b=QOwHUhkYTeth012++hjBLdiOySazbXfAoIdLiRFjWzaM83SWUiG8zKaxalzTjXk32c
+         7mA3rJStT7IxgktjqYueqaOHqAfRydoI9Yw01kfEGTRqK1/CZTHxKhHCC1ovUMEisGlg
+         YIyUvKJjznpVJ8uS5mv5ZerEbjP56GrxEaT/oUZjMTo2NJGjAjUYaNS8AWnBoZd3UQ1q
+         clv8tydCEdrn23U6HN0fnP2WyUZsecf2IBp4a2VD7mzNeq7VQ5KLGR/KnqxTJS909CDA
+         /Nd+rXIKK96XA3Zo/kuZzC9VHZ0SA8LDrwWGeVk2BG2P6fV7WybXUmixAnTwjnHkVvmB
+         Vzew==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798446951; x=1799051751; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WxQteLpr1xLVUKEUEoFwkv5V+NYmXXinEZ2ZfceIygE=;
-        b=aQEtteP+03CriHKORfKjgpZrtUktb2k0D7NBrOcWanDGYxDeTuc0UpYTH6xBIXvIUL
-         qhWy9O+TMN7gyvZ1814HGB3kIT47dSwNZKxbHig+F7JKv0HBT0+7FzIWAS8yw3fV5Cn2
-         LHNCvIHzk4ZKy11WIjnWDPH2xsJ7MwlE5CNFaYF2a3h6BKP054LKoTdwIUTMO1A1vCM4
-         mV80MuDvcdDrrIbZczs55pEwscWmGpCnWDlCYti8HrQugukb+/qrCTlopUpqXhcQg3Tg
-         d8rsaeZ4s6GHwn5NbTRHCp3oPW4hYDvhRT6dbZCg3uEpQO/RRkXG5tNVpXmF7BGsftrO
-         LORw==
+        d=gmail.com; s=20260707; t=1798450393; x=1799055193; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5mEEDd6lp+Emo23QKFVMO+hTYtKbjvNfdTGanBA1Y3c=;
+        b=qqRxLRz8UbI12xCrcapJU519ovdbdcW86Obk/W3liDGsH+OJCAPhXGFOl17Lvu+hRU
+         bnO4f2sZuNxybC3/YRJISJWOAGCxmKBaXq3IMyZrOG0PrQPZ1mDW1/Z6JDchOlPCmWCE
+         RwVED/MCcv6Nqd0MAMXtCe8DQGFCmfL3qzCuB+nJe1lAzi0/N+4zADU8NPeQC5ZYpZC9
+         AseNU107Rmb4ZYNdBHiTGANEFsRiiCrZ2bxe35DmVqrE0nD4ZQx/ev2BP5NEVGmIlvx9
+         qg7dvh80DJL87f3gH7Hef4mwGPrOSIPU4pCLPh+jPau76mFlC3e3gZf0/CJuCTFV1RO5
+         1GTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798446951; x=1799051751;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WxQteLpr1xLVUKEUEoFwkv5V+NYmXXinEZ2ZfceIygE=;
-        b=zQxT3IY2I2vGmMJaSMh9Ocjc+nDg2yRPBtasgP5XqIejDywtRqlngo+eOlCOFu9vsa
-         BxFKaNGDHm6zs/DpFPptZtV40ENX+3ZDWqxtdRFyZWZSZ7OsvRZtANl9Mh0ty2jRKvbY
-         4Fsev4pVEflGlaoKrJXbY03qyUK7STRoA3p2Kc2lRdKM4xbt6D+yoOZ5sZ9uhVZfzoRU
-         8Ep1WO9+LVOZUeVVikYnJqK07GSd4Am/2LnY2f5B/yR+q90fLDToXrKsdV0YX4koT6oG
-         l728vznAjoRFpfAoF24BF0zL4lIxim2bjALcfHV1aj7ic/x05cRzh5ILldTEAXaOn8li
-         /lIQ==
-X-Forwarded-Encrypted: i=1; AL+hErGegqyKukgHqZWqZgQqdAVTx04cq38DqoypBX/X2yqu6mT7TEIzlQahhYz7/dtiowHEOqy7K22+NKz7CW1eMg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHcQZAuPdqy8VIysQj/UbLm2mtLQaXPAXyXFc8fPgAJxJ4pZcfs
-	UwvKUvVYSMdw34LWULkqkkSJDSg8TclmcnarhQXp5vSMMXCHFuxcyhm0
-X-Gm-Gg: AZFdTZfA4GFhODT8YlqYm8uoZa+oQG3CVxMFgkV4p3p/0KHbCX7qDP9L3t7AMowxo+H
-	rrJsa1e2N+fGBhrChLuk3Kdjjrf6TXm1M7jtzIJ61GxncDjU4Z5Froe0eWIwKtcQrAh5Pq/YiV+
-	hosxEgaqBDOkuEzV+ZNrH5KhVy1jJ246+GK84KPdQLdqvkSzYQQX9z7mbQiLZE64O8WFfAtcH84
-	N2lIJMixL9TtJfnyF/H6ypY8/b8NiNT8vq+LbRPJOYoNxhqsn4PP0FA4UTIQ7c3qNPMuNGarJhs
-	nJGCl7ZoNWMGekncPimjOWR2of/tSae2nNm+q2oQtZI0SvTxlpnTwuuLqHw4wd7yIMKFNPnGhf2
-	qEKBCj5QBzinmk2k/0VbXA5ChsaGPEsEa0FmTJfSqNLjAl5MK6OJEA7bZGp1Odj+ekNhwHXNqm5
-	OPUDAbCtLBDeIqcl+eHNP84MMb/bTWDW5uR27cWk965Os1Q3E/1Abje3ifqvRgO9A+8DGYUfloK
-	GOPBUuH7je81D5NVbRGeig2RgjJpniSbI27Vzxd9aIsWcU1hxj5FF5m0DldExoguSj0/8qu+MCT
-	LWSJyoGPv0S96KmNZ4lCx8SKMEXDqxPsZVhf//pm11+vxzcvXnkMaswOlk5iQRjvrw==
-X-Received: by 2002:a17:902:cecb:b0:2f0:dc93:78a4 with SMTP id d9443c01a7336-2f772126fe2mr163459855ad.26.1798446950653;
-        Mon, 28 Dec 2026 00:35:50 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a511353sm177489505ad.54.2026.12.28.00.35.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 00:35:50 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-rt-devel@lists.linux.dev,
-	netdev@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: count qdisc transmits in the tunnel recursion level
-Date: Mon, 28 Dec 2026 17:35:36 +0900
-Message-ID: <20261228083536.578-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+        d=1e100.net; s=20260707; t=1798450393; x=1799055193;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5mEEDd6lp+Emo23QKFVMO+hTYtKbjvNfdTGanBA1Y3c=;
+        b=spHG5mJ2CUlgqEwpmKCt+ULMBn0kMFoeRTzTKeJlunLp4sF6ua0+L0VISPuDWKA41Z
+         KybxN5TaFqVZNa4HcvNCO1Dnf+KNhogMuEcG5OjZsl6ywaYSC3opSYkCfFNR0F8kNbEV
+         83SpmLZ3C5eM60M292mdW4rtf5Nj1O6vYDTAxTKoN2DLYqWfPx5Go9gAvs0YV8Sb5Y9j
+         lG7KUgrQNjk4WIpBuJPJsEIlq1ag5G6GzUmL2cXz5Aus7kRfMAP1m8G61waPLrU9bh3V
+         BxTMvrIoCeAQdmHICvdIbtoxcDiMbh7QiV7Xa5NHB+8nXQEJ62hBmSwIMCrdI+VC6X7L
+         uTYg==
+X-Forwarded-Encrypted: i=1; AL+hErGeud42TEp0FoNutsHko+1IPlZ/0KlzVP6iXYCwVmB42vpIonYXHjfJAOAPqlmzJluArKsiVZttDEfiA2hb7A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEv55sscAOLO+l9J3soqTH8Rc1V7d/9/HWDi2IsAHBBemAQQeCI
+	W8IoyV9GILLC504FKrgp55dJ8+e7XwWE6E/hUlfUSuG3GJGVxImeEkZYjj+j2EWQ956ZzclzhU4
+	/pmDRCoPSGVOTw+IJKadH6tkG44wdh/Q=
+X-Gm-Gg: AZFdTZfD2qfUTrSvu2r7lnlqQnjDYEEkPsAGnSBABXLPAqjpGXrm9zWh4idKgqOQnKG
+	z26PQjDChE1TtXvnRjGwBgXFNUlfB20fmykvIFfQgiDh2f5sjarR3FH3NwmpRwB8j/2CvyEvmTw
+	oLmocrTljBuUF3qq2NzZQ1yHYVcBDZFWIAqzUbuEpJte/cCFLA8Age+P5bBTPiqBxgdnyOm/Y3C
+	CU41l9v0WL48ra9fATwmIGx0UtKShDxNJSb9PYkDkHUgw06ckTkMiYot3JfExw9A/I3nrTVTheT
+	vLFzyqWf8D7ZQLPGbPG4MUIPlRvCISicyneuB+mBD7dWbOP9qFnA4nZcHd5nl/HYw0EeGpUgyqj
+	CzgQtN9En/TICwOazIQl9//g9brWrdXHpScz0vA5Iz6XQcT4Z8eyYNYGjPK0pbkUg4CsA4lp4MY
+	LcVTgLQ4FEVW/hD+q9cguOxXGuuJXCFISHKrgE9qe+mqCOPyVUw43SQajEw0lWxASZj9WaKAWiR
+	9qt0euEtUU1zTtR870aE4in9rWmmorpGso8dST5rFICVNHVk2bO6oV9EWiU8A==
+X-Received: by 2002:a05:690e:1906:b0:682:53ab:c511 with SMTP id
+ 956f58d0204a3-68253abdd77mr1629361d50.33.1798450392891; Mon, 28 Dec 2026
+ 01:33:12 -0800 (PST)
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -105,164 +106,108 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com> <20261224-rt-mips-preempt-rt-v2-18-be8ce9341ef3@bootlin.com>
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-18-be8ce9341ef3@bootlin.com>
+From: Jonas Gorski <jonas.gorski@gmail.com>
+Date: Mon, 28 Dec 2026 10:33:02 +0100
+X-Gm-Features: Aa3M54oTfxzAs3nNN7W5yIycZ53ro6lhn64g-uGL-Ize_h5aD8EAlqxs53WE_bo
+Message-ID: <CAOiHx=kHuo8Ls1RL0tYXYhYYY=j=EXR8iP9Mw7qfvWcFvDrhUQ@mail.gmail.com>
+Subject: Re: [PATCH v2 18/33] MIPS: mm: Read the CPU number with interrupts
+ off in R4K TLB flushes
+To: =?UTF-8?B?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, John Crispin <john@phrozen.org>, 
+	Jiaxun Yang <jiaxun.yang@flygoat.com>, Huacai Chen <chenhuacai@kernel.org>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Paul Cercueil <paul@crapouillou.net>, 
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Linus Walleij <linusw@kernel.org>, 
+	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, kvm@vger.kernel.org, 
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+	Gregory CLEMENT <gregory.clement@bootlin.com>, =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Florian Fainelli <f.fainelli@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-iptunnel_xmit() and ip6tunnel_xmit() drop packets that are nested too
-deep, based on dev_recursion_level(). That level only grows for devices
-without a qdisc and for the tunnels themselves. A device with a qdisc
-that can be bypassed calls its driver from __dev_xmit_skb() on the same
-stack, but is not counted.
+On Thu, Dec 24, 2026 at 7:50=E2=80=AFPM Th=C3=A9o Lebrun <theo.lebrun@bootl=
+in.com> wrote:
+>
+> From: Florian Fainelli <f.fainelli@gmail.com>
+>
+> On UP the flush_tlb_range() and flush_tlb_page() macros call the
+> local helpers directly. Unlike the SMP wrappers, they do not disable
+> preemption first. With DEBUG_PREEMPT, local_flush_tlb_range() calls
+> smp_processor_id() in preemptible context on the MTX-1 during exec
+> and mprotect. local_flush_tlb_page() has the same ordering.
+>
+> Move the CPU lookup and the context check into the existing IRQ-off
+> section. Use an irqsave guard so that interrupts are restored on the
+> empty-context path too.
+>
+> OpenAI Codex traced the warnings on the MTX-1, prepared the change
+> and tested it with DEBUG_PREEMPT.
+>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+> ---
+>  arch/mips/mm/tlb-r4k.c | 17 ++++++++---------
+>  1 file changed, 8 insertions(+), 9 deletions(-)
+>
+> diff --git a/arch/mips/mm/tlb-r4k.c b/arch/mips/mm/tlb-r4k.c
+> index dd8d002aed78..608c72c17fc3 100644
+> --- a/arch/mips/mm/tlb-r4k.c
+> +++ b/arch/mips/mm/tlb-r4k.c
+> @@ -111,12 +111,13 @@ void local_flush_tlb_range(struct vm_area_struct *v=
+ma, unsigned long start,
+>         unsigned long end)
+>  {
+>         struct mm_struct *mm =3D vma->vm_mm;
+> -       int cpu =3D smp_processor_id();
+> +       int cpu;
 
-Up to MAX_NEST_DEV such devices can be stacked between two tunnels. With
-three VLANs with a pfifo qdisc on each gretap device, a single packet
-overflows a 16K stack before the tunnel limit is reached:
+I admit I'm not very versed in preempt, but couldn't you just use
+raw_smp_processor_id()? Now you are always taking the lock even if
+cpu_context() returns 0.
 
-  BUG: TASK stack guard page was hit
-   ...
-   __dev_queue_xmit
-   vlan_dev_hard_start_xmit
-   dev_hard_start_xmit
-   sch_direct_xmit
-   __dev_queue_xmit
-   ...
-   iptunnel_xmit
-   ip_tunnel_xmit
-   gre_tap_xmit
-  Kernel panic - not syncing: Fatal exception in interrupt
+>
+> +       guard(irqsave)();
+> +       cpu =3D smp_processor_id();
+>         if (cpu_context(cpu, mm) !=3D 0) {
+> -               unsigned long size, flags;
+> +               unsigned long size;
+>
+> -               local_irq_save(flags);
+>                 start =3D round_down(start, PAGE_SIZE << 1);
+>                 end =3D round_up(end, PAGE_SIZE << 1);
+>                 size =3D (end - start) >> (PAGE_SHIFT + 1);
+> @@ -163,7 +164,6 @@ void local_flush_tlb_range(struct vm_area_struct *vma=
+, unsigned long start,
+>                         drop_mmu_context(mm);
+>                 }
+>                 flush_micro_tlb();
+> -               local_irq_restore(flags);
+>         }
+>  }
+>
+> @@ -214,15 +214,15 @@ void local_flush_tlb_kernel_range(unsigned long sta=
+rt, unsigned long end)
+>
+>  void local_flush_tlb_page(struct vm_area_struct *vma, unsigned long page=
+)
+>  {
+> -       int cpu =3D smp_processor_id();
+> +       int cpu;
 
-An unprivileged user can set this up in a user and network namespace.
+Likewise.
 
-Count the qdisc path too, separately from the level that is checked for
-devices without a qdisc, so that nothing changes for them. There is no
-check in the qdisc path itself: stacks of devices are bounded by
-MAX_NEST_DEV, only tunnels can lead to another stack.
-
-Since tunnel devices with a qdisc, such as gretap, now add two levels
-instead of one, raise the tunnel limit to 8. The deepest stacks tried on
-x86-64 then leave more than 6K of the 16K stack. Keep 5 with KASAN, where
-frames are much larger.
-
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64, on mainline
-(also with PREEMPT_RT) and 6.18.71.
-
-Fixes: 6f1a9140ecda ("net: add xmit recursion limit to tunnel xmit functions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
-Nested gretap devices with the default qdisc now reach the limit after four
-levels instead of six, and earlier with VLANs in between. Tunnels without a
-qdisc can nest four instead of three deep.
-
- include/linux/netdevice.h      | 29 +++++++++++++++++++++++++++--
- include/linux/netdevice_xmit.h |  1 +
- include/net/ip_tunnels.h       | 11 ++++++++---
- net/core/dev.c                 |  5 +++++
- 4 files changed, 41 insertions(+), 5 deletions(-)
-
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index e7a91d3febc..3f1dba67ec2 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -3716,10 +3716,25 @@ DECLARE_PER_CPU(struct page_pool_bh, system_page_pool);
- #define XMIT_RECURSION_LIMIT	8
- #endif
- 
-+/* dev_recursion_level() also counts the devices with a qdisc that the packet is
-+ * nested in. They use the same stack, but are not subject to
-+ * XMIT_RECURSION_LIMIT: MAX_NEST_DEV limits how many of them can be stacked.
-+ */
- #ifndef CONFIG_PREEMPT_RT
- static inline int dev_recursion_level(void)
- {
--	return this_cpu_read(softnet_data.xmit.recursion);
-+	return this_cpu_read(softnet_data.xmit.recursion) +
-+	       this_cpu_read(softnet_data.xmit.qdisc_nest);
-+}
-+
-+static inline void dev_xmit_qdisc_nest_inc(void)
-+{
-+	__this_cpu_inc(softnet_data.xmit.qdisc_nest);
-+}
-+
-+static inline void dev_xmit_qdisc_nest_dec(void)
-+{
-+	__this_cpu_dec(softnet_data.xmit.qdisc_nest);
- }
- 
- static inline bool dev_xmit_recursion(void)
-@@ -3740,7 +3755,17 @@ static inline void dev_xmit_recursion_dec(void)
- #else
- static inline int dev_recursion_level(void)
- {
--	return current->net_xmit.recursion;
-+	return current->net_xmit.recursion + current->net_xmit.qdisc_nest;
-+}
-+
-+static inline void dev_xmit_qdisc_nest_inc(void)
-+{
-+	current->net_xmit.qdisc_nest++;
-+}
-+
-+static inline void dev_xmit_qdisc_nest_dec(void)
-+{
-+	current->net_xmit.qdisc_nest--;
- }
- 
- static inline bool dev_xmit_recursion(void)
-diff --git a/include/linux/netdevice_xmit.h b/include/linux/netdevice_xmit.h
-index 286ae5a6101..c51c1015e93 100644
---- a/include/linux/netdevice_xmit.h
-+++ b/include/linux/netdevice_xmit.h
-@@ -11,6 +11,7 @@ struct net_device;
- struct netdev_xmit {
- 	u16 recursion;
- 	u8  more;
-+	u8  qdisc_nest;
- #ifdef CONFIG_NET_EGRESS
- 	u8  skip_txqueue;
- #endif
-diff --git a/include/net/ip_tunnels.h b/include/net/ip_tunnels.h
-index 87046ba50d4..9489b60d895 100644
---- a/include/net/ip_tunnels.h
-+++ b/include/net/ip_tunnels.h
-@@ -28,11 +28,16 @@
- #endif
- 
- /* Recursion limit for tunnel xmit to detect routing loops.
-- * Unlike XMIT_RECURSION_LIMIT (8) used in the no-qdisc path, tunnel
-- * recursion involves route lookups and full IP output, consuming much
-- * more stack per level, so a lower limit is needed.
-+ * It is compared with the number of devices and tunnels the packet is already
-+ * nested in. Up to MAX_NEST_DEV more devices can follow the last tunnel, and
-+ * tunnel recursion involves route lookups and full IP output, so leave enough
-+ * stack for that.
-  */
-+#ifdef CONFIG_KASAN
- #define IP_TUNNEL_RECURSION_LIMIT	5
-+#else
-+#define IP_TUNNEL_RECURSION_LIMIT	8
-+#endif
- 
- /* Keep error state on tunnel for 30 sec */
- #define IPTUNNEL_ERR_TIMEO	(30*HZ)
-diff --git a/net/core/dev.c b/net/core/dev.c
-index c28fc8e415e..167bb29c2ba 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -5069,7 +5069,12 @@ int __dev_queue_xmit(struct sk_buff *skb, struct net_device *sb_dev)
- 
- 	trace_net_dev_queue(skb);
- 	if (q->enqueue) {
-+		/* The qdisc may call the driver directly. Count this level so
-+		 * that tunnels stacked below see how deep we really are.
-+		 */
-+		dev_xmit_qdisc_nest_inc();
- 		rc = __dev_xmit_skb(skb, q, dev, txq);
-+		dev_xmit_qdisc_nest_dec();
- 		goto out;
- 	}
- 
--- 
-2.43.0
-
+Best regards,
+Jonas
