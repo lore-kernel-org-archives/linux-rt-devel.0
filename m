@@ -1,62 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474816;
-	b=TLzCSSkArgpl0gPb1psDSzUV72Or2LdnSWbq/97UpWfLIhmMFsHuGUD1Laqe7Lr/pI0J
-	 A0mcyTUywz/nUPFGAA8HKgZAU9+6R2iEOjkMve+vXHcXJAGOvIdtcGy877rvClDKj0e+x
-	 Yi8WYVWNsAMTJ4y/kA9O3WwzQQN9R/efayG8XyiQAebwj2mEd1oav85b+7cj9kI73zSsA
-	 x0DJMji41vrvUlC6/pEwyY3TP9RUWWDCpjx2L3ZWc41QvZS6xj6k8Wx/6cMc8xg/Zk2R3
-	 NS3TGYNt5N7/5mhC6Wm/gC3yi5P8TNdeZvUc3aj6iMAlG4nCmxKF2FHaRVuqOU6IAMA==
+	t=1798506944;
+	b=YiGjS55/2kWKk9gFr6sgfPTh3PiPU8rxx8ZEg++LJ7YGP+dlUhY9AGG1O/jHRmfr3lpC
+	 ZOvrSMwTCvDQzKXY5NlzVO/o9Y7OnfsprI4eIUArx/dGLsCozYnOYH7S98HKN60wuyeu2
+	 yPnwcsH3iJsSBorBWreOVPz5jJwg9b6zgywZTWsAI9LVm43zD6/zpN+4LDQj8puYfZDwa
+	 IOatqEzs7hNgRbM/NHJDya/A6FgkUgyAXmZuDQmg14k7Zox51e8VfASC/YhLrjfy8MXBS
+	 GlwdhCjc/6Zbje5nrJy0hsYdEUvfwOQ7voWHa9RJON2Pl71ZUjQiXCuzpknNkAB9tpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474816;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Yc8boRXu7tZ0J8yWzX+g8lCrHpzvK7jvMJZtjvA5Haw=;
-	b=iNYM2g5xqxG891HCyg3KCXdPjpPAE5lslWeYqFgBUQ5DwXEaxXXKG5dWP21/SoCs09L0
-	 MHCGFen5s1diLQSr+TxfP6ewk+d5k7Co4ssLwvWr+25ZTy8BckRnDtVaaLzFR99u9vTdR
-	 s6U5a1JgNqSClui9qnbKEgRN6zq2UvbP3Sf+GoaQwJZGoW1jziDdTGY573Tk/g3FmquVq
-	 ThXDu+FPqjP8mMjJ4/Qk153g9vsYWLdcepnnJFjDoSDaJKVEWqsCSyJ9glzl1xM6t5tdB
-	 WrVHo5LHmZFv+/qXNo0iAPEpiUX5rCAWUtyR4y6pnTw1wKHKpqf5b+099zzk5c70njg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506944;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WnTYDzxinunP7ZStVXHlAHVOe4wPVs5R5aoRW6dGZVQ=;
+	b=w0LJZGTPl77JybZqeEAdfffm1N5xgAs+qpPEyWC8o6I2fv4NEe8Se2j38jc2A8a7hqKp
+	 eiHrezHrvs1rIsXzf4rU50cdI1LU6AgzqiwVCcmPP2IHJiczEIdKr+/eRCNY8xD+RYQpA
+	 ESebVlshdu9AhNHiP53NzCXENRK2IzKkiFKetBLEJBbtTYSYEljAsSqH4wYFe+gGmOS29
+	 zQ+7h02jH762AGX4t0QaGbbDnHL0CGyR/OBx4NQOgrdMPqCyHlhqo9PoG6E97OXqzXbSO
+	 /uWioO97cQdbupPcdfRd7MZUT24RjwoxeDSshuiGf1rxoLPOm7kyeu92iS7LRWXdCiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m04yO3Jg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=luke.archi;
+	spf=pass smtp.mailfrom=luke.archi;
+	dkim=pass header.d=luke.archi header.i=@luke.archi header.a=rsa-sha256 header.s=protonmail3 header.b="wYjtjPw/";
+	arc=none smtp.remote-ip=79.135.106.116
+Received: from mail-106116.protonmail.ch (mail-106116.protonmail.ch [79.135.106.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D573F606A31F;
-	Mon, 28 Dec 2026 16:20:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD3F606A684
+	for <linux-rt-devel@lists.linux.dev>; Tue, 29 Dec 2026 01:15:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBD3F606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=luke.archi
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=luke.archi
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m04yO3Jg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 496FE1F000D9;
-	Mon, 28 Dec 2026 16:20:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798474816;
-	bh=Yc8boRXu7tZ0J8yWzX+g8lCrHpzvK7jvMJZtjvA5Haw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=m04yO3JgO0vYKqphbLnIeoycvA8ZpwQG2uSx0GGY9UaPzYI/bc3LfbNPKVPx75VT9
-	 wRV+7WjCSBnLNG9J4RfPh2VvBbAp4yQ9TlBp9ndj/Ytp4EoSRpzUrGZjim1u4RXAhn
-	 cHpY7ZOeBlweVnCFjHCkPiKAFCob9ZLq/TAsAjEevmIaAZEYWpf6UwFNoZJgvkTkwy
-	 vOh8pBxdPXhJLzJLIe+t3sFBwn7hDCLFW0q94unmNAYkNDKmNd1EpiqGtxUQZDwAkQ
-	 dOd625JrODztsRToX7YLzx+ylDmErsWv1rwfc7yeHFIHtSeRvxMKaSgw+xkNfFMgMW
-	 f03Vw7TTPaeHg==
-Subject: Re: [PATCH net v7] ipv6: bound routing header recursion
-From: netdev-bot+sashiko@kernel.org
-To: dickson.wu@certik.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, andrew+netdev@lunn.ch,
- david.lebrun@uclouvain.be, alex.aring@gmail.com, andrea.mayer@uniroma2.it,
- rostedt@goodmis.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
- linux-rt-devel@lists.linux.dev, sdf.kernel@gmail.com, kuniyu@google.com,
- wang.zhan@smartx.com, mkarsten@uwaterloo.ca
-Date: Mon, 28 Dec 2026 16:20:14 +0000
-Message-ID: <179847481482.179043.16578210239897142264@kernel.org>
-In-Reply-To: <20261224-ipv6-rthdr-bound-v7-v7-1-c79b075e5a85@certik.com>
-References: <20261224-ipv6-rthdr-bound-v7-v7-1-c79b075e5a85@certik.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=luke.archi header.i=@luke.archi header.a=rsa-sha256 header.s=protonmail3 header.b=wYjtjPw/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=luke.archi;
+	s=protonmail3; t=1798506938; x=1798766138;
+	bh=WnTYDzxinunP7ZStVXHlAHVOe4wPVs5R5aoRW6dGZVQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=wYjtjPw/a5LYnB6PRogFHfjfz/RNkasfLuMUE6Fdutl/e+FA5jGBQlgmHXuHAywA2
+	 9n5SLDwHJHdT7u9lUmqu3ZkEg8LJ8VvmwXBvmAMhZz7/2WPzxCTpv8omgIbeciW3SW
+	 8YNfaTWlI1AZywJcjg0ETMulYPO9Km12P9qh/noofykkuOzfNn9cjzE9eQSI43mhgL
+	 kuQXon5ViBCddOzJ9Kk9LxTMkZQ0Vo7oW/iUgP7RoU3KwnpbA5TXbOtw7eBI8vfMTK
+	 FBl36jCbbiHvzeD/rgUK/zvZSkgYEYmNOectOHQMsFyf0L/O79cJIDf2Nj7d1xwRuQ
+	 yoMUKNbmPaLLg==
+Date: Tue, 29 Dec 2026 01:15:29 +0000
+To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>
+From: "Jinyuan (Luke) Lu" <t@luke.archi>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, James Sawyer <jamessawyer@outlook.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, linux-rt-devel@lists.linux.dev, Thomas Gleixner <tglx@kernel.org>, Sahil Chandna <chandna.sahil@gmail.com>
+Subject: [PATCH bpf 0/2] bpf: Do not hold up RCU during BPF_PROG_TEST_RUN
+Message-ID: <20261229011511.24743-1-t@luke.archi>
+Feedback-ID: 108370102:user:proton
+X-Pm-Message-ID: 828e76579c7008f97fb174daee8adb741ca76d69
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -66,175 +61,52 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+BPF_PROG_TEST_RUN with a large repeat count can stay in one RCU read
+section for as long as it runs, because preemption can clear need_resched()
+before the loop checks it. Normal RCU grace periods that need this reader
+then wait for the test run.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+Patch 1 also leaves the section when a jiffy has passed. Patch 2 adds a
+selftest for skb programs.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Tested on x86-64 in KVM guests with HZ=3D1000:
 
-- [Medium] ipv6_rthdr_dst_input() (net/ipv6/exthdrs.c:371) keeps the
-  shared transmit recursion counter raised for the whole dst_input()…
-- [Low] The permanent commit message omits a behaviour change that the
-  author measured.
-- [Low] ip6_skb_dst_mtu() (include/net/ip6_route.h:316) and
-  ip6_fragment() (net/ipv6/ip6_output.c:895) ignore the IPv6 options of…
-- [Low] The kernel-doc for SKB_DROP_REASON_RECURSION_LIMIT
-  (include/net/dropreason-core.h:644) defines the reason only as a 'Dead…
+- New selftest with KASAN and lockdep, 2 CPUs, preempt=3Dfull and lazy: all
+  40 runs fail without patch 1, all 40 pass with it.
+- New selftest on PREEMPT_RT with lockdep: with 2 CPUs it passes with and
+  without patch 1. With 8 CPUs and without patch 1, the first run hung in
+  all 3 boots I tried. Each time, RCU reported a test runner blocking the
+  same grace period for more than 4 minutes. With patch 1, all 40 runs pass=
+.
+- test_progs with the BPF CI config, KASAN and 8 CPUs, without the tests on
+  the BPF CI denylist and res_spin_lock_stress: only
+  memcg_proactive_reclaim fails, before and after.
 
---
+Not tested: other architectures, kernels without PREEMPT_RCU, nohz_full,
+and waiting for RCU during live XDP, flow dissector and sk_lookup test
+runs.
 
-ipv6: bound routing header recursion
+James Sawyer reported on 23 December that a single run of a program can
+last very long, as the verifier now accepts loops via scalar evolution [1].
+That is a separate problem. This series only helps between two runs.
 
-This commit adds ipv6_rthdr_dst_input(), which bounds the non-loopback
-dst_input() handoffs made by the SRH and RPL receivers using the shared
-transmit recursion counter. At the limit, the packet is counted as an input
-discard and dropped with SKB_DROP_REASON_RECURSION_LIMIT.
+[1] https://lore.kernel.org/bpf/DU4P194MB2971C07C8BC80D8936112D98A727A@DU4P=
+194MB2971.EURP194.PROD.OUTLOOK.COM/
 
-> Bound these non-loopback handoffs with dev_xmit_recursion(), as
-> lwtunnel_input() already does. At the limit, count an input discard and
-> drop the packet with RECURSION_LIMIT.
+Jinyuan (Luke) Lu (2):
+  bpf: Leave the RCU section of a test run after a jiffy
+  selftests/bpf: Test RCU grace periods during BPF_PROG_TEST_RUN
 
-[Severity: Low]
-Could the commit message also mention the change for packets forwarded into
-IP tunnels?
+ net/bpf/test_run.c                            |   9 +-
+ .../selftests/bpf/prog_tests/prog_run_rcu.c   | 125 ++++++++++++++++++
+ .../selftests/bpf/progs/test_prog_run_rcu.c   |  19 +++
+ 3 files changed, 151 insertions(+), 2 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/prog_run_rcu.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_prog_run_rcu.c
 
-ipv6_rthdr_dst_input() in net/ipv6/exthdrs.c raises the shared counter around
-every non-loopback handoff, including the last one into ip6_forward(). The
-tunnel code tests the same counter against IP_TUNNEL_RECURSION_LIMIT (5).
 
-The notes below the --- line record the result for SRH packets with local
-intermediate segments forwarded into an ip6tnl device:
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
 
-    3, 4 and 5 segments are delivered as before. 6 and 7 are now
-    dropped at the tunnel, because its recursion limit reads the same
-    depth.
-
-That text will not be part of the git history or of stable backports.
-
-These drops also differ from what the message describes. They happen in
-ip6tunnel_xmit() in include/net/ip6_tunnel.h, increment the tunnel's
-tx_errors instead of InDiscards, and log "Dead loop on virtual device".
-
-> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-> index 9e88a0e942f78..9cddc252b583f 100644
-> --- a/net/ipv6/exthdrs.c
-> +++ b/net/ipv6/exthdrs.c
-> @@ -368,6 +368,20 @@ static void seg6_update_csum(struct sk_buff *skb)
->  			   (__be32 *)addr);
->  }
->  
-> +static void ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
-> +				 struct inet6_dev *idev)
-> +{
-> +	if (dev_xmit_recursion()) {
-> +		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
-> +		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
-
-[Severity: Low]
-This isn't a functional bug, but should the kernel-doc for
-SKB_DROP_REASON_RECURSION_LIMIT be broadened to cover this use?
-
-include/net/dropreason-core.h currently describes the reason as:
-
-	 * @SKB_DROP_REASON_RECURSION_LIMIT: Dead loop on virtual device, e.g. a
-	 * tunnel whose route to its remote end goes out of the tunnel device
-	 * itself.
-
-ipv6_rthdr_dst_input() now also emits it on the IPv6 receive path, when an
-SRH or RPL header needs too many nested non-loopback handoffs. No virtual
-device and no loop are involved in that case.
-
-> +		return;
-> +	}
-> +
-> +	dev_xmit_recursion_inc();
-> +	dst_input(skb);
-> +	dev_xmit_recursion_dec();
-
-[Severity: Medium]
-Can this drop finite packets that were delivered before, once they reach the
-transmit path?
-
-In ipv6_rthdr_dst_input(), the counter stays raised for the whole dst_input()
-call. That covers final forwarding through ip6_forward() and synchronous
-replies after local delivery, as well as re-entry into ip6_input(). The depth
-set by the sender's segments_left is then added to the level tested by the
-transmit loop detectors.
-
-For IP tunnel egress after 5 non-loopback handoffs:
-
-ipv6_rthdr_dst_input()            level is now 5
-  ip6_forward()
-    __dev_queue_xmit()            level is now 6
-      ip6tunnel_xmit()
-        dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT    6 > 5, drop
-
-iptunnel_xmit() in net/ipv4/ip_tunnel_core.c has the same check for tunnels
-with an IPv4 outer header.
-
-For other noqueue egress devices such as veth or bridge, the 9th handoff is
-accepted and raises the level to 9. __dev_queue_xmit() in net/core/dev.c then
-drops the packet, because 9 is above XMIT_RECURSION_LIMIT (8):
-
-		if (dev_xmit_recursion())
-			goto recursion_alert;
-
-With CONFIG_KASAN the limit is 4, so this happens at the 5th handoff.
-
-Both paths log a rate-limited "Dead loop on virtual device %s ... fix it
-urgently!" message naming a device that is not looping. The tunnel path also
-increments that device's tx_errors.
-
-On a node with seg6_enabled or rpl_seg_enabled set, and with intermediate
-segments that resolve to local or anycast routes on a non-loopback device, a
-remote sender can choose segments_left to trigger this.
-
-Would a separate counter for routing header re-entry work here, or raising
-this one only when dst->input is ip6_input?
-
-[Severity: Low]
-Does the raised level also change how local sockets' replies are fragmented?
-
-When the last segment is local through a non-loopback dst, the packet is
-delivered inside the nested dst_input() in ipv6_rthdr_dst_input(), so
-dev_recursion_level() is non-zero during local delivery.
-
-ip6_skb_dst_mtu() in include/net/ip6_route.h and ip6_fragment() in
-net/ipv6/ip6_output.c both ignore the socket's IPv6 options in that state:
-
-	struct ipv6_pinfo *np = skb->sk && !dev_recursion_level() ?
-				inet6_sk(skb->sk) : NULL;
-
-A reply sent synchronously from that receive path would then lose the
-socket's IPV6_MTU_DISCOVER (probe and above) and IPV6_MTU (np->frag_size)
-settings, and be fragmented using the route MTU.
-
-SCTP looks like one such case. It sends skbs owned by the real socket and can
-set ignore_df, so replies larger than the MTU can reach ip6_fragment(). TCP
-appears largely unaffected.
-
-sk_mc_loop() in net/core/sock.c also returns false at any non-zero level:
-
-	if (dev_recursion_level())
-		return false;
-
-This suppresses the loopback copy of a multicast packet forwarded from the
-nested call. The effect there looks small, since ipv6_rthdr_rcv() drops
-routing headers with a multicast destination, so only taps and raw sockets
-could notice the missing copy.
-
-lwtunnel_input() already exposes these readers in a similar way. Is it
-intended to extend that to the plain SRH and RPL paths?
-
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224-ipv6-rthdr-bound-v7-v7-1-c79b075e5a85%40certik.com
