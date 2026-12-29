@@ -1,62 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798553101;
-	b=lsUSC0Gyxw5khDgkPne/tVyh5TeKDgoN8/7MLFV/C+fMcFi/4+MFcOOM6fq/cWbArUIV
-	 Rj1UeEniO7A3cQ2DU+i+DEs7WVvZbynEqA27nqQjOjVqcPCG1nn3KU86SMfarUNEX6mSc
-	 SY1GZonX2ujKuHnxfwAEhqLoVaa8hhij1Lu2tEUENS4CA4MleQTkb4LQl5146WQTdnnXt
-	 1KkYKdc7VoBnagDWaFbtynZvrcPlQRDGPnWX8Oav92Owz4OyKnEHXHBjCWFCp9rmwS8jl
-	 C8HjZVBtWZ305s0Gg3Bx4FKvJEoDwwjzrAQfAfMpj51+G1mgpiB4u9/N46QdjCuOz+g==
+	t=1798563994;
+	b=XGLlJNxmCwN7FdsBB281jG6A1JycuAGliRJXvUeXTD1AtBLYg9dG0EsXeKqowZDJnZ5K
+	 s0aSKru1UpT9zo2O29xE3CODdOBcxJAvxvPZsLrqkrsqBE6hGaHcL17+sdYdE3Js0R13n
+	 tENFGjd1Pbu7VZH7ErWvzctCl8jO9jGIcSTOXc/1qjkq9y+AGVaGrsFiq3TvAvUt3gYd+
+	 5KcDqb2WxdoQ7PAg4h/mSpTMjwbRgCFm/hADg8/UFcwetOxaD1EVHoHiWLnTOojxBEQFb
+	 nL62ARWWxp0o6H+3u3zJut3UkD85qEAoQjmLsctQzLv1h7BuIe7ycm0oHChCn4/LZWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798553101;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=B7b0iBeR8DUUUxH3QYBxoU16zQZppk9D4bzrrG7UP74=;
-	b=HskEu+XcgC5A7YqBRpnMYjUo5EuUY2lHc+rETzf/JHmiGApbLFKGYyQ39vsMbShUH82T
-	 nx2bHdbXmrjHi7IjTa8jwoeDvPsYp8LZ4mj2ZKL+JdgtTVbrodCy2IJIQtewzVEvKvV6B
-	 C2XgYkaxGpmpaeRr8ql14PfFZY56cuTUtV84ZyNN7rEECSSc69SXnygZvNMMEozvLNVSS
-	 sbLqFRjv7jy2nElmGH3DR/UGZx/YgiyUXX+TSmVKyBWT2FySM4voDQ0eLYSNo9ZCJY3UO
-	 X1kslmbiGhb4PwEX871eYjaaZvfmir/6S7IptwFwmFf9w97ccdIq+YQZaIpCrys3jXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563994;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=58GZGjHJHAUC0/kk9sZC6pFEweZv0ZaUs56B62Y6DrM=;
+	b=QV2t2P6Vk9kALLdFtg4ExlyU14dAP+GigiKRQtb+uNZVZ7oBPdl6H+J0uMEYW9PvLLhs
+	 mTjBYyOvL1brQoFZbIMFCXPdxBPnb1P0KjpjNSlvMmuCXMXWpVS9ZiZQAcctE4BCtN9Ie
+	 Nl2Fw7QnC/BuSov9lYrVqH86y2TXJBsaYZWlniZmvUOSlha6R4T3tU/X5OPHfGxMqvPwv
+	 ht0bbKYaLLb7wKBgm9s1YBOl9zG1GF/Qn9d8afd7OcZ9wrZRMunCy89WbD4TP8RgfRNhg
+	 9dntsmFZFUK+1NgEcNJ0lun7XEaVmUzqMp3wRnpPPaJrRU1KANO1w0Q7UqWkSt8rm8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Z0MimH52;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5A937606A31F
-	for <linux-rt-devel@lists.linux.dev>; Tue, 29 Dec 2026 14:04:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A937606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaTWFaNp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8F73606A31F;
+	Tue, 29 Dec 2026 17:06:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Z0MimH52
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8ED83143D;
-	Tue, 29 Dec 2026 06:04:55 -0800 (PST)
-Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8358A3F673;
-	Tue, 29 Dec 2026 06:04:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798553098; bh=iHGvDnIIWdGSw7HMfCc7oaxzvSj7IacUqm7YbZiI+1I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Z0MimH52ij6U/Yl36RFBBVZdrS0o4UOYJuzgWaduy9K4wdFrKzvWBUGM9+n4UgK94
-	 QLAhELPc+yePd1WosmXuR/1D4hoBMF8Jx9zN2D8yVjvSvqCWoNqwPmb+SfpK+BL+Dn
-	 mR9F3mz/ArNjYyHqGjRg+2Wc4nNu0QT9z5mu2Vm8=
-Date: Tue, 29 Dec 2026 14:04:42 +0000
-From: Cristian Marussi <cristian.marussi@arm.com>
-To: Xin Liu <xin.liu@oss.qualcomm.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
-	bigeasy@linutronix.de, rostedt@goodmis.org, clrkwllms@kernel.org,
-	jenswi@kernel.org, sumit.garg@oss.qualcomm.com,
-	justin.chen@broadcom.com, tingwei.zhang@oss.qualcomm.com,
-	jie.gan@oss.qualcomm.com
-Subject: Re: [PATCH v2 0/4] firmware: arm: scmi: Fix Raw mode channel lock
- release on PREEMPT_RT
-Message-ID: <azO9-rCblOu9tiMd@pluto>
-References: <20261228075119.171128-1-xin.liu@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaTWFaNp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7426D1F000D9;
+	Tue, 29 Dec 2026 17:06:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798563994;
+	bh=58GZGjHJHAUC0/kk9sZC6pFEweZv0ZaUs56B62Y6DrM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=OaTWFaNpeoBohdMQNI5mEMIslXpa40Es3IqXKAYlIQ9XqGFmfcCAltgKKyV0YuZ1o
+	 aoXblvKFtVDiqxSOqvx7ZO6Nh3gqNNFGN6/psxJPasoV28jx77DplaFM6jFpjKd7k6
+	 2uKBDMdobBfvyHv0JCllRZ3CZFXqruedqAbdKMiUYQg2PbXVK5OKMtuP7UelllkNyq
+	 TQEnhpRD+TJAQdNVrsB/p2UwEJ/h/aAVUY4BgqvnPXuV11wSplLtoUNo+bXDHZtCf0
+	 tZiSQsLzdJ3Wzx4Vq397bHIzAP9U4nVQ1ST5m9UO/6dk+Sfee1OIsYCz0Ar8FNZ0Dm
+	 46834Bq9q9wtw==
+Message-ID: <95ca753b-13aa-4abd-aa46-33ed19277488@kernel.org>
+Date: Tue, 29 Dec 2026 11:06:29 -0600
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -66,35 +51,153 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228075119.171128-1-xin.liu@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/amd/display: fix usage of DC_FPU_{BEGIN,END} with
+ PREEMPT_RT
+Content-Language: en-US
+To: Cooper Morgan <ext-github@cwooper.dev>, Bert Karwatzki <spasswolf@web.de>
+Cc: Alex Deucher <alexander.deucher@amd.com>,
+ Rafal Ostrowski <rafal.ostrowski@amd.com>,
+ Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Thomas Gleixner <tglx@linutronix.de>, amd-gfx@lists.freedesktop.org,
+ linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20260807125832.157856-1-spasswolf@web.de>
+ <20261223023314.16515-1-ext-github@cwooper.dev>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <20261223023314.16515-1-ext-github@cwooper.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 28, 2026 at 03:51:12PM +0800, Xin Liu wrote:
-> The mailbox, OP-TEE and (non-atomic) SMC transports take a channel lock
-> in .send_message() and release it in .mark_txdone(), and use a mutex
-> for it. SCMI Raw mode calls .mark_txdone() from its deferred worker,
-> scmi_xfer_raw_worker(), so the mutex is released by a task that does
-> not own it. On PREEMPT_RT a task writing two Raw messages back to back
-> then blocks for good on an rtmutex it owns itself ("rtmutex deadlock
-> detected"); without PREEMPT_RT, CONFIG_DEBUG_MUTEXES and lockdep warn
-> about it. Details and traces are in patch 2.
+
+
+On 12/22/26 20:33, Cooper Morgan wrote:
+> Hi Bert,
+> 
+> Your patch also fixes a problem on normal, non-RT kernels that a lot of
+> people have started hitting on 7.3.9:
+> 
+> https://gitlab.freedesktop.org/drm/amd/-/issues/6307
+> 
+> Since commit 693c2e04e3f1 ("mm: kvmalloc: Bail if called with soft or hard
+> IRQs disabled"), kvzalloc() can't fall back to vmalloc inside
+> DC_FP_START(). So, when there's no free order-7 block, the phantom plane
+> allocation fails, and the driver panics right after.
+> 
+> I tested your patch on an RX 9070 XT with Fedora's 7.3.9. I split up every
+> free order-7 block in memory, then switched the refresh rate back and forth
+> for a minute. Without your patch, 24 allocations failed. With it, 13 fell
+> back to vmalloc and none failed.
+> 
+> Both runs also had a one-line fix for the panic itself, which I'm sending
+> separately. It stops the crash, but the allocation would still fail without
+> yours.
+> 
+> Tested-by: Cooper Morgan <ext-github@cwooper.dev>
+> 
+> It still applies to 7.3.10 and mainline. Alex, could this one get picked
+> up?
+> 
+> Thanks,
+> Cooper
 > 
 
-Hi,
+It doesn't apply anymore to amd-staging-drm-next, but I'll get it 
+rebased and applied.
 
-LGTM.
+>  From mboxrd@z Thu Jan  1 00:00:00 1970
+> Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
+> 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+> 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+> 	(No client certificate requested)
+> 	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 149AA606A31A
+> 	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 08:47:19 +0000 (UTC)
+> Authentication-Results: smtp.subspace.kernel.org;
+> 	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=cwooper.dev header.i=@cwooper.dev header.a=rsa-sha256 header.s=key1 header.b=ihs8ZwKk
+> Received: from gabe.freedesktop.org (localhost [127.0.0.1])
+> 	by gabe.freedesktop.org (Postfix) with ESMTP id D298010F132;
+> 	Wed, 23 Dec 2026 08:47:12 +0000 (UTC)
+> Received: from mta1.migadu.com (out-156.mta1.migadu.com [95.215.58.156])
+>   by gabe.freedesktop.org (Postfix) with ESMTPS id C61EB10EA6F
+>   for <amd-gfx@lists.freedesktop.org>; Wed, 23 Dec 2026 02:33:27 +0000 (UTC)
+> X-Envelope-To: amd-gfx@lists.freedesktop.org
+> DKIM-Signature: a=rsa-sha256; bh=Ef3zsdcdy/CNE6t0hcCwBlxvzhGOII/ayLfbrpllJXY=;
+>   c=simple/simple; d=cwooper.dev;
+>   h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+>   t=1797993205; v=1; x=1798598005;
+>   b=ihs8ZwKkTczMWwTfdl4mLbGsbsl/wN7E4W5eftS7zV5n2xjYMQEPDeXY7kkCylXwIwBMRtHZ
+>   D0EsoSF39kJIM2gLh/ST2ORv06XraOvhr/3j4pMarI+QDzrVNxvZpdnb1Hfig041wRTLPTrjDm6
+>   wq1FaZKRK5kFtmANJ02+2no8huT+t2XIs5KOYvy5i42odLM6lX8X7v/zAGSWqXD4nU7wJe63ihR
+>   DVGgW9vH5sr1UQ9ewU9QRZRWhy7KvuepT8wKDJg18KN8YR0pDABaljIotbBDHmnpthUdAUarTVv
+>   LA1dFDYoULc/N8WpW4x2ivUNbVnI4CP2CixAe8P6cRKzw==
+> X-Envelope-To: amd-gfx@lists.freedesktop.org
+> Received: by smtp.migadu.com with ESMTPS id aacfc5b5b8965250;
+>   Wed, 23 Dec 2026 02:33:25 +0000
+> X-Mizu-Trace-ID: aacfc5b5b8965250
+> X-Migadu-Flow: FLOW_OUT
+> From: Cooper Morgan <ext-github@cwooper.dev>
+> To: Bert Karwatzki <spasswolf@web.de>
+> Cc: Alex Deucher <alexander.deucher@amd.com>,
+>   Rafal Ostrowski <rafal.ostrowski@amd.com>,
+>   Mario Limonciello <mario.limonciello@amd.com>,
+>   Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>,
+>   Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+>   Thomas Gleixner <tglx@linutronix.de>, amd-gfx@lists.freedesktop.org,
+>   linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+> Subject: Re: [PATCH] drm/amd/display: fix usage of DC_FPU_{BEGIN,
+>   END} with PREEMPT_RT
+> Date: Tue, 22 Dec 2026 18:33:13 -0800
+> Message-ID: <20261223023314.16515-1-ext-github@cwooper.dev>
+> X-Mailer: git-send-email 2.56.1
+> In-Reply-To: <20260807125832.157856-1-spasswolf@web.de>
+> References: <20260807125832.157856-1-spasswolf@web.de>
+> X-Archived-By: <archiver.kernel.org>
+> MIME-Version: 1.0
+> Content-Transfer-Encoding: 8bit
+> X-Mailman-Approved-At: Wed, 23 Dec 2026 08:46:20 +0000
+> X-BeenThere: amd-gfx@lists.freedesktop.org
+> X-Mailman-Version: 2.1.29
+> Precedence: list
+> List-Id: Discussion list for AMD gfx <amd-gfx.lists.freedesktop.org>
+> List-Archive: <https://lists.freedesktop.org/archives/amd-gfx>
+> List-Post: <mailto:amd-gfx@lists.freedesktop.org>
+> List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
+> List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
+>   <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+> Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
+> X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+> 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+> 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+> 	autolearn=unavailable autolearn_force=no version=4.0.1
+> X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+> 	aws-us-west-2-korg-listserv-alma10-1
+> 
+> Hi Bert,
+> 
+> Your patch also fixes a problem on normal, non-RT kernels that a lot of
+> people have started hitting on 7.3.9:
+> 
+> https://gitlab.freedesktop.org/drm/amd/-/issues/6307
+> 
+> Since commit 693c2e04e3f1 ("mm: kvmalloc: Bail if called with soft or hard
+> IRQs disabled"), kvzalloc() can't fall back to vmalloc inside
+> DC_FP_START(). So, when there's no free order-7 block, the phantom plane
+> allocation fails, and the driver panics right after.
+> 
+> I tested your patch on an RX 9070 XT with Fedora's 7.3.9. I split up every
+> free order-7 block in memory, then switched the refresh rate back and forth
+> for a minute. Without your patch, 24 allocations failed. With it, 13 fell
+> back to vmalloc and none failed.
+> 
+> Both runs also had a one-line fix for the panic itself, which I'm sending
+> separately. It stops the crash, but the allocation would still fail without
+> yours.
+> 
+> Tested-by: Cooper Morgan <ext-github@cwooper.dev>
+> 
+> It still applies to 7.3.10 and mainline. Alex, could this one get picked
+> up?
+> 
+> Thanks,
+> Cooper
 
-For the all series:
-
-Reviewed-by: Cristian Marussi <cristian.marussi@arm.com>
-
-and limited to the SMC/Mailbox hardware:
-
-Tested-by: Cristian Marussi <cristian.marussi@arm.com>
-
-Having said that, let's see what Sudeep thinks about this, BUT you
-should repost on -rc1 next week.
-
-Thanks,
-Cristian
