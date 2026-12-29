@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507539;
-	b=UQwUYiTne8AXyP3HXXOSRD2JjmK//Fd9qjkeKLiPeOScy55eXPI7RDJn1GzFfdicPWfX
-	 bMGSPf99KCUUMAT0PYPYXraHvGkE5bwBZXfyLa/WRhA73m3UvR+EGJmQYToB8FhwpN/AD
-	 mIt5RQ1ffzj4UO1CoUXcre2JUCqfkzWTelDQx+zmNj8eyIf5XuXCEKVTAfJg7voFQbg2e
-	 Fd1HNKLoL89SL+RBPC7PZv/GQRlQo3+81FxLKVDXVcQDpRb7XigJyElxo96piObe/1vmB
-	 hgf7WZJQfw8zUYo6gLCnxVEZFb3ZsIe/F7op3YxMt+W+I6B2LKnzBokJh1Pz6KKB+9w==
+	t=1798516410;
+	b=gHibfjKFs/q2id+uSPr5PEEy0R6++Eb+oP1KwUiAxeI9EHZwNAwNYousPFe9p7ywGzUT
+	 2K+TRXVFu9WNeJVImVGI5jErywh0n8fdGEE3hMy+cQmd/hqo2SeS2eyQuB1YDLGa1A1QG
+	 eTnWeQqFSCEOGAMFAU0eueGZSzADhFoilQYditBuYhnxMBcwZMT+bvBHfPyX0WTSJrHmJ
+	 JZJ4WOHF9iAC/qNMt4KRZXBHHxRsYvkwfFnTbpeuse9DqMKJJcYKewvXliDBn5J6A+aJL
+	 tn76HrFerq8wh96fbFX5xDM9Wn5GERpxcXjE+dubepndRDaxg+SofgGR8+4wkoJQC1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507539;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=l0KplT93TF84XvUGudcPzwZv0P/OvueOIbj1Nn0UWpI=;
-	b=xyn0Yz/HsI7L4o8I/zzazuTADpew/tAWsPWu+mHCMFJ5QFujzsasNTJEjl1iNxqvxJSc
-	 4ob9k3AMOgje+Idf2IXw/Mv+2ICzbUkz2+craGyZ/FeIbQWWeWJ/uNlqw5parGvE0gVYc
-	 TJm71YsGFO3NfuhoZf5W/bD8c7k1gpTeg5Fnj1bRA5OhnjDz5P/pMLZuAAJUHbnpbR8OH
-	 aVW0Zp+X4bC10MMKOV6HPGxjpdplHrviginQvoTsqsc09RgrpfGsoK1k3om8hXQRoVJaZ
-	 SQE4l1G9ZfryyXDinRi24CP0NStTjDi9hyhNN5jDtIjt8IB8/WBFo0fNPMVnwOc56MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516410;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=O8rI3iYAjsdDt5DdkC1oYSY8l3K/m6rECXtVZfrWhJk=;
+	b=ACyikueS9evBaxLBcdoqWa14uNsM/haucXxR9R+0YsD79aBbvJuVnrWtflzy6/7S3T9d
+	 1PFKxgihegSWGRxFYd5E1HMpfZN6t1S7+SIWRS2ZQERiMLVqphVp65chmYLRpsSCOpI+g
+	 JII17dZKovEMdB4QKlz8TkiPPbFZmcIxV0lLkiZIpnn6zydP1nVOzNcvZ0zN+5zDysIcM
+	 unYZ7odYJJmg/zRzvHPWDiFF8dHjFLFV1hh+NeFfL5Cvb8tB1MngoUe7o6xz57muhhGU4
+	 0pR04lXiJLhewT25H9yC3NjpnVslrgdj1bIlDGkEo1/ChMy2pGmhWDuh3QFctHou5Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGUXjkA4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLzB8JVd;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD63C606A31F;
-	Tue, 29 Dec 2026 01:25:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25838606A684
+	for <linux-rt-devel@lists.linux.dev>; Tue, 29 Dec 2026 03:53:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25838606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGUXjkA4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46A171F000DA;
-	Tue, 29 Dec 2026 01:25:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507539;
-	bh=l0KplT93TF84XvUGudcPzwZv0P/OvueOIbj1Nn0UWpI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RGUXjkA4QnAQAk884BX2AaQwlVAeEJpb4uTYpjBQ+j8LOApWMa3idJeNtN//CBZEq
-	 PwjIO+5+8VdU4N9KPxqOTwDS79LuXsl6i9k8h3mFGqRH5wQydykVhPzjmKNeICR6CU
-	 W4Ygz8BGYCxu9ih8fYiq7hd704f+vBHf53DuhXw3CGuDsmj299p0RKebrdfWPOB+7r
-	 5iHlsYG+BfFapzDV0gO7eCts+mecGjDvPKVEbKPj3rGPFtQcQo9xBbF6ywa7EPy/i4
-	 wCSeayj84eTBUdPUSUy2vsWpC6fK8SlRjTa8603ZIr3zKDuPmhXmHUiLKUFqPg5Bhd
-	 g9XEWZVET2bLQ==
-Message-ID: <sashiko-outbox-291034@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf 2/2] selftests/bpf: Test RCU grace periods during
- BPF_PROG_TEST_RUN
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SmlueXVhbiAoTHVrZSkgTHU=?= <t@luke.archi>, bpf@vger.kernel.org
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261229011511.24743-3-t@luke.archi>
-References: <20261229011511.24743-1-t@luke.archi>
- <20261229011511.24743-3-t@luke.archi>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLzB8JVd
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so53776465e9.0
+        for <linux-rt-devel@lists.linux.dev>; Mon, 28 Dec 2026 19:53:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798516408; x=1799121208; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=O8rI3iYAjsdDt5DdkC1oYSY8l3K/m6rECXtVZfrWhJk=;
+        b=gLzB8JVduve7lltBAPvnhx4HZi7F4zhWi+ra8CnaSjkupTOnK42Se9zm4MExb6nsVy
+         B3Bq4qBFU+/YdjdmFCsjRJ/UviPS14L9qCpN76DMBiKe8cwa6kafI7NZB1teuErdhHMX
+         95cdDsaIx2rSQZVK18XHUjKuThrN0Kzkhy7X3v4JKyOeTODCCiRxdvLZyINaG4IINT3D
+         +ZUMvH8OHJHFNbQgNpm+8Tvu6IPR7q/5usjSvKB3pYg9oDZc0PMWLTpbVMTNapvsq+UN
+         nKEhSkZaKbjhBKRBR3lReGTImlYo35KW24JBSBfjo+rF12tMADa30Iawpu4f6GWfsOPV
+         1dlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798516408; x=1799121208;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=O8rI3iYAjsdDt5DdkC1oYSY8l3K/m6rECXtVZfrWhJk=;
+        b=L1VUknEsZ+enptGi/SWfTX0W65y4syLIupMyQe+OGODFGU2ntdZv9ZVt8vR6Um/VVs
+         Os0leYCQoEFFLc/YAla88Qspy3y3TfbuzrVa+YvuTRf3xUEtEBh+k4FhQhVytvpF09fF
+         WkRIMFwqfDo/5x0/wH5cFV8H3psOjdHgRDhemoBB3oUoz6Sb3IlOkI3mjOtMRkLxWO9Q
+         rEtLcgNSFIkjMG0Nz91MbFTfVfY1vZPlKYO7f9r16hyCIHPUaoqHW6kl1Xg5HlW2uYGx
+         mDm02uUdvw577qflB4EVNgb4lvB5bfGxXmXh/K6L1c+OyWReUJreNi7LtOz7lcj+IMrj
+         sFlw==
+X-Forwarded-Encrypted: i=1; AL+hErFYgiRyJDDCxZ9m6LCETMpQRoWyQ5PJBAZ4dPfhHEzpJ4p84utKCdpCQXBjGfK6c/Q/yL0OKiZ07aPjkuxLwg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uH/dgJVd5fAuqPCMcw+WrLWoSzO/MeBObzdHMxfPduBZv50OGNa
+	0obyJNLEff1IRh4WsCJGw4bA8T2bWpHNaRb7Ty7niAfz33lO19T4zsOg
+X-Gm-Gg: AZFdTZenZX1iw7U/TNFOvmS5bKNSdybmcL0yIjflFjxR3FPrdja8aJSpTXl1xnuAQFd
+	asjcE7NexX/SeMCenlKUa15Pf9B7jjD9ZB477/KPBYNAdfzsaoxQegTMOIVTW1RAQoramg7boN0
+	aR9T/NoNV+XW+W2QWOb7Gm2abofi/tyNkOdF1DCvtULF4M8btRXjGKT9rUaUvNYYg73JhkjH0sD
+	3brXCeuCQsI8yZcpNOGIfnCc49PLngp/pUXH8VLXgFP0JMH6HRhcOV+1B5kw7sTYB1Vlp8B0HuV
+	YnsxjpotCwdzXke40s5DPslGi8EbBZqeG/ZpqrNP4gIf36OuXh764YP1N55iyRLKQDFJtZTZxl4
+	d5MIYZX5/EE2zWP6uR/3G41Jas4pqF3J0AB73y1ePxRd9I/9oZOC8eVXAZvRrPsJwk2b04L3oRn
+	hO70FVdmqkpgckIgRD49l/OomwaGy5G//OoGnFkQRFd5t/Bx2wxVkB96w7RzjROKH6PQT09qxw7
+	Pidlhlc5H4U9WDUaKANXiorhWAVy6R9VbXYsLjcljA2yXbG+XAo0EoYQ6L5fRQ4rcArDPuyTusm
+	aIAeXNACtMxViQU0VVt1cVXLycXP3YYo9icNuZ1bleB+n8iacPFwSkZNukfr7A9g/QW+zRxCtdk
+	E/w==
+X-Received: by 2002:a05:600d:82e6:b0:4bd:c422:c8aa with SMTP id 5b1f17b1804b1-4bdcf8bea79mr313029255e9.31.1798516408311;
+        Mon, 28 Dec 2026 19:53:28 -0800 (PST)
+Received: from [192.168.0.2] ([212.50.121.5])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad3e6esm554655275e9.2.2026.12.28.19.53.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 19:53:27 -0800 (PST)
+Message-ID: <f5c5fee3-d3ce-4821-9394-8a2634a559e0@gmail.com>
+Date: Tue, 29 Dec 2026 05:53:44 +0200
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -61,95 +93,59 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 01:25:38 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 26/33] MIPS: ath25: mark the AHB error interrupts
+ IRQF_NO_THREAD
+To: =?UTF-8?Q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, John Crispin <john@phrozen.org>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>, Huacai Chen <chenhuacai@kernel.org>,
+ Paolo Bonzini <pbonzini@redhat.com>, Paul Cercueil <paul@crapouillou.net>,
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+ Linus Walleij <linusw@kernel.org>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org,
+ linux-gpio@vger.kernel.org, kvm@vger.kernel.org,
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+ Gregory CLEMENT <gregory.clement@bootlin.com>,
+ =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>,
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ stable+noautosel@kernel.org, Sashiko <sashiko-bot@kernel.org>
+References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
+ <20261224-rt-mips-preempt-rt-v2-26-be8ce9341ef3@bootlin.com>
+Content-Language: en-US
+From: Sergey Ryazanov <ryazanov.s.a@gmail.com>
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-26-be8ce9341ef3@bootlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Low] selftests/bpf: multi-line comments violate BPF style in
-  prog_run_rcu.c
-- [Low] selftests/bpf: silent test__skip() without reason in
-  test_prog_run_rcu()
-- [Low] selftests/bpf: fixed cpu_set_t fails sched_getaffinity() over
-  1024 CPUs
-- [Low] selftests/bpf: test_prog_run_rcu() should use serial_test_
-  prefix
---
+On 12/24/26 20:45, Théo Lebrun wrote:
+> The AR2315 and AR5312 AHB error interrupts are requested from
+> arch_init_irq(), before kthreadd exists. With forced irq threading,
+> creating their irq threads dereferences a NULL kthreadd_task.
+> 
+> Request them with IRQF_NO_THREAD. Handlers only access registers, print
+> and restart the machine.
+> 
+> Fixes: 1753e74ed8fa ("MIPS: ath25: add interrupts handling routines")
+> Cc: <stable+noautosel@kernel.org> # MIPS doesn't support PREEMPT_RT yet
+> Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-281700@kernel.org/
+> Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 
-commit a43644cb2b7ef39c6e6c522b27d082fa0631c6f5
-Author: Jinyuan (Luke) Lu <t@luke.archi>
+Yep. After receiving the AHB error a system is effectively dead and 
+there is no more scheduling delay problem.
 
-selftests/bpf: Test RCU grace periods during BPF_PROG_TEST_RUN
-
-This commit adds a BPF selftest that runs two BPF_PROG_TEST_RUN loops on
-the same CPU and checks that 20 RCU grace periods finish within 5 seconds.
-
-> diff --git a/tools/testing/selftests/bpf/prog_tests/prog_run_rcu.c b/tool=
-s/testing/selftests/bpf/prog_tests/prog_run_rcu.c
-> new file mode 100644
-> index 0000000000000..a444f90ed03ee
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/prog_run_rcu.c
-> @@ -0,0 +1,125 @@
-
-[ ... ]
-
-> +/* Repeats until a signal arrives. The alarm is for the case that the pa=
-rent
-> + * is stuck waiting for RCU.
-> + */
-
-[Severity: Low]
-BPF code uses the modern multi-line comment style with the opening /* on
-its own line.  Both this comment and the one above test_prog_run_rcu()
-start text on the same line as /*.
-
-[ ... ]
-
-> +void test_prog_run_rcu(void)
-
-[Severity: Low]
-Should this be serial_test_prog_run_rcu() so test_progs -j runs it in the
-serial phase?
-
-This test pins two runners to one CPU in bpf_prog_test_run_opts() while
-enforcing a 5-second budget on 20 global kern_sync_rcu() grace periods.
-Under test_progs -j on a small VM, parallel workers can delay those waits
-past the budget or suffer from the saturated CPU.
-
-[ ... ]
-
-> +	cpu_set_t cpus;
-> +	__u64 start;
-> +
-> +	/* membarrier() does not wait for RCU on one CPU or with nohz_full. */
-> +	if (!ASSERT_OK(sched_getaffinity(0, sizeof(cpus), &cpus), "getaffinity"=
-))
-> +		return;
-
-[Severity: Low]
-Will sched_getaffinity() fail with EINVAL on systems with more than 1024
-possible CPUs?
-
-sys_sched_getaffinity() rejects masks smaller than nr_cpu_ids bits with
--EINVAL, and the loop below also assumes CPU_SETSIZE as the upper bound.
-Allocating the mask with CPU_ALLOC() and CPU_ALLOC_SIZE() using
-libbpf_num_possible_cpus() avoids failing the test on large systems.
-
-> +	err =3D kern_sync_rcu();
-> +	if (CPU_COUNT(&cpus) < 2 || (err && (errno =3D=3D EINVAL || errno =3D=
-=3D ENOSYS))) {
-> +		test__skip();
-> +		return;
-> +	}
-
-[Severity: Low]
-Should this log which prerequisite was missing before calling
-test__skip()?
-
-test__skip() does not print a message on its own, and this check collapses
-three different reasons (fewer than 2 CPUs, EINVAL under nohz_full, and
-ENOSYS without CONFIG_MEMBARRIER) into a silent skip.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229011511.2474=
-3-1-t@luke.archi?part=3D2
+Reviewed-by: Sergey Ryazanov <ryazanov.s.a@gmail.com>
