@@ -1,56 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798706135;
-	b=HMrd4rbA+7Lj/vgCOUw+LFkGuBSQJoSSaPadMS1EekitLDf4IAEocfvgPTwsvYWJGfmf
-	 wNFAd4fzO+kRKeFmCccNdlJ+Y0cPAGhy9ZCqHoMGT2iIeMy//rlUeMYphcP7PIoiaF5K+
-	 d9wHycrlaZC5EYP8vvfZfnJHTw9mC3Tbwt6bgPFa3mf47Q+1ApUcoBmaTqRnV2vZ8QraD
-	 Dy37V8xhZ14JYEwmb0gDlfB45SsFtwWTMtF5URIrCLiN1vZ6EbT/zWK+54DLh3epKCC45
-	 MvNxCi3KG/1ARPpSRSy881yIKhTdJObage6eD6m5XTAMac6yjLOBDbX8i3TOz1rwwXA==
+	t=1798740459;
+	b=d+SIkiZdTQ/xz5Vb7Ym9QtVClnWPEOh9kcACWcNLEVEZIsirWHpMMnfXU2ePqoBNM0yN
+	 N9Sazfe66qIMaX3kiMGg42whbn4+/DzNlPfO9XNOZUCC1xerPawXOakamwe/kUj5+OvT/
+	 NGaLWIXAoTxoACqV6kMPpEVx+Kb3G5ICKf0uDPc9jTDyHp5RILKAV2nhfa6n4vR2/5iRO
+	 5o1kKTr9KFsmE910fDAdBQMU2UnVQXEO7LN8AV3M4cE5OE6prqttrQGq9G8RECWZMalCI
+	 yVFIkAXX8U484fET7KaGt7eJ3/eAPC3EXH0niRaJTjrRe6Xu7F1MKy/XISJnPSRzk8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706135;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=S99oPyu8zTDwnZNkZll22T+v4l84LQ7YkByVhjQ34t8=;
-	b=gZtONliPLbeo705HoVANiChEcqsp8m4qHdnOA0Yqua+irL8+lIBfrWqucWFvkrER/huS
-	 aHUF8N4tpguipA4UP1fEURVOi1v9mWoZROi5N4gPFg4uILWsyrLB0igBeDULOOngEpKiL
-	 V2n+ycYLal78B4/huZISEjCe7qHsS1oiULNzyYjiOstXC3unxE8jBGL3dPFtU/Mn8/t++
-	 RWNUUH0sHO1ovOghjeBalBUI0LtD9SCqW42NUYcB7hA63ob4XfTIzT4bC6oXwfuCG+cQh
-	 +g/+JIUM83br6psnIFfz7zZ36VfLdp2iC4CyV+hSAFsiCKMLgm3pevoF8f0tSlagd+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798740459;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=rJBvtKPfNliqbrQdjY0hoh+aGR/vn5rTBZZx1sZutos=;
+	b=GkqHQoOtFo6oS1OKYchHveVde7VdQcWUVWflP/4HuOEXJIUVzWnOzn6ZFQA3ygLkVPiV
+	 0vNBiwnRKe002ycqg7Xez60V9EASOUfQgWR+dX5RF9H7tU58KOREoxowSQnYljLZzBJka
+	 zQsyy2niDqOITDvDfTSNco8DrvSGYirk8yIHEVL2aFL+ciivd9sMleFZyDAwdShSzgwII
+	 KupHYSUSnEKXju1eNJ0N3/++d+8D849jRe0ZJDx1VHDEmwbPev9diKM92HHoEtsdMNXLA
+	 c8rbHRa/jCdLIxMRfWPqUAr7co8bH6ThONw3TNzvOyyG3A4GwiLmy65kQpiunC8MIuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0rBjAM5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=crapouillou.net;
+	spf=pass smtp.mailfrom=crapouillou.net;
+	dkim=pass header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=xxuFU27u;
+	arc=none smtp.remote-ip=185.119.170.32
+Received: from aposti.net (aposti.net [185.119.170.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 504CC606A68F;
-	Thu, 31 Dec 2026 08:35:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1ECA606A31F
+	for <linux-rt-devel@lists.linux.dev>; Thu, 31 Dec 2026 18:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1ECA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0rBjAM5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B925C1F000DB;
-	Thu, 31 Dec 2026 08:35:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798706135;
-	bh=S99oPyu8zTDwnZNkZll22T+v4l84LQ7YkByVhjQ34t8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B0rBjAM5y2p5RWtYxVhq1T2aLHZPJ4GSTng31v3m2zd+a9dybMg0OTmhTheZyYR3H
-	 CuiuMMtlJywwWzzM70gPhe91w8eP5J+z2JmsAhW5ve2jppJmpJucSOqZD3IpTniTKy
-	 fTNsP77jWFhRJU33QBeVKIDsdeyQZ5LnQkowUFM7t39oBQD8AIsbzGqmZn0neulD/U
-	 QEF5aRhNMaUvKnUFMQ9Ek18lSqwLnQJLQuG/Jb0NyL8UrDgY1s8Q6uqtsYLrviBeiO
-	 IkMosBtCIlXXlV1VCTTXVu6Ui9mMxp5i/qFIvs5Gmi/l1PvozdXoJFDivmIhk3lwDm
-	 es8uNB7dzDdSA==
-Message-ID: <sashiko-outbox-293737@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v11 2/2] net: stmmac: fix MAC safety IRQ storm
- before handler registration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261230-stmmac-safety-fixes-v11-2-d6d144db9c69@oss.qualcomm.com>
-References: <20261230-stmmac-safety-fixes-v11-0-d6d144db9c69@oss.qualcomm.com>
- <20261230-stmmac-safety-fixes-v11-2-d6d144db9c69@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (1024-bit key) header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=xxuFU27u
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crapouillou.net;
+	s=mail; t=1798740447;
+	bh=rJBvtKPfNliqbrQdjY0hoh+aGR/vn5rTBZZx1sZutos=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=xxuFU27ugeKHEgNI3PesTVH5ZucyQPaobHZqpxluEs4MmT4Y+BTP/Ra59X1TrkGQN
+	 HhM0ltCzQ6m6759DuCdGOwIIPP0Xwb37pr7PLMJFtZyRYpHmiAKqDfsKeZ1hFrdtmt
+	 +er5xwnkMJn/wpVQy9AjMTE1tjjOZkdJKRbKvxY8=
+Message-ID: <5ee553db5681163417aeaa7b93f5c0131a76f1e1.camel@crapouillou.net>
+Subject: Re: [PATCH v2 13/33] pinctrl: ingenic: Use a raw spinlock for GPIO
+ interrupt registers
+From: Paul Cercueil <paul@crapouillou.net>
+To: =?ISO-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>, Thomas
+ Bogendoerfer <tsbogend@alpha.franken.de>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams	 <clrkwllms@kernel.org>, Steven
+ Rostedt <rostedt@goodmis.org>, Peter Zijlstra	 <peterz@infradead.org>, Ingo
+ Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland	 <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,  Jiri Olsa
+ <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
+ <adrian.hunter@intel.com>,  James Clark <james.clark@linaro.org>, Florian
+ Fainelli <florian.fainelli@broadcom.com>, Broadcom internal kernel review
+ list <bcm-kernel-feedback-list@broadcom.com>, John Crispin
+ <john@phrozen.org>, Jiaxun Yang <jiaxun.yang@flygoat.com>,  Huacai Chen
+ <chenhuacai@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, Thomas
+ Gleixner <tglx@kernel.org>,  Radu Rendec <radu@rendec.net>, Linus Walleij
+ <linusw@kernel.org>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, kvm@vger.kernel.org, Vladimir Kondratiev	
+ <vladimir.kondratiev@mobileye.com>, Gregory CLEMENT	
+ <gregory.clement@bootlin.com>, =?ISO-8859-1?Q?Beno=EEt?= Monin	
+ <benoit.monin@bootlin.com>, Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Florian Fainelli
+ <f.fainelli@gmail.com>
+Date: Thu, 31 Dec 2026 19:07:20 +0100
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-13-be8ce9341ef3@bootlin.com>
+References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
+	 <20261224-rt-mips-preempt-rt-v2-13-be8ce9341ef3@bootlin.com>
+Autocrypt: addr=paul@crapouillou.net; prefer-encrypt=mutual;
+ keydata=mQENBF0KhcEBCADkfmrzdTOp/gFOMQX0QwKE2WgeCJiHPWkpEuPH81/HB2dpjPZNW03ZM
+ LQfECbbaEkdbN4YnPfXgcc1uBe5mwOAPV1MBlaZcEt4M67iYQwSNrP7maPS3IaQJ18ES8JJ5Uf5Uz
+ FZaUawgH+oipYGW+v31cX6L3k+dGsPRM0Pyo0sQt52fsopNPZ9iag0iY7dGNuKenaEqkYNjwEgTtN
+ z8dt6s3hMpHIKZFL3OhAGi88wF/21isv0zkF4J0wlf9gYUTEEY3Eulx80PTVqGIcHZzfavlWIdzhe
+ +rxHTDGVwseR2Y1WjgFGQ2F+vXetAB8NEeygXee+i9nY5qt9c07m8mzjABEBAAG0JFBhdWwgQ2VyY
+ 3VlaWwgPHBhdWxAY3JhcG91aWxsb3UubmV0PokBTgQTAQoAOBYhBNdHYd8OeCBwpMuVxnPua9InSr
+ 1BBQJdCoXBAhsDBQsJCAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJEHPua9InSr1BgvIH/0kLyrI3V0f
+ 33a6D3BJwc1grbygPVYGuC5l5eMnAI+rDmLR19E2yvibRpgUc87NmPEQPpbbtAZt8On/2WZoE5OIP
+ dlId/AHNpdgAtGXo0ZX4LGeVPjxjdkbrKVHxbcdcnY+zzaFglpbVSvp76pxqgVg8PgxkAAeeJV+ET
+ 4t0823Gz2HzCL/6JZhvKAEtHVulOWoBh368SYdolp1TSfORWmHzvQiCCCA+j0cMkYVGzIQzEQhX7U
+ rf9N/nhU5/SGLFEi9DcBfXoGzhyQyLXflhJtKm3XGB1K/pPulbKaPcKAl6rIDWPuFpHkSbmZ9r4KF
+ lBwgAhlGy6nqP7O3u7q23hRU=
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
@@ -61,194 +95,50 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 08:35:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] net: stmmac: XDP reload cycles safety IRQs and races with
-  mac_link_up()
-- [Medium] net: stmmac: stmmac_xdp_open() carrier_on leaves safety
-  checkers off
-- [Medium] net: stmmac: unsynchronized safety status drain races with
-  safety ISR
-- [Medium] net: stmmac: dwxgmac3_safety_feat_config() omits DCACHE ECC
-  disable bit
---
+Hi Th=C3=A9o,
 
-commit ad0e5aeee966b15d10dec74acd205b122cf98835
-Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Le jeudi 24 d=C3=A9cembre 2026 =C3=A0 19:45 +0100, Th=C3=A9o Lebrun a =C3=
+=A9crit=C2=A0:
+> From: Florian Fainelli <f.fainelli@gmail.com>
+>=20
+> With PREEMPT_RT and lockdep on the CI20, setting the GPIO interrupt
+> type reports an invalid wait context. __setup_irq() holds the raw
+> IRQ descriptor lock when ingenic_gpio_irq_set_type() reads the pin
+> state. The MMIO regmap then tries to acquire a sleeping spinlock.
+>=20
+> The GPIO mask, acknowledge and interrupt dispatch paths also access
+> the register map in atomic context. Use a raw spinlock so these
+> operations remain safe with forced interrupt threading.
+>=20
+> OpenAI Codex identified the lock nesting from the CI20 boot trace,
+> prepared the fix and tested it on the board.
+>=20
+> Fixes: e72394e2ea19 ("pinctrl: ingenic: Merge GPIO functionality")
+> Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-net: stmmac: fix MAC safety IRQ storm before handler registration
+Reviewed-by: Paul Cercueil <paul@crapouillou.net>
 
-This commit disables and drains the FuSa safety checkers during
-stmmac_hw_setup() and stmmac_mac_link_down(), re-enabling them in
-stmmac_mac_link_up(), and moves phylink_start() in __stmmac_open() after
-IRQ registration.
+Cheers,
+-Paul
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net=
-/ethernet/stmicro/stmmac/dwxgmac2.h
-> index 0107c15e1d390..c1db3f34b862f 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> @@ -279,6 +279,14 @@
->  #define XGMAC_ADDR			GENMASK(9, 0)
->  #define XGMAC_MTL_RXP_IACC_DATA		0x000010b4
->  #define XGMAC_MTL_ECC_CONTROL		0x000010c0
-> +#define XGMAC_MTL_ECC_CONTROL_MTXED	BIT(0)   /* MTL Tx FIFO ECC Checker =
-Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MRXED	BIT(1)   /* MTL Rx FIFO ECC Checker =
-Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MGCLED	BIT(2)   /* MTL GCL ECC Checker Dis=
-able */
-> +#define XGMAC_MTL_ECC_CONTROL_MRXPED	BIT(3)   /* MTL Rx Parser ECC Check=
-er Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_TSOED	BIT(4)   /* TSO Memory ECC Checker D=
-isable */
-> +/* BIT(5) is reserved */
-> +#define XGMAC_MTL_ECC_CONTROL_HDMAED	BIT(6)   /* HDMA ECC Checker Disabl=
-e */
-> +#define XGMAC_MTL_ECC_CONTROL_RXFED	BIT(16)  /* MAC RXF Memory ECC Check=
-er Disable */
->  #define XGMAC_MTL_SAFETY_INT_STATUS	0x000010c4
-
-[Severity: Medium]
-Does leaving BIT(5) unset in XGMAC_MTL_ECC_CONTROL leave the DMA Descriptor
-Cache (DCACHE) ECC checker enabled on DWXGMAC3 cores synthesized with it?
-
-dwxgmac3_safety_feat_config() enables XGMAC_DCEIE alongside XGMAC_TCEIE in
-XGMAC_DMA_ECC_INT_ENABLE, and dwxgmac3_dma_errors[] decodes uncorrectable
-and address-mismatch DCACHE errors (DAMS, DUES) right after TSO errors.
-Because clearing XGMAC_DMA_ECC_INT_ENABLE only masks correctable errors,
-uncorrectable DCACHE faults can keep asserting the safety IRQ during
-stmmac_hw_setup() and while the link is down, defeating the IRQ-storm fix.
-
-Synopsys coreConsultant databooks mark control bits for unsynthesized
-memories as reserved, so it may be worth checking whether BIT(5) (or
-another bit) disables the DCACHE ECC checker on DCACHE-enabled cores.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
-net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 725479c0fdc67..02d9616b544d4 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-
-[ ... ]
-
->  static void stmmac_mac_link_down(struct phylink_config *config,
->  				 unsigned int mode, phy_interface_t interface)
->  {
->  	struct stmmac_priv *priv =3D netdev_priv(to_net_dev(config->dev));
-> =20
->  	stmmac_mac_set(priv, priv->ioaddr, false);
-> +
-> +	stmmac_safety_feat_configuration(priv, false);
-> +
->  	if (priv->dma_cap.eee)
->  		stmmac_set_eee_pls(priv, priv->hw, false);
-
-[Severity: Medium]
-Can the W1C safety status drain in stmmac_safety_feat_configuration() race
-with the safety interrupt handler while safety IRQs are still active?
-
-stmmac_mac_link_down() (as well as stmmac_mac_link_up() when
-plat->safety_feat_cfg is non-NULL, and stmmac_resume() -> stmmac_hw_setup())
-drains the detail W1C status registers in dwmac5_safety_feat_config() and
-dwxgmac3_safety_feat_config() without a lock shared with the safety ISR or
-a synchronize_irq() barrier:
-
-CPU0 (workqueue/process)          CPU1 (<hardirq>)
-stmmac_mac_link_down()            stmmac_safety_interrupt()
-  stmmac_safety_feat_config()       stmmac_safety_feat_irq_status()
-                                      mtl =3D readl(MTL_SAFETY_INT_STATUS)
-    val =3D readl(MTL_ECC_INT_STATUS)
-    writel(val, MTL_ECC_INT_STATUS) <-- clears detail status
-                                      handle_mtl_err()
-                                        reads 0 (no log, no sstats)
-                                      ret |=3D !corr
-                                      stmmac_global_err() <-- unlogged reset
-
-When this happens during __stmmac_release() -> phylink_stop() ->
-stmmac_mac_link_down() (before stmmac_free_irq()), stmmac_reset_subtask()
-runs after rtnl_unlock() and calls dev_close() and dev_open() without
-checking netif_running(), unexpectedly reopening a closed interface.
-
-If CPU0 drains a latched uncorrectable fault before a pending ISR reads the
-summary register, the fault is silently dropped without logging, sstats
-accounting, or recovery.  Without synchronize_irq(), an in-flight safety
-ISR can also keep running after stmmac_mac_link_down() returns while
-stmmac_suspend() proceeds to clock or power gating.
-
-Serializing safety register accesses with an IRQ-safe spinlock shared with
-the safety ISR and synchronizing the safety IRQ before power-down would
-avoid these races.
-
-> @@ -1190,6 +1218,8 @@ static void stmmac_mac_link_up(struct phylink_confi=
-g *config,
->  				   phy_modes(interface), speed, ERR_PTR(ret));
->  	}
-> =20
-> +	stmmac_safety_feat_configuration(priv, true);
-> +
->  	stmmac_mac_set(priv, priv->ioaddr, true);
->  	if (priv->dma_cap.eee)
->  		stmmac_set_eee_pls(priv, priv->hw, true);
-
-[Severity: Medium]
-Can stmmac_mac_link_up() re-enable the safety checkers while
-stmmac_xdp_set_prog() has unregistered the safety IRQs?
-
-stmmac_xdp_set_prog() cycles stmmac_xdp_release() and stmmac_xdp_open()
-under rtnl_lock() without stopping phylink, while phylink_resolve() runs
-stmmac_mac_link_up() asynchronously without rtnl_lock():
-
-CPU0 (rtnl_lock)                  CPU1 (phylink_resolve)
-stmmac_xdp_set_prog()
-  stmmac_xdp_release()
-    stmmac_free_irq()
-    netif_carrier_off(dev)
-                                  stmmac_mac_link_up()
-                                    stmmac_safety_feat_configuration(...,
-                                                                     true)
-                                      <-- arms checkers without safety IRQ
-  stmmac_xdp_open()
-    stmmac_request_irq()          <-- safety IRQ can storm immediately
-
-As noted in the commit message, stmmac_xdp_release() also already frees the
-safety IRQs without disabling active checkers when the link is up, and
-stmmac_xdp_open() re-requests them without masking or draining latched
-status first.
-
-[ ... ]
-
-> @@ -3798,8 +3811,10 @@ static int stmmac_hw_setup(struct net_device *dev)
->  			goto clk_unblock;
->  	}
-> =20
-> -	/* Initialize Safety Features */
-> -	stmmac_safety_feat_configuration(priv);
-> +	/* Disable and drain FuSa HW before IRQ registration to prevent
-> +	 * a default-enabled safety IRQ storm during request_irq().
-> +	 */
-> +	stmmac_safety_feat_configuration(priv, false);
-> =20
->  	ret =3D stmmac_rx_ipc(priv, priv->hw);
-
-[Severity: Medium]
-Does disabling safety features in stmmac_hw_setup() cause a regression where
-all FuSa checkers stay permanently disabled after an XDP program is attached
-or detached while the link is down?
-
-With stmmac_mac_link_up() now the sole place that enables safety checkers,
-attaching or detaching an XDP program on a running interface while the
-physical link is down runs stmmac_xdp_open(), which unconditionally calls
-netif_carrier_on(dev).  When the physical link later comes up,
-phylink_resolve() checks phylink_link_is_up() (which reads
-netif_carrier_ok(pl->netdev)), sees cur_link_state already true, and skips
-stmmac_mac_link_up(), leaving all safety checkers off until a later
-link-down/link-up transition.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-stmmac-saf=
-ety-fixes-v11-0-d6d144db9c69@oss.qualcomm.com?part=3D2
+> ---
+> =C2=A0drivers/pinctrl/pinctrl-ingenic.c | 1 +
+> =C2=A01 file changed, 1 insertion(+)
+>=20
+> diff --git a/drivers/pinctrl/pinctrl-ingenic.c
+> b/drivers/pinctrl/pinctrl-ingenic.c
+> index e2c3ac8c1242..fbb9975db400 100644
+> --- a/drivers/pinctrl/pinctrl-ingenic.c
+> +++ b/drivers/pinctrl/pinctrl-ingenic.c
+> @@ -4389,6 +4389,7 @@ static const struct regmap_config
+> ingenic_pinctrl_regmap_config =3D {
+> =C2=A0=09.reg_bits =3D 32,
+> =C2=A0=09.val_bits =3D 32,
+> =C2=A0=09.reg_stride =3D 4,
+> +=09.use_raw_spinlock =3D true,
+> =C2=A0};
+> =C2=A0
+> =C2=A0static const struct of_device_id ingenic_gpio_of_matches[]
+> __initconst =3D {
