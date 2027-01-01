@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798768975;
-	b=xHxvUqrLAGDXGaL2YR/o2oYlGRvSs3umA3gRyUNRKt6h8iYIFkyuaLUZRG2ktUNqHlrK
-	 zVK6sjqdsUCxiFb7LVBAS2jzvuDFLow7fbNISwovQ+5UJo9DzKbuKJnbEfcwiXtWTqETB
-	 uR8iSDv+Al+gmO9a+i5Jglkn3Cko2q3roY/Yp3jBJ7wtSofk6XAllgBUvfTDVxXc5+32c
-	 oxXEL+Hzi9FGm0RFU8PRN04k0ixgurWq9Tk6U8n8mZ6hue4ZS7dTCSI44VX/m4dEipshC
-	 6EbXCj+GIcfvE2o/JWrRx0HwMU4ogP0Ba88rtrnqUnEGOtUHhlDdLgDp/8CtNve8mag==
+	t=1798843714;
+	b=seZ+Mlvm7ssjvSV/aJl1DiVJ2DG/sL31Qw05dlkE1HAD7QaMTbrJ0ZNjQ8wmp2dfYk6z
+	 Dp53GmgrDjOtRm6rCiaxTmCn1xzczmm185uGnQ12vT6uhu/Zpw48tHofwKcLzJg8gx81Z
+	 oputCqm9lRq7dvrdkCf5YO9O9PX/mf+H8v8CePJqgSHuLj6aNRDnSP5JaqAf0IeEUlr75
+	 IOL+38qQzKUrhJHT8Z3bdf0a6s4gCcb8zonusdmiouw/9UWAyVYm0yYe+0GDZBjWHHt2n
+	 kjE/w3duaZTUuAPYCD0othQH5f7KP0fHx1bTQ1FRo1F8trDXsb1E4JAjqei6Vujdubw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798768975;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=/UHd0LhWrrf+hBQsR/3Q9TOxQyaD6TyQgY7/1A5J8aE=;
-	b=0fXywag2Bp9YxhhyDC8A+IupDf1L8ZVCUfrBnf50M67ShP66snwVYTSXujsRacVtsTFR
-	 eBcR3zqe5S1Ekx1s/X/weKMpaOhfoVn/1mqwP9jOG3R77UwFWmGSJ/Ynq6k3mGsyWfjuA
-	 tIO6aQ6l/jhcbKXXa0Fa/ce7JARATQ70KJfqi3kNamlZgtjQvgZDB26JXRdvhRuKXHvj7
-	 EoYh1WANmv9Ca8D4ldqqgIQEF+gjdECt2nP9bDt7wa1CmTeQWPylbxhpSP3VXQ6KXXx89
-	 NzvyaTkRvgvMeQinh6TNm8qZfIMgggsbf5ract3vmftF62MU9g7xVzsGWYztF5kfy3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798843714;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=sNaqmwnYLrlyVRbforkafhNXd563waG1S2t7Ek1E2Ss=;
+	b=miPTG20PCUkjn5jWyr63aDy0o7fLVL7xrPp5QiUKbSbfXfbcEYHQQuQltR5OgPKhgqSY
+	 vwVnDU+NiGEjQfzJAjMbZD2zo9hE9BbMmstPWitpnrGmrykekQyB1i9EDbnZIj5l1q9RQ
+	 MlnyOYu9pjtPDuyT8UgGEa2rdcbEAOSV0uKMNK7ELgcRkKzD1MhwZuMKjPTzfB++T+mLg
+	 eLohtjHNoiBY0GH1ARrWoc5JeSd1ZymdkJcfLuQOmnb13Usrg0nfqyN0AlW+4eJu7aYdf
+	 D/Ll0KaebK9oHJQolzwBUQPwMOIuLfcSsboxj+cpuPg4GPR5lM91jtX+ggdmJ2r+c6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXVGHXj2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ci3dT/31";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E6F606A683;
-	Fri,  1 Jan 2027 02:02:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38AD1606A31F;
+	Fri,  1 Jan 2027 22:48:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXVGHXj2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EF691F000C4;
-	Fri,  1 Jan 2027 02:02:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ci3dT/31
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB9721F000C4;
+	Fri,  1 Jan 2027 22:48:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798768975;
-	bh=/UHd0LhWrrf+hBQsR/3Q9TOxQyaD6TyQgY7/1A5J8aE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fXVGHXj2fNpBBZ135gNTgSMyZAs3kJ63+df52VHHQgofNFc5izaapEVckp4F5S5Ny
-	 gtxDrJfrDKRMu/i4jApQqVS1gUlkUIPuOLvYf2T4zINZREMRL5Y9BliWTME9B0RWNs
-	 m5SaOuUIp87W1U9Yo2vDBeLXrMq0wzSL87nFy6c6pjNtSL42r4DvLk/+jLfdKkpTaX
-	 m5F2mI64uxtbCgKALJqzu0UouqHcdUcYTi4NmwfAMM4OrRfhjuwN4cNGAgSyTYVSdw
-	 yEieZd3hTaMLZX7O1H8K9Yu9EcFNzl7bu8rrV/fupfvWdwWDk6BGCjmsyp5jKU3/99
-	 3gVX2XNCnmFrw==
-Subject:
- Re: [PATCH net v2] net: count qdisc transmits in the tunnel recursion level
-From: netdev-bot+sashiko@kernel.org
-To: sbfmt06@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, dsahern@kernel.org, idosch@nvidia.com,
- andrew+netdev@lunn.ch, horms@kernel.org, bigeasy@linutronix.de,
- linux-rt-devel@lists.linux.dev, netdev@vger.kernel.org,
- stable@vger.kernel.org
-Date: Fri, 01 Jan 2027 02:02:53 +0000
-Message-ID: <179876897398.2435140.13794463831962341211@kernel.org>
-In-Reply-To: <20261229140131.731-1-sbfmt06@gmail.com>
-References: <20261229140131.731-1-sbfmt06@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1798843713;
+	bh=sNaqmwnYLrlyVRbforkafhNXd563waG1S2t7Ek1E2Ss=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ci3dT/31gBldEztLR9+JmuLxNgG7rAx/9aGtJiPtQa0sQpz6Odk1v4OXvZrkkKnf+
+	 msLiSEcTBdLuarNpLsKDNM9BOgPyeL63PCRY0DRlRy8IdmPEyNyBhZPcUviPcCAktV
+	 yucK43JQWH7ji+RD6NzurmdCOjDZ1dzTg7xyTMDIC5u2KBxSk8itrZgj6NgmzKfZpL
+	 uJ4AJaflzytRGeYj9rYkVYYnEAy4cCOMEZCiVg5tfOQkQ4+xa6qmj8zgtb8MP/TY0d
+	 jPKvOakTeYam8IDqyNecseiwc3RGv4H+KJUmGe7NjD/Cm7CXE/HIcdR88Rr33fYVpN
+	 yoOwnfw1HtoXQ==
+Message-ID: <sashiko-outbox-295071@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v3] net: apply the xmit recursion limit to devices
+ with a qdisc
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Minjun Choi" <sbfmt06@gmail.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261231224818.317-1-sbfmt06@gmail.com>
+References: <20261231224818.317-1-sbfmt06@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rt-devel@lists.linux.dev
 List-Id: <linux-rt-devel.lists.linux.dev>
 List-Post: <mailto:linux-rt-devel@lists.linux.dev>
@@ -65,203 +60,57 @@ List-Unsubscribe: <mailto:linux-rt-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-rt-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Date: Fri, 01 Jan 2027 22:48:33 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 1 · Low: 3 (1)
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-New issues:
-- [Medium] The nest level belongs to the CPU (or, on PREEMPT_RT, the
-  task) that runs the qdisc, not to the packet.
-- [Low] The permanent changelog under-reports the behaviour change.
-- [Low] The commit message says net_tx_action() also counts the device
-  'so that the limit does not depend on where the qdisc runs'.
-- [Low] The documentation and diagnostics attached to the tunnel
-  recursion check no longer match what it measures.
-
-Pre-existing issues:
-- [Low] This problem wasn't introduced by this patch, but the comment
-  above IP_TUNNEL_RECURSION_LIMIT (include/net/ip_tunnels.h:30-34) says…
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: pptp_xmit() lacks dev_xmit_nest accounting around
+  ip_local_out()
 --
 
-net: count qdisc transmits in the tunnel recursion level
+commit 17f9e493cca06d6ca5ec3a1221eecaaca9e491b7
+Author: Minjun Choi <sbfmt06@gmail.com>
 
-This commit adds a qdisc_nest counter that is raised around __dev_xmit_skb()
-in __dev_queue_xmit() and around qdisc_run() in net_tx_action(). The tunnel
-recursion checks in iptunnel_xmit() and ip6tunnel_xmit() now use the sum of
-this counter and the existing recursion counter, so that stacked devices with
-a qdisc can no longer overflow the stack before the tunnel limit is reached.
+net: apply the xmit recursion limit to devices with a qdisc
 
-> net_tx_action() starts on another stack, but count the device there as
-> well, so that the limit does not depend on where the qdisc runs.
+This commit adds a second per-CPU nesting counter for qdisc-backed lltx
+drivers, redirects, IPsec, socket-based tunnels, and ingress bridges, and
+enforces the combined recursion limit before qdisc enqueue as well.
 
-[Severity: Low]
-Is this statement accurate for a chain of devices?
-
-When a qdisc in the middle of a tunnel chain runs from net_tx_action() in
-net/core/dev.c, the levels accumulated above it are gone and counting
-restarts at one.
-
-With four nested gretap devices and direct qdisc runs, the tunnel checks see
-levels 1, 3, 5 and 7, so the fourth tunnel drops the packet.
-
-If __qdisc_run() exhausts its quota on the second device and calls
-__netif_schedule(), that qdisc runs from net_tx_action() instead. The second,
-third and fourth tunnels then see 1, 3 and 5, and the packet passes.
-
-The stack is still safe in that case, but could the changelog say that the
-limit applies per execution stack?
-
-> A tunnel device with a qdisc now counts like one without. So three gretap
-> devices with their default qdisc can be nested, like three without a qdisc.
-> So far, it was six.
-
-[Severity: Low]
-Should this paragraph also cover tunnels with other qdisc devices in between?
-
-With the new check in iptunnel_xmit() and ip6tunnel_xmit(), setups with fewer
-than four tunnels are affected too:
-
-  - one VLAN with a qdisc between gretap devices with their default qdisc:
-    the tunnel checks see 1, 4 and 7, so the third tunnel drops the packet
-
-  - three VLANs with a qdisc between two gretap devices: the second tunnel
-    sees 6 and drops the packet
-
-Before this patch the qdisc devices were not counted, so these packets passed.
-
-This is described only below the '---' line ("or fewer with other devices with
-a qdisc in between, worked so far and are dropped now"), as is the added
-per-CPU increment and decrement on each qdisc transmit. That text is discarded
-when the patch is applied, and the patch is tagged for stable.
-
-Could both notes be moved into the commit message?
-
-> diff --git a/net/core/dev.c b/net/core/dev.c
-> index c28fc8e415edb..087eb14a5c770 100644
-> --- a/net/core/dev.c
-> +++ b/net/core/dev.c
-> @@ -5069,7 +5069,12 @@ int __dev_queue_xmit(struct sk_buff *skb, struct net_device *sb_dev)
->  
->  	trace_net_dev_queue(skb);
->  	if (q->enqueue) {
-> +		/* The qdisc may call the driver directly. Count this level, so
-> +		 * that tunnels stacked below see how deep they really are.
-> +		 */
-> +		dev_xmit_qdisc_nest_inc();
->  		rc = __dev_xmit_skb(skb, q, dev, txq);
-> +		dev_xmit_qdisc_nest_dec();
->  		goto out;
+> diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
+> index aec84c8893b6b..a321c87a8af09 100644
+> --- a/net/l2tp/l2tp_core.c
+> +++ b/net/l2tp/l2tp_core.c
+> @@ -1328,7 +1328,9 @@ static int l2tp_xmit_core(struct l2tp_session *sess=
+ion, struct sk_buff *skb, uns
+>  		break;
 >  	}
+> =20
+> +	dev_xmit_nest_inc();
+>  	ret =3D l2tp_xmit_queue(tunnel, skb, &inet->cork.fl);
+> +	dev_xmit_nest_dec();
+> =20
+>  out_unlock:
+>  	spin_unlock(&sk->sk_lock.slock);
 
 [Severity: Medium]
-Can this drop packets from an unrelated, shallow sender that shares the qdisc?
+Should pptp_xmit() in drivers/net/ppp/pptp.c also wrap ip_local_out() with
+dev_xmit_nest_inc() and dev_xmit_nest_dec()?
 
-The nest level belongs to the CPU (or the task on PREEMPT_RT) that runs the
-qdisc, not to the packet. __dev_xmit_skb() can reach __qdisc_run() in
-net/sched/sch_generic.c, which also transmits packets queued by other CPUs:
+The commit message lists PPTP among tunnels without a recursion limit and
+assumes tunnels other than L2TP and OpenVPN over TCP already count their IP
+output through iptunnel_xmit() or ip6tunnel_xmit().  However, pptp_xmit()
+builds the GRE and IPv4 headers inline and calls ip_local_out() directly.
 
-	while (qdisc_restart(q, &packets, quota)) {
-		quota -= packets;
+Because ppp_setup() sets dev->lltx =3D true with a default qdisc, each
+ppp+PPTP hop only adds 2 half-levels in sch_direct_xmit() instead of 4,
+allowing up to 9 nested PPTP IP outputs on a single kernel stack rather than
+capping at 5 like L2TP and OpenVPN over TCP.
 
-iptunnel_xmit() and ip6tunnel_xmit() then check those packets against the
-depth of the CPU that owns the qdisc.
+When PPP channels are bridged (ppp_channel_bridge_input() ->
+ppp_bridge_xmit() -> pptp_xmit()), no ppp net_device or sch_direct_xmit()
+runs at all, so pptp_xmit() adds nothing to softnet_data.xmit.nest.
 
-For example, with gretap1 to gretap4 nested and using their default qdiscs:
-
-CPU A
-  sends through gretap1 and reaches the gretap4 qdisc at level 7
-
-CPU B
-  sends directly to gretap4, where its own level would be 1
-  finds the qdisc already running, so it only enqueues the packet
-
-CPU A
-  __qdisc_run() dequeues the packet from CPU B
-    iptunnel_xmit()
-      dev_xmit_nest_level() is 7, so the packet is dropped with
-      SKB_DROP_REASON_RECURSION_LIMIT
-
-Before this patch the level at that point was 3, and the packet passed.
-
-It also looks possible when both flows are valid on their own. Suppose CPU A
-passes two gretap devices and then a bridge with a qdisc, at level 5, and
-leaves through a physical port. CPU B sends through the same bridge to a
-gretap port, where its own level would be 2.
-
-If CPU A dequeues the packet from CPU B, the check sees 6 and drops it. Before
-this patch it saw 2.
-
-The recursion counter was already attributed to the CPU running the qdisc, but
-does adding qdisc_nest make the limit reachable this way at ordinary nesting
-depths? This comes from reading the code and was not reproduced.
-
-[ ... ]
-
-> diff --git a/net/ipv4/ip_tunnel_core.c b/net/ipv4/ip_tunnel_core.c
-> index 6c2855adff289..1c9d0889a8672 100644
-> --- a/net/ipv4/ip_tunnel_core.c
-> +++ b/net/ipv4/ip_tunnel_core.c
-> @@ -58,7 +58,7 @@ void iptunnel_xmit(struct sock *sk, struct rtable *rt, struct sk_buff *skb,
->  	struct iphdr *iph;
->  	int err;
->  
-> -	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT)) {
-> +	if (unlikely(dev_xmit_nest_level() > IP_TUNNEL_RECURSION_LIMIT)) {
->  		if (dev) {
->  			net_crit_ratelimited("Dead loop on virtual device %s (net %llu), fix it urgently!\n",
->  					     dev->name, dev_net(dev)->net_cookie);
-
-[Severity: Low]
-Do the comments and messages around this check still match what it measures?
-
-dev_xmit_nest_level() also counts every device whose qdisc runs through
-__dev_queue_xmit() or net_tx_action(), so the check in iptunnel_xmit() and
-ip6tunnel_xmit() can now fire for a short stack of devices without any loop.
-
-One gretap, three VLANs with pfifo and a second gretap give level 6 at the
-second tunnel. The packet is then dropped with the "Dead loop on virtual
-device" message, although no loop exists.
-
-The comment above IP_TUNNEL_RECURSION_LIMIT in include/net/ip_tunnels.h still
-describes a tunnel-only limit for routing loops:
-
-/* Recursion limit for tunnel xmit to detect routing loops.
- * Unlike XMIT_RECURSION_LIMIT (8) used in the no-qdisc path, tunnel
- * recursion involves route lookups and full IP output, consuming much
- * more stack per level, so a lower limit is needed.
- */
-
-The kernel-doc of SKB_DROP_REASON_RECURSION_LIMIT in
-include/net/dropreason-core.h also describes only a dead loop.
-
-The wording was already loose for noqueue devices, but could it be updated to
-describe a combined transmit nesting limit?
-
-[Severity: Low]
-This is a pre-existing issue, but is the same comment above
-IP_TUNNEL_RECURSION_LIMIT in include/net/ip_tunnels.h also inaccurate for
-CONFIG_KASAN builds?
-
-It gives XMIT_RECURSION_LIMIT as 8 and says that the tunnel limit is lower.
-include/linux/netdevice.h has:
-
-#ifdef CONFIG_KASAN
-#define XMIT_RECURSION_LIMIT	4
-#else
-#define XMIT_RECURSION_LIMIT	8
-#endif
-
-IP_TUNNEL_RECURSION_LIMIT is 5 in all configurations, so with CONFIG_KASAN
-enabled the tunnel limit is the higher of the two.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229140131.731-1-sbfmt06%40gmail.com
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231224818.317-=
+1-sbfmt06@gmail.com?part=3D1
